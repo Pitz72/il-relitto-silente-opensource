@@ -28,8 +28,7 @@ USCITA = os.path.join(cp.CARTELLA, "resoconti", f"Il Relitto Silente - A che pun
 # passata alla voce della tuta, e le frasi di William che la contenevano sono state riscritte senza.
 CAMBIATE = "le frasi che contenevano la cifra dell’aria"
 # Le note sulle consegne dell'ultima volta: che cosa abbiamo sistemato noi, perché Leonardo lo sappia.
-NOTE = {"IN-079 e IN-084": "Hai lasciato le pause giuste dove parlano le altre voci: nel gioco ci entrano in mezzo. "
-                           "Continua così, un secondo e mezzo o poco più va benissimo."}
+NOTE = {"CO-004 e IN-083": "Rifatte giuste, grazie. Giuste anche le pause per la voce della tuta."}
 
 
 def numero(x, decimali=1):
@@ -70,16 +69,20 @@ def main():
                f"{numero(100 * parole_buone / parole_tot)} %)"
                + (", senza contare quelle da rifare" if cp.DA_RIFARE else "")
                + ". Tutte quelle che hai mandato sono già nel gioco, e il formato va benissimo."),
-          cp.p("Il copione allegato ha soltanto quello che resta da registrare, con le stesse sigle di prima. Dal 19 "
-               "novembre le cifre dell’aria non sono più tue: le legge la voce della tuta, e le frasi dove c’era la "
-               "cifra sono state riscritte senza. Quelle che avevi registrato non servono: grazie lo stesso.")]
+          cp.p("Il copione allegato ha soltanto quello che resta da registrare, con le stesse sigle di prima.")]
 
     if NOTE:
         st += [Paragraph("Dall’ultima consegna", cp.S["h2"])]
         st += cp.punti([f"<b>{k}</b> · {escape(v)}" for k, v in NOTE.items()])
     if cp.DA_RIFARE:
         st += [Paragraph("Da rifare", cp.S["h2"])]
-        st += cp.punti([f"<b>{k}</b> · {escape(v)}" for k, v in cp.DA_RIFARE.items()])
+        # le prese con la stessa nota stanno in un punto solo
+        gruppi = {}
+        for k, v in cp.DA_RIFARE.items():
+            gruppi.setdefault(v.split(" Poi ")[0], []).append((k, v))
+        st += cp.punti([f"<b>{', '.join(k for k, _ in g)}</b> · {escape(max((v for _, v in g), key=len))}"
+                        + (f" <i>(l’ultima frase vale per {g[-1][0]})</i>" if len({v for _, v in g}) > 1 else "")
+                        for g in gruppi.values()])
     if mancano_serie:
         st += [Paragraph("Mancano nella serie che hai registrato", cp.S["h2"]),
                cp.p("Sigle rimaste indietro, prima dell’ultima che hai consegnato:")]
@@ -93,11 +96,11 @@ def main():
         tabella.append([titolo, str(f), str(n), f"{round(100 * f / n)} %" if n else ""])
     tabella.append(["<b>In tutto</b>", f"<b>{buone}</b>", f"<b>{tot}</b>", f"<b>{numero(100 * buone / tot)} %</b>"])
     t = cp.tabella(tabella, [11.0 * cm, 1.8 * cm, 1.8 * cm, 1.9 * cm], prima="piccolo")
-    st += [t, Spacer(1, 10), cp.p("Simone")]
+    st += [t, Spacer(1, 5), cp.p("Simone")]
 
     os.makedirs(os.path.dirname(USCITA), exist_ok=True)
-    doc = BaseDocTemplate(USCITA, pagesize=cp.A4, leftMargin=2.2 * cm, rightMargin=2.2 * cm, topMargin=1.5 * cm,
-                          bottomMargin=1.4 * cm, title="Il Relitto Silente · A che punto siamo",
+    doc = BaseDocTemplate(USCITA, pagesize=cp.A4, leftMargin=2.2 * cm, rightMargin=2.2 * cm, topMargin=1.2 * cm,
+                          bottomMargin=0.9 * cm, title="Il Relitto Silente · A che punto siamo",
                           author="Simone Pizzi", creator="strumenti/audio/rapporto_william_pdf.py")
     doc.addPageTemplates([PageTemplate("p", [Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="t")])])
     doc.build(st)

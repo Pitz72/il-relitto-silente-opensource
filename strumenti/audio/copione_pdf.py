@@ -39,18 +39,22 @@ DATA = f"{_OGGI.day} {MESI[_OGGI.month - 1]} {_OGGI.year}"
 FATTE = set(json.load(open(os.path.join(RADICE, "audio", "musica-ia", "WI", "prese.json"), encoding="utf-8")))
 # Le prese consegnate da rifare: restano nel gioco finché non arriva quella nuova, e tornano nel copione con la nota.
 # IN-013 (l'autore, 20 novembre 2026: «se deve essere dalla, deve essere dalla») è arrivata rifatta il 21 novembre.
-# CO-004 e IN-083: ascoltate dall'autore il 26 novembre 2026, «Sì, da rifare».
+# CO-004 e IN-083 (26 novembre) sono arrivate rifatte il 29. VI-010, VI-011 e VI-012: ascoltate dall'autore il 29
+# novembre 2026: «dovrebbe essere una parola spezzata, non leggere la lettera», «forse dovremo spiegarglielo meglio e
+# dirgli quale è la parola da spezzare, gli verrebbe più naturale».
+_SPEZZATA = "la parola spezzata è «soli»: di’ «non siamo s…» e fermati sulla «s», senza dire «esse»."
 DA_RIFARE = {
-    "CO-004": "si sente «segnare un punto già visto»: è «segnare un posto già visto».",
-    "IN-083": "manca un «mi»: è «come se mi indicasse la strada».",
+    "VI-010": _SPEZZATA,
+    "VI-011": _SPEZZATA,
+    "VI-012": _SPEZZATA + " Poi «OLI» la completa.",
 }
 # Dove sta l'errore, perché si veda a colpo d'occhio (l'autore, 26 novembre 2026: «evidenziagli dove ha sbagliato, nel
 # nuovo copione. Che gli sia chiaro»). Per ogni presa da rifare: quello che si sente e quello che va detto, con la
-# parola in questione fra [ ]. «giusto» è un tratto del testo della presa, parola per parola: lì si evidenzia.
+# parola in questione fra [ ]. «giusto» è un tratto del testo della presa, parola per parola: lì si evidenzia. «come»,
+# se c'è, spiega nel riquadro come dirlo.
 ERRORI = {
-    "CO-004": {"detto": "segnare un [punto] già visto", "giusto": "segnare un [posto] già visto"},
-    "IN-083": {"detto": "come se [___] indicasse la strada", "giusto": "come se [mi] indicasse la strada",
-               "nota": "manca «mi»"},
+    sigla: {"detto": "non siamo [esse]", "giusto": "NON SIAMO [S]—", "come": nota[0].upper() + nota[1:]}
+    for sigla, nota in DA_RIFARE.items()
 }
 FATTE -= set(DA_RIFARE)
 
@@ -178,7 +182,7 @@ def segna(frase, sfondo, colore):
                                               f'\u00a0{m.group(1)}\u00a0</font>', x(frase))
 
 
-def riquadro_errore(sigla, larghezza, titolo):
+def riquadro_errore(sigla, larghezza, titolo, come=True):
     """«Hai detto» e «Devi dire», uno sotto l'altro, in un riquadro rosso."""
     righe = [[Paragraph(titolo, S["rifare"])]]
     if sigla in ERRORI:
@@ -188,6 +192,9 @@ def riquadro_errore(sigla, larghezza, titolo):
                              f"«…{segna(e['detto'], ROSA_SCURO, ROSSO)}…»", S["errore"])],
                   [Paragraph(f"<font name='Segno-B' color='#1B1B1B'>DEVI DIRE</font><br/>"
                              f"«…{segna(e['giusto'], EVIDENZA, '#1B1B1B')}…»", S["errore"])]]
+        if come and e.get("come"):
+            righe.append([Paragraph(f"<font name='Segno-B' color='#1B1B1B'>COME DIRLO</font><br/>{x(e['come'])}",
+                                    S["errore"])])
     else:
         righe.append([Paragraph(x(DA_RIFARE[sigla]), S["errore"])])
     t = Table(righe, colWidths=[larghezza], hAlign="LEFT")
@@ -216,13 +223,17 @@ def pagina_da_rifare(blocchi):
     st = [Voce(0, "Da rifare", "rifare"),
           Paragraph(f"Da rifare: {len(DA_RIFARE)} prese" if len(DA_RIFARE) > 1 else "Da rifare: una presa", S["h1"]),
           p("Queste le avevi già consegnate. Vanno registrate di nuovo, <b>intere</b>, con la stessa sigla. Nel "
-            "copione sono al loro posto, segnate in rosso."), Spacer(1, 10)]
+            "copione sono al loro posto, segnate in rosso.")]
+    # come dirle, una volta sola per le prese che hanno la stessa spiegazione (nel blocco la spiegazione è sulla presa)
+    for come in dict.fromkeys(e["come"].split(" Poi ")[0] for e in ERRORI.values() if e.get("come")):
+        st.append(p(f"<b>Come dirle.</b> {x(come)}"))
+    st.append(Spacer(1, 6))
     for sigla in DA_RIFARE:
         b = next((b for b in blocchi if any(z.get("id") == sigla for q in b["prese"] for z in q["pezzi"])), None)
         if b is None:
             sys.exit(f"{sigla}: è da rifare ma non è nel copione")
         dove = f" · <a href='#{b['id']}' color='#1F5C73'><u>vai al blocco {b['id']}</u></a>"
-        st += [riquadro_errore(sigla, 16.4 * cm, f"{sigla}<font name='Segno' size='11'>{dove}</font>"), Spacer(1, 16)]
+        st += [riquadro_errore(sigla, 16.4 * cm, f"{sigla}<font name='Segno' size='11'>{dove}</font>", come=False), Spacer(1, 16)]
     st.append(PageBreak())
     return st
 

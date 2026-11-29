@@ -48,11 +48,11 @@
   ]
  },
  "CO-004": {
-  "sorgente": "62d17a9ee0c8f1d524443d5f22ee5c2cdabeb83edd3db07fd1583ce3951978ad",
-  "secondi": 13.88,
+  "sorgente": "023a8c58c9a44d8b3a4c1122638acb65de5222cf098bffd4c953cf9bd0c0fef5",
+  "secondi": 14.12,
   "tolti": [
    0.94,
-   1.27
+   1.57
   ]
  },
  "CO-005": {
@@ -109,6 +109,94 @@
   "tolti": [
    0.94,
    1.33
+  ]
+ },
+ "CO-011": {
+  "sorgente": "4bf7019057a9a101362a79ec771fb95f938d5dad7d222febbbd83fa7681e21f5",
+  "secondi": 13.3,
+  "tolti": [
+   1.22,
+   1.46
+  ]
+ },
+ "CO-012a": {
+  "sorgente": "77a4ac0534db473c628be390f1cdc6489161a3b9d3d2ad44c646b13322bd8f10",
+  "secondi": 14.34,
+  "tolti": [
+   1.16,
+   1.52
+  ]
+ },
+ "CO-012b": {
+  "sorgente": "55dfd5e439cb64de8f52aeb584f1dc720f9908b9c17f64cb385bb106ace0049a",
+  "secondi": 2.26,
+  "tolti": [
+   0.94,
+   1.22
+  ]
+ },
+ "CO-012c": {
+  "sorgente": "ea216581d10efb27e18a6d5b4d920380124aa30a042aa09056834ebddc7f08bb",
+  "secondi": 1.26,
+  "tolti": [
+   1.08,
+   1.51
+  ]
+ },
+ "CO-012d": {
+  "sorgente": "95859fcb75f6dc8ed69a563f5fb851b48762e08751561210320fdc6d42e7780c",
+  "secondi": 1.42,
+  "tolti": [
+   1.06,
+   1.48
+  ]
+ },
+ "CO-013": {
+  "sorgente": "6afceaed9410445bea3e07d3a63639cffab026a6c994337136307b554628645f",
+  "secondi": 7.58,
+  "tolti": [
+   1.14,
+   1.29
+  ]
+ },
+ "CO-014": {
+  "sorgente": "62ca1cc0e28907fb000d153d6b27421ccbb23bb58a14ff0e6b9d37c039dc8369",
+  "secondi": 14.08,
+  "tolti": [
+   1.08,
+   1.6
+  ]
+ },
+ "CO-015": {
+  "sorgente": "e293dc755de22f13a6ce8ecdd5c4866ae315a77484ab7762489e857afb9882f3",
+  "secondi": 9.8,
+  "tolti": [
+   1.08,
+   2.04
+  ]
+ },
+ "CO-016": {
+  "sorgente": "c378d6ad63e98847df8fb03b880f6669fe2c250e9a80fc918f84f2b0b449efc5",
+  "secondi": 8.46,
+  "tolti": [
+   1.1,
+   1.63
+  ]
+ },
+ "CO-017": {
+  "sorgente": "bdee0e8fb4d80754fd62a479823f5af4cf22f47aff5984af4216f930ceca73c1",
+  "secondi": 6.32,
+  "tolti": [
+   1.1,
+   1.36
+  ]
+ },
+ "CO-018": {
+  "sorgente": "3acbd6144e6941565d348c8e66c0ce787a6e29b93abe1f742858ecdf00b700fc",
+  "secondi": 7.22,
+  "tolti": [
+   0.94,
+   1.52
   ]
  },
  "IN-001": {
@@ -696,11 +784,11 @@
   ]
  },
  "IN-083": {
-  "sorgente": "2bc7727fa76ab4470311cf3ad9ff66c88ad876c0a39f260464f28213b61058c7",
-  "secondi": 11.42,
+  "sorgente": "7a62123f57cd40ce650b6d03dd689601db9063a0f228514c67daa4275b7245c3",
+  "secondi": 11.46,
   "tolti": [
-   1.04,
-   1.35
+   1.1,
+   1.4
   ]
  },
  "IN-084": {
@@ -1517,6 +1605,165 @@
   "tolti": [
    1.06,
    1.42
+  ]
+ },
+ "VI-001": {
+  "sorgente": "bc7ec060c0f0b1dc8a165a9d79b96a068c87145b3d98d492afa665a4449556cd",
+  "secondi": 41.28,
+  "tolti": [
+   1.08,
+   1.42
+  ]
+ },
+ "VI-002": {
+  "sorgente": "b427a187906522fc56af3ea124e58de007148199f3b3430181da481e0b14fc96",
+  "secondi": 22.72,
+  "tolti": [
+   1.18,
+   1.39
+  ]
+ },
+ "VI-003a": {
+  "sorgente": "8c12b75fe0ac5bb2df886a1206fa6d462c15e48188633b47de3492948b1f11ce",
+  "secondi": 41.12,
+  "tolti": [
+   1.14,
+   1.48
+  ]
+ },
+ "VI-003b": {
+  "sorgente": "334af8aeab98c0d4bf8588bfa274a9c1f4dfdb793f17413dcbdf071a723eae6d",
+  "secondi": 3.64,
+  "tolti": [
+   0.94,
+   1.31
+  ]
+ },
+ "VI-003c": {
+  "sorgente": "b50dacd6445199cb799058a8f5d1f94503ba1c87d647b52c36fa89c613232b9a",
+  "secondi": 4.92,
+  "tolti": [
+   0.94,
+   1.46
+  ]
+ },
+ "VI-004": {
+  "sorgente": "5a2ebc7fe3db7e40c578b77f09d27dbf905d04fe9893a0fbda6f908e14b3a657",
+  "secondi": 10.98,
+  "tolti": [
+   0.94,
+   1.09
+  ]
+ },
+ "VI-005": {
+  "sorgente": "3d98ada2fed71a86910a2c2cd034a0f32c8431786a0dcd580cf1d642cd53f97d",
+  "secondi": 10.24,
+  "tolti": [
+   0.96,
+   1.59
+  ]
+ },
+ "VI-006": {
+  "sorgente": "f160abb518461d2110155e8942adf94375b0319e239da9bee4910d35b90606ec",
+  "secondi": 37.58,
+  "tolti": [
+   0.94,
+   0.89
+  ]
+ },
+ "VI-007": {
+  "sorgente": "39d109371e69a5b6a0ca7d7fc6aa5d3d284b53ff8d25e6239736941e93d9ffb2",
+  "secondi": 16.52,
+  "tolti": [
+   0.94,
+   1.79
+  ],
+  "tagli": [
+   8.81
+  ],
+  "parti": [
+   2.98,
+   3.62
+  ]
+ },
+ "VI-008": {
+  "sorgente": "a96d8e4d0a48e685128e764343e93efad28aacda04f2837c9aad3d31f691a0a4",
+  "secondi": 10.14,
+  "tolti": [
+   0.96,
+   1.41
+  ]
+ },
+ "VI-009": {
+  "sorgente": "6361a1efd9b78ea3219deaadc676cc3014f96e919814325e812756725f18978c",
+  "secondi": 0.78,
+  "tolti": [
+   1.02,
+   1.53
+  ]
+ },
+ "VI-010": {
+  "sorgente": "c9233fca074d0114a3c276c14214e9233462105aa730b822b5eb1b1454eaed06",
+  "secondi": 25.62,
+  "tolti": [
+   0.94,
+   1.34
+  ]
+ },
+ "VI-011": {
+  "sorgente": "896c528fd1f1d1f495850ef65a4d649e7beb50f83be50196f6269a0132f7c29b",
+  "secondi": 12.72,
+  "tolti": [
+   1.14,
+   1.56
+  ]
+ },
+ "VI-012": {
+  "sorgente": "10e0f3e09f785c12910ac39ecc878731226a9e5e6d72023a1de991c2455dfd84",
+  "secondi": 13.6,
+  "tolti": [
+   1.16,
+   1.67
+  ]
+ },
+ "VI-013": {
+  "sorgente": "7426075663adac948b7cdb2a2a890617c78cbec36c428c64a156ea488d8f7e83",
+  "secondi": 3.96,
+  "tolti": [
+   11.94,
+   1.67
+  ]
+ },
+ "VI-014": {
+  "sorgente": "3558485106c30face5fc82bc56658e5d500b835eb625a9f5b07b6fabd00bec75",
+  "secondi": 10.14,
+  "tolti": [
+   0.94,
+   1.34
+  ]
+ },
+ "VI-016": {
+  "sorgente": "6969dff1b2d74a99240c85ea822e5310d3bfc60ca44d54510f1aa462c95d8557",
+  "secondi": 3.78,
+  "tolti": [
+   0.94,
+   1.08
+  ]
+ },
+ "VI-017": {
+  "sorgente": "d0e73ebfdb1ea62314e9b780c1c847b803eb726197bf3ed76ddb04cd6f0df402",
+  "secondi": 10.12,
+  "tolti": [
+   0.94,
+   1.02
+  ]
+ },
+ "VI-018": {
+  "sorgente": "71c9c1ed12f6a31528c9f3559f9522251d1609097c398e38d4b743a19591837c",
+  "secondi": 5.0,
+  "tolti": [
+   0.94,
+   0.95
   ]
  }
 }

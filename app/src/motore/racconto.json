@@ -1738,11 +1738,256 @@
 ]
 },
 {
+"id": "CO-011",
+"file": "CO-011",
+"tipo": "descrizione",
+"parti": [
+"una lastra sottile e levigata fredda che somiglia all onice se la muovo nella luce sotto la superficie scorrono deboli circuiti perlescenti lo scanner saprebbe leggerla"
+]
+},
+{
+"id": "CO-012a",
+"file": "CO-012a",
+"tipo": "descrizione",
+"parti": [
+"massiccia con un diagramma stellare a più punte inciso al centro alla base tre incavi scuri di forma diversa uno ovoidale uno rettangolare e piatto uno cristallino a molte facce"
+]
+},
+{
+"id": "CO-012b",
+"file": "CO-012b",
+"tipo": "descrizione",
+"parti": [
+"per aprirla servono tre chiavi"
+]
+},
+{
+"id": "CO-012c",
+"file": "CO-012c",
+"tipo": "descrizione",
+"parti": [
+"uno è pieno"
+]
+},
+{
+"id": "CO-012d",
+"file": "CO-012d",
+"tipo": "descrizione",
+"parti": [
+"due sono pieni"
+]
+},
+{
+"id": "CO-013",
+"file": "CO-013",
+"tipo": "descrizione",
+"parti": [
+"dove c era la grande porta adesso c è un varco netto senza stipiti il passaggio a ovest dà sul ponte"
+]
+},
+{
+"id": "CO-014",
+"file": "CO-014",
+"tipo": "risposta",
+"parti": [
+"avvicino il seme all incavo ovoidale viene attratto e si incastra con un clic delicato la sua luce verde corre lungo il bordo della porta e ci resta in mano del seme non ho più niente"
+]
+},
+{
+"id": "CO-015",
+"file": "CO-015",
+"tipo": "risposta",
+"parti": [
+"inserisco la stele del ricordo nell incavo rettangolare si adatta una linea di luce bianca corre lungo il bordo della porta e ci resta"
+]
+},
+{
+"id": "CO-016",
+"file": "CO-016",
+"tipo": "risposta",
+"parti": [
+"posiziono il nucleo di memoria nell incavo a molte facce una linea di luce ambrata corre lungo il bordo della porta e ci resta"
+]
+},
+{
+"id": "CO-017",
+"file": "CO-017",
+"tipo": "risposta",
+"parti": [
+"non ha maniglie né serrature si apre soltanto con quello che va nei tre incavi"
+]
+},
+{
+"id": "CO-018",
+"file": "CO-018",
+"tipo": "risposta",
+"parti": [
+"la grande porta è sigillata finché nei tre incavi alla sua base mancano le chiavi di qui non passo"
+]
+},
+{
+"id": "VI-001",
+"file": "VI-001",
+"tipo": "descrizione",
+"parti": [
+"una serra a cupola vasta con l aria secca come carta felci scheletriche e funghi contorti pendono dalle pareti nella posa in cui sono morti sotto uno strato di polvere che sembra neve grigia una vibrazione bassa attraversa la stanza più nelle ossa che nell aria al centro sotto la cupola pulsa piano una luce verde contro la base di una delle colonne spente che reggono la cupola a mezzo metro da quella luce è seduto un uomo in tuta a nord si torna al corridoio dietro i funghi a ovest si apre un passaggio più scuro"
+]
+},
+{
+"id": "VI-002",
+"file": "VI-002",
+"tipo": "descrizione",
+"parti": [
+"la serra morta il campo di contenimento si è spento e il silenzio adesso è completo al centro sul piedistallo la polvere della teca contro la colonna l uomo in tuta il casco calato sul petto a nord il corridoio a ovest dietro i funghi il passaggio scuro"
+]
+},
+{
+"id": "VI-003a",
+"file": "VI-003a",
+"tipo": "evento",
+"parti": [
+"il faro ci passa sopra e va oltre poi torna indietro da solo come la mano di chi ha visto qualcosa prima di saperlo contro la colonna c è un uomo una tuta di un secolo e mezzo fa di un modello che ho visto soltanto nei cataloghi dei pezzi fuori produzione ma umana due braccia due gambe un casco fatto per una testa come la mia è seduto la schiena contro la base della colonna le gambe allungate il casco calato sul petto si è lasciato andare giù piano si capisce quando non c era più nessun posto dove andare"
+]
+},
+{
+"id": "VI-003b",
+"file": "VI-003b",
+"tipo": "evento",
+"parti": [
+"dentro non c è mai nessuno diceva yusuf"
+]
+},
+{
+"id": "VI-003c",
+"file": "VI-003c",
+"tipo": "evento",
+"parti": [
+"qualcuno è arrivato fin qui prima di me da solo come me"
+]
+},
+{
+"id": "VI-004",
+"file": "VI-004",
+"tipo": "descrizione",
+"parti": [
+"resti secchi di una flora aliena che un tempo doveva essere rigogliosa una felce sfiorata si sbriciola in una polvere fine che mi arriva in gola anche attraverso i filtri"
+]
+},
+{
+"id": "VI-005",
+"file": "VI-005",
+"tipo": "risposta",
+"parti": [
+"sfioro una felce scheletrica e si sbriciola in una nuvola di polvere qui è tutto morto ma morto così piano che sembra ancora in attesa"
+]
+},
+{
+"id": "VI-006",
+"file": "VI-006",
+"tipo": "descrizione",
+"parti": [
+"seduto contro la base della colonna le gambe allungate il casco calato sul petto l aria secca della serra non l ha disfatto l ha seccato come le felci dentro il casco c è ancora una faccia tesa sugli zigomi di uno che a vederlo vivo avrei detto sui trentacinque anni nella destra stringe una punta da carotatore sul petto ha una placca graffiata a mano alla cintura la scatola nera della tuta spenta e un metro di cavo di sicurezza tranciato di netto come il mio"
+]
+},
+{
+"id": "VI-007",
+"file": "VI-007",
+"tipo": "risposta",
+"parti": [
+"il multiscanner emette un tono lento",
+"un uomo su una nave che nessun uomo ha costruito"
+],
+"file_parti": [
+"VI-007-p1",
+"VI-007-p2"
+]
+},
+{
+"id": "VI-008",
+"file": "VI-008",
+"tipo": "risposta",
+"parti": [
+"per mestiere a un corpo in tuta ci si avvicina per vedere cosa gli si può ancora prendere mi fermo a un palmo non prendo niente"
+]
+},
+{
+"id": "VI-009",
+"file": "VI-009",
+"tipo": "risposta",
+"parti": [
+"no"
+]
+},
+{
+"id": "VI-010",
+"file": "VI-010",
+"tipo": "descrizione",
+"parti": [
+"in stampatello graffiato con la punta del carotatore qui prima il seme non siamo s e lì la lettera si perde in un graffio che parte e non torna sotto due lettere le sole arrivate in fondo l v i primi solchi sono profondi decisi gli ultimi appena accennati di quando la mano non teneva più"
+]
+},
+{
+"id": "VI-011",
+"file": "VI-011",
+"tipo": "descrizione",
+"parti": [
+"qui prima il seme non siamo s e la lettera che si perde in un graffio sotto l v e accanto storte le mie due lettere"
+]
+},
+{
+"id": "VI-012",
+"file": "VI-012",
+"tipo": "descrizione",
+"parti": [
+"qui prima il seme non siamo s e poi con un altra mano più storta oli la frase adesso arriva in fondo sotto l v"
+]
+},
+{
+"id": "VI-013",
+"file": "VI-013",
+"tipo": "risposta",
+"parti": [
+"aurora 7 non l ho mai sentita nominare"
+]
+},
+{
+"id": "VI-014",
+"file": "VI-014",
+"tipo": "risposta",
+"parti": [
+"la matrice non si accende nemmeno è stampatello la mia lingua nessun alieno nessun codice un uomo che voleva farsi capire"
+]
+},
+{
 "id": "VI-015",
 "file": "CO-008",
 "tipo": "risposta",
 "parti": [
 "mi servirebbe qualcosa con cui incidere"
+]
+},
+{
+"id": "VI-016",
+"file": "VI-016",
+"tipo": "risposta",
+"parti": [
+"c era spazio per un segno solo e l ho fatto"
+]
+},
+{
+"id": "VI-017",
+"file": "VI-017",
+"tipo": "risposta",
+"parti": [
+"c è spazio per un segno solo accanto alle sue due lettere posso lasciare le mie iniziali oppure finire la sua parola dove il graffio si è fermato"
+]
+},
+{
+"id": "VI-018",
+"file": "VI-018",
+"tipo": "risposta",
+"parti": [
+"c è spazio per un segno solo accanto alle sue due lettere le mie"
 ]
 },
 {
@@ -1754,11 +1999,27 @@
 ]
 },
 {
+"id": "VI-020",
+"file": "VI-016",
+"tipo": "risposta",
+"parti": [
+"c era spazio per un segno solo e l ho fatto"
+]
+},
+{
 "id": "VI-022",
 "file": "CO-008",
 "tipo": "risposta",
 "parti": [
 "mi servirebbe qualcosa con cui incidere"
+]
+},
+{
+"id": "VI-023",
+"file": "VI-016",
+"tipo": "risposta",
+"parti": [
+"c era spazio per un segno solo e l ho fatto"
 ]
 },
 {
@@ -2084,31 +2345,16 @@
 "aspetta"
 ],
 [
-"aurora 7 non l ho mai sentita nominare"
-],
-[
-"avvicino il seme all incavo ovoidale viene attratto e si incastra con un clic delicato la sua luce verde corre lungo il bordo della porta e ci resta in mano del seme non ho più niente"
-],
-[
 "banchi di semina puliti ordinati ognuno con la sua lampada chi lavorava qui sapeva cosa stava facendo e l ha fatto bene fino alla fine"
 ],
 [
 "brucia e il groviglio gli sta addosso"
 ],
 [
-"c era spazio per un segno solo e l ho fatto"
-],
-[
 "c è soltanto l apertura accanto al sostegno e la gola che scende"
 ],
 [
 "c è soltanto la figura luminosa e quello che ha da dirmi"
-],
-[
-"c è spazio per un segno solo accanto alle sue due lettere le mie"
-],
-[
-"c è spazio per un segno solo accanto alle sue due lettere posso lasciare le mie iniziali oppure finire la sua parola dove il graffio si è fermato"
 ],
 [
 "caldo quasi febbrile e pulsa di luce verde"
@@ -2192,9 +2438,6 @@
 "della teca restano il piedistallo e un velo di pulviscolo spento"
 ],
 [
-"dentro non c è mai nessuno diceva yusuf"
-],
-[
 "devo premere un numero preciso di punte e non so quale da qualche parte sulla nave ci sarà un indizio"
 ],
 [
@@ -2208,12 +2451,6 @@
 ],
 [
 "do un calcio all indietro con lo stivale strappo la fibra che mi tiene e mi butto verso la gola di mezzo a spinte senza voltarmi mi segue un ultima frustata che trova solo la suola"
-],
-[
-"dove c era la grande porta adesso c è un varco netto senza stipiti il passaggio a ovest dà sul ponte"
-],
-[
-"due sono pieni"
 ],
 [
 "fa sempre la stessa domanda"
@@ -2329,9 +2566,6 @@
 "il faro al massimo li chiama tutti"
 ],
 [
-"il faro ci passa sopra e va oltre poi torna indietro da solo come la mano di chi ha visto qualcosa prima di saperlo contro la colonna c è un uomo una tuta di un secolo e mezzo fa di un modello che ho visto soltanto nei cataloghi dei pezzi fuori produzione ma umana due braccia due gambe un casco fatto per una testa come la mia è seduto la schiena contro la base della colonna le gambe allungate il casco calato sul petto si è lasciato andare giù piano si capisce quando non c era più nessun posto dove andare"
-],
-[
 "il faro scorre per metri su un pavimento vuoto poi la sala gli si riempie davanti tutta in una volta file di teche alte il doppio di me a perdita di luce molte sono state forzate da dentro piano in tempi che non so contare e da lì sono usciti filamenti pallidi spessi come una fune che corrono sul pavimento e salgono nel buio dove si posa il cono del faro i più vicini si muovono verso di me lungo le pareti le teche sono ancora chiuse bianche di brina su si torna nella gola di mezzo a ovest oltre il groviglio si intravede un passaggio a est un nodo di fibre chiude una strozzatura"
 ],
 [
@@ -2360,10 +2594,6 @@
 ],
 [
 "il mio segno è già lì sul vetro della capsula più vicina"
-],
-[
-"il multiscanner emette un tono lento",
-"un uomo su una nave che nessun uomo ha costruito"
 ],
 [
 "il multiscanner registra confronta e non trova niente da segnalare"
@@ -2474,9 +2704,6 @@
 "in mezzo alla sala il bengala brucia rosso e tutto il groviglio è lì ammassato intorno al suo calore come intorno a un sole che finalmente è arrivato il passaggio a ovest è libero finché dura su la gola di mezzo a est il nodo di fibre"
 ],
 [
-"in stampatello graffiato con la punta del carotatore qui prima il seme non siamo s e lì la lettera si perde in un graffio che parte e non torna sotto due lettere le sole arrivate in fondo l v i primi solchi sono profondi decisi gli ultimi appena accennati di quando la mano non teneva più"
-],
-[
 "in testa al cristallo l ultima voce dell archivista",
 "dietro qualcosa che la matrice non sa aprire"
 ],
@@ -2492,9 +2719,6 @@
 ],
 [
 "inserisco il cristallo pulsante nel vano del generatore con un rombo che sale i macchinari si svegliano l elettricità corre fra le bobine i monitor si accendono su flussi stabili diretti al ponte e all archivio"
-],
-[
-"inserisco la stele del ricordo nell incavo rettangolare si adatta una linea di luce bianca corre lungo il bordo della porta e ci resta"
 ],
 [
 "inserisco la tavoletta nell incavo si adatta i simboli si accendono uno dopo l altro con un clic armonioso e le pareti della teca si coprono di crepe e si sbriciolano in una polvere fine che si posa sul piedistallo il seme resta a fluttuare libero davanti a me la vibrazione cessa di colpo e la serra diventa silenziosa del tutto"
@@ -2589,13 +2813,7 @@
 "la gola larga è crollata di là non c è più niente"
 ],
 [
-"la grande porta è sigillata finché nei tre incavi alla sua base mancano le chiavi di qui non passo"
-],
-[
 "la matrice cerca un testo e non lo trova non c è niente da tradurre è un sole"
-],
-[
-"la matrice non si accende nemmeno è stampatello la mia lingua nessun alieno nessun codice un uomo che voleva farsi capire"
 ],
 [
 "la matrice è già più avanti di questa lastra ma il frammento lo legge lo stesso"
@@ -2635,9 +2853,6 @@
 ],
 [
 "la scatola nera della sua tuta la spia è di nuovo spenta quello che aveva da dire l ha detto"
-],
-[
-"la serra morta il campo di contenimento si è spento e il silenzio adesso è completo al centro sul piedistallo la polvere della teca contro la colonna l uomo in tuta il casco calato sul petto a nord il corridoio a ovest dietro i funghi il passaggio scuro"
 ],
 [
 "la spia è di nuovo spenta quello che aveva da dire l ha detto"
@@ -2751,9 +2966,6 @@
 "lì la matrice non trova niente da tradurre il testo alieno è dappertutto se so dove guardare iscrizioni bassorilievi archivi"
 ],
 [
-"massiccia con un diagramma stellare a più punte inciso al centro alla base tre incavi scuri di forma diversa uno ovoidale uno rettangolare e piatto uno cristallino a molte facce"
-],
-[
 "metto la spalla contro le teche chiuse e mi tengo lì dove il freddo tiene fermi i filamenti passo corto il faro basso puntato sulle suole uno mi cerca all altezza del fianco e trova solo vetro gelato adesso so dove sono la parete mi porta verso il passaggio a ovest"
 ],
 [
@@ -2834,9 +3046,6 @@
 "niente maniglie solo l incavo alla base rettangolare dove va la sua chiave"
 ],
 [
-"no"
-],
-[
 "no disturbare una posa così serena durata così a lungo ha qualcosa di sbagliato lascio il suo riposo com è"
 ],
 [
@@ -2859,9 +3068,6 @@
 ],
 [
 "non c è più nessun indietro"
-],
-[
-"non ha maniglie né serrature si apre soltanto con quello che va nei tre incavi"
 ],
 [
 "non ho niente con cui incidere resto con le mani in grembo e va bene anche così"
@@ -2891,13 +3097,7 @@
 "passo le dita sui solchi mentre la matrice prova a leggere non escono parole solo la loro forma una pressione decisa un ritmo che accelera e poi si ferma di colpo qualcosa di urgente e di personale ma chiuso"
 ],
 [
-"per aprirla servono tre chiavi"
-],
-[
 "per la prima volta gli indici si aprono e dentro c è ogni cosa nascite e lutti mappe di fiumi che non esistono più leggi ninnenanne l inclinazione di tre soli all alba di un giorno qualunque ne sfioro uno a caso è una filastrocca per addormentare i piccoli la traduco a mezza voce e mi accorgo che la sto quasi cantando"
-],
-[
-"per mestiere a un corpo in tuta ci si avvicina per vedere cosa gli si può ancora prendere mi fermo a un palmo non prendo niente"
 ],
 [
 "per un battito qualcosa nelle pareti si accende tutto insieme e si rispegne non le ho toccate"
@@ -2919,9 +3119,6 @@
 ],
 [
 "poi lo sento un brusio che viene da giù dalla stiva dove ho lasciato il risuonatore la nave non c è più ma le sue voci sì tutte insieme yusuf richiama prima che io lo chiami ha già un compratore su ganimede uno che paga e non chiede da dove arriva la roba quando chiudo il margine sul quadrante è verde per la prima volta in un anno la notte in stiva il risuonatore continua a dire nomi il seme è rimasto su una nave che non c è più"
-],
-[
-"posiziono il nucleo di memoria nell incavo a molte facce una linea di luce ambrata corre lungo il bordo della porta e ci resta"
 ],
 [
 "posso strapparmi via o trovare un altra strada"
@@ -2959,9 +3156,6 @@
 "il senso intero ancora mi sfugge ma le parole messe in fila fanno una frase spezzata che qualcuno ha voluto lasciare"
 ],
 [
-"qualcuno è arrivato fin qui prima di me da solo come me"
-],
-[
 "quando il ponte non ha energia la cupola è soltanto nera"
 ],
 [
@@ -2969,12 +3163,6 @@
 ],
 [
 "qui non mi tiene niente"
-],
-[
-"qui prima il seme non siamo s e la lettera che si perde in un graffio sotto l v e accanto storte le mie due lettere"
-],
-[
-"qui prima il seme non siamo s e poi con un altra mano più storta oli la frase adesso arriva in fondo sotto l v"
 ],
 [
 "quote di attecchimento percentuali una per ogni seme decine di righe quasi tutte vicine allo zero"
@@ -3003,9 +3191,6 @@
 "restano sei settimane di stiva vuota e yusuf da chiamare l aria della plancia è buona per oggi basta quella"
 ],
 [
-"resti secchi di una flora aliena che un tempo doveva essere rigogliosa una felce sfiorata si sbriciola in una polvere fine che mi arriva in gola anche attraverso i filtri"
-],
-[
 "ricaricare la tuta servirebbe una presa e corrente"
 ],
 [
@@ -3021,16 +3206,10 @@
 "scene incise con una precisione che fa male agli occhi la prima la più consumata tre soli a triangolo sopra un orizzonte il più grande in alto e sotto una folla che guarda in su poi semi di luce piantati su un mondo fertile navi immense in partenza l ultima le creature entrano nelle navi e nessuna si volta indietro la storia di un esodo con i suoi glifi accanto a ogni scena"
 ],
 [
-"seduto contro la base della colonna le gambe allungate il casco calato sul petto l aria secca della serra non l ha disfatto l ha seccato come le felci dentro il casco c è ancora una faccia tesa sugli zigomi di uno che a vederlo vivo avrei detto sui trentacinque anni nella destra stringe una punta da carotatore sul petto ha una placca graffiata a mano alla cintura la scatola nera della tuta spenta e un metro di cavo di sicurezza tranciato di netto come il mio"
-],
-[
 "seguo la rotta all indietro partendo da casa attraversa un altra galassia fino a un ammasso denso e luminoso il punto d origine non lascia dubbi un sistema trino tre soli che girano l uno intorno all altro spenti la culla della loro civiltà il mio sole non l hanno scelto a caso accanto c è un annotazione che la matrice rende così proto fertile candidato primario classe giardino"
 ],
 [
 "sfioro appena non succede niente"
-],
-[
-"sfioro una felce scheletrica e si sbriciola in una nuvola di polvere qui è tutto morto ma morto così piano che sembra ancora in attesa"
 ],
 [
 "si muovono verso il guanto verso il caldo della mano ritraggo la mano prima che mi trovino"
@@ -3211,9 +3390,6 @@
 "una lastra densa di informazioni leggera e tiepida lo scanner potrebbe assorbirne l archivio"
 ],
 [
-"una lastra sottile e levigata fredda che somiglia all onice se la muovo nella luce sotto la superficie scorrono deboli circuiti perlescenti lo scanner saprebbe leggerla"
-],
-[
 "una pausa e dietro di lui il magazzino"
 ],
 [
@@ -3260,9 +3436,6 @@
 "una seconda fascia si accende sopra la prima sul visore la cifra scende di due punti"
 ],
 [
-"una serra a cupola vasta con l aria secca come carta felci scheletriche e funghi contorti pendono dalle pareti nella posa in cui sono morti sotto uno strato di polvere che sembra neve grigia una vibrazione bassa attraversa la stanza più nelle ossa che nell aria al centro sotto la cupola pulsa piano una luce verde contro la base di una delle colonne spente che reggono la cupola a mezzo metro da quella luce è seduto un uomo in tuta a nord si torna al corridoio dietro i funghi a ovest si apre un passaggio più scuro"
-],
-[
 "una sezione dell altare si è ritirata uno scomparto aperto"
 ],
 [
@@ -3279,9 +3452,6 @@
 ],
 [
 "uno strumento portatile dal disegno elegante intatto un rigeneratore di tessuti a risonanza la punta è di cristallo"
-],
-[
-"uno è pieno"
 ],
 [
 "vestibolo la nicchia est"

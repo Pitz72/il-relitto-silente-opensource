@@ -96,12 +96,17 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
   più verosimile il fatto che ce la possano fare»; e «se così vincono sempre tutti, dove sta la sfida?»):
   `collaudo/verosimili.py`, con la fuga giocata da principianti veri.
 
-## Dove siamo (26 novembre 2026)
+## Dove siamo (29 novembre 2026)
 
-- **I residui, alla chiusura del 26 novembre:**
-  1. Mandare a Leonardo il copione e il rapporto del 26 (in `Downloads`); `CO-004` e `IN-083` da rifare.
-  2. Una beta quando la chiede: porta le 48 prese nuove del 25 e del 26, le voci della nave in mezzo a William e più
-     alte. **Le beta 16 e 17 non le ha ancora giocate**: le sue note.
+- **Trenta prese nuove di Leonardo nel gioco** (29 novembre): `CO-011`…`CO-018` e `VI-001`…`VI-018`, più `CO-004` e
+  `IN-083` rifatte giuste; ora 216 su 616, 213 senza le tre da rifare (34,6 %). La cartella `DOPPIAGGIO LEO` non è
+  più in `Downloads`: sta in `F:\Backup\Il Relitto - da Download\` (dal 27). La copia delle prese e delle sorgenti è
+  in `F:\Backup\Il Relitto - voci e musica fuori da GitHub - 2026-11-29`. Documento 41, §5.
+- **I residui, al 29 novembre:**
+  1. Mandare a Leonardo il copione e il rapporto del 29 (in `Downloads`): da rifare `VI-010`, `VI-011`, `VI-012`
+     («non siamo s…», la parola spezzata «soli», senza dire «esse»); mancano nella serie `CO-010c` e `CO-010d`.
+  2. Una beta quando la chiede: porta le 78 prese nuove del 25, del 26 e del 29, le voci della nave in mezzo a
+     William e più alte. **Le beta 16 e 17 non le ha ancora giocate**: le sue note.
   3. L’avviso di GitHub su `glib` 0.18.5 (GHSA-wrw7-89jp-8q8g), studiato il 26 su sua richiesta: Windows non la
      include; su Linux arriva con Tauri, e la parte difettosa (`VariantStrIter`) non la chiama nessuna delle 355
      librerie né il nostro codice (controllo sui sorgenti). Oggi non si può aggiornare. La correzione è accolta in

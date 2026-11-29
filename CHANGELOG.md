@@ -14,9 +14,11 @@ documenti di `progettazione/`.
 - **William racconta tutto l’ingresso nel relitto e arriva nel corridoio principale**, con altre 30 battute: il risuonatore staccato, il coro delle gole, la gola di mezzo con la voce che legge un elenco, il grande corridoio e le tacche sulla parete.
 - **Quando in mezzo al suo racconto parlano le voci della nave o la tuta, parlano al posto giusto**: William si ferma, le lascia dire, e riprende.
 - **Le voci della nave si sentono un po’ di più**: restano lontane, nella cuffia, ma non si perdono più fra una frase di William e l’altra.
+- **William racconta il corridoio con la Grande Porta e la serra morente**, con altre 30 battute: la lastra dati, le tre chiavi, le piante, l’uomo seduto contro la colonna e la sua placca.
 
 ### Aggiunto
 
+- La consegna di Leonardo del 29 novembre 2026: `CO-011`…`CO-018` e `VI-001`…`VI-018` (30 prese nuove), più `CO-004` e `IN-083` rifatte (quelle di prima in `consegne/2026-11-29-sostituite/`). `VI-007` si divide in due parti intorno alla voce della tuta. Le prese nel gioco sono 216 su 616; `VI-010`, `VI-011` e `VI-012` sono da rifare (la parola spezzata «s—» detta «esse»; nel gioco restano quelle arrivate), quindi il rapporto ne conta 213. Mancano nella serie `CO-010c` e `CO-010d`. Il copione (403 prese da registrare, le tre da rifare con la spiegazione) e il rapporto sono rifatti (documento 41, §5).
 - La consegna di Leonardo del 26 novembre 2026: `IN-069`…`IN-084` e `CO-001a`…`CO-010b` (30 prese). Le prese nel gioco sono 186 su 616, con atto I e atto II completi; `CO-004` e `IN-083` sono da rifare (nel gioco restano quelle arrivate). Il copione per Leonardo (432 prese da registrare, le due da rifare con l’errore in evidenza) e il rapporto sono rifatti (documento 41, §5).
 - La consegna di Leonardo del 25 novembre 2026: `IN-047`…`IN-068` (18 prese), controllate con Whisper e preparate da `strumenti/audio/voce_william.py`. Le prese nel gioco sono 156 su 616; il copione per Leonardo (460 prese da registrare) e il rapporto sono rifatti (documento 41, §5).
 

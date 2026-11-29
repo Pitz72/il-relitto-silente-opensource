@@ -115,6 +115,23 @@ scheda Audio delle opzioni, **«Voce di William»: recitata o nessuna** (di base
 
 ## 5. Le prese, a oggi
 
+**Duecentosedici, dal 29 novembre 2026.** La consegna del 29 novembre (`TransferNow-202611290bdGUS2M.zip`, 32 file,
+48 kHz, 24 bit, mono; picchi fra −9 e −2,4 dBFS, nessun campione pieno, quello che lo strumento toglie ai capi sta
+sotto −55 dBFS): `CO-011`…`CO-018` (la lastra dati e la Grande Porta) e `VI-001`…`VI-018` (la serra morente), 30
+prese nuove, più `CO-004` e `IN-083` **rifatte e giuste** (quelle di prima in `consegne/2026-11-29-sostituite/`).
+`VI-007` si divide in due a 8,81 s, nei dieci secondi che Leonardo ha lasciato alla voce della tuta; `VI-013` comincia
+dopo dodici secondi di pausa, tolti con i capi: la tuta parla prima. Tutte le 32 scattano giocando dal ponte (i venti
+percorsi e quattro rami in più). Mancano nella serie `CO-010c` e `CO-010d`. Passate compilazione, prove in node,
+collaudi, tipografia.
+
+Whisper (`consegne/controllo-2026-11-29.json`, i dubbi riascoltati con tre modelli). Ascoltati dall’autore da una
+pagina con un tasto per ognuno (`consegne/Ascolto dubbi Whisper 2026-11-29/ascolta.html`): `CO-018` «di qui non passo»
+e `VI-006` «una faccia tesa sugli zigomi» **vanno bene**. La placca no: «NON SIAMO S—» detto «non siamo esse»
+(`VI-010`, `VI-011`, `VI-012`): «dovrebbe essere una parola spezzata, non leggere la lettera […] forse dovremo
+spiegarglielo meglio e dirgli quale è la parola da spezzare, gli verrebbe più naturale». **Da rifare**, con la parola
+(«soli») e come dirla nel copione e nel rapporto. Con le tre fuori dal conto sono 213 su 616, il 34,6 % (il 35,3 %
+delle parole); il copione ha 403 prese.
+
 **Centottantasei, dal 26 novembre 2026.** La consegna del 26 novembre (`TransferNow-202611260PCmLkHH.zip`, 30 file,
 48 kHz, 24 bit, mono; picchi fra −5,9 e −1,5 dBFS, nessun campione pieno, nessun silenzio lungo fuori dalle pause
 volute, nessuna rilettura; quello che lo strumento toglie ai capi sta sotto −55 dBFS): `IN-069`…`IN-084`, il
