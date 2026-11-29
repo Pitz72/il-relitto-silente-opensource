@@ -116,7 +116,7 @@ test("i segni dentro la prosa: protezione, schermo, matrice, intraducibile, stam
   assert.deepEqual(tipi("(MATRICE DI TRADUZIONE: 100% — DECODIFICA COMPLETATA) Per un momento"), [["matrice", "(MATRICE DI TRADUZIONE: 100% — DECODIFICA COMPLETATA)"]]);
   assert.deepEqual(tipi("questo (intraducibile: seme-dell'anima) perché"), [["intraducibile", "(intraducibile: seme-dell'anima)"]]);
   assert.deepEqual(tipi("la sigla TSC stampigliata, e «TSC-1972. Prima registrazione»"), [["stampo", "TSC"], ["stampo", "TSC-1972"]]);
-  assert.deepEqual(tipi("graffiato: QUI PRIMA. IL SEME. NON SIAMO S— e poi, più storta: OLI. Sotto, L.V."), [["graffio", "QUI PRIMA. IL SEME. NON SIAMO S—"], ["graffio", "OLI"]]);
+  assert.deepEqual(tipi("graffiato: QUI PRIMA. IL SEME. NON SIAMO S— e poi, più storta, il pezzo che mancava. Sotto, L.V."), [["graffio", "QUI PRIMA. IL SEME. NON SIAMO S—"]]);
 });
 
 test("i suggerimenti: il pulsante, e la parentesi attenuata", () => {

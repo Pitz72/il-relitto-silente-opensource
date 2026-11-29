@@ -1702,30 +1702,6 @@
    1.53
   ]
  },
- "VI-010": {
-  "sorgente": "c9233fca074d0114a3c276c14214e9233462105aa730b822b5eb1b1454eaed06",
-  "secondi": 25.62,
-  "tolti": [
-   0.94,
-   1.34
-  ]
- },
- "VI-011": {
-  "sorgente": "896c528fd1f1d1f495850ef65a4d649e7beb50f83be50196f6269a0132f7c29b",
-  "secondi": 12.72,
-  "tolti": [
-   1.14,
-   1.56
-  ]
- },
- "VI-012": {
-  "sorgente": "10e0f3e09f785c12910ac39ecc878731226a9e5e6d72023a1de991c2455dfd84",
-  "secondi": 13.6,
-  "tolti": [
-   1.16,
-   1.67
-  ]
- },
  "VI-013": {
   "sorgente": "7426075663adac948b7cdb2a2a890617c78cbec36c428c64a156ea488d8f7e83",
   "secondi": 3.96,

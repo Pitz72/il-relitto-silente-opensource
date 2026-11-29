@@ -76,7 +76,7 @@ registrare, 86 pagine, con le due da rifare spiegate a pagina 2 e segnate in ros
 `ERRORI` in `copione_pdf.py`); il rapporto è quello del 26 novembre. Sono questi da mandare a Leonardo.
 
 Il 29 novembre sono arrivate trenta prese nuove (`CO-011`…`CO-018`, `VI-001`…`VI-018`) e `CO-004` e `IN-083`
-rifatte, giuste (documento 41, §5): ora sono 216 su 616. Tre sono da rifare (`VI-010`, `VI-011`, `VI-012`: la
-parola spezzata «s—» detta «esse»): senza di loro 213, il 34,6 %. Il PDF ha le 403 ancora da registrare, con le tre
-in evidenza e come dirle (`DA_RIFARE` ed `ERRORI` in `copione_pdf.py`); il rapporto è quello del 29 novembre.
-Sono questi da mandare a Leonardo.
+rifatte, giuste (documento 41, §5): ora sono 216 su 616. Lo stesso giorno l’autore ha cambiato il testo della placca (`VI-010`, `VI-011`,
+`VI-012`): le tre prese di prima sono fuori dal gioco e da rifare, quindi sono 213, il 34,6 %. Il PDF ha le 403 ancora
+da registrare, con le tre in evidenza (`DA_RIFARE` ed `ERRORI` in `copione_pdf.py`); il rapporto è quello del 29
+novembre. Sono questi da mandare a Leonardo.

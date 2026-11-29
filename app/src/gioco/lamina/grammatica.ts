@@ -149,7 +149,6 @@ const SEGNI: { re: RegExp; tipo: TipoSegmento }[] = [
   { re: /\((?:Matrice di traduzione|MATRICE DI TRADUZIONE):[^)]*\)/g, tipo: "matrice" },
   { re: /‹[^›]*›/g, tipo: "etichetta" },
   { re: /QUI PRIMA\. IL SEME\. NON SIAMO S—/g, tipo: "graffio" },
-  { re: /(?<=: )OLI(?=\.)/g, tipo: "graffio" },
   { re: /TSC-1972|\bTSC\b|AURORA-7/g, tipo: "stampo" },
   // Il preavviso al 40% (aria.fav, RN-F1): «SOTTO 30, PROTEZIONE VITALE», la soglia sullo schermo.
   { re: /SOTTO 30,(?= PROTEZIONE VITALE)/g, tipo: "schermo" },

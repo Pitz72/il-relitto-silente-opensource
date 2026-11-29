@@ -132,6 +132,14 @@ spiegarglielo meglio e dirgli quale è la parola da spezzare, gli verrebbe più 
 («soli») e come dirla nel copione e nel rapporto. Con le tre fuori dal conto sono 213 su 616, il 34,6 % (il 35,3 %
 delle parole); il copione ha 403 prese.
 
+**Poi, lo stesso giorno, il testo è cambiato.** L’autore: «la frase non siamo s- non è una cosa che Will dice, ma è una
+cosa che legge… quindi sarebbe più naturale che lui dica» che sembra incompleta. Proposte le tre frasi prima e dopo,
+approvate: «Sì cambiale». Sullo schermo resta «NON SIAMO S—»; la frase che segue dice che l’ultima parola è rimasta
+alla esse (`VI-010`, `VI-011`) e, completata, «non siamo soli» al posto di «OLI», che detto da solo suona «olio»
+(`VI-012`). Nessuna sigla si è spostata. Le tre prese di prima dicono il testo di prima: **tolte dal gioco**
+(`consegne/2026-11-29-sostituite/`), 213 su 616. Nel copione il riquadro rosso ha «Il testo di prima», «Devi dire» e
+come dirlo: arrivato alla scritta, «non siamo…» e fermarsi, senza dire la lettera.
+
 **Centottantasei, dal 26 novembre 2026.** La consegna del 26 novembre (`TransferNow-202611260PCmLkHH.zip`, 30 file,
 48 kHz, 24 bit, mono; picchi fra −5,9 e −1,5 dBFS, nessun campione pieno, nessun silenzio lungo fuori dalle pause
 volute, nessuna rilettura; quello che lo strumento toglie ai capi sta sotto −55 dBFS): `IN-069`…`IN-084`, il

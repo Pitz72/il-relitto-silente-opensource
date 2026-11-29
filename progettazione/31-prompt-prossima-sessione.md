@@ -99,12 +99,12 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 ## Dove siamo (29 novembre 2026)
 
 - **Trenta prese nuove di Leonardo nel gioco** (29 novembre): `CO-011`…`CO-018` e `VI-001`…`VI-018`, più `CO-004` e
-  `IN-083` rifatte giuste; ora 216 su 616, 213 senza le tre da rifare (34,6 %). La cartella `DOPPIAGGIO LEO` non è
+  `IN-083` rifatte giuste; ora 213 su 616 (34,6 %) nel gioco: le tre della placca sono uscite perché lo stesso giorno l’autore ne ha cambiato il testo (`vita.fav`, con il suo sì). La cartella `DOPPIAGGIO LEO` non è
   più in `Downloads`: sta in `F:\Backup\Il Relitto - da Download\` (dal 27). La copia delle prese e delle sorgenti è
   in `F:\Backup\Il Relitto - voci e musica fuori da GitHub - 2026-11-29`. Documento 41, §5.
 - **I residui, al 29 novembre:**
   1. Mandare a Leonardo il copione e il rapporto del 29 (in `Downloads`): da rifare `VI-010`, `VI-011`, `VI-012`
-     («non siamo s…», la parola spezzata «soli», senza dire «esse»); mancano nella serie `CO-010c` e `CO-010d`.
+     (testo nuovo: alla scritta «non siamo…» e fermarsi; la esse la nomina la frase dopo); mancano nella serie `CO-010c` e `CO-010d`.
   2. Una beta quando la chiede: porta le 78 prese nuove del 25, del 26 e del 29, le voci della nave in mezzo a
      William e più alte. **Le beta 16 e 17 non le ha ancora giocate**: le sue note.
   3. L’avviso di GitHub su `glib` 0.18.5 (GHSA-wrw7-89jp-8q8g), studiato il 26 su sua richiesta: Windows non la

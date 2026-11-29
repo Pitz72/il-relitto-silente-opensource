@@ -68,7 +68,8 @@ def main():
                f"<b>{numero(100 * buone / tot)} %</b> del copione (contando le parole, il "
                f"{numero(100 * parole_buone / parole_tot)} %)"
                + (", senza contare quelle da rifare" if cp.DA_RIFARE else "")
-               + ". Tutte quelle che hai mandato sono già nel gioco, e il formato va benissimo."),
+               + (". Tutte quelle che hai mandato sono nel gioco, tranne quelle da rifare qui sotto, e il formato va "
+                  "benissimo." if cp.DA_RIFARE else ". Tutte quelle che hai mandato sono già nel gioco, e il formato va benissimo.")),
           cp.p("Il copione allegato ha soltanto quello che resta da registrare, con le stesse sigle di prima.")]
 
     if NOTE:
