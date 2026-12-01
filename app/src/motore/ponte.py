@@ -780,6 +780,11 @@ VOCI_LV = {
         '…Matthew. Se mi senti: ci ho provato. Con te, dico. Non so se è servito…',
     ),
 }
+# La stessa in tre file, tagliati nei due buchi: lì William dice «Un buco.» e «Un buco più lungo.» (documento 41, §5).
+# Un nome per ogni frase fra «» del testo; None: quella frase sta nel file di prima.
+PARTI_LV = {"LV-02-scatola-serra": ("LV-02a-scatola-serra", "LV-02b-scatola-serra", "LV-02c-scatola-serra", None)}
+assert all(len(PARTI_LV[n]) == len(VOCI_LV[n]) for n in PARTI_LV)
+PARTI = {**PARTI_YUSUF, **PARTI_LV}
 
 
 # La voce di servizio (documento 35, §11; doppiaggio/servizio/): la tuta e il gioco che parlano a chi gioca, «Kira»
@@ -1022,9 +1027,9 @@ def _voci_nave_dove(testo, servizio=True):
     while i < len(fr):
         for nome, att in _VOCI_NAVE_FRAMMENTI:
             if tuple(fr[i:i + len(att)]) == att:
-                if nome in PARTI_YUSUF:
-                    # una parte per frase, ognuna al suo posto nel testo
-                    trovate += [(dove[i + k][0], parte) for k, parte in enumerate(PARTI_YUSUF[nome])]
+                if nome in PARTI:
+                    # una parte per frase (la scatola nera: per tratto di nastro), ognuna al suo posto nel testo
+                    trovate += [(dove[i + k][0], parte) for k, parte in enumerate(PARTI[nome]) if parte]
                 else:
                     trovate.append((dove[i][0], nome))
                 i += len(att)
@@ -1401,7 +1406,7 @@ def rel_voci_nave():
                         testo = pezzo_v if aria is None else pezzo_v.replace("[aria]", str(aria))
                         trovate.update(_voci_nave([{"tipo": "testo", "testo": testo}]))
     # una battuta di Yusuf divisa c'è se ci sono tutte le sue parti
-    trovate |= {nome for nome, parti in PARTI_YUSUF.items() if set(parti) <= trovate}
+    trovate |= {nome for nome, parti in PARTI.items() if set(parti) - {None} <= trovate}
     return _json({nome: nome in trovate for nome in {**VOCI_NAVE, **VOCI_YUSUF, **VOCI_LV, **VOCI_SERVIZIO}})
 
 

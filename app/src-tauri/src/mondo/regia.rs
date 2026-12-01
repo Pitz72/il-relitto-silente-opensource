@@ -1603,7 +1603,7 @@ impl Mondo {
                 self.dopo(3.0, Azione::Tocco(1.0, 1.0));
             }
             // la scatola nera di L.V. con la sua voce: soltanto il cavo che si innesta; la voce, sul nastro, viene dopo
-            "scatola_nera" if self.voci_turno.contains(&Pezzo::Lv02) && self.voci_radio.disponibili(&[Pezzo::Lv02]) => {
+            "scatola_nera" if self.voci_turno.contains(&Pezzo::Lv02a) && self.voci_radio.disponibili(&[Pezzo::Lv02a]) => {
                 let c = colpi::scatto(&mut self.caso, sr);
                 self.suona(c, Bus::Casco, -24.0, 0.2, 0.0);
             }

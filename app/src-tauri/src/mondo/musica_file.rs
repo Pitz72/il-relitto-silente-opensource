@@ -112,7 +112,9 @@ pub enum Pezzo {
     Yu08a,
     Yu08b,
     /// L.V. nella scatola nera della serra (documento 35, V4): «Elio» di Google, sul nastro vecchio dell’intro
-    Lv02,
+    Lv02a,
+    Lv02b,
+    Lv02c,
     /// le voci della nave (documento 35): le echi, le registrazioni dello scanner, l’ultima voce.
     /// Una battuta per file, già lavorata (`strumenti/audio/voci_nave.py`): l’aggancio, il
     /// traduttore, i vuoti stanno nel file; il motore la mette in fila e la passa dalla cuffia
@@ -386,7 +388,11 @@ pub const VOCI_YU: [(Pezzo, &str); 16] = [
 ];
 
 /// La scatola nera di L.V. nella serra: il nome senza «.mp3» è quello che manda il ponte (`VOCI_LV`).
-pub const VOCI_LV: [(Pezzo, &str); 1] = [(Pezzo::Lv02, "LV-02-scatola-serra.mp3")];
+pub const VOCI_LV: [(Pezzo, &str); 3] = [
+    (Pezzo::Lv02a, "LV-02a-scatola-serra.mp3"),
+    (Pezzo::Lv02b, "LV-02b-scatola-serra.mp3"),
+    (Pezzo::Lv02c, "LV-02c-scatola-serra.mp3"),
+];
 
 /// Le parti della voce di servizio e i loro file, nell’ordine del manifest (doppiaggio/servizio/): il nome senza
 /// «.mp3» è quello che manda il ponte (`VOCI_SERVIZIO`).
@@ -540,7 +546,7 @@ pub const VOCI_SV: [(Pezzo, &str); 146] = [
 ];
 
 impl Pezzo {
-    pub const TUTTI: [Pezzo; 240] = [
+    pub const TUTTI: [Pezzo; 242] = [
         Pezzo::M1a,
         Pezzo::M1b,
         Pezzo::S2,
@@ -632,7 +638,9 @@ impl Pezzo {
         Pezzo::Yu07b,
         Pezzo::Yu08a,
         Pezzo::Yu08b,
-        Pezzo::Lv02,
+        Pezzo::Lv02a,
+        Pezzo::Lv02b,
+        Pezzo::Lv02c,
         Pezzo::Sv01,
         Pezzo::Sv02,
         Pezzo::Sv03,
@@ -801,12 +809,17 @@ impl Pezzo {
         VOCI_SV.iter().any(|(p, _)| *p == self)
     }
 
-    /// Quanto suona sopra o sotto le altre voci del suo lettore, in dB. La scatola nera di L.V. (valore
-    /// efficace a −27, +9 del lettore di Yusuf, −10) sta a circa −28 dBFS, come la sua voce nell’intro: alzato Yusuf
-    /// di 3 dB il 17 novembre 2026, lei resta dov’era.
+    /// Quanto suona sopra o sotto le altre voci del suo lettore, in dB. La scatola nera di L.V. sta con le parole a
+    /// circa −20 dBFS nel loro insieme, poco sotto William e Yusuf.
     pub fn livello_proprio(self) -> f32 {
         match self {
-            Pezzo::Lv02 => -10.0,
+            // tre parti dalla stessa registrazione: a −2 si aggiunge lo scarto delle parole di ognuna dall’intero
+            // (`strumenti/intro/voce_lv.py --serra` lo stampa), così il nastro che si rovina resta com’era. Era −10:
+            // con William fra una parte e l’altra «la voce di LV è bassa rispetto a William, troppo» (l’autore, 1°
+            // dicembre 2026), e sale di 8 dB
+            Pezzo::Lv02a => -7.89,
+            Pezzo::Lv02b => -1.44,
+            Pezzo::Lv02c => -7.66,
             _ => 0.0,
         }
     }
@@ -816,16 +829,17 @@ impl Pezzo {
         VOCI_YU.iter().any(|(p, _)| *p == self)
     }
 
-    /// Una parte di una battuta di Yusuf che continua la frase di prima (b, c): dopo la parte di prima entra subito,
+    /// Una parte di una battuta di Yusuf che continua la frase di prima (b, c), o una parte della scatola nera (anche la
+    /// prima: dopo William non deve aspettare la pausa lunga): dopo la parte di prima entra subito,
     /// perché il silenzio fra le due frasi ce l’hanno già i file; dopo il racconto di William, con la sua pausa.
     pub fn segue(self) -> bool {
-        matches!(self, Pezzo::Yu01b | Pezzo::Yu02b | Pezzo::Yu03b | Pezzo::Yu04b | Pezzo::Yu05b | Pezzo::Yu05c | Pezzo::Yu07b | Pezzo::Yu08b)
+        matches!(self, Pezzo::Yu01b | Pezzo::Yu02b | Pezzo::Yu03b | Pezzo::Yu04b | Pezzo::Yu05b | Pezzo::Yu05c | Pezzo::Yu07b | Pezzo::Yu08b | Pezzo::Lv02a | Pezzo::Lv02b | Pezzo::Lv02c)
     }
 
     /// Una voce che ha già nel file la sua radio o il suo nastro (Yusuf, la scatola nera di L.V.): esce
     /// asciutta, non nella cuffia.
     pub fn asciutta(self) -> bool {
-        self.yusuf() || self == Pezzo::Lv02
+        self.yusuf() || VOCI_LV.iter().any(|(p, _)| *p == self)
     }
 
     /// La battuta delle voci della nave, di Yusuf, di L.V. o della voce di servizio dal nome che le dà il ponte

@@ -115,6 +115,28 @@ scheda Audio delle opzioni, **«Voce di William»: recitata o nessuna** (di base
 
 ## 5. Le prese, a oggi
 
+**Duecentoquarantasei, dal 1° dicembre 2026.** La consegna del 30 novembre (`TransferNow-20261130iWxP6J6V.zip`, 33
+file, 48 kHz, 24 bit, mono; picchi fra −7,8 e −0,9 dBFS, nessun campione pieno): `VI-021`…`VI-052` (la placca, la
+scatola nera, la teca e il seme, l’arca), `CO-010c` e `CO-010d` rimaste indietro, e `VI-010`…`VI-012` **rifatte col
+testo nuovo, giuste** («non siamo…», e la esse nella frase dopo). 246 su 616, il 39,9 % (il 41,1 % delle parole);
+niente da rifare; il copione ha 370 prese. Leonardo chiedeva se in `VI-025` dire «soli» invece di «oli»: l’aveva
+già registrata come è scritta («o, elle, i»), ed è approvata.
+
+**La scatola nera** (`VI-032`). William dice «Un buco.», «Un buco più lungo.» e la chiusa in mezzo alla voce di L.V.:
+la registrazione di L.V. si divide nei suoi due buchi, come le battute di Yusuf («Sì, dividila»). `voce_lv.py --serra`
+lavora il nastro intero e poi taglia (`LV-02a`, `b`, `c`; in fila sono la registrazione di prima, controllato per
+correlazione); ogni parte ha il suo `livello_proprio`, perché il lettore porta ogni file al livello delle sue parole
+e il nastro che si rovina deve restare com’era. Il ponte manda le parti (`PARTI_LV`), il motore cede a William
+(`dopo_voci` 1, 2, 3). `VI-032` ha tre tagli (19,24, 26,75, 39,76 s), `VI-049` due (7,68, 14,87), intorno alla tuta.
+Ascoltata dall’autore: ordine giusto, «la voce di LV è bassa rispetto a William, troppo», e «nel primo attacco di LV
+c’è troppa pausa». Rifatta: +8 dB (le parole fra −20 e −14 dBFS, William a −13,5), 0,9 s di fruscio tolti in testa e
+la prima parte che entra dopo la pausa corta (da 3,3 a 1,6 s): «Va bene».
+
+Giocando scattano tutte tranne due, e sono i `.fav`: `VI-044` («prendi il seme» davanti alla teca chiusa: la regola
+non scatta, era già segnata) e `VI-036` («esamina la teca» dopo aver preso il seme risponde ancora «sopra, il seme
+fluttua libero»: la condizione «il seme è nella serra morente» resta vera con il seme in mano). Da studiare prima di
+proporle. Ascolti: `consegne/Ascolto prese 2026-12-01/` («teca», «Della teca», «distinguo»: detti giusti).
+
 **Duecentosedici, dal 29 novembre 2026.** La consegna del 29 novembre (`TransferNow-202611290bdGUS2M.zip`, 32 file,
 48 kHz, 24 bit, mono; picchi fra −9 e −2,4 dBFS, nessun campione pieno, quello che lo strumento toglie ai capi sta
 sotto −55 dBFS): `CO-011`…`CO-018` (la lastra dati e la Grande Porta) e `VI-001`…`VI-018` (la serra morente), 30

@@ -19,7 +19,7 @@
 #   app/src/intro/voce.ts                     il suo inviluppo, 40 valori al secondo, per il nastro
 #                                             della scatola nera che si vede in A e per la spia in F
 # e per la serra (la scatola nera di L.V. nell'atto III, vita.fav; 7 novembre 2026, documento 35, §10):
-#   audio/musica-ia/LV/LV-02-scatola-serra.mp3   i quattro pezzi che il testo cita, con i suoi due buchi («Un
+#   audio/musica-ia/LV/LV-02a, b, c-scatola-serra.mp3   i quattro pezzi che il testo cita, con i suoi due buchi («Un
 #                                                buco.», «Un buco più lungo.»: il nastro tace, resta poco fruscio,
 #                                                uno scatto ai due capi) e, in fondo, «Poi la voce dice ancora
 #                                                qualcosa, troppo piano»: 16 dB sotto, più cupa.
@@ -49,6 +49,7 @@ SR = 44100
 # nastro, quindi la cucitura non si sente.
 PRESA_A = "lv-gemini-elio-serra-2026-11-07"
 PRESA_B = "lv-gemini-elio-serra-pezzo2-2026-11-07"
+TESTA_SERRA = 0.9   # i secondi di solo nastro tolti prima della prima parola
 SERRA = [
     (PRESA_A, 0.00, 14.60, 0.0),    # «…acqua finita ieri. […] e me lo scordo…»
     ("buco", 1.6),                  # «Un buco.»
@@ -176,6 +177,15 @@ def intro(sorgente, nome_copia):
     print(f"inviluppo: {blocchi} valori; sorgente {os.path.relpath(copia, RADICE)}, sha256 {impronta}")
 
 
+def parole_db(x):
+    """Il livello delle parole come lo misura il lettore del gioco: la mediana dei pezzi di 50 ms entro 30 dB dal più
+    forte (musica_file.rs, livello_del_parlato)."""
+    n = int(0.05 * SR)
+    e = np.array([10 * np.log10(np.mean(x[i:i + n] ** 2) + 1e-20) for i in range(0, len(x) - n + 1, n)])
+    p = np.sort(e[e > e.max() - 30])
+    return float(p[len(p) // 2])
+
+
 def serra():
     prese, pezzi, buchi, t = {}, [], [], 0.0
     for voce in SERRA:
@@ -199,7 +209,22 @@ def serra():
         pezzi.append(x)
         t += len(x) / SR
     y = nastro(np.concatenate(pezzi), buchi)
-    scrivi_mp3(y, os.path.join(LV, "LV-02-scatola-serra.mp3"))
+    # In tre file, tagliati a metà dei due buchi: lì William dice «Un buco.» e «Un buco più lungo.» (VI-032, documento
+    # 41, §5; l'autore, 1° dicembre 2026: «Sì, dividila»). Il nastro si lavora intero, come prima, e poi si taglia: le
+    # parti in fila sono la registrazione di prima. Il lettore del gioco porta ogni file al livello delle sue parole:
+    # lo scarto di ogni parte dall'intero va in `livello_proprio` (musica_file.rs), così il nastro che si rovina resta
+    # com'era.
+    # in testa alla prima, il fruscio del nastro che parte si accorcia (l’autore, 1° dicembre 2026: «nel primo attacco
+    # di LV c’è troppa pausa»)
+    confini = [int(TESTA_SERRA * SR)] + [int((a + b) / 2 * SR) for a, b in buchi] + [len(y)]
+    intero = parole_db(y)
+    for lettera, da, a in zip("abc", confini, confini[1:]):
+        parte = y[da:a].copy()
+        k = int(0.005 * SR)
+        parte[:k] *= np.linspace(0, 1, k)
+        parte[-k:] *= np.linspace(1, 0, k)
+        scrivi_mp3(parte, os.path.join(LV, f"LV-02{lettera}-scatola-serra.mp3"))
+        print(f"parte {lettera}: {da / SR:.2f}–{a / SR:.2f} s, le parole {parole_db(parte) - intero:+.2f} dB sull'intero")
     for nome in prese:
         f = os.path.join(SORGENTI, nome + ".wav")
         print(f"sorgente {os.path.relpath(f, RADICE)}, sha256 {hashlib.sha256(open(f, 'rb').read()).hexdigest()}")

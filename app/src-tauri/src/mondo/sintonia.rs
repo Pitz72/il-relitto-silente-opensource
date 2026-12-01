@@ -950,10 +950,10 @@ mod prove {
     fn la_scatola_nera_della_serra_non_e_il_secondo_strato_e_parla_dal_nastro() {
         // le piante hanno già risuonato: la risonanza della scatola nera non deve far parlare lo xeno-botanico
         let (mut m, tx) = mondo_in("serra morente", r#""piante""#);
-        m.voci_radio.con_biblioteca(biblioteca(&[(Pezzo::Lv02, 6.0)]));
+        m.voci_radio.con_biblioteca(biblioteca(&[(Pezzo::Lv02a, 6.0)]));
         m.voci_nave.con_biblioteca(biblioteca(&[(Pezzo::Nv05b, 6.0)]));
         tx.send(turno(&format!(
-            r#"{{"stati": {}, "eventi": [{{"evento": "scatola_nera"}}, {{"evento": "risonanza", "valore": 3}}, {{"evento": "voci", "battute": ["LV-02-scatola-serra"]}}]}}"#,
+            r#"{{"stati": {}, "eventi": [{{"evento": "scatola_nera"}}, {{"evento": "risonanza", "valore": 3}}, {{"evento": "voci", "battute": ["LV-02a-scatola-serra"]}}]}}"#,
             stati("serra morente", r#""piante""#, "")
         )))
         .unwrap();

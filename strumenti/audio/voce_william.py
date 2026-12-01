@@ -67,6 +67,8 @@ TESTA, CODA = 0.06, 0.12
 #   IN-079  «…di tenere il campo» 8,26 | 9,36 «e un'altra…»;  «…non la ascolta.» 13,44 | 15,66 «Poi le voci…»
 #   IN-084  «…su un visore.» 36,12 | 39,20 «La voce va avanti…»
 #   VI-007  «…emette un tono lento.» | «Un uomo, su una nave…» (verificato sulle due parti)
+#   VI-032  nelle tre pause lunghe, dove parla la scatola nera di L.V. (verificato sulle quattro parti)
+#   VI-049  nelle due pause lunghe, dove parla la tuta (verificato sulle tre parti)
 # Una presa con un'altra voce in mezzo e senza tagli suona intera, come prima (`SM-048`, con Yusuf: approvata così
 # dall'autore il 17 novembre 2026).
 TAGLI = {
@@ -75,6 +77,8 @@ TAGLI = {
     "IN-079": [9.50, 14.84],
     "IN-084": [37.96],
     "VI-007": [8.81],
+    "VI-032": [19.24, 26.75, 39.76],
+    "VI-049": [7.68, 14.87],
 }
 # le voci degli altri che nel testo stanno fra due pezzi di William (gli spazi e le etichette non sono voci)
 NON_VOCI = ("spazio", "etichetta")

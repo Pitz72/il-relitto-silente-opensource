@@ -280,7 +280,7 @@ Whisper sente tutto, ma «al medico **ha** detto»: la voce mangiava la «o». U
 con la virgola («al medico, ho detto»), due letture: la prima dice «ho» (0,99). «Matthew» lo pronuncia all’inglese
 (Whisper in inglese lo sente così).
 
-**Il montaggio** (`strumenti/intro/voce_lv.py --serra`, `audio/musica-ia/LV/LV-02-scatola-serra.mp3`, 1:25): i
+**Il montaggio** (`strumenti/intro/voce_lv.py --serra`, `audio/musica-ia/LV/LV-02a`, `b`, `c` dal 1° dicembre 2026, documento 41, §5; prima un file solo, 1:25): i
 quattro pezzi che il testo cita, tagliati nei silenzi veri, respiri compresi; il secondo dalla seconda presa. Fra il
 primo e il secondo «Un buco.» (1,6 s), fra il secondo e il terzo «Un buco più lungo.» (3,2 s): il nastro tace, il
 fruscio scende di 12 dB, uno scatto ai due capi; fra il terzo e il quarto la pausa della presa. In fondo, «Poi la

@@ -80,3 +80,7 @@ rifatte, giuste (documento 41, §5): ora sono 216 su 616. Lo stesso giorno l’a
 `VI-012`): le tre prese di prima sono fuori dal gioco e da rifare, quindi sono 213, il 34,6 %. Il PDF ha le 403 ancora
 da registrare, con le tre in evidenza (`DA_RIFARE` ed `ERRORI` in `copione_pdf.py`); il rapporto è quello del 29
 novembre. Sono questi da mandare a Leonardo.
+
+Il 1° dicembre sono entrate 33 prese (consegna del 30 novembre; documento 41, §5), la placca rifatta compresa: ora sono
+246 su 616, il 39,9 %, e non c’è niente da rifare. Il PDF ha le 370 ancora da registrare; il rapporto è quello del 1°
+dicembre. Sono questi da mandare a Leonardo.

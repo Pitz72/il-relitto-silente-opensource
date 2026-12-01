@@ -1738,6 +1738,22 @@
 ]
 },
 {
+"id": "CO-010c",
+"file": "CO-010c",
+"tipo": "risposta",
+"parti": [
+"non so chi abbia fatto le prime tre né quanto tempo fa"
+]
+},
+{
+"id": "CO-010d",
+"file": "CO-010d",
+"tipo": "risposta",
+"parti": [
+"ho voluto rispondergli lo stesso nell unico modo possibile anch io sono passato di qui"
+]
+},
+{
 "id": "CO-011",
 "file": "CO-011",
 "tipo": "descrizione",
@@ -1919,6 +1935,30 @@
 ]
 },
 {
+"id": "VI-010",
+"file": "VI-010",
+"tipo": "descrizione",
+"parti": [
+"in stampatello graffiato con la punta del carotatore qui prima il seme non siamo s la frase non è finita dell ultima parola c è soltanto la esse che si perde in un graffio che parte e non torna sotto due lettere le sole arrivate in fondo l v i primi solchi sono profondi decisi gli ultimi appena accennati di quando la mano non teneva più"
+]
+},
+{
+"id": "VI-011",
+"file": "VI-011",
+"tipo": "descrizione",
+"parti": [
+"qui prima il seme non siamo s la frase è ancora a metà la esse si perde in un graffio sotto l v e accanto storte le mie due lettere"
+]
+},
+{
+"id": "VI-012",
+"file": "VI-012",
+"tipo": "descrizione",
+"parti": [
+"qui prima il seme non siamo s e poi con un altra mano più storta il pezzo che mancava la frase adesso arriva in fondo non siamo soli sotto l v"
+]
+},
+{
 "id": "VI-013",
 "file": "VI-013",
 "tipo": "risposta",
@@ -1983,6 +2023,14 @@
 ]
 },
 {
+"id": "VI-021",
+"file": "VI-021",
+"tipo": "risposta",
+"parti": [
+"regolo la taglierina al minimo e mi chino accanto a lui accanto alle sue due lettere incido le mie w ed e piano perché dentro il guanto la mano mi trema non mi chiedo perché lo faccio ho paura che chiedendomelo la mano si fermi"
+]
+},
+{
 "id": "VI-022",
 "file": "CO-008",
 "tipo": "risposta",
@@ -1999,11 +2047,255 @@
 ]
 },
 {
+"id": "VI-024",
+"file": "VI-024",
+"tipo": "risposta",
+"parti": [
+"non so come finisce o credo di saperlo e non mi basta"
+]
+},
+{
+"id": "VI-025",
+"file": "VI-025",
+"tipo": "risposta",
+"parti": [
+"mi chino la parola si ferma all inizio di una lettera in un graffio rimasto a metà come il segno dello scriba sulla lastra con la taglierina al minimo lo proseguo o l i non siamo soli la mia grafia è storta accanto alla sua ma la frase adesso arriva in fondo"
+]
+},
+{
+"id": "VI-026",
+"file": "VI-026",
+"tipo": "descrizione",
+"parti": [
+"la scatola nera della sua tuta agganciata alla cintura la spia è spenta da un secolo e mezzo ha una presa di servizio standard la stessa della mia tuta che di corrente ne ha"
+]
+},
+{
+"id": "VI-027",
+"file": "VI-027",
+"tipo": "descrizione",
+"parti": [
+"la scatola nera della sua tuta la spia è di nuovo spenta quello che aveva da dire l ha detto"
+]
+},
+{
+"id": "VI-028",
+"file": "VI-028",
+"tipo": "descrizione",
+"parti": [
+"una punta da carotatore di quelle che servono a staccare campioni di roccia stretta ancora nella destra le dita attorno al manico le ha chiuse il freddo e non le ha più riaperte"
+]
+},
+{
+"id": "VI-029",
+"file": "VI-029",
+"tipo": "risposta",
+"parti": [
+"il freddo gli ha chiuso le dita e non sarei io ad aprirgliele"
+]
+},
+{
+"id": "VI-030",
+"file": "VI-030",
+"tipo": "risposta",
+"parti": [
+"la spia è di nuovo spenta quello che aveva da dire l ha detto"
+]
+},
+{
+"id": "VI-031",
+"file": "VI-031",
+"tipo": "risposta",
+"parti": [
+"la tuta non cede corrente a nessuno"
+]
+},
+{
+"id": "VI-032",
+"file": "VI-032",
+"tipo": "risposta",
+"parti": [
+"stacco il cavo di servizio dal fianco della mia tuta e lo innesto nella presa della sua la cifra sul visore scende di colpo la spia della scatola dopo un secolo e mezzo si accende verde nella cuffia rovinata una voce d uomo",
+"un buco",
+"un buco più lungo",
+"poi la voce dice ancora qualcosa troppo piano e la registrazione finisce"
+],
+"file_parti": [
+"VI-032-p1",
+"VI-032-p2",
+"VI-032-p3",
+"VI-032-p4"
+]
+},
+{
+"id": "VI-033",
+"file": "VI-030",
+"tipo": "risposta",
+"parti": [
+"la spia è di nuovo spenta quello che aveva da dire l ha detto"
+]
+},
+{
+"id": "VI-034",
+"file": "VI-034",
+"tipo": "descrizione",
+"parti": [
+"una teca di contenimento alta un metro sigillata dentro sospeso in un campo di stasi un seme pulsa di una luce verde gentile l unica cosa viva qui alla base un pannello con tre simboli botanici e un incavo rettangolare vuoto la chiave che ci andava qualcuno l ha tenuta da un altra parte"
+]
+},
+{
+"id": "VI-035",
+"file": "VI-035",
+"tipo": "descrizione",
+"parti": [
+"della teca resta una polvere fine sparsa sul piedistallo sopra il seme fluttua libero"
+]
+},
+{
+"id": "VI-036",
+"file": "VI-036",
+"tipo": "descrizione",
+"parti": [
+"della teca restano il piedistallo e un velo di pulviscolo spento"
+]
+},
+{
+"id": "VI-037",
+"file": "VI-037",
+"tipo": "risposta",
+"parti": [
+"campo di stasi attivo alimentazione autonoma quasi esaurita il seme dentro è vivo l incavo alla base è una serratura forma rettangolare tre simboli botanici chiave non presente"
+]
+},
+{
+"id": "VI-038",
+"file": "VI-038",
+"tipo": "risposta",
+"parti": [
+"niente maniglie solo l incavo alla base rettangolare dove va la sua chiave"
+]
+},
+{
+"id": "VI-039",
+"file": "VI-039",
+"tipo": "risposta",
+"parti": [
+"il campo di stasi respinge il getto della taglierina come acqua su una piastra rovente per aprirla serve la sua chiave"
+]
+},
+{
+"id": "VI-040",
+"file": "VI-040",
+"tipo": "risposta",
+"parti": [
+"il campo di stasi non si rompe per aprirla serve la sua chiave"
+]
+},
+{
+"id": "VI-041",
+"file": "VI-041",
+"tipo": "risposta",
+"parti": [
+"inserisco la tavoletta nell incavo si adatta i simboli si accendono uno dopo l altro con un clic armonioso e le pareti della teca si coprono di crepe e si sbriciolano in una polvere fine che si posa sul piedistallo il seme resta a fluttuare libero davanti a me la vibrazione cessa di colpo e la serra diventa silenziosa del tutto"
+]
+},
+{
+"id": "VI-042",
+"file": "VI-042",
+"tipo": "descrizione",
+"parti": [
+"caldo quasi febbrile e pulsa di luce verde"
+]
+},
+{
+"id": "VI-043",
+"file": "VI-043",
+"tipo": "descrizione",
+"parti": [
+"piccolo scuro della grandezza di un pugno chiuso non pulsa non brilla pesa più di quanto dovrebbe"
+]
+},
+{
+"id": "VI-044",
+"file": "VI-044",
+"tipo": "risposta",
+"parti": [
+"è dentro la teca sospeso nel suo campo di stasi"
+]
+},
+{
+"id": "VI-045",
+"file": "VI-045",
+"tipo": "risposta",
+"parti": [
+"chiudo le dita attorno al seme è caldo quasi febbrile e una vibrazione costante mi risale il braccio a mezzo metro da qui un uomo l ha guardato pulsare fino all ultimo senza poterlo toccare adesso ce l ho in mano io"
+]
+},
+{
+"id": "VI-046",
+"file": "VI-046",
+"tipo": "descrizione",
+"parti": [
+"una sala lunga e gelida e il gelo arriva fino al casco il respiro mi si condensa sul vetro file di capsule di stasi scure come vetro affumicato si perdono oltre la portata del faro centinaia forse migliaia una brina sottile copre tutto e non prende impronte a est oltre i funghi secchi si torna nella serra"
+]
+},
+{
+"id": "VI-047",
+"file": "VI-047",
+"tipo": "descrizione",
+"parti": [
+"capsule di stasi criogenica vetro scuro coperto di brina troppe per contarle attraverso il vetro opaco non distinguo cosa contengano e su nessuna c è un segno un nome niente che dica chi c è dentro lo scanner sì"
+]
+},
+{
+"id": "VI-048",
+"file": "VI-048",
+"tipo": "descrizione",
+"parti": [
+"capsule di stasi vetro scuro sotto la brina su quella più vicina il mio segno"
+]
+},
+{
+"id": "VI-049",
+"file": "VI-049",
+"tipo": "risposta",
+"parti": [
+"punto lo scanner sulla capsula più vicina un bip lento",
+"provo con un altra e un altra ancora",
+"non era una stiva era un arca lo scanner scrive",
+"deceduto",
+"su ogni capsula che inquadro finché lo abbasso"
+],
+"file_parti": [
+"VI-049-p1",
+"VI-049-p2",
+"VI-049-p3",
+"VI-049-p3",
+"VI-049-p3"
+]
+},
+{
 "id": "VI-050",
 "file": "CO-008",
 "tipo": "risposta",
 "parti": [
 "mi servirebbe qualcosa con cui incidere"
+]
+},
+{
+"id": "VI-051",
+"file": "VI-051",
+"tipo": "risposta",
+"parti": [
+"il mio segno è già lì sul vetro della capsula più vicina"
+]
+},
+{
+"id": "VI-052",
+"file": "VI-052",
+"tipo": "risposta",
+"parti": [
+"mi inginocchio davanti alla capsula più vicina e con la taglierina al minimo incido un segno sul vetro scuro un tratto corto dice soltanto che qualcuno è passato e si è fermato davanti a loro morti nel sonno"
 ]
 },
 {
@@ -2333,19 +2625,7 @@
 "c è soltanto la figura luminosa e quello che ha da dirmi"
 ],
 [
-"caldo quasi febbrile e pulsa di luce verde"
-],
-[
 "camera sopra la luce gialla su"
-],
-[
-"campo di stasi attivo alimentazione autonoma quasi esaurita il seme dentro è vivo l incavo alla base è una serratura forma rettangolare tre simboli botanici chiave non presente"
-],
-[
-"capsule di stasi criogenica vetro scuro coperto di brina troppe per contarle attraverso il vetro opaco non distinguo cosa contengano e su nessuna c è un segno un nome niente che dica chi c è dentro lo scanner sì"
-],
-[
-"capsule di stasi vetro scuro sotto la brina su quella più vicina il mio segno"
 ],
 [
 "ce l ho già"
@@ -2358,9 +2638,6 @@
 ],
 [
 "chiudo gli occhi quando li riapro appena la figura si sta raccogliendo i bordi rientrano la luce si stringe in un punto e il punto scende piano sul sostegno al centro della stanza lì adesso c è il seme che avevo dato alla porta la luce ci entra dentro e si spegne"
-],
-[
-"chiudo le dita attorno al seme è caldo quasi febbrile e una vibrazione costante mi risale il braccio a mezzo metro da qui un uomo l ha guardato pulsare fino all ultimo senza poterlo toccare adesso ce l ho in mano io"
 ],
 [
 "cinque punte luminose retrattili disposte a raggiera sul pannello della porta tutte uguali l unica cosa che può cambiare è quante ne premo"
@@ -2406,12 +2683,6 @@
 ],
 [
 "davanti a me una dopo l altra le venature delle pareti si accendono una luce fredda azzurra senza calore che corre giù per la gola e mi aspetta aveva tenuto le luci accese il navarca perché qualcuno trovasse la strada in fondo a ovest il fruscio del groviglio"
-],
-[
-"della teca resta una polvere fine sparsa sul piedistallo sopra il seme fluttua libero"
-],
-[
-"della teca restano il piedistallo e un velo di pulviscolo spento"
 ],
 [
 "devo premere un numero preciso di punte e non so quale da qualche parte sulla nave ci sarà un indizio"
@@ -2478,9 +2749,6 @@
 "ho rifatto la strada di un altro dalla giuntura alla serra e anche il mezzo metro che a lui è mancato"
 ],
 [
-"ho voluto rispondergli lo stesso nell unico modo possibile anch io sono passato di qui"
-],
-[
 "i dati della lastra li ho già estratti"
 ],
 [
@@ -2507,12 +2775,6 @@
 ],
 [
 "il buio beve anche la luce del faro che qui arriva a pochi passi le pareti si avvicinano verso il centro come una strozzatura e lasciano lo spazio appena per passare"
-],
-[
-"il campo di stasi non si rompe per aprirla serve la sua chiave"
-],
-[
-"il campo di stasi respinge il getto della taglierina come acqua su una piastra rovente per aprirla serve la sua chiave"
 ],
 [
 "il campo regge a tratti una luce azzurrina corre lungo le file di teche e dove passa il groviglio si piega e resta giù come erba sotto una mano fra le teche aperte si vede la strada per il passaggio a ovest su la gola di mezzo a est il nodo di fibre"
@@ -2545,9 +2807,6 @@
 "il faro scorre per metri su un pavimento vuoto poi la sala gli si riempie davanti tutta in una volta file di teche alte il doppio di me a perdita di luce molte sono state forzate da dentro piano in tempi che non so contare e da lì sono usciti filamenti pallidi spessi come una fune che corrono sul pavimento e salgono nel buio dove si posa il cono del faro i più vicini si muovono verso di me lungo le pareti le teche sono ancora chiuse bianche di brina su si torna nella gola di mezzo a ovest oltre il groviglio si intravede un passaggio a est un nodo di fibre chiude una strozzatura"
 ],
 [
-"il freddo gli ha chiuso le dita e non sarei io ad aprirgliele"
-],
-[
 "il fregio si apre del tutto",
 "vedemmo i tre soli sanguinare e non maledicemmo il cielo piantammo dove non avremmo raccolto salimmo sapendo di non arrivare non fu una fuga fu una semina",
 "e al margine corre un ultima riga più piccola incisa forse da una mano sola dopo tutte le altre",
@@ -2567,9 +2826,6 @@
 ],
 [
 "il groviglio mi si stringe davanti verso la luce così non passo"
-],
-[
-"il mio segno è già lì sul vetro della capsula più vicina"
 ],
 [
 "il multiscanner registra confronta e non trova niente da segnalare"
@@ -2680,9 +2936,6 @@
 "in mezzo alla sala il bengala brucia rosso e tutto il groviglio è lì ammassato intorno al suo calore come intorno a un sole che finalmente è arrivato il passaggio a ovest è libero finché dura su la gola di mezzo a est il nodo di fibre"
 ],
 [
-"in stampatello graffiato con la punta del carotatore qui prima il seme non siamo s la frase non è finita dell ultima parola c è soltanto la esse che si perde in un graffio che parte e non torna sotto due lettere le sole arrivate in fondo l v i primi solchi sono profondi decisi gli ultimi appena accennati di quando la mano non teneva più"
-],
-[
 "in testa al cristallo l ultima voce dell archivista",
 "dietro qualcosa che la matrice non sa aprire"
 ],
@@ -2698,9 +2951,6 @@
 ],
 [
 "inserisco il cristallo pulsante nel vano del generatore con un rombo che sale i macchinari si svegliano l elettricità corre fra le bobine i monitor si accendono su flussi stabili diretti al ponte e all archivio"
-],
-[
-"inserisco la tavoletta nell incavo si adatta i simboli si accendono uno dopo l altro con un clic armonioso e le pareti della teca si coprono di crepe e si sbriciolano in una polvere fine che si posa sul piedistallo il seme resta a fluttuare libero davanti a me la vibrazione cessa di colpo e la serra diventa silenziosa del tutto"
 ],
 [
 "intorno nel buio il groviglio si avvicina piano al poco calore che mi resta"
@@ -2828,15 +3078,6 @@
 "la sala delle teche sveglia il campo è caduto del tutto il groviglio si muove dappertutto a frustate molli e cieche e cerca il caldo lungo le pareti le teche chiuse bianche di brina su in fondo alla sala l imbocco della gola di mezzo a ovest il vivaio a est la gola da cui sono arrivato"
 ],
 [
-"la scatola nera della sua tuta agganciata alla cintura la spia è spenta da un secolo e mezzo ha una presa di servizio standard la stessa della mia tuta che di corrente ne ha"
-],
-[
-"la scatola nera della sua tuta la spia è di nuovo spenta quello che aveva da dire l ha detto"
-],
-[
-"la spia è di nuovo spenta quello che aveva da dire l ha detto"
-],
-[
 "la stele l ho già letta"
 ],
 [
@@ -2847,9 +3088,6 @@
 ],
 [
 "la terza fascia la luce ambrata sale quasi fino in cima e la cifra scende ancora"
-],
-[
-"la tuta non cede corrente a nessuno"
 ],
 [
 "la tuta riapre i canali secondari e mi restituisce il faro"
@@ -2966,16 +3204,10 @@
 "mi calo nell apertura accanto al sostegno e la gola mi prende"
 ],
 [
-"mi chino la parola si ferma all inizio di una lettera in un graffio rimasto a metà come il segno dello scriba sulla lastra con la taglierina al minimo lo proseguo o l i non siamo soli la mia grafia è storta accanto alla sua ma la frase adesso arriva in fondo"
-],
-[
 "mi fermo lascio che la voce vada avanti e la cifra dell aria scende con lei dice i nomi uno per uno e io li ascolto anche se non ne capisco nessuno poi l elenco finisce e la voce dopo una pausa ne dice uno in più più piano degli altri il traduttore scrive la sua riga di sempre nome proprio intraducibile ma io lo so di chi è è il suo"
 ],
 [
 "mi guardo le mani sono vuote lo scanner non ha registrazioni il radar non ha tracce il visore ha la cifra dell aria che ho consumato e nessuna spiegazione"
-],
-[
-"mi inginocchio davanti alla capsula più vicina e con la taglierina al minimo incido un segno sul vetro scuro un tratto corto dice soltanto che qualcuno è passato e si è fermato davanti a loro morti nel sonno"
 ],
 [
 "mi serve il sintonizzatore di frequenza"
@@ -3022,9 +3254,6 @@
 "nella voce non c è rimprovero"
 ],
 [
-"niente maniglie solo l incavo alla base rettangolare dove va la sua chiave"
-],
-[
 "no disturbare una posa così serena durata così a lungo ha qualcosa di sbagliato lascio il suo riposo com è"
 ],
 [
@@ -3058,12 +3287,6 @@
 "non rispondo il fiato mi serve per arrivarci"
 ],
 [
-"non so chi abbia fatto le prime tre né quanto tempo fa"
-],
-[
-"non so come finisce o credo di saperlo e non mi basta"
-],
-[
 "non vedo nessuna stele l altare è ancora chiuso"
 ],
 [
@@ -3083,9 +3306,6 @@
 ],
 [
 "per un momento leggo i loro glifi senza più accorgermi che sono glifi"
-],
-[
-"piccolo scuro della grandezza di un pugno chiuso non pulsa non brilla pesa più di quanto dovrebbe"
 ],
 [
 "poi lo sento un brusio che viene da giù dalla stiva dove ho lasciato il risuonatore la nave non c è più ma le sue voci sì tutte insieme chiamo yusuf non mi chiede da dove arriva la roba in due giorni ha un compratore su ganimede uno che paga e non fa domande a qualcuno laggiù avevo detto che ero venuto per vendere almeno quello era vero quando chiudo il margine sul quadrante è verde per la prima volta in un anno la notte in stiva il risuonatore continua a dire nomi il seme è rimasto su una nave che non c è più"
@@ -3118,13 +3338,6 @@
 "provo a leggere i glifi accanto a ogni scena la matrice restituisce soltanto forme linee che si rincorrono spirali un ritmo le immagini parlano tre soli semi di luce navi in partenza ma le parole restano chiuse mi serve altro materiale"
 ],
 [
-"punto lo scanner sulla capsula più vicina un bip lento",
-"provo con un altra e un altra ancora",
-"non era una stiva era un arca lo scanner scrive",
-"deceduto",
-"su ogni capsula che inquadro finché lo abbasso"
-],
-[
 "qualche annotazione si lascia leggere a tratti numeri di cicli distanze e una parola sola ripetuta con insistenza vicino al punto d arrivo il mio sole non riesco ancora a renderla ma è scritta più grande delle altre come se contasse più di tutto"
 ],
 [
@@ -3144,12 +3357,6 @@
 "qui non mi tiene niente"
 ],
 [
-"qui prima il seme non siamo s e poi con un altra mano più storta il pezzo che mancava la frase adesso arriva in fondo non siamo soli sotto l v"
-],
-[
-"qui prima il seme non siamo s la frase è ancora a metà la esse si perde in un graffio sotto l v e accanto storte le mie due lettere"
-],
-[
 "quote di attecchimento percentuali una per ogni seme decine di righe quasi tutte vicine allo zero"
 ],
 [
@@ -3162,9 +3369,6 @@
 "atlante delle acque perdute",
 "canti per chi resta",
 "soltanto i titoli ma sono così tanti e così diversi che qui dentro dev esserci tutto quello che ricordavano"
-],
-[
-"regolo la taglierina al minimo e mi chino accanto a lui accanto alle sue due lettere incido le mie w ed e piano perché dentro il guanto la mano mi trema non mi chiedo perché lo faccio ho paura che chiedendomelo la mano si fermi"
 ],
 [
 "regolo la taglierina al minimo l ultima volta e la porto alla parete accanto alla spalla incido una lettera piano poi la seconda il nome intero a chi lo direi"
@@ -3247,12 +3451,6 @@
 ],
 [
 "sotto questa voce c è un secondo strato ma resta fuori fuoco qualcosa qui non è ancora compiuto"
-],
-[
-"stacco il cavo di servizio dal fianco della mia tuta e lo innesto nella presa della sua la cifra sul visore scende di colpo la spia della scatola dopo un secolo e mezzo si accende verde nella cuffia rovinata una voce d uomo",
-"un buco",
-"un buco più lungo",
-"poi la voce dice ancora qualcosa troppo piano e la registrazione finisce"
 ],
 [
 "stacco il cavo di servizio dal fianco della tuta e lo innesto nella presa del generatore un ronzio la cifra sul visore che risale la nave mi dà un po della sua corrente e io la trasformo in aria"
@@ -3390,9 +3588,6 @@
 "una proiezione di uno di loro ma più vecchio del navarca con paramenti da cerimonia e un espressione di calma profonda tace e lascia a me la prima parola"
 ],
 [
-"una punta da carotatore di quelle che servono a staccare campioni di roccia stretta ancora nella destra le dita attorno al manico le ha chiuse il freddo e non le ha più riaperte"
-],
-[
 "una rete fine sotto la superficie accesa di una luce fredda che va avanti a me"
 ],
 [
@@ -3407,9 +3602,6 @@
 ],
 [
 "una sala circolare il soffitto così alto che il faro non lo trova una luce bianca e fredda sale dai disegni geometrici del pavimento le pareti sono coperte di bassorilievi da terra fino al buio creature alte e sottili sotto un cielo a tre soli semi di luce piantati su un mondo fertile navi immense in partenza al centro un blocco cilindrico di pietra nera a sud si torna al corridoio a ovest si apre un altro passaggio"
-],
-[
-"una sala lunga e gelida e il gelo arriva fino al casco il respiro mi si condensa sul vetro file di capsule di stasi scure come vetro affumicato si perdono oltre la portata del faro centinaia forse migliaia una brina sottile copre tutto e non prende impronte a est oltre i funghi secchi si torna nella serra"
 ],
 [
 "una sala vasta e tonda al buio e muta il soffitto è una cupola di cristallo nero al centro una struttura a forma di stella galleggia immobile spenta intorno postazioni di controllo silenziose dietro la più grande nella parete il profilo sottile di una porta tonda a est si torna al corridoio"
@@ -3433,9 +3625,6 @@
 "una tavoletta rettangolare di pietra scura con tre simboli botanici e una sequenza di linee gli stessi tre simboli sono sotto la teca della serra"
 ],
 [
-"una teca di contenimento alta un metro sigillata dentro sospeso in un campo di stasi un seme pulsa di una luce verde gentile l unica cosa viva qui alla base un pannello con tre simboli botanici e un incavo rettangolare vuoto la chiave che ci andava qualcuno l ha tenuta da un altra parte"
-],
-[
 "uno strumento portatile dal disegno elegante intatto un rigeneratore di tessuti a risonanza la punta è di cristallo"
 ],
 [
@@ -3446,9 +3635,6 @@
 ],
 [
 "è chiuso dentro il terminale"
-],
-[
-"è dentro la teca sospeso nel suo campo di stasi"
 ],
 [
 "è già aperto"

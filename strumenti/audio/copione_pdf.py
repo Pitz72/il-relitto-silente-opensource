@@ -39,24 +39,15 @@ DATA = f"{_OGGI.day} {MESI[_OGGI.month - 1]} {_OGGI.year}"
 FATTE = set(json.load(open(os.path.join(RADICE, "audio", "musica-ia", "WI", "prese.json"), encoding="utf-8")))
 # Le prese consegnate da rifare: restano nel gioco finché non arriva quella nuova, e tornano nel copione con la nota.
 # IN-013 (l'autore, 20 novembre 2026: «se deve essere dalla, deve essere dalla») è arrivata rifatta il 21 novembre.
-# CO-004 e IN-083 (26 novembre) sono arrivate rifatte il 29. VI-010, VI-011 e VI-012: «non siamo esse» non andava
-# bene, e il 29 novembre l'autore ha cambiato il testo: «è una cosa che legge […] sarebbe più naturale che lui dica»
-# che la frase è incompleta. Le prese di prima dicono il testo di prima: sono fuori dal gioco.
-_TESTO_NUOVO = ("il testo è cambiato. Arrivato a «NON SIAMO S—» di’ «non siamo…» e fermati, senza dire la lettera: poi "
-                "continua con la frase nuova.")
-DA_RIFARE = {"VI-010": _TESTO_NUOVO, "VI-011": _TESTO_NUOVO, "VI-012": _TESTO_NUOVO}
+# CO-004 e IN-083 (26 novembre) sono arrivate rifatte il 29; VI-010, VI-011 e VI-012 (la placca, testo cambiato dall'autore
+# il 29 novembre) il 30. Da rifare, adesso, niente.
+DA_RIFARE = {}
 # Dove sta l'errore, perché si veda a colpo d'occhio (l'autore, 26 novembre 2026: «evidenziagli dove ha sbagliato, nel
 # nuovo copione. Che gli sia chiaro»). Per ogni presa da rifare: quello che si sente e quello che va detto, con la
 # parola in questione fra [ ]. «giusto» è un tratto del testo della presa, parola per parola: lì si evidenzia. «come»,
 # se c'è, spiega nel riquadro come dirlo.
-_COME = _TESTO_NUOVO[0].upper() + _TESTO_NUOVO[1:]
-ERRORI = {sigla: {"titolo": "IL TESTO DI PRIMA", "detto": prima, "giusto": nuovo, "come": _COME} for sigla, prima, nuovo in (
-    ("VI-010", "NON SIAMO S— [e lì la lettera si perde] in un graffio",
-     "NON SIAMO S— [La frase non è finita: dell’ultima parola c’è soltanto la esse, che si perde] in un graffio"),
-    ("VI-011", "NON SIAMO S— [e la lettera che si perde] in un graffio",
-     "NON SIAMO S— [La frase è ancora a metà: la esse si perde] in un graffio"),
-    ("VI-012", "più storta: [OLI]. La frase adesso arriva in fondo",
-     "più storta, [il pezzo che mancava]. La frase adesso arriva in fondo: [non siamo soli]")) }
+# Per una presa da rifare si può dare anche «titolo» (al posto di «HAI DETTO»), «nota» e «come» (come dirla).
+ERRORI = {}
 FATTE -= set(DA_RIFARE)
 
 FONT = r"C:\Windows\Fonts"
