@@ -2299,6 +2299,94 @@
 ]
 },
 {
+"id": "VI-053",
+"file": "VI-053",
+"tipo": "descrizione",
+"parti": [
+"uno strumento portatile dal disegno elegante intatto un rigeneratore di tessuti a risonanza la punta è di cristallo"
+]
+},
+{
+"id": "VI-054",
+"file": "VI-054",
+"tipo": "descrizione",
+"parti": [
+"un piccolo cristallo scuro freddo e inerte un supporto di memoria addormentato gli serve uno stimolo per svegliarsi"
+]
+},
+{
+"id": "VI-055",
+"file": "VI-055",
+"tipo": "descrizione",
+"parti": [
+"il cristallo è trasparente adesso e dentro una trama di filamenti luminosi si accende e si spegne sempre con lo stesso ritmo è tiepido e ha l aria di un pezzo da montare in qualche macchina"
+]
+},
+{
+"id": "VI-056",
+"file": "VI-056",
+"tipo": "risposta",
+"parti": [
+"accendo il dispositivo medico la punta di cristallo emette un ronzio appena udibile e una luce ambrata la avvicino al cristallo opaco appena si toccano la superficie lattiginosa diventa trasparente e dentro una trama di filamenti luminosi comincia a pulsare adesso è tiepido e vibra sembra fatto per essere inserito in qualcosa"
+]
+},
+{
+"id": "VI-057",
+"file": "VI-057",
+"tipo": "descrizione",
+"parti": [
+"il faro scorre per metri su un pavimento vuoto poi la sala gli si riempie davanti tutta in una volta file di teche alte il doppio di me a perdita di luce molte sono state forzate da dentro piano in tempi che non so contare e da lì sono usciti filamenti pallidi spessi come una fune che corrono sul pavimento e salgono nel buio dove si posa il cono del faro i più vicini si muovono verso di me lungo le pareti le teche sono ancora chiuse bianche di brina su si torna nella gola di mezzo a ovest oltre il groviglio si intravede un passaggio a est un nodo di fibre chiude una strozzatura"
+]
+},
+{
+"id": "VI-058",
+"file": "VI-058",
+"tipo": "descrizione",
+"parti": [
+"in mezzo alla sala il bengala brucia rosso e tutto il groviglio è lì ammassato intorno al suo calore come intorno a un sole che finalmente è arrivato il passaggio a ovest è libero finché dura su la gola di mezzo a est il nodo di fibre"
+]
+},
+{
+"id": "VI-059",
+"file": "VI-059",
+"tipo": "descrizione",
+"parti": [
+"il campo regge a tratti una luce azzurrina corre lungo le file di teche e dove passa il groviglio si piega e resta giù come erba sotto una mano fra le teche aperte si vede la strada per il passaggio a ovest su la gola di mezzo a est il nodo di fibre"
+]
+},
+{
+"id": "VI-060",
+"file": "VI-060",
+"tipo": "descrizione",
+"parti": [
+"con il faro al minimo ho un alone e poco altro alle mie spalle a ovest il tepore del vivaio davanti fra me e la gola di mezzo le teche aperte e il groviglio che cerca lungo le pareti sento più che vedere il freddo delle teche chiuse su in fondo alla sala l imbocco della gola a est il nodo di fibre"
+]
+},
+{
+"id": "VI-061",
+"file": "VI-061",
+"tipo": "descrizione",
+"parti": [
+"dalla parte del vivaio la sala si vede al contrario il groviglio sul pavimento le teche aperte a perdita di luce e in fondo oltre tutto questo l imbocco della gola di mezzo dove si posa il cono del faro i filamenti più vicini si muovono verso di me lungo le pareti le teche chiuse bianche di brina a ovest il vivaio su in fondo la gola a est il nodo di fibre"
+]
+},
+{
+"id": "VI-062",
+"file": "VI-062",
+"tipo": "descrizione",
+"parti": [
+"con il faro al minimo ho un alone e poco altro le teche aperte sono sagome il groviglio che prima mi veniva incontro si è fermato a mezz aria e cerca lungo le pareti sento più che vedere il freddo delle teche chiuse su la gola di mezzo a ovest da qualche parte oltre il groviglio il passaggio a est il nodo di fibre"
+]
+},
+{
+"id": "VI-063",
+"file": "VI-063",
+"tipo": "descrizione",
+"parti": [
+"teche alte il doppio di me il vetro spinto in fuori da dentro una semina riuscita troppo bene e poi lasciata sola"
+]
+},
+{
 "id": "VI-088",
 "file": "SM-070",
 "tipo": "risposta",
@@ -2562,9 +2650,6 @@
 "piano"
 ],
 [
-"accendo il dispositivo medico la punta di cristallo emette un ronzio appena udibile e una luce ambrata la avvicino al cristallo opaco appena si toccano la superficie lattiginosa diventa trasparente e dentro una trama di filamenti luminosi comincia a pulsare adesso è tiepido e vibra sembra fatto per essere inserito in qualcosa"
-],
-[
 "accendo il sintonizzatore non aggancia parole aggancia quello che c è sotto la sua voce il canto del primo momento basso che non si era mai fermato"
 ],
 [
@@ -2652,12 +2737,6 @@
 "con il faro al massimo lungo le pareti il groviglio mi viene dietro"
 ],
 [
-"con il faro al minimo ho un alone e poco altro alle mie spalle a ovest il tepore del vivaio davanti fra me e la gola di mezzo le teche aperte e il groviglio che cerca lungo le pareti sento più che vedere il freddo delle teche chiuse su in fondo alla sala l imbocco della gola a est il nodo di fibre"
-],
-[
-"con il faro al minimo ho un alone e poco altro le teche aperte sono sagome il groviglio che prima mi veniva incontro si è fermato a mezz aria e cerca lungo le pareti sento più che vedere il freddo delle teche chiuse su la gola di mezzo a ovest da qualche parte oltre il groviglio il passaggio a est il nodo di fibre"
-],
-[
 "costeggiare cosa qui non serve"
 ],
 [
@@ -2671,9 +2750,6 @@
 ],
 [
 "dalla nicchia il brusio sale uguale a sempre"
-],
-[
-"dalla parte del vivaio la sala si vede al contrario il groviglio sul pavimento le teche aperte a perdita di luce e in fondo oltre tutto questo l imbocco della gola di mezzo dove si posa il cono del faro i filamenti più vicini si muovono verso di me lungo le pareti le teche chiuse bianche di brina a ovest il vivaio su in fondo la gola a est il nodo di fibre"
 ],
 [
 "dalla sala delle teche arriva un ultimo bagliore rosso poi più niente il bengala si è spento"
@@ -2777,9 +2853,6 @@
 "il buio beve anche la luce del faro che qui arriva a pochi passi le pareti si avvicinano verso il centro come una strozzatura e lasciano lo spazio appena per passare"
 ],
 [
-"il campo regge a tratti una luce azzurrina corre lungo le file di teche e dove passa il groviglio si piega e resta giù come erba sotto una mano fra le teche aperte si vede la strada per il passaggio a ovest su la gola di mezzo a est il nodo di fibre"
-],
-[
 "il cilindro l ho già letto"
 ],
 [
@@ -2798,13 +2871,7 @@
 "il cristallo è freddo e opaco il generatore non lo accetta gli serve un cristallo sveglio"
 ],
 [
-"il cristallo è trasparente adesso e dentro una trama di filamenti luminosi si accende e si spegne sempre con lo stesso ritmo è tiepido e ha l aria di un pezzo da montare in qualche macchina"
-],
-[
 "il faro al massimo li chiama tutti"
-],
-[
-"il faro scorre per metri su un pavimento vuoto poi la sala gli si riempie davanti tutta in una volta file di teche alte il doppio di me a perdita di luce molte sono state forzate da dentro piano in tempi che non so contare e da lì sono usciti filamenti pallidi spessi come una fune che corrono sul pavimento e salgono nel buio dove si posa il cono del faro i più vicini si muovono verso di me lungo le pareti le teche sono ancora chiuse bianche di brina su si torna nella gola di mezzo a ovest oltre il groviglio si intravede un passaggio a est un nodo di fibre chiude una strozzatura"
 ],
 [
 "il fregio si apre del tutto",
@@ -2931,9 +2998,6 @@
 ],
 [
 "in fondo a ovest sento un fruscio che conosco il groviglio"
-],
-[
-"in mezzo alla sala il bengala brucia rosso e tutto il groviglio è lì ammassato intorno al suo calore come intorno a un sole che finalmente è arrivato il passaggio a ovest è libero finché dura su la gola di mezzo a est il nodo di fibre"
 ],
 [
 "in testa al cristallo l ultima voce dell archivista",
@@ -3486,9 +3550,6 @@
 "oltre quella porta se c è un ritorno sarà lungo"
 ],
 [
-"teche alte il doppio di me il vetro spinto in fuori da dentro una semina riuscita troppo bene e poi lasciata sola"
-],
-[
 "teche il groviglio sveglio le pareti fredde su"
 ],
 [
@@ -3535,9 +3596,6 @@
 ],
 [
 "un piccolo cilindro di metallo freddo e liscio un registratore personale lo scanner saprebbe leggerlo"
-],
-[
-"un piccolo cristallo scuro freddo e inerte un supporto di memoria addormentato gli serve uno stimolo per svegliarsi"
 ],
 [
 "un piccolo strumento di metallo leggero a forma di conchiglia con tre fori se lo scuoto suona"
@@ -3623,9 +3681,6 @@
 ],
 [
 "una tavoletta rettangolare di pietra scura con tre simboli botanici e una sequenza di linee gli stessi tre simboli sono sotto la teca della serra"
-],
-[
-"uno strumento portatile dal disegno elegante intatto un rigeneratore di tessuti a risonanza la punta è di cristallo"
 ],
 [
 "vestibolo la nicchia est"
