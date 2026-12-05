@@ -2,7 +2,7 @@
 
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
-Aggiornato il 5 dicembre 2026: lo storyboard delle scene dei finali (documento 43), in attesa delle sue tre risposte; niente costruito.
+Aggiornato il 5 dicembre 2026: lo storyboard delle scene dei finali (documento 43) con le sue risposte e l’anteprima della luce; due domande aperte.
 Prima, il 2 dicembre 2026: undici prese nuove di Leonardo (VI-053…063, la serra e il vivaio) verificate, ascoltate dall'autore nei tre punti dubbi («gli audio sono corretti»), integrate; 257 prese su 616 (41,7 %), 359 da registrare, niente da rifare. Copione e rapporto del 2 dicembre in Download; copia di sicurezza in F:\Backup. Nessuna beta.
 Aggiornato l’ultima volta il 26 novembre 2026, a notte: trenta prese di Leonardo, le voci della nave alzate, l’avviso di GitHub studiato; chiusura su sua richiesta («quando le prove sono finite per ora allinea e salva tutto e poi nelle prossime sessioni ci occuperemo di eventuali problemi residui. Per ora, da me è tutto»). Tutto su GitHub, prove verdi, niente di rilasciato. Alla prossima: i **problemi residui** (in «Dove siamo», la prima voce).
 Prima, il 25 novembre 2026, in mattinata (con Opus 5.5: Fable l’ha lasciato lui, per la quota): le sue cinque risposte fatte, il nuovo logo di Runtime Multimedia, la cartella del gioco vecchio fuori dal ramo principale, e **la beta 17 pubblicata** su suo ordine (in «Dove siamo», le prime voci). Alla prossima: le sue note sulle beta 16 e 17, poi quello che sceglie dal resoconto che gli ho dato (la sessione dei brani e dei suoni, le quattro frasi della storia, la revisione estetica…).
@@ -103,8 +103,10 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 - **Le scene dei finali** (5 dicembre): l’autore ha chiesto sequenze cinematografiche per i sei finali, da 45 secondi
   a un minuto e mezzo. Scelta la strada dell’intro: la scena disegnata dal vivo, Blender solo per i soggetti che dal
   vivo non rendono (il guanto con il seme, il cassetto, la teca), **nessuna immagine generata**. Storyboard scritto:
-  **documento 43**, con tre domande per lui (§9: pagina prima e scena dopo; i guanti; «Due lettere» senza riga del
-  registro). Niente costruito. Prossimo passo, con il suo sì: **«Vivi» per intero e il suo filmato**, poi gli altri
+  **documento 43**; sue risposte lo stesso giorno: voce fuori campo di William sopra la scena, i guanti, «Due
+  lettere» che chiude sulle due lettere incise, la nave verso il Sole (mai verso la Via Lattea). Anteprima della luce
+  fatta (`strumenti/finali/mano.py`, `consegne/Anteprima finali 2026-12-05/`). Due domande aperte (§9: la misura
+  del seme nel testo, VI-043; il seme appoggiato o sospeso). Prossimo passo, con il suo sì: **«Vivi» per intero e il suo filmato**, poi gli altri
   cinque uno alla volta.
 - **Trentatré prese di Leonardo nel gioco** (1° dicembre): la serra, la teca, l’arca, le due tacche rimaste indietro e
   la placca rifatta; ora **246 su 616 (39,9 %)**, niente da rifare. La scatola nera di L.V. è divisa nei suoi buchi,
