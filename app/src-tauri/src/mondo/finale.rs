@@ -1,0 +1,745 @@
+//! Il suono della scena di un finale (43-le-scene-dei-finali.md, §1, §2 e §5): la voce fuori campo di William,
+//! frase per frase; la musica della chiusura, che entra con la parte del finale e sta sotto la voce, ferma; e i
+//! pochi suoni della nave, nelle inquadrature da dentro (il portello, i fermi del casco e il colpo d'aria, la
+//! ventilazione, il tic del radar, i relè dei comandi, la mezza spinta). Fuori dalla nave non c'è suono.
+//!
+//! Come per l'intro (`intro.rs`), la pagina manda **i momenti** della scena (quelli di `datiPerIlSuono` in
+//! `app/src/finali/regia.ts`: seguono le frasi di quella partita, varianti comprese) e il motore ne ricava una
+//! partitura e la suona con il suo orologio. Il mondo del gioco, intanto, tace: lo ferma chi riceve il comando
+//! (`Comando::Finale` in mod.rs), e quello che la regia aveva messo in programma al finale non arriva più.
+//!
+//! Tre uscite: i **suoni** della nave (il cursore degli effetti), la **musica** (un file: il cursore della
+//! musica, al livello dei file) e la **voce** (il cursore del parlato, al livello di William nel gioco e sotto
+//! il suo tetto).
+//!
+//! I suoni sono quelli che il gioco ha già, approvati dall'autore: nessuno nuovo. Il guanto che si apre e la penna
+//! sulla pagina non hanno suono (dove un suono non è sicuro, meglio il silenzio: 43, §7), e il re del reattore
+//! si sente solo dove il testo lo dice nel nero, prima che entri la musica: sotto una musica una nota tenuta si
+//! sentirebbe come un'altra musica (l'autore sull'intro, 16 novembre 2026).
+//!
+//! La musica non si abbassa e non si alza a ogni frase (l'autore, 2 novembre 2026: «fa troppo radio»): entra sotto
+//! la voce, sale una volta sola quando William ha finito e la nave se ne va, e torna sotto per la riga del
+//! registro. Il brano dura 64,8 secondi e la parte del finale più di due minuti: ricomincia da capo, con la copia
+//! di prima che esce mentre la nuova entra (come il tema nell'intro), e l'ultima volta parte quando serve perché
+//! la sua coda vera cada sulla fine della scena.
+//!
+//! Se chi guarda salta alla riga del registro, la pagina rimanda i momenti con `da`: la voce tace subito, la
+//! musica che suonava continua (e se non era ancora entrata, entra lì), e il resto riparte da quel secondo.
+
+use std::path::PathBuf;
+
+use serde::{Deserialize, Serialize};
+
+use super::colpi::{self, Bus, Colpo, Corpo};
+use super::dsp::{db, Caso, Scorrevole};
+use super::fondi::Ventilazione;
+use super::musica_file::{Biblioteca, Dopo, Lettore, Pezzo, Richiesta, VOCI_FP};
+use super::re::Re;
+
+/// Una frase della voce: la sua sigla (`FP-<sigla>.mp3`) e il secondo della scena in cui comincia.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct VoceDetta {
+    pub sigla: String,
+    pub t: f32,
+}
+
+/// Un tratto in cui si sente l'aria della nave: da quando a quando, in quanto entra e in quanto se ne va.
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+pub struct Aria {
+    pub da: f32,
+    pub a: f32,
+    pub entra: f32,
+    pub esce: f32,
+}
+
+/// Quello che la pagina manda quando la scena comincia (o quando salta avanti): `datiPerIlSuono` in regia.ts.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DatiFinale {
+    /// la durata della scena
+    pub durata: f32,
+    /// le frasi di William con il loro file (nessuna: la voce non si sente, e la pagina le scrive)
+    #[serde(default)]
+    pub voci: Vec<VoceDetta>,
+    /// il portello interno che si chiude, nel nero
+    #[serde(default)]
+    pub portello: Option<f32>,
+    /// i fermi del casco
+    #[serde(default)]
+    pub fermi: Vec<f32>,
+    /// «Mi strappo il casco»: il colpo d'aria
+    #[serde(default)]
+    pub casco: Option<f32>,
+    /// dove si sente l'aria della nave: nella stiva fino al sonno, in plancia dal risveglio
+    #[serde(default)]
+    pub aria: Vec<Aria>,
+    /// il reattore tiene il suo re (solo nelle partite in cui il testo lo dice): da quando a quando
+    #[serde(default)]
+    pub re: Option<[f32; 2]>,
+    /// i tic del radar, uno a giro
+    #[serde(default)]
+    pub tic: Vec<f32>,
+    /// entra la musica della chiusura
+    #[serde(default)]
+    pub musica: Option<f32>,
+    /// la musica sale, quando la voce ha finito e la nave se ne va: da quando a quando
+    #[serde(default)]
+    pub sale: Option<[f32; 2]>,
+    /// i relè dei comandi
+    #[serde(default)]
+    pub rele: Vec<f32>,
+    /// la mezza spinta di prua
+    #[serde(default)]
+    pub spinta: Option<f32>,
+    /// da che secondo si comincia (0 dall'inizio; dopo un salto, la riga del registro)
+    #[serde(default)]
+    pub da: f32,
+}
+
+/// Una cosa che la partitura fa a un dato secondo.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Cue {
+    /// una frase di William
+    Voce(Pezzo),
+    /// la musica entra, in tanti secondi
+    Musica(f32),
+    /// la musica ricomincia da capo: la copia che suonava esce mentre la nuova entra, in tanti secondi
+    MusicaDaCapo(f32),
+    /// dopo un salto: la musica deve suonare; se suona già resta com'è, se no entra adesso
+    MusicaRipresa,
+    /// il livello della musica sopra quello che ha sotto la voce: (dB, secondi)
+    Livello(f32, f32),
+    /// la musica esce, in tanti secondi
+    MusicaEsce(f32),
+    /// l'aria della nave, la ventilazione: (livello dB, secondi); −120 la toglie
+    Vent(f32, f32),
+    /// il re del reattore: (livello dB, armonici 0–1, secondi)
+    Re(f32, f32, f32),
+    /// un tic: (chiarezza, livello dB, posto)
+    Tic(f32, f32, f32),
+    /// un relè: (livello dB, posto)
+    Rele(f32, f32),
+    /// il portello interno: il colpo del metallo, e il sibilo corto della guarnizione
+    Portello,
+    /// un fermo del casco: (posto)
+    Fermo(f32),
+    /// il casco strappato prima che la pressione sia pareggiata: il colpo d'aria del gioco
+    ColpoDAria,
+    /// la mezza spinta, sentita da dentro: un colpo sordo nella struttura
+    Spinta,
+    /// la fine della scena: tutto verso il silenzio, e poi smette di calcolare
+    Fine(f32),
+}
+
+const SPENTO: f32 = -120.0;
+const MAX_COLPI: usize = 24;
+/// La voce sopra il livello a cui il lettore porta le parole di ogni frase (−27 dBFS): niente, qui; il livello di
+/// William nel gioco (+9 dB, e il suo tetto) lo mette il mixer, che per lui ha già tutto (`LIV_WILLIAM`).
+const LIV_VOCE: f32 = 0.0;
+/// La musica sotto la voce: il lettore porta il file a −27 dBFS di valore efficace; quattro decibel sotto, tredici
+/// sotto le parole di William (come il tema sotto il registro di bordo nell'intro).
+const LIV_MUSICA_SOTTO: f32 = -4.0;
+/// Quanto sale quando la voce ha finito e la nave se ne va, in dB, e in quanto sale e in quanto torna sotto.
+const SALE: f32 = 5.0;
+const SALE_IN: f32 = 4.5;
+const SCENDE_IN: f32 = 3.0;
+/// Il brano di «Vivi» (`C1`, «Homecoming Drone B»): quanto dura; quanto, dal suo inizio, resta pieno (poi cala da
+/// solo: misurato, da 55 s in poi); da che secondo ricomincia quando torna da capo (i primi quattro sono il suo
+/// attacco, quasi muto); in quanto si incrociano due copie.
+const BRANO_DURA: f32 = 64.76;
+const BRANO_PIENO: f32 = 55.0;
+const DA_CAPO_DA: f32 = 4.0;
+const INCROCIO: f32 = 8.0;
+/// Quanto prima della fine della scena finisce il file dell'ultima copia: nel nero.
+const CODA: f32 = 1.0;
+/// Sotto questo tempo fra l'entrata e l'ultima copia non vale la pena di ricominciare: la copia che c'è basta.
+const MIN_PER_RICOMINCIARE: f32 = 20.0;
+/// L'aria della nave e il re, in dB (0 dB di ogni strato vale circa −30 dBFS di valore efficace, come nell'intro).
+const LIV_VENT_STIVA: f32 = -18.0;
+const LIV_VENT_PLANCIA: f32 = -21.0;
+const LIV_RE: f32 = -16.0;
+const NORM_RE: f32 = 1.58;
+
+/// La partitura della scena: (secondo, cue), in ordine. Pura: si prova senza il motore.
+pub fn partitura(d: &DatiFinale) -> Vec<(f32, Cue)> {
+    let mut c: Vec<(f32, Cue)> = Vec::new();
+    let mut p = |t: f32, q: Cue| c.push((t.max(0.0), q));
+
+    // ---- la voce: una frase per file, ognuna al suo secondo
+    for v in &d.voci {
+        if let Some(pezzo) = Pezzo::del_finale(&v.sigla) {
+            p(v.t, Cue::Voce(pezzo));
+        }
+    }
+
+    // ---- il nero: il portello, i fermi del casco, il colpo d'aria
+    if let Some(t) = d.portello {
+        p(t, Cue::Portello);
+    }
+    for (i, t) in d.fermi.iter().enumerate() {
+        p(*t, Cue::Fermo(if i % 2 == 0 { -0.25 } else { 0.25 }));
+    }
+    if let Some(t) = d.casco {
+        p(t, Cue::ColpoDAria);
+    }
+    // ---- l'aria della nave: la prima è quella della stiva (più vicina), le altre la ventilazione della plancia
+    for (i, a) in d.aria.iter().enumerate() {
+        p(a.da, Cue::Vent(if i == 0 && d.casco.is_some() { LIV_VENT_STIVA } else { LIV_VENT_PLANCIA }, a.entra));
+        p(a.a, Cue::Vent(SPENTO, a.esce));
+    }
+    // ---- il re del reattore, dove il testo lo dice
+    if let Some([a, b]) = d.re {
+        p(a, Cue::Re(LIV_RE, 0.35, 3.5));
+        p(b, Cue::Re(SPENTO, 0.0, 2.5));
+    }
+    // ---- la plancia: il radar, i comandi
+    for t in &d.tic {
+        p(*t, Cue::Tic(2000.0, -22.0, 0.25));
+    }
+    for (i, t) in d.rele.iter().enumerate() {
+        p(*t, Cue::Rele(-18.0, if i % 2 == 0 { -0.3 } else { 0.3 }));
+    }
+    if let Some(t) = d.spinta {
+        p(t, Cue::Spinta);
+    }
+
+    // ---- la musica
+    if let Some(t0) = d.musica {
+        p(t0, Cue::Musica(4.0));
+        // l'ultima copia parte quando serve perché il file finisca con la scena; fra l'entrata e lei, tante copie
+        // quante ne servono perché ognuna lasci il posto prima di calare
+        let ultima = d.durata - CODA - (BRANO_DURA - DA_CAPO_DA);
+        if ultima - t0 >= MIN_PER_RICOMINCIARE {
+            let tiene = BRANO_PIENO - DA_CAPO_DA - INCROCIO;
+            let n = ((ultima - t0) / tiene).ceil().max(1.0) as usize;
+            for k in 1..=n {
+                p(t0 + (ultima - t0) * k as f32 / n as f32, Cue::MusicaDaCapo(INCROCIO));
+            }
+        }
+        if let Some([a, b]) = d.sale {
+            if b - a > SALE_IN + SCENDE_IN {
+                p(a, Cue::Livello(SALE, SALE_IN));
+                p(b - SCENDE_IN, Cue::Livello(0.0, SCENDE_IN));
+            }
+        }
+        p((d.durata - 4.6).max(t0 + 1.0), Cue::MusicaEsce(4.0));
+    }
+    p((d.durata - 1.2).max(0.0), Cue::Fine(1.2));
+    c.sort_by(|a, b| a.0.total_cmp(&b.0));
+
+    // ---- da un secondo che non è l'inizio (chi guarda è saltato alla riga del registro): quello che c'era prima
+    // non suona, ma quello che a quel punto è acceso si riaccende subito
+    if d.da > 0.0 {
+        let (prima, dopo): (Vec<(f32, Cue)>, Vec<(f32, Cue)>) = c.into_iter().partition(|(t, _)| *t < d.da);
+        let ultimo = |f: &dyn Fn(&Cue) -> bool| prima.iter().rev().map(|(_, q)| *q).find(|q| f(q));
+        let mut ora: Vec<(f32, Cue)> = Vec::new();
+        if let Some(Cue::Vent(l, _)) = ultimo(&|q| matches!(q, Cue::Vent(..))) {
+            if l > SPENTO {
+                ora.push((d.da, Cue::Vent(l, 0.6)));
+            }
+        }
+        if let Some(Cue::Re(l, a, _)) = ultimo(&|q| matches!(q, Cue::Re(..))) {
+            if l > SPENTO {
+                ora.push((d.da, Cue::Re(l, a, 0.8)));
+            }
+        }
+        let uscita = prima.iter().any(|(_, q)| matches!(q, Cue::MusicaEsce(_)));
+        if !uscita && prima.iter().any(|(_, q)| matches!(q, Cue::Musica(_) | Cue::MusicaDaCapo(_))) {
+            ora.push((d.da, Cue::MusicaRipresa));
+            if let Some(Cue::Livello(l, _)) = ultimo(&|q| matches!(q, Cue::Livello(..))) {
+                ora.push((d.da, Cue::Livello(l, 0.8)));
+            } else {
+                ora.push((d.da, Cue::Livello(0.0, 0.8)));
+            }
+        }
+        // dopo il salto la musica non ricomincia più: quella che suona arriva alla fine, ed esce con la scena
+        ora.extend(dopo.into_iter().filter(|(_, q)| !matches!(q, Cue::MusicaDaCapo(_))));
+        c = ora;
+    }
+    c
+}
+
+/// Un campione della scena: le tre uscite, ognuna stereo, ognuna per il suo cursore.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Uscita {
+    /// i suoni della nave: il cursore degli effetti
+    pub suoni: (f32, f32),
+    /// la musica, da file: il cursore della musica, al livello dei file
+    pub musica: (f32, f32),
+    /// la voce di William: il cursore del parlato
+    pub voce: (f32, f32),
+}
+
+pub struct Finale {
+    sr: f32,
+    dt: f32,
+    caso: Caso,
+    attiva: bool,
+    t: f32,
+    cue: Vec<(f32, Cue)>,
+    prossimo: usize,
+    vent: Ventilazione,
+    re: Re,
+    colpi: Vec<Colpo>,
+    /// le frasi di William e la musica: due lettori, perché vanno su due cursori
+    voce: Lettore,
+    musica: Lettore,
+    /// il livello della musica sopra quello che ha sotto la voce (lineare)
+    liv: Scorrevole,
+    /// il volume di tutta la scena (l'avvio e l'uscita)
+    master: Scorrevole,
+}
+
+impl Finale {
+    pub fn nuovo(sr: f32, seme: u64) -> Self {
+        Finale {
+            sr,
+            dt: 1.0 / sr,
+            caso: Caso::nuovo(seme ^ 0xF1A_A1E),
+            attiva: false,
+            t: 0.0,
+            cue: Vec::new(),
+            prossimo: 0,
+            vent: Ventilazione::nuova(sr, seme ^ 0x7E27),
+            re: Re::nuovo(sr, seme ^ 0x2E),
+            colpi: Vec::with_capacity(MAX_COLPI),
+            voce: Lettore::nuovo(sr),
+            musica: Lettore::nuovo(sr),
+            liv: Scorrevole::nuovo(1.0),
+            master: Scorrevole::nuovo(0.0),
+        }
+    }
+
+    /// Dove stanno i file (la cartella della musica). Va chiamata fuori dal thread audio.
+    pub fn con_cartella(&mut self, cartella: PathBuf) {
+        self.voce.biblioteca = Some(Biblioteca::nuova_con(cartella.clone(), (0..VOCI_FP.len()).map(|i| Pezzo::Fp(i as u8))));
+        self.musica.biblioteca = Some(Biblioteca::nuova_con(cartella, [Pezzo::C1].into_iter()));
+    }
+
+    pub fn attiva(&self) -> bool {
+        self.attiva
+    }
+
+    /// La scena comincia, o salta avanti (`da`): la partitura si ricava dai momenti, e i file che servono
+    /// cominciano a decodificarsi (la prima frase arriva dopo un paio di secondi, la musica dopo un minuto).
+    pub fn avvia(&mut self, d: &DatiFinale) {
+        let sr = self.sr;
+        let salto = self.attiva && d.da > 0.0;
+        self.cue = partitura(d);
+        self.prossimo = 0;
+        self.t = d.da.max(0.0);
+        self.attiva = true;
+        self.colpi.clear();
+        self.vent.g.verso(0.0, 0.3, sr);
+        self.re.g.verso(0.0, 0.3, sr);
+        // la frase che si stava dicendo tace: dopo un salto non si riprende a metà
+        self.voce.tace(0.15);
+        if !salto {
+            self.musica.tace(0.05);
+            self.liv.v = 1.0;
+            self.liv.verso(1.0, 0.0, sr);
+        }
+        for v in &d.voci {
+            if let Some(p) = Pezzo::del_finale(&v.sigla) {
+                self.voce.precarica(p);
+            }
+        }
+        if d.musica.is_some() {
+            self.musica.precarica(Pezzo::C1);
+        }
+        self.master.verso(1.0, 0.3, sr);
+    }
+
+    /// La scena finisce (o si salta ai titoli): sfuma e smette.
+    pub fn ferma(&mut self, secondi: f32) {
+        if !self.attiva {
+            return;
+        }
+        self.cue.clear();
+        self.prossimo = 0;
+        self.esegui(Cue::Fine(secondi));
+    }
+
+    fn brano(&self, da: f32, entra: f32) -> Richiesta {
+        Richiesta { pezzo: Pezzo::C1, da, a: None, entra, dopo: Dopo::Niente, incrocio: 0.0, esce: 0.0, livello: LIV_MUSICA_SOTTO }
+    }
+
+    fn esegui(&mut self, c: Cue) {
+        let sr = self.sr;
+        match c {
+            Cue::Voce(pezzo) => self.voce.avvia(Richiesta { pezzo, da: 0.0, a: None, entra: 0.02, dopo: Dopo::Niente, incrocio: 0.0, esce: 0.0, livello: LIV_VOCE }),
+            Cue::Musica(entra) => {
+                let r = self.brano(0.0, entra);
+                self.musica.avvia(r);
+            }
+            // la copia che suonava esce nello stesso tempo in cui la nuova entra: `avvia` da solo non la fermerebbe
+            Cue::MusicaDaCapo(incrocio) => {
+                self.musica.tace(incrocio);
+                let r = self.brano(DA_CAPO_DA, incrocio);
+                self.musica.avvia(r);
+            }
+            Cue::MusicaRipresa => {
+                if !self.musica.vivo() {
+                    let r = self.brano(DA_CAPO_DA, 2.5);
+                    self.musica.avvia(r);
+                }
+            }
+            Cue::Livello(liv, s) => self.liv.verso(db(liv), s, sr),
+            Cue::MusicaEsce(s) => self.musica.tace(s),
+            Cue::Vent(liv, s) => self.vent.g.verso(lin(liv), s, sr),
+            Cue::Re(liv, alti, s) => {
+                self.re.g.verso(lin(liv) * NORM_RE, s, sr);
+                self.re.alti.verso(alti, s, sr);
+            }
+            Cue::Tic(chiaro, liv, posto) => self.colpo(colpi::tic(chiaro, sr), liv, posto, 0.0),
+            Cue::Rele(liv, posto) => {
+                let c = colpi::rele(true, &mut self.caso, sr);
+                self.colpo(c, liv, posto, 0.0);
+            }
+            Cue::Portello => {
+                // gli stessi corpi del rientro nel gioco: il metallo del portello, e l'aria della guarnizione
+                let c = colpi::arpione(&mut self.caso, sr);
+                self.colpo(c, -20.0, 0.0, 0.0);
+                let s = colpi::sibilo(1.1, &mut self.caso, sr);
+                self.colpo(s, -27.0, 0.0, 0.22);
+            }
+            Cue::Fermo(posto) => {
+                let c = colpi::scatto(&mut self.caso, sr);
+                self.colpo(c, -19.0, posto, 0.0);
+            }
+            Cue::ColpoDAria => self.colpo(colpi::colpo_d_aria(sr), -14.0, 0.0, 0.0),
+            Cue::Spinta => {
+                let c = colpi::spinta(&mut self.caso, sr);
+                self.colpo(c, -12.0, 0.0, 0.0);
+            }
+            Cue::Fine(s) => {
+                self.vent.g.verso(0.0, s, sr);
+                self.re.g.verso(0.0, s, sr);
+                self.voce.tace(s);
+                self.musica.tace(s);
+                self.master.verso(0.0, s.max(0.05), sr);
+            }
+        }
+    }
+
+    fn colpo(&mut self, c: Corpo, liv: f32, posto: f32, ritardo: f32) {
+        if self.colpi.len() < MAX_COLPI {
+            self.colpi.push(Colpo::nuovo(c, Bus::Esterno, liv, posto, ritardo, self.sr));
+        }
+    }
+
+    /// Il mondo è fermo e muto: le frasi e la musica decodificate lasciano la memoria.
+    pub fn sgombra(&mut self) {
+        self.voce.sgombra();
+        self.musica.sgombra();
+    }
+
+    /// Fa andare il tempo della scena (a ogni blocco).
+    pub fn passo(&mut self, dt: f32) {
+        if !self.attiva {
+            return;
+        }
+        self.t += dt;
+        while self.prossimo < self.cue.len() && self.cue[self.prossimo].0 <= self.t {
+            let c = self.cue[self.prossimo].1;
+            self.prossimo += 1;
+            self.esegui(c);
+        }
+        self.voce.passo(dt);
+        self.musica.passo(dt);
+        // finita: la partitura è esaurita, il volume è a zero
+        if self.prossimo >= self.cue.len() && self.master.v < 1e-4 && self.master.meta() == 0.0 {
+            self.attiva = false;
+            self.colpi.clear();
+            self.voce.tace(0.02);
+            self.musica.tace(0.02);
+        }
+    }
+
+    /// Un campione: le tre uscite, stereo.
+    #[inline]
+    pub fn campione(&mut self) -> Uscita {
+        if !self.attiva {
+            return Uscita::default();
+        }
+        let g = self.master.passo();
+        let mut l = 0.0f32;
+        let mut r = 0.0f32;
+        // l'aria della nave
+        if self.vent.g.v > 1e-6 || self.vent.g.meta() > 0.0 {
+            let (vl, vr) = self.vent.campione();
+            l += vl;
+            r += vr;
+        }
+        // il re del reattore
+        if self.re.g.v > 1e-6 || self.re.g.meta() > 0.0 {
+            let (rl, rr) = self.re.campione(self.dt as f64);
+            l += rl;
+            r += rr;
+        }
+        // i colpi
+        let mut k = 0;
+        while k < self.colpi.len() {
+            match self.colpi[k].campione(&mut self.caso) {
+                Some((a, b)) => {
+                    l += a;
+                    r += b;
+                    k += 1;
+                }
+                None => {
+                    self.colpi.swap_remove(k);
+                }
+            }
+        }
+        let liv = self.liv.passo();
+        let (ml, mr) = self.musica.campione();
+        let (pl, pr) = self.voce.campione();
+        Uscita { suoni: (l * g, r * g), musica: (ml * liv * g, mr * liv * g), voce: (pl * g, pr * g) }
+    }
+}
+
+fn lin(x: f32) -> f32 {
+    if x <= -100.0 {
+        0.0
+    } else {
+        db(x)
+    }
+}
+
+#[cfg(test)]
+mod prove {
+    use super::*;
+
+    /// I momenti di «Vivi» con la voce, come li manda la pagina (non gli stessi di regia.ts: le prove non devono
+    /// seguire ogni ritocco).
+    fn momenti_di_prova() -> DatiFinale {
+        let json = r#"{"durata": 211.7,
+            "voci": [{"sigla": "R1", "t": 2.4}, {"sigla": "R2", "t": 6.9}, {"sigla": "R4", "t": 19.2}, {"sigla": "R5", "t": 27.7},
+                     {"sigla": "V1", "t": 72.5}, {"sigla": "V15", "t": 165.7}, {"sigla": "V16", "t": 191.2}],
+            "portello": 0.5, "fermi": [6.28, 6.6], "casco": 8.26, "re": null,
+            "aria": [{"da": 11.2, "a": 21.6, "entra": 1.2, "esce": 2.6}, {"da": 26.2, "a": 43.8, "entra": 3.5, "esce": 0.08}],
+            "tic": [36.6, 39.6, 42.6], "musica": 70.3, "sale": [173.7, 189.0], "rele": [156.3, 158.1], "spinta": 160.5}"#;
+        serde_json::from_str(json).expect("i momenti di prova sono scritti male")
+    }
+
+    fn quando(p: &[(f32, Cue)], f: &dyn Fn(&Cue) -> bool) -> Vec<f32> {
+        p.iter().filter(|(_, c)| f(c)).map(|(t, _)| *t).collect()
+    }
+
+    #[test]
+    fn la_partitura_e_in_ordine_e_ogni_momento_ha_il_suo_suono() {
+        let d = momenti_di_prova();
+        let p = partitura(&d);
+        assert!(p.windows(2).all(|w| w[0].0 <= w[1].0), "la partitura non è in ordine");
+        assert_eq!(quando(&p, &|c| matches!(c, Cue::Voce(_))).len(), 7, "le frasi della voce");
+        assert_eq!(quando(&p, &|c| *c == Cue::Voce(Pezzo::del_finale("R1").unwrap())), vec![2.4], "la prima frase al suo secondo");
+        assert_eq!(quando(&p, &|c| *c == Cue::Portello), vec![0.5]);
+        assert_eq!(quando(&p, &|c| matches!(c, Cue::Fermo(_))).len(), 2, "i due fermi del casco");
+        assert_eq!(quando(&p, &|c| *c == Cue::ColpoDAria), vec![8.26]);
+        assert_eq!(quando(&p, &|c| matches!(c, Cue::Tic(..))).len(), 3, "un tic a giro");
+        assert_eq!(quando(&p, &|c| matches!(c, Cue::Rele(..))).len(), 2, "i due relè dei comandi");
+        assert_eq!(quando(&p, &|c| *c == Cue::Spinta), vec![160.5]);
+        // senza la frase del reattore il re non suona
+        assert!(!p.iter().any(|(_, c)| matches!(c, Cue::Re(..))), "il re suona senza che il testo lo dica");
+        // l'ultima cosa è la fine
+        assert!(matches!(p.last(), Some((t, Cue::Fine(_))) if *t > d.durata - 2.0 && *t < d.durata));
+    }
+
+    #[test]
+    fn fuori_dalla_nave_non_c_e_suono() {
+        // 43, §2: dal muso della nave (43,8 s) al pugno (70,3 s) si è fuori; e alla partenza (164,1–189,4)
+        let d = momenti_di_prova();
+        let p = partitura(&d);
+        let nave = |c: &Cue| matches!(c, Cue::Tic(..) | Cue::Rele(..) | Cue::Portello | Cue::Fermo(_) | Cue::ColpoDAria | Cue::Spinta | Cue::Re(..));
+        assert!(!p.iter().any(|(t, c)| *t > 43.8 && *t < 70.3 && nave(c)), "un suono della nave nelle riprese da fuori");
+        assert!(!p.iter().any(|(t, c)| *t >= 164.1 && *t < 189.4 && nave(c)), "un suono della nave alla partenza");
+        // la ventilazione si spegne allo stacco, di colpo, e non torna più
+        let vent: Vec<(f32, f32, f32)> = p.iter().filter_map(|(t, c)| if let Cue::Vent(l, s) = c { Some((*t, *l, *s)) } else { None }).collect();
+        assert_eq!(vent.len(), 4, "{vent:?}");
+        assert!(vent[1].1 <= SPENTO && vent[1].0 < 26.0, "l'aria della stiva non se ne va con il sonno: {vent:?}");
+        assert!(vent[3] == (43.8, SPENTO, 0.08), "la ventilazione non si ferma allo stacco: {vent:?}");
+    }
+
+    #[test]
+    fn la_musica_entra_con_il_pugno_ricomincia_e_finisce_con_la_scena() {
+        let d = momenti_di_prova();
+        let p = partitura(&d);
+        assert_eq!(quando(&p, &|c| matches!(c, Cue::Musica(_))), vec![70.3], "la musica entra con la parte del finale");
+        let capo = quando(&p, &|c| matches!(c, Cue::MusicaDaCapo(_)));
+        assert!(!capo.is_empty(), "un brano di un minuto non basta a due minuti e venti: deve ricominciare");
+        // nessuna copia suona oltre il punto in cui cala da sola prima che la successiva sia entrata
+        let mut inizio = (70.3f32, 0.0f32); // (quando è partita, da che secondo del file)
+        for t in &capo {
+            let nel_file = inizio.1 + (t - inizio.0) + INCROCIO;
+            assert!(nel_file <= BRANO_PIENO + 0.5, "a {t:.1} s la copia di prima è già alla coda ({nel_file:.1} s del file)");
+            inizio = (*t, DA_CAPO_DA);
+        }
+        // l'ultima copia finisce il suo file nell'ultimo secondo della scena
+        let fine_del_file = inizio.0 + (BRANO_DURA - inizio.1);
+        assert!((fine_del_file - (d.durata - CODA)).abs() < 0.05, "il file finisce a {fine_del_file:.1} s, la scena a {:.1}", d.durata);
+        // il livello: sale una volta sola, quando la voce ha finito, e torna sotto prima della riga del registro
+        let mosse: Vec<(f32, f32)> = p.iter().filter_map(|(t, c)| if let Cue::Livello(l, _) = c { Some((*t, *l)) } else { None }).collect();
+        assert_eq!(mosse.len(), 2, "la musica sale e scende a ogni frase: {mosse:?}");
+        assert!(mosse[0].1 > 0.0 && mosse[0].0 >= 173.0, "non sale quando la voce ha finito: {mosse:?}");
+        assert!(mosse[1].1 == 0.0 && mosse[1].0 + SCENDE_IN <= 189.01, "non è tornata sotto per la riga del registro: {mosse:?}");
+        // senza la musica (un finale che non ne ha) non parte niente
+        let mut senza = momenti_di_prova();
+        senza.musica = None;
+        assert!(!partitura(&senza).iter().any(|(_, c)| matches!(c, Cue::Musica(_) | Cue::MusicaDaCapo(_) | Cue::Livello(..) | Cue::MusicaEsce(_))));
+    }
+
+    #[test]
+    fn dopo_un_salto_resta_la_musica_e_il_resto_riparte_da_li() {
+        let mut d = momenti_di_prova();
+        d.da = 189.4;
+        let p = partitura(&d);
+        assert!(p.iter().all(|(t, _)| *t >= 189.4), "qualcosa di prima del salto suona ancora: {p:?}");
+        assert_eq!(quando(&p, &|c| *c == Cue::MusicaRipresa), vec![189.4], "la musica non resta");
+        assert!(!p.iter().any(|(_, c)| matches!(c, Cue::MusicaDaCapo(_) | Cue::Musica(_))), "dopo il salto la musica ricomincia");
+        assert_eq!(quando(&p, &|c| matches!(c, Cue::Voce(_))), vec![191.2], "resta solo la riga del registro");
+        assert!(!p.iter().any(|(_, c)| matches!(c, Cue::Vent(l, _) if *l > SPENTO)), "la ventilazione torna sotto la pagina");
+        // saltando dal nero, prima che la musica sia entrata, entra lì lo stesso (la pagina del registro ha la sua musica)
+        assert!(p.iter().any(|(_, c)| matches!(c, Cue::MusicaEsce(_))), "la musica non esce con la scena");
+        // un salto dentro la plancia, dove la ventilazione c'è: si riaccende subito
+        d.da = 30.0;
+        let p = partitura(&d);
+        assert!(matches!(p.first(), Some((t, Cue::Vent(l, _))) if *t == 30.0 && *l > SPENTO), "{:?}", p.first());
+        assert!(!p.iter().any(|(_, c)| *c == Cue::MusicaRipresa), "la musica non è ancora entrata");
+    }
+
+    #[test]
+    fn con_la_frase_del_reattore_il_re_suona_nel_nero_e_tace_prima_della_musica() {
+        let mut d = momenti_di_prova();
+        d.re = Some([19.0, 34.0]);
+        let p = partitura(&d);
+        let re: Vec<(f32, f32)> = p.iter().filter_map(|(t, c)| if let Cue::Re(l, _, _) = c { Some((*t, *l)) } else { None }).collect();
+        assert_eq!(re.len(), 2);
+        assert!(re[0].1 > SPENTO && re[1].1 <= SPENTO && re[1].0 < d.musica.unwrap(), "{re:?}");
+    }
+
+    fn rendi(f: &mut Finale, secondi: f32, sr: f32) -> Vec<(f32, f32, f32, f32)> {
+        // (secondo, suoni, musica, voce): la potenza di ogni blocco
+        let mut sez = Vec::new();
+        let mut t = 0.0f32;
+        while t < secondi {
+            f.passo(128.0 / sr);
+            let (mut s, mut m, mut v) = (0.0f32, 0.0f32, 0.0f32);
+            for _ in 0..128 {
+                let u = f.campione();
+                for x in [u.suoni.0, u.suoni.1, u.musica.0, u.musica.1, u.voce.0, u.voce.1] {
+                    assert!(x.is_finite(), "campione non finito a {t:.1} s");
+                }
+                s += u.suoni.0 * u.suoni.0;
+                m += u.musica.0 * u.musica.0;
+                v += u.voce.0 * u.voce.0;
+            }
+            sez.push((t, s / 128.0, m / 128.0, v / 128.0));
+            t += 128.0 / sr;
+        }
+        sez
+    }
+
+    fn media(sez: &[(f32, f32, f32, f32)], da: f32, a: f32, k: usize) -> f32 {
+        let v: Vec<f32> = sez.iter().filter(|s| s.0 >= da && s.0 < a).map(|s| [s.1, s.2, s.3][k]).collect();
+        10.0 * (v.iter().sum::<f32>() / v.len().max(1) as f32 + 1e-20).log10()
+    }
+
+    #[test]
+    fn la_scena_suona_tace_dove_deve_e_finisce() {
+        // senza i file (nessuna cartella): la voce e la musica non ci sono, i suoni della nave sì
+        let sr = 24000.0;
+        let mut f = Finale::nuovo(sr, 9);
+        let d = momenti_di_prova();
+        f.avvia(&d);
+        let sez = rendi(&mut f, d.durata + 3.0, sr);
+        assert!(media(&sez, 0.4, 2.0, 0) > -75.0, "il portello non si sente ({:.1} dB)", media(&sez, 0.4, 2.0, 0));
+        assert!(media(&sez, 13.0, 20.0, 0) > -80.0, "l'aria della stiva non si sente ({:.1} dB)", media(&sez, 13.0, 20.0, 0));
+        // l'aria se ne va con lui, piano (una coda esponenziale): tre secondi dopo è trenta decibel sotto, cioè niente
+        assert!(media(&sez, 24.6, 26.0, 0) < media(&sez, 13.0, 20.0, 0) - 28.0, "nel sonno non c'è silenzio ({:.1} dB)", media(&sez, 24.6, 26.0, 0));
+        assert!(media(&sez, 32.0, 43.0, 0) > -80.0, "la plancia è muta ({:.1} dB)", media(&sez, 32.0, 43.0, 0));
+        assert!(media(&sez, 45.0, 70.0, 0) < -100.0, "fuori dalla nave si sente qualcosa ({:.1} dB)", media(&sez, 45.0, 70.0, 0));
+        assert!(media(&sez, 156.2, 158.0, 0) > -80.0, "i relè dei comandi non si sentono ({:.1} dB)", media(&sez, 156.2, 158.0, 0));
+        assert!(media(&sez, 165.0, 189.0, 0) < -100.0, "alla partenza, da fuori, si sente qualcosa ({:.1} dB)", media(&sez, 165.0, 189.0, 0));
+        assert!(!f.attiva(), "la scena non è finita");
+        assert!(media(&sez, d.durata + 1.0, d.durata + 3.0, 0) < -100.0, "dopo la fine suona ancora");
+    }
+
+    #[test]
+    fn saltarla_la_spegne_senza_scatti() {
+        let sr = 24000.0;
+        let mut f = Finale::nuovo(sr, 3);
+        f.avvia(&momenti_di_prova());
+        let prima = rendi(&mut f, 16.0, sr);
+        assert!(media(&prima, 13.0, 16.0, 0) > -80.0);
+        f.ferma(0.5);
+        let dopo = rendi(&mut f, 2.0, sr);
+        assert!(media(&dopo, 1.5, 2.0, 0) < -100.0, "dopo lo stop suona ancora ({:.1} dB)", media(&dopo, 1.5, 2.0, 0));
+        assert!(!f.attiva(), "dopo lo stop la scena è ancora attiva");
+    }
+
+    fn con_i_file() -> Option<(Finale, f32)> {
+        let cartella = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../audio/musica-ia");
+        if !cartella.join("FP").join("FP-R1.mp3").is_file() || !cartella.join("C1").join("C1-02-homecoming-drone-b.mp3").is_file() {
+            return None;
+        }
+        let sr = 24000.0;
+        let mut f = Finale::nuovo(sr, 11);
+        f.con_cartella(cartella);
+        Some((f, sr))
+    }
+
+    fn aspetta_i_file(f: &mut Finale, d: &DatiFinale) {
+        for _ in 0..600 {
+            f.voce.passo(0.0);
+            f.musica.passo(0.0);
+            let voci = d.voci.iter().all(|v| Pezzo::del_finale(&v.sigla).is_some_and(|p| f.voce.biblioteca.as_ref().is_some_and(|b| b.pronto(p).is_some())));
+            if voci && f.musica.biblioteca.as_ref().is_some_and(|b| b.pronto(Pezzo::C1).is_some()) {
+                return;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+    }
+
+    #[test]
+    fn la_voce_e_la_musica_suonano_dai_file() {
+        // con i file veri, se ci sono (la voce provvisoria sta solo nell'albero di lavoro)
+        let Some((mut f, sr)) = con_i_file() else { return };
+        let d = momenti_di_prova();
+        f.avvia(&d);
+        aspetta_i_file(&mut f, &d);
+        let sez = rendi(&mut f, d.durata + 2.0, sr);
+        assert!(media(&sez, 0.0, 2.3, 2) < -100.0, "la voce parla prima della sua frase ({:.1} dB)", media(&sez, 0.0, 2.3, 2));
+        assert!(media(&sez, 2.6, 5.0, 2) > -45.0, "la prima frase non si sente ({:.1} dB)", media(&sez, 2.6, 5.0, 2));
+        assert!(media(&sez, 60.0, 70.0, 1) < -100.0, "la musica entra prima del pugno ({:.1} dB)", media(&sez, 60.0, 70.0, 1));
+        assert!(media(&sez, 80.0, 100.0, 1) > -50.0, "la musica non entra con il pugno ({:.1} dB)", media(&sez, 80.0, 100.0, 1));
+        // sotto la voce sta più bassa di quando la nave se ne va; e in mezzo non ha buchi
+        let (sotto, sola) = (media(&sez, 150.0, 170.0, 1), media(&sez, 179.0, 186.0, 1));
+        assert!(sola > sotto + 2.5, "la musica non sale quando la voce ha finito ({sola:.1} contro {sotto:.1} dB)");
+        let mut s = 76.0;
+        while s < d.durata - 8.0 {
+            assert!(media(&sez, s, s + 2.0, 1) > -52.0, "un buco nella musica a {s:.0} s ({:.1} dB)", media(&sez, s, s + 2.0, 1));
+            s += 2.0;
+        }
+        assert!(media(&sez, d.durata + 0.5, d.durata + 2.0, 1) < -90.0, "la musica suona oltre la scena");
+        assert!(!f.attiva());
+    }
+
+    #[test]
+    fn saltando_alla_riga_la_voce_tace_e_la_musica_continua() {
+        let Some((mut f, sr)) = con_i_file() else { return };
+        let mut d = momenti_di_prova();
+        f.avvia(&d);
+        aspetta_i_file(&mut f, &d);
+        // fino a metà della frase del pugno: la voce parla, la musica suona
+        let prima = rendi(&mut f, 74.0, sr);
+        assert!(media(&prima, 72.8, 74.0, 2) > -45.0 && media(&prima, 72.0, 74.0, 1) > -70.0);
+        // chi guarda salta: la pagina rimanda i momenti dalla riga del registro
+        d.da = 189.4;
+        f.avvia(&d);
+        let dopo = rendi(&mut f, d.durata - d.da + 2.0, sr);
+        assert!(media(&dopo, 0.5, 1.7, 2) < -80.0, "la frase del pugno continua dopo il salto ({:.1} dB)", media(&dopo, 0.5, 1.7, 2));
+        assert!(media(&dopo, 2.0, 6.0, 2) > -45.0, "la riga del registro non si sente ({:.1} dB)", media(&dopo, 2.0, 6.0, 2));
+        assert!(media(&dopo, 0.0, 10.0, 1) > -55.0, "la musica è caduta al salto ({:.1} dB)", media(&dopo, 0.0, 10.0, 1));
+        assert!(!f.attiva(), "dopo il salto la scena non finisce");
+    }
+}

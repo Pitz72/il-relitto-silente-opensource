@@ -301,7 +301,40 @@ pub enum Pezzo {
     /// la voce di William nel gioco (documento 41): una presa di Leonardo Tomassetti, il numero della sua sigla in
     /// `prese_william::PRESE` (tutte le sigle del copione: una presa non ancora arrivata non ha il file, e resta muta)
     Wi(u16),
+    /// la voce fuori campo della scena di un finale (documento 43): una frase per file, il numero della sua sigla
+    /// in `VOCI_FP`. Finché non arrivano le prese di Leonardo Tomassetti è una sintesi provvisoria, che sta solo
+    /// nell’albero di lavoro: non è fra le risorse dell’installazione, e dove manca la scena scrive le frasi
+    Fp(u8),
 }
+
+/// Le frasi delle scene dei finali e i loro file (`audio/musica-ia/FP/`): la sigla è quella di
+/// `app/src/finali/frasi.ts` (R il risveglio comune, V «Vivi»), ed è quella che manda la pagina.
+pub const VOCI_FP: [(&str, &str); 24] = [
+    ("R1", "FP-R1.mp3"),
+    ("R2", "FP-R2.mp3"),
+    ("R3", "FP-R3.mp3"),
+    ("R4", "FP-R4.mp3"),
+    ("R5", "FP-R5.mp3"),
+    ("R6", "FP-R6.mp3"),
+    ("R7", "FP-R7.mp3"),
+    ("R8", "FP-R8.mp3"),
+    ("V1", "FP-V1.mp3"),
+    ("V2", "FP-V2.mp3"),
+    ("V3", "FP-V3.mp3"),
+    ("V4", "FP-V4.mp3"),
+    ("V5", "FP-V5.mp3"),
+    ("V6", "FP-V6.mp3"),
+    ("V7", "FP-V7.mp3"),
+    ("V8", "FP-V8.mp3"),
+    ("V9", "FP-V9.mp3"),
+    ("V10", "FP-V10.mp3"),
+    ("V11", "FP-V11.mp3"),
+    ("V12", "FP-V12.mp3"),
+    ("V13", "FP-V13.mp3"),
+    ("V14", "FP-V14.mp3"),
+    ("V15", "FP-V15.mp3"),
+    ("V16", "FP-V16.mp3"),
+];
 
 /// Le battute delle voci della nave e i loro file: il nome senza «.mp3» è quello che manda il
 /// ponte (`VOCI_NAVE` in ponte.py).
@@ -796,7 +829,12 @@ impl Pezzo {
     /// è tarato dal 2 novembre sul valore efficace di tutto il file. Nemmeno la scatola nera di L.V.:
     /// il fruscio continuo del nastro inganna la misura sulle parole.
     pub fn parlato(self) -> bool {
-        self.yusuf() || self.servizio() || matches!(self, Pezzo::Wi01 | Pezzo::Yu09 | Pezzo::Wi(_)) || BATTUTE_NV.iter().any(|(p, _)| *p == self)
+        self.yusuf() || self.servizio() || matches!(self, Pezzo::Wi01 | Pezzo::Yu09 | Pezzo::Wi(_) | Pezzo::Fp(_)) || BATTUTE_NV.iter().any(|(p, _)| *p == self)
+    }
+
+    /// La frase della scena di un finale dalla sua sigla, come la manda la pagina («R1», «V16»).
+    pub fn del_finale(sigla: &str) -> Option<Pezzo> {
+        VOCI_FP.iter().position(|(s, _)| *s == sigla).map(|i| Pezzo::Fp(i as u8))
     }
 
     /// La presa di William dalla sua sigla, come la manda il ponte («SM-001»).
@@ -852,6 +890,9 @@ impl Pezzo {
     pub fn file(self) -> (&'static str, &'static str) {
         if let Pezzo::Wi(i) = self {
             return ("WI", PRESE.get(i as usize).map(|p| p.1).unwrap_or(""));
+        }
+        if let Pezzo::Fp(i) = self {
+            return ("FP", VOCI_FP.get(i as usize).map(|p| p.1).unwrap_or(""));
         }
         if let Some((_, n)) = BATTUTE_NV.iter().find(|(p, _)| *p == self) {
             return ("NV", n);

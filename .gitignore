@@ -48,3 +48,6 @@ progettazione/40-modello/viste/
 grafica/nave/*-grezza.png
 grafica/nave/*-grezza.json
 strumenti/finali/uscita/
+
+# la voce provvisoria dei finali (sintesi di prova, la rifà strumenti/finali/voce_provvisoria.py): non si distribuisce
+audio/musica-ia/FP/

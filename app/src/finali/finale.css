@@ -1,0 +1,106 @@
+/* ==========================================================================
+   La scena di un finale (43-le-scene-dei-finali.md; Finale.tsx). Come l'intro:
+   lo schermo è 16:9; dentro, il formato 2,39:1 con le bande, che qui non si
+   ritirano mai. Le frasi compaiono solo quando la voce non si sente.
+   Contrasti sul nero: le frasi #DCE6E2 16:1 · i sottotitoli dei suoni
+   #B8C2BF 10:1. Sopra le immagini le frasi hanno un'ombra che le stacca.
+
+   Ogni regola sta sotto .finale: il foglio resta nella pagina anche quando la
+   scena è finita (prove/stili.test.ts, come per l'intro). Lo schermo non si
+   chiama «palco»: quello è del gioco.
+   ========================================================================== */
+.finale {
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", Consolas, "Cascadia Mono", ui-monospace, monospace;
+  --tenue: #9fa9a6;
+  --voce: #dce6e2;
+  --didascalia: #b8c2bf;
+  --verde: #8bf0a2;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: #000;
+  color: var(--voce);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+}
+.finale.in-corso { cursor: none; }
+
+.finale .schermo {
+  position: relative;
+  container-type: size;
+  aspect-ratio: 16 / 9;
+  width: min(100vw, calc((100vh - var(--barra, 0px)) * 16 / 9));
+  background: #000;
+  overflow: hidden;
+}
+.finale .schermo > * { position: absolute; }
+/* l'immagine sta dentro la pellicola (pellicola/Pellicola.tsx): gli stessi strati, uno sopra l'altro */
+.finale .pellicola-immagine > * { position: absolute; }
+.finale .pellicola-immagine { background: #000; }
+.finale .schermo canvas { inset: 0; width: 100%; height: 100%; display: block; }
+.finale .schermo canvas.tela { visibility: hidden; }
+
+/* la grana sopra le immagini della tela (la nave e il cielo hanno la loro, nel motore) */
+.finale .grana-finale { inset: 0; opacity: 0; mix-blend-mode: overlay; pointer-events: none; background-repeat: repeat; }
+
+/* le frasi: la voce di William, quando non si sente. Ogni inquadratura le mette dove l'immagine è vuota */
+.finale .detta { opacity: 0; visibility: hidden; text-align: center; left: 20cqw; width: 60cqw; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 1.77cqw; line-height: 1.42; color: var(--voce); text-shadow: 0 0 .7cqw rgba(0, 0, 0, .95), 0 0 .22cqw rgba(0, 0, 0, .95), 0 0 .08cqw #000; }
+.finale .detta.di-nero { top: 45%; text-shadow: none; }
+.finale .detta.di-risveglio, .finale .detta.di-oblo, .finale .detta.di-muso, .finale .detta.di-sola, .finale .detta.di-plancia, .finale .detta.di-partenza { bottom: calc(12.8% + 2.6cqw); }
+/* sopra la console, che è piena di luci, le frasi hanno dietro un'ombra larga e morbida */
+.finale .detta.di-risveglio, .finale .detta.di-oblo, .finale .detta.di-plancia { isolation: isolate; }
+.finale .detta.di-risveglio::before, .finale .detta.di-oblo::before, .finale .detta.di-plancia::before { content: ""; position: absolute; z-index: -1; inset: -1.3cqw -6cqw; background: radial-gradient(ellipse closest-side, rgba(0, 0, 0, .8), rgba(0, 0, 0, .62) 55%, rgba(0, 0, 0, 0)); }
+/* la riga del registro la scrive la penna sulla pagina: chi non sente la voce la legge anche stampata, sotto il
+   quadro, nella banda nera (sta sopra le bande: Finale.tsx la mette dopo) */
+.finale .detta.di-registro { left: 8cqw; width: 84cqw; top: 88.6%; text-shadow: none; }
+.finale .detta.di-pugno { left: 4.5cqw; width: 23cqw; top: 50%; text-align: left; }
+.finale .detta.di-ripiano { left: 22cqw; width: 48cqw; top: calc(12.8% + 2.4cqw); }
+.finale .detta.di-radio { top: calc(12.8% + 2.4cqw); }
+.finale .detta.di-comandi { left: 5cqw; width: 30cqw; top: 38%; text-align: left; }
+/* «Testo: grande» e il carattere Atkinson delle Opzioni, come nell'intro */
+.finale[data-testo="grande"] .detta { font-size: 2.02cqw; line-height: 1.36; }
+.finale[data-testo="grande"] .suono { font-size: max(15px, 1.32cqw); }
+.finale[data-carattere="atkinson"] .detta, .finale[data-carattere="atkinson"] .suono { font-family: "Atkinson Hyperlegible Next", Verdana, sans-serif; font-style: normal; font-weight: 400; }
+.finale[data-carattere="atkinson"] .detta { font-size: 1.62cqw; }
+.finale[data-carattere="atkinson"][data-testo="grande"] .detta { font-size: 1.86cqw; }
+
+/* le bande del formato, sopra a tutto il quadro */
+.finale .banda { left: 0; right: 0; height: 12.8%; background: #000; }
+.finale .banda.su { top: 0; }
+.finale .banda.giu { bottom: 0; }
+
+.finale .suono { left: 10cqw; right: 10cqw; bottom: 2.3%; text-align: center; font-family: var(--serif); font-style: italic; font-size: max(13px, 1.15cqw); color: var(--didascalia); opacity: 0; }
+.finale .salta { right: 2.4cqw; bottom: 4.2%; font-family: var(--mono); font-size: max(12px, .78cqw); letter-spacing: .14em; color: var(--tenue); opacity: 0; }
+.finale .preparazione { inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--tenue); }
+.finale .preparazione.errore { color: #ff8a80; white-space: pre-wrap; text-transform: none; letter-spacing: 0; padding: 24px; }
+.finale .solo-lettori { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* la barra di revisione, quella dell'intro: è alta sempre quanto dice --barra, perché lo schermo fa i conti con
+   quell'altezza (e gli strumenti che filmano la scena la tagliano via) */
+.finale .revisione { position: relative; width: min(100vw, 1600px); height: var(--barra, 112px); overflow: hidden; flex: none; box-sizing: border-box; padding: 10px 16px 12px; display: flex; flex-direction: column; gap: 8px; font-family: var(--mono); font-size: 12px; color: #e6eae8; background: #0b0f10; border-top: 1px solid #1e2626; cursor: default; }
+.finale .revisione .comandi { display: flex; flex-wrap: nowrap; white-space: nowrap; align-items: center; gap: 8px 12px; }
+.finale .revisione .comandi > * { flex: none; }
+.finale .revisione button { background: transparent; color: #e6eae8; border: 1px solid #2b3536; border-radius: 999px; padding: 6px 14px; min-height: 32px; font: inherit; cursor: pointer; }
+.finale .revisione button:hover { border-color: var(--verde); }
+.finale .revisione button:focus-visible, .finale .revisione input:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+.finale .revisione label { display: flex; align-items: center; gap: 6px; color: var(--tenue); cursor: pointer; }
+.finale .revisione input[type="checkbox"] { accent-color: #8bf0a2; width: 16px; height: 16px; }
+.finale .revisione .tempo { min-width: 15ch; }
+.finale .revisione .comandi > .scena { color: var(--verde); flex: 0 1 auto; min-width: 3ch; overflow: hidden; text-overflow: ellipsis; }
+.finale .revisione .comandi > .misura { margin-left: auto; color: var(--tenue); flex: 0 1 auto; overflow: hidden; }
+.finale .linea { position: relative; height: 34px; }
+.finale .linea input[type="range"] { position: absolute; inset: 0; width: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.finale .linea .segmento { position: absolute; top: 0; height: 14px; border-radius: 2px; font-size: 10px; line-height: 14px; padding-left: 4px; color: #060708; overflow: hidden; white-space: nowrap; pointer-events: none; }
+.finale .linea .testo { position: absolute; top: 17px; height: 5px; background: #dce6e2; opacity: .55; border-radius: 2px; pointer-events: none; }
+.finale .linea .testina { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #fff; pointer-events: none; }
+.finale .linea:focus-within .testina { box-shadow: 0 0 0 2px #8bf0a2; }
+.finale .linea .ora { position: absolute; top: 24px; font-size: 10px; color: var(--tenue); transform: translateX(-50%); pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .finale .revisione button, .finale .revisione input { transition: none; }
+}

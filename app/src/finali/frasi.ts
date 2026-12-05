@@ -1,0 +1,101 @@
+// ============================================================================
+//  Le battute dei finali (43-le-scene-dei-finali.md, §4 e §5): il risveglio comune e «Vivi», divisi nelle frasi
+//  a cui si aggancia ogni immagine. Le parole sono quelle di `relitto-silente/finali.fav`, lettera per lettera:
+//  una prova le confronta con il file del gioco.
+//
+//  La scena non ha un testo suo: legge quello che il motore ha stampato per quella partita (le varianti
+//  comprese) e ci riconosce le battute, in ordine. Quello che non riconosce (un testo cambiato dopo) resta una
+//  battuta senza nome: si legge sopra l'immagine di prima, con la regola dei tempi dell'intro.
+//  Puro: niente React, niente DOM.
+// ============================================================================
+
+export interface Frase {
+  /** la sigla: R il risveglio, V «Vivi»; è anche il nome del file della voce (`FP-R1.mp3`) */
+  id: string;
+  testo: string;
+  /** c'è solo in certe partite: che cosa deve essere successo */
+  se?: string;
+}
+
+/** Il risveglio comune (finali.fav, il demone prima dei «vinci») e «Vivi». */
+export const FRASI: readonly Frase[] = [
+  { id: "R1", testo: "Il portello interno si chiude alle mie spalle." },
+  { id: "R2", testo: "Mi strappo il casco prima che la pressione sia pareggiata, e l'aria della stiva mi arriva addosso fredda, tutta insieme, e sa di olio e di casa." },
+  { id: "R3", testo: "Sotto il pavimento il reattore tiene il suo re, e per la prima volta lo sento: è lo stesso del sonaglio, nella cella del Piccolo.", se: "la nota è il sonaglio" },
+  { id: "R4", testo: "Il pavimento si avvicina. Dormo." },
+  { id: "R5", testo: "Mi sveglio in plancia, sulla mia poltrona. Non ricordo di esserci salito." },
+  { id: "R6", testo: "Fuori dall'oblò non c'è niente: il radar batte il vuoto e ridà vuoto." },
+  { id: "R7", testo: "I cavi degli arpioni risultano riavvolti, e non ricordo di averli mollati." },
+  { id: "R8", testo: "Forse la massa nera è andata alla deriva. Forse non c'è mai stata, e un uomo solo, con poca aria e meno sonno, si è inventato una compagnia." },
+  { id: "V1", testo: "Mi accorgo di avere il pugno chiuso, e non so da quanto." },
+  { id: "V2", testo: "Lo apro." },
+  { id: "V3", testo: "Dentro c'è il seme, scuro, piccolo, di nessun valore per nessun compratore al mondo." },
+  { id: "V4", testo: "E allora, come se aspettasse proprio questo, dentro il seme si accende un battito di luce verde. Si spegne. Torna." },
+  { id: "V5", testo: "Ho rifatto la strada di un altro, dalla giuntura alla serra, e anche il mezzo metro che a lui è mancato.", se: "le tracce sono almeno quattro" },
+  { id: "V6", testo: "Su una placca, laggiù, accanto a due lettere ce ne sono altre due.", se: "il segno è la firma" },
+  { id: "V7", testo: "Su una placca, laggiù, una frase adesso arriva in fondo.", se: "il segno è la parola" },
+  { id: "V8", testo: "Da qualche parte una domanda ha smesso di ricominciare.", se: "la risposta è vera" },
+  { id: "V9", testo: "Le voci le ho lasciate laggiù, ai piedi di chi le aveva.", se: "la restituzione è fatta" },
+  { id: "V10", testo: "Non c'è nessuno a cui dirlo, e il silenzio della plancia, per la prima volta, non mi basta." },
+  { id: "V11", testo: "Lo appoggio sul ripiano, proprio davanti alla poltrona, in un punto dove mi cadrà l'occhio ogni volta." },
+  { id: "V12", testo: "Prima o poi gli troverò un posto più sicuro, una teca, qualcosa di stagno: alla prima sosta." },
+  { id: "V13", testo: "Yusuf aspetta la mia chiamata. Non lo chiamo.", se: "la promessa è il carico" },
+  { id: "V14", testo: "Sblocco i comandi, rimetto in asse i giroscopi, do mezza spinta di prua." },
+  { id: "V15", testo: "Il reattore ricomincia a cantare il suo re, sotto il pavimento, e la Santa Maria si allontana." },
+  { id: "V16", testo: "Registro di bordo, TSC-1972. Operatore W. T. Eriksonn. Rotta ripresa. Carico: nessuno." },
+];
+
+/** Una battuta della scena: una frase riconosciuta (con la sua sigla) o un testo che la tabella non conosce. */
+export interface Battuta {
+  id: string | null;
+  testo: string;
+}
+
+/** Il testo come lo confronta la scena: gli apostrofi dritti, gli spazi in fila ridotti a uno. */
+export const piano = (testo: string) => testo.replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
+
+/** Dove comincia la scena nel testo dell'ultimo turno: la prima frase del risveglio. */
+const INIZIO = FRASI[0].testo;
+/** Dove finisce: la riga che William firma. */
+const RIGA = /Registro di bordo, [^\n]*/;
+
+/** Le battute della scena nel testo che il motore ha stampato per l'ultimo turno (tutti i suoi eventi, in fila):
+ *  dal portello che si chiude alla riga del registro. `null` se il testo non è quello di un finale con il
+ *  risveglio: allora la scena non si fa, e il finale resta com'era, nel diario. */
+export function battuteDelTesto(testo: string): Battuta[] | null {
+  const tutto = piano(testo);
+  const da = tutto.indexOf(INIZIO);
+  if (da < 0) return null;
+  const riga = RIGA.exec(tutto.slice(da));
+  if (!riga) return null;
+  let resto = tutto.slice(da, da + riga.index + riga[0].length).trim();
+  const fuori: Battuta[] = [];
+  while (resto.length) {
+    const nota = FRASI.find((f) => resto.startsWith(f.testo));
+    if (nota) {
+      fuori.push({ id: nota.id, testo: nota.testo });
+      resto = resto.slice(nota.testo.length).trimStart();
+      continue;
+    }
+    // un testo che la tabella non conosce: fino alla prossima frase nota, o fino in fondo
+    let fine = resto.length;
+    for (const f of FRASI) {
+      const i = resto.indexOf(f.testo);
+      if (i > 0 && i < fine) fine = i;
+    }
+    fuori.push({ id: null, testo: resto.slice(0, fine).trim() });
+    resto = resto.slice(fine).trimStart();
+  }
+  return fuori;
+}
+
+/** Le parole di una frase, come le conta la regola dei tempi (e come le segna la voce). */
+export const parole = (testo: string) => testo.split(/\s+/).filter(Boolean);
+
+/** Il testo con gli apostrofi tipografici, come si mostra sullo schermo (la sola trasformazione permessa: 06, §7). */
+export const tipografico = (testo: string) => testo.replace(/'/g, "’");
+
+/** Le battute di una partita di «Vivi» scelta a mano (per la revisione e per il filmato): quali varianti ci sono. */
+export function battuteDi(varianti: readonly string[]): Battuta[] {
+  return FRASI.filter((f) => !f.se || varianti.includes(f.id)).map((f) => ({ id: f.id, testo: f.testo }));
+}

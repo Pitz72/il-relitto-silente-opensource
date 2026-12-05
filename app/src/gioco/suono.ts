@@ -87,6 +87,10 @@ export const livelliSuono = (l: Record<string, number>) => manda({ tipo: "livell
 /** L'intro (mondo/intro.rs): i momenti dell'animatic, per far partire la sua colonna sonora; `null` la ferma. */
 export const mandaIntro = (valore: unknown) => manda({ tipo: "intro", valore });
 
+/** La scena di un finale (mondo/finale.rs; documento 43): i momenti della sua regia, per far partire la voce, la
+ *  musica e i pochi suoni della nave; `null` la ferma. */
+export const mandaFinale = (valore: unknown) => manda({ tipo: "finale", valore });
+
 export const mixSuono = (o: Opzioni) => manda({ tipo: "mix", valore: mixDa(o) });
 
 // La voce di William (documento 41; mondo/racconto.rs), come nel Viaggiatore: F2 la ridice, un tasto la zittisce,

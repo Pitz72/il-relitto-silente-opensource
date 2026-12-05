@@ -129,6 +129,22 @@ fn audio_mondo_stato(stato: State<StatoAudio>) -> Result<Option<Istantanea>, Str
     con_audio(&stato, |m| Ok(m.mondo_stato()))
 }
 
+/// Le frasi della scena di un finale hanno tutte il loro file della voce? (documento 43). La pagina lo chiede
+/// prima di cominciare: se una manca la scena si fa senza voce, con le frasi scritte e i tempi della lettura.
+/// Finché non arrivano le prese di Leonardo Tomassetti i file sono la sintesi provvisoria, che sta solo
+/// nell'albero di lavoro. Le sigle si cercano nella tabella del motore: un nome che non c'è non diventa un percorso.
+#[tauri::command(async)]
+fn finale_voci(app: AppHandle, sigle: Vec<String>) -> bool {
+    let Some(cartella) = cartella_musica(&app) else { return false };
+    !sigle.is_empty()
+        && sigle.iter().all(|s| {
+            mondo::musica_file::Pezzo::del_finale(s).is_some_and(|p| {
+                let (sotto, nome) = p.file();
+                cartella.join(nome).is_file() || cartella.join(sotto).join(nome).is_file()
+            })
+        })
+}
+
 /// Millisecondi dall'avvio del processo: la pagina li legge appena è pronta.
 #[tauri::command]
 fn tempo_avvio() -> f64 {
@@ -312,6 +328,7 @@ pub fn run() {
             audio_mondo_avvia,
             audio_mondo,
             audio_mondo_stato,
+            finale_voci,
             tempo_avvio,
             info_sistema,
             scrivi_rapporto,

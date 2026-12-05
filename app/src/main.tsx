@@ -35,6 +35,8 @@ function tastoDelBrowser(e: KeyboardEvent): boolean {
 //                     con RELITTO_PROVA impostata, per le prove automatiche;
 //                     RELITTO_PROVA=salvataggi prova invece i salvataggi nel gioco)
 //   ?intro            l'intro (con &revisione, la barra per rivedere l'animatic)
+//   ?finale=vivi      la scena di un finale (documento 43), da sola: con &revisione la barra per rivederla;
+//                     &varianti=V5,V6,V13 sceglie le frasi che ci sono solo in certe partite (frasi.ts)
 //   ?campionario      il campionario del sistema visivo: caratteri, atmosfere, contrasti
 //                     (solo nello sviluppo: non entra nelle versioni da pubblicare;
 //                     la pagina di prova sì, perché le prove girano nell'eseguibile)
@@ -43,6 +45,7 @@ function tastoDelBrowser(e: KeyboardEvent): boolean {
 const Relitto = lazy(() => import("./Relitto"));
 const Gioco = lazy(() => import("./gioco/Gioco"));
 const Intro = lazy(() => import("./intro/Intro"));
+const Finale = lazy(() => import("./finali/Finale"));
 const Prova = lazy(() => import("./prova/Prova"));
 const Campionario = import.meta.env.DEV ? lazy(() => import("./campionario/Campionario")) : null;
 const Galleria = import.meta.env.DEV ? lazy(() => import("./gioco/visore/scansioni/Galleria")) : null;
@@ -61,6 +64,11 @@ const parametri = new URLSearchParams(location.search);
 
 async function pagina() {
   if (parametri.has("intro")) return <Intro revisione={parametri.has("revisione")} />;
+  if (parametri.has("finale")) {
+    const { battuteDi } = await import("./finali/frasi");
+    const varianti = (parametri.get("varianti") ?? "").split(",").filter(Boolean);
+    return <Finale battute={battuteDi(varianti)} revisione={parametri.has("revisione")} voce={parametri.has("voce")} />;
+  }
   if (Campionario && parametri.has("campionario")) return <Campionario />;
   if (Galleria && parametri.has("scansioni")) return <Galleria />;
   if (parametri.get("prova") === "finali") return <Relitto prova="finali" />;

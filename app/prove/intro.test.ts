@@ -177,7 +177,7 @@ test("la musica entra quando si apre lo spazio, prima che William parli", () => 
 });
 
 test("i reattori della Santa Maria: accesi quando la scala comincia, spenti prima che la camera arretri", () => {
-  assert.deepEqual(reattori("scala", 0.5), { forza: 1, lunga: 1, brace: 0 });
+  assert.deepEqual(reattori("scala", 0.5), { forza: 1, lunga: 1, brace: 0, vampa: 0 });
   // a metà dello spegnimento la fiamma è più corta e più debole
   const meta = reattori("scala", 2.2);
   assert.ok(meta.forza > 0 && meta.forza < 0.6 && meta.lunga < 1, JSON.stringify(meta));
@@ -187,5 +187,5 @@ test("i reattori della Santa Maria: accesi quando la scala comincia, spenti prim
   // e la brace si raffredda: da lontano, e nel menu, gli scarichi sono spenti
   assert.ok(reattori("scala", 20).brace < 0.01);
   // nel margine la nave arriva con i reattori accesi
-  assert.deepEqual(reattori("margine", 10), { forza: 1, lunga: 1, brace: 0 });
+  assert.deepEqual(reattori("margine", 10), { forza: 1, lunga: 1, brace: 0, vampa: 0 });
 });

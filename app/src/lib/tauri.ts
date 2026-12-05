@@ -66,6 +66,7 @@ export type ComandoMondo =
   | { tipo: "mix"; valore: MixMondo }
   | { tipo: "livelli"; valore: Record<string, number> }
   | { tipo: "intro"; valore: unknown }
+  | { tipo: "finale"; valore: unknown }
   | { tipo: "pausa"; valore: boolean }
   | { tipo: "tocco"; valore: "scegli" | "conferma" | "annulla" }
   | { tipo: "menu"; valore: boolean }

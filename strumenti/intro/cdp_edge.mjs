@@ -166,7 +166,8 @@ export async function apriRevisione(porta, profilo, altri = []) {
   // la prima volta il server di sviluppo deve ancora preparare la pagina: fino a un minuto
   for (let i = 0; i < 240 && !pronta; i++) {
     await attendi(250);
-    pronta = await valuta("!!document.querySelector('.revisione input[type=range]') && !!window.__intro");
+    // la revisione dell'intro, o quella della scena di un finale (strumenti/finali/fotografa.mjs)
+    pronta = await valuta("!!document.querySelector('.revisione input[type=range]') && !!(window.__intro || window.__finale)");
   }
   if (!pronta) {
     ws.chiudi();

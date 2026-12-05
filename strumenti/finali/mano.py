@@ -39,6 +39,8 @@ DITA = {
     "mignolo": ((-0.031, 0.090), 0.066, -11, (30, 38, 26), 0.0106, 0.0090),
 }
 FALANGI = (0.45, 0.31, 0.24)
+# quello che `guanto` lascia a chi lo anima (pugno.py): le catene delle dita, le nocche, i polpastrelli
+CATENE, SCHELETRI, POLPASTRELLI = [], {}, []
 SEME = dict(centro=(0.002, 0.056, 0.0240), raggi=(0.0115, 0.0185, 0.0102))
 
 
@@ -93,8 +95,9 @@ def tubo_a_pelle(nome, punti, raggi):
     return o
 
 
-def dito(base, lunghezza, ventaglio, pieghe, r0, r1, alza=0.0):
-    """I punti di un dito: parte dalla base lungo +y (ruotato del ventaglio) e a ogni nocca piega verso il palmo."""
+def dito(base, lunghezza, ventaglio, pieghe, r0, r1, alza=0.0, scheletro=None):
+    """I punti di un dito: parte dalla base lungo +y (ruotato del ventaglio) e a ogni nocca piega verso il palmo.
+    In `scheletro`, se c'è, lascia le tre nocche e il loro asse (per `pugno.py`, che lo chiude e lo apre)."""
     direzione = Vector((0, 1, 0))
     direzione.rotate(Euler((math.radians(alza), 0, math.radians(-ventaglio))))
     asse = direzione.cross(Vector((0, 0, 1))).normalized()  # l'asse delle nocche
@@ -102,7 +105,11 @@ def dito(base, lunghezza, ventaglio, pieghe, r0, r1, alza=0.0):
     punti, raggi = [p.copy() - direzione * 0.012], [r0 * 1.05]
     punti.append(p.copy())
     raggi.append(r0)
+    if scheletro is not None:
+        scheletro.update(asse=asse.copy(), nocche=[], lunghezza=lunghezza)
     for k, (quota, piega) in enumerate(zip(FALANGI, pieghe)):
+        if scheletro is not None:
+            scheletro["nocche"].append(p.copy())
         direzione = Matrix.Rotation(math.radians(piega), 3, asse) @ direzione
         passi = 3
         for j in range(passi):
@@ -140,13 +147,17 @@ def guanto(coll):
     parti.append(polso)
     # le dita e il pollice
     catene = []
+    SCHELETRI.clear()
     for nome, (base, lung, vent, pieghe, r0, r1) in DITA.items():
-        pt, rg = dito(base, lung, vent, pieghe, r0, r1)
+        SCHELETRI[nome] = {}
+        pt, rg = dito(base, lung, vent, pieghe, r0, r1, scheletro=SCHELETRI[nome])
         catene.append((nome, pt, rg))
         parti.append(tubo_a_pelle(nome, pt, rg))
-    pt, rg = dito((0.040, 0.030), 0.074, 52, (10, 22, 18), 0.0150, 0.0112, alza=12)
+    SCHELETRI["pollice"] = {}
+    pt, rg = dito((0.040, 0.030), 0.074, 52, (10, 22, 18), 0.0150, 0.0112, alza=12, scheletro=SCHELETRI["pollice"])
     catene.append(("pollice", pt, rg))
     parti.append(tubo_a_pelle("pollice", pt, rg))
+    CATENE[:] = catene
 
     # tutto in una pelle sola: unisco le parti e le rifaccio in voxel, poi liscio
     bm = bmesh.new()
@@ -170,7 +181,7 @@ def guanto(coll):
     d = g.modifiers.new("grinze", "DISPLACE")
     d.texture, d.strength, d.texture_coords = tex, 0.0020, "GLOBAL"
     g.data.materials.append(materiale_guanto())
-    pezzi_di_gomma(coll, catene)
+    POLPASTRELLI[:] = pezzi_di_gomma(coll, catene)
     return g
 
 
@@ -178,6 +189,7 @@ def pezzi_di_gomma(coll, catene):
     """Quello che fa di una mano un guanto da tuta: i polpastrelli di gomma. La gomma del palmo la fa il
     materiale del guanto."""
     gomma = materiale_semplice("gomma", (0.016, 0.016, 0.017, 1), 0.48, 0.0, 0.6, 900)
+    fatti = []
     for nome, pt, rg in catene:
         # il polpastrello: l'ultima falange, un poco più grossa, chiusa in punta
         punta = pt[-3:]
@@ -189,6 +201,8 @@ def pezzi_di_gomma(coll, catene):
         o.data.materials.append(gomma)
         o.modifiers["liscio"].levels = 3
         sposta(o, coll)
+        fatti.append(o)
+    return fatti
 
 
 def nodi(mat):
@@ -300,10 +314,11 @@ def manica_e_anello(coll):
     return anello, manica
 
 
-def seme(coll):
+def seme(coll, spento=None):
     """Il seme com'è nel seguito (la teca di stasi, `zoom_s01_teca` del Mistero della Santa Maria): una mandorla
     liscia e lucida, oliva e bruna, screziata; scuro. Piccolo, come quello che finisce nella teca
     (l'autore, 5 dicembre 2026: «molto più piccolo»), poggiato nel palmo. Il battito verde gli viene da dentro: una luce chiusa nella buccia, che la attraversa."""
+    spento = SPENTO if spento is None else spento
     bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=128, ring_count=96)
     o = bpy.context.active_object
     o.name = "seme"
@@ -343,7 +358,7 @@ def seme(coll):
     bsdf.inputs["Roughness"].default_value = 0.32
     bsdf.inputs["Coat Weight"].default_value = 0.6
     bsdf.inputs["Coat Roughness"].default_value = 0.12
-    bsdf.inputs["Subsurface Weight"].default_value = 0.0 if SPENTO else 0.85
+    bsdf.inputs["Subsurface Weight"].default_value = 0.0 if spento else 0.85
     bsdf.inputs["Subsurface Radius"].default_value = (0.35, 1.0, 0.55)
     bsdf.inputs["Subsurface Scale"].default_value = 0.006
     # le venature sottili della buccia, solo in rilievo
@@ -358,22 +373,34 @@ def seme(coll):
     l.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
     o.data.materials.append(mat)
     sposta(o, coll)
-    if not SPENTO:
+    if not spento:
         # il cuore verde: una luce chiusa dentro la buccia
         luce("cuore", "POINT", SEME["centro"], (0, 0, 0), (0.30, 1.0, 0.50), 0.30, 0.003)
     return o
 
 
 def bracciolo(coll):
+    """Il bracciolo della poltrona della plancia (`s_01_b`): imbottitura grigio-verde consumata, e un giro del nastro
+    argentato con cui William la tiene insieme."""
     bpy.ops.mesh.primitive_cube_add(size=1)
     o = bpy.context.active_object
     o.name = "bracciolo"
     o.scale = (0.11, 0.42, 0.06)
     o.location = (-0.004, -0.12, -0.058)
     b = o.modifiers.new("smusso", "BEVEL")
-    b.width, b.segments = 0.02, 6
-    o.data.materials.append(materiale_semplice("bracciolo", (0.010, 0.009, 0.009, 1), 0.55, 0.0, 0.4, 35))
+    b.width, b.segments = 0.026, 8
+    o.data.materials.append(materiale_semplice("bracciolo", (0.020, 0.024, 0.021, 1), 0.86, 0.0, 0.5, 70))
     sposta(o, coll)
+    bpy.ops.mesh.primitive_cube_add(size=1)
+    n = bpy.context.active_object
+    n.name = "nastro"
+    n.scale = (0.1125, 0.052, 0.0625)
+    n.location = (-0.004, -0.165, -0.058)
+    n.rotation_euler = (0, 0, math.radians(4))
+    bn = n.modifiers.new("smusso", "BEVEL")
+    bn.width, bn.segments = 0.027, 8
+    n.data.materials.append(materiale_semplice("nastro", (0.16, 0.165, 0.17, 1), 0.42, 0.6, 0.35, 260))
+    sposta(n, coll)
     return o
 
 
@@ -422,7 +449,10 @@ def luce(nome, tipo, dove, verso, colore, energia, misura=0.1):
     return o
 
 
-def main():
+def allestisci(spento=None, misura=None, guarda_piu=(0.004, 0.012, -0.010), distanza=0.46, grinze=None):
+    """Costruisce la scena del guanto con il seme, la luce e la macchina. Torna quello che serve a chi la rende o la
+    anima (`pugno.py`): il guanto, il seme, la sua luce verde (per accenderla e spegnerla), la macchina."""
+    spento = SPENTO if spento is None else spento
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o, do_unlink=True)
     sc = bpy.context.scene
@@ -431,15 +461,18 @@ def main():
     sc.collection.children.link(mano)
 
     g = guanto(mano)
+    if grinze is not None:
+        g.modifiers["grinze"].strength = grinze
     manica_e_anello(mano)
     bracciolo(mano)
-    s = seme(bpy.data.collections.new("seme"))
+    s = seme(bpy.data.collections.new("seme"), spento)
     sc.collection.children.link(s.users_collection[0])
 
     centro = Vector(SEME["centro"])
     # la luce verde del seme: piccoli fari appoggiati alla buccia che guardano verso fuori, sulle dita e sul
     # palmo; il seme resta alle loro spalle e non ne riceve (la sua luce gli viene da dentro)
-    if not SPENTO:
+    verdi = [bpy.data.objects["cuore"]] if "cuore" in bpy.data.objects else []
+    if not spento:
         rx, ry, rz = SEME["raggi"]
         for i, v in enumerate(((0.9, 0.35, -0.25), (-0.9, 0.45, -0.25), (0.0, 1.0, -0.15), (0.35, -0.8, -0.45),
                                (-0.5, -0.6, -0.45), (0.1, 0.4, 0.9))):
@@ -447,6 +480,7 @@ def main():
             dove = centro + Vector((d.x * rx, d.y * ry, d.z * rz)) * 1.08
             f = luce(f"verde-{i}", "SPOT", dove, dove + d, (0.30, 1.0, 0.52), 0.010, 0.006)
             f.data.spot_size, f.data.spot_blend = math.radians(150), 1.0
+            verdi.append(f)
     # la console: un lume freddo, largo e basso, da davanti a sinistra
     luce("console", "AREA", (-0.42, 0.32, 0.22), centro, (0.42, 0.62, 0.85), 1.4, 0.45)
     # il taglio caldo da dietro a destra: le luci ambrate della plancia sul bordo del guanto e dell'anello
@@ -466,8 +500,8 @@ def main():
     cam.dof.aperture_blades = 7
     mc = bpy.data.objects.new("macchina", cam)
     sc.collection.objects.link(mc)
-    guarda = centro + Vector((0.004, 0.012, -0.010))
-    mc.location = guarda + Vector((-0.215, -0.235, 0.205)).normalized() * 0.46
+    guarda = centro + Vector(guarda_piu)
+    mc.location = guarda + Vector((-0.215, -0.235, 0.205)).normalized() * distanza
     mc.rotation_euler = (guarda - mc.location).to_track_quat("-Z", "Y").to_euler()
     cam.dof.focus_distance = (centro - mc.location).length - 0.018
     cam.clip_start = 0.01
@@ -475,7 +509,7 @@ def main():
     spie(bpy.data.collections.new("spie"), mc, guarda)
     sc.collection.children.link(bpy.data.collections["spie"])
 
-    sc.render.resolution_x, sc.render.resolution_y = (1280, 536) if PROVA else (2868, 1200)
+    sc.render.resolution_x, sc.render.resolution_y = misura or ((1280, 536) if PROVA else (2868, 1200))
     sc.cycles.samples = CAMPIONI
     sc.cycles.use_denoising = True
     sc.view_settings.view_transform = "AgX"
@@ -484,11 +518,18 @@ def main():
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.color_depth = "16"
     USCITA.mkdir(parents=True, exist_ok=True)
+    return dict(scena=sc, guanto=g, seme=s, verdi=verdi, macchina=mc, centro=centro, guarda=guarda)
+
+
+def main():
+    q = allestisci()
+    sc = q["scena"]
     nome = ("prova-" if PROVA else "") + ("mano-spento" if SPENTO else "mano") + "-grezza.png"
     sc.render.filepath = str(USCITA / nome)
-    print("[mano] vertici del guanto:", len(valutata(g).vertices))
+    print("[mano] vertici del guanto:", len(valutata(q["guanto"]).vertices))
     bpy.ops.render.render(write_still=True)
     print("[mano] scritto", sc.render.filepath)
 
 
-main()
+if __name__ == "__main__":
+    main()

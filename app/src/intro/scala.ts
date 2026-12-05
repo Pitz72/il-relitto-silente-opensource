@@ -25,10 +25,12 @@
 //  destro.
 // ============================================================================
 
-export type Quadro = "scala" | "margine" | "oblo" | "faro" | "plancia" | "passaggio" | "sensori" | "cerca";
+// I tre ultimi sono delle scene dei finali (documento 43; app/src/finali): il muso della nave da sotto la prua, la
+// nave sola dove c'era il fuso, la partenza verso il Sole.
+export type Quadro = "scala" | "margine" | "oblo" | "faro" | "plancia" | "passaggio" | "sensori" | "cerca" | "muso" | "sola" | "partenza";
 type V3 = [number, number, number];
 /** il sole della nave, e la sua mappa d'ombra: uno per ripresa */
-type Sole = "poppa" | "prua" | "passaggio";
+type Sole = "poppa" | "prua" | "passaggio" | "muso" | "sola" | "partenza";
 /** I pezzi che si muovono, in radianti: il faro gira (intorno all'asse verticale) e alza la lampada (intorno
  *  all'asse delle forcelle); la barra del radar gira sul suo albero. */
 export interface Parti {
@@ -57,6 +59,12 @@ interface Inquadratura {
   ombraStretta?: { centro: V3; raggio: number };
   /** il cielo di questo quadro si guarda da un'altra parte (il passaggio: un'altra regione dello stesso cielo) */
   cieloVerso?: V3;
+  /** il Sole nel quadro (le scene dei finali): dove sta nel cielo, quanto è forte, e quanto è grande il suo disco
+   *  (il raggio, in radianti). La nave gli passa davanti e lo copre */
+  sole?: { dir: V3; forza: number; raggio: number };
+  /** quanta luce del cielo prende la nave, rispetto al solito (la partenza: la poppa è in controluce, e il nome si
+   *  deve leggere) */
+  cieloLuce?: number;
 }
 
 // ---- vettori -----------------------------------------------------------------
@@ -86,9 +94,19 @@ const SOLE = norm([-0.55, 0.62, 0.56]);
 // il sole della nave, ripresa per ripresa: prende i fianchi che la camera vede (da poppa il destro e la
 // piastra; da prua il sinistro, e il muso di striscio). Ogni quadro ha già il suo cielo.
 // Il passaggio: da dietro, a sinistra e dall'alto, perché prenda il fianco sinistro, il dorso e la poppa.
-const SOLE_NAVE: Record<Sole, V3> = { poppa: norm([-0.6, 0.45, 0.66]), prua: norm([0.34, 0.6, -0.72]), passaggio: norm([-0.45, 0.55, -0.7]) };
+export const SOLE_NAVE: Record<Sole, V3> = {
+  poppa: norm([-0.6, 0.45, 0.66]),
+  prua: norm([0.34, 0.6, -0.72]),
+  passaggio: norm([-0.45, 0.55, -0.7]),
+  // le scene dei finali: nell'universo della Santa Maria si viaggia dentro il Sistema Solare, e la nave riparte verso
+  // il Sole, che le sta davanti (43, §3). Nel muso e nel campo lungo la luce viene da davanti e di lato, perché prenda
+  // quello che la camera vede; nella partenza è il Sole che si vede nel quadro, e la nave è in controluce
+  muso: norm([0.85, -0.15, 0.5]),
+  sola: norm([0.86, 0.42, 0.2]),
+  partenza: norm([1, 0.021, -0.0105]),
+};
 // quanto erano larghi gli still di prima, in metri: `proietta` lo dice ancora all'intro, che ci regola i tempi
-const LARGHEZZA_NAVE: Record<Sole, number> = { poppa: 96, prua: 112, passaggio: 112 };
+const LARGHEZZA_NAVE: Record<Sole, number> = { poppa: 96, prua: 112, passaggio: 112, muso: 96, sola: 96, partenza: 96 };
 const rad = (gradi: number) => (gradi * Math.PI) / 180;
 /** Il riflesso dell'obiettivo: sopra quale luce nasce la striscia (in unità della scena, prima dell'esposizione) e
  *  quanto pesa nel quadro. Sobrio: deve sembrare un obiettivo, non un effetto. */
@@ -248,22 +266,107 @@ function allargata(cam: Inquadratura, a: { distanza: number; fov: number }): Inq
   return { ...cam, pos: somma(cam.nave, per(d, a.distanza)), fov: cam.fov * a.fov };
 }
 
+// ---- le scene dei finali (documento 43, §4 e §5) --------------------------------------------------------------
+/** Il muso (sulla frase «I cavi degli arpioni risultano riavvolti»): la camera sta a dritta della prua, un poco
+ *  sotto, e la guarda di profilo: in alto il fanale di prua, acceso, che non trova più niente; sotto il mento il
+ *  lanciarpioni con i due tubi vuoti, contro le stelle. La nave è ferma; la camera fa un carrello lentissimo
+ *  (centimetri al secondo), a velocità costante. Niente fuso: non c'è più. */
+export const MUSO = { da: [44.5, -7.4, 18.5] as V3, verso: [38.5, -1.6, 0] as V3, fov: 42, carrello: [-0.07, 0.012, -0.045] as V3 };
+/** La nave sola (sulla frase «Forse la massa nera è andata alla deriva»): la camera guarda dove guardava alla fine
+ *  della scala, e dove c'era il fuso c'è il cielo intero, con il nucleo della galassia. La nave è piccola e ferma, in
+ *  basso a sinistra; la camera arretra piano, a passo costante sulla scala logaritmica (`da` → `a` metri in `in`
+ *  secondi). `posto`: dove sta la nave nel quadro (0–1, dall'alto a sinistra). */
+export const SOLA = { da: 200, a: 430, in: 18, fov: 42, posto: [0.4, 0.57] as [number, number] };
+/** La partenza (sulla frase «Il reattore ricomincia a cantare il suo re… e la Santa Maria si allontana»): la scala
+ *  dell'intro all'incontrario. La camera è ferma, a poppa e appena a babordo; i quattro scarichi si accendono (le
+ *  braci si scaldano, poi la fiamma scoppia), e la nave se ne va diritta verso il Sole, a passo costante sulla
+ *  scala logaritmica, con un avvio morbido: da `vicino` a `lontano` metri in `dura` secondi. Il Sole sta poco
+ *  sopra e a sinistra del punto in cui la nave si perde, e lo scafo non lo copre mai.
+ *  `accende` e `parte`: i secondi del quadro in cui le braci cominciano a scaldarsi e la nave comincia ad andare
+ *  (di base; la scena dei finali li prende dalle parole della voce).
+ *  L'accensione (l'autore, 5 dicembre 2026: «nella scena verso il sole i propulsori devono essere più esplosivi»):
+ *  dopo `braci` secondi la fiamma non cresce, scoppia. In `attacco` secondi è al colmo, `colpo` volte più forte
+ *  della spinta che poi tiene (`spinta`: una volta e mezza quella dell'intro), e torna alla sua misura con il
+ *  tempo `scoppio` (in tre volte tanto il colpo è finito). `vampa`: la luce che i quattro getti danno alla poppa
+ *  quando la fiamma è alla sua misura; nel colpo cresce con lei. Niente scossa e niente scintille: un colpo solo
+ *  di luce, e poi una fiamma che tiene. */
+export const PARTENZA = {
+  camera: [-100, -1, -9] as V3,
+  guarda: norm([0.9915, 0.03, 0.125]),
+  fov: 36,
+  vicino: 100,
+  lontano: 9000,
+  dura: 15,
+  accende: 2.4,
+  parte: 7.9,
+  braci: 1.6,
+  attacco: 0.05,
+  colpo: 5,
+  scoppio: 0.55,
+  spinta: 1.5,
+  vampa: 0.5,
+  sole: { forza: 70, raggio: rad(0.085) },
+  /** la luce del cielo sulla poppa in controluce (tante volte il solito): «TSC-1972 · SANTA MARIA» si legge */
+  riempie: 2.4,
+};
+export interface TempiPartenza {
+  accende: number;
+  parte: number;
+  /** con il movimento ridotto: i reattori si accendono senza il colpo */
+  quieta?: boolean;
+}
+function delFinale(q: "muso" | "sola" | "partenza", t: number, tempi?: TempiPartenza): Inquadratura {
+  if (q === "muso") {
+    const M = MUSO;
+    return { pos: somma(M.da, per(M.carrello, t)), nave: [0, 0, 0], fov: rad(M.fov), avanti: verso(M.da, M.verso), sprite: "muso", faro: false, fuso: false, polvere: false, ombraStretta: { centro: [36, -1.5, 0], raggio: 11 } };
+  }
+  if (q === "sola") {
+    const S = SOLA;
+    const D = Math.exp(lerp(Math.log(S.da), Math.log(S.a), t / S.in));
+    const destra = norm(croce(DIREZIONE, [0, 1, 0])), su = croce(destra, DIREZIONE);
+    const tanX = Math.tan(rad(S.fov) / 2), tanY = tanX / (16 / 9);
+    // la camera mira accanto alla nave, quanto serve perché la nave stia al suo posto nel quadro
+    const mira = somma(per(destra, (0.5 - S.posto[0]) * 2 * tanX * D), per(su, (S.posto[1] - 0.5) * 2 * tanY * D));
+    return { pos: somma(mira, per(DIREZIONE, -D)), nave: [0, 0, 0], fov: rad(S.fov), avanti: DIREZIONE, sprite: "sola", faro: false, fuso: false, polvere: false };
+  }
+  const P = PARTENZA;
+  const u = clamp01((t - (tempi?.parte ?? P.parte)) / P.dura);
+  const D = Math.exp(lerp(Math.log(P.vicino), Math.log(P.lontano), Math.pow(u, 1.8)));
+  return { pos: P.camera, nave: [D - P.vicino, 0, 0], fov: rad(P.fov), avanti: P.guarda, sprite: "partenza", faro: false, fuso: false, polvere: false, sole: { dir: SOLE_NAVE.partenza, forza: P.sole.forza, raggio: P.sole.raggio }, cieloLuce: P.riempie };
+}
+
 /** I reattori nella scala (l'autore, 14 novembre 2026: «dovremmo fare un effetto di spegnimento dei reattori,
  *  per una questione di realismo la nave continuerà comunque ad avvicinarsi per inerzia»). Accesi all'inizio,
  *  mentre la camera è vicina; poi si spengono in due secondi scarsi, con due singhiozzi, e la fiamma si
  *  accorcia; negli scarichi resta la brace, che si raffredda piano. La nave non rallenta. Gli stessi due
  *  momenti vanno al motore audio (scaletta.ts, `reattori`): il re del reattore muore con la fiamma. */
 export const SPEGNIMENTO = { quando: 1.3, dura: 1.9, brace: 3.4 };
-export function reattori(q: Quadro, t: number): { forza: number; lunga: number; brace: number } {
-  // nei dettagli di F i reattori sono spenti da un pezzo, e la brace è fredda
-  if (q === "sensori" || q === "cerca") return { forza: 0, lunga: 0.2, brace: 0 };
-  if (q !== "scala") return { forza: 1, lunga: 1, brace: 0 };
+export function reattori(q: Quadro, t: number, tempi?: TempiPartenza): { forza: number; lunga: number; brace: number; vampa: number } {
+  // nei dettagli di F i reattori sono spenti da un pezzo, e la brace è fredda; così nel finale, finché la nave è ferma
+  if (q === "sensori" || q === "cerca" || q === "muso" || q === "sola") return { forza: 0, lunga: 0.2, brace: 0, vampa: 0 };
+  if (q === "partenza") {
+    // le braci si scaldano (e nell'ultimo quarto di secondo si arroventano: il respiro prima del colpo), poi la
+    // fiamma scoppia: subito al colmo, e in un secondo e mezzo alla misura che tiene. La brace sparisce nella fiamma
+    const P = PARTENZA;
+    const x = t - (tempi?.accende ?? P.accende);
+    if (x <= 0) return { forza: 0, lunga: 0.2, brace: 0, vampa: 0 };
+    const scalda = clamp01(x / P.braci), rovente = clamp01((x - (P.braci - 0.25)) / 0.25);
+    const brace = scalda * scalda * (3 - 2 * scalda) * (1 + 0.8 * rovente * rovente);
+    const y = x - P.braci;
+    if (y <= 0) return { forza: 0, lunga: 0.2, brace, vampa: 0 };
+    const quieta = tempi?.quieta === true;
+    const attacco = 1 - Math.exp(-y / (quieta ? 0.3 : P.attacco));
+    const colpo = quieta ? 0 : P.colpo * Math.exp(-y / P.scoppio);
+    const forza = P.spinta * attacco * (1 + colpo);
+    return { forza, lunga: 0.35 + 0.65 * attacco, brace: brace * (1 - attacco), vampa: (P.vampa * forza) / P.spinta };
+  }
+  if (q !== "scala") return { forza: 1, lunga: 1, brace: 0, vampa: 0 };
   const u = clamp01((t - SPEGNIMENTO.quando) / SPEGNIMENTO.dura);
-  if (u <= 0) return { forza: 1, lunga: 1, brace: 0 };
+  if (u <= 0) return { forza: 1, lunga: 1, brace: 0, vampa: 0 };
   const cala = Math.pow(1 - u, 1.6);
   const singhiozzi = 1 - 0.6 * Math.exp(-(((u - 0.16) / 0.045) ** 2)) - 0.45 * Math.exp(-(((u - 0.4) / 0.04) ** 2));
   const dopo = Math.max(0, t - SPEGNIMENTO.quando - SPEGNIMENTO.dura);
-  return { forza: cala * Math.max(0, singhiozzi), lunga: 0.2 + 0.8 * cala, brace: Math.min(1, u * 2.5) * Math.exp(-dopo / SPEGNIMENTO.brace) };
+  return { forza: cala * Math.max(0, singhiozzi), lunga: 0.2 + 0.8 * cala, brace: Math.min(1, u * 2.5) * Math.exp(-dopo / SPEGNIMENTO.brace), vampa: 0 };
 }
 
 /** Il margine: da dove guardava la camera (la direzione resta quella), e quanto si è avvicinata. */
@@ -282,8 +385,9 @@ function nelCieloDelMargine(latitudine: number, longitudine: number): V3 {
 }
 
 /** I quadri. `t` è il tempo del quadro, in secondi. */
-export function inquadratura(q: Quadro, t: number, faro = 0, faroGradi = 0): Inquadratura {
+export function inquadratura(q: Quadro, t: number, faro = 0, faroGradi = 0, tempi?: TempiPartenza): Inquadratura {
   if (q === "plancia") return oblo(t, faro, faroGradi);
+  if (q === "muso" || q === "sola" || q === "partenza") return delFinale(q, t, tempi);
   if (q === "passaggio") return passaggio(t);
   if (q === "sensori" || q === "cerca") return dettaglio(q, t);
   if (q === "margine") {
@@ -311,7 +415,8 @@ const direzioneCielo = (q: Quadro): V3 => {
 /** I quadri nuovi non hanno stelle loro (costerebbero quasi un secondo ciascuno): usano quelle di un altro quadro,
  *  viste dalla loro parte. Il passaggio quelle del margine, i dettagli quelle della scala (lo stesso cielo del
  *  quadro largo che li circonda). */
-const CIELO_DI: Partial<Record<Quadro, Quadro>> = { passaggio: "margine", sensori: "scala", cerca: "scala" };
+// Le scene dei finali guardano il cielo della scala: lo stesso cielo, senza più il fuso davanti.
+const CIELO_DI: Partial<Record<Quadro, Quadro>> = { passaggio: "margine", sensori: "scala", cerca: "scala", muso: "scala", sola: "scala", partenza: "scala" };
 
 // ---- i pezzi che si muovono: matrici 4×4 per colonne, come le vuole WebGL -----------------------------
 type M4 = number[];
@@ -650,6 +755,7 @@ uniform vec3 uSole, uOcchio, uSoleLuce, uCieloLuce, uLente;
 uniform vec4 uLuci;   // l'oblò, i fanali, la luce dell'uscita, la lente del faro
 uniform vec2 uTexel;
 uniform float uSpinta, uLunga, uBrace, uT, uPendenza;
+uniform vec3 uScarichi[4]; uniform float uVampa;   // i cuori delle quattro fiamme, e quanta luce danno alla poppa
 const float PI = 3.14159265;
 void main(){
   vec3 N = normalize(n);
@@ -755,6 +861,16 @@ void main(){
   c += alb * uCieloLuce * (0.65 + 0.35 * N.y);
   // da vicino, un filo di luce fredda di taglio (la galassia, dall'alto) stacca le forme dal nero
   c += vicino * mix(vec3(0.04), alb, met) * vec3(0.55, 0.70, 1.0) * 0.32 * pow(1.0 - NV, 3.0) * (0.35 + 0.65 * max(N.y, 0.0));
+  // la vampa dei reattori sulla poppa, alla partenza del finale (altrove uVampa è zero, e non cambia niente):
+  // quattro luci azzurre nei cuori delle fiamme, che scemano con la distanza
+  if (uVampa > 0.0) {
+    float v = 0.0;
+    for (int i = 0; i < 4; i++) {
+      vec3 d = uScarichi[i] - p; float r2 = dot(d, d);
+      v += max(dot(N, d) * inversesqrt(r2), 0.0) / (1.0 + r2 * 0.05);
+    }
+    c += mix(alb, vec3(0.35), 0.5 * met) * vec3(0.55, 0.76, 1.0) * uVampa * v;
+  }
   o = vec4(c + emi, 1.0);
 }`;
 // L'ombra: la nave vista dal sole, solo la profondità.
@@ -768,6 +884,18 @@ void main(){ }`;
 const FS_COPIA = TESTA + `
 in vec2 uv; out vec4 o; uniform sampler2D uTex;
 void main(){ o = texture(uTex, uv); }`;
+
+// Il Sole delle scene dei finali: un disco piccolissimo e accecante (43, §3), con il suo alone stretto. Il bagliore
+// largo e la striscia dell'obiettivo li fa la resa finale, come per ogni luce forte.
+const FS_SOLE = TESTA + VISTA + `
+in vec2 uv; out vec4 o;
+uniform vec3 uDir, uTinta; uniform float uForza, uRaggio;
+void main(){
+  float x = acos(clamp(dot(vista(uv), uDir), -1.0, 1.0)) / uRaggio;
+  float disco = smoothstep(1.2, 0.8, x);
+  float alone = 0.03 * exp(-x * 0.55) + 0.0022 * exp(-x * 0.085);
+  o = vec4(uTinta * uForza * (disco + alone), 1.0);
+}`;
 
 const VS_LUCI = TESTA + `
 in vec3 aP; in float aI;
@@ -947,6 +1075,10 @@ export interface OpzioniQuadro {
   /** il riflesso dell'obiettivo (la striscia delle luci forti): di base come dice il motore (`riflessi`); l'oblò
    *  della plancia no, perché lì si guarda da un vetro e non da un obiettivo */
   riflessi?: boolean;
+  /** la plancia delle scene dei finali: dall'oblò si vedono solo le stelle, il fuso non c'è più */
+  senzaFuso?: boolean;
+  /** la partenza: quando le braci cominciano a scaldarsi e quando la nave comincia ad andare (secondi del quadro) */
+  tempi?: TempiPartenza;
 }
 
 export class Scala {
@@ -990,13 +1122,14 @@ export class Scala {
     this.P.su = this.programma(VS_PIENO, FS_SU);
     this.P.finale = this.programma(VS_PIENO, FS_FINALE);
     this.P.striscia = this.programma(VS_PIENO, FS_STRISCIA);
+    this.P.sole = this.programma(VS_PIENO, FS_SOLE);
 
     this.vaoPieno = gl.createVertexArray()!;
     gl.bindVertexArray(this.vaoPieno);
     const buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    for (const nome of ["forno", "cielo", "fuso", "fascio", "giu", "su", "finale", "copia", "striscia"]) {
+    for (const nome of ["forno", "cielo", "fuso", "fascio", "giu", "su", "finale", "copia", "striscia", "sole"]) {
       const loc = gl.getAttribLocation(this.P[nome].p, "a");
       if (loc >= 0) {
         gl.enableVertexAttribArray(loc);
@@ -1100,7 +1233,7 @@ export class Scala {
 
   /** La camera di un quadro con le sue opzioni (la scala allargata, alla fine). */
   private camera(q: Quadro, t: number, opz: OpzioniQuadro = {}): Inquadratura {
-    const cam = inquadratura(q, t, opz.faro ?? 0, opz.faroGradi ?? 0);
+    const cam = inquadratura(q, t, opz.faro ?? 0, opz.faroGradi ?? 0, opz.tempi);
     return opz.allarga ? allargata(cam, allargamento(opz.allarga)) : cam;
   }
 
@@ -1588,8 +1721,20 @@ export class Scala {
     gl.bindVertexArray(cielo.stelle.vao);
     gl.drawArrays(gl.POINTS, 0, cielo.stelle.n);
 
+    // 2b. il Sole (le scene dei finali): si somma al cielo; la nave, dopo, gli passa davanti
+    if (cam.sole) {
+      gl.useProgram(P.sole.p);
+      vista(P.sole);
+      gl.uniform3fv(P.sole.u.uDir, cam.sole.dir);
+      gl.uniform3f(P.sole.u.uTinta, 1.0, 0.965, 0.9);
+      gl.uniform1f(P.sole.u.uForza, cam.sole.forza);
+      gl.uniform1f(P.sole.u.uRaggio, cam.sole.raggio);
+      gl.bindVertexArray(this.vaoPieno);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+
     // 3. il fuso: copre tutto quello che sta dietro
-    if (cam.fuso) {
+    if (cam.fuso && !opz.senzaFuso) {
       const asse: V3 = [0, Math.sin(FUSO.inclinazione), Math.cos(FUSO.inclinazione)];
       const A = somma(FUSO.centro, per(asse, -FUSO.semiLunghezza)), Bp = somma(FUSO.centro, per(asse, FUSO.semiLunghezza));
       gl.blendFunc(gl.ZERO, gl.ONE_MINUS_SRC_ALPHA);
@@ -1654,7 +1799,7 @@ export class Scala {
       const lontana = Math.hypot(occhio[0], occhio[1], occhio[2]);
       // i fanali respirano; la spinta trema appena, e nella scala si spegne; il faro è acceso dove cerca
       const respiro = 0.55 + 0.45 * Math.sin((t * 2 * Math.PI) / 2.6) ** 2;
-      const R = reattori(q, t);
+      const R = reattori(q, t, opz.tempi);
       const spinta = (0.92 + 0.08 * Math.sin(t * 9.1) * Math.sin(t * 3.7)) * R.forza;
       const parti = new Float32Array(matriciParti(cam.parti, N.dati.parti).flat());
       const ombra = this.ombraDi(chi, cam.ombraStretta, parti);
@@ -1687,13 +1832,18 @@ export class Scala {
       gl.uniform3fv(Ps.u.uOcchio, occhio);
       gl.uniform3fv(Ps.u.uSole, SOLE_NAVE[chi]);
       gl.uniform3f(Ps.u.uSoleLuce, LUCE_NAVE.sole[0], LUCE_NAVE.sole[1], LUCE_NAVE.sole[2]);
-      gl.uniform3f(Ps.u.uCieloLuce, LUCE_NAVE.cielo[0], LUCE_NAVE.cielo[1], LUCE_NAVE.cielo[2]);
+      const kc = cam.cieloLuce ?? 1;
+      gl.uniform3f(Ps.u.uCieloLuce, LUCE_NAVE.cielo[0] * kc, LUCE_NAVE.cielo[1] * kc, LUCE_NAVE.cielo[2] * kc);
       gl.uniform4f(Ps.u.uLuci, LUCE_NAVE.oblo, LUCE_NAVE.fanali * respiro, LUCE_NAVE.uscita, cam.faro ? (cam.parti ? LUCE_NAVE.faroVicino : LUCE_NAVE.faro) : 0.25);
       gl.uniform2f(Ps.u.uTexel, 1 / N.dati.tessitura[0], 1 / N.dati.tessitura[1]);
       gl.uniform1f(Ps.u.uPendenza, N.dati.pendenza);
       gl.uniform1f(Ps.u.uSpinta, LUCE_NAVE.spinta * spinta);
       gl.uniform1f(Ps.u.uLunga, R.lunga);
       gl.uniform1f(Ps.u.uBrace, R.brace);
+      // i cuori delle fiamme, qualche metro dietro gli scarichi: il bagliore, e la luce che danno alla poppa
+      const cuori = L.scarichi.map((p): V3 => [p[0] - FIAMMA.bagliore, p[1], p[2]]);
+      gl.uniform1f(Ps.u.uVampa, R.vampa);
+      gl.uniform3fv(Ps.u.uScarichi, new Float32Array(cuori.slice(0, 4).flat()));
       gl.uniform1f(Ps.u.uT, t);
       const tessiture: [string, WebGLTexture][] = [["uColore", N.colore], ["uRuvido", N.ruvido], ["uMetallo", N.metallo], ["uRilievo", N.rilievo], ["uOmbra", ombra.tex]];
       tessiture.forEach(([nome, tex], k) => {
@@ -1769,9 +1919,8 @@ export class Scala {
       // quanto si vede un punto (0–1): cinque prove intorno, perché una luce che spunta dietro lo spigolo della poppa
       // non si accenda di colpo
       const siVede = (p: V3) => [-1, -0.5, 0, 0.5, 1].reduce((v, dz) => v + (coperta([p[0], p[1], p[2] + dz]) ? 0 : 0.2), 0);
-      // il bagliore della spinta sta nel cuore della fiamma, qualche metro dietro gli scarichi: da dietro è pieno, di
-      // fianco resta (meno forte), e da davanti lo copre la nave
-      const cuori = L.scarichi.map((p): V3 => [p[0] - FIAMMA.bagliore, p[1], p[2]]);
+      // il bagliore della spinta sta nel cuore della fiamma (`cuori`): da dietro è pieno, di fianco resta (meno forte),
+      // e da davanti lo copre la nave
       aloni([...L.fanali.map((p): [V3, number] => [p, 2.2 * respiro * verso_(p, dietro)]), [L["oblò"], 0.9 * verso_(L["oblò"], [1, 0, 0])]], [1.0, 0.62, 0.22]);
       aloni([[L.uscita, 0.5 * verso_(L.uscita, [0, 0, 1])]], [1.0, 0.86, 0.45]);
       // da lontano la spinta non copre il respiro dei fanali

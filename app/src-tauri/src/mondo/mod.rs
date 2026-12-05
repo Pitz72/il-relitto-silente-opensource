@@ -18,6 +18,7 @@ pub mod brusio;
 pub mod colpi;
 pub mod dsp;
 pub mod fiato;
+pub mod finale;
 pub mod fondi;
 pub mod interfaccia;
 pub mod intro;
@@ -49,6 +50,7 @@ use brusio::Brusio;
 use colpi::{Bus, Canale, Colpo, Corpo, Lastra};
 use dsp::{db, morbido, Biquad, Caso, Inseguitore, Pettine, Scorrevole, UnPolo};
 use fiato::Fiato;
+use finale::Finale;
 use fondi::{Pompe, Ventilazione, Ventola};
 use intro::Intro;
 use livelli::Lineari;
@@ -141,6 +143,8 @@ pub enum Comando {
     Livelli(Livelli),
     /// l'intro comincia, con i momenti dell'animatic (`Some`), o si ferma (`None`)
     Intro(Option<intro::DatiIntro>),
+    /// la scena di un finale comincia, o salta avanti, con i suoi momenti (`Some`), o si ferma (`None`)
+    Finale(Option<finale::DatiFinale>),
     /// un tocco su un pulsante: il suono dell’interfaccia (bibbia sonora, §5.8)
     Tocco(Gesto),
     /// il menu principale: il mondo tace, l’interfaccia è tutta membrana, e suona la musica
@@ -518,6 +522,8 @@ pub struct Mondo {
     lv: Lineari,
     /// il suono dell'intro (intro.rs)
     intro: Intro,
+    /// il suono della scena di un finale (finale.rs)
+    finale: Finale,
     c_generale: Scorrevole,
     c_ossa: Scorrevole,
     pausa: Scorrevole,
@@ -667,6 +673,7 @@ impl Mondo {
             livelli: Livelli::default(),
             lv: Livelli::default().lineari(),
             intro: Intro::nuovo(sr, seme ^ 0x1A7),
+            finale: Finale::nuovo(sr, seme ^ 0xF1A),
             c_generale: Scorrevole::nuovo(1.0),
             c_ossa: Scorrevole::nuovo(1.0),
             pausa: Scorrevole::nuovo(1.0),
@@ -712,6 +719,7 @@ impl Mondo {
         self.voci_radio.sgombra();
         self.racconto.sgombra();
         self.intro.sgombra();
+        self.finale.sgombra();
     }
 
     /// Un colpo nella sua strada, sul canale degli effetti.
@@ -749,6 +757,8 @@ impl Mondo {
     pub fn cartella_musica(&mut self, cartella: std::path::PathBuf) {
         // l'intro ha i suoi due file (la voce di L.V. e il tema), e un lettore suo
         self.intro.con_cartella(cartella.clone());
+        // la scena di un finale ha le frasi di William e la sua musica, e due lettori suoi
+        self.finale.con_cartella(cartella.clone());
         // le voci della nave stanno nella stessa cartella, con un lettore loro
         self.voci_nave.con_cartella(cartella.clone(), true);
         self.voci_radio.con_cartella(cartella.clone(), false);
@@ -790,6 +800,18 @@ impl Mondo {
                 self.intro.avvia(&d);
             }
             Comando::Intro(None) => self.intro.ferma(0.8),
+            Comando::Finale(Some(d)) => {
+                // la scena prende il posto del mondo. Quello che la regia aveva messo in programma al finale (il
+                // silenzio, la plancia del risveglio, la musica della chiusura) non deve più arrivare: lo racconta
+                // la scena, con i suoi tempi. William del gioco tace (la sua voce, nella scena, ha i suoi file), la
+                // musica che c'era sfuma, e il mondo si spegne in fretta: il portello si chiude sul nero
+                self.dimentica_il_programmato();
+                self.racconto.zitto();
+                self.musica.avvia(Brano::Silenzio);
+                self.esegui(Azione::Silenzio(0.8));
+                self.finale.avvia(&d);
+            }
+            Comando::Finale(None) => self.finale.ferma(0.8),
             Comando::Pausa(si) => self.pausa.verso(if si { db(-10.0) } else { 1.0 }, 0.4, sr),
             Comando::Tocco(g) => self.tocco(g),
             Comando::Menu(si) => {
@@ -892,6 +914,7 @@ impl Mondo {
         self.passo_membrana(dt);
         self.musica.passo(dt);
         self.intro.passo(dt);
+        self.finale.passo(dt);
         self.passo_anello(dt);
         self.passo_voci_nave(dt);
         for i in 0..PIOGGE {
@@ -1260,10 +1283,18 @@ impl Mondo {
             }
             l += sl;
             r += sr_;
+            // la scena di un finale (finale.rs): la voce è William, e va con lui sotto il suo tetto
+            let scena = if self.finale.attiva() { Some(self.finale.campione()) } else { None };
             // William (documento 41): il narratore, asciutto, sul cursore del parlato
             let (wl, wr) = self.racconto.campione();
             let kw = vp * gp * LIV_WILLIAM;
             let (mut wl, mut wr) = (wl * kw, wr * kw);
+            if let Some(u) = &scena {
+                // fuori dalla pausa, come l'intro: nella scena non ci sono pannelli
+                let k = vg * gp * LIV_WILLIAM;
+                wl += u.voce.0 * k;
+                wr += u.voce.1 * k;
+            }
             // i suoi picchi li tiene un tetto suo: così il limitatore del mixer non abbassa il mondo a ogni sua
             // consonante forte
             let pw = wl.abs().max(wr.abs());
@@ -1285,6 +1316,14 @@ impl Mondo {
                 let kpa = vg * gp;
                 l += u.suoni.0 * kfx + u.re.0 * kmu + u.tema.0 * kfile + u.voce.0 * kpa;
                 r += u.suoni.1 * kfx + u.re.1 * kmu + u.tema.1 * kfile + u.voce.1 * kpa;
+            }
+            // la scena di un finale: i suoni della nave sul cursore degli effetti, al livello del sound design
+            // dell'intro; la musica su quello della musica, come i file
+            if let Some(u) = scena {
+                let kfx = vg * ge * lv.intro;
+                let kfile = LIV_MUSICA * vg * gmus * s_musica * lv.musica;
+                l += u.suoni.0 * kfx + u.musica.0 * kfile;
+                r += u.suoni.1 * kfx + u.musica.1 * kfile;
             }
             // l’interfaccia: asciutta, fuori dalla pausa e dall’ingresso (si tocca anche lì)
             l += ui.0 * vg;

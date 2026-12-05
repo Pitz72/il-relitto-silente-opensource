@@ -1,0 +1,205 @@
+// ============================================================================
+//  La pagina del registro di bordo (43-le-scene-dei-finali.md, §6): carta un poco ingiallita, le righe, la luce
+//  della plancia che la sfiora, e la riga del finale che si scrive a mano, tratto dopo tratto, mentre William la
+//  dice. Si vede la penna che scrive, non una scritta che compare: ogni glifo è una fila di spezzate (penna.ts, un
+//  carattere a tratto unico di quelli fatti per i plotter) e la penna le percorre a velocità costante.
+//  Tutto disegnato qui, in un canvas: nessuna immagine.
+// ============================================================================
+import { PENNA } from "./penna";
+import type { RigaScritta } from "./regia";
+
+/** Un rettangolo del quadro, in punti. */
+export interface Area {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+interface Tratto {
+  /** i punti, in unità del carattere, dall'inizio della riga (la y in su) */
+  p: number[];
+  /** quanta strada ha fatto la penna quando comincia questo tratto, e quanto è lungo */
+  da: number;
+  lungo: number;
+}
+interface Riga {
+  tratti: Tratto[];
+  /** tutta la strada della penna: i tratti, più i salti da un tratto all'altro (che costano la metà) */
+  strada: number;
+  larga: number;
+}
+
+const ricordate = new Map<string, Riga>();
+
+/** I tratti di una riga, con la strada che la penna fa per scriverla. */
+export function rigaDi(testo: string): Riga {
+  const fatta = ricordate.get(testo);
+  if (fatta) return fatta;
+  const tratti: Tratto[] = [];
+  let x = 0, strada = 0;
+  let ultimo: [number, number] | null = null;
+  for (const c of testo) {
+    const g = PENNA[c] ?? PENNA["?"];
+    for (const t of g.t) {
+      const p = t.map((v, i) => (i % 2 === 0 ? v + x : v));
+      if (ultimo) strada += Math.hypot(p[0] - ultimo[0], p[1] - ultimo[1]) * 0.5;
+      let lungo = 0;
+      for (let i = 2; i < p.length; i += 2) lungo += Math.hypot(p[i] - p[i - 2], p[i + 1] - p[i - 1]);
+      tratti.push({ p, da: strada, lungo });
+      strada += lungo;
+      ultimo = [p[p.length - 2], p[p.length - 1]];
+    }
+    x += g.a;
+  }
+  const riga = { tratti, strada, larga: x };
+  ricordate.set(testo, riga);
+  return riga;
+}
+
+const caso = (a: number, b = 0) => {
+  const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+/** La carta: fatta una volta, in una tela sua (le fibre, le macchie leggere, le righe stampate). */
+let carta: HTMLCanvasElement | null = null;
+const CARTA = { w: 1600, h: 670 };
+function laCarta(): HTMLCanvasElement {
+  if (carta) return carta;
+  const c = document.createElement("canvas");
+  c.width = CARTA.w;
+  c.height = CARTA.h;
+  const g = c.getContext("2d")!;
+  // il fondo: avorio un poco ingiallito, più scuro verso i bordi
+  g.fillStyle = "#cbc3a8";
+  g.fillRect(0, 0, c.width, c.height);
+  // le nuvole della carta vecchia: macchie larghe, appena più calde o più grigie
+  for (let i = 0; i < 90; i++) {
+    const x = caso(i, 1) * c.width, y = caso(i, 2) * c.height, r = 60 + caso(i, 3) * 260;
+    const gr = g.createRadialGradient(x, y, 0, x, y, r);
+    const calda = caso(i, 4) > 0.5;
+    gr.addColorStop(0, calda ? "rgba(176,150,96,0.10)" : "rgba(120,124,118,0.09)");
+    gr.addColorStop(1, calda ? "rgba(176,150,96,0)" : "rgba(120,124,118,0)");
+    g.fillStyle = gr;
+    g.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+  // le fibre: tratti corti e chiari, tratti corti e scuri
+  for (let i = 0; i < 5200; i++) {
+    const x = caso(i, 5) * c.width, y = caso(i, 6) * c.height, a = caso(i, 7) * Math.PI, l = 3 + caso(i, 8) * 12;
+    g.strokeStyle = caso(i, 9) > 0.5 ? "rgba(255,250,235,0.11)" : "rgba(70,62,44,0.07)";
+    g.lineWidth = 0.6;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l * 0.35);
+    g.stroke();
+  }
+  // la grana fine
+  const d = g.getImageData(0, 0, c.width, c.height);
+  for (let i = 0; i < d.data.length; i += 4) {
+    const v = (caso(i, 11) + caso(i, 17) - 1) * 9;
+    d.data[i] += v;
+    d.data[i + 1] += v;
+    d.data[i + 2] += v;
+  }
+  g.putImageData(d, 0, 0);
+  carta = c;
+  return c;
+}
+
+/** Dove stanno le righe sulla pagina, in frazioni dell'area: il margine a sinistra, la prima riga, il passo, e
+ *  quanto è larga al più una riga scritta. */
+const PAGINA = { margine: 0.17, prima: 0.3, passo: 0.172, larga: 0.66, storta: -0.012 };
+
+/** Disegna la pagina con quello che la penna ha scritto fino all'istante t. `ridotto`: le righe compaiono intere,
+ *  in dissolvenza, invece di scriversi. */
+export function disegnaRegistro(g: CanvasRenderingContext2D, area: Area, righe: readonly RigaScritta[], t: number, ridotto: boolean): void {
+  const { x, y, w, h } = area;
+  g.save();
+  g.beginPath();
+  g.rect(x, y, w, h);
+  g.clip();
+  // la pagina sta appena storta, come un registro posato su una console; è più grande del quadro
+  g.translate(x + w / 2, y + h / 2);
+  g.rotate(PAGINA.storta);
+  g.translate(-w / 2, -h / 2);
+  const k = 1.04;
+  g.drawImage(laCarta(), -(k - 1) * w * 0.5, -(k - 1) * h * 0.5, w * k, h * k);
+  // le righe stampate (grigio azzurro, tenue) e il filo del margine (rosso spento)
+  g.lineWidth = Math.max(1, h * 0.0016);
+  g.strokeStyle = "rgba(70,96,120,0.34)";
+  for (let i = -1; i < 6; i++) {
+    const yy = (PAGINA.prima + i * PAGINA.passo) * h + h * 0.012;
+    g.beginPath();
+    g.moveTo(-w * 0.05, yy);
+    g.lineTo(w * 1.05, yy);
+    g.stroke();
+  }
+  g.strokeStyle = "rgba(150,70,60,0.36)";
+  g.beginPath();
+  g.moveTo(w * (PAGINA.margine - 0.035), -h * 0.05);
+  g.lineTo(w * (PAGINA.margine - 0.035), h * 1.05);
+  g.stroke();
+
+  // la scrittura: tutte le righe alla stessa misura, quella che fa stare la più larga nella pagina
+  const misurate = righe.map((r) => rigaDi(r.testo));
+  const piuLarga = Math.max(1, ...misurate.map((m) => m.larga));
+  const s = (PAGINA.larga * w) / piuLarga;
+  g.lineCap = "round";
+  g.lineJoin = "round";
+  righe.forEach((r, i) => {
+    const m = misurate[i];
+    const u = ridotto ? 1 : Math.max(0, Math.min(1, (t - r.da) / (r.a - r.da)));
+    const alfa = ridotto ? Math.max(0, Math.min(1, (t - r.da) / 1.2)) : 1;
+    if (u <= 0 || alfa <= 0) return;
+    const fin = u * m.strada;
+    const x0 = PAGINA.margine * w, y0 = (PAGINA.prima + i * PAGINA.passo) * h;
+    const traccia = () => {
+      g.beginPath();
+      for (const tr of m.tratti) {
+        if (tr.da >= fin) break;
+        let resta = fin - tr.da;
+        g.moveTo(x0 + tr.p[0] * s, y0 - tr.p[1] * s);
+        for (let q = 2; q < tr.p.length; q += 2) {
+          const dx = tr.p[q] - tr.p[q - 2], dy = tr.p[q + 1] - tr.p[q - 1];
+          const l = Math.hypot(dx, dy);
+          if (l <= resta) {
+            g.lineTo(x0 + tr.p[q] * s, y0 - tr.p[q + 1] * s);
+            resta -= l;
+          } else {
+            const f = l > 0 ? resta / l : 0;
+            g.lineTo(x0 + (tr.p[q - 2] + dx * f) * s, y0 - (tr.p[q - 1] + dy * f) * s);
+            break;
+          }
+        }
+      }
+      g.stroke();
+    };
+    // l'inchiostro: un blu nero; sotto, un alone appena più largo, come sulla carta che beve
+    g.globalAlpha = 0.16 * alfa;
+    g.strokeStyle = "#1c2a44";
+    g.lineWidth = Math.max(1.6, s * 46);
+    traccia();
+    g.globalAlpha = 0.92 * alfa;
+    g.strokeStyle = "#141c2c";
+    g.lineWidth = Math.max(1.1, s * 21);
+    traccia();
+    g.globalAlpha = 1;
+  });
+  g.restore();
+
+  // la luce della plancia che sfiora la pagina: fredda dall'alto a sinistra, e l'ombra che chiude gli angoli
+  g.save();
+  g.beginPath();
+  g.rect(x, y, w, h);
+  g.clip();
+  g.globalCompositeOperation = "multiply";
+  const luce = g.createRadialGradient(x + w * 0.34, y + h * 0.3, h * 0.1, x + w * 0.42, y + h * 0.42, w * 0.78);
+  luce.addColorStop(0, "rgb(236,240,244)");
+  luce.addColorStop(0.45, "rgb(170,178,186)");
+  luce.addColorStop(1, "rgb(34,40,50)");
+  g.fillStyle = luce;
+  g.fillRect(x, y, w, h);
+  g.globalCompositeOperation = "source-over";
+  g.restore();
+}

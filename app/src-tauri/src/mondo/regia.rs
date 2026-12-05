@@ -258,7 +258,7 @@ impl Mondo {
     /// loro coda), le voci in fila e l’anello del Piccolo. E quello che le cose rimandate avrebbero rimesso a
     /// posto, perché non resti a metà: la radio della plancia, i fondi abbassati, il re toccato, il fiato in
     /// ascolto, il filo.
-    fn dimentica_il_programmato(&mut self) {
+    pub(super) fn dimentica_il_programmato(&mut self) {
         let sr = self.sr;
         self.automazioni.clear();
         self.colpi.retain(|c| !c.in_attesa());
