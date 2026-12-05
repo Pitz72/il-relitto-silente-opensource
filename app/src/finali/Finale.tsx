@@ -10,7 +10,7 @@
 //                    (strumenti/finali/pugno.py); il battito verde è l'immagine accesa posata sulla spenta
 //    la plancia, il ripiano, la radio, i comandi
 //    la partenza     i reattori si accendono e la Santa Maria se ne va verso il Sole
-//    il registro     la riga che William firma, scritta a mano mentre la dice (registro.ts)
+//    il registro     la riga che William firma, scritta a mano mentre il computer di bordo la dice (registro.ts)
 //  Si salta con Esc, Spazio o un clic: dalla scena alla riga del registro; ancora una volta, ai titoli di coda.
 //  Con il movimento ridotto ogni inquadratura ha la sua versione ferma (§2 dello storyboard).
 //  La voce, la musica e i suoni della nave li suona il motore audio (mondo/finale.rs), con i momenti di questa regia.
@@ -33,8 +33,10 @@ interface Opzioni {
   ridotto: boolean;
   sottotitoli: boolean;
   ridotta: boolean;
-  /** la voce si sente: allora le frasi non compaiono */
+  /** la voce di William si sente: allora le sue frasi non compaiono */
   voce: boolean;
+  /** il computer di bordo si sente: dice la riga del registro */
+  computer: boolean;
   /** …a meno che chi gioca le voglia anche scritte */
   scritte: boolean;
 }
@@ -109,6 +111,7 @@ export default function Finale({
   ridotto,
   grana = "mossa",
   voce = false,
+  computer,
   scritte = false,
   pellicola = true,
   sottotitoli = false,
@@ -129,6 +132,9 @@ export default function Finale({
   /** la voce si sente (il suono c'è e il parlato non è a zero): allora le frasi non compaiono. Senza voce (la
    *  revisione nel browser, il parlato a zero) le frasi ci sono, e restano il tempo che serve a leggerle */
   voce?: boolean;
+  /** il computer di bordo si sente (il suono c'è e il parlato non è a zero): dice la riga del registro, come nel
+   *  gioco, anche dove la voce di William non c'è. Se non è detto, va con la voce */
+  computer?: boolean;
   /** le parole della voce compaiono anche scritte («Sottotitoli della cinematica» nelle Opzioni) */
   scritte?: boolean;
   /** l'effetto pellicola (scheda Grafica) */
@@ -153,16 +159,17 @@ export default function Finale({
   const salta = useRef<HTMLDivElement>(null);
   const annuncio = useRef<HTMLDivElement>(null);
 
-  const [opzioni, setOpzioni] = useState<Opzioni>(() => ({ ridotto: ridotto ?? preferisceMenoMovimento(), sottotitoli: revisione || sottotitoli, ridotta: leggera, voce, scritte }));
+  const [opzioni, setOpzioni] = useState<Opzioni>(() => ({ ridotto: ridotto ?? preferisceMenoMovimento(), sottotitoli: revisione || sottotitoli, ridotta: leggera, voce, computer: computer ?? voce, scritte }));
   const opz = useRef(opzioni);
   opz.current = opzioni;
   useEffect(() => {
     if (revisione) return;
-    setOpzioni((o) => (o.voce === voce && o.scritte === scritte && o.sottotitoli === sottotitoli && o.ridotta === leggera ? o : { ...o, voce, scritte, sottotitoli, ridotta: leggera }));
-  }, [revisione, voce, scritte, sottotitoli, leggera]);
+    const pc = computer ?? voce;
+    setOpzioni((o) => (o.voce === voce && o.computer === pc && o.scritte === scritte && o.sottotitoli === sottotitoli && o.ridotta === leggera ? o : { ...o, voce, computer: pc, scritte, sottotitoli, ridotta: leggera }));
+  }, [revisione, voce, computer, scritte, sottotitoli, leggera]);
 
   // la regia: con la voce i tempi sono i suoi; senza, ogni frase resta quanto serve a leggerla
-  const R = useMemo(() => regia(battute, { voce: opzioni.voce }), [battute, opzioni.voce]);
+  const R = useMemo(() => regia(battute, { voce: opzioni.voce, computer: opzioni.computer }), [battute, opzioni.voce, opzioni.computer]);
   const reg = useRef<Regia>(R);
   reg.current = R;
 
@@ -452,7 +459,7 @@ export default function Finale({
       R.dette.forEach((d, i) => {
         const el = testi.current[i];
         if (!el) return;
-        const op = o.voce && !o.scritte && d.file ? 0 : opacitaDetta(d, t);
+        const op = d.sentita && !o.scritte ? 0 : opacitaDetta(d, t);
         if (op <= 0) {
           if (el.style.visibility !== "hidden") {
             el.style.opacity = "0";
@@ -492,9 +499,9 @@ export default function Finale({
   // ---- il suono: lo suona il motore audio, con i momenti di questa regia ----
   useEffect(() => {
     if (!pronta || revisione) return;
-    void mandaFinale({ ...datiPerIlSuono(R, { voce: opzioni.voce }), da: tempo.current });
+    void mandaFinale({ ...datiPerIlSuono(R), da: tempo.current });
     return () => void mandaFinale(null);
-  }, [pronta, revisione, R, opzioni.voce]);
+  }, [pronta, revisione, R]);
 
   // ---- il tempo ----------------------------------------------------------------------------
   useEffect(() => {
@@ -548,7 +555,7 @@ export default function Finale({
     const registro = R.tratti.find((x) => x.ripresa === "registro");
     if (registro && tempo.current < registro.inizio - 0.05) {
       vai(registro.inizio);
-      if (!revisione) void mandaFinale({ ...datiPerIlSuono(R, { voce: opz.current.voce }), da: registro.inizio });
+      if (!revisione) void mandaFinale({ ...datiPerIlSuono(R), da: registro.inizio });
       return;
     }
     vai(R.durata);
@@ -715,7 +722,7 @@ export default function Finale({
               qualità ridotta
             </label>
             <label>
-              <input type="checkbox" checked={opzioni.voce} onChange={(e) => setOpzioni({ ...opzioni, voce: e.target.checked })} />
+              <input type="checkbox" checked={opzioni.voce} onChange={(e) => setOpzioni({ ...opzioni, voce: e.target.checked, computer: e.target.checked })} />
               con le voci (senza i loro testi)
             </label>
             <span className="misura">{fps}</span>

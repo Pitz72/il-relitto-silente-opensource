@@ -1,5 +1,6 @@
 //! Il suono della scena di un finale (43-le-scene-dei-finali.md, §1, §2 e §5): la voce fuori campo di William,
-//! frase per frase; la musica della chiusura, che entra con la parte del finale e sta sotto la voce, ferma; e i
+//! frase per frase (la riga del registro, che porta il suo nome, la dice il computer di bordo con la voce di
+//! servizio: la presa che il gioco ha già, e che nel gioco sta al livello di William); la musica della chiusura, che entra con la parte del finale e sta sotto la voce, ferma; e i
 //! pochi suoni della nave, nelle inquadrature da dentro (il portello, i fermi del casco e il colpo d'aria, la
 //! ventilazione, il tic del radar, i relè dei comandi, la mezza spinta). Fuori dalla nave non c'è suono.
 //!
@@ -33,10 +34,11 @@ use serde::{Deserialize, Serialize};
 use super::colpi::{self, Bus, Colpo, Corpo};
 use super::dsp::{db, Caso, Scorrevole};
 use super::fondi::Ventilazione;
-use super::musica_file::{Biblioteca, Dopo, Lettore, Pezzo, Richiesta, VOCI_FP};
+use super::musica_file::{Biblioteca, Dopo, Lettore, Pezzo, Richiesta, REGISTRI_FP, VOCI_FP};
 use super::re::Re;
 
-/// Una frase della voce: la sua sigla (`FP-<sigla>.mp3`) e il secondo della scena in cui comincia.
+/// Una frase della voce: la sua sigla (`FP-<sigla>.mp3`; la riga del registro è la presa della voce di servizio,
+/// `REGISTRI_FP`) e il secondo della scena in cui comincia.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct VoceDetta {
     pub sigla: String,
@@ -312,7 +314,8 @@ impl Finale {
 
     /// Dove stanno i file (la cartella della musica). Va chiamata fuori dal thread audio.
     pub fn con_cartella(&mut self, cartella: PathBuf) {
-        self.voce.biblioteca = Some(Biblioteca::nuova_con(cartella.clone(), (0..VOCI_FP.len()).map(|i| Pezzo::Fp(i as u8))));
+        let frasi = (0..VOCI_FP.len()).map(|i| Pezzo::Fp(i as u8)).chain(REGISTRI_FP.iter().map(|(_, p)| *p));
+        self.voce.biblioteca = Some(Biblioteca::nuova_con(cartella.clone(), frasi));
         self.musica.biblioteca = Some(Biblioteca::nuova_con(cartella, [Pezzo::C1].into_iter()));
     }
 

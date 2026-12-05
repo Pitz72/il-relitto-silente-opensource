@@ -129,10 +129,12 @@ fn audio_mondo_stato(stato: State<StatoAudio>) -> Result<Option<Istantanea>, Str
     con_audio(&stato, |m| Ok(m.mondo_stato()))
 }
 
-/// Le frasi della scena di un finale hanno tutte il loro file della voce? (documento 43). La pagina lo chiede
-/// prima di cominciare: se una manca la scena si fa senza voce, con le frasi scritte e i tempi della lettura.
-/// Finché non arrivano le prese di Leonardo Tomassetti i file sono la sintesi provvisoria, che sta solo
-/// nell'albero di lavoro. Le sigle si cercano nella tabella del motore: un nome che non c'è non diventa un percorso.
+/// Queste frasi della scena di un finale hanno tutte il loro file della voce? (documento 43). La pagina lo chiede
+/// prima di cominciare, una volta per le frasi di William e una per la riga del registro, che è del computer di
+/// bordo: se una frase di William manca la scena si fa senza la sua voce, con le frasi scritte e i tempi della
+/// lettura. Finché non arrivano le prese di Leonardo Tomassetti i suoi file sono la sintesi provvisoria, che sta
+/// solo nell'albero di lavoro; la presa del computer di bordo sta nel gioco da sempre. Le sigle si cercano nella
+/// tabella del motore: un nome che non c'è non diventa un percorso.
 #[tauri::command(async)]
 fn finale_voci(app: AppHandle, sigle: Vec<String>) -> bool {
     let Some(cartella) = cartella_musica(&app) else { return false };

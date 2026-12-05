@@ -11,6 +11,10 @@ Che cosa fa:
   4. scrive `app/src/finali/voci.ts`: quanto dura ogni battuta e quando comincia ogni sua parola. La regia ci
      aggancia le immagini («si accende», «rimetto», «si allontana»).
 
+La riga del registro di bordo non si sintetizza: non è di William, che il suo nome non lo dice mai. Nel gioco la dice
+il computer di bordo, con la voce di servizio, e la presa c'è già (`audio/musica-ia/SV/`): la scena suona quella
+(`REGISTRI_FP` in mondo/musica_file.rs), e qui se ne misurano i tempi (`PRESE_VERE`).
+
 Quando arrivano le prese vere si mettono al posto di questi file e si rifà la tabella dei tempi dalla loro
 trascrizione (`strumenti/intro/trascrivi.py` dà le parole con i tempi): la regia non cambia.
 """
@@ -79,6 +83,15 @@ DETTO = {
 }
 
 
+# Le battute che hanno già la loro presa vera, e non sono di William: il file (in audio/musica-ia/) e quante parole
+# scritte cominciano in ogni tratto di parlato, fra una pausa e l'altra (zero: il tratto continua la parola di prima).
+# Di queste si misurano i tempi dal file.
+PRESE_VERE = {
+    # «Registro di bordo, | TSC- | 1972. | Operatore W. | T. Eriksonn. | Rotta ripresa. | Carico: | nessuno.»
+    "V16": {"file": "SV/SV-45-registro-carico-nessuno.mp3", "gruppi": [3, 1, 0, 2, 2, 2, 1, 1]},
+}
+
+
 def frasi():
     js = ("import { FRASI } from './app/src/finali/frasi.ts'; console.log(JSON.stringify(FRASI));")
     r = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "--input-type=module", "-e", js],
@@ -104,10 +117,59 @@ def leggi(file):
     return sr, x
 
 
+def misura(f, presa):
+    """I tempi di una presa vera: quanto dura il file, e dove comincia ogni parola scritta. I tratti di parlato si
+    trovano dal livello, fra una pausa e l'altra; dentro un tratto le parole si dividono il tempo secondo le loro
+    lettere (quello che conta per la regia è dove comincia ogni tratto: la penna ci aggancia le righe)."""
+    file = RADICE / "audio" / "musica-ia" / presa["file"]
+    sr = 16000
+    grezzo = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(file), "-ac", "1", "-ar", str(sr),
+                             "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(grezzo, dtype=np.int16).astype(np.float32) / 32768.0
+    passo = sr // 100  # un centesimo di secondo
+    n = len(x) // passo
+    parla = np.sqrt(np.mean(x[: n * passo].reshape(n, passo) ** 2, axis=1) + 1e-12) > 10 ** (-34 / 20)
+    # una pausa: almeno 18 centesimi di silenzio; un tratto: almeno 15 di parlato (meno è un rumore)
+    tratti, inizio, zitto = [], None, 0
+    for i, si in enumerate(parla):
+        if si:
+            inizio, zitto = (i if inizio is None else inizio), 0
+        elif inizio is not None:
+            zitto += 1
+            if zitto >= 18:
+                tratti.append((inizio, i - zitto + 1))
+                inizio, zitto = None, 0
+    if inizio is not None:
+        tratti.append((inizio, n - zitto))
+    tratti = [(a / 100, b / 100) for a, b in tratti if b - a >= 15]
+    scritte = f["testo"].split()
+    if len(tratti) != len(presa["gruppi"]) or sum(presa["gruppi"]) != len(scritte):
+        sys.exit(f"{f['id']}: nella presa {presa['file']} i tratti di parlato sono {len(tratti)} ({tratti}), "
+                 f"e i gruppi di parole {presa['gruppi']} per {len(scritte)} parole: non tornano")
+    tempi, k = [], 0
+    for (a, b), quante in zip(tratti, presa["gruppi"]):
+        pesi = [max(1, sum(c.isalnum() for c in parola)) for parola in scritte[k:k + quante]]
+        fatto = 0
+        for peso in pesi:
+            tempi.append(round(a + (b - a) * fatto / sum(pesi), 3))
+            fatto += peso
+        k += quante
+    dura = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(file)],
+                                capture_output=True, text=True, check=True).stdout)
+    print(f"{f['id']:>4}  {dura:6.2f} s  {len(scritte):3d} parole  la presa vera {presa['file']}, {len(tratti)} tratti: "
+          + " ".join(f"{a:.2f}" for a, _ in tratti))
+    return {"dura": round(dura, 3), "parole": tempi}
+
+
 def main():
     tutte = frasi()
     scelte = [f for f in tutte if not SOLO or f["id"] in SOLO]
     USCITA.mkdir(parents=True, exist_ok=True)
+    # le prese vere si misurano, e la sintesi che ne teneva il posto se ne va
+    vere = {f["id"]: misura(f, PRESE_VERE[f["id"]]) for f in scelte if f["id"] in PRESE_VERE}
+    for sigla in vere:
+        (USCITA / f"FP-{sigla}.mp3").unlink(missing_ok=True)
+    scelte = [f for f in scelte if f["id"] not in PRESE_VERE]
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         elenco = tmp / "elenco.json"
@@ -163,12 +225,14 @@ def main():
         testo = TABELLA.read_text(encoding="utf-8")
         vecchia = json.loads(testo[testo.index("= {") + 2: testo.rindex("}") + 1])
     vecchia.update(tabella)
+    vecchia.update(vere)
     ordinata = {f["id"]: vecchia[f["id"]] for f in tutte if f["id"] in vecchia}
     corpo = json.dumps(ordinata, ensure_ascii=False, indent=2)
     TABELLA.write_text(
         "// La voce provvisoria delle scene dei finali (strumenti/finali/voce_provvisoria.py, generato: non si ritocca a\n"
         "// mano). Una sintesi di base, «Microsoft Cosimo», finché non arrivano le prese di Leonardo Tomassetti. Per ogni\n"
         "// battuta: quanto dura il suo file (audio/musica-ia/FP/FP-<sigla>.mp3) e quando comincia ogni sua parola, in secondi.\n"
+        "// La riga del registro (V16) è la presa vera della voce di servizio, che nel gioco c'è già: i suoi tempi sono misurati.\n"
         f"export const VOCI: Record<string, {{ dura: number; parole: number[] }}> = {corpo};\n",
         encoding="utf-8", newline="\n")
     totale = sum(v["dura"] for v in ordinata.values())

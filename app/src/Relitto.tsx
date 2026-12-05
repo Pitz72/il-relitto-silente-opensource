@@ -36,7 +36,7 @@ import FinestraNovita from "./menu/FinestraNovita";
 import { daMostrare, leggiVista, ricordaVista, righeDalleNote, type Novita as NovitaVersione } from "./menu/novita";
 import type { Avanzamento } from "./menu/avanzamento";
 import { avviaSuono, menuSuono, mixSuono, suonaTocco, suonoVivo, vociDelFinale } from "./gioco/suono";
-import { battuteDelTesto, FRASI, type Battuta } from "./finali/frasi";
+import { battuteDelTesto, DEL_COMPUTER, FRASI, type Battuta } from "./finali/frasi";
 import { gestoDelClic } from "./gioco/tocco";
 import { archivio, type Posto } from "./gioco/salvataggi";
 import type { Inizio } from "./gioco/Gioco";
@@ -158,8 +158,9 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
     }
   }, [schermata.tipo, novitaDecise, posti, prova]);
 
-  /** la scena del finale, sopra il gioco (documento 43): le battute di questa partita, e se la voce si sente */
-  const [scena, setScena] = useState<{ battute: Battuta[]; voce: boolean } | null>(null);
+  /** la scena del finale, sopra il gioco (documento 43): le battute di questa partita, e chi si sente (William
+   *  nelle sue frasi, il computer di bordo nella riga del registro) */
+  const [scena, setScena] = useState<{ battute: Battuta[]; voce: boolean; computer: boolean } | null>(null);
   /** cresce quando la scena non si è potuta fare: il gioco fa suonare il suo ultimo turno com'era */
   const [scenaMancata, setScenaMancata] = useState(0);
 
@@ -265,13 +266,15 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
 
   // ---- la scena del finale (documento 43): per ora «Vivi». L'ultimo turno la apre sopra il gioco; finita, i
   // titoli di coda. Se non si può fare (niente WebGL2, un testo che non conosce) il finale resta com'era, scritto.
-  // I file della voce: finché è una sintesi di prova non stanno nell'installatore, e allora le frasi si leggono
-  const vociDellaScena = useRef(false);
+  // I file della voce di William: finché è una sintesi di prova non stanno nell'installatore, e allora le sue
+  // frasi si leggono. La riga del registro la dice il computer di bordo, e la sua presa c'è sempre, come nel gioco
+  const vociDellaScena = useRef({ william: false, computer: false });
   const nelGioco = schermata.tipo === "gioco";
   useEffect(() => {
     if (!nelGioco || prova !== undefined || DEMO) return;
     let vivo = true;
-    void vociDelFinale(FRASI.map((f) => f.id)).then((si) => void (vivo && (vociDellaScena.current = si)));
+    void vociDelFinale(FRASI.filter((f) => !DEL_COMPUTER.has(f.id)).map((f) => f.id)).then((si) => void (vivo && (vociDellaScena.current.william = si)));
+    void vociDelFinale([...DEL_COMPUTER]).then((si) => void (vivo && (vociDellaScena.current.computer = si)));
     // il codice della scena si scarica adesso, perché alla fine non ci sia da aspettarlo
     void import("./finali/Finale").catch(() => undefined);
     return () => {
@@ -287,7 +290,8 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
       const battute = battuteDelTesto(testo);
       if (!battute) return false;
       const { opzioni: o, audioVivo: vivo } = perLaScena.current;
-      setScena({ battute, voce: dentroTauri() && vivo && o.volume > 0 && o.volumeParlato > 0 && o.voceWilliam && vociDellaScena.current });
+      const parlato = dentroTauri() && vivo && o.volume > 0 && o.volumeParlato > 0;
+      setScena({ battute, voce: parlato && o.voceWilliam && vociDellaScena.current.william, computer: parlato && vociDellaScena.current.computer });
       return true;
     },
     [segnaFinale, prova],
@@ -518,6 +522,7 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
               grana={opzioni.grana}
               pellicola={opzioni.pellicola}
               voce={scena.voce}
+              computer={scena.computer}
               // «Sottotitoli della cinematica»: le parole della voce anche scritte, e le didascalie dei suoni
               scritte={opzioni.sottotitoli}
               sottotitoli={opzioni.sottotitoli || (dentroTauri() && (!audioVivo || opzioni.volume <= 0))}

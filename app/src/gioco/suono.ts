@@ -91,8 +91,9 @@ export const mandaIntro = (valore: unknown) => manda({ tipo: "intro", valore });
  *  musica e i pochi suoni della nave; `null` la ferma. */
 export const mandaFinale = (valore: unknown) => manda({ tipo: "finale", valore });
 
-/** I file della voce di una scena di finale ci sono tutti? (`finale_voci`, lib.rs.) Finché la voce è una sintesi
- *  di prova non sta nell'installatore: allora la scena mostra le frasi, con i tempi della lettura. Fuori da Tauri no. */
+/** I file di queste frasi di una scena di finale ci sono tutti? (`finale_voci`, lib.rs.) Finché la voce di William
+ *  per i finali è una sintesi di prova non sta nell'installatore: allora la scena mostra le sue frasi, con i tempi
+ *  della lettura. La riga del registro è una presa della voce di servizio, che c'è sempre. Fuori da Tauri no. */
 export async function vociDelFinale(sigle: readonly string[]): Promise<boolean> {
   if (!dentroTauri()) return false;
   try {

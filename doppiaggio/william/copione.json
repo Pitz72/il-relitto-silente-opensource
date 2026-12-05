@@ -1,9 +1,9 @@
 {
- "impronta_fav": "480c1dd17964eff67d96bf2e693517080f01b22cc7c34b7399ce9d94d6bbecb0",
+ "impronta_fav": "bfbf3dd1ded0641d7113cb107eee2e1d7b9f5da722cb8ad6495eaf2af8da230e",
  "totali": {
   "prese": 616,
   "uguali": 134,
-  "parole": 16077,
+  "parole": 16076,
   "parlato": 23,
   "citazione": 252,
   "william": 593
@@ -13794,11 +13794,11 @@
          "segmenti": [
           [
            "william",
-           "Il portello interno si chiude alle mie spalle. Mi strappo il casco prima che la pressione sia pareggiata, e l'aria della stiva mi arriva addosso fredda, tutta insieme, e sa di olio e di casa.",
+           "Il portello interno si chiude alle mie spalle. Mi strappo il casco prima che la pressione sia pareggiata, e l'aria della stiva mi arriva addosso fredda, tutta insieme, e sa dell'olio di sempre.",
            ""
           ]
          ],
-         "william": "Il portello interno si chiude alle mie spalle. Mi strappo il casco prima che la pressione sia pareggiata, e l'aria della stiva mi arriva addosso fredda, tutta insieme, e sa di olio e di casa.",
+         "william": "Il portello interno si chiude alle mie spalle. Mi strappo il casco prima che la pressione sia pareggiata, e l'aria della stiva mi arriva addosso fredda, tutta insieme, e sa dell'olio di sempre.",
          "id": "FI-001a"
         },
         {
@@ -13969,11 +13969,11 @@
          "segmenti": [
           [
            "william",
-           "Yusuf aspetta la mia chiamata. Non lo chiamo. ",
+           "Yusuf aspetta la mia chiamata. Non lo chiamerò. ",
            ""
           ]
          ],
-         "william": "Yusuf aspetta la mia chiamata. Non lo chiamo.",
+         "william": "Yusuf aspetta la mia chiamata. Non lo chiamerò.",
          "id": "FI-003h"
         },
         {

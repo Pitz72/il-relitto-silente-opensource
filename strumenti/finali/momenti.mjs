@@ -3,10 +3,13 @@
 //  stessi che la pagina manda quando la scena comincia (`datiPerIlSuono` in
 //  app/src/finali/regia.ts). Servono a rendere il suono della scena su file,
 //  per il filmato e per le misure:
-//    node strumenti/finali/momenti.mjs [V5,V6,V13] [--senza-voce] [--da 189.4] > momenti.json
+//    node strumenti/finali/momenti.mjs [V5,V6,V13] [--senza-voce | --installato] [--da 189.4] > momenti.json
 //    cargo run --release --example rendi_finale -- momenti.json <cartella> [--strati]
 //  Il primo argomento: le frasi che ci sono solo in certe partite (di suo le
 //  tre del filmato di prova: le tracce, la placca, la promessa a Yusuf).
+//  `--senza-voce`: non parla nessuno, le frasi si leggono. `--installato`: come nel
+//  gioco installato finché le prese dei finali non ci sono: le frasi di William si
+//  leggono, e la riga del registro la dice il computer di bordo.
 //  `--tempi` stampa invece la scaletta, da leggere: le inquadrature e le frasi.
 // ============================================================================
 import { battuteDi } from "../../app/src/finali/frasi.ts";
@@ -14,9 +17,10 @@ import { datiPerIlSuono, regia } from "../../app/src/finali/regia.ts";
 
 const arg = process.argv.slice(2);
 const varianti = (arg.find((a) => !a.startsWith("--") && !/^[\d.]+$/.test(a)) ?? "V5,V6,V13").split(",").filter(Boolean);
-const voce = !arg.includes("--senza-voce");
+const installato = arg.includes("--installato");
+const voce = !arg.includes("--senza-voce") && !installato;
 const da = arg.includes("--da") ? Number(arg[arg.indexOf("--da") + 1]) : 0;
-const r = regia(battuteDi(varianti), { voce });
+const r = regia(battuteDi(varianti), { voce, computer: voce || installato });
 if (arg.includes("--tempi")) {
   const s = (t) => t.toFixed(1).padStart(6);
   console.log(`durata ${s(r.durata)} s (${Math.floor(r.durata / 60)}:${(r.durata % 60).toFixed(1).padStart(4, "0")})`);
@@ -27,5 +31,5 @@ if (arg.includes("--tempi")) {
   }
   console.log(JSON.stringify(r.momenti));
 } else {
-  console.log(JSON.stringify({ ...datiPerIlSuono(r, { voce }), da }, null, 1));
+  console.log(JSON.stringify({ ...datiPerIlSuono(r), da }, null, 1));
 }

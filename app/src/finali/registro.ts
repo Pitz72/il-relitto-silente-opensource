@@ -1,7 +1,7 @@
 // ============================================================================
 //  La pagina del registro di bordo (43-le-scene-dei-finali.md, §6): carta un poco ingiallita, le righe, la luce
-//  della plancia che la sfiora, e la riga del finale che si scrive a mano, tratto dopo tratto, mentre William la
-//  dice. Si vede la penna che scrive, non una scritta che compare: ogni glifo è una fila di spezzate (penna.ts, un
+//  della plancia che la sfiora, e la riga del finale che si scrive a mano, tratto dopo tratto, mentre il computer
+//  di bordo la dice (non William: il suo nome lui non lo dice mai). Si vede la penna che scrive, non una scritta che compare: ogni glifo è una fila di spezzate (penna.ts, un
 //  carattere a tratto unico di quelli fatti per i plotter) e la penna le percorre a velocità costante.
 //  Tutto disegnato qui, in un canvas: nessuna immagine.
 // ============================================================================

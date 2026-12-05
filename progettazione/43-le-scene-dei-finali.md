@@ -27,9 +27,9 @@ senza parole. Leonardo dice circa due parole al secondo (il registro di bordo de
 e mezzo**, secondo il finale e le varianti della partita. Le misure vere si prendono sulle prese di Leonardo, quando
 avrà registrato il capitolo dei finali (FI, non ancora registrato).
 
-**La misura di «Vivi», costruito** (§13): con la voce provvisoria e tre frasi delle varianti dura **3 minuti e 32**,
-un minuto più della stima. La voce da sola fa 2 minuti e 19 (venti frasi); il resto, un minuto e 13, sono i tempi
-senza parole: le pause fra una frase e l’altra, il pugno che si apre, la nave che se ne va per tredici secondi dopo
+**La misura di «Vivi», costruito** (§13): con la voce provvisoria e tre frasi delle varianti dura **3 minuti e 30**,
+un minuto più della stima. Le voci da sole fanno 2 minuti e 17 (diciannove frasi di William, e la riga del registro,
+che è del computer di bordo); il resto, un minuto e 13, sono i tempi senza parole: le pause fra una frase e l’altra, il pugno che si apre, la nave che se ne va per tredici secondi dopo
 l’ultima parola, la pagina del registro. Si rimisura sulle prese di Leonardo.
 
 | Finale | Musica (entra con la parte del finale, dopo il risveglio) |
@@ -59,12 +59,15 @@ Con le scene, tre tempi:
    0,35 secondi a parola più due; con la voce, quanto lui ci mette a dirle). La camera, mentre una frase si legge, è
    ferma. La musica del finale entra con la parte del finale, dopo il risveglio, fissa e più bassa sotto la voce,
    senza abbassarsi quando lui parla (la regola dell’autore: niente «ducking»).
-2. **La riga del registro**, scritta a mano sulla pagina del registro di bordo, mentre William la dice. «Due lettere»
-   non ha riga (il commento in testa a `finali.fav`: il registro resta sulla Santa Maria).
+2. **La riga del registro**, scritta a mano sulla pagina del registro di bordo, mentre il computer di bordo la
+   dice, con la voce di servizio. È la riga che porta il nome di William, e lui il suo nome non lo dice mai
+   (`relitto.fav`): nel gioco è già del computer, e la scena usa la stessa presa (§14). «Due lettere» non ha riga
+   (il commento in testa a `finali.fav`: il registro resta sulla Santa Maria).
 3. **I titoli di coda**, che partono da soli dopo il nero, con «Voice in the Deep»; poi il menu.
 
-**Finché le prese dei finali non ci sono**, le frasi restano sullo schermo il tempo della regola dell’intro, senza
-voce: la scena è la stessa, e quando le prese arrivano i tempi si prendono da loro, come per L.V. nell’intro.
+**Finché le prese dei finali non ci sono**, le frasi di William restano sullo schermo il tempo della regola
+dell’intro, senza voce: la scena è la stessa, e quando le prese arrivano i tempi si prendono da loro, come per L.V.
+nell’intro. La riga del registro si sente da subito: la presa del computer di bordo c’è già.
 
 **Ogni immagine si aggancia a una frase** («Lo apro.» apre il pugno, «Si spegne. Torna.» fa battere il seme). Le
 frasi che ci sono solo in certe partite (le tracce, la placca, la promessa a Yusuf, la nota…) hanno un’immagine
@@ -159,10 +162,10 @@ tempi della prima stesura, senza voce: si riscrivono sulle frasi quando si arriv
 | (le frasi delle varianti: le tracce, la placca, la risposta, le voci restituite) | lo stesso dettaglio, con la camera che si avvicina pianissimo | il seme che batte | |
 | «Non c’è nessuno a cui dirlo, e il silenzio della plancia, per la prima volta, non mi basta.» | **La plancia intera**, larga | la poltrona, l’oblò con le stelle, e nel guanto un punto verde | il re del reattore |
 | «Lo appoggio sul ripiano…» | **Il ripiano** | il seme sul ripiano davanti alla poltrona: piccolo, verde, batte | |
-| (se la promessa è «carico») «Yusuf aspetta la mia chiamata. Non lo chiamo.» | **La radio**, da vicino | la spia della radio chiama, ambra, lenta. Nessuno risponde | |
+| (se la promessa è «carico») «Yusuf aspetta la mia chiamata. Non lo chiamerò.» | **La radio**, da vicino | la spia della radio chiama, ambra, lenta. Nessuno risponde | |
 | «Sblocco i comandi, rimetto in asse i giroscopi, do mezza spinta di prua.» | **I comandi**: la parete degli strumenti, a destra dell’oblò (costruita così: un’inquadratura sola, senza il guanto sulla leva, §13) | gli schermi che si risvegliano uno dopo l’altro, sulle tre parole | i relè, la mezza spinta |
 | «Il reattore ricomincia a cantare il suo re, sotto il pavimento, e la Santa Maria si allontana.» | **La partenza.** Fuori, da poppa, come la scena E dell’intro ma all’incontrario | i quattro scarichi si accendono: le braci si scaldano, poi **la fiamma scoppia** e si assesta in una spinta ferma (l’autore, 5 dicembre 2026: «nella scena verso il sole i propulsori devono essere più esplosivi»; i numeri nel §13). Davanti alla nave, lontano, **il Sole**: un punto piccolissimo e accecante. La Santa Maria gli va incontro, piano, fino a un punto che si perde nella sua luce | fuori, solo la musica, che qui sale una volta sola |
-| «Registro di bordo, TSC-1972. Operatore W. T. Eriksonn. Rotta ripresa. Carico: nessuno.» | **Il registro** (§6) | la riga che si scrive mentre William la dice | la coda della musica |
+| «Registro di bordo, TSC-1972. Operatore W. T. Eriksonn. Rotta ripresa. Carico: nessuno.» | **Il registro** (§6) | la riga che si scrive mentre il computer di bordo la dice | la coda della musica |
 
 Movimento ridotto: il pugno passa da chiuso ad aperto con una dissolvenza; la nave ferma a metà del suo viaggio.
 
@@ -234,7 +237,8 @@ sfuma nel nero allo stesso modo (*inventato da me*, da confermare).
 Una pagina del registro di bordo, carta un poco ingiallita, la luce della plancia che la sfiora. La riga si scrive
 da sola, tratto dopo tratto, a mano (un carattere a tratto unico, di quelli fatti per i plotter, di pubblico
 dominio: si vede la penna che scrive, non una scritta che compare). Il testo è quello del finale, parola per
-parola; il nome di William compare qui perché la firma lui. Otto-dieci secondi, poi il nero.
+parola; il nome di William compare qui perché la firma lui. La dice il computer di bordo (§1), e la penna comincia
+ogni riga quando la voce ci arriva: con la presa di «Vivi» sono undici secondi. Poi il nero.
 
 ---
 
@@ -286,8 +290,8 @@ l’intro.
 
 ## 9. Le domande per l’autore
 
-Risolte il 5 dicembre (§12): la voce fuori campo, i guanti, la chiusa di «Due lettere». Aperte (le ultime due sono
-nate costruendo «Vivi», §13):
+Risolte il 5 dicembre (§12): la voce fuori campo, i guanti, la chiusa di «Due lettere». Aperte (la terza e la
+quarta sono nate costruendo «Vivi», §13; le ultime due dalle sue note sul filmato, §14):
 
 1. **La misura del seme nel testo.** L’anteprima lo fa piccolo, come nella teca del seguito. Il Relitto dice
    «della grandezza di un pugno chiuso» (`vita.fav`, riga 158), e Leonardo l’ha già registrato (VI-043). La mia
@@ -302,10 +306,26 @@ nate costruendo «Vivi», §13):
    «Carica»: per tornare indietro c’è «Continua» nel menu, che riapre la partita dall’ultimo cambio di stanza, e
    del finale resta la riga nel «Registro dei finali». L’altra strada: dopo la scena si torna alla pagina finale
    di sempre, e i titoli li fa partire chi gioca con il suo pulsante. La mia raccomandazione: la prima; un finale
-   visto come un film porta ai titoli da solo, e non si annulla con un pulsante.
+   visto come un film porta ai titoli da solo, e non si annulla con un pulsante. *Nella sua nota sulla chiusa
+   (§14) l’autore dà per fatto che i titoli partano dalla scena; dei pulsanti che non ci sono più non ha detto.*
 4. **La voce di sintesi in una beta.** Finché Leonardo non registra il capitolo dei finali, la scena ha una voce di
    sintesi che serve solo a dare i tempi, e che oggi non entra nell’installazione: un gioco installato mostra le
    frasi scritte. La mia raccomandazione: lasciarla fuori, e far uscire la scena con le frasi scritte.
+5. **I primi ventisei secondi in nero.** L’autore ha chiesto se fossero voluti. Lo erano (§4): il portello, i fermi
+   del casco, il colpo d’aria e tre frasi, a schermo nero. Ma a vederlo gli è sembrato un difetto. La mia
+   raccomandazione: non lasciare lo schermo vuoto. Al posto del nero, la stiva della Santa Maria come la mostra già
+   il gioco (`stiva.webp`, che il §3 lascia riusare), con la luce abbassata e fuori fuoco, vista con i suoi occhi; su
+   «Il pavimento si avvicina» il quadro si inclina e scende, su «Dormo» si spegne. È il rovescio della plancia che
+   torna a fuoco al risveglio. Due bozzetti fermi gli sono stati dati (§14). L’altra strada: le tre frasi scritte
+   nel nero anche quando la voce si sente.
+6. **La chiusa sulle stelle.** La sua idea: quando la Santa Maria è lontana verso il Sole la camera si volta
+   dall’altra parte, verso il cielo stellato, e i titoli di coda partono lì. Il suo dubbio: prima c’è il registro.
+   La mia raccomandazione: si può, se la riga del registro lascia la pagina di carta. La camera si volta piano;
+   sulle stelle la riga si scrive a mano, in chiaro, mentre il computer di bordo la dice; poi i titoli salgono
+   sullo stesso cielo, senza passare dal nero. L’intro fa già così, con il registro di bordo detto sopra lo spazio:
+   il film si aprirebbe e si chiuderebbe allo stesso modo. Costa due o tre ore, e il filmato da rifare. Da
+   sistemare per farlo: il bagliore e la riga di luce del Sole, che oggi restano nel quadro anche quando il Sole ne
+   esce; e i titoli di coda, che oggi hanno uno sfondo loro.
 
 ## 10. Registro
 
@@ -321,6 +341,11 @@ nate costruendo «Vivi», §13):
   sua nota a lavoro in corso, «nella scena verso il sole i propulsori devono essere più esplosivi», ha cambiato
   l’accensione dei reattori. Il filmato è in `consegne/Finale Vivi 2026-12-05/`. Prossimo passo: le sue note sul
   filmato e le quattro domande del §9; poi gli altri cinque finali, uno alla volta.
+- **5 dicembre 2026, notte.** Le sue quattro note sul filmato (§14). Due sono parole, e sono fatte in `finali.fav`:
+  «sa dell’olio di sempre» al posto di «sa di olio e di casa», «Non lo chiamerò» al posto di «Non lo chiamo». Due
+  sono immagini, e aspettano il suo sì: il nero dell’apertura e la chiusa sulle stelle (§9, punti 5 e 6). Rileggendo
+  ho corretto un errore mio: la riga del registro la diceva William, e adesso la dice il computer di bordo, con la
+  presa che il gioco ha già. Il filmato si rifà dopo le sue risposte.
 
 ## 11. L’anteprima della luce (5 dicembre 2026)
 
@@ -385,11 +410,12 @@ promessa a Yusuf). Le frasi hanno una sigla: `R1`–`R8` il risveglio, `V1`–`V
 | 2:08 | 2:27 | il seme sul ripiano | V11, V12 |
 | 2:27 | 2:36 | la spia della radio (solo con la promessa del carico) | V13 |
 | 2:36 | 2:44 | gli strumenti che si risvegliano | V14 |
-| 2:44 | 3:09 | la partenza verso il Sole | V15 |
-| 3:09 | 3:32 | la pagina del registro | V16 |
+| 2:44 | 3:10 | la partenza verso il Sole | V15 |
+| 3:10 | 3:30 | la pagina del registro | V16, detta dal computer di bordo |
 
-Senza nessuna variante la scena dura 3:10, con tutte 3:58. Senza la voce (le frasi scritte, con i tempi della
-lettura) la stessa del filmato dura 3:46.
+Senza nessuna variante la scena dura 3:08, con tutte 3:56. Senza la voce di William (le sue frasi scritte, con i
+tempi della lettura, e la riga del registro detta dal computer: è il gioco installato di oggi) la stessa del
+filmato dura 3:43.
 
 **Che cosa è diverso dallo storyboard.**
 
@@ -414,13 +440,16 @@ lettura) la stessa del filmato dura 3:46.
 («Microsoft Cosimo»), in locale, e scrive quanto dura ogni frase e quando comincia ogni parola (`voci.ts`): la regia
 ci aggancia le immagini. I file stanno in `audio/musica-ia/FP/`, **fuori da git e dall’installazione**. Quando
 arrivano le prese di Leonardo si mettono al loro posto e si rifà la tabella dei tempi dalla trascrizione: la regia
-non cambia.
+non cambia. La riga del registro non è fra le frasi della sintesi: è la presa della voce di servizio che il gioco ha
+già (`SV-45`), e lo strumento ne misura soltanto i tempi, tratto per tratto (`PRESE_VERE`).
 
 **Dentro la partita.** All’ultima mossa `Gioco.tsx` passa il finale e il testo del turno a `Relitto.tsx`, che decide
 se fare la scena: solo per «Vivi», non nelle prove automatiche e non nella demo, e solo se nel testo riconosce le
 frasi del finale. La scena sfuma sopra la pagina in sei decimi di secondo; il suono del turno (il portello, il
-casco, la musica) non parte, perché lo rifà lei. La voce c’è se il suono è acceso, il parlato non è a zero, la voce
-di William è accesa e i file ci sono; altrimenti le frasi si leggono, ferme il tempo della regola dell’intro. Con
+casco, la musica) non parte, perché lo rifà lei. La voce di William c’è se il suono è acceso, il parlato non è a
+zero, la voce di William è accesa e i suoi file ci sono; altrimenti le sue frasi si leggono, ferme il tempo della
+regola dell’intro. La riga del registro la dice il computer di bordo, e si sente ogni volta che il suono è acceso e
+il parlato non è a zero, come nel gioco: anche con la voce di William spenta, anche nel gioco installato. Con
 «Sottotitoli della cinematica» le frasi si leggono anche con la voce. Alla fine partono i titoli di coda, e poi il
 menu. Esc, un clic o Spazio saltano alla riga del registro; ancora una volta, ai titoli.
 
@@ -429,7 +458,8 @@ toglie da sola: resta la pagina finale di sempre, con il testo, i suoi pulsanti 
 
 **Le prove.** `app/prove/finali.test.ts` (le frasi uguali a `finali.fav`, il riconoscimento del testo, la scaletta
 con e senza voce, la regola della lettura, i momenti, nessun suono fuori dalla nave, i reattori che scoppiano una
-volta sola e poi tengono); dodici prove nel motore audio (`mondo/finale.rs`); il suono reso su file e misurato
+volta sola e poi tengono, la riga del registro detta dal computer di bordo anche dove la voce di William non c’è, e
+la sua presa che è la stessa nel motore, nell’installazione e nello strumento dei tempi); dodici prove nel motore audio (`mondo/finale.rs`); il suono reso su file e misurato
 (`examples/rendi_finale.rs`). Nel browser di sviluppo: la partita del collaudo `vivi.txt` fino all’ultima mossa, la
 scena, il salto, i titoli, il menu; e la rinuncia, negando WebGL2. La pagina costruita per il gioco (`npm --prefix app
 run build`, poi `anteprima`) ha la scena nel suo pezzo di codice a parte, con le immagini, e fotografata a sei
@@ -446,7 +476,8 @@ le prove automatiche). Da fare prima di una beta.
 
 **Gli strumenti** (`strumenti/finali/`): `mano.py`, `pugno.py`, `ripiano.py` (Blender) e `immagini.py` per le
 immagini; `penna.py` per i tratti della penna; `voce_provvisoria.py`; `fotografa.mjs` per fotografare la scena a un
-secondo dato; `momenti.mjs` per i momenti del suono; `costo.mjs` per la fluidità dal vivo, inquadratura per
+secondo dato; `momenti.mjs` per i momenti del suono (con `--installato`, quelli del gioco installato: parla solo il
+computer di bordo); `costo.mjs` per la fluidità dal vivo, inquadratura per
 inquadratura. Il filmato intero lo fa `strumenti/intro/filma.mjs`, con
 l’indirizzo della revisione nella variabile `RELITTO_INTRO` e il suono di `rendi_finale`.
 
@@ -456,4 +487,38 @@ l’originale (1920 × 1080, 485 MB), una leggera (la stessa misura, 73 MB) e un
 Si rifà in un quarto d’ora: `node strumenti/finali/momenti.mjs > momenti.json`, `cargo run --release --example
 rendi_finale -- momenti.json <cartella>`, e `node strumenti/intro/filma.mjs <filmato.mp4> --suono
 <cartella>/finale.wav` con `RELITTO_INTRO` all’indirizzo della revisione. Mentre filma non si toccano i file di
-`app/src`: la pagina dello sviluppo si ricaricherebbe a metà.
+`app/src`: la pagina dello sviluppo si ricaricherebbe a metà. **Questo filmato è di prima delle note dell’autore**
+(§14): ha le due frasi vecchie, e la riga del registro detta dalla voce provvisoria. Si rifà dopo le sue risposte.
+
+## 14. Le note dell’autore sul filmato (5 dicembre 2026, notte)
+
+Quattro, dopo aver visto il filmato.
+
+1. **«Nel filmato che hai renderizzato i primi secondi sono tutti in nero, era previsto così?»** Sì: è il nero del
+   §4, ventisei secondi con il portello, i fermi del casco, il colpo d’aria e tre frasi. A vederlo gli è sembrato un
+   difetto: la proposta è mettere al posto del nero la stiva fuori fuoco (§9, punto 5), con due bozzetti fermi.
+   Non fatto: aspetta il suo sì.
+2. **«Sa di olio e di casa è LLM, va aggiornato come testo.»** Fatto in `finali.fav`, nel risveglio comune (vale per
+   cinque finali): «…l’aria della stiva mi arriva addosso fredda, tutta insieme, e sa dell’olio di sempre.» La casa
+   non è più detta: sta nell’abitudine dell’odore, con le parole che William ha già per la sua nave («il suo cigolio
+   di sempre», `santamaria.fav`). Con la frase gli sono state date due alternative: «e sa di olio.», la più asciutta,
+   e «e sa di olio e di ozono.», l’odore che il gioco dà alla sala macchine.
+3. **«Yusuf aspetta la mia chiamata, non lo chiamerò.»** Fatto in `finali.fav`: «Yusuf aspetta la mia chiamata. Non
+   lo chiamerò.» (era «Non lo chiamo.»). Il punto fra le due frasi è rimasto com’era.
+4. **«Sarebbe bello che quando la Santa Maria oramai è lontana verso il sole la camera si volti dall’altra parte,
+   verso lo spazio stellato e i titoli di coda partano lì, però prima c’è il registro, quindi forse questo non
+   funziona.»** Si può fare, se la riga del registro lascia la pagina di carta e si scrive sul cielo (§9, punto 6).
+   Gli è stato dato un bozzetto fermo, con la riga da ascoltare (`consegne/Finale Vivi 2026-12-05/Due bozzetti per
+   Vivi.html`, la pagina con i bozzetti di tutte e due le proposte). Sei foto di prova, girando la camera della partenza: dalla parte opposta al Sole
+   oggi resta nel quadro un rettangolo più chiaro in alto a destra, e di lato una riga di luce orizzontale. Sono il
+   bagliore e la riga del Sole, da far sparire quando il Sole esce dal quadro. Non fatto: aspetta il suo sì.
+
+**Trovato rileggendo, e corretto: chi dice la riga del registro.** Nella scena la diceva William, con la voce
+provvisoria. Era sbagliato: la riga porta il suo nome, e William il suo nome non lo dice mai (`relitto.fav`). Nel
+gioco la dice il computer di bordo, con la voce di servizio, e la presa c’è da tempo (`SV-45`). Adesso la scena usa
+quella: i tempi della penna sono misurati su di lei, il motore la suona al livello di William, come nel gioco, e la
+riga si sente anche nel gioco installato, dove le frasi di William per ora si leggono (`DEL_COMPUTER` in `frasi.ts`,
+`REGISTRI_FP` in `musica_file.rs`, `PRESE_VERE` in `voce_provvisoria.py`: una prova li tiene uguali).
+
+**Da rifare prima che Leonardo registri i finali:** il PDF del copione, perché due frasi del capitolo sono cambiate
+(e forse una terza, la misura del seme: §9, punto 1).

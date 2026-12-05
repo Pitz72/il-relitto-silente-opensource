@@ -1,6 +1,7 @@
 // La voce provvisoria delle scene dei finali (strumenti/finali/voce_provvisoria.py, generato: non si ritocca a
 // mano). Una sintesi di base, «Microsoft Cosimo», finché non arrivano le prese di Leonardo Tomassetti. Per ogni
 // battuta: quanto dura il suo file (audio/musica-ia/FP/FP-<sigla>.mp3) e quando comincia ogni sua parola, in secondi.
+// La riga del registro (V16) è la presa vera della voce di servizio, che nel gioco c'è già: i suoi tempi sono misurati.
 export const VOCI: Record<string, { dura: number; parole: number[] }> = {
   "R1": {
     "dura": 3.302,
@@ -16,7 +17,7 @@ export const VOCI: Record<string, { dura: number; parole: number[] }> = {
     ]
   },
   "R2": {
-    "dura": 10.882,
+    "dura": 11.02,
     "parole": [
       0.042,
       0.213,
@@ -41,10 +42,8 @@ export const VOCI: Record<string, { dura: number; parole: number[] }> = {
       9.16,
       9.254,
       9.461,
-      9.618,
-      9.994,
-      10.088,
-      10.245
+      10.026,
+      10.182
     ]
   },
   "R3": {
@@ -398,7 +397,7 @@ export const VOCI: Record<string, { dura: number; parole: number[] }> = {
     ]
   },
   "V13": {
-    "dura": 4.63,
+    "dura": 4.709,
     "parole": [
       0.044,
       0.692,
@@ -451,20 +450,20 @@ export const VOCI: Record<string, { dura: number; parole: number[] }> = {
     ]
   },
   "V16": {
-    "dura": 13.156,
+    "dura": 11.154,
     "parole": [
-      0.036,
-      0.682,
-      0.84,
-      1.777,
-      5.784,
-      6.545,
-      7.093,
-      7.265,
-      9.128,
-      9.506,
-      11.296,
-      12.302
+      0.76,
+      1.331,
+      1.473,
+      2.11,
+      5.26,
+      6.412,
+      6.72,
+      6.824,
+      8.27,
+      8.603,
+      9.74,
+      10.43
     ]
   }
 };

@@ -10,7 +10,8 @@
 // ============================================================================
 
 export interface Frase {
-  /** la sigla: R il risveglio, V «Vivi»; è anche il nome del file della voce (`FP-R1.mp3`) */
+  /** la sigla: R il risveglio, V «Vivi»; è anche il nome del file della voce (`FP-R1.mp3`; la riga del registro
+   *  no, `DEL_COMPUTER`) */
   id: string;
   testo: string;
   /** c'è solo in certe partite: che cosa deve essere successo */
@@ -20,7 +21,7 @@ export interface Frase {
 /** Il risveglio comune (finali.fav, il demone prima dei «vinci») e «Vivi». */
 export const FRASI: readonly Frase[] = [
   { id: "R1", testo: "Il portello interno si chiude alle mie spalle." },
-  { id: "R2", testo: "Mi strappo il casco prima che la pressione sia pareggiata, e l'aria della stiva mi arriva addosso fredda, tutta insieme, e sa di olio e di casa." },
+  { id: "R2", testo: "Mi strappo il casco prima che la pressione sia pareggiata, e l'aria della stiva mi arriva addosso fredda, tutta insieme, e sa dell'olio di sempre." },
   { id: "R3", testo: "Sotto il pavimento il reattore tiene il suo re, e per la prima volta lo sento: è lo stesso del sonaglio, nella cella del Piccolo.", se: "la nota è il sonaglio" },
   { id: "R4", testo: "Il pavimento si avvicina. Dormo." },
   { id: "R5", testo: "Mi sveglio in plancia, sulla mia poltrona. Non ricordo di esserci salito." },
@@ -39,11 +40,16 @@ export const FRASI: readonly Frase[] = [
   { id: "V10", testo: "Non c'è nessuno a cui dirlo, e il silenzio della plancia, per la prima volta, non mi basta." },
   { id: "V11", testo: "Lo appoggio sul ripiano, proprio davanti alla poltrona, in un punto dove mi cadrà l'occhio ogni volta." },
   { id: "V12", testo: "Prima o poi gli troverò un posto più sicuro, una teca, qualcosa di stagno: alla prima sosta." },
-  { id: "V13", testo: "Yusuf aspetta la mia chiamata. Non lo chiamo.", se: "la promessa è il carico" },
+  { id: "V13", testo: "Yusuf aspetta la mia chiamata. Non lo chiamerò.", se: "la promessa è il carico" },
   { id: "V14", testo: "Sblocco i comandi, rimetto in asse i giroscopi, do mezza spinta di prua." },
   { id: "V15", testo: "Il reattore ricomincia a cantare il suo re, sotto il pavimento, e la Santa Maria si allontana." },
   { id: "V16", testo: "Registro di bordo, TSC-1972. Operatore W. T. Eriksonn. Rotta ripresa. Carico: nessuno." },
 ];
+
+/** Le frasi che non dice William. La riga del registro di bordo porta il suo nome, e lui il suo nome non lo dice
+ *  mai (relitto.fav): la dice il computer di bordo, con la voce di servizio, come nel gioco. La sua presa c'è già,
+ *  anche nel gioco installato: si sente anche dove la voce di William per i finali non c'è ancora. */
+export const DEL_COMPUTER: ReadonlySet<string> = new Set(["V16"]);
 
 /** Una battuta della scena: una frase riconosciuta (con la sua sigla) o un testo che la tabella non conosce. */
 export interface Battuta {

@@ -10,7 +10,7 @@
 //  sopra l'immagine di prima.
 //  Pura: niente React, niente DOM. La prova `prove/finali.test.ts` ne controlla le regole.
 // ============================================================================
-import { parole, type Battuta } from "./frasi.ts";
+import { DEL_COMPUTER, parole, type Battuta } from "./frasi.ts";
 import { VOCI } from "./voci.ts";
 
 /** Le inquadrature di «Vivi» (e dell'apertura comune). */
@@ -99,8 +99,9 @@ export interface Detta {
   /** la voce comincia e finisce */
   inizio: number;
   fine: number;
-  /** c'è il suo file della voce */
-  file: boolean;
+  /** la dice una voce che si sente (William; il computer di bordo, per la riga del registro): i tempi sono i suoi,
+   *  e il testo compare solo a chi lo vuole anche scritto */
+  sentita: boolean;
   /** quando comincia ogni parola, in secondi della scena */
   parole: number[];
   /** il testo sullo schermo: comincia a entrare, è pieno, comincia a uscire, è uscito */
@@ -197,10 +198,12 @@ export function righeDelRegistro(testo: string): { testo: string; prima: number 
   return righe;
 }
 
-/** La scaletta di una scena: le battute della partita, in ordine. `voce`: la voce si sente (i tempi sono i
- *  suoi); se no, ogni frase resta almeno quanto serve a leggerla. */
-export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean } = {}): Regia {
+/** La scaletta di una scena: le battute della partita, in ordine. `voce`: la voce di William si sente (i tempi
+ *  sono i suoi); se no, ogni sua frase resta almeno quanto serve a leggerla. `computer`: si sente il computer di
+ *  bordo, che dice la riga del registro (`DEL_COMPUTER`); se non è detto, va con William. */
+export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; computer?: boolean } = {}): Regia {
   const conVoce = opzioni.voce ?? true;
+  const conComputer = opzioni.computer ?? conVoce;
   const tratti: Tratto[] = [];
   const dette: Detta[] = [];
   // le inquadrature: le frasi in fila con la stessa inquadratura; una frase senza nome resta su quella di prima
@@ -230,9 +233,10 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean } =
       const coda = Math.min(dopo, TESTO.coda);
       const perLeggere = fermoPer(b.testo) + TESTO.entra - TESTO.anticipo + TESTO.esce - (ultima ? coda : pausa - TESTO.stacco);
       const voce = v?.dura ?? Math.max(1, 0.38 * n);
-      const dura = conVoce && v ? voce : Math.max(voce, perLeggere);
+      const sentita = !!v && (DEL_COMPUTER.has(b.id!) ? conComputer : conVoce);
+      const dura = sentita ? voce : Math.max(voce, perLeggere);
       const quando = v ? v.parole.map((x) => r2(t + x)) : parole(b.testo).map((_, q) => r2(t + (q / n) * voce));
-      const d: Detta = { id: b.id, testo: b.testo, ripresa: rip, inizio: r2(t), fine: r2(t + voce), file: !!v, parole: quando, entra: 0, pieno: 0, esce: 0, via: 0 };
+      const d: Detta = { id: b.id, testo: b.testo, ripresa: rip, inizio: r2(t), fine: r2(t + voce), sentita, parole: quando, entra: 0, pieno: 0, esce: 0, via: 0 };
       dette.push(d);
       if (b.id === "V2") apre = d.parole[d.parole.length - 1];
       t += dura;
@@ -260,7 +264,7 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean } =
     d.pieno = r2(d.entra + TESTO.entra);
     const stessa = dopo && dopo.ripresa === d.ripresa;
     // fino alla frase dopo; l'ultima di un'inquadratura, un poco oltre la voce (e mai oltre lo stacco)
-    const fineLettura = d.inizio + (conVoce && d.file ? d.fine - d.inizio : Math.max(d.fine - d.inizio, tr.voce[1] - d.inizio));
+    const fineLettura = d.inizio + (d.sentita ? d.fine - d.inizio : Math.max(d.fine - d.inizio, tr.voce[1] - d.inizio));
     d.via = r2(stessa ? dopo.inizio - TESTO.anticipo - TESTO.stacco + 0.25 : Math.min(tr.fine - tr.nero - tr.esce * 0.5, fineLettura + Math.min(PASSI[d.ripresa].dopo, TESTO.coda)));
     d.esce = r2(d.via - TESTO.esce);
   });
@@ -386,7 +390,7 @@ const FUORI: readonly Ripresa[] = ["muso", "sola", "partenza"];
 
 /** Quello che serve al motore audio (mondo/finale.rs) per suonare la scena con il suo orologio: le voci con i
  *  loro tempi, la musica, i pochi suoni della nave. */
-export function datiPerIlSuono(r: Regia, opzioni: { voce?: boolean } = {}) {
+export function datiPerIlSuono(r: Regia) {
   const m = r.momenti;
   const tratto = (x: Ripresa) => r.tratti.find((y) => y.ripresa === x) ?? null;
   const oblo = tratto("oblo"), registro = tratto("registro"), risveglio = tratto("risveglio"), pugno = tratto("pugno");
@@ -404,7 +408,8 @@ export function datiPerIlSuono(r: Regia, opzioni: { voce?: boolean } = {}) {
   }
   return {
     durata: r.durata,
-    voci: opzioni.voce === false ? [] : r.dette.filter((d) => d.id && d.file).map((d) => ({ sigla: d.id!, t: d.inizio })),
+    // le frasi che una voce dice davvero: quelle di William, e la riga del registro del computer di bordo
+    voci: r.dette.filter((d) => d.id && d.sentita).map((d) => ({ sigla: d.id!, t: d.inizio })),
     portello: m.portello,
     fermi: m.fermi,
     casco: m.casco,

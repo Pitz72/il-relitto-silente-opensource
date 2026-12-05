@@ -1283,7 +1283,8 @@ impl Mondo {
             }
             l += sl;
             r += sr_;
-            // la scena di un finale (finale.rs): la voce è William, e va con lui sotto il suo tetto
+            // la scena di un finale (finale.rs): la voce è William (e, per la riga del registro, la voce di servizio,
+            // che ha il suo stesso livello), e va con lui sotto il suo tetto
             let scena = if self.finale.attiva() { Some(self.finale.campione()) } else { None };
             // William (documento 41): il narratore, asciutto, sul cursore del parlato
             let (wl, wr) = self.racconto.campione();
