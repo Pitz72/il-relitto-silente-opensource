@@ -1,7 +1,8 @@
 # 43 · Le scene dei finali — storyboard
 
-*5 dicembre 2026. Bozza per l’autore, aggiornata lo stesso giorno con le sue risposte (§12): niente è ancora
-costruito, salvo l’anteprima della luce (§11).*
+*5 dicembre 2026. Scritto come bozza per l’autore e aggiornato lo stesso giorno con le sue risposte (§12). La sera
+dello stesso giorno **«Vivi» è stato costruito per intero**, con la voce provvisoria, ed è dentro la partita (§13);
+gli altri cinque finali aspettano il suo sì sul filmato di «Vivi».*
 
 ## 0. In sintesi
 
@@ -25,6 +26,11 @@ senza parole. Leonardo dice circa due parole al secondo (il registro di bordo de
 (129 parole) fa poco più di un minuto, e un finale con il suo risveglio arriva **fra un minuto e mezzo e due minuti
 e mezzo**, secondo il finale e le varianti della partita. Le misure vere si prendono sulle prese di Leonardo, quando
 avrà registrato il capitolo dei finali (FI, non ancora registrato).
+
+**La misura di «Vivi», costruito** (§13): con la voce provvisoria e tre frasi delle varianti dura **3 minuti e 32**,
+un minuto più della stima. La voce da sola fa 2 minuti e 19 (venti frasi); il resto, un minuto e 13, sono i tempi
+senza parole: le pause fra una frase e l’altra, il pugno che si apre, la nave che se ne va per tredici secondi dopo
+l’ultima parola, la pagina del registro. Si rimisura sulle prese di Leonardo.
 
 | Finale | Musica (entra con la parte del finale, dopo il risveglio) |
 |---|---|
@@ -65,6 +71,9 @@ frasi che ci sono solo in certe partite (le tracce, la placca, la promessa a Yus
 loro, oppure lasciano ferma quella di prima: il montaggio segue la lettura, non un orologio fisso.
 
 **Il testo resta.** Dopo i titoli il finale è nel diario, intero, come il prologo dopo l’intro.
+*Costruito diversamente (§13): dopo i titoli si torna al menu, e la pagina della partita con il suo diario non c’è
+più. Il testo intero del finale, dopo la scena, non si rilegge: resta la sua riga nel «Registro dei finali».
+Domanda aperta, §9, punto 3.*
 
 **Si salta.** Esc, un clic o Spazio: dalla scena alla riga del registro; ancora una volta, ai titoli; nei titoli,
 come oggi, al menu.
@@ -151,8 +160,8 @@ tempi della prima stesura, senza voce: si riscrivono sulle frasi quando si arriv
 | «Non c’è nessuno a cui dirlo, e il silenzio della plancia, per la prima volta, non mi basta.» | **La plancia intera**, larga | la poltrona, l’oblò con le stelle, e nel guanto un punto verde | il re del reattore |
 | «Lo appoggio sul ripiano…» | **Il ripiano** | il seme sul ripiano davanti alla poltrona: piccolo, verde, batte | |
 | (se la promessa è «carico») «Yusuf aspetta la mia chiamata. Non lo chiamo.» | **La radio**, da vicino | la spia della radio chiama, ambra, lenta. Nessuno risponde | |
-| «Sblocco i comandi, rimetto in asse i giroscopi, do mezza spinta di prua.» | **I comandi**, tre dettagli brevi | il guanto sulla leva; gli indicatori dei giroscopi che tornano in asse; la spinta che sale | i relè, i giroscopi, la spinta |
-| «Il reattore ricomincia a cantare il suo re, sotto il pavimento, e la Santa Maria si allontana.» | **La partenza.** Fuori, da poppa, come la scena E dell’intro ma all’incontrario | i quattro scarichi si accendono: le braci si scaldano, la fiamma cresce in tre secondi (lo spegnimento dell’intro, all’incontrario). Davanti alla nave, lontano, **il Sole**: un punto piccolissimo e accecante. La Santa Maria gli va incontro, piano, fino a un punto ambrato che si perde nella sua luce | dentro, il re del reattore che riparte; poi, fuori, solo la musica |
+| «Sblocco i comandi, rimetto in asse i giroscopi, do mezza spinta di prua.» | **I comandi**: la parete degli strumenti, a destra dell’oblò (costruita così: un’inquadratura sola, senza il guanto sulla leva, §13) | gli schermi che si risvegliano uno dopo l’altro, sulle tre parole | i relè, la mezza spinta |
+| «Il reattore ricomincia a cantare il suo re, sotto il pavimento, e la Santa Maria si allontana.» | **La partenza.** Fuori, da poppa, come la scena E dell’intro ma all’incontrario | i quattro scarichi si accendono: le braci si scaldano, poi **la fiamma scoppia** e si assesta in una spinta ferma (l’autore, 5 dicembre 2026: «nella scena verso il sole i propulsori devono essere più esplosivi»; i numeri nel §13). Davanti alla nave, lontano, **il Sole**: un punto piccolissimo e accecante. La Santa Maria gli va incontro, piano, fino a un punto che si perde nella sua luce | fuori, solo la musica, che qui sale una volta sola |
 | «Registro di bordo, TSC-1972. Operatore W. T. Eriksonn. Rotta ripresa. Carico: nessuno.» | **Il registro** (§6) | la riga che si scrive mentre William la dice | la coda della musica |
 
 Movimento ridotto: il pugno passa da chiuso ad aperto con una dissolvenza; la nave ferma a metà del suo viaggio.
@@ -277,7 +286,8 @@ l’intro.
 
 ## 9. Le domande per l’autore
 
-Risolte il 5 dicembre (§12): la voce fuori campo, i guanti, la chiusa di «Due lettere». Aperte:
+Risolte il 5 dicembre (§12): la voce fuori campo, i guanti, la chiusa di «Due lettere». Aperte (le ultime due sono
+nate costruendo «Vivi», §13):
 
 1. **La misura del seme nel testo.** L’anteprima lo fa piccolo, come nella teca del seguito. Il Relitto dice
    «della grandezza di un pugno chiuso» (`vita.fav`, riga 158), e Leonardo l’ha già registrato (VI-043). La mia
@@ -287,6 +297,15 @@ Risolte il 5 dicembre (§12): la voce fuori campo, i guanti, la chiusa di «Due 
    un errore delle mie misure. L’autore ha detto che, se era voluto, gli piaceva. Nella seconda anteprima è
    appoggiato. Il testo dice «Pesa più di quanto dovrebbe»: raccomando di tenerlo appoggiato. Se lo vuole sospeso,
    si può farlo alzare di pochi millimetri solo nel battito, come se per un attimo avesse un campo suo.
+3. **Dopo la scena, i titoli di coda e poi il menu.** Costruito così, come dice il §1. Vuol dire che dopo il finale
+   non c’è più la pagina con il testo intero nel diario e i pulsanti «Annulla l’ultima mossa», «Ricomincia» e
+   «Carica»: per tornare indietro c’è «Continua» nel menu, che riapre la partita dall’ultimo cambio di stanza, e
+   del finale resta la riga nel «Registro dei finali». L’altra strada: dopo la scena si torna alla pagina finale
+   di sempre, e i titoli li fa partire chi gioca con il suo pulsante. La mia raccomandazione: la prima; un finale
+   visto come un film porta ai titoli da solo, e non si annulla con un pulsante.
+4. **La voce di sintesi in una beta.** Finché Leonardo non registra il capitolo dei finali, la scena ha una voce di
+   sintesi che serve solo a dare i tempi, e che oggi non entra nell’installazione: un gioco installato mostra le
+   frasi scritte. La mia raccomandazione: lasciarla fuori, e far uscire la scena con le frasi scritte.
 
 ## 10. Registro
 
@@ -296,6 +315,12 @@ Risolte il 5 dicembre (§12): la voce fuori campo, i guanti, la chiusa di «Due 
 - **5 dicembre 2026, più tardi.** Le risposte dell’autore (§12) portate nel documento: la voce fuori campo, la
   chiusa di «Due lettere», il Sole; il seme come nel seguito. Fatta l’anteprima della luce (§11). Prossimo passo,
   con il suo sì sull’anteprima e sulle due domande del §9: «Vivi» per intero, e il suo filmato.
+- **5 dicembre 2026, sera.** Su sua richiesta («crea l’intero primo finale per favore con tutta l’animazione, la
+  regia, il conto del fatto che ci debba essere una voce - semmai metti una sintesi basica tua - e mostrami
+  l’animazione finale») «Vivi» è costruito per intero, con la voce provvisoria, e messo dentro la partita (§13). Una
+  sua nota a lavoro in corso, «nella scena verso il sole i propulsori devono essere più esplosivi», ha cambiato
+  l’accensione dei reattori. Il filmato è in `consegne/Finale Vivi 2026-12-05/`. Prossimo passo: le sue note sul
+  filmato e le quattro domande del §9; poi gli altri cinque finali, uno alla volta.
 
 ## 11. L’anteprima della luce (5 dicembre 2026)
 
@@ -332,3 +357,103 @@ Chiesta dall’autore: «una immagine render di anteprima con il tipo di luce ci
 5. «controlla il vero look del seme dal materiale de Il Mistero della Santa Maria», poi: «la forma del seme c’è, solo
    che è molto piu piccolo quello che poi finisce nella teca e poi dovrebbe essere luminescente […] e poi il seme
    fluttua, è intenzionale? se si sono d’accordo» → §3, §9 e §11.
+
+## 13. «Vivi», costruito (5 dicembre 2026, sera)
+
+**Dove sta.** `app/src/finali/`: il lettore della scena (`Finale.tsx`: il quadro 16:9 con le bande del 2,39:1, la
+pellicola, ogni fotogramma disegnato dal tempo e non dall’orologio, la barra della revisione), la regia
+(`regia.ts`, pura: dalle frasi di quella partita alle inquadrature, ai tempi e ai momenti a cui si agganciano
+immagini e suoni), le frasi (`frasi.ts`: quelle di `finali.fav` con la loro sigla, e il riconoscimento delle frasi
+nel testo dell’ultimo turno), i tempi della voce (`voci.ts`), la plancia, la pagina del registro e la penna
+(`plancia.ts`, `registro.ts`, `penna.ts`). Lo spazio lo disegna il motore dell’intro (`app/src/intro/scala.ts`),
+con tre riprese nuove (il muso, la nave sola, la partenza) e il Sole. Il suono è nel motore audio
+(`app/src-tauri/src/mondo/finale.rs`). Si guarda nel browser di sviluppo:
+`http://localhost:5274/?finale=vivi&revisione&varianti=V5,V6,V13`.
+
+**La scaletta** (con la voce provvisoria e le tre frasi delle varianti del filmato: le tracce, la placca, la
+promessa a Yusuf). Le frasi hanno una sigla: `R1`–`R8` il risveglio, `V1`–`V16` «Vivi».
+
+| Da | A | Inquadratura | Frasi |
+|---|---|---|---|
+| 0:00 | 0:26 | il nero: siamo dentro di lui | R1, R2, R4 (R3 solo se la nota è il sonaglio) |
+| 0:26 | 0:36 | la plancia che sale dal nero | R5 |
+| 0:36 | 0:44 | l’oblò con le sole stelle, il radar vuoto | R6 |
+| 0:44 | 0:52 | fuori: il muso, il lanciarpioni chiuso | R7 |
+| 0:52 | 1:10 | fuori: la nave sola nel cielo intero | R8 |
+| 1:10 | 1:57 | il pugno che si apre, il seme che si accende | V1–V4, e le varianti V5–V9 |
+| 1:57 | 2:08 | la plancia larga | V10 |
+| 2:08 | 2:27 | il seme sul ripiano | V11, V12 |
+| 2:27 | 2:36 | la spia della radio (solo con la promessa del carico) | V13 |
+| 2:36 | 2:44 | gli strumenti che si risvegliano | V14 |
+| 2:44 | 3:09 | la partenza verso il Sole | V15 |
+| 3:09 | 3:32 | la pagina del registro | V16 |
+
+Senza nessuna variante la scena dura 3:10, con tutte 3:58. Senza la voce (le frasi scritte, con i tempi della
+lettura) la stessa del filmato dura 3:46.
+
+**Che cosa è diverso dallo storyboard.**
+
+- **La partenza.** Per la nota dell’autore l’accensione non è più lo spegnimento dell’intro all’incontrario. Le braci
+  si scaldano per 1,6 secondi; poi la fiamma scoppia: arriva in cinque centesimi di secondo, con un colpo che vale
+  tre volte la spinta e si spegne in poco più di un secondo; poi la spinta resta ferma, una volta e mezza quella
+  dell’intro. Nel colpo un bagliore copre la poppa e rientra, e la fiamma fa luce sullo scafo attorno agli scarichi.
+  Niente tremito dello schermo, niente particelle. La nave si muove 1,2 secondi dopo la fiamma. Con il movimento
+  ridotto il colpo non c’è: i reattori si accendono e basta. I numeri sono in `PARTENZA` (`scala.ts`).
+- **I comandi.** Un’inquadratura sola, la parete degli strumenti che si risveglia sulle tre parole («Sblocco»,
+  «rimetto», «spinta»), invece dei tre dettagli con il guanto sulla leva.
+- **Il suono.** Solo suoni che il gioco aveva già: il portello, i fermi del casco e il colpo d’aria, l’aria della
+  nave, il tic del radar, i relè, la mezza spinta. Il guanto che si apre e la penna sulla pagina non hanno suono. Il
+  re del reattore si sente solo nel nero, se il testo lo dice (R3): sotto la musica una nota tenuta sembrerebbe
+  un’altra musica. La musica `C1` entra con «Mi accorgo di avere il pugno chiuso», resta ferma sotto la voce (11–14
+  dB più bassa), sale una volta sola di 5 dB quando William ha finito e la nave se ne va, e torna sotto per la riga
+  del registro; dura 64,8 secondi e ricomincia in dissolvenza, con l’ultima volta messa in modo che la sua coda vera
+  cada sulla fine della scena. Fuori dalla nave non c’è nessun suono.
+- **La durata**, più lunga della stima (§0).
+
+**La voce provvisoria.** `strumenti/finali/voce_provvisoria.py` fa dire le frasi alla sintesi vocale di Windows
+(«Microsoft Cosimo»), in locale, e scrive quanto dura ogni frase e quando comincia ogni parola (`voci.ts`): la regia
+ci aggancia le immagini. I file stanno in `audio/musica-ia/FP/`, **fuori da git e dall’installazione**. Quando
+arrivano le prese di Leonardo si mettono al loro posto e si rifà la tabella dei tempi dalla trascrizione: la regia
+non cambia.
+
+**Dentro la partita.** All’ultima mossa `Gioco.tsx` passa il finale e il testo del turno a `Relitto.tsx`, che decide
+se fare la scena: solo per «Vivi», non nelle prove automatiche e non nella demo, e solo se nel testo riconosce le
+frasi del finale. La scena sfuma sopra la pagina in sei decimi di secondo; il suono del turno (il portello, il
+casco, la musica) non parte, perché lo rifà lei. La voce c’è se il suono è acceso, il parlato non è a zero, la voce
+di William è accesa e i file ci sono; altrimenti le frasi si leggono, ferme il tempo della regola dell’intro. Con
+«Sottotitoli della cinematica» le frasi si leggono anche con la voce. Alla fine partono i titoli di coda, e poi il
+menu. Esc, un clic o Spazio saltano alla riga del registro; ancora una volta, ai titoli.
+
+**Se la scena non si può fare** (niente WebGL2, un’immagine che manca, la scheda video che si perde) la scena si
+toglie da sola: resta la pagina finale di sempre, con il testo, i suoi pulsanti e il suono del turno.
+
+**Le prove.** `app/prove/finali.test.ts` (le frasi uguali a `finali.fav`, il riconoscimento del testo, la scaletta
+con e senza voce, la regola della lettura, i momenti, nessun suono fuori dalla nave, i reattori che scoppiano una
+volta sola e poi tengono); dodici prove nel motore audio (`mondo/finale.rs`); il suono reso su file e misurato
+(`examples/rendi_finale.rs`). Nel browser di sviluppo: la partita del collaudo `vivi.txt` fino all’ultima mossa, la
+scena, il salto, i titoli, il menu; e la rinuncia, negando WebGL2. La pagina costruita per il gioco (`npm --prefix app
+run build`, poi `anteprima`) ha la scena nel suo pezzo di codice a parte, con le immagini, e fotografata a sei
+istanti è uguale a quella dello sviluppo. **Dal vivo** (`strumenti/finali/costo.mjs`: la pagina costruita, in Edge
+senza finestra con la scheda video vera, una RTX 2070, a 1920 × 1080): sessanta fotogrammi al secondo in tutte le
+dodici inquadrature misurate, l’accensione compresa, senza fotogrammi saltati (cinque soltanto al primo giro, nei
+primi secondi dopo il caricamento), e meno di un millisecondo e mezzo di lavoro della pagina per fotogramma. **Il
+suono:** il motore rende i 212 secondi della scena in meno di sette, trenta volte più in fretta del tempo reale; e
+una prova nella regia del mondo (`la_scena_di_un_finale_prende_il_posto_del_mondo`, in `mondo/regia.rs`) tiene fermo
+che il comando è quello che manda la pagina, che sotto la scena il gioco tace, che quello che il finale aveva messo
+in programma non arriva più, e che finita la scena il mondo non torna. **Non ancora provato:** la scena dentro
+l’eseguibile vero, con il suono dalle casse (la prova `prova_eseguibile.py finali` gioca senza la scena, come tutte
+le prove automatiche). Da fare prima di una beta.
+
+**Gli strumenti** (`strumenti/finali/`): `mano.py`, `pugno.py`, `ripiano.py` (Blender) e `immagini.py` per le
+immagini; `penna.py` per i tratti della penna; `voce_provvisoria.py`; `fotografa.mjs` per fotografare la scena a un
+secondo dato; `momenti.mjs` per i momenti del suono; `costo.mjs` per la fluidità dal vivo, inquadratura per
+inquadratura. Il filmato intero lo fa `strumenti/intro/filma.mjs`, con
+l’indirizzo della revisione nella variabile `RELITTO_INTRO` e il suono di `rendi_finale`.
+
+**Il filmato per l’autore.** `consegne/Finale Vivi 2026-12-05/` (fuori da git): la scena intera com’è nel gioco di
+chi non ha toccato le opzioni, con la voce provvisoria, 3 minuti e 33 a 30 fotogrammi al secondo. Tre copie:
+l’originale (1920 × 1080, 485 MB), una leggera (la stessa misura, 73 MB) e una per il telefono (1280 × 720, 15 MB).
+Si rifà in un quarto d’ora: `node strumenti/finali/momenti.mjs > momenti.json`, `cargo run --release --example
+rendi_finale -- momenti.json <cartella>`, e `node strumenti/intro/filma.mjs <filmato.mp4> --suono
+<cartella>/finale.wav` con `RELITTO_INTRO` all’indirizzo della revisione. Mentre filma non si toccano i file di
+`app/src`: la pagina dello sviluppo si ricaricherebbe a metà.

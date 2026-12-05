@@ -2039,6 +2039,40 @@ mod prove {
     }
 
     #[test]
+    fn la_scena_di_un_finale_prende_il_posto_del_mondo() {
+        // documento 43, §13. Quando la scena comincia la pagina manda i suoi momenti (`mandaFinale` in suono.ts), e
+        // quando finisce o chi guarda la salta manda il comando vuoto: qui con le parole della pagina, e con una
+        // scena senza suoni suoi, per sentire soltanto quello che resta del mondo
+        let scena = |valore: &str| serde_json::from_str::<Comando>(&format!(r#"{{"tipo": "finale", "valore": {valore}}}"#)).expect("il comando della pagina");
+        // (a) com'è nel gioco: l'ultima mossa non manda il suo turno, e la scena parte sopra la stiva che suona
+        let (mut m, tx, _) = Mondo::nuovo(48000.0, 5);
+        tx.send(turno(&format!(r#"{{"stati": {{{STIVA_ALLA_FINE}, "esito": "in_corso"}}, "eventi": [{{"evento": "caricamento"}}]}}"#))).unwrap();
+        livello(&mut m, 3.0);
+        let stiva = livello(&mut m, 3.0);
+        assert!(stiva > -60.0, "la stiva dovrebbe sentirsi (la prova che lo scenario è quello vero): {stiva:.1} dB");
+        tx.send(scena(r#"{"durata": 60.0, "da": 0}"#)).unwrap();
+        livello(&mut m, 2.0);
+        let sotto = livello(&mut m, 14.0);
+        assert!(sotto < -80.0, "sotto la scena il mondo dovrebbe tacere: {sotto:.1} dB");
+
+        // (b) se il turno del finale è già partito (il silenzio a 4 s, la plancia del risveglio a 12 s, la musica a
+        // 14 s): quello che la regia aveva in programma non deve più arrivare, lo racconta la scena
+        let (mut m, tx) = finale_vivi(5);
+        livello(&mut m, 2.0);
+        tx.send(scena(r#"{"durata": 60.0, "da": 0}"#)).unwrap();
+        livello(&mut m, 2.0);
+        assert!(m.automazioni.is_empty(), "con la scena quello che era programmato non deve più arrivare: {:?}", m.automazioni);
+        let sotto = livello(&mut m, 16.0);
+        assert!(sotto < -80.0, "sotto la scena la plancia del risveglio non deve tornare: {sotto:.1} dB");
+        assert_eq!(m.musica.brano(), Brano::Silenzio, "la musica della chiusura la suona la scena, dal suo file");
+        // la scena finisce: il mondo non torna (dopo vengono i titoli di coda, con la loro canzone)
+        tx.send(scena("null")).unwrap();
+        let dopo = livello(&mut m, 6.0);
+        assert!(dopo < -80.0, "finita la scena il mondo dovrebbe tacere ancora: {dopo:.1} dB");
+        assert_eq!(m.musica.brano(), Brano::Silenzio);
+    }
+
+    #[test]
     fn un_caricamento_ferma_la_voce_dell_anziano_e_i_colpi_che_aspettavano() {
         use super::super::musica_file::{Biblioteca, Pcm, Pezzo};
         // revisione 37, M13. (a) La voce registrata dell’Anziano: un caricamento in un’altra stanza la fa tacere

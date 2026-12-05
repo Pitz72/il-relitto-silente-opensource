@@ -23,6 +23,9 @@ Ogni immagine che entra nell’app ha una riga qui, prima di essere usata, come 
 | `app/public/viste/stiva.webp` | la stiva verso poppa: il boccaporto esterno e le tute | `s_10` del sequel, ridotta a 1280 px (non `s_04`, che ha pallet e casse: la stiva del Relitto è vuota da sei settimane, 06 §17) | Simone Pizzi | dell’autore |
 | `app/public/viste/sala-macchine.webp` | la sala macchine, nella telecamera di bordo | `s_05` del sequel, ridotta a 1280 px | Simone Pizzi | dell’autore |
 | `app/public/viste/scafo.webp` | la telecamera esterna: la Santa Maria davanti alla massa nera, legata dalle funi degli arpioni | composta in codice da `strumenti/viste/scafo.py` con il cielo e la massa di `strumenti/copertina/componi.py` e `app/public/intro/prua.webp`; **nessuna immagine generata da strumenti di IA** | Simone Pizzi | dell’autore |
+| `app/public/finali/vivi/pugno/{000…120}.webp` | il pugno nel guanto della tuta che si apre sul seme, nella scena del finale «Vivi»: 121 fotogrammi, quattro secondi | resi in Blender da `strumenti/finali/pugno.py` (il guanto, il seme, la luce e la macchina di `strumenti/finali/mano.py`, costruiti da zero in codice), con il bagliore di `strumenti/finali/immagini.py`; **nessuna immagine generata da strumenti di IA** | Simone Pizzi | dell’autore |
+| `app/public/finali/vivi/mano-spenta.webp` e `mano-accesa.webp` | la mano aperta con il seme nel palmo, spento e acceso, nella scena del finale «Vivi» (il battito verde lo fa la scena, posando la seconda sulla prima) | rese in Blender da `strumenti/finali/pugno.py` (`--fermi`), con il bagliore di `strumenti/finali/immagini.py`; **nessuna immagine generata da strumenti di IA** | Simone Pizzi | dell’autore |
+| `app/public/finali/vivi/ripiano-spento.webp` e `ripiano-acceso.webp` | il seme sul ripiano della plancia, spento e acceso, nella scena del finale «Vivi» | rese in Blender da `strumenti/finali/ripiano.py` (la mensola d’acciaio della plancia rifatta in codice, il seme e la luce di `strumenti/finali/mano.py`), con il bagliore di `strumenti/finali/immagini.py`; **nessuna immagine generata da strumenti di IA** | Simone Pizzi | dell’autore |
 
 | `grafica/logo/relitto-1024.png` | il logo dell’eseguibile: il fuso nero che mangia le stelle, con il seme al centro (il master; da qui `tauri icon` ricava le icone dell’app in `app/src-tauri/icons/`) | disegnato in codice da `strumenti/logo/disegna_logo.py` (progettazione/24-copertina-e-logo.md, §3, strada A), su indicazione dell’autore | Simone Pizzi | dell’autore |
 | `grafica/logo/relitto.svg` | lo stesso logo, in vettoriale | lo stesso strumento | Simone Pizzi | dell’autore |
@@ -32,7 +35,15 @@ Ogni immagine che entra nell’app ha una riga qui, prima di essere usata, come 
 | `grafica/logo/runtime-multimedia-colore.png` e `…-bianco.png` | il marchio ufficiale di Runtime Multimedia (a colori e in bianco, con la trasparenza), per i credits del poster | il kit dei loghi dell’autore (`J:/PODCAST/ASSETS/LOGO 2025/RUNTIME MULTIMEDIA/PNG/`) | Simone Pizzi | dell’autore |
 | `app/public/loghi/runtime-multimedia.webm` e `runtime-multimedia.mp3` | il logo di Runtime Multimedia all’apertura: il filmato (8,5 s, 1920 × 804, muto) e il suo suono | `RuntimeMultimedia_Intro_1080p_21x9_Muto.mp4` e `RuntimeMultimedia_SoundDesign_48kHz_24bit.wav` dell’autore (25 novembre 2026), convertiti in WebM (VP9) e in MP3 | Simone Pizzi | dell’autore |
 
-Tutto il resto che si vede (le stelle, la massa, le venature, la mappa, la cellula dell’aria, l’Anziano fatto di punti, le scansioni delle diciotto stanze del relitto nella lente del visore, la Santa Maria dell’intro, disegnata dal vivo sul modello di `strumenti/nave/`) è disegnato in codice dall’app.
+Tutto il resto che si vede (le stelle, la massa, le venature, la mappa, la cellula dell’aria, l’Anziano fatto di punti, le scansioni delle diciotto stanze del relitto nella lente del visore, la Santa Maria dell’intro e della scena del finale «Vivi», disegnata dal vivo sul modello di `strumenti/nave/`, con il Sole lontano e i reattori che si accendono; la pagina del registro di bordo) è disegnato in codice dall’app.
+
+**La penna del registro** (la riga che si scrive a mano nelle scene dei finali) non è un’immagine: la scena traccia, tratto dopo tratto, i glifi del carattere a tratto unico «Hershey Script 1-stroke» (`app/src/finali/penna.ts`, ricavato da `strumenti/finali/penna.py`). I caratteri Hershey si possono usare per qualunque scopo, a patto di distribuire con i dati questi riconoscimenti e di non convertirli nel formato dell’NTIS statunitense:
+
+- The Hershey Fonts were originally created by Dr. A. V. Hershey while working at the U. S. National Bureau of Standards.
+- The format of the Font data in this distribution was originally created by James Hurt, Cognition, Inc., 900 Technology Park Drive, Billerica, MA 01821 (mit-eddie!ci-dandelion!hurt).
+- Converted to SVG fonts in 2019 by Windell H. Oskay, www.evilmadscientist.com (la conversione che Inkscape installa fra le sue estensioni).
+
+Nel gioco stanno fra i caratteri, nei titoli di coda e nel file «Riconoscimenti e licenze.txt» (`strumenti/riconoscimenti.py`, con il testo intero in `strumenti/licenze/Hershey.txt`).
 
 ## Quali immagini sono generate con l’intelligenza artificiale
 

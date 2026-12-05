@@ -56,19 +56,24 @@ export const piano = (testo: string) => testo.replace(/[’‘]/g, "'").replace(
 
 /** Dove comincia la scena nel testo dell'ultimo turno: la prima frase del risveglio. */
 const INIZIO = FRASI[0].testo;
-/** Dove finisce: la riga che William firma. */
-const RIGA = /Registro di bordo, [^\n]*/;
+/** Dove finisce: la riga che William firma, che nel testo è una riga a sé. */
+const RIGA = /^Registro di bordo, /;
+
+/** Il testo dell'ultimo turno come lo vuole `battuteDelTesto`: quello di tutti i suoi eventi, in fila. */
+export const testoDelTurno = (eventi: readonly { testo: string }[]) => eventi.map((e) => e.testo).join("\n");
 
 /** Le battute della scena nel testo che il motore ha stampato per l'ultimo turno (tutti i suoi eventi, in fila):
- *  dal portello che si chiude alla riga del registro. `null` se il testo non è quello di un finale con il
- *  risveglio: allora la scena non si fa, e il finale resta com'era, nel diario. */
+ *  dal portello che si chiude alla riga del registro (quello che il motore stampa dopo non è della scena).
+ *  `null` se il testo non è quello di un finale con il risveglio: allora la scena non si fa, e il finale resta
+ *  com'era, nel diario. */
 export function battuteDelTesto(testo: string): Battuta[] | null {
-  const tutto = piano(testo);
+  const righe = testo.split("\n");
+  const ultima = righe.findIndex((r) => RIGA.test(r.trim()));
+  if (ultima < 0) return null;
+  const tutto = piano(righe.slice(0, ultima + 1).join("\n"));
   const da = tutto.indexOf(INIZIO);
   if (da < 0) return null;
-  const riga = RIGA.exec(tutto.slice(da));
-  if (!riga) return null;
-  let resto = tutto.slice(da, da + riga.index + riga[0].length).trim();
+  let resto = tutto.slice(da).trim();
   const fuori: Battuta[] = [];
   while (resto.length) {
     const nota = FRASI.find((f) => resto.startsWith(f.testo));

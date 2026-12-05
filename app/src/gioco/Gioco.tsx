@@ -44,6 +44,7 @@ import { salvaUscendo } from "./uscita";
 import { useTastiera, type Pannello } from "./tastiera";
 import { useSonde } from "./sonde";
 import { rigaDelRegistro } from "../menu/registro";
+import { testoDelTurno } from "../finali/frasi";
 import "../stile/base.css";
 import "./gioco.css";
 
@@ -66,7 +67,11 @@ interface Props {
    *  rifiutato e la partita di prima resta), con un avviso se serve */
   alMenu?: (esito: string, avviso?: string) => void;
   /** un finale raggiunto, con la riga del registro di bordo se il finale la scrive */
-  alFinale?: (finale: string, riga: string | null) => void;
+  /** un finale: la sua riga per il registro dei finali, e il testo dell'ultimo turno. Chi risponde `true` ne fa
+   *  la scena (documento 43): allora il suono di quel turno è della scena, e qui non si manda */
+  alFinale?: (finale: string, riga: string | null, testo: string) => boolean | void;
+  /** cresce quando la scena del finale non si è potuta fare: il turno suona come ha sempre fatto */
+  scenaMancata?: number;
   /** dopo un finale, «Titoli di coda»: li fa partire l'app, e poi si torna al menu */
   aiTitoli?: () => void;
   /** la demo dell'atto I (app/src/demo.ts): William ha messo piede sullo scafo, e la demo finisce */
@@ -140,7 +145,7 @@ function Inceppo({ dettaglio, alMenu }: { dettaglio: string; alMenu?: Props["alM
   );
 }
 
-export default function Gioco({ prova, inizio = { tipo: "nuova" }, alMenu, alFinale, aiTitoli, alFineDemo, coperto = false }: Props = {}) {
+export default function Gioco({ prova, inizio = { tipo: "nuova" }, alMenu, alFinale, scenaMancata = 0, aiTitoli, alFineDemo, coperto = false }: Props = {}) {
   const [opzioni, cambiaOpzioni] = useOpzioni();
   const ridotto = useMovimentoRidotto(opzioni.movimento);
   const motoreRef = useRef<Motore | null>(null);
@@ -195,9 +200,17 @@ export default function Gioco({ prova, inizio = { tipo: "nuova" }, alMenu, alFin
     avviaSuono(prova !== undefined);
     return () => void taciSuono();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  /** il turno del finale di cui si fa la scena: il suo suono (il portello, il casco, la musica) lo fa lei */
+  const turnoDellaScena = useRef<Turno | null>(null);
   useEffect(() => {
-    if (turno) void suonaTurno(turno);
+    if (turno && turnoDellaScena.current !== turno) void suonaTurno(turno);
   }, [turno]);
+  useEffect(() => {
+    const t = turnoDellaScena.current;
+    if (!scenaMancata || !t) return;
+    turnoDellaScena.current = null;
+    void suonaTurno(t);
+  }, [scenaMancata]);
   useEffect(() => {
     void pausaSuono(pannello !== null);
   }, [pannello]);
@@ -412,7 +425,8 @@ export default function Gioco({ prova, inizio = { tipo: "nuova" }, alMenu, alFin
       const finale = t.suono.eventi.find((e) => e.evento === "finale");
       if (finale && typeof finale.finale === "string") {
         finaleRef.current = finale.finale;
-        alFinale?.(finale.finale, rigaDelRegistro(t.eventi));
+        const scena = alFinale?.(finale.finale, rigaDelRegistro(t.eventi), testoDelTurno(t.eventi)) === true;
+        turnoDellaScena.current = scena ? t : null;
       }
     },
     [opzioni.nomiToccabili, scritti, salvaNel, alFinale, mostraAvviso, momentiAccesi, alFineDemo],

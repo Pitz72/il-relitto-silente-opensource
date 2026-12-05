@@ -157,7 +157,8 @@ test("le lievi della pagina: il cartello d'atto, il tasto tenuto premuto, l'intr
   const t = leggi("gioco/tastiera.ts");
   assert.match(t, /if \(coperto\) return;/);
   assert.match(t, /if \(e\.repeat\) \{/);
-  assert.match(leggi("Relitto.tsx"), /coperto=\{introSopra\}/);
+  // (e sotto la scena del finale, documento 43)
+  assert.match(leggi("Relitto.tsx"), /coperto=\{introSopra \|\| scena !== null\}/);
   // L14: il motore grafico dell'intro si spegne quando l'intro se ne va
   assert.match(leggi("intro/Intro.tsx"), /motore\.current\?\.distruggi\(\);/);
   // L16: i pixel del marchio dove li mette il logo d'apertura

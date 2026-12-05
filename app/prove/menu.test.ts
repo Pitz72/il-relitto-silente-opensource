@@ -99,8 +99,12 @@ test("l'elenco dei riconoscimenti ha un testo per ogni licenza che usa", () => {
     "La voce di servizio (centoquarantasei parti)",
   ]);
   assert.ok(e.immagini.length);
-  // i quattro del gioco, e Sora e Inter dei loghi d'apertura
-  assert.deepEqual(e.caratteri.map((c) => c.famiglia).sort(), ["Atkinson Hyperlegible Next", "Big Shoulders Stencil", "IBM Plex Mono", "Inter", "Newsreader", "Sora"]);
+  // i quattro del gioco, Sora e Inter dei loghi d'apertura, e i tratti della penna del registro nei finali (i
+  // caratteri Hershey chiedono che i loro riconoscimenti viaggino con i dati: documento 43, §13)
+  assert.deepEqual(e.caratteri.map((c) => c.famiglia).sort(), ["Atkinson Hyperlegible Next", "Big Shoulders Stencil", "Hershey Script", "IBM Plex Mono", "Inter", "Newsreader", "Sora"]);
+  const penna = e.caratteri.find((c) => c.famiglia === "Hershey Script")!;
+  assert.ok(penna.copyright.some((c) => c.includes("A. V. Hershey")) && penna.copyright.some((c) => c.includes("James Hurt")));
+  assert.match(e.testi.Hershey, /acknowledgements must be distributed/);
   // l'autore si firma Simone Pizzi
   assert.ok(e.principali.find((p) => p.nome === "Favella1")?.copyright.some((c) => c.includes("Simone Pizzi")));
 });

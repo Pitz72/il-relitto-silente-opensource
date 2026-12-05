@@ -91,6 +91,17 @@ export const mandaIntro = (valore: unknown) => manda({ tipo: "intro", valore });
  *  musica e i pochi suoni della nave; `null` la ferma. */
 export const mandaFinale = (valore: unknown) => manda({ tipo: "finale", valore });
 
+/** I file della voce di una scena di finale ci sono tutti? (`finale_voci`, lib.rs.) Finché la voce è una sintesi
+ *  di prova non sta nell'installatore: allora la scena mostra le frasi, con i tempi della lettura. Fuori da Tauri no. */
+export async function vociDelFinale(sigle: readonly string[]): Promise<boolean> {
+  if (!dentroTauri()) return false;
+  try {
+    return await comando<boolean>("finale_voci", { sigle });
+  } catch {
+    return false;
+  }
+}
+
 export const mixSuono = (o: Opzioni) => manda({ tipo: "mix", valore: mixDa(o) });
 
 // La voce di William (documento 41; mondo/racconto.rs), come nel Viaggiatore: F2 la ridice, un tasto la zittisce,

@@ -144,6 +144,12 @@ La sala macchine, nella telecamera di bordo
   Simone Pizzi · dell’autore · s_05 del sequel, ridotta a 1280 px
 La telecamera esterna: la Santa Maria davanti alla massa nera, legata dalle funi degli arpioni
   Simone Pizzi · dell’autore · composta in codice da strumenti/viste/scafo.py con il cielo e la massa di strumenti/copertina/componi.py e app/public/intro/prua.webp; **nessuna immagine generata da strumenti di IA**
+Il pugno nel guanto della tuta che si apre sul seme, nella scena del finale «Vivi»: 121 fotogrammi, quattro secondi
+  Simone Pizzi · dell’autore · resi in Blender da strumenti/finali/pugno.py (il guanto, il seme, la luce e la macchina di strumenti/finali/mano.py, costruiti da zero in codice), con il bagliore di strumenti/finali/immagini.py; **nessuna immagine generata da strumenti di IA**
+La mano aperta con il seme nel palmo, spento e acceso, nella scena del finale «Vivi» (il battito verde lo fa la scena, posando la seconda sulla prima)
+  Simone Pizzi · dell’autore · rese in Blender da strumenti/finali/pugno.py (--fermi), con il bagliore di strumenti/finali/immagini.py; **nessuna immagine generata da strumenti di IA**
+Il seme sul ripiano della plancia, spento e acceso, nella scena del finale «Vivi»
+  Simone Pizzi · dell’autore · rese in Blender da strumenti/finali/ripiano.py (la mensola d’acciaio della plancia rifatta in codice, il seme e la luce di strumenti/finali/mano.py), con il bagliore di strumenti/finali/immagini.py; **nessuna immagine generata da strumenti di IA**
 Il logo dell’eseguibile: il fuso nero che mangia le stelle, con il seme al centro (il master; da qui `tauri icon` ricava le icone dell’app in `app/src-tauri/icons/`)
   Simone Pizzi · dell’autore · disegnato in codice da strumenti/logo/disegna_logo.py (progettazione/24-copertina-e-logo.md, §3, strada A), su indicazione dell’autore
 Lo stesso logo, in vettoriale
@@ -192,6 +198,12 @@ Sora  — la scritta del logo di Favella1
   Licenza: SIL Open Font License 1.1
   Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
   https://github.com/sora-xor/sora-font
+
+Hershey Script  — la penna del registro di bordo, nei finali
+  Licenza: I caratteri Hershey: uso libero, con i riconoscimenti
+  The Hershey Fonts were originally created by Dr. A. V. Hershey while working at the U. S. National Bureau of Standards.
+  The format of the Font data in this distribution was originally created by James Hurt, Cognition, Inc., 900 Technology Park Drive, Billerica, MA 01821 (mit-eddie!ci-dandelion!hurt).
+  Converted to SVG fonts in 2019 by Windell H. Oskay, www.evilmadscientist.com.
 
 
 
@@ -1861,6 +1873,43 @@ Redistribution and use in source and binary forms, with or without modification,
 3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
 
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+========================================================================
+I caratteri Hershey: uso libero, con i riconoscimenti (Hershey)
+========================================================================
+
+Font name: Hershey Script 1-stroke
+
+Originally prepared in 2011 and converted to SVG fonts
+in 2019 by Windell H. Oskay, www.evilmadscientist.com
+
+Contents adapted from emergent.unpythonic.net/software/hershey
+ by way of "Hershey Fonts in SVG" by Marty McGuire
+ http://www.thingiverse.com/thing:6168
+
+-------------------------------------------------------------------
+The Hershey Fonts are a set of vector fonts with a liberal license.
+
+USE RESTRICTION:
+    This distribution of the Hershey Fonts may be used by anyone for
+    any purpose, commercial or otherwise, providing that:
+        1. The following acknowledgements must be distributed with
+            the font data:
+            - The Hershey Fonts were originally created by Dr.
+                A. V. Hershey while working at the U. S.
+                National Bureau of Standards.
+            - The format of the Font data in this distribution
+                was originally created by
+                    James Hurt
+                    Cognition, Inc.
+                    900 Technology Park Drive
+                    Billerica, MA 01821
+                    (mit-eddie!ci-dandelion!hurt)
+        2. The font data in this distribution may be converted into
+            any other format *EXCEPT* the format distributed by
+            the U.S. NTIS where each point is described
+            in eight bytes as "xxx yyy:", where xxx and yyy are
+            the coordinate values as ASCII numbers.
 
 ========================================================================
 ISC (ISC)

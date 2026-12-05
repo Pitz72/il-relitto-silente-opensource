@@ -29,6 +29,9 @@
   user-select: none;
 }
 .finale.in-corso { cursor: none; }
+/* nel gioco: la pagina dell'ultimo turno sfuma nel nero della scena (che comincia nel nero) */
+.finale.dal-gioco { animation: finale-entra .6s ease-out both; }
+@keyframes finale-entra { from { opacity: 0; } to { opacity: 1; } }
 
 .finale .schermo {
   position: relative;

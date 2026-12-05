@@ -166,8 +166,13 @@ export async function apriRevisione(porta, profilo, altri = []) {
   // la prima volta il server di sviluppo deve ancora preparare la pagina: fino a un minuto
   for (let i = 0; i < 240 && !pronta; i++) {
     await attendi(250);
-    // la revisione dell'intro, o quella della scena di un finale (strumenti/finali/fotografa.mjs)
-    pronta = await valuta("!!document.querySelector('.revisione input[type=range]') && !!(window.__intro || window.__finale)");
+    // la revisione dell'intro, o quella della scena di un finale (strumenti/finali/fotografa.mjs). Nella pagina
+    // costruita per il gioco (`npm --prefix app run anteprima`) i ganci dello sviluppo non ci sono: la scena di
+    // un finale è pronta quando ha tolto la scritta della preparazione
+    pronta = await valuta(
+      "!!document.querySelector('.revisione input[type=range]') && " +
+        "(!!(window.__intro || window.__finale) || (!!document.querySelector('.finale') && !document.querySelector('.finale .preparazione')))",
+    );
   }
   if (!pronta) {
     ws.chiudi();

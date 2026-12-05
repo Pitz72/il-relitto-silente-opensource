@@ -35,7 +35,8 @@ import Aggiornamento from "./menu/Aggiornamento";
 import FinestraNovita from "./menu/FinestraNovita";
 import { daMostrare, leggiVista, ricordaVista, righeDalleNote, type Novita as NovitaVersione } from "./menu/novita";
 import type { Avanzamento } from "./menu/avanzamento";
-import { avviaSuono, menuSuono, mixSuono, suonaTocco, suonoVivo } from "./gioco/suono";
+import { avviaSuono, menuSuono, mixSuono, suonaTocco, suonoVivo, vociDelFinale } from "./gioco/suono";
+import { battuteDelTesto, FRASI, type Battuta } from "./finali/frasi";
 import { gestoDelClic } from "./gioco/tocco";
 import { archivio, type Posto } from "./gioco/salvataggi";
 import type { Inizio } from "./gioco/Gioco";
@@ -51,6 +52,7 @@ import "./loghi/caratteri.css";
 
 const Gioco = lazy(() => import("./gioco/Gioco"));
 const Intro = lazy(() => import("./intro/Intro"));
+const Finale = lazy(() => import("./finali/Finale"));
 const Titoli = lazy(() => import("./riconoscimenti/Titoli"));
 const Loghi = lazy(() => import("./loghi/Loghi"));
 const Cartello = lazy(() => import("./loghi/Cartello"));
@@ -156,8 +158,14 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
     }
   }, [schermata.tipo, novitaDecise, posti, prova]);
 
+  /** la scena del finale, sopra il gioco (documento 43): le battute di questa partita, e se la voce si sente */
+  const [scena, setScena] = useState<{ battute: Battuta[]; voce: boolean } | null>(null);
+  /** cresce quando la scena non si è potuta fare: il gioco fa suonare il suo ultimo turno com'era */
+  const [scenaMancata, setScenaMancata] = useState(0);
+
   const gioca = useCallback((inizio: Inizio) => {
     setPannello(null);
+    setScena(null);
     setSchermata({ tipo: "gioco", inizio, chiave: ++partite.current });
   }, []);
 
@@ -205,13 +213,15 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
   const alMenu = useCallback(
     (esito: string, messaggio?: string) => {
       if (esito !== "invariata") setInCorso(esito === "in_corso");
+      setScena(null);
       setSchermata({ tipo: "menu" });
       if (messaggio) mostraAvviso(messaggio, true);
     },
     [mostraAvviso],
   );
 
-  const alFinale = useCallback((finale: string, riga: string | null) => {
+  /** il finale nel registro dei finali (la prima volta) */
+  const segnaFinale = useCallback((finale: string, riga: string | null) => {
     const nuovo = conFinale(registroRef.current, finale, riga, new Date().toISOString());
     if (nuovo.length === registroRef.current.length) return;
     registroRef.current = nuovo;
@@ -236,6 +246,7 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
   // i titoli di coda: dopo un finale la partita è finita, e Continua non la riprende
   const aiTitoli = useCallback(() => {
     setInCorso(false);
+    setScena(null);
     setSchermata({ tipo: "titoli" });
   }, []);
 
@@ -251,6 +262,41 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
   const nelMenu = schermata.tipo === "menu";
   /** il motore audio suona davvero (c'è un dispositivo): se no, nell'intro le parole delle voci compaiono scritte */
   const [audioVivo, setAudioVivo] = useState(true);
+
+  // ---- la scena del finale (documento 43): per ora «Vivi». L'ultimo turno la apre sopra il gioco; finita, i
+  // titoli di coda. Se non si può fare (niente WebGL2, un testo che non conosce) il finale resta com'era, scritto.
+  // I file della voce: finché è una sintesi di prova non stanno nell'installatore, e allora le frasi si leggono
+  const vociDellaScena = useRef(false);
+  const nelGioco = schermata.tipo === "gioco";
+  useEffect(() => {
+    if (!nelGioco || prova !== undefined || DEMO) return;
+    let vivo = true;
+    void vociDelFinale(FRASI.map((f) => f.id)).then((si) => void (vivo && (vociDellaScena.current = si)));
+    // il codice della scena si scarica adesso, perché alla fine non ci sia da aspettarlo
+    void import("./finali/Finale").catch(() => undefined);
+    return () => {
+      vivo = false;
+    };
+  }, [nelGioco, prova]);
+  const perLaScena = useRef({ opzioni, audioVivo });
+  perLaScena.current = { opzioni, audioVivo };
+  const alFinale = useCallback(
+    (finale: string, riga: string | null, testo: string): boolean => {
+      segnaFinale(finale, riga);
+      if (finale !== "vivi" || prova !== undefined || DEMO) return false;
+      const battute = battuteDelTesto(testo);
+      if (!battute) return false;
+      const { opzioni: o, audioVivo: vivo } = perLaScena.current;
+      setScena({ battute, voce: dentroTauri() && vivo && o.volume > 0 && o.volumeParlato > 0 && o.voceWilliam && vociDellaScena.current });
+      return true;
+    },
+    [segnaFinale, prova],
+  );
+  const scenaFinita = useCallback(() => aiTitoli(), [aiTitoli]);
+  const scenaRinunciata = useCallback(() => {
+    setScena(null);
+    setScenaMancata((n) => n + 1);
+  }, []);
   useEffect(() => {
     if (!nelMenu) return;
     avviaSuono(prova !== undefined);
@@ -451,7 +497,39 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
       <>
         {schermata.tipo === "gioco" ? (
           <Suspense key="gioco" fallback={null}>
-            <Gioco key={schermata.chiave} prova={prova} inizio={schermata.inizio} alMenu={alMenu} alFinale={alFinale} aiTitoli={aiTitoli} alFineDemo={alFineDemo} coperto={introSopra} />
+            <Gioco
+              key={schermata.chiave}
+              prova={prova}
+              inizio={schermata.inizio}
+              alMenu={alMenu}
+              alFinale={alFinale}
+              scenaMancata={scenaMancata}
+              aiTitoli={aiTitoli}
+              alFineDemo={alFineDemo}
+              coperto={introSopra || scena !== null}
+            />
+          </Suspense>
+        ) : null}
+        {schermata.tipo === "gioco" && scena ? (
+          <Suspense key="finale" fallback={null}>
+            <Finale
+              battute={scena.battute}
+              ridotto={ridotto}
+              grana={opzioni.grana}
+              pellicola={opzioni.pellicola}
+              voce={scena.voce}
+              // «Sottotitoli della cinematica»: le parole della voce anche scritte, e le didascalie dei suoni
+              scritte={opzioni.sottotitoli}
+              sottotitoli={opzioni.sottotitoli || (dentroTauri() && (!audioVivo || opzioni.volume <= 0))}
+              leggera={(() => {
+                const q = qualitaDi(opzioni);
+                return q === "leggera" || q === "essenziale";
+              })()}
+              carattere={opzioni.carattere}
+              testoGrande={opzioni.testoGrande}
+              onFine={scenaFinita}
+              onRinuncia={scenaRinunciata}
+            />
           </Suspense>
         ) : null}
         {schermata.tipo === "intro" || introSopra ? (

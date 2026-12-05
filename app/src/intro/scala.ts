@@ -283,28 +283,30 @@ export const SOLA = { da: 200, a: 430, in: 18, fov: 42, posto: [0.4, 0.57] as [n
  *  scala logaritmica, con un avvio morbido: da `vicino` a `lontano` metri in `dura` secondi. Il Sole sta poco
  *  sopra e a sinistra del punto in cui la nave si perde, e lo scafo non lo copre mai.
  *  `accende` e `parte`: i secondi del quadro in cui le braci cominciano a scaldarsi e la nave comincia ad andare
- *  (di base; la scena dei finali li prende dalle parole della voce).
+ *  (di base; la scena dei finali li prende dalle parole della voce). La nave si muove poco dopo il colpo, che è
+ *  quello che la spinge: quando la voce dice «si allontana» si sta già allontanando.
  *  L'accensione (l'autore, 5 dicembre 2026: «nella scena verso il sole i propulsori devono essere più esplosivi»):
  *  dopo `braci` secondi la fiamma non cresce, scoppia. In `attacco` secondi è al colmo, `colpo` volte più forte
  *  della spinta che poi tiene (`spinta`: una volta e mezza quella dell'intro), e torna alla sua misura con il
- *  tempo `scoppio` (in tre volte tanto il colpo è finito). `vampa`: la luce che i quattro getti danno alla poppa
- *  quando la fiamma è alla sua misura; nel colpo cresce con lei. Niente scossa e niente scintille: un colpo solo
- *  di luce, e poi una fiamma che tiene. */
+ *  tempo `scoppio` (in tre volte tanto il colpo è finito). `vampa`: il bagliore dei quattro getti (quanto è forte
+ *  e quanto è largo, in metri, quando la fiamma è alla sua misura: nel colpo si gonfia e poi rientra), e la luce
+ *  che danno alla poppa, intorno agli scarichi. Niente scossa e niente scintille: un colpo solo di luce, e poi
+ *  una fiamma che tiene. */
 export const PARTENZA = {
   camera: [-100, -1, -9] as V3,
   guarda: norm([0.9915, 0.03, 0.125]),
   fov: 36,
   vicino: 100,
   lontano: 9000,
-  dura: 15,
+  dura: 17.6,
   accende: 2.4,
-  parte: 7.9,
+  parte: 5.2,
   braci: 1.6,
   attacco: 0.05,
-  colpo: 5,
-  scoppio: 0.55,
+  colpo: 3,
+  scoppio: 0.7,
   spinta: 1.5,
-  vampa: 0.5,
+  vampa: { forza: 10, raggio: 0.45, gonfia: 0.35, scafo: 1.2 },
   sole: { forza: 70, raggio: rad(0.085) },
   /** la luce del cielo sulla poppa in controluce (tante volte il solito): «TSC-1972 · SANTA MARIA» si legge */
   riempie: 2.4,
@@ -358,7 +360,7 @@ export function reattori(q: Quadro, t: number, tempi?: TempiPartenza): { forza: 
     const attacco = 1 - Math.exp(-y / (quieta ? 0.3 : P.attacco));
     const colpo = quieta ? 0 : P.colpo * Math.exp(-y / P.scoppio);
     const forza = P.spinta * attacco * (1 + colpo);
-    return { forza, lunga: 0.35 + 0.65 * attacco, brace: brace * (1 - attacco), vampa: (P.vampa * forza) / P.spinta };
+    return { forza, lunga: 0.35 + 0.65 * attacco, brace: brace * (1 - attacco), vampa: forza / P.spinta };
   }
   if (q !== "scala") return { forza: 1, lunga: 1, brace: 0, vampa: 0 };
   const u = clamp01((t - SPEGNIMENTO.quando) / SPEGNIMENTO.dura);
@@ -867,7 +869,7 @@ void main(){
     float v = 0.0;
     for (int i = 0; i < 4; i++) {
       vec3 d = uScarichi[i] - p; float r2 = dot(d, d);
-      v += max(dot(N, d) * inversesqrt(r2), 0.0) / (1.0 + r2 * 0.05);
+      v += max(dot(N, d) * inversesqrt(r2), 0.0) / (1.0 + r2 * 0.2);
     }
     c += mix(alb, vec3(0.35), 0.5 * met) * vec3(0.55, 0.76, 1.0) * uVampa * v;
   }
@@ -895,6 +897,23 @@ void main(){
   float disco = smoothstep(1.2, 0.8, x);
   float alone = 0.03 * exp(-x * 0.55) + 0.0022 * exp(-x * 0.085);
   o = vec4(uTinta * uForza * (disco + alone), 1.0);
+}`;
+
+// La vampa dei reattori alla partenza del finale: il bagliore dei quattro getti, visti da poppa. Un nucleo morbido
+// e un alone che scema (niente bordi: un punto di luce disegnato a quadretti non può diventare così grande). Il
+// bagliore largo e la striscia dell'obiettivo li fa la resa finale, come per il Sole.
+const FS_VAMPA = TESTA + VISTA + `
+in vec2 uv; out vec4 o;
+uniform vec4 uGetto[4];   // verso dove sta ogni getto, e il suo raggio (un angolo)
+uniform vec3 uTinta; uniform float uForza;
+void main(){
+  vec3 d = vista(uv); float luce = 0.0;
+  for (int i = 0; i < 4; i++) {
+    // l'angolo dal getto si misura dal seno: per angoli così piccoli il coseno non ha abbastanza cifre
+    float x = length(cross(d, uGetto[i].xyz)) / uGetto[i].w;
+    if (dot(d, uGetto[i].xyz) > 0.0) luce += 0.25 * exp(-x * x * 1.2) + 0.05 * exp(-x * 0.7) + 0.0015 * exp(-x * 0.12);
+  }
+  o = vec4(uTinta * uForza * luce, 1.0);
 }`;
 
 const VS_LUCI = TESTA + `
@@ -1123,6 +1142,7 @@ export class Scala {
     this.P.finale = this.programma(VS_PIENO, FS_FINALE);
     this.P.striscia = this.programma(VS_PIENO, FS_STRISCIA);
     this.P.sole = this.programma(VS_PIENO, FS_SOLE);
+    this.P.vampa = this.programma(VS_PIENO, FS_VAMPA);
 
     this.vaoPieno = gl.createVertexArray()!;
     gl.bindVertexArray(this.vaoPieno);
@@ -1840,10 +1860,11 @@ export class Scala {
       gl.uniform1f(Ps.u.uSpinta, LUCE_NAVE.spinta * spinta);
       gl.uniform1f(Ps.u.uLunga, R.lunga);
       gl.uniform1f(Ps.u.uBrace, R.brace);
-      // i cuori delle fiamme, qualche metro dietro gli scarichi: il bagliore, e la luce che danno alla poppa
+      // i cuori delle fiamme, qualche metro dietro gli scarichi: il bagliore. La luce che danno alla poppa (solo alla
+      // partenza del finale) nasce più vicina, dove la fiamma è più chiara
       const cuori = L.scarichi.map((p): V3 => [p[0] - FIAMMA.bagliore, p[1], p[2]]);
-      gl.uniform1f(Ps.u.uVampa, R.vampa);
-      gl.uniform3fv(Ps.u.uScarichi, new Float32Array(cuori.slice(0, 4).flat()));
+      gl.uniform1f(Ps.u.uVampa, PARTENZA.vampa.scafo * R.vampa);
+      gl.uniform3fv(Ps.u.uScarichi, new Float32Array(L.scarichi.slice(0, 4).flatMap((p) => [p[0] - 1.5, p[1], p[2]])));
       gl.uniform1f(Ps.u.uT, t);
       const tessiture: [string, WebGLTexture][] = [["uColore", N.colore], ["uRuvido", N.ruvido], ["uMetallo", N.metallo], ["uRilievo", N.rilievo], ["uOmbra", ombra.tex]];
       tessiture.forEach(([nome, tex], k) => {
@@ -1926,6 +1947,27 @@ export class Scala {
       // da lontano la spinta non copre il respiro dei fanali
       aloni(cuori.map((p): [V3, number] => [p, 0.7 * LUCE_NAVE.spinta * spinta * (0.3 + 0.7 * verso_(p, dietro)) * siVede(p) * Math.min(1, 700 / lontana)]), [0.55, 0.75, 1.0]);
       aloni(L.scarichi.map((p): [V3, number] => [p, 0.3 * R.brace * verso_(p, dietro) * Math.min(1, 400 / lontana)]), [1.0, 0.32, 0.08]);
+      // la vampa dei quattro getti (la partenza del finale): si gonfia con il colpo e rientra. Da lontano il getto è
+      // più piccolo di un punto dello schermo: lo si tiene largo un punto e mezzo, con la luce che gli spetta
+      if (R.vampa > 0.001) {
+        const V = PARTENZA.vampa, punto = (2 * tanX) / (verso.w * ot.sca[0]);
+        const getti = new Float32Array(16);
+        let resa = 1;
+        L.scarichi.slice(0, 4).forEach((p, k) => {
+          const d: V3 = [cam.nave[0] + p[0] - 0.6 - cam.pos[0], cam.nave[1] + p[1] - cam.pos[1], cam.nave[2] + p[2] - cam.pos[2]];
+          const lungo = Math.hypot(d[0], d[1], d[2]);
+          const vero = (V.raggio * Math.pow(R.vampa, V.gonfia)) / lungo, largo = Math.max(vero, 1.5 * punto);
+          resa = (vero / largo) ** 2;
+          getti.set([d[0] / lungo, d[1] / lungo, d[2] / lungo, largo], k * 4);
+        });
+        gl.useProgram(P.vampa.p);
+        vista(P.vampa);
+        gl.uniform4fv(P.vampa.u.uGetto, getti);
+        gl.uniform3f(P.vampa.u.uTinta, 0.62, 0.8, 1.0);
+        gl.uniform1f(P.vampa.u.uForza, V.forza * R.vampa * resa);
+        gl.bindVertexArray(this.vaoPieno);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
     }
     gl.disable(gl.BLEND);
     gl.disable(gl.SCISSOR_TEST);

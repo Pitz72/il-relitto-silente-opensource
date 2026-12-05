@@ -35,6 +35,8 @@ interface Opzioni {
   ridotta: boolean;
   /** la voce si sente: allora le frasi non compaiono */
   voce: boolean;
+  /** …a meno che chi gioca le voglia anche scritte */
+  scritte: boolean;
 }
 
 /** Le immagini della scena, oltre a quelle che disegna il motore dello spazio. */
@@ -103,9 +105,11 @@ export default function Finale({
   battute,
   revisione = false,
   onFine,
+  onRinuncia,
   ridotto,
   grana = "mossa",
   voce = false,
+  scritte = false,
   pellicola = true,
   sottotitoli = false,
   leggera = false,
@@ -117,11 +121,16 @@ export default function Finale({
   revisione?: boolean;
   /** la scena è finita (o è stata saltata fino in fondo): i titoli di coda */
   onFine?: () => void;
+  /** la scena non si può vedere (niente WebGL2, un'immagine che manca, la scheda video che si perde): chi l'ha
+   *  aperta la toglie, e il finale resta com'è sempre stato, nel diario. Se non c'è, vale `onFine` */
+  onRinuncia?: () => void;
   ridotto?: boolean;
   grana?: Grana;
   /** la voce si sente (il suono c'è e il parlato non è a zero): allora le frasi non compaiono. Senza voce (la
    *  revisione nel browser, il parlato a zero) le frasi ci sono, e restano il tempo che serve a leggerle */
   voce?: boolean;
+  /** le parole della voce compaiono anche scritte («Sottotitoli della cinematica» nelle Opzioni) */
+  scritte?: boolean;
   /** l'effetto pellicola (scheda Grafica) */
   pellicola?: boolean;
   /** le didascalie dei suoni («Sottotitoli della cinematica» nelle Opzioni, o il suono che non c'è) */
@@ -144,13 +153,13 @@ export default function Finale({
   const salta = useRef<HTMLDivElement>(null);
   const annuncio = useRef<HTMLDivElement>(null);
 
-  const [opzioni, setOpzioni] = useState<Opzioni>(() => ({ ridotto: ridotto ?? preferisceMenoMovimento(), sottotitoli: revisione || sottotitoli, ridotta: leggera, voce }));
+  const [opzioni, setOpzioni] = useState<Opzioni>(() => ({ ridotto: ridotto ?? preferisceMenoMovimento(), sottotitoli: revisione || sottotitoli, ridotta: leggera, voce, scritte }));
   const opz = useRef(opzioni);
   opz.current = opzioni;
   useEffect(() => {
     if (revisione) return;
-    setOpzioni((o) => (o.voce === voce && o.sottotitoli === sottotitoli && o.ridotta === leggera ? o : { ...o, voce, sottotitoli, ridotta: leggera }));
-  }, [revisione, voce, sottotitoli, leggera]);
+    setOpzioni((o) => (o.voce === voce && o.scritte === scritte && o.sottotitoli === sottotitoli && o.ridotta === leggera ? o : { ...o, voce, scritte, sottotitoli, ridotta: leggera }));
+  }, [revisione, voce, scritte, sottotitoli, leggera]);
 
   // la regia: con la voce i tempi sono i suoi; senza, ogni frase resta quanto serve a leggerla
   const R = useMemo(() => regia(battute, { voce: opzioni.voce }), [battute, opzioni.voce]);
@@ -259,10 +268,10 @@ export default function Finale({
       } catch (e) {
         if (!vivo) return;
         setErrore(String(e instanceof Error ? e.message : e));
-        // senza WebGL2 (o con le immagini che non si caricano) la scena non si può vedere: si va ai titoli, e il
+        // senza WebGL2 (o con le immagini che non si caricano) la scena non si può vedere: si rinuncia, e il
         // finale resta nel diario com'è sempre stato. Nella revisione resta il messaggio
-        console.warn("[finale] si salta:", e);
-        if (!revisione) onFine?.();
+        console.warn("[finale] si rinuncia:", e);
+        if (!revisione) (onRinuncia ?? onFine)?.();
       }
     })();
     return () => {
@@ -275,19 +284,19 @@ export default function Finale({
     if (motore.current) motore.current.riflessi = pellicola;
   }, [pellicola, pronta]);
 
-  // il contesto WebGL perso a metà: la scena non si può più vedere, e si va ai titoli
+  // il contesto WebGL perso a metà: la scena non si può più vedere. Si rinuncia: sotto c'è il finale scritto
   useEffect(() => {
     const c = spazio.current;
     if (!c || revisione) return;
     const perso = () => {
       if (finita.current) return;
       finita.current = true;
-      console.warn("[finale] contesto WebGL perso: si salta");
-      onFine?.();
+      console.warn("[finale] contesto WebGL perso: si rinuncia");
+      (onRinuncia ?? onFine)?.();
     };
     c.addEventListener("webglcontextlost", perso);
     return () => c.removeEventListener("webglcontextlost", perso);
-  }, [revisione, onFine]);
+  }, [revisione, onFine, onRinuncia]);
 
   // ---- un fotogramma ------------------------------------------------------------------
   const fotogramma = useCallback(
@@ -437,12 +446,13 @@ export default function Finale({
         }
       }
 
-      // 4. le frasi: solo se la voce non si sente
+      // 4. le frasi: solo se la voce non si sente, o se chi gioca le vuole anche scritte; e una frase che la voce
+      // non ha (un testo cambiato dopo le registrazioni) si legge comunque
       let parla = "";
       R.dette.forEach((d, i) => {
         const el = testi.current[i];
         if (!el) return;
-        const op = o.voce ? 0 : opacitaDetta(d, t);
+        const op = o.voce && !o.scritte && d.file ? 0 : opacitaDetta(d, t);
         if (op <= 0) {
           if (el.style.visibility !== "hidden") {
             el.style.opacity = "0";
@@ -616,7 +626,7 @@ export default function Finale({
 
   return (
     <div
-      className={`finale${!revisione && pronta ? " in-corso" : ""}`}
+      className={`finale${revisione ? "" : " dal-gioco"}${!revisione && pronta ? " in-corso" : ""}`}
       data-carattere={carattere}
       data-testo={testoGrande ? "grande" : undefined}
       style={{ ["--barra" as string]: revisione ? "112px" : "0px" }}
@@ -638,7 +648,8 @@ export default function Finale({
           clic o Esc · salta
         </div>
         <div className="solo-lettori" ref={annuncio} aria-live="polite" />
-        {!pronta && <div className={`preparazione${errore ? " errore" : ""}`}>{errore ?? "Preparazione…"}</div>}
+        {/* nel gioco la preparazione è un nero: dura un attimo, e sotto c'è la pagina che sfuma */}
+        {!pronta && revisione && <div className={`preparazione${errore ? " errore" : ""}`}>{errore ?? "Preparazione…"}</div>}
       </div>
 
       {revisione && (

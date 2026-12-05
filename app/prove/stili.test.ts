@@ -57,6 +57,13 @@ test("il foglio dell'intro vale solo dentro l'intro", () => {
   assert.deepEqual(liberi, [], "ogni regola dell'intro comincia con .intro: il foglio resta nella pagina anche dopo");
 });
 
+test("il foglio della scena dei finali vale solo dentro la scena", () => {
+  const s = selettori(readFileSync(join(SRC, "finali", "finale.css"), "utf8"));
+  assert.ok(s.length > 30, "il foglio della scena si legge");
+  const liberi = s.filter((x) => !/^\.finale(?![\w-])/.test(x));
+  assert.deepEqual(liberi, [], "ogni regola della scena comincia con .finale: il foglio resta nella pagina anche dopo");
+});
+
 test("il palco del gioco lo tocca solo il gioco", () => {
   // `.palco` come classe intera (non `.palco-app`, che è del menu)
   const palco = /\.palco(?![\w-])/;

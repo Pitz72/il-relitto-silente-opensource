@@ -2,7 +2,8 @@
 
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
-Aggiornato il 5 dicembre 2026: lo storyboard delle scene dei finali (documento 43) con le sue risposte e l’anteprima della luce; due domande aperte.
+Aggiornato il 5 dicembre 2026, a notte: **la scena del finale «Vivi» costruita per intero**, con la voce provvisoria, dentro la partita, e il suo filmato consegnato (documento 43, §13). Alla prossima: le sue note sul filmato e le quattro domande aperte (documento 43, §9); poi gli altri cinque finali, uno alla volta.
+Prima, lo stesso giorno: lo storyboard delle scene dei finali (documento 43) con le sue risposte e l’anteprima della luce.
 Prima, il 2 dicembre 2026: undici prese nuove di Leonardo (VI-053…063, la serra e il vivaio) verificate, ascoltate dall'autore nei tre punti dubbi («gli audio sono corretti»), integrate; 257 prese su 616 (41,7 %), 359 da registrare, niente da rifare. Copione e rapporto del 2 dicembre in Download; copia di sicurezza in F:\Backup. Nessuna beta.
 Aggiornato l’ultima volta il 26 novembre 2026, a notte: trenta prese di Leonardo, le voci della nave alzate, l’avviso di GitHub studiato; chiusura su sua richiesta («quando le prove sono finite per ora allinea e salva tutto e poi nelle prossime sessioni ci occuperemo di eventuali problemi residui. Per ora, da me è tutto»). Tutto su GitHub, prove verdi, niente di rilasciato. Alla prossima: i **problemi residui** (in «Dove siamo», la prima voce).
 Prima, il 25 novembre 2026, in mattinata (con Opus 5.5: Fable l’ha lasciato lui, per la quota): le sue cinque risposte fatte, il nuovo logo di Runtime Multimedia, la cartella del gioco vecchio fuori dal ramo principale, e **la beta 17 pubblicata** su suo ordine (in «Dove siamo», le prime voci). Alla prossima: le sue note sulle beta 16 e 17, poi quello che sceglie dal resoconto che gli ho dato (la sessione dei brani e dei suoni, le quattro frasi della storia, la revisione estetica…).
@@ -98,16 +99,32 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
   più verosimile il fatto che ce la possano fare»; e «se così vincono sempre tutti, dove sta la sfida?»):
   `collaudo/verosimili.py`, con la fuga giocata da principianti veri.
 
-## Dove siamo (1° dicembre 2026)
+## Dove siamo (5 dicembre 2026)
 
-- **Le scene dei finali** (5 dicembre): l’autore ha chiesto sequenze cinematografiche per i sei finali, da 45 secondi
-  a un minuto e mezzo. Scelta la strada dell’intro: la scena disegnata dal vivo, Blender solo per i soggetti che dal
-  vivo non rendono (il guanto con il seme, il cassetto, la teca), **nessuna immagine generata**. Storyboard scritto:
-  **documento 43**; sue risposte lo stesso giorno: voce fuori campo di William sopra la scena, i guanti, «Due
-  lettere» che chiude sulle due lettere incise, la nave verso il Sole (mai verso la Via Lattea). Anteprima della luce
-  fatta (`strumenti/finali/mano.py`, `consegne/Anteprima finali 2026-12-05/`). Due domande aperte (§9: la misura
-  del seme nel testo, VI-043; il seme appoggiato o sospeso). Prossimo passo, con il suo sì: **«Vivi» per intero e il suo filmato**, poi gli altri
-  cinque uno alla volta.
+- **La scena del finale «Vivi»** (5 dicembre, sera): costruita per intero e messa dentro la partita, su sua
+  richiesta («crea l’intero primo finale […] e mostrami l’animazione finale»). Tutto nel **documento 43, §13**: dove
+  sta il codice (`app/src/finali/`, `mondo/finale.rs`), la scaletta (3 minuti e 32 con la voce provvisoria), che cosa
+  è diverso dallo storyboard, le prove. L’accensione dei reattori alla partenza è **esplosiva** per una sua nota
+  («nella scena verso il sole i propulsori devono essere più esplosivi»). La voce è una sintesi di Windows che serve
+  solo a dare i tempi (`strumenti/finali/voce_provvisoria.py`; i file in `audio/musica-ia/FP/`, fuori da git e
+  dall’installazione: un gioco installato mostra le frasi scritte). **Il filmato** è in
+  `consegne/Finale Vivi 2026-12-05/`: gliel’ho mandato, **aspetto le sue note**.
+  **Le domande aperte** (documento 43, §9), da rifargli in parole semplici se non ha risposto: dopo la scena partono i
+  titoli di coda e poi il menu, senza più «Annulla l’ultima mossa» (raccomando di sì); il seme nella scena è
+  piccolo, e `vita.fav:158` dice «della grandezza di un pugno chiuso» (presa VI-043 già registrata: cambiare la frase
+  vuole il suo sì); finché non ci sono le prese di Leonardo, in una beta la scena esce con le frasi scritte, senza la
+  voce di sintesi (raccomando così).
+  **Non ancora provato:** la scena dentro l’eseguibile vero, con il suono dalle casse (da fare prima di una beta).
+  La fluidità dal vivo invece sì: 60 fotogrammi al secondo a 1920 × 1080 in ogni inquadratura
+  (`strumenti/finali/costo.mjs`). **Poi**, con il suo sì sul filmato: gli altri cinque finali, uno alla volta (le loro tabelle
+  nel documento 43, §5, sono ancora quelle della prima stesura, senza voce: si riscrivono sulle frasi), e il
+  capitolo dei finali nel copione di Leonardo.
+- **Lo storyboard delle scene dei finali** (5 dicembre): l’autore ha chiesto sequenze cinematografiche per i sei
+  finali. Scelta la strada dell’intro: la scena disegnata dal vivo, Blender solo per i soggetti che dal vivo non
+  rendono (il guanto con il seme, il ripiano), **nessuna immagine generata**. Sue risposte lo stesso giorno: voce
+  fuori campo di William sopra la scena, i guanti, «Due lettere» che chiude sulle due lettere incise, la nave verso
+  il Sole (mai verso la Via Lattea), il seme piccolo e luminescente da dentro. Anteprima della luce:
+  `strumenti/finali/mano.py`, `consegne/Anteprima finali 2026-12-05/`.
 - **Trentatré prese di Leonardo nel gioco** (1° dicembre): la serra, la teca, l’arca, le due tacche rimaste indietro e
   la placca rifatta; ora **246 su 616 (39,9 %)**, niente da rifare. La scatola nera di L.V. è divisa nei suoi buchi,
   perché William parli in mezzo, ed è più forte (approvata: «Va bene»). Copione (370 prese) e rapporto del 1° dicembre
@@ -808,6 +825,7 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 | `progettazione/30-interfaccia-viva.md` | il programma dell’interfaccia, il registro, la scheda «Grafica», le misure |
 | `progettazione/28-prompt-prossima-sessione.md` | il prompt di prima; il §1 tiene i dettagli della colonna sonora |
 | `progettazione/09-intro-storyboard.md`, `22-musica-con-lyria.md` | l’intro e la sua musica |
+| `progettazione/43-le-scene-dei-finali.md`, `strumenti/finali/` | le scene dei sei finali: lo storyboard, le risposte dell’autore, e «Vivi» costruito (§13: il codice, la scaletta, le prove, gli strumenti, il filmato) |
 | `progettazione/36-punto-della-situazione.md` | il punto della situazione dell’11 novembre 2026: che cosa è fatto, che cosa resta, che cosa aspetta l’autore |
 | `progettazione/37-revisione-globale.md` | la revisione globale dell’11 novembre 2026: 3 gravi, 26 medie, 40 lievi; il §8 è l’ordine consigliato, il §9 il registro delle correzioni |
 | `progettazione/38-la-santa-maria.md`, `38-la-santa-maria-schizzo.png` | il progetto della nave, primo passo: la scheda unica dai due giochi, le otto decisioni (13 novembre 2026), lo schizzo (`strumenti/nave/schizzo.py`) |
@@ -818,19 +836,3 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 | `progettazione/34-schede-personaggi.md` | le schede delle voci della nave (blocco B della revisione narrativa) |
 | `progettazione/32-voci-lv-e-anziano.md` | le voci di L.V. e dell’Anziano con ElevenLabs v4: l’analisi e le decisioni |
 | `strumenti/prova_eseguibile.py`, `strumenti/misure/consumo.mjs` | le prove e le misure nell’eseguibile vero |
-
----
-
-## Stato al 5 dicembre 2026, sera — la scena del finale «Vivi» (sessione interrotta dal limite d'uso)
-
-Da qui si riparte, prima di ogni altra cosa. Commit `22baa40`.
-
-**Fatto**: il lettore della scena (`app/src/finali/`, si vede con `?finale=vivi&revisione&varianti=V5,V6,V13`), la regia sui tempi della voce (3 minuti e 31), le riprese della nave, il pugno e il seme, il registro; il suono della scena nel motore audio (`mondo/finale.rs`, dodici prove), misurato su file (voce a −19 dBFS, musica 11–14 dB sotto, una salita di 5 dB sulla partenza, nessun suono fuori dalla nave); l'accensione esplosiva dei reattori alla partenza, scritta (`scala.ts`: `PARTENZA.attacco`, `colpo`, `scoppio`, `spinta`, `vampa`).
-
-**Da fare, in ordine**:
-1. Guardare l'accensione esplosiva (non è mai stata fotografata) e regolarla.
-2. Il finale dentro la partita (`Gioco.tsx`, `Relitto.tsx`, il comando `finale_voci`, togliere il colpo d'aria doppio, la rinuncia se la scena non si prepara), e `app/prove/finali.test.ts`; tutta `cargo test --lib`.
-3. **Il filmato del finale, da mostrare all'autore** (è la sua richiesta), con il suono reso da `examples/rendi_finale.rs`.
-4. Documento 43, licenze, registro della musica, memoria.
-
-**Domande per l'autore**: dopo la scena, titoli e poi menu (niente più «Annulla l'ultima mossa» dopo il finale)? Il seme piccolo e la frase «della grandezza di un pugno chiuso» (`vita.fav:158`). La voce di sintesi in una beta, o solo il testo?

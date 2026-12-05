@@ -217,6 +217,9 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean } =
     const inizio = t;
     t += P.prima;
     const prima = t;
+    // quanto resta l'inquadratura dopo l'ultima frase (dopo le varianti il pugno resta meno)
+    const dopoVarianti = rip === "pugno" && battute[j - 1].id !== "V4" && battute[j - 1].id !== "V3";
+    const dopo = dopoVarianti ? DOPO_LE_VARIANTI : P.dopo;
     for (let k = i; k < j; k++) {
       const b = battute[k];
       const v = b.id ? VOCI[b.id] : undefined;
@@ -224,7 +227,7 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean } =
       const pausa = (b.id && PAUSE[b.id]) || PAUSA;
       const n = parole(b.testo).length;
       // quanto dura: la voce; senza voce, almeno quanto serve perché il testo resti fermo il suo tempo
-      const coda = Math.min(P.dopo, TESTO.coda);
+      const coda = Math.min(dopo, TESTO.coda);
       const perLeggere = fermoPer(b.testo) + TESTO.entra - TESTO.anticipo + TESTO.esce - (ultima ? coda : pausa - TESTO.stacco);
       const voce = v?.dura ?? Math.max(1, 0.38 * n);
       const dura = conVoce && v ? voce : Math.max(voce, perLeggere);
@@ -240,8 +243,7 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean } =
       }
     }
     const ultimaVoce = t;
-    const dopoVarianti = rip === "pugno" && battute[j - 1].id !== "V4" && battute[j - 1].id !== "V3";
-    t += dopoVarianti ? DOPO_LE_VARIANTI : P.dopo;
+    t += dopo;
     // il pugno non se ne va prima di essersi aperto
     if (rip === "pugno" && apre !== null) t = Math.max(t, apre + APERTURA + 0.6);
     t += P.esce + P.nero;
@@ -305,7 +307,8 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean } =
     spinta: quando("V14", "do"),
     braci,
     fiamma: braci === null ? null : r2(braci + 1.6),
-    parte: quando("V15", "si"),
+    // la nave si muove poco dopo il colpo dell'accensione: su «si allontana» si sta già allontanando
+    parte: braci === null ? null : r2(braci + 1.6 + 1.2),
     sola: V15 ? V15.fine : null,
     righe,
   };

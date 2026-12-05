@@ -347,6 +347,22 @@ def caratteri_dei_loghi():
     return out
 
 
+def carattere_della_penna():
+    """«Hershey Script», il carattere a tratto unico con cui la penna scrive la riga del registro nelle scene
+    dei finali (app/src/finali/penna.ts, che lo ricava con strumenti/finali/penna.py). I suoi dati si possono usare
+    per qualunque scopo, purché i riconoscimenti viaggino con loro: stanno qui sotto, e in testa a penna.ts."""
+    if not os.path.isfile(os.path.join(APP, "src", "finali", "penna.ts")):
+        return []
+    return [{"nome": "hershey-script", "famiglia": "Hershey Script", "versione": "", "licenza": "Hershey", "usata": ["Hershey"],
+             "copyright": [
+                 "The Hershey Fonts were originally created by Dr. A. V. Hershey while working at the U. S. National Bureau of Standards.",
+                 "The format of the Font data in this distribution was originally created by James Hurt, Cognition, Inc., "
+                 "900 Technology Park Drive, Billerica, MA 01821 (mit-eddie!ci-dandelion!hurt).",
+                 "Converted to SVG fonts in 2019 by Windell H. Oskay, www.evilmadscientist.com.",
+             ],
+             "ruolo": "la penna del registro di bordo, nei finali", "sorgente": None}]
+
+
 def principali(js, rust):
     """I pezzi su cui il gioco sta in piedi, prima dell'elenco completo."""
     out = []
@@ -414,6 +430,7 @@ def testi(usate):
 # ----------------------------------------------------------------------------
 def elenco(vecchio):
     js, caratteri = pacchetti_js()
+    caratteri = caratteri + caratteri_dei_loghi() + carattere_della_penna()
     host, rust = crate_rust()
     # le altre piattaforme restano come sono (si generano là, nella WSL per Linux)
     tutte_rust = dict((vecchio or {}).get("rust", {}))
@@ -427,7 +444,7 @@ def elenco(vecchio):
         "suoni": suoni(),
         "musica": musica(),
         "immagini": immagini(),
-        "caratteri": caratteri + caratteri_dei_loghi(),
+        "caratteri": caratteri,
         "principali": principali(js, rust),
         "javascript": js,
         "rust": dict(sorted(tutte_rust.items())),
@@ -442,7 +459,8 @@ def testo_di(dati):
 PIATTAFORME = {"x86_64-pc-windows-msvc": "Windows", "x86_64-unknown-linux-gnu": "Linux", "aarch64-apple-darwin": "macOS"}
 NOMI_LICENZE = {"MIT": "MIT", "Apache-2.0": "Apache 2.0", "MPL-2.0": "Mozilla Public License 2.0", "OFL-1.1": "SIL Open Font License 1.1",
                 "PSF-2.0": "Python Software Foundation License", "Unicode-3.0": "Unicode License v3", "BSD-3-Clause": "BSD a tre clausole",
-                "Zlib": "zlib", "Unlicense": "Unlicense", "0BSD": "BSD a zero clausole", "CC0-1.0": "CC0 1.0"}
+                "Zlib": "zlib", "Unlicense": "Unlicense", "0BSD": "BSD a zero clausole", "CC0-1.0": "CC0 1.0",
+                "Hershey": "I caratteri Hershey: uso libero, con i riconoscimenti"}
 
 
 def file_di_testo(d):
