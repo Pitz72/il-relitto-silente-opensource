@@ -818,3 +818,19 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 | `progettazione/34-schede-personaggi.md` | le schede delle voci della nave (blocco B della revisione narrativa) |
 | `progettazione/32-voci-lv-e-anziano.md` | le voci di L.V. e dell’Anziano con ElevenLabs v4: l’analisi e le decisioni |
 | `strumenti/prova_eseguibile.py`, `strumenti/misure/consumo.mjs` | le prove e le misure nell’eseguibile vero |
+
+---
+
+## Stato al 5 dicembre 2026, sera — la scena del finale «Vivi» (sessione interrotta dal limite d'uso)
+
+Da qui si riparte, prima di ogni altra cosa. Commit `22baa40`.
+
+**Fatto**: il lettore della scena (`app/src/finali/`, si vede con `?finale=vivi&revisione&varianti=V5,V6,V13`), la regia sui tempi della voce (3 minuti e 31), le riprese della nave, il pugno e il seme, il registro; il suono della scena nel motore audio (`mondo/finale.rs`, dodici prove), misurato su file (voce a −19 dBFS, musica 11–14 dB sotto, una salita di 5 dB sulla partenza, nessun suono fuori dalla nave); l'accensione esplosiva dei reattori alla partenza, scritta (`scala.ts`: `PARTENZA.attacco`, `colpo`, `scoppio`, `spinta`, `vampa`).
+
+**Da fare, in ordine**:
+1. Guardare l'accensione esplosiva (non è mai stata fotografata) e regolarla.
+2. Il finale dentro la partita (`Gioco.tsx`, `Relitto.tsx`, il comando `finale_voci`, togliere il colpo d'aria doppio, la rinuncia se la scena non si prepara), e `app/prove/finali.test.ts`; tutta `cargo test --lib`.
+3. **Il filmato del finale, da mostrare all'autore** (è la sua richiesta), con il suono reso da `examples/rendi_finale.rs`.
+4. Documento 43, licenze, registro della musica, memoria.
+
+**Domande per l'autore**: dopo la scena, titoli e poi menu (niente più «Annulla l'ultima mossa» dopo il finale)? Il seme piccolo e la frase «della grandezza di un pugno chiuso» (`vita.fav:158`). La voce di sintesi in una beta, o solo il testo?
