@@ -111,6 +111,29 @@ function laCarta(): HTMLCanvasElement {
  *  quanto è larga al più una riga scritta. */
 const PAGINA = { margine: 0.17, prima: 0.3, passo: 0.172, larga: 0.66, storta: -0.012 };
 
+/** Il cammino della penna su una riga, fino a `fin` della sua strada: da (x0, y0), alla misura `s`. */
+function cammino(g: CanvasRenderingContext2D, m: Riga, fin: number, x0: number, y0: number, s: number): void {
+  g.beginPath();
+  for (const tr of m.tratti) {
+    if (tr.da >= fin) break;
+    let resta = fin - tr.da;
+    g.moveTo(x0 + tr.p[0] * s, y0 - tr.p[1] * s);
+    for (let q = 2; q < tr.p.length; q += 2) {
+      const dx = tr.p[q] - tr.p[q - 2], dy = tr.p[q + 1] - tr.p[q - 1];
+      const l = Math.hypot(dx, dy);
+      if (l <= resta) {
+        g.lineTo(x0 + tr.p[q] * s, y0 - tr.p[q + 1] * s);
+        resta -= l;
+      } else {
+        const f = l > 0 ? resta / l : 0;
+        g.lineTo(x0 + (tr.p[q - 2] + dx * f) * s, y0 - (tr.p[q - 1] + dy * f) * s);
+        break;
+      }
+    }
+  }
+  g.stroke();
+}
+
 /** Disegna la pagina con quello che la penna ha scritto fino all'istante t. `ridotto`: le righe compaiono intere,
  *  in dissolvenza, invece di scriversi. */
 export function disegnaRegistro(g: CanvasRenderingContext2D, area: Area, righe: readonly RigaScritta[], t: number, ridotto: boolean): void {
@@ -154,27 +177,7 @@ export function disegnaRegistro(g: CanvasRenderingContext2D, area: Area, righe: 
     if (u <= 0 || alfa <= 0) return;
     const fin = u * m.strada;
     const x0 = PAGINA.margine * w, y0 = (PAGINA.prima + i * PAGINA.passo) * h;
-    const traccia = () => {
-      g.beginPath();
-      for (const tr of m.tratti) {
-        if (tr.da >= fin) break;
-        let resta = fin - tr.da;
-        g.moveTo(x0 + tr.p[0] * s, y0 - tr.p[1] * s);
-        for (let q = 2; q < tr.p.length; q += 2) {
-          const dx = tr.p[q] - tr.p[q - 2], dy = tr.p[q + 1] - tr.p[q - 1];
-          const l = Math.hypot(dx, dy);
-          if (l <= resta) {
-            g.lineTo(x0 + tr.p[q] * s, y0 - tr.p[q + 1] * s);
-            resta -= l;
-          } else {
-            const f = l > 0 ? resta / l : 0;
-            g.lineTo(x0 + (tr.p[q - 2] + dx * f) * s, y0 - (tr.p[q - 1] + dy * f) * s);
-            break;
-          }
-        }
-      }
-      g.stroke();
-    };
+    const traccia = () => cammino(g, m, fin, x0, y0, s);
     // l'inchiostro: un blu nero; sotto, un alone appena più largo, come sulla carta che beve
     g.globalAlpha = 0.16 * alfa;
     g.strokeStyle = "#1c2a44";
@@ -201,5 +204,44 @@ export function disegnaRegistro(g: CanvasRenderingContext2D, area: Area, righe: 
   g.fillStyle = luce;
   g.fillRect(x, y, w, h);
   g.globalCompositeOperation = "source-over";
+  g.restore();
+}
+
+/** La riga del finale scritta sul cielo (la chiusa sulle stelle: 43, §14): la stessa mano e la stessa impaginazione
+ *  della pagina, ma senza carta. Il tratto è un avorio chiaro con un alone morbido; sotto, un'ombra larga del colore
+ *  del cielo spegne le stelle che passerebbero dentro le lettere. La tela resta trasparente: dietro c'è lo spazio.
+ *  `alfa`: quanto si vede (la riga se ne va prima che salgano i titoli). */
+export function scriviSulCielo(g: CanvasRenderingContext2D, area: Area, righe: readonly RigaScritta[], t: number, ridotto: boolean, alfa = 1): void {
+  if (alfa <= 0.002) return;
+  const { x, y, w, h } = area;
+  const misurate = righe.map((r) => rigaDi(r.testo));
+  const piuLarga = Math.max(1, ...misurate.map((m) => m.larga));
+  const s = (PAGINA.larga * w) / piuLarga;
+  g.save();
+  g.beginPath();
+  g.rect(x, y, w, h);
+  g.clip();
+  g.lineCap = "round";
+  g.lineJoin = "round";
+  righe.forEach((r, i) => {
+    const m = misurate[i];
+    const u = ridotto ? 1 : Math.max(0, Math.min(1, (t - r.da) / (r.a - r.da)));
+    const a = alfa * (ridotto ? Math.max(0, Math.min(1, (t - r.da) / 1.2)) : 1);
+    if (u <= 0 || a <= 0) return;
+    const fin = u * m.strada;
+    const x0 = x + PAGINA.margine * w, y0 = y + (PAGINA.prima + i * PAGINA.passo) * h;
+    const passata = (colore: string, larga: number, quanto: number) => {
+      g.globalAlpha = quanto * a;
+      g.strokeStyle = colore;
+      g.lineWidth = larga;
+      cammino(g, m, fin, x0, y0, s);
+    };
+    passata("#04060c", Math.max(8, s * 150), 0.5);
+    passata("#e2decc", Math.max(5, s * 100), 0.06);
+    passata("#e2decc", Math.max(2.6, s * 54), 0.14);
+    // un poco più pieno che sulla carta: un tratto chiaro sul buio, per chi vede poco, deve avere corpo
+    passata("#e2decc", Math.max(1.4, s * 27), 0.94);
+  });
+  g.globalAlpha = 1;
   g.restore();
 }

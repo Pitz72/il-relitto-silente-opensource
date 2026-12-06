@@ -60,6 +60,40 @@ const PASSI: Record<Ripresa, Passo> = {
   registro: { entra: 1.6, prima: 1.8, dopo: 3.8, esce: 2.6, nero: 1.0 },
 };
 
+/** Come si apre la scena: nel nero (lo storyboard, §4), o con la stiva della Santa Maria fuori fuoco, vista con gli
+ *  occhi di lui (la proposta dopo la nota dell'autore del 5 dicembre 2026: i ventisei secondi neri gli sono sembrati
+ *  un guasto). I tempi sono gli stessi: cambia solo quello che si vede. */
+export type Apertura = "nero" | "stiva";
+/** Come si chiude: sulla pagina di carta del registro (lo storyboard, §6), o sulle stelle (l'idea dell'autore, 5
+ *  dicembre 2026: «la camera si volti dall'altra parte, verso lo spazio stellato e i titoli di coda partano lì»).
+ *  Sulle stelle la partenza non va nel nero: quando la nave è lontana la camera si volta, la riga del registro si
+ *  scrive sul cielo mentre il computer di bordo la dice, e i titoli salgono su quel cielo. */
+export type Chiusa = "carta" | "stelle";
+
+/** La camera che si volta, nella chiusa sulle stelle: comincia `dopo` secondi da quando la nave si è mossa (è già
+ *  piccola, accanto al Sole), gira di `gradi` verso dritta in `dura` secondi; parte piano (`sale`, la parte del
+ *  tempo in cui prende velocità), va a passo costante, e si ferma più piano ancora (`cala`). Il computer di bordo
+ *  comincia `anticipo` secondi prima che sia ferma: la penna scrive mentre il cielo finisce di scorrere.
+ *  Centotrenta gradi e non centottanta: il Sole e il suo bagliore sono usciti da un pezzo, e lì il braccio debole
+ *  della Via Lattea entra da destra mentre la camera rallenta (a centottanta il cielo è quasi vuoto). In trenta
+ *  secondi: a passo pieno una stella ci mette più di sei secondi ad attraversare il quadro, che è il passo di una
+ *  panoramica lenta; più in fretta le stelle corrono. */
+export const VOLTA = { dopo: 15.2, dura: 30, gradi: 130, sale: 0.12, cala: 0.34, anticipo: 3.0 };
+/** I tempi che cambiano nella chiusa sulle stelle: la partenza non esce nel nero (quanto dura lo dice la volta), e
+ *  la riga del registro non entra e non esce: dopo l'ultima parola c'è il tempo di `SCRITTA`. */
+const PASSI_STELLE: Partial<Record<Ripresa, Passo>> = {
+  partenza: { entra: 0, prima: 1.6, dopo: 13.0, esce: 0, nero: 0 },
+  registro: { entra: 0, prima: 1.0, dopo: 8.0, esce: 0, nero: 0 },
+};
+/** La riga scritta sul cielo: dopo l'ultima parola resta ferma `resta` secondi, se ne va in `esce`; poi resta il
+ *  cielo da solo, fino alla fine della scena, e lì salgono i titoli di coda. */
+export const SCRITTA = { resta: 3.6, esce: 2.4 };
+/** La partenza: quanto dopo le braci scoppia la fiamma, e quanto dopo la fiamma la nave si muove. */
+const FIAMMA_DOPO = 1.6;
+const PARTE_DOPO = 1.2;
+/** L'apertura con la stiva: l'immagine sale dal nero da `da` a `a` secondi; su «Dormo» si spegne in `buio`. */
+const STIVA = { da: 0.3, a: 2.6, buio: 0.9 };
+
 /** La pausa fra due frasi della stessa inquadratura, e quelle più lunghe (dopo la frase con questa sigla). */
 const PAUSA = 0.9;
 const PAUSE: Record<string, number> = { R1: 1.2, R2: 1.4, R3: 1.1, V2: 1.1, V4: 1.2 };
@@ -163,9 +197,18 @@ export interface Momenti {
   sola: number | null;
   /** la pagina del registro: le righe che la penna scrive */
   righe: RigaScritta[];
+  /** la chiusa sulle stelle: la camera si volta, da quando a quando */
+  volta: [number, number] | null;
+  /** la chiusa sulle stelle: la riga scritta sul cielo se ne va, da quando a quando */
+  sfuma: [number, number] | null;
+  /** l'apertura con la stiva: l'immagine sale dal nero; «Il pavimento si avvicina» (il quadro si inclina e scende,
+   *  da quando a quando); «Dormo» (si spegne, da quando a quando) */
+  stiva: { sale: [number, number]; cade: [number, number] | null; buio: [number, number] | null } | null;
 }
 
 export interface Regia {
+  apertura: Apertura;
+  chiusa: Chiusa;
   durata: number;
   tratti: Tratto[];
   dette: Detta[];
@@ -200,10 +243,14 @@ export function righeDelRegistro(testo: string): { testo: string; prima: number 
 
 /** La scaletta di una scena: le battute della partita, in ordine. `voce`: la voce di William si sente (i tempi
  *  sono i suoi); se no, ogni sua frase resta almeno quanto serve a leggerla. `computer`: si sente il computer di
- *  bordo, che dice la riga del registro (`DEL_COMPUTER`); se non è detto, va con William. */
-export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; computer?: boolean } = {}): Regia {
+ *  bordo, che dice la riga del registro (`DEL_COMPUTER`); se non è detto, va con William. `apertura` e `chiusa`:
+ *  come si apre e come si chiude (di base, nel nero e sulla pagina di carta). */
+export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; computer?: boolean; apertura?: Apertura; chiusa?: Chiusa } = {}): Regia {
   const conVoce = opzioni.voce ?? true;
   const conComputer = opzioni.computer ?? conVoce;
+  const apertura = opzioni.apertura ?? "nero", chiusa = opzioni.chiusa ?? "carta";
+  const passi: Record<Ripresa, Passo> = chiusa === "stelle" ? { ...PASSI, ...PASSI_STELLE } : PASSI;
+  let volta: [number, number] | null = null;
   const tratti: Tratto[] = [];
   const dette: Detta[] = [];
   // le inquadrature: le frasi in fila con la stessa inquadratura; una frase senza nome resta su quella di prima
@@ -216,7 +263,7 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     const rip = riprese[i];
     let j = i;
     while (j < battute.length && riprese[j] === rip) j++;
-    const P = PASSI[rip];
+    const P = passi[rip];
     const inizio = t;
     t += P.prima;
     const prima = t;
@@ -250,6 +297,13 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     t += dopo;
     // il pugno non se ne va prima di essersi aperto
     if (rip === "pugno" && apre !== null) t = Math.max(t, apre + APERTURA + 0.6);
+    // la chiusa sulle stelle: la partenza dura finché la camera non ha quasi finito di voltarsi; il computer di
+    // bordo comincia poco prima che sia ferma
+    if (rip === "partenza" && chiusa === "stelle") {
+      const parte = quandoParte(dette[dette.length - 1]);
+      volta = [r2(parte + VOLTA.dopo), r2(parte + VOLTA.dopo + VOLTA.dura)];
+      t = Math.max(t, volta[1] - VOLTA.anticipo - passi.registro.prima);
+    }
     t += P.esce + P.nero;
     tratti.push({ ripresa: rip, inizio: r2(inizio), fine: r2(t), entra: P.entra, esce: P.esce, nero: P.nero, voce: [r2(prima), r2(ultimaVoce)] });
     i = j;
@@ -265,7 +319,7 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     const stessa = dopo && dopo.ripresa === d.ripresa;
     // fino alla frase dopo; l'ultima di un'inquadratura, un poco oltre la voce (e mai oltre lo stacco)
     const fineLettura = d.inizio + (d.sentita ? d.fine - d.inizio : Math.max(d.fine - d.inizio, tr.voce[1] - d.inizio));
-    d.via = r2(stessa ? dopo.inizio - TESTO.anticipo - TESTO.stacco + 0.25 : Math.min(tr.fine - tr.nero - tr.esce * 0.5, fineLettura + Math.min(PASSI[d.ripresa].dopo, TESTO.coda)));
+    d.via = r2(stessa ? dopo.inizio - TESTO.anticipo - TESTO.stacco + 0.25 : Math.min(tr.fine - tr.nero - tr.esce * 0.5, fineLettura + Math.min(passi[d.ripresa].dopo, TESTO.coda)));
     d.esce = r2(d.via - TESTO.esce);
   });
 
@@ -283,6 +337,7 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
   const pugno = tratto("pugno"), oblo = tratto("oblo"), radio = tratto("radio"), partenza = tratto("partenza");
   const varianti = dette.filter((d) => d.ripresa === "pugno" && d.id !== "V1" && d.id !== "V2" && d.id !== "V3" && d.id !== "V4");
   const braci = quando("V15", "ricomincia");
+  const dormo = quando("R4", "dormo");
   const righe: RigaScritta[] = [];
   if (V16) {
     const rr = righeDelRegistro(V16.testo);
@@ -310,11 +365,17 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     rimetto: quando("V14", "rimetto"),
     spinta: quando("V14", "do"),
     braci,
-    fiamma: braci === null ? null : r2(braci + 1.6),
+    fiamma: braci === null ? null : r2(braci + FIAMMA_DOPO),
     // la nave si muove poco dopo il colpo dell'accensione: su «si allontana» si sta già allontanando
-    parte: braci === null ? null : r2(braci + 1.6 + 1.2),
+    parte: braci === null ? null : r2(braci + FIAMMA_DOPO + PARTE_DOPO),
     sola: V15 ? V15.fine : null,
     righe,
+    volta,
+    sfuma: chiusa === "stelle" && V16 ? [r2(V16.fine + SCRITTA.resta), r2(V16.fine + SCRITTA.resta + SCRITTA.esce)] : null,
+    stiva:
+      apertura === "stiva" && tratto("nero")
+        ? { sale: [STIVA.da, STIVA.a], cade: R4 && dormo !== null ? [R4.inizio, dormo] : null, buio: dormo === null ? null : [dormo, r2(dormo + STIVA.buio)] }
+        : null,
   };
 
   // i sottotitoli dei suoni (43, §2): per chi non sente
@@ -339,7 +400,37 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
   if (partenza && momenti.sola !== null) dice(momenti.sola + 0.6, momenti.sola + 4.6, "la musica sale");
   if (registro) dice(registro.inizio + 0.4, registro.inizio + 4.4, "la musica, piano");
 
-  return { durata, tratti, dette, momenti, sottotitoli: s };
+  return { apertura, chiusa, durata, tratti, dette, momenti, sottotitoli: s };
+}
+
+/** Quando la nave si muove, dalla frase della partenza («Il reattore ricomincia a cantare…»): le braci si scaldano
+ *  su «ricomincia», poi la fiamma, poi lei. */
+function quandoParte(d: Detta): number {
+  const i = parole(d.testo).findIndex((p) => liscia(p).startsWith("ricomincia"));
+  return (i < 0 ? d.inizio : d.parole[i]) + FIAMMA_DOPO + PARTE_DOPO;
+}
+
+/** Quanta parte del suo giro ha fatto la camera che si volta (0–1), a una parte `u` del suo tempo (0–1): la
+ *  velocità sale morbida, resta costante, cala morbida fino a zero. */
+export function voltata(u: number): number {
+  const a = VOLTA.sale, c = VOLTA.cala, tutto = 1 - a / 2 - c / 2;
+  const S = (x: number) => x * x * x - (x * x * x * x) / 2; // l'integrale del gradino morbido
+  if (u <= 0) return 0;
+  if (u >= 1) return 1;
+  if (u < a) return (a * S(u / a)) / tutto;
+  if (u <= 1 - c) return (a / 2 + (u - a)) / tutto;
+  const x = (u - (1 - c)) / c;
+  return (a / 2 + (1 - a - c) + c * (x - S(x))) / tutto;
+}
+
+/** Di quanti gradi la camera si è voltata all'istante t (0 se la scena si chiude sulla carta). */
+export function giroA(m: Momenti, t: number): number {
+  return m.volta ? VOLTA.gradi * voltata(fra(t, m.volta[0], m.volta[1])) : 0;
+}
+
+/** Quanto si vede la riga scritta sul cielo all'istante t (0–1): piena, finché non se ne va. */
+export function scrittaA(m: Momenti, t: number): number {
+  return m.sfuma ? 1 - morbido(fra(t, m.sfuma[0], m.sfuma[1])) : 1;
 }
 
 /** L'inquadratura dell'istante t (l'ultima, oltre la fine). */

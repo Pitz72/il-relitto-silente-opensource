@@ -13,6 +13,10 @@
 //    il registro     la riga che William firma, scritta a mano mentre il computer di bordo la dice (registro.ts)
 //  Si salta con Esc, Spazio o un clic: dalla scena alla riga del registro; ancora una volta, ai titoli di coda.
 //  Con il movimento ridotto ogni inquadratura ha la sua versione ferma (§2 dello storyboard).
+//  Due proposte dopo le note dell'autore sul filmato (§14), dietro due opzioni che di base sono spente:
+//    apertura «stiva»   al posto dei primi secondi neri, la stiva della Santa Maria fuori fuoco, con gli occhi di lui
+//    chiusa «stelle»    la nave è lontana verso il Sole, la camera si volta verso le stelle; la riga del registro si
+//                       scrive sul cielo, e su quel cielo salgono i titoli di coda (riconoscimenti/Titoli.tsx), qui dentro
 //  La voce, la musica e i suoni della nave li suona il motore audio (mondo/finale.rs), con i momenti di questa regia.
 // ============================================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -22,8 +26,9 @@ import { BANDA, otticaOblo } from "../intro/plancia";
 import { MUSO, PARTENZA, Scala, SOLA, SOLE_NAVE } from "../intro/scala";
 import { tipografico, type Battuta } from "./frasi";
 import { PlanciaDelFinale, posa, type Interno, type Stato } from "./plancia";
-import { APERTURA, battito, datiPerIlSuono, formatoTempo, fra, luceDelTratto, morbido, opacitaDetta, regia, trattoA, type Regia, type Ripresa } from "./regia";
-import { disegnaRegistro } from "./registro";
+import { APERTURA, battito, datiPerIlSuono, formatoTempo, fra, giroA, luceDelTratto, morbido, opacitaDetta, regia, scrittaA, trattoA, VOLTA, type Apertura, type Chiusa, type Momenti, type Regia, type Ripresa } from "./regia";
+import { disegnaRegistro, scriviSulCielo, type Area } from "./registro";
+import Titoli, { type TitoliVivi } from "../riconoscimenti/Titoli";
 import "../stile/caratteri.css";
 import "./finale.css";
 
@@ -50,6 +55,12 @@ interface Immagini {
   manoAccesa: HTMLImageElement;
   ripianoSpento: HTMLImageElement;
   ripianoAcceso: HTMLImageElement;
+  /** la stiva fuori fuoco (l'apertura «stiva»): due sfocature della stessa vista */
+  stiva: Sfocate | null;
+}
+interface Sfocate {
+  lieve: HTMLCanvasElement;
+  forte: HTMLCanvasElement;
 }
 
 const FOTOGRAMMI = 121;
@@ -64,6 +75,158 @@ const RADIO_PERIODO = 2.6;
 /** con il movimento ridotto la nave che parte resta ferma a questa parte del suo viaggio */
 const META_DEL_VIAGGIO = 0.55;
 const GUARDIA_DEL_CLIC = 1.0;
+/** quanto resta aperto l'otturatore, in secondi: mentre la camera si volta le stelle lasciano una scia corta */
+const POSA = 1 / 48;
+/** con il movimento ridotto la camera non si volta: il cielo dall'altra parte arriva in dissolvenza, in tanti secondi */
+const VOLTA_FERMA = 4;
+
+/** L'apertura con la stiva (43, §14): la vista della stiva che il gioco ha già (viste/stiva.webp), abbassata e
+ *  fuori fuoco. `larga` e `bordo`: la tela su cui la si sfoca (tanti punti di immagine, e tanti di orlo ripetuto
+ *  tutto intorno, perché possa inclinarsi e avvicinarsi senza scoprire il nero); `sfoca`: le due sfocature, in punti
+ *  di quella tela (dodici e ventidue su un quadro largo 1920); `colore`: quanto colore resta. Poi la luce: dietro
+ *  la visiera, senza il casco, e quando lui è quasi a terra. `vicino`: l'ingrandimento da fermo (la vista ha ai
+ *  lati due fasce scure, le pareti: restano fuori dal quadro); `cade`: dove arriva il quadro su «Il pavimento si
+ *  avvicina» (si avvicina, si inclina di tanti gradi, sale di tanti punti su 1920); `spinta`: la caduta parte piano
+ *  e prende velocità. */
+const STIVA = { larga: 480, bordo: 72, sfoca: [3.0, 5.5], colore: 0.8, visiera: 0.56, luce: 0.72, giu: 0.42, vicino: 1.18, cade: { vicino: 1.64, ruota: 11, sale: 150 }, spinta: 1.6 };
+
+/** La vista della stiva fuori fuoco: due sfocature gaussiane fatte qui, punto per punto (il `filter` del canvas in
+ *  WebKitGTK non c'è), con il colore un poco spento. Si fa una volta, alla preparazione. */
+function fuoriFuoco(img: HTMLImageElement): Sfocate | null {
+  const S = STIVA;
+  const w = S.larga, h = Math.round((img.naturalHeight / img.naturalWidth) * w), b = S.bordo;
+  const piccola = document.createElement("canvas");
+  piccola.width = w;
+  piccola.height = h;
+  const gp = piccola.getContext("2d", { willReadFrequently: true });
+  if (!gp) return null;
+  gp.drawImage(img, 0, 0, w, h);
+  const d = gp.getImageData(0, 0, w, h).data;
+  // con il suo orlo: i punti di fuori ripetono quelli del bordo
+  const W = w + 2 * b, H = h + 2 * b;
+  const base = new Float32Array(W * H * 3);
+  for (let y = 0; y < H; y++) {
+    const sy = Math.min(h - 1, Math.max(0, y - b));
+    for (let x = 0; x < W; x++) {
+      const i = (sy * w + Math.min(w - 1, Math.max(0, x - b))) * 4, o = (y * W + x) * 3;
+      const grigio = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      for (let c = 0; c < 3; c++) base[o + c] = grigio + (d[i + c] - grigio) * S.colore;
+    }
+  }
+  const sfoca = (sigma: number): HTMLCanvasElement => {
+    const r = Math.ceil(sigma * 3);
+    const pesi = new Float32Array(2 * r + 1);
+    let somma = 0;
+    for (let k = -r; k <= r; k++) somma += pesi[k + r] = Math.exp(-(k * k) / (2 * sigma * sigma));
+    for (let k = 0; k < pesi.length; k++) pesi[k] /= somma;
+    const passata = (da: Float32Array, a: Float32Array, dx: number, dy: number) => {
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          let v0 = 0, v1 = 0, v2 = 0;
+          for (let k = -r; k <= r; k++) {
+            const i = (Math.min(H - 1, Math.max(0, y + k * dy)) * W + Math.min(W - 1, Math.max(0, x + k * dx))) * 3, p = pesi[k + r];
+            v0 += da[i] * p;
+            v1 += da[i + 1] * p;
+            v2 += da[i + 2] * p;
+          }
+          const o = (y * W + x) * 3;
+          a[o] = v0;
+          a[o + 1] = v1;
+          a[o + 2] = v2;
+        }
+      }
+    };
+    const uno = new Float32Array(base.length), due = new Float32Array(base.length);
+    passata(base, uno, 1, 0);
+    passata(uno, due, 0, 1);
+    const c = document.createElement("canvas");
+    c.width = W;
+    c.height = H;
+    const g = c.getContext("2d")!;
+    const fuori = g.createImageData(W, H);
+    for (let i = 0, j = 0; i < due.length; i += 3, j += 4) {
+      fuori.data[j] = due[i];
+      fuori.data[j + 1] = due[i + 1];
+      fuori.data[j + 2] = due[i + 2];
+      fuori.data[j + 3] = 255;
+    }
+    g.putImageData(fuori, 0, 0);
+    return c;
+  };
+  return { lieve: sfoca(S.sfoca[0]), forte: sfoca(S.sfoca[1]) };
+}
+
+/** La stiva con gli occhi di lui, all'istante t: sale dal nero; dietro la visiera è più buia, e si alza quando il
+ *  casco viene via; lui sta in piedi a fatica, e il quadro dondola appena; su «Il pavimento si avvicina» si
+ *  inclina e scende verso la griglia, più buio e più sfocato; su «Dormo» si spegne. Con il movimento ridotto resta
+ *  ferma, e si spegne soltanto. */
+function disegnaStiva(g: CanvasRenderingContext2D, q: Area, img: Sfocate, mo: NonNullable<Momenti["stiva"]>, casco: number | null, t: number, fermo: boolean): void {
+  const S = STIVA;
+  const senzaCasco = casco === null ? 1 : morbido(fra(t, casco, casco + 0.7));
+  const cala = mo.cade ? morbido(fra(t, mo.cade[0], mo.cade[1])) : 0;
+  const buio = mo.buio ? morbido(fra(t, mo.buio[0], mo.buio[1])) : 0;
+  const luce = morbido(fra(t, mo.sale[0], mo.sale[1])) * (S.visiera + (S.luce - S.visiera) * senzaCasco + (S.giu - S.luce) * cala) * (1 - buio);
+  g.fillStyle = "#000";
+  g.fillRect(q.x, q.y, q.w, q.h);
+  if (luce <= 0.003) return;
+  // la caduta: parte piano, prende velocità, e non si ferma su «Dormo»: continua nel buio
+  let k = 0;
+  if (mo.cade && !fermo) {
+    const u = (t - mo.cade[0]) / (mo.cade[1] - mo.cade[0]);
+    k = u <= 0 ? 0 : u < 1 ? Math.pow(u, S.spinta) : 1 + (u - 1) * S.spinta;
+  }
+  const punto = q.w / 1920;
+  let dx = 0, dy = 0, ruota = 0;
+  if (!fermo) {
+    dx = (Math.sin(t * 0.83) * 9 + Math.sin(t * 0.37 + 1.3) * 6) * punto;
+    dy = (Math.sin(t * 0.61 + 0.7) * 5 + Math.sin(t * 1.9) * 1.6) * punto;
+    ruota = (Math.sin(t * 0.47 + 2.1) * 0.45 * Math.PI) / 180;
+    // il capo che si muove quando il casco viene via
+    if (casco !== null) {
+      const c = fra(t, casco - 0.15, casco + 1.2);
+      dy -= Math.sin(Math.PI * c) * (1 - c) * 26 * punto;
+    }
+  }
+  const vicino = S.vicino + (S.cade.vicino - S.vicino) * k;
+  const f = q.w / S.larga;
+  const lw = img.lieve.width * f, lh = img.lieve.height * f;
+  const forte = Math.max(0, Math.min(1, k));
+  g.save();
+  g.beginPath();
+  g.rect(q.x, q.y, q.w, q.h);
+  g.clip();
+  g.translate(q.x + q.w / 2 + dx, q.y + q.h / 2 + dy - S.cade.sale * k * punto);
+  g.rotate(ruota + (S.cade.ruota * k * Math.PI) / 180);
+  g.scale(vicino, vicino);
+  g.imageSmoothingEnabled = true;
+  g.imageSmoothingQuality = "high";
+  if (forte < 1) g.drawImage(img.lieve, -lw / 2, -lh / 2, lw, lh);
+  if (forte > 0) {
+    g.globalAlpha = forte;
+    g.drawImage(img.forte, -lw / 2, -lh / 2, lw, lh);
+    g.globalAlpha = 1;
+  }
+  g.restore();
+  // la vignetta: un'ellisse larga quanto il quadro, più buia verso i bordi
+  g.save();
+  g.beginPath();
+  g.rect(q.x, q.y, q.w, q.h);
+  g.clip();
+  g.translate(q.x + q.w / 2, q.y + q.h / 2);
+  g.scale(q.w / 2, q.h / 2);
+  const ombra = g.createRadialGradient(0, 0, 0, 0, 0, Math.SQRT2);
+  for (const [dove, quanto] of [[0, 1], [0.48, 1], [0.6, 0.948], [0.75, 0.868], [0.9, 0.773], [1, 0.7], [1.15, 0.578], [1.3, 0.441], [Math.SQRT2, 0.38]]) {
+    const v = Math.round(255 * quanto);
+    ombra.addColorStop(dove / Math.SQRT2, `rgb(${v},${v},${v})`);
+  }
+  g.globalCompositeOperation = "multiply";
+  g.fillStyle = ombra;
+  g.fillRect(-1, -1, 2, 2);
+  g.restore();
+  // la luce
+  g.fillStyle = `rgba(0,0,0,${(1 - luce).toFixed(3)})`;
+  g.fillRect(q.x, q.y, q.w, q.h);
+}
 
 const NOMI: Record<Ripresa, string> = {
   nero: "nel nero",
@@ -118,6 +281,9 @@ export default function Finale({
   leggera = false,
   carattere,
   testoGrande = false,
+  apertura = "nero",
+  chiusa = "carta",
+  titoliDiProva = 0,
 }: {
   /** le frasi del finale di questa partita, come il motore le ha stampate (frasi.ts, `battuteDelTesto`) */
   battute: readonly Battuta[];
@@ -146,6 +312,13 @@ export default function Finale({
   /** il carattere e il testo grande delle Opzioni, per le frasi che si leggono */
   carattere?: string;
   testoGrande?: boolean;
+  /** come si apre: nel nero (di base), o con la stiva fuori fuoco */
+  apertura?: Apertura;
+  /** come si chiude: sulla pagina del registro (di base), poi `onFine` porta ai titoli di coda; o sulle stelle,
+   *  e allora i titoli salgono qui dentro, sul cielo della scena, e `onFine` arriva quando sono finiti anche loro */
+  chiusa?: Chiusa;
+  /** nella revisione, con la chiusa sulle stelle: quanti secondi di titoli di coda stanno sulla barra, dopo la scena */
+  titoliDiProva?: number;
 }) {
   const film = useRef<PellicolaViva>(null);
   const schermo = useRef<HTMLDivElement>(null);
@@ -158,6 +331,7 @@ export default function Finale({
   const suono = useRef<HTMLDivElement>(null);
   const salta = useRef<HTMLDivElement>(null);
   const annuncio = useRef<HTMLDivElement>(null);
+  const nastro = useRef<TitoliVivi>(null);
 
   const [opzioni, setOpzioni] = useState<Opzioni>(() => ({ ridotto: ridotto ?? preferisceMenoMovimento(), sottotitoli: revisione || sottotitoli, ridotta: leggera, voce, computer: computer ?? voce, scritte }));
   const opz = useRef(opzioni);
@@ -169,12 +343,20 @@ export default function Finale({
   }, [revisione, voce, computer, scritte, sottotitoli, leggera]);
 
   // la regia: con la voce i tempi sono i suoi; senza, ogni frase resta quanto serve a leggerla
-  const R = useMemo(() => regia(battute, { voce: opzioni.voce, computer: opzioni.computer }), [battute, opzioni.voce, opzioni.computer]);
+  const R = useMemo(() => regia(battute, { voce: opzioni.voce, computer: opzioni.computer, apertura, chiusa }), [battute, opzioni.voce, opzioni.computer, apertura, chiusa]);
   const reg = useRef<Regia>(R);
   reg.current = R;
+  // oltre la fine della scena, con la chiusa sulle stelle: nel gioco i titoli di coda vanno con il loro orologio,
+  // finché non finiscono; nella revisione sono tanti secondi in più sulla barra, e il tempo glielo dà la scena
+  const coda = chiusa === "stelle" ? (revisione ? Math.max(0, titoliDiProva) : Infinity) : 0;
+  const oltre = useRef(coda);
+  oltre.current = coda;
+  const totale = R.durata + (Number.isFinite(coda) ? coda : 0);
+  const [inTitoli, setInTitoli] = useState(false);
+  const neiTitoli = useRef(false);
 
   // nello sviluppo, &da=150 la fa partire da quel secondo
-  const tempo = useRef(import.meta.env.DEV ? Math.max(0, Math.min(R.durata, Number(new URLSearchParams(location.search).get("da")) || 0)) : 0);
+  const tempo = useRef(import.meta.env.DEV ? Math.max(0, Math.min(totale, Number(new URLSearchParams(location.search).get("da")) || 0)) : 0);
   const pausa = useRef(false);
   const finita = useRef(false);
   const [pronta, setPronta] = useState(false);
@@ -242,6 +424,8 @@ export default function Finale({
           });
         const intro = new URL("./intro/", location.href).href;
         const vivi = new URL("./finali/vivi/", location.href).href;
+        // la vista della stiva è quella del gioco: se non si carica, la scena si apre nel nero com'era
+        const vistaStiva = apertura === "stiva" ? immagine(new URL("./viste/stiva.webp", location.href).href).catch(() => null) : Promise.resolve(null);
         const [, hd, sfocata, manoSpenta, manoAccesa, ripianoSpento, ripianoAcceso, ...pugno] = await Promise.all([
           m.carica(`${intro}nave/`),
           immagine(`${intro}plancia-hd.webp`),
@@ -262,7 +446,8 @@ export default function Finale({
         m.prepara("muso");
         m.prepara("sola");
         m.prepara("partenza");
-        immagini.current = { plancia: new PlanciaDelFinale({ hd, sfocata }), pugno, manoSpenta, manoAccesa, ripianoSpento, ripianoAcceso };
+        const stiva = await vistaStiva;
+        immagini.current = { plancia: new PlanciaDelFinale({ hd, sfocata }), pugno, manoSpenta, manoAccesa, ripianoSpento, ripianoAcceso, stiva: stiva ? fuoriFuoco(stiva) : null };
         // passano una volta nella scheda video adesso
         const g = tela.current?.getContext("2d");
         if (g) {
@@ -307,11 +492,14 @@ export default function Finale({
 
   // ---- un fotogramma ------------------------------------------------------------------
   const fotogramma = useCallback(
-    (t: number) => {
+    (vero: number) => {
       const o = opz.current;
       const R = reg.current;
       const p = schermo.current;
       if (!p || !R.tratti.length) return;
+      // oltre la fine (la chiusa sulle stelle) la scena resta al suo ultimo istante: va avanti solo il cielo, con
+      // la sua grana, e sopra salgono i titoli di coda
+      const t = Math.min(vero, R.durata);
       const W = p.clientWidth, H = p.clientHeight;
       const fermo = o.ridotto;
       const tr = trattoA(R, t);
@@ -321,6 +509,9 @@ export default function Finale({
       const dentro = t - tr.inizio;
       const m = motore.current;
       const I = immagini.current;
+      // la chiusa sulle stelle: sotto la riga del registro c'è ancora lo spazio della partenza, con la camera voltata
+      const sulCielo = R.chiusa === "stelle" && rip === "registro";
+      const partenza = rip === "partenza" ? tr : sulCielo ? R.tratti.find((x) => x.ripresa === "partenza") : undefined;
 
       // 1. lo spazio (WebGL): fuori, la nave; dentro, quello che si vede dall'oblò (solo le stelle)
       let gl = false;
@@ -332,13 +523,23 @@ export default function Finale({
       } else if (m && rip === "sola") {
         m.quadro("sola", fermo ? SOLA.in / 2 : dentro, { ridotta: o.ridotta, luce });
         gl = true;
-      } else if (m && rip === "partenza") {
-        const tempi = { accende: (mo.braci ?? tr.inizio + PARTENZA.accende) - tr.inizio, parte: (mo.parte ?? tr.inizio + PARTENZA.parte) - tr.inizio, quieta: fermo };
+      } else if (m && partenza) {
+        const da = partenza.inizio, qui = vero - da;
+        // la camera che si volta: di quanto ha girato, e di quanto gira mentre l'otturatore è aperto
+        const giro = fermo ? 0 : giroA(mo, t);
+        const scia = fermo ? 0 : giroA(mo, t + POSA / 2) - giroA(mo, t - POSA / 2);
+        const tempi = { accende: (mo.braci ?? da + PARTENZA.accende) - da, parte: (mo.parte ?? da + PARTENZA.parte) - da, quieta: fermo, giro, scia };
         // con il movimento ridotto i reattori si accendono lo stesso (è una luce); poi la nave, invece di andare,
-        // passa in dissolvenza a metà del suo viaggio, ferma
-        if (fermo && dentro >= tempi.parte) {
-          m.dissolvenza("partenza", tempi.parte, tempi.parte + PARTENZA.dura * META_DEL_VIAGGIO, morbido(fra(dentro, tempi.parte, tempi.parte + 5)), { ridotta: o.ridotta, luce, tempi });
-        } else m.quadro("partenza", dentro, { ridotta: o.ridotta, luce, tempi });
+        // passa in dissolvenza a metà del suo viaggio, ferma; e la camera, invece di voltarsi, passa in dissolvenza
+        // al cielo dall'altra parte
+        if (fermo && qui >= tempi.parte) {
+          const ferma = tempi.parte + PARTENZA.dura * META_DEL_VIAGGIO;
+          const voltata = mo.volta ? morbido(fra(t, mo.volta[0], mo.volta[0] + VOLTA_FERMA)) : 0;
+          const alle = { ridotta: o.ridotta, luce, tempi: { ...tempi, giro: VOLTA.gradi } };
+          if (voltata >= 1) m.quadro("partenza", ferma, alle);
+          else if (voltata > 0) m.dissolvenza("partenza", ferma, ferma, voltata, { ridotta: o.ridotta, luce, tempi }, alle);
+          else m.dissolvenza("partenza", tempi.parte, ferma, morbido(fra(qui, tempi.parte, tempi.parte + 5)), { ridotta: o.ridotta, luce, tempi });
+        } else m.quadro("partenza", qui, { ridotta: o.ridotta, luce, tempi });
         gl = true;
       } else if (eInterno(rip)) {
         const k = fermo ? 0.5 : fra(t, tr.inizio, tr.fine);
@@ -382,7 +583,8 @@ export default function Finale({
 
       // 2. la tela: la plancia, la mano, il ripiano, la pagina del registro
       const cv = tela.current;
-      const sullaTela = !!interno || rip === "pugno" || rip === "ripiano" || rip === "registro";
+      const stiva = rip === "nero" && I?.stiva ? mo.stiva : null;
+      const sullaTela = !!interno || rip === "pugno" || rip === "ripiano" || (rip === "registro" && vero <= R.durata) || !!stiva;
       if (cv) {
         cv.style.visibility = sullaTela && I ? "visible" : "hidden";
         if (sullaTela && I) {
@@ -427,7 +629,9 @@ export default function Finale({
             const vicino = fermo ? 1 : 1 + (VICINO_RIPIANO - 1) * fra(t, tr.inizio, tr.fine);
             posa2(I.ripianoSpento, 2400, 1004, vicino, SEME_RIPIANO);
             posa2(I.ripianoAcceso, 2400, 1004, vicino, SEME_RIPIANO, battito(mo, t));
-          } else if (rip === "registro") disegnaRegistro(g, q, mo.righe, t, fermo);
+          } else if (sulCielo) scriviSulCielo(g, q, mo.righe, t, fermo, scrittaA(mo, t));
+          else if (rip === "registro") disegnaRegistro(g, q, mo.righe, t, fermo);
+          else if (stiva && I.stiva) disegnaStiva(g, q, I.stiva, stiva, mo.casco, t, fermo);
           // il nero da cui sale e in cui torna
           if (luce < 0.999) {
             g.fillStyle = `rgba(0,0,0,${(1 - luce).toFixed(3)})`;
@@ -444,7 +648,7 @@ export default function Finale({
       // 3. la grana sopra le immagini della tela (la nave e il cielo hanno la loro, nel motore)
       const st = strato.current;
       if (st) {
-        const vis = grana === "no" || !sullaTela ? 0 : 1;
+        const vis = grana === "no" || !sullaTela || sulCielo ? 0 : 1;
         st.style.opacity = String(0.42 * vis);
         st.style.visibility = vis > 0 ? "visible" : "hidden";
         if (vis > 0 && grana === "mossa" && !fermo) {
@@ -490,7 +694,10 @@ export default function Finale({
       if (salta.current) salta.current.style.opacity = String(0.9 * fra(t, 1.5, 2.5) * (1 - fra(t, R.durata - 4, R.durata - 3)));
 
       // 6. la pellicola, sopra tutto il quadro e sotto le bande
-      film.current?.aggiorna(t, 1);
+      film.current?.aggiorna(vero, 1);
+
+      // 7. nella revisione i titoli di coda sul cielo vanno con il tempo della scena
+      if (revisione) nastro.current?.vai(vero - R.durata);
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
@@ -503,6 +710,24 @@ export default function Finale({
     return () => void mandaFinale(null);
   }, [pronta, revisione, R]);
 
+  // ---- la fine della scena: i titoli di coda. Sulla carta li apre chi ha aperto la scena (`onFine`); sulle stelle
+  // salgono qui, sul cielo, con la loro canzone (il suono della scena è già uscito), e `onFine` arriva dopo di loro
+  const fineDellaScena = useCallback(() => {
+    if (reg.current.chiusa !== "stelle") {
+      finita.current = true;
+      onFine?.();
+    } else if (!revisione && !neiTitoli.current) {
+      neiTitoli.current = true;
+      void mandaFinale(null);
+      setInTitoli(true);
+    }
+  }, [onFine, revisione]);
+  const titoliFiniti = useCallback(() => {
+    if (finita.current) return;
+    finita.current = true;
+    onFine?.();
+  }, [onFine]);
+
   // ---- il tempo ----------------------------------------------------------------------------
   useEffect(() => {
     if (!pronta) return;
@@ -511,46 +736,46 @@ export default function Finale({
     let campioni: number[] = [];
     let ultimoAggiornamento = 0;
     const ciclo = (ora: number) => {
-      const durata = reg.current.durata;
+      const durata = reg.current.durata, tetto = durata + oltre.current;
       if (ultimo !== null && !pausa.current && !finita.current) {
         // il tempo dell'immagine è quello dell'orologio, come nell'intro: il suono parte una volta e va con
         // l'orologio del motore audio. Il tetto di un decimo resta soltanto nella revisione, che non ha suono
         const passato = (ora - ultimo) / 1000;
         const dt = revisione ? Math.min(0.1, passato) : passato;
-        tempo.current = Math.min(durata, tempo.current + dt);
+        const prima = tempo.current;
+        tempo.current = Math.min(tetto, tempo.current + dt);
         campioni.push(dt);
         if (campioni.length > 90) campioni = campioni.slice(-90);
-        if (tempo.current >= durata) {
-          finita.current = true;
-          onFine?.();
-        }
+        if (prima < durata && tempo.current >= durata) fineDellaScena();
+        if (tempo.current >= tetto) finita.current = true;
       }
       ultimo = ora;
-      fotogramma(Math.min(tempo.current, durata));
-      if (ora - ultimoAggiornamento > 100) {
+      fotogramma(tempo.current);
+      // la barra della revisione (nel gioco non c'è niente da aggiornare: il fotogramma si disegna fuori da React)
+      if (revisione && ora - ultimoAggiornamento > 100) {
         ultimoAggiornamento = ora;
-        setMostrato(Math.min(durata, tempo.current));
+        setMostrato(tempo.current);
         if (campioni.length > 20) setFps(`${(campioni.length / campioni.reduce((a, b) => a + b, 0)).toFixed(0)} fps`);
       }
       id = requestAnimationFrame(ciclo);
     };
     id = requestAnimationFrame(ciclo);
     return () => cancelAnimationFrame(id);
-  }, [pronta, fotogramma, onFine, revisione]);
+  }, [pronta, fotogramma, fineDellaScena, revisione]);
 
   const vai = useCallback(
     (t: number) => {
-      const durata = reg.current.durata;
-      tempo.current = Math.max(0, Math.min(durata, t));
-      finita.current = tempo.current >= durata;
+      const tetto = reg.current.durata + (Number.isFinite(oltre.current) ? oltre.current : 0);
+      tempo.current = Math.max(0, Math.min(tetto, t));
+      finita.current = Number.isFinite(oltre.current) && tempo.current >= tetto;
       fotogramma(tempo.current);
       setMostrato(tempo.current);
     },
     [fotogramma],
   );
-  /** Il salto: dalla scena alla riga del registro; dalla riga del registro ai titoli. */
+  /** Il salto: dalla scena alla riga del registro; dalla riga del registro ai titoli (che poi hanno il loro «salta»). */
   const saltaAvanti = useCallback(() => {
-    if (finita.current && !revisione) return;
+    if (neiTitoli.current || (finita.current && !revisione)) return;
     const R = reg.current;
     const registro = R.tratti.find((x) => x.ripresa === "registro");
     if (registro && tempo.current < registro.inizio - 0.05) {
@@ -558,10 +783,19 @@ export default function Finale({
       if (!revisione) void mandaFinale({ ...datiPerIlSuono(R), da: registro.inizio });
       return;
     }
+    if (R.chiusa === "stelle") {
+      // sulle stelle: alla fine della scena cominciano i titoli; nella revisione, un salto ancora e sono in fondo
+      if (revisione) vai(tempo.current < R.durata - 0.05 ? R.durata : R.durata + oltre.current);
+      else {
+        tempo.current = R.durata;
+        fineDellaScena();
+      }
+      return;
+    }
     vai(R.durata);
     finita.current = true;
     onFine?.();
-  }, [vai, onFine, revisione]);
+  }, [vai, onFine, revisione, fineDellaScena]);
   // un clic salta, ma non nel primo secondo e non il clic che riporta davanti la finestra (come nell'intro)
   const tornataDavanti = useRef(-Infinity);
   useEffect(() => {
@@ -570,7 +804,7 @@ export default function Finale({
     return () => removeEventListener("focus", fuoco);
   }, []);
   const saltaColClic = useCallback(() => {
-    if (revisione || !pronta) return;
+    if (revisione || !pronta || neiTitoli.current) return;
     if (tempo.current < GUARDIA_DEL_CLIC || performance.now() - tornataDavanti.current < 400) return;
     saltaAvanti();
   }, [revisione, pronta, saltaAvanti]);
@@ -584,6 +818,15 @@ export default function Finale({
   // ascolta per prima: sotto c'è il gioco, e Esc non deve aprire il suo menu
   useEffect(() => {
     const tasto = (e: KeyboardEvent) => {
+      if (neiTitoli.current) {
+        // i titoli sul cielo: Esc e Invio li chiudono (sotto c'è il gioco, che non deve sentirli)
+        if (e.key === "Escape" || e.key === "Enter") {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          nastro.current?.chiudi();
+        }
+        return;
+      }
       if (e.key === "Escape") {
         e.preventDefault();
         e.stopImmediatePropagation();
@@ -603,8 +846,8 @@ export default function Finale({
   }, [revisione, alterna, saltaAvanti, vai]);
 
   useEffect(() => {
-    if (pronta) fotogramma(Math.min(tempo.current, R.durata));
-  }, [opzioni, pronta, fotogramma, R]);
+    if (pronta) fotogramma(Math.min(tempo.current, R.durata + oltre.current));
+  }, [opzioni, pronta, fotogramma, R, coda]);
 
   // la grana sopra le immagini della tela: una tessera di rumore, fatta una volta (come nell'intro)
   const tessera = useMemo(() => {
@@ -629,11 +872,11 @@ export default function Finale({
       {tipografico(d.testo)}
     </div>
   );
-  const ore = useMemo(() => Array.from({ length: Math.floor(R.durata / 30) + 1 }, (_, i) => i * 30), [R.durata]);
+  const ore = useMemo(() => Array.from({ length: Math.floor(totale / 30) + 1 }, (_, i) => i * 30), [totale]);
 
   return (
     <div
-      className={`finale${revisione ? "" : " dal-gioco"}${!revisione && pronta ? " in-corso" : ""}`}
+      className={`finale${revisione ? "" : " dal-gioco"}${!revisione && pronta && !inTitoli ? " in-corso" : ""}${R.momenti.stiva ? " con-la-stiva" : ""}`}
       data-carattere={carattere}
       data-testo={testoGrande ? "grande" : undefined}
       style={{ ["--barra" as string]: revisione ? "112px" : "0px" }}
@@ -655,6 +898,8 @@ export default function Finale({
           clic o Esc · salta
         </div>
         <div className="solo-lettori" ref={annuncio} aria-live="polite" />
+        {/* la chiusa sulle stelle: i titoli di coda salgono sul cielo della scena */}
+        {chiusa === "stelle" && (revisione ? coda > 0 : inTitoli) && <Titoli ref={nastro} sulCielo daFuori={revisione} ridotto={opzioni.ridotto} onFine={titoliFiniti} />}
         {/* nel gioco la preparazione è un nero: dura un attimo, e sotto c'è la pagina che sfuma */}
         {!pronta && revisione && <div className={`preparazione${errore ? " errore" : ""}`}>{errore ?? "Preparazione…"}</div>}
       </div>
@@ -666,24 +911,29 @@ export default function Finale({
               <div
                 key={i}
                 className="segmento"
-                style={{ left: `${(x.inizio / R.durata) * 100}%`, width: `calc(${((x.fine - x.inizio) / R.durata) * 100}% - 2px)`, background: COLORI[x.ripresa] }}
+                style={{ left: `${(x.inizio / totale) * 100}%`, width: `calc(${((x.fine - x.inizio) / totale) * 100}% - 2px)`, background: COLORI[x.ripresa] }}
               >
                 {NOMI[x.ripresa]}
               </div>
             ))}
+            {totale > R.durata && (
+              <div className="segmento" style={{ left: `${(R.durata / totale) * 100}%`, width: `calc(${((totale - R.durata) / totale) * 100}% - 2px)`, background: "#b9b3a2" }}>
+                i titoli di coda
+              </div>
+            )}
             {R.dette.map((d, i) => (
-              <div key={i} className="testo" style={{ left: `${(d.inizio / R.durata) * 100}%`, width: `${((d.fine - d.inizio) / R.durata) * 100}%` }} />
+              <div key={i} className="testo" style={{ left: `${(d.inizio / totale) * 100}%`, width: `${((d.fine - d.inizio) / totale) * 100}%` }} />
             ))}
             {ore.map((s) => (
-              <div key={s} className="ora" style={{ left: `${(s / R.durata) * 100}%` }}>
+              <div key={s} className="ora" style={{ left: `${(s / totale) * 100}%` }}>
                 {formatoTempo(s).slice(0, -2)}
               </div>
             ))}
-            <div className="testina" style={{ left: `${(mostrato / R.durata) * 100}%` }} />
+            <div className="testina" style={{ left: `${(mostrato / totale) * 100}%` }} />
             <input
               type="range"
               min={0}
-              max={R.durata}
+              max={totale}
               step={0.05}
               value={mostrato}
               aria-label="Tempo della scena"
@@ -706,9 +956,9 @@ export default function Finale({
             </button>
             <button onClick={saltaAvanti}>Salta (Esc)</button>
             <span className="tempo">
-              {formatoTempo(mostrato)} / {formatoTempo(R.durata)}
+              {formatoTempo(mostrato)} / {formatoTempo(totale)}
             </span>
-            <span className="scena">{adesso ? NOMI[adesso.ripresa] : ""}</span>
+            <span className="scena">{mostrato > R.durata ? "i titoli di coda" : adesso ? NOMI[adesso.ripresa] : ""}</span>
             <label>
               <input type="checkbox" checked={opzioni.ridotto} onChange={(e) => setOpzioni({ ...opzioni, ridotto: e.target.checked })} />
               movimento ridotto

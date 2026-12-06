@@ -54,6 +54,8 @@
 /* le frasi: la voce di William, quando non si sente. Ogni inquadratura le mette dove l'immagine è vuota */
 .finale .detta { opacity: 0; visibility: hidden; text-align: center; left: 20cqw; width: 60cqw; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 1.77cqw; line-height: 1.42; color: var(--voce); text-shadow: 0 0 .7cqw rgba(0, 0, 0, .95), 0 0 .22cqw rgba(0, 0, 0, .95), 0 0 .08cqw #000; }
 .finale .detta.di-nero { top: 45%; text-shadow: none; }
+/* l'apertura con la stiva fuori fuoco: lì le frasi stanno in basso, come sulle altre immagini, con la loro ombra */
+.finale.con-la-stiva .detta.di-nero { top: auto; bottom: calc(12.8% + 2.6cqw); text-shadow: 0 0 .7cqw rgba(0, 0, 0, .95), 0 0 .22cqw rgba(0, 0, 0, .95), 0 0 .08cqw #000; }
 .finale .detta.di-risveglio, .finale .detta.di-oblo, .finale .detta.di-muso, .finale .detta.di-sola, .finale .detta.di-plancia, .finale .detta.di-partenza { bottom: calc(12.8% + 2.6cqw); }
 /* sopra la console, che è piena di luci, le frasi hanno dietro un'ombra larga e morbida */
 .finale .detta.di-risveglio, .finale .detta.di-oblo, .finale .detta.di-plancia { isolation: isolate; }
@@ -82,6 +84,25 @@
 .finale .preparazione { inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--tenue); }
 .finale .preparazione.errore { color: #ff8a80; white-space: pre-wrap; text-transform: none; letter-spacing: 0; padding: 24px; }
 .finale .solo-lettori { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* i titoli di coda sul cielo (la chiusa sulle stelle; riconoscimenti/Titoli.tsx): nel gioco i loro colori vengono
+   dall'atmosfera; qui sono quelli della Santa Maria, dove la storia finisce. Sul cielo quasi nero: il testo #EDE3D3
+   16:1 · il tenue #A39684 7:1 · l'accento #E8833F 8:1 */
+.finale .titoli {
+  --testo: #ede3d3;
+  --tenue: #a39684;
+  --accento: #e8833f;
+  --accento-2: #f2a03d;
+  --vena-2: #f2a03d;
+  --bordo: #3a2f24;
+  --fondo-1: #000;
+  --fondo-2: #000;
+  --corpo: max(16px, 1.1cqw);
+  font-family: var(--serif);
+  cursor: default;
+}
+.finale[data-testo="grande"] .titoli { --corpo: max(19px, 1.32cqw); }
+.finale[data-carattere="atkinson"] .titoli { font-family: "Atkinson Hyperlegible Next", Verdana, sans-serif; }
 
 /* la barra di revisione, quella dell'intro: è alta sempre quanto dice --barra, perché lo schermo fa i conti con
    quell'altezza (e gli strumenti che filmano la scena la tagliano via) */

@@ -14,8 +14,11 @@
 //  «salta», Esc o Invio li chiudono; la rotella del mouse li porta avanti e
 //  indietro. Con il movimento ridotto non scorrono: si mostrano a pagine, in
 //  dissolvenza.
+//  Nella chiusa sulle stelle di un finale (documento 43, §14; finali/Finale.tsx) salgono sopra il cielo della
+//  scena, senza il loro fondo (`sulCielo`). Quando la scena si rivede o si filma fotogramma per fotogramma, il
+//  tempo lo dà lei (`daFuori`, e `vai`): niente orologio, niente canzone, niente tasti.
 // ============================================================================
-import { useEffect, useRef, useState } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import elencoJson from "./elenco.json";
 import { nomiDelleLibrerie, type Elenco } from "./elenco";
 import { sfumaSuono, titoliSuono } from "../gioco/suono";
@@ -45,13 +48,28 @@ const maiuscola = (s: string) => s.replace(/^./, (x) => x.toUpperCase());
 /** Gli apostrofi dell'elenco sono dritti: nei titoli, quelli tipografici. */
 const curvi = (s: string) => s.replace(/'/g, "’");
 
+/** Quanto ci mettono a comparire (come `tit-entra` nel foglio di stile). */
+const ENTRATA_S = 1.2;
+
+export interface TitoliVivi {
+  /** porta i titoli a tanti secondi dal loro inizio (prima dell'inizio non si vedono). Solo con `daFuori` */
+  vai(secondi: number): void;
+  /** come «salta»: per chi li ospita e tiene per sé la tastiera */
+  chiudi(): void;
+}
+
 interface Props {
   ridotto: boolean;
   /** finiti o saltati: si torna al menu */
   onFine: () => void;
+  /** sopra il cielo della scena di un finale: senza il loro fondo, dentro il quadro della scena */
+  sulCielo?: boolean;
+  /** il tempo lo dà chi li ospita, con `vai`: non partono da soli, non suonano, non ascoltano la tastiera */
+  daFuori?: boolean;
 }
 
-export default function Titoli({ ridotto, onFine }: Props) {
+const Titoli = forwardRef<TitoliVivi, Props>(function Titoli({ ridotto, onFine, sulCielo = false, daFuori = false }, ref) {
+  const radice = useRef<HTMLDivElement>(null);
   const finestra = useRef<HTMLDivElement>(null);
   const nastro = useRef<HTMLDivElement>(null);
   const salta = useRef<HTMLButtonElement>(null);
@@ -87,8 +105,28 @@ export default function Titoli({ ridotto, onFine }: Props) {
   const chiudiRef = useRef(chiudi);
   chiudiRef.current = chiudi;
 
+  // il tempo dato da fuori: lo stesso cammino del nastro, senza orologio
+  useImperativeHandle(
+    ref,
+    () => ({
+      vai(secondi: number) {
+        const r = radice.current, f = finestra.current, n = nastro.current, c = congedo.current;
+        if (!r || !f || !n || !c) return;
+        r.style.visibility = secondi < 0 ? "hidden" : "visible";
+        if (secondi < 0) return;
+        const u = Math.min(1, secondi / ENTRATA_S);
+        r.style.opacity = String(1 - (1 - u) * (1 - u));
+        const fermata = f.clientHeight / 2 + c.offsetTop + c.offsetHeight / 2;
+        n.style.transform = `translate3d(0, ${f.clientHeight - Math.min(fermata, (secondi / ARRIVO_S) * fermata)}px, 0)`;
+      },
+      chiudi: () => chiudiRef.current(),
+    }),
+    [],
+  );
+
   // la canzone dei titoli; il menu, dopo, rifà il suo mondo
   useEffect(() => {
+    if (daFuori) return;
     void titoliSuono();
     // il fuoco su «salta» (Invio lo prende), senza contorno: nessuno l'ha scelto
     salta.current?.focus({ preventScroll: true, focusVisible: false });
@@ -100,7 +138,7 @@ export default function Titoli({ ridotto, onFine }: Props) {
     };
     addEventListener("keydown", tasto);
     return () => removeEventListener("keydown", tasto);
-  }, []);
+  }, [daFuori]);
 
   // lo scorrimento: il nastro entra dal basso e sale con l'orologio della canzone, finché l'ultimo
   // cartello (il titolo e i marchi) non è al centro, a ARRIVO_S; lì resta fermo TENUTA_MS, poi
@@ -111,7 +149,7 @@ export default function Titoli({ ridotto, onFine }: Props) {
     const f = finestra.current;
     const n = nastro.current;
     const c = congedo.current;
-    if (!f || !n || !c) return;
+    if (!f || !n || !c || daFuori) return;
     const inizio = performance.now();
     const secondi = () => (performance.now() - inizio) / 1000;
     let quadro = 0;
@@ -188,13 +226,14 @@ export default function Titoli({ ridotto, onFine }: Props) {
       clearTimeout(timer);
       f.removeEventListener("wheel", rotella);
     };
-  }, [ridotto]);
+  }, [ridotto, daFuori]);
 
   const librerie = nomiDelleLibrerie(E);
 
   return (
     <div
-      className={`titoli${chiusura !== null ? " chiusura" : ""}${ridotto ? " a-pagine" : ""}`}
+      ref={radice}
+      className={`titoli${chiusura !== null ? " chiusura" : ""}${ridotto && !daFuori ? " a-pagine" : ""}${sulCielo ? " sul-cielo" : ""}${daFuori ? " da-fuori" : ""}`}
       style={chiusura !== null ? ({ "--chiusura": `${chiusura}ms` } as React.CSSProperties) : undefined}
       role="region"
       aria-label="Titoli di coda"
@@ -291,12 +330,13 @@ export default function Titoli({ ridotto, onFine }: Props) {
           </section>
         </div>
       </div>
-      <button type="button" className="titoli-salta" ref={salta} onClick={() => chiudi()}>
+      <button type="button" className="titoli-salta" ref={salta} onClick={() => chiudi()} tabIndex={daFuori ? -1 : undefined}>
         salta <span className="tasto">Esc</span>
       </button>
     </div>
   );
-}
+});
+export default Titoli;
 
 function Coppia({ ruolo, nome, sotto }: { ruolo: string; nome: string; sotto?: string }) {
   return (

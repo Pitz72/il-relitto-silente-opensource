@@ -36,7 +36,9 @@ function tastoDelBrowser(e: KeyboardEvent): boolean {
 //                     RELITTO_PROVA=salvataggi prova invece i salvataggi nel gioco)
 //   ?intro            l'intro (con &revisione, la barra per rivedere l'animatic)
 //   ?finale=vivi      la scena di un finale (documento 43), da sola: con &revisione la barra per rivederla;
-//                     &varianti=V5,V6,V13 sceglie le frasi che ci sono solo in certe partite (frasi.ts)
+//                     &varianti=V5,V6,V13 sceglie le frasi che ci sono solo in certe partite (frasi.ts);
+//                     &apertura=stiva e &chiusa=stelle provano le due proposte del documento 43, §14, e
+//                     &titoli=40 mette sulla barra quaranta secondi dei titoli di coda che salgono sulle stelle
 //   ?campionario      il campionario del sistema visivo: caratteri, atmosfere, contrasti
 //                     (solo nello sviluppo: non entra nelle versioni da pubblicare;
 //                     la pagina di prova sì, perché le prove girano nell'eseguibile)
@@ -67,7 +69,16 @@ async function pagina() {
   if (parametri.has("finale")) {
     const { battuteDi } = await import("./finali/frasi");
     const varianti = (parametri.get("varianti") ?? "").split(",").filter(Boolean);
-    return <Finale battute={battuteDi(varianti)} revisione={parametri.has("revisione")} voce={parametri.has("voce")} />;
+    return (
+      <Finale
+        battute={battuteDi(varianti)}
+        revisione={parametri.has("revisione")}
+        voce={parametri.has("voce")}
+        apertura={parametri.get("apertura") === "stiva" ? "stiva" : "nero"}
+        chiusa={parametri.get("chiusa") === "stelle" ? "stelle" : "carta"}
+        titoliDiProva={Number(parametri.get("titoli")) || 0}
+      />
+    );
   }
   if (Campionario && parametri.has("campionario")) return <Campionario />;
   if (Galleria && parametri.has("scansioni")) return <Galleria />;

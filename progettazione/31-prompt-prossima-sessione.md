@@ -2,7 +2,8 @@
 
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
-Aggiornato il 5 dicembre 2026, a notte fonda: **le sue quattro note sul filmato di «Vivi»** (documento 43, §14). Le due sul testo sono fatte; le due sull’immagine (il nero dell’apertura, la chiusa sulle stelle) aspettano il suo sì, con un bozzetto consegnato. Alla prossima: le sue risposte (documento 43, §9), poi il filmato rifatto; poi gli altri cinque finali, uno alla volta.
+Aggiornato il 6 dicembre 2026: **la nuova versione di «Vivi» costruita e filmata** (documento 43, §15), perché l’autore vuole vederla prima di rispondere: la stiva fuori fuoco al posto del nero dell’apertura, e la chiusa sulle stelle con la riga del registro scritta sul cielo e i titoli di coda sulle stesse stelle. Tutte e due dietro un’opzione, spente di base. Alla prossima: le sue tre risposte (in «Dove siamo», la prima voce); con i suoi sì le opzioni diventano la regola e la chiusa entra nella partita; poi gli altri cinque finali, uno alla volta.
+Prima, il 5 dicembre 2026, a notte fonda: **le sue quattro note sul filmato di «Vivi»** (documento 43, §14). Le due sul testo sono fatte; le due sull’immagine (il nero dell’apertura, la chiusa sulle stelle) aspettano il suo sì, con un bozzetto consegnato. Alla prossima: le sue risposte (documento 43, §9), poi il filmato rifatto; poi gli altri cinque finali, uno alla volta.
 Prima, la stessa notte: **la scena del finale «Vivi» costruita per intero**, con la voce provvisoria, dentro la partita, e il suo filmato consegnato (documento 43, §13).
 Prima, lo stesso giorno: lo storyboard delle scene dei finali (documento 43) con le sue risposte e l’anteprima della luce.
 Prima, il 2 dicembre 2026: undici prese nuove di Leonardo (VI-053…063, la serra e il vivaio) verificate, ascoltate dall'autore nei tre punti dubbi («gli audio sono corretti»), integrate; 257 prese su 616 (41,7 %), 359 da registrare, niente da rifare. Copione e rapporto del 2 dicembre in Download; copia di sicurezza in F:\Backup. Nessuna beta.
@@ -100,8 +101,30 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
   più verosimile il fatto che ce la possano fare»; e «se così vincono sempre tutti, dove sta la sfida?»):
   `collaudo/verosimili.py`, con la fuga giocata da principianti veri.
 
-## Dove siamo (5 dicembre 2026)
+## Dove siamo (6 dicembre 2026)
 
+- **La nuova versione di «Vivi», costruita e filmata** (6 dicembre). Alla domanda sulle due immagini l’autore ha
+  risposto «voglio vedere la nuova versione prima di dire la mia», e poi «completa il filmato per favore». Le due
+  proposte sono costruite per davvero, **dietro due opzioni spente di base**: nel gioco non cambia niente finché non
+  dice di sì. Sono la stiva fuori fuoco al posto dei ventisei secondi neri, e la chiusa sulle stelle: la camera si
+  volta dal Sole al cielo in trenta secondi, la riga del registro si scrive sul cielo mentre il computer di bordo la
+  dice, i titoli di coda salgono sulle stesse stelle. Tutto nel **documento 43, §15**: le opzioni, i tempi, perché
+  centotrenta gradi, il cielo che segue la camera (con la correzione di una mia diagnosi sbagliata), le misure, le
+  prove. **Il filmato nuovo** è in `consegne/Finale Vivi 2026-12-06/`: 4 minuti e 35, cioè la scena (3:51) e i primi
+  44 secondi dei titoli. Gliel’ho mandato.
+  **Aspettano la sua risposta**, in parole semplici, una domanda alla volta, ognuna con la mia raccomandazione:
+  (1) la stiva fuori fuoco all’inizio, sì o no (raccomando sì);
+  (2) la chiusa sulle stelle, sì o no (raccomando sì);
+  (3) la frase del seme: `vita.fav:158` dice «della grandezza di un pugno chiuso», e nella scena il seme è piccolo
+  (la presa VI-043 è già registrata; raccomando «della grandezza di una mandorla», e la presa rifatta).
+  Glielo si ricorda senza farne una domanda: dopo la scena ci sono i titoli e poi il menu, senza più «Annulla
+  l’ultima mossa»; e in una beta, finché non ci sono le prese di Leonardo, le frasi di William si leggono, e parla
+  solo il computer di bordo sulla riga del registro.
+  **Con i suoi sì, in ordine:** le opzioni diventano la regola (`regia.ts`: `apertura`, `chiusa`, e le prove che
+  oggi dicono «di base com’era»); la chiusa entra nella partita (`Relitto.tsx`: con le stelle i titoli stanno dentro
+  la scena, che finisce dopo di loro e porta al menu); la riga «Per chi gioca» del CHANGELOG si aggiorna; il PDF del
+  copione si rifà, una volta sola, dopo la risposta sul seme, e va anche in Download con la data; la scena si prova
+  nell’eseguibile vero con il suono, prima di una beta. Poi gli altri cinque finali, uno alla volta.
 - **La scena del finale «Vivi»** (5 dicembre, sera): costruita per intero e messa dentro la partita, su sua
   richiesta («crea l’intero primo finale […] e mostrami l’animazione finale»). Tutto nel **documento 43, §13**: dove
   sta il codice (`app/src/finali/`, `mondo/finale.rs`), la scaletta (3 minuti e 30 con la voce provvisoria), che cosa
@@ -113,21 +136,9 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
   43, §14). Fatte le due sul testo, in `finali.fav`: «sa dell’olio di sempre» (era «sa di olio e di casa», che per
   lui sapeva di LLM) e «Non lo chiamerò» (era «Non lo chiamo»). **La riga del registro adesso la dice il computer di
   bordo**, con la presa che il gioco ha già (`SV-45`), anche nel gioco installato: era un errore mio averla data a
-  William, che il suo nome non lo dice mai. **Il filmato in `consegne/` è ancora quello di prima**: si rifà una volta
-  sola, dopo le sue risposte.
-  **Aspettano il suo sì** (documento 43, §9), da chiedergli in parole semplici, una domanda alla volta:
-  (1) *il nero dell’apertura*: ventisei secondi a schermo nero erano voluti, ma gli sono sembrati un difetto;
-  raccomando, al posto del nero, la stiva del gioco (`stiva.webp`) con la luce abbassata e fuori fuoco, che si
-  inclina su «Il pavimento si avvicina» e si spegne su «Dormo»;
-  (2) *la chiusa sulle stelle* (idea sua): la camera si volta dal Sole alle stelle, la riga del registro si scrive
-  sul cielo invece che sulla carta, i titoli di coda salgono lì; raccomando di sì. I bozzetti di tutte e due le
-  proposte, con la riga del registro da ascoltare, sono in `consegne/Finale Vivi 2026-12-05/Due bozzetti per Vivi.html`;
-  (3) il seme nella scena è piccolo, e `vita.fav:158` dice «della grandezza di un pugno chiuso» (presa VI-043 già
-  registrata: cambiare la frase vuole il suo sì; raccomando di cambiarla e rifare la presa);
-  (4) finché non ci sono le prese di Leonardo, in una beta la scena esce con le frasi scritte, senza la voce di
-  sintesi (raccomando così).
-  Dopo la scena partono i titoli di coda e poi il menu, senza più «Annulla l’ultima mossa»: nella nota sulla chiusa
-  lo dà per fatto, ma dei pulsanti non ha detto; glielo si ricorda, senza farne una domanda.
+  William, che il suo nome non lo dice mai. **Il filmato di quella sera** è superato da quello del 6 dicembre
+  (la voce qui sopra), dove stanno anche le domande ancora aperte. I bozzetti fermi delle due proposte, con la riga
+  del registro da ascoltare, restano in `consegne/Finale Vivi 2026-12-05/Due bozzetti per Vivi.html`.
   **Il PDF del copione va rifatto** prima che Leonardo registri i finali: due frasi del capitolo sono cambiate (e
   forse la frase del seme). Si rifà dopo la sua risposta sul seme, una volta sola.
   **Non ancora provato:** la scena dentro l’eseguibile vero, con il suono dalle casse (da fare prima di una beta).
@@ -841,7 +852,7 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 | `progettazione/30-interfaccia-viva.md` | il programma dell’interfaccia, il registro, la scheda «Grafica», le misure |
 | `progettazione/28-prompt-prossima-sessione.md` | il prompt di prima; il §1 tiene i dettagli della colonna sonora |
 | `progettazione/09-intro-storyboard.md`, `22-musica-con-lyria.md` | l’intro e la sua musica |
-| `progettazione/43-le-scene-dei-finali.md`, `strumenti/finali/` | le scene dei sei finali: lo storyboard, le risposte dell’autore, e «Vivi» costruito (§13: il codice, la scaletta, le prove, gli strumenti, il filmato) |
+| `progettazione/43-le-scene-dei-finali.md`, `strumenti/finali/` | le scene dei sei finali: lo storyboard, le risposte dell’autore, «Vivi» costruito (§13: il codice, la scaletta, le prove, gli strumenti, il filmato), le sue note sul filmato (§14) e la nuova versione da vedere (§15: la stiva fuori fuoco, la chiusa sulle stelle) |
 | `progettazione/36-punto-della-situazione.md` | il punto della situazione dell’11 novembre 2026: che cosa è fatto, che cosa resta, che cosa aspetta l’autore |
 | `progettazione/37-revisione-globale.md` | la revisione globale dell’11 novembre 2026: 3 gravi, 26 medie, 40 lievi; il §8 è l’ordine consigliato, il §9 il registro delle correzioni |
 | `progettazione/38-la-santa-maria.md`, `38-la-santa-maria-schizzo.png` | il progetto della nave, primo passo: la scheda unica dai due giochi, le otto decisioni (13 novembre 2026), lo schizzo (`strumenti/nave/schizzo.py`) |

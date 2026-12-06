@@ -65,6 +65,12 @@ interface Inquadratura {
   /** quanta luce del cielo prende la nave, rispetto al solito (la partenza: la poppa è in controluce, e il nome si
    *  deve leggere) */
   cieloLuce?: number;
+  /** la camera si volta (la chiusa sulle stelle del finale): il fondo del cielo, che di solito si calcola una volta
+   *  per la direzione del quadro, si ricalcola nella direzione in cui la camera guarda adesso */
+  cieloSegue?: boolean;
+  /** di quanti gradi la camera gira intorno alla verticale mentre l'otturatore è aperto: le stelle lasciano una
+   *  scia corta, come in una ripresa vera (senza, in una panoramica saltano da un fotogramma all'altro) */
+  scia?: number;
 }
 
 // ---- vettori -----------------------------------------------------------------
@@ -316,6 +322,10 @@ export interface TempiPartenza {
   parte: number;
   /** con il movimento ridotto: i reattori si accendono senza il colpo */
   quieta?: boolean;
+  /** la chiusa sulle stelle (43, §9): di quanti gradi la camera si è voltata verso dritta, intorno alla verticale
+   *  (0: guarda la nave e il Sole; 180: dà loro le spalle), e di quanti gira durante la posa (`scia`) */
+  giro?: number;
+  scia?: number;
 }
 function delFinale(q: "muso" | "sola" | "partenza", t: number, tempi?: TempiPartenza): Inquadratura {
   if (q === "muso") {
@@ -334,7 +344,10 @@ function delFinale(q: "muso" | "sola" | "partenza", t: number, tempi?: TempiPart
   const P = PARTENZA;
   const u = clamp01((t - (tempi?.parte ?? P.parte)) / P.dura);
   const D = Math.exp(lerp(Math.log(P.vicino), Math.log(P.lontano), Math.pow(u, 1.8)));
-  return { pos: P.camera, nave: [D - P.vicino, 0, 0], fov: rad(P.fov), avanti: P.guarda, sprite: "partenza", faro: false, fuso: false, polvere: false, sole: { dir: SOLE_NAVE.partenza, forza: P.sole.forza, raggio: P.sole.raggio }, cieloLuce: P.riempie };
+  // la camera si volta verso dritta, intorno alla verticale: la sua altezza sull'orizzonte resta quella
+  const giro = tempi?.giro ?? 0, cg = Math.cos(rad(giro)), sg = Math.sin(rad(giro));
+  const avanti: V3 = giro ? [P.guarda[0] * cg - P.guarda[2] * sg, P.guarda[1], P.guarda[0] * sg + P.guarda[2] * cg] : P.guarda;
+  return { pos: P.camera, nave: [D - P.vicino, 0, 0], fov: rad(P.fov), avanti, sprite: "partenza", faro: false, fuso: false, polvere: false, sole: { dir: SOLE_NAVE.partenza, forza: P.sole.forza, raggio: P.sole.raggio }, cieloLuce: P.riempie, cieloSegue: giro !== 0, scia: tempi?.scia };
 }
 
 /** I reattori nella scala (l'autore, 14 novembre 2026: «dovremmo fare un effetto di spegnimento dei reattori,
@@ -591,7 +604,7 @@ void main(){
 
 const VS_STELLE = TESTA + `
 in vec3 aDir; in vec4 aCol;
-uniform vec3 uDestra, uSu, uAvanti; uniform vec2 uTan, uSca, uOff; uniform float uScala;
+uniform vec3 uDestra, uSu, uAvanti; uniform vec2 uTan, uSca, uOff; uniform float uScala, uForza;
 out vec4 col; out float dim;
 void main(){
   vec3 c = vec3(dot(aDir, uDestra), dot(aDir, uSu), dot(aDir, uAvanti));
@@ -599,7 +612,7 @@ void main(){
   gl_Position = vec4(c.xy / c.z / uTan * uSca + uOff, 0.0, 1.0);
   dim = clamp(1.5 + pow(aCol.a, 0.45) * 5.5, 1.5, 18.0) * uScala;
   gl_PointSize = dim;
-  col = aCol;
+  col = vec4(aCol.rgb * uForza, aCol.a);
 }`;
 const FS_STELLE = TESTA + `
 in vec4 col; in float dim; out vec4 o;
@@ -1040,8 +1053,13 @@ interface Cielo {
   /** il riferimento del quadro: la direzione in cui guarda, e i suoi assi */
   rif: { destra: V3; su: V3; avanti: V3 };
   /** la Via Lattea e il fondo, calcolati una volta (per una misura della tela) */
-  forno: (Bersaglio & { tan: [number, number]; ridotta: boolean; per: string }) | null;
+  forno: Forno | null;
+  /** il fondo mentre la camera si volta (la chiusa sulle stelle del finale): si rifà a ogni fotogramma, e allora è
+   *  più piccolo e ha meno ottave. Le nubi sono morbide e il cielo scorre: non si vede, e il fotogramma resta nel
+   *  suo tempo. Quando la camera si ferma torna il forno intero, fatto una volta */
+  mosso?: Forno | null;
 }
+type Forno = Bersaglio & { tan: [number, number]; ridotta: boolean; per: string; rif: { destra: V3; su: V3; avanti: V3 } };
 
 /** Un generatore deterministico: la stessa notte a ogni avvio. */
 function generatore(seme: number) {
@@ -1288,11 +1306,11 @@ export class Scala {
   }
 
   /** Il movimento ridotto: due quadri fermi e una dissolvenza (0 il primo, 1 il secondo). */
-  dissolvenza(q: Quadro, tA: number, tB: number, misto: number, opz: OpzioniQuadro = {}): void {
+  dissolvenza(q: Quadro, tA: number, tB: number, misto: number, opz: OpzioniQuadro = {}, opzB: OpzioniQuadro = opz): void {
     this.dimensiona(!!opz.ridotta);
     const B = this.B!;
     this.disegna(q, tA, B.scena, opz);
-    this.disegna(q, tB, B.scenaB, opz);
+    this.disegna(q, tB, B.scenaB, opzB);
     this.finale(misto, this.bagliore(misto < 0.5 ? B.scena : B.scenaB, opz.riflessi ?? this.riflessi), 0, opz);
   }
 
@@ -1428,36 +1446,45 @@ export class Scala {
   /** Il forno: la Via Lattea e il fondo del cielo di un quadro, calcolati una volta in una tessitura
    *  che copre tutto quello che il quadro può vedere (l'obiettivo più largo, che è quello dell'inizio).
    *  Si rifà solo se cambia la misura della tela o la qualità. */
-  private inforna(q: Quadro, cielo: Cielo, w: number, h: number, ridotta: boolean): NonNullable<Cielo["forno"]> {
+  private inforna(q: Quadro, cielo: Cielo, w: number, h: number, ridotta: boolean, rif = cielo.rif, mosso = false): Forno {
     const quadrata = q === "plancia";
-    const per = `${w}x${h}`;
-    if (cielo.forno && cielo.forno.per === per && cielo.forno.ridotta === ridotta) return cielo.forno;
+    // di solito il quadro guarda sempre dalla stessa parte, e il forno si fa una volta. Se la camera si volta (la
+    // chiusa sulle stelle del finale) si rifà nella direzione in cui guarda adesso: a ogni fotogramma finché gira
+    // (`mosso`: in una tessitura sua, a metà misura), una volta sola quando si è fermata
+    const per = `${w}x${h}` + (rif === cielo.rif ? "" : `@${rif.avanti.map((x) => x.toFixed(6)).join(",")}`);
+    const prima = (mosso ? cielo.mosso : cielo.forno) ?? null;
+    if (prima && prima.per === per && prima.ridotta === ridotta) return prima;
     const gl = this.gl, P = this.P.forno;
-    if (cielo.forno) {
-      gl.deleteTexture(cielo.forno.tex);
-      gl.deleteFramebuffer(cielo.forno.fb);
-    }
     // l'oblò è quadrato, e la camera della plancia gli si accosta: più punti di quanti ne ha lo schermo.
     // Sugli schermi molto grandi il forno si ferma a 1.920 punti: le nubi sono morbide, e la memoria no
     const lato = Math.min(1536, Math.round(h * 1.5));
-    const k = Math.min(1, 1920 / w);
+    const k = Math.min(1, 1920 / w) * (mosso ? 0.5 : 1);
     const W = quadrata ? lato : Math.round(w * k), H = quadrata ? lato : Math.round(h * k);
     const tanX = Math.tan(inquadratura(q, 0).fov / 2) * 1.01, tanY = quadrata ? tanX : (tanX * H) / W;
-    const b = this.bersaglio(W, H);
+    // la stessa tessitura, se la misura è quella: rifarla a ogni fotogramma non deve chiedere memoria nuova
+    let b: Bersaglio;
+    if (prima && prima.w === W && prima.h === H) b = { tex: prima.tex, fb: prima.fb, w: W, h: H };
+    else {
+      if (prima) {
+        gl.deleteTexture(prima.tex);
+        gl.deleteFramebuffer(prima.fb);
+      }
+      b = this.bersaglio(W, H);
+    }
     gl.bindFramebuffer(gl.FRAMEBUFFER, b.fb);
     gl.viewport(0, 0, W, H);
     gl.disable(gl.BLEND);
     gl.disable(gl.SCISSOR_TEST);
     gl.useProgram(P.p);
-    gl.uniform3fv(P.u.uDestra, cielo.rif.destra);
-    gl.uniform3fv(P.u.uSu, cielo.rif.su);
-    gl.uniform3fv(P.u.uAvanti, cielo.rif.avanti);
+    gl.uniform3fv(P.u.uDestra, rif.destra);
+    gl.uniform3fv(P.u.uSu, rif.su);
+    gl.uniform3fv(P.u.uAvanti, rif.avanti);
     gl.uniform2f(P.u.uTan, tanX, tanY);
     gl.uniform2f(P.u.uSca, 1, 1);
     gl.uniform2f(P.u.uOff, 0, 0);
     gl.uniform3fv(P.u.uPolo, cielo.polo);
     gl.uniform3fv(P.u.uCentroGal, cielo.centro);
-    gl.uniform1i(P.u.uOttave, ridotta ? 4 : 6);
+    gl.uniform1i(P.u.uOttave, ridotta || mosso ? 4 : 6);
     gl.uniform1f(P.u.uCod, this.hdr ? 0 : 1);
     gl.bindVertexArray(this.vaoPieno);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -1467,8 +1494,10 @@ export class Scala {
       gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     }
-    cielo.forno = { ...b, tan: [tanX, tanY], ridotta, per };
-    return cielo.forno;
+    const fatto: Forno = { ...b, tan: [tanX, tanY], ridotta, per, rif };
+    if (mosso) cielo.mosso = fatto;
+    else cielo.forno = fatto;
+    return fatto;
   }
 
   /** Il faro di un quadro. Dove la nave si vede da fuori, la luce parte dalla sua lente vera. */
@@ -1677,9 +1706,10 @@ export class Scala {
     const cam = this.camera(q, t, opz);
     const FARO = this.faro(q, cam.faroGradi ?? 0, cam);
     const cielo = this.cielo(q);
-    const forno = this.inforna(q, cielo, B.w, B.h, ridotta);
     const aspetto = B.w / B.h;
     const avanti = cam.avanti, destra = norm(croce(avanti, [0, 1, 0])), su = croce(destra, avanti);
+    // la camera che si volta: il fondo la segue; finché gira (anche pianissimo) è quello piccolo, rifatto ogni volta
+    const forno = this.inforna(q, cielo, B.w, B.h, ridotta, cam.cieloSegue ? { destra, su, avanti } : cielo.rif, !!cam.cieloSegue && (cam.scia ?? 0) !== 0);
     const ot: Ottica = opz.ottica ?? { sca: [1, 1], off: [0, 0] };
     const tanX = Math.tan(cam.fov / 2), tanY = ot.quadrata ? tanX : tanX / aspetto;
     const VP = this.matriceVP(cam, destra, su, avanti, ot.quadrata ? 1 : aspetto, ot);
@@ -1721,9 +1751,9 @@ export class Scala {
     // 1. il cielo
     gl.useProgram(P.cielo.p);
     vistaCielo(P.cielo);
-    gl.uniform3fv(P.cielo.u.uRifDestra, cielo.rif.destra);
-    gl.uniform3fv(P.cielo.u.uRifSu, cielo.rif.su);
-    gl.uniform3fv(P.cielo.u.uRifAvanti, cielo.rif.avanti);
+    gl.uniform3fv(P.cielo.u.uRifDestra, forno.rif.destra);
+    gl.uniform3fv(P.cielo.u.uRifSu, forno.rif.su);
+    gl.uniform3fv(P.cielo.u.uRifAvanti, forno.rif.avanti);
     gl.uniform2f(P.cielo.u.uRifTan, forno.tan[0], forno.tan[1]);
     gl.uniform1f(P.cielo.u.uCod, this.hdr ? 0 : 1);
     gl.activeTexture(gl.TEXTURE0);
@@ -1739,7 +1769,23 @@ export class Scala {
     vistaCielo(P.stelle);
     gl.uniform1f(P.stelle.u.uScala, Math.max(0.75, verso.h / 1080));
     gl.bindVertexArray(cielo.stelle.vao);
-    gl.drawArrays(gl.POINTS, 0, cielo.stelle.n);
+    // la camera che gira con l'otturatore aperto: ogni stella è una scia corta, fatta di tante passate deboli lungo
+    // l'arco della posa (una ogni punto e mezzo dello schermo, al più dodici)
+    const scia = cam.scia ?? 0;
+    const lunga = (Math.abs(scia) / ((2 * Math.atan(tanX) * 180) / Math.PI)) * verso.w;
+    const passate = lunga > 1.5 ? Math.min(12, Math.ceil(lunga / 1.5) + 1) : 1;
+    gl.uniform1f(P.stelle.u.uForza, 1 / passate);
+    for (let k = 0; k < passate; k++) {
+      if (passate > 1) {
+        const g = rad((k / (passate - 1) - 0.5) * scia), cg = Math.cos(g), sg = Math.sin(g);
+        const av: V3 = [avanti[0] * cg - avanti[2] * sg, avanti[1], avanti[0] * sg + avanti[2] * cg];
+        const de = norm(croce(av, [0, 1, 0]));
+        gl.uniform3fv(P.stelle.u.uDestra, de);
+        gl.uniform3fv(P.stelle.u.uSu, croce(de, av));
+        gl.uniform3fv(P.stelle.u.uAvanti, av);
+      }
+      gl.drawArrays(gl.POINTS, 0, cielo.stelle.n);
+    }
 
     // 2b. il Sole (le scene dei finali): si somma al cielo; la nave, dopo, gli passa davanti
     if (cam.sole) {

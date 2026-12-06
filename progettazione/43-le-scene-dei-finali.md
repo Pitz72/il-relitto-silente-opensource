@@ -32,6 +32,11 @@ un minuto più della stima. Le voci da sole fanno 2 minuti e 17 (diciannove fras
 che è del computer di bordo); il resto, un minuto e 13, sono i tempi senza parole: le pause fra una frase e l’altra, il pugno che si apre, la nave che se ne va per tredici secondi dopo
 l’ultima parola, la pagina del registro. Si rimisura sulle prese di Leonardo.
 
+**La nuova versione, da vedere** (§15, 6 dicembre): le due proposte nate dalle note dell’autore sul filmato sono
+costruite, e spente di base. Sono la stiva fuori fuoco al posto dei ventisei secondi neri dell’apertura, e la chiusa
+sulle stelle: la camera si volta dal Sole al cielo, la riga del registro si scrive lì, i titoli di coda salgono
+sullo stesso cielo. Con tutte e due la scena del filmato dura **3 minuti e 51**, ventuno secondi più di prima.
+
 | Finale | Musica (entra con la parte del finale, dopo il risveglio) |
 |---|---|
 | Vivi | `C1`, 64,8 s |
@@ -291,7 +296,9 @@ l’intro.
 ## 9. Le domande per l’autore
 
 Risolte il 5 dicembre (§12): la voce fuori campo, i guanti, la chiusa di «Due lettere». Aperte (la terza e la
-quarta sono nate costruendo «Vivi», §13; le ultime due dalle sue note sul filmato, §14):
+quarta sono nate costruendo «Vivi», §13; le ultime due dalle sue note sul filmato, §14). Sulle ultime due
+l’autore, il 6 dicembre, ha chiesto di vedere prima di rispondere («voglio vedere la nuova versione prima di dire la
+mia»): sono costruite tutte e due, spente di base, e stanno nel filmato nuovo (§15).
 
 1. **La misura del seme nel testo.** L’anteprima lo fa piccolo, come nella teca del seguito. Il Relitto dice
    «della grandezza di un pugno chiuso» (`vita.fav`, riga 158), e Leonardo l’ha già registrato (VI-043). La mia
@@ -317,15 +324,16 @@ quarta sono nate costruendo «Vivi», §13; le ultime due dalle sue note sul fil
    il gioco (`stiva.webp`, che il §3 lascia riusare), con la luce abbassata e fuori fuoco, vista con i suoi occhi; su
    «Il pavimento si avvicina» il quadro si inclina e scende, su «Dormo» si spegne. È il rovescio della plancia che
    torna a fuoco al risveglio. Due bozzetti fermi gli sono stati dati (§14). L’altra strada: le tre frasi scritte
-   nel nero anche quando la voce si sente.
+   nel nero anche quando la voce si sente. **Costruita** dietro un’opzione, spenta finché non dice di sì (§15).
 6. **La chiusa sulle stelle.** La sua idea: quando la Santa Maria è lontana verso il Sole la camera si volta
    dall’altra parte, verso il cielo stellato, e i titoli di coda partono lì. Il suo dubbio: prima c’è il registro.
    La mia raccomandazione: si può, se la riga del registro lascia la pagina di carta. La camera si volta piano;
    sulle stelle la riga si scrive a mano, in chiaro, mentre il computer di bordo la dice; poi i titoli salgono
    sullo stesso cielo, senza passare dal nero. L’intro fa già così, con il registro di bordo detto sopra lo spazio:
-   il film si aprirebbe e si chiuderebbe allo stesso modo. Costa due o tre ore, e il filmato da rifare. Da
-   sistemare per farlo: il bagliore e la riga di luce del Sole, che oggi restano nel quadro anche quando il Sole ne
-   esce; e i titoli di coda, che oggi hanno uno sfondo loro.
+   il film si aprirebbe e si chiuderebbe allo stesso modo. **Costruita** dietro un’opzione, spenta finché non dice
+   di sì (§15). *Correzione del 6 dicembre:* qui avevo scritto che per farla c’erano da sistemare il bagliore e la
+   riga di luce del Sole, che restavano nel quadro anche quando il Sole ne usciva. Non era il Sole: era il cielo
+   (§15, «Il cielo che segue la camera»).
 
 ## 10. Registro
 
@@ -346,6 +354,12 @@ quarta sono nate costruendo «Vivi», §13; le ultime due dalle sue note sul fil
   sono immagini, e aspettano il suo sì: il nero dell’apertura e la chiusa sulle stelle (§9, punti 5 e 6). Rileggendo
   ho corretto un errore mio: la riga del registro la diceva William, e adesso la dice il computer di bordo, con la
   presa che il gioco ha già. Il filmato si rifà dopo le sue risposte.
+- **6 dicembre 2026.** Alla domanda sulle due immagini l’autore ha risposto: «voglio vedere la nuova versione prima
+  di dire la mia»; e poi: «completa il filmato per favore». Le due proposte sono costruite per davvero, ognuna
+  dietro la sua opzione, spente di base: nel gioco non cambia niente finché non dice di sì (§15). Il filmato nuovo,
+  con i primi quarantaquattro secondi dei titoli di coda sulle stelle, è in `consegne/Finale Vivi 2026-12-06/`.
+  Prossimo passo: le sue tre risposte (la stiva fuori fuoco, la chiusa sulle stelle, la misura del seme). Con i suoi
+  sì le opzioni diventano la regola, e la chiusa entra nella partita.
 
 ## 11. L’anteprima della luce (5 dicembre 2026)
 
@@ -497,7 +511,7 @@ Quattro, dopo aver visto il filmato.
 1. **«Nel filmato che hai renderizzato i primi secondi sono tutti in nero, era previsto così?»** Sì: è il nero del
    §4, ventisei secondi con il portello, i fermi del casco, il colpo d’aria e tre frasi. A vederlo gli è sembrato un
    difetto: la proposta è mettere al posto del nero la stiva fuori fuoco (§9, punto 5), con due bozzetti fermi.
-   Non fatto: aspetta il suo sì.
+   Costruito il 6 dicembre dietro un’opzione, spenta di base (§15): l’autore vuole vederlo prima di rispondere.
 2. **«Sa di olio e di casa è LLM, va aggiornato come testo.»** Fatto in `finali.fav`, nel risveglio comune (vale per
    cinque finali): «…l’aria della stiva mi arriva addosso fredda, tutta insieme, e sa dell’olio di sempre.» La casa
    non è più detta: sta nell’abitudine dell’odore, con le parole che William ha già per la sua nave («il suo cigolio
@@ -510,8 +524,10 @@ Quattro, dopo aver visto il filmato.
    funziona.»** Si può fare, se la riga del registro lascia la pagina di carta e si scrive sul cielo (§9, punto 6).
    Gli è stato dato un bozzetto fermo, con la riga da ascoltare (`consegne/Finale Vivi 2026-12-05/Due bozzetti per
    Vivi.html`, la pagina con i bozzetti di tutte e due le proposte). Sei foto di prova, girando la camera della partenza: dalla parte opposta al Sole
-   oggi resta nel quadro un rettangolo più chiaro in alto a destra, e di lato una riga di luce orizzontale. Sono il
-   bagliore e la riga del Sole, da far sparire quando il Sole esce dal quadro. Non fatto: aspetta il suo sì.
+   oggi resta nel quadro un rettangolo più chiaro in alto a destra, e di lato una riga di luce orizzontale. Avevo
+   scritto che erano il bagliore e la riga del Sole: **era sbagliato**. Era il cielo, che il motore disegnava una
+   volta sola, per la direzione in cui la camera guarda all’inizio (§15). Costruito il 6 dicembre dietro un’opzione,
+   spenta di base: l’autore vuole vederlo prima di rispondere.
 
 **Trovato rileggendo, e corretto: chi dice la riga del registro.** Nella scena la diceva William, con la voce
 provvisoria. Era sbagliato: la riga porta il suo nome, e William il suo nome non lo dice mai (`relitto.fav`). Nel
@@ -522,3 +538,125 @@ riga si sente anche nel gioco installato, dove le frasi di William per ora si le
 
 **Da rifare prima che Leonardo registri i finali:** il PDF del copione, perché due frasi del capitolo sono cambiate
 (e forse una terza, la misura del seme: §9, punto 1).
+
+## 15. La nuova versione, da vedere (6 dicembre 2026)
+
+Alla domanda sulle due immagini (§9, punti 5 e 6) l’autore ha risposto: «voglio vedere la nuova versione prima di
+dire la mia». Giudica da un filmato, non da un bozzetto fermo. Le due proposte sono quindi **costruite per davvero**,
+ognuna dietro la sua opzione, e **spente di base**: la scena che parte nel gioco è ancora quella del §13, e non
+cambia finché non dice di sì.
+
+**Le opzioni.** In `regia.ts`, `regia(battute, { apertura, chiusa })`: `apertura` vale `"nero"` (di base) o
+`"stiva"`; `chiusa` vale `"carta"` (di base) o `"stelle"`. `Finale.tsx` le riceve con gli stessi nomi, e
+`Relitto.tsx` non gliele passa. Nel browser di sviluppo si provano dall’indirizzo:
+`http://localhost:5274/?finale=vivi&revisione&varianti=V5,V6,V13&apertura=stiva&chiusa=stelle&titoli=44`
+(`titoli` mette in fondo alla barra della revisione tanti secondi dei titoli di coda).
+
+**L’apertura con la stiva.** Al posto del nero c’è la stiva della Santa Maria come la mostra già il gioco
+(`viste/stiva.webp`, che il §3 lascia riusare), vista con i suoi occhi e fuori fuoco. Sale dal nero in poco più di
+due secondi, prima della prima frase. Finché William ha il casco è più buia, dietro la visiera; quando lo toglie
+si schiarisce, con un piccolo movimento della testa. Su «Il pavimento si avvicina» il quadro cade per tutta la
+frase: si avvicina, si inclina di undici gradi, scivola e perde altro fuoco. Su «Dormo» si spegne, e resta quasi
+un secondo di nero prima che la plancia salga, com’era. Le tre frasi stanno in basso con la loro ombra, come sulle
+altre immagini, e non più in mezzo al nero. I tempi della scena non cambiano di un centesimo: cambia solo quello
+che si vede, e una prova lo tiene fermo. La sfocatura si fa in codice una volta sola, al caricamento, a due misure
+fra cui il quadro sfuma; niente `ctx.filter`, che nel WebKitGTK di Linux non c’è. L’immagine ha ai due lati le
+pareti scure della stiva, che a quadro intero sembravano due bande nere: è ingrandita di quel tanto che le lascia
+fuori. Se l’immagine non si carica resta il nero di prima. Con il movimento ridotto il quadro sta fermo: si
+schiarisce e si spegne soltanto.
+
+**La chiusa sulle stelle.** Fino all’ultima frase di William è la scena di prima: i reattori scoppiano, la nave
+riparte verso il Sole. Quindici secondi dopo che si è mossa, quando è lontana e la voce ha finito da un pezzo, la
+camera comincia a voltarsi verso destra. Il Sole esce dal bordo sinistro in tre secondi e mezzo, con la sua riga di
+luce. La camera fa centotrenta gradi in trenta secondi, partendo e fermandosi senza strappo, e mentre si muove le
+stelle lasciano una scia corta, quella che lascerebbero su una pellicola. Quando rallenta entra da destra il braccio
+debole della Via Lattea, e lì si ferma. Tre secondi prima che sia ferma il computer di bordo comincia la riga del
+registro, e la penna la scrive sul cielo: gli stessi tratti e la stessa impaginazione della pagina di carta, in
+avorio, un po’ più pieni per chi vede poco, con sotto un’ombra scura che toglie le stelle da dentro le lettere. La
+scritta resta tre secondi e mezzo dopo l’ultima parola, se ne va in due secondi e mezzo, e per due secondi resta
+il cielo da solo. Poi salgono i titoli di coda, sullo stesso cielo, senza passare dal nero. È una ripresa sola,
+dalla partenza ai titoli.
+
+| Da | A | Che cosa si vede (il filmato: le tre varianti, con la voce) |
+|---|---|---|
+| 0:00 | 0:22 | la stiva fuori fuoco: sale dal nero, si schiarisce a 0:08 quando toglie il casco, cade da 0:19 |
+| 0:22 | 0:26 | il nero: dorme |
+| 0:26 | 2:44 | come nel §13: la plancia, l’oblò, il muso, la nave sola, il pugno e il seme, il ripiano, la radio, i comandi |
+| 2:44 | 3:05 | la partenza verso il Sole: l’ultima frase di William, lo scoppio, la nave che se ne va |
+| 3:05 | 3:35 | la camera si volta: il Sole esce a sinistra, le stelle scorrono, entra il braccio della Via Lattea |
+| 3:32 | 3:43 | la riga del registro, scritta sul cielo e detta dal computer di bordo |
+| 3:43 | 3:51 | la scritta resta, se ne va; il cielo da solo |
+| 3:51 | | i titoli di coda, che salgono fra le due bande nere, sulle stesse stelle |
+
+**Perché centotrenta gradi, e trenta secondi.** La prima prova faceva mezzo giro in ventiquattro secondi, e le
+stelle correvano: l’obiettivo di quella ripresa è largo trentasei gradi *in orizzontale* (io l’avevo creduto in
+verticale), e una stella attraversava il quadro in meno di quattro secondi. A centotrenta gradi in trenta secondi
+la camera, a passo pieno, fa cinque gradi e mezzo al secondo: una stella ci mette più di sei secondi ad
+attraversare il quadro. E a mezzo giro esatto il cielo del motore è quasi vuoto; a centotrenta gradi c’è il braccio
+debole della Via Lattea, che dà alla riga e ai titoli qualcosa su cui stare. La regola del Sistema Solare (§12)
+non è toccata: la nave va verso il Sole, è la camera che si volta a guardare da dove veniamo. I numeri sono in
+`VOLTA` (`regia.ts`).
+
+**Il cielo che segue la camera** (la correzione del §14). Il rettangolo più chiaro e la riga orizzontale delle
+prime foto di prova non erano il bagliore del Sole. Il motore dell’intro disegna il cielo una volta sola, su
+un’immagine piana fatta per la direzione in cui la camera guarda all’inizio, e poi la riusa: finché la camera sta
+quasi ferma va benissimo, ma girandola di molto si arrivava al bordo di quell’immagine. Adesso, nelle riprese che
+lo chiedono (`cieloSegue`), il cielo si rifà per la direzione della camera. Mentre la camera si muove si rifà a
+ogni fotogramma, a metà misura e con meno dettaglio nelle nubi, perché l’immagine scorre ed è mossa; quando si
+ferma si rifà una volta a misura piena, e resta. Il cambio fra le due misure sposta l’immagine di meno di mezzo
+livello di grigio in media, sotto la grana della pellicola. L’intro e le altre riprese del finale non sono
+toccate: il loro cielo è quello di prima. Tutto in `scala.ts` (`inforna`, `delFinale`, e le passate della scia
+nelle stelle).
+
+**I titoli di coda sul cielo.** Sono i titoli di sempre (`riconoscimenti/Titoli.tsx`), ospitati dentro la scena:
+senza il loro sfondo, fra le due bande nere, con i colori della Santa Maria (il testo crema, i titoletti arancio)
+e un’ombra che li stacca dalle stelle; il pulsante «salta» sta nella banda nera in basso. Nel gioco vanno con il
+loro orologio e la loro canzone, come sempre, e la scena dice di aver finito solo dopo di loro. Nella revisione li
+porta il cursore del tempo, così si possono filmare. Il salto: Esc, un clic o Spazio portano alla riga del
+registro, e ancora una volta ai titoli; durante i titoli Esc o Invio li chiudono. Con il movimento ridotto la
+camera non si volta: il cielo girato arriva in dissolvenza, in quattro secondi.
+
+**Il suono.** La musica `C1` resta alzata per tutto il tempo in cui la camera si volta e torna sotto prima che il
+computer di bordo parli, come prima; finisce con la scena. La canzone dei titoli parte alla fine della scena e si
+comincia a sentire dopo un secondo e mezzo, piano: fra la musica della scena e la canzone restano circa quattro
+secondi di quasi silenzio, sul cielo da solo. È una pausa che ho lasciato apposta; se all’autore sembra un buco, la
+canzone si può far partire prima. Nessun suono nuovo. Per il filmato `rendi_finale` ha l’opzione
+`--titoli=<secondi>`, che in coda alla scena fa partire la canzone dei titoli come fa il gioco.
+
+**Le misure.** Con la voce provvisoria e le tre varianti del filmato la scena dura 230,9 secondi (3:51), contro i
+209,9 di prima: i ventuno in più sono la camera che si volta. Dal vivo, sulla pagina dello sviluppo a
+1920 × 1080 (`strumenti/finali/costo.mjs`, la RTX 2070): nessun fotogramma saltato nella stiva, in sei istanti
+della camera che si volta, nella scritta e nei titoli. La prima misura ne saltava una decina alla fine del giro,
+quando la camera quasi ferma faceva rifare il cielo a misura piena a ogni fotogramma: è da lì che viene la regola
+qui sopra.
+
+**Le prove.** Quattro nuove in `app/prove/finali.test.ts`: di base la scena è quella di prima, identica; la stiva
+cambia l’immagine e non i tempi; la camera si volta quando la nave è lontana, parte e si ferma senza strappo, non
+torna indietro, e a passo pieno lascia a una stella più di sei secondi per attraversare il quadro; la riga
+comincia poco prima che la camera sia ferma, la scritta se ne va prima dei titoli, e fra la nave, il cielo e la
+riga non si passa mai dal nero. Tutte le prove sono verdi: 189 in node, 148 nel motore audio; la pagina si
+costruisce.
+
+**Non fatto, apposta.** Nella partita la chiusa sulle stelle non c’è ancora: `Relitto.tsx` oggi fa partire i titoli
+quando la scena finisce, e con la chiusa nuova i titoli stanno *dentro* la scena, che finisce dopo di loro e deve
+portare al menu. Sono poche righe, da scrivere con il suo sì insieme al cambio delle opzioni di base. **Non ancora
+provato:** tutto questo dentro l’eseguibile vero, con il suono dalle casse (come il resto della scena: §13), e la
+stiva sfocata nel WebKitGTK di Linux.
+
+**Il filmato.** `consegne/Finale Vivi 2026-12-06/` (fuori da git): la scena nuova intera, con la voce provvisoria,
+e i primi quarantaquattro secondi dei titoli di coda, che alla fine sfumano al nero perché il filmato si ferma lì
+(nel gioco continuano per tutta la canzone). Dura 4 minuti e 35, a 30 fotogrammi al secondo. Tre copie: l’originale
+(1920 × 1080, 489 MB), una leggera (la stessa misura, 116 MB) e una per il telefono (1280 × 720, 29 MB). Nella
+stessa cartella c’è `Guarda il finale.html`: la copia leggera con sette pulsanti grandi che portano ai punti del
+filmato, i quattro nuovi segnati, per chi fa fatica a cercare un istante sulla barra del tempo. **Controllato sul
+filmato:** i fotogrammi negli istanti nuovi; il suono a finestre (la voce del computer di bordo, il silenzio, la
+canzone); e che il cielo non faccia uno scatto dove cambia il modo di disegnarlo: quando la camera parte e quando
+si ferma, la differenza fra due fotogrammi vicini è quella della grana. Si rifà così, in poco più di venti minuti,
+con la pagina dello sviluppo accesa:
+
+    node strumenti/finali/momenti.mjs V5,V6,V13 --apertura stiva --chiusa stelle > momenti.json
+    cargo run --release --example rendi_finale -- momenti.json <cartella> --titoli=44
+    node strumenti/intro/filma.mjs <filmato.mp4> --suono <cartella>/finale.wav --coda 0 --sfuma 5
+
+con `RELITTO_INTRO` all’indirizzo scritto sopra. `filma.mjs` ha due opzioni nuove: `--coda` (per quanti secondi
+resta l’ultimo fotogramma) e `--sfuma` (gli ultimi secondi al nero e al silenzio).

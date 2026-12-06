@@ -32,6 +32,15 @@
 }
 .titoli.chiusura::after { opacity: 1; }
 
+/* sopra il cielo della scena di un finale (la chiusa sulle stelle: finali/Finale.tsx): niente fondo; il nastro sale
+   dentro il quadro della scena, fra le due bande nere, e le parole hanno un'ombra che le stacca dalle stelle.
+   I colori li dà la scena (finali/finale.css) */
+.titoli.sul-cielo { background: none; }
+.titoli.sul-cielo .titoli-finestra { top: 12.8%; bottom: 12.8%; }
+.titoli.sul-cielo .titoli-nastro { gap: 19.5cqh; padding-bottom: 6cqh; text-shadow: 0 0 .55em rgba(2, 4, 9, .95), 0 0 .18em rgba(2, 4, 9, .9); }
+/* il tempo dato da fuori (la scena che si rivede o si filma): compaiono con quel tempo, non con l'orologio */
+.titoli.da-fuori { animation: none; visibility: hidden; }
+
 /* la finestra: il nastro sfuma ai due bordi, come entrasse e uscisse dal buio */
 .titoli-finestra {
   position: absolute;

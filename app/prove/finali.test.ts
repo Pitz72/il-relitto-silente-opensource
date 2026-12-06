@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { battuteDelTesto, battuteDi, DEL_COMPUTER, FRASI, testoDelTurno } from "../src/finali/frasi.ts";
-import { BATTITO, battito, datiPerIlSuono, fermoPer, luceDelTratto, opacitaDetta, regia, trattoA, type Ripresa } from "../src/finali/regia.ts";
+import { BATTITO, battito, datiPerIlSuono, fermoPer, giroA, luceDelTratto, opacitaDetta, regia, SCRITTA, scrittaA, trattoA, VOLTA, type Ripresa } from "../src/finali/regia.ts";
 import { PARTENZA, reattori } from "../src/intro/scala.ts";
 
 // ---- le parole: quelle di finali.fav, lettera per lettera ------------------------------------
@@ -110,6 +110,97 @@ test("i momenti: il pugno si apre su «apro», il seme batte piano, la nave part
   assert.ok(m.braci! > partenza.inizio && Math.abs(m.fiamma! - m.braci! - PARTENZA.braci) < 0.011);
   assert.ok(m.parte! > m.fiamma! && m.parte! < m.fiamma! + 2 && m.sola! > m.parte!, "quando la voce finisce la nave se ne sta già andando");
   assert.ok(m.parte! - partenza.inizio + PARTENZA.dura < partenza.fine - partenza.inizio, "la nave arriva lontano prima che l'inquadratura finisca");
+});
+
+// ---- le due proposte dopo le note dell'autore (43, §14): spente di base ---------------------------
+test("di base la scena si apre nel nero e si chiude sulla carta, com'era", () => {
+  for (const voce of [true, false]) {
+    const base = regia(PARTITA, { voce });
+    assert.deepEqual(regia(PARTITA, { voce, apertura: "nero", chiusa: "carta" }), base);
+    assert.equal(base.apertura, "nero");
+    assert.equal(base.chiusa, "carta");
+    assert.equal(base.momenti.stiva, null);
+    assert.equal(base.momenti.volta, null);
+    assert.equal(base.momenti.sfuma, null);
+    assert.equal(giroA(base.momenti, base.durata), 0);
+    assert.equal(scrittaA(base.momenti, base.durata), 1);
+  }
+});
+
+test("l'apertura con la stiva cambia quello che si vede, non i tempi", () => {
+  for (const voce of [true, false]) {
+    const base = regia(PARTITA, { voce }), r = regia(PARTITA, { voce, apertura: "stiva" });
+    assert.equal(r.durata, base.durata);
+    assert.deepEqual(r.tratti, base.tratti);
+    assert.deepEqual(r.dette, base.dette);
+    assert.deepEqual(datiPerIlSuono(r), datiPerIlSuono(base));
+    const s = r.momenti.stiva!, R1 = r.dette.find((d) => d.id === "R1")!, R4 = r.dette.find((d) => d.id === "R4")!, nero = r.tratti[0];
+    // l'immagine c'è prima che lui parli: i secondi neri erano sembrati un guasto
+    assert.ok(s.sale[0] < 1 && s.sale[1] > s.sale[0] && s.sale[1] <= R1.inizio + 0.5, `l'immagine sale fra ${s.sale}`);
+    // «Il pavimento si avvicina»: il quadro cade per tutta la frase; su «Dormo» si spegne, e resta buio fino al risveglio
+    assert.deepEqual(s.cade, [R4.inizio, R4.parole[R4.parole.length - 1]]);
+    assert.equal(s.buio![0], s.cade![1]);
+    assert.ok(s.buio![1] > s.buio![0] && s.buio![1] < nero.fine - 1, "fra il sonno e il risveglio resta un momento di nero");
+  }
+});
+
+test("la chiusa sulle stelle: la camera si volta piano quando la nave è lontana, e la riga si scrive sul cielo", () => {
+  for (const voce of [true, false]) {
+    const base = regia(PARTITA, { voce }), r = regia(PARTITA, { voce, chiusa: "stelle" });
+    const m = r.momenti, partenza = r.tratti.find((x) => x.ripresa === "partenza")!, registro = r.tratti.find((x) => x.ripresa === "registro")!;
+    const V16 = r.dette.find((d) => d.id === "V16")!;
+    // fino alla partenza è la stessa scena
+    assert.deepEqual(r.tratti.slice(0, -2), base.tratti.slice(0, -2));
+    assert.equal(partenza.inizio, base.tratti.find((x) => x.ripresa === "partenza")!.inizio);
+    // la camera si volta quando la nave è già lontana, in tanti secondi quanti dice la regia
+    const [da, a] = m.volta!;
+    assert.ok(Math.abs(da - (m.parte! + VOLTA.dopo)) < 0.011 && Math.abs(a - da - VOLTA.dura) < 0.011);
+    assert.ok(VOLTA.dopo > 0.8 * PARTENZA.dura, "quando la camera si volta la nave ha fatto quasi tutta la sua strada");
+    assert.ok(da > m.sola! + 5, "la voce ha finito da un pezzo");
+    // parte da ferma, non torna mai indietro, si ferma; e va piano: una stella ci mette più di sei secondi ad
+    // attraversare il quadro (animazioni solenni: niente che corra)
+    assert.equal(giroA(m, da - 1), 0);
+    assert.equal(giroA(m, a + 1), VOLTA.gradi);
+    assert.ok(giroA(m, da + 0.1) < 0.05 && VOLTA.gradi - giroA(m, a - 0.1) < 0.05, "parte e si ferma senza strappo");
+    let veloce = 0;
+    for (let t = da, prima = 0; t <= a + 0.5; t += 0.05) {
+      const ora = giroA(m, t);
+      assert.ok(ora >= prima - 1e-9, `a ${t.toFixed(2)} s la camera torna indietro`);
+      veloce = Math.max(veloce, (ora - prima) / 0.05);
+      prima = ora;
+    }
+    assert.ok(PARTENZA.fov / veloce > 6, `a passo pieno la camera fa ${veloce.toFixed(1)} gradi al secondo`);
+    assert.ok(VOLTA.gradi >= 90 && VOLTA.gradi <= 180, "il Sole resta alle spalle");
+    // niente nero fra la nave che se ne va, il cielo e la riga: è una ripresa sola
+    for (const x of [partenza, registro]) assert.ok(x.entra === 0 && x.esce === 0 && x.nero === 0, `«${x.ripresa}» non passa dal nero`);
+    for (let t = partenza.inizio; t <= r.durata; t += 0.5) assert.equal(luceDelTratto(trattoA(r, t), t), 1);
+    assert.equal(registro.fine, r.durata);
+    // la riga del registro comincia poco prima che la camera sia ferma (la penna scrive mentre il cielo finisce di
+    // scorrere), e la prima riga scritta comincia con la sua prima parola
+    assert.ok(Math.abs(V16.inizio - (a - VOLTA.anticipo)) < 0.011, `la riga comincia a ${V16.inizio}, la camera si ferma a ${a}`);
+    assert.equal(m.righe[0].da, V16.parole[0]);
+    // la scritta resta dopo l'ultima parola, se ne va, e prima dei titoli resta il cielo da solo
+    const [via, andata] = m.sfuma!;
+    assert.ok(Math.abs(via - (V16.fine + SCRITTA.resta)) < 0.011 && via > m.righe[m.righe.length - 1].a);
+    assert.equal(scrittaA(m, via - 0.01), 1);
+    assert.equal(scrittaA(m, andata), 0);
+    assert.ok(andata < r.durata - 1 && scrittaA(m, r.durata) === 0, "i titoli salgono sul cielo vuoto");
+    // il suono: le stesse voci; la musica resta alta per tutto il tempo in cui la camera si volta, e torna sotto
+    // prima che il computer di bordo parli
+    const suono = datiPerIlSuono(r);
+    assert.deepEqual(suono.voci.map((v) => v.sigla), datiPerIlSuono(base).voci.map((v) => v.sigla));
+    assert.ok(suono.sale![0] < da && suono.sale![1] > da + VOLTA.dura * 0.7 && suono.sale![1] < V16.inizio);
+  }
+});
+
+test("le due proposte stanno insieme: la stiva all'inizio, le stelle alla fine", () => {
+  const r = regia(PARTITA, { voce: true, apertura: "stiva", chiusa: "stelle" });
+  assert.ok(r.momenti.stiva && r.momenti.volta && r.momenti.sfuma);
+  assert.deepEqual(r.momenti.stiva, regia(PARTITA, { voce: true, apertura: "stiva" }).momenti.stiva);
+  assert.deepEqual(r.tratti, regia(PARTITA, { voce: true, chiusa: "stelle" }).tratti);
+  // la scena con le voci sta sotto i quattro minuti: la camera che si volta la allunga di una ventina di secondi
+  const base = regia(PARTITA, { voce: true });
+  assert.ok(r.durata > base.durata + 10 && r.durata < base.durata + 30 && r.durata < 240, `${base.durata} → ${r.durata}`);
 });
 
 // ---- il suono --------------------------------------------------------------------------------
