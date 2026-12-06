@@ -660,3 +660,31 @@ con la pagina dello sviluppo accesa:
 
 con `RELITTO_INTRO` all’indirizzo scritto sopra. `filma.mjs` ha due opzioni nuove: `--coda` (per quanti secondi
 resta l’ultimo fotogramma) e `--sfuma` (gli ultimi secondi al nero e al silenzio).
+
+## 16. Le note dell’autore sul filmato nuovo (6 dicembre 2026)
+
+«Molto, molto bene.» Poi quattro note, da fare nella prossima sessione (la quota della settimana è finita: niente è
+stato toccato, solo annotato).
+
+1. **La pagina di carta gli manca.** La sua proposta: si torna alla pagina del registro che si scrive, come prima;
+   poi la carta *diventa* lo spazio profondo con la galassia, quello dove finisce il giro della camera, la scritta
+   diventa bianca, svanisce, e partono i titoli. Vuole vedere **solo quella breve sequenza** prima di decidere.
+   Da capire costruendola: dove sta il giro della camera (prima della pagina, o la pagina sta sopra lo spazio già
+   voltato e si dissolve rivelandolo); l’inchiostro che passa dal blu nero all’avorio mentre la carta sparisce.
+2. **La riga del registro la scrive e la dice William, sempre**, comunque sia fatta la scena: è un omaggio a
+   Star Trek («Diario del capitano…»). La mia correzione del §14 (la riga data al computer di bordo, perché William
+   il suo nome non lo dice) è **sbagliata**: va tolta. Da rifare: la voce della riga è quella di William (oggi la
+   provvisoria; poi Leonardo), `DEL_COMPUTER` in `frasi.ts`, `REGISTRI_FP` in `musica_file.rs`, `PRESE_VERE` in
+   `voce_provvisoria.py`, la prova che li tiene uguali, il copione di Leonardo (le righe del registro dei finali
+   vanno a lui). Da verificare anche nel gioco, fuori dalla scena: chi dice oggi le righe del registro dei finali.
+3. **«Sa dell’olio di sempre» sa ancora di LLM.** Fraintendimento mio: il problema non era «casa» (per William la
+   Santa Maria è casa), ma proprio l’idea dell’aria che «sa di olio». Da riscrivere quella frase del risveglio
+   comune (`finali.fav`, vale per cinque finali) passandola con humanizer e con il catalogo degli antipattern della
+   skill prosa-italiana, e proporgli una frase nuova, con il suo sì prima di toccare il `.fav`.
+4. **Prima del pugno chiuso la Santa Maria sembra andare all’indietro** (l’inquadratura della nave sola, `sola` in
+   `scala.ts`). Il micromovimento gli va bene, ma deve sembrare una deriva lenta, o qualunque altra cosa, mai la nave
+   che arretra.
+
+Le domande del §9 restano aperte per quanto non detto qui: la stiva fuori fuoco (nessuna obiezione: la tengo come
+approvata, da confermare), la frase del seme.
+
