@@ -416,11 +416,16 @@ void main() {
     ruv = 0.84;
     met = 0.0;
   } else if (vTipo == 2) {
-    // Display LCD centrale largo: NON retroilluminato, passivo opaco antiriflesso (sfondo chiaro su grafici scuri!)
+    // Display LCD centrale largo: NON retroilluminato, passivo opaco antiriflesso (sfondo chiaro su grafici scuri!).
+    // Lo schermo è incassato nella cornice: il substrato riflettente argento-avorio raccoglie la luce morbida
+    // delle plafoniere soprastanti con una sottile ombra naturale lungo il bordo dell'incasso
     alb = texture(uLcdCentro, vUV0).rgb;
-    ruv = 0.60;
+    ruv = 0.58;
     met = 0.04;
-    emi = alb * 0.022;
+    float bordo = smoothstep(0.0, 0.045, vUV0.x) * smoothstep(0.0, 0.045, 1.0 - vUV0.x)
+                * smoothstep(0.0, 0.075, vUV0.y) * smoothstep(0.0, 0.075, 1.0 - vUV0.y);
+    float ombraIncasso = mix(0.72, 1.0, bordo);
+    emi = alb * vec3(0.74, 0.77, 0.74) * ombraIncasso;
   } else if (vTipo == 3) {
     // Mini-display sinistro sotto la lastrina lucida (delicata retroilluminazione fredda, mai bruciato!)
     alb = texture(uLcdSinistra, vUV0).rgb;
@@ -482,7 +487,8 @@ void main() {
   c += lucePunto(vPos, N, V, alb * 0.35, met, max(ruv, 0.16), uSpiaAra, vec3(1.0, 0.28, 0.02) * 0.85 * tremaAra, 0.18) * occSpec;
 
   // Luce verde viva del radar a fosforo (illumina la console, i tasti e il bordo basso dell'oblò!)
-  c += lucePunto(vPos, N, V, alb, met, ruv, uPosRadar + vec3(0.0, 0.02, 0.12), vec3(0.16, 0.92, 0.36) * (0.22 * uRadarVivo), 0.22);
+  float kRadar = (vTipo == 2) ? 0.42 : 1.0;
+  c += lucePunto(vPos, N, V, alb, met, ruv, uPosRadar + vec3(0.0, 0.02, 0.12), vec3(0.16, 0.92, 0.36) * (0.22 * uRadarVivo * kRadar), 0.22);
 
   // Luce rossa pulsante della spia di prossimità sulla console
   if (uRosso > 0.01) {
