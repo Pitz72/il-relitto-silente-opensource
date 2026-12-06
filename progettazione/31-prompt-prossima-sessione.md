@@ -2,7 +2,7 @@
 
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
-Aggiornato il 6 dicembre 2026, pomeriggio (nota di lavorazione di Antigravity sul ramo separato `plancia-3d`): **la plancia 3D dal vivo con il poster è integrata nell’intro e nell’ovale in alto a destra** (documento 09, §21), in attesa della prova e del sì dell’autore. Il ramo `main` (`f4a748f`), `versione.json` (`0.2.5-beta.17`), i `.fav` e tutti i file dei finali (`app/src/finali/`, `plancia-hd.webp`, `plancia-sfocata.webp`) sono **intatti**, e non è stato fatto nessun push. Se l’autore approva il ramo `plancia-3d` si può unire in `main` (ed eventualmente valutare se estendere la plancia 3D anche ai finali in un secondo passo); se invece vuole tornare indietro basta restare su `main`. Le quattro note di Fable sul finale «Vivi» qui sotto restano invariate come priorità del ramo principale.
+Aggiornato il 6 dicembre 2026, pomeriggio (nota di lavorazione di Antigravity sul ramo separato `plancia-3d`): **la plancia 3D dal vivo con il poster è integrata nell’intro e nell’ovale in alto a destra**, rifinita su bordo oblò e display centrale già approvati dall’autore, e **le cinque riprese esterne della nave sono state rifinite nella regia e nella composizione** (documento 09, §21 e §21.5), in attesa dell’approvazione finale dell’autore. Il ramo `main` (`f4a748f`), `versione.json` (`0.2.5-beta.17`), i `.fav` e tutti i file dei finali (`app/src/finali/`, `plancia-hd.webp`, `plancia-sfocata.webp`) sono **intatti**, e non è stato fatto nessun push. Se l’autore approva il ramo `plancia-3d` si può unire in `main` (ed eventualmente valutare se estendere la plancia 3D anche ai finali in un secondo passo); se invece vuole tornare indietro basta restare su `main`. Le quattro note di Fable sul finale «Vivi» qui sotto restano invariate come priorità del ramo principale.
 Prima, il 6 dicembre 2026, mattina: **le sue note sul filmato nuovo di «Vivi»** (documento 43, §16), solo annotate perché la quota della settimana è finita. Alla prossima, in quest’ordine: (1) la breve sequenza della pagina di carta che diventa lo spazio, da fargli vedere da sola; (2) la riga del registro torna a William (omaggio a Star Trek: la mia correzione del §14 era sbagliata); (3) una frase nuova al posto di «sa dell’olio di sempre», passata con humanizer e gli antipattern, da proporgli; (4) la nave sola prima del pugno non deve sembrare andare all’indietro.
 Prima, il 6 dicembre 2026: **la nuova versione di «Vivi» costruita e filmata** (documento 43, §15), perché l’autore vuole vederla prima di rispondere: la stiva fuori fuoco al posto del nero dell’apertura, e la chiusa sulle stelle con la riga del registro scritta sul cielo e i titoli di coda sulle stesse stelle. Tutte e due dietro un’opzione, spente di base. Alla prossima: le sue tre risposte (in «Dove siamo», la prima voce); con i suoi sì le opzioni diventano la regola e la chiusa entra nella partita; poi gli altri cinque finali, uno alla volta.
 Prima, il 5 dicembre 2026, a notte fonda: **le sue quattro note sul filmato di «Vivi»** (documento 43, §14). Le due sul testo sono fatte; le due sull’immagine (il nero dell’apertura, la chiusa sulle stelle) aspettano il suo sì, con un bozzetto consegnato. Alla prossima: le sue risposte (documento 43, §9), poi il filmato rifatto; poi gli altri cinque finali, uno alla volta.
@@ -105,19 +105,22 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 
 ## Dove siamo (6 dicembre 2026)
 
-- **La plancia 3D dal vivo nell’intro, sul ramo di prova `plancia-3d`** (6 dicembre, pomeriggio — nota di lavorazione
+- **La plancia 3D dal vivo e la regia esterna dell’intro, sul ramo di prova `plancia-3d`** (6 dicembre, pomeriggio — nota di lavorazione
   per la ripresa con Claude Fable 5.2). Su richiesta dell’autore il modello 3D fotorealistico della plancia con il
   poster («SILENCE DOES NOT EXIST…») e i due display centrali rifiniti è stato esportato da Blender/Cycles
   (`strumenti/intro/esporta_plancia.py` -> `app/public/intro/plancia/` + `app/public/intro/plancia.webp` coordinata
   per l’ovale in alto a destra) e integrato dal vivo dentro WebGL2 (`app/src/intro/plancia3d.ts`, agganciato a
   `scala.ts`, `plancia.ts` e `Intro.tsx`) con parallasse 3D, luci dinamiche PBR e profondità di campo ottica guidata
-  dallo Z-buffer in C, D e H. Tutto documentato nel **documento 09, §21**; stile di codice, licenze
-  (`grafica/LICENZE.md` + `riconoscimenti.py`) e `CHANGELOG.md` allineati alle regole del progetto senza toccare
-  `versione.json`, `main`, i `.fav` né i finali (`app/src/finali/` e `plancia-hd.webp` / `plancia-sfocata.webp`
-  restano invariati per la mensola del seme). La plancia 2D originale resta intatta come ripiego e di confronto
-  tramite la casella «plancia 3D» nella barra di `?intro&revisione` (o `?plancia=2d` nello sviluppo). **Aspetta la
-  prova dell’autore sul ramo `plancia-3d`**: col suo sì si fonde su `main` (e si fa push); altrimenti si può
-  ritoccare o scartare il ramo senza alcuna traccia su `main`.
+  dallo Z-buffer in C, D e H (poi rifiniti e approvati dall’autore anche il bordo dell’oblò e la leggibilità del
+  display passivo centrale). Sempre su sua richiesta sono state poi rifinite la regia e la composizione delle cinque
+  scene esterne della nave (`margine`, `passaggio`, `scala`, `sensori`, `cerca` in `scala.ts` e `Intro.tsx`) con
+  movimenti orbitali lenti e leggero rollio d’orizzonte senza toccare tempi (`4:48,39`), audio né la plancia 3D. Tutto
+  documentato nel **documento 09, §21 e §21.5**; stile di codice, licenze (`grafica/LICENZE.md` + `riconoscimenti.py`)
+  e `CHANGELOG.md` allineati alle regole del progetto senza toccare `versione.json`, `main`, i `.fav` né i finali
+  (`app/src/finali/` e `plancia-hd.webp` / `plancia-sfocata.webp` restano invariati per la mensola del seme). La
+  plancia 2D originale resta intatta come ripiego e di confronto tramite la casella «plancia 3D» nella barra di
+  `?intro&revisione` (o `?plancia=2d` nello sviluppo). **Aspetta la prova dell’autore sul ramo `plancia-3d`**: col suo
+  sì si fonde su `main` (e si fa push); altrimenti si può ritoccare o scartare il ramo senza alcuna traccia su `main`.
 
 - **La nuova versione di «Vivi», costruita e filmata** (6 dicembre). Alla domanda sulle due immagini l’autore ha
   risposto «voglio vedere la nuova versione prima di dire la mia», e poi «completa il filmato per favore». Le due

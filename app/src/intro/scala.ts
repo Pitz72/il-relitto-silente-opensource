@@ -73,6 +73,8 @@ interface Inquadratura {
   /** di quanti gradi la camera gira intorno alla verticale mentre l'otturatore è aperto: le stelle lasciano una
    *  scia corta, come in una ripresa vera (senza, in una panoramica saltano da un fotogramma all'altro) */
   scia?: number;
+  /** lieve inclinazione dell'orizzonte intorno all'asse di sguardo (radianti): gravità zero e arco orbitale */
+  roll?: number;
 }
 
 // ---- vettori -----------------------------------------------------------------
@@ -86,6 +88,16 @@ const per = (a: V3, k: number): V3 => [a[0] * k, a[1] * k, a[2] * k];
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const verso = (da: V3, a: V3): V3 => norm([a[0] - da[0], a[1] - da[1], a[2] - da[2]]);
+const morbido = (x: number) => x * x * (3 - 2 * x);
+const lerp3 = (a: V3, b: V3, t: number): V3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+/** Base ortonormale della camera con eventuale lieve inclinazione dell'orizzonte (`roll`, radianti). */
+function assiCamera(avanti: V3, roll = 0): { destra: V3; su: V3; avanti: V3 } {
+  const d0 = norm(croce(avanti, [0, 1, 0]));
+  const s0 = croce(d0, avanti);
+  if (!roll) return { destra: d0, su: s0, avanti };
+  const c = Math.cos(roll), s = Math.sin(roll);
+  return { destra: somma(per(d0, c), per(s0, s)), su: somma(per(d0, -s), per(s0, c)), avanti };
+}
 const azimut = (gradi: number, elev = 0): V3 => {
   const a = (gradi * Math.PI) / 180;
   const e = (elev * Math.PI) / 180;
@@ -174,46 +186,53 @@ function oblo(t: number, faro: number, faroGradi: number): Inquadratura {
   };
 }
 
-/** La scala (E): 0–3 s segue la nave a 85 m; 3–23 s arretra fino a 18 km, a
- *  velocità costante in scala logaritmica, con un avvio e un arresto morbidi;
- *  l'obiettivo passa da 44° a 40°. Da vicino la camera mira alla poppa, e non al
- *  mezzo della nave (che è lunga ottanta metri: di tre quarti non starebbe nel
- *  quadro); arretrando la mira torna al mezzo, senza che si veda. */
+/** La scala (E): arretramento continuo da 66 m (sotto la poppa, mentre i reattori si spengono) fino a 18 km,
+ *  con un dolce arco orbitale iniziale e un lievissimo raddrizzamento dell'orizzonte che si chiudono a 23 s
+ *  esattamente sulla posizione, direzione e focale canoniche (così la spia di F, il titolo G e il raccordo di H
+ *  restano invariati al millimetro). */
 function camera(t: number): Inquadratura {
-  const u = clamp01((t - 3) / 20);
-  const e = 0.5 - 0.5 * Math.cos(Math.PI * Math.pow(u, 0.8));
-  const D0 = 85;
+  const u0 = morbido(clamp01(t / 3.2));
+  const u = clamp01((t - 2.6) / 20.4);
+  const e = 0.5 - 0.5 * Math.cos(Math.PI * Math.pow(u, 0.82));
+  const D0 = lerp(68, 86, u0);
   const D = Math.exp(lerp(Math.log(D0), Math.log(18000), e));
-  const fov = (lerp(44, 40, e) * Math.PI) / 180;
+  const fov = rad(lerp(45.5, 40, e));
   const nave: V3 = [NAVE.velocita * t, 0, 0];
-  const mira: V3 = [nave[0] - (26 * D0) / D, 0, 0];
-  return { pos: somma(mira, per(DIREZIONE, -D)), nave, fov, avanti: DIREZIONE, sprite: "poppa", faro: true, fuso: true };
+  // Da vicino la camera parte appena sotto e a dritta della poppa, e converge morbida sull'asse canonico prima dei 18 km
+  const arco = Math.pow(1 - e, 2.2);
+  const mira: V3 = [nave[0] - (24 * 85) / Math.max(D, 68), -1.8 * arco, 0];
+  const basePos = somma(mira, per(DIREZIONE, -D));
+  const pos: V3 = [basePos[0] - 4 * arco, basePos[1] - 11.5 * arco, basePos[2] + 14 * arco];
+  const avanti = arco > 1e-4 ? norm(lerp3(DIREZIONE, verso(pos, mira), Math.min(1, arco * 1.1))) : DIREZIONE;
+  const roll = rad(-3.6) * arco;
+  return { pos, nave, fov, avanti, roll, sprite: "poppa", faro: true, fuso: true };
 }
 
-/** Il passaggio (B, sul messaggio di Yusuf; l'autore, 16 novembre 2026: «Potremmo inventare una nuova
- *  inquadratura dove vediamo la nave da un'altra angolazione che passa accanto alla telecamera? ovviamente la nave
- *  in questa fase ha i reattori accesi e lo sfondo di stelle deve essere diverso»). La camera è ferma, a babordo
- *  della rotta e qualche metro sopra; la nave arriva da dietro, le scivola accanto ed entra dal bordo destro, poi si
- *  allontana mostrando la poppa con i quattro scarichi accesi. Va alla velocità del margine. Il cielo è quello del
- *  margine visto da un'altra parte: le stesse stelle, un'altra regione del cielo. */
+/** Il passaggio (B, sul messaggio di Yusuf; documento 09, §20 e §21): la camera scivola lentamente dall'alto verso
+ *  il basso mentre una panoramica dolcissima accompagna la Santa Maria da quando il fianco sinistro sfiora l'obiettivo
+ *  fino a lasciarla allontanare sul terzo destro con i quattro reattori accesi. */
 export const PASSAGGIO = {
-  // la nave entra un secondo prima di come entrava nella beta 14 (lì c'erano quattro secondi di cielo vuoto)
   parte: -17,
   velocita: 7,
   camera: [0, 4.5, -26] as V3,
   guarda: norm([1, -0.035, 0.13]),
   fov: 50,
-  // il cielo: quello del margine, guardato dove passa il braccio lontano della Via Lattea (senza il nucleo): la
-  // direzione vera del quadro dava una regione quasi vuota. In coordinate della galassia del margine (gradi)
   cielo: { latitudine: 9, longitudine: 158 },
 };
 function passaggio(t: number): Inquadratura {
   const P = PASSAGGIO;
+  const k = morbido(clamp01(t / 38.4));
+  const pos: V3 = lerp3([2.2, 7.6, -25.2], [-9.2, 0.8, -22.2], k);
+  // Panoramica lentissima (~6°): aggancia il fianco in ingresso e lascia la poppa sul terzo destro in uscita
+  const avanti = norm(lerp3([0.982, -0.062, 0.178], [0.994, 0.012, 0.056], k));
+  const fov = rad(lerp(54, 43, k));
+  const roll = rad(lerp(4.2, 1.4, k));
   return {
-    pos: P.camera,
+    pos,
     nave: [P.parte + P.velocita * t, 0, 0],
-    fov: rad(P.fov),
-    avanti: P.guarda,
+    fov,
+    avanti,
+    roll,
     sprite: "passaggio",
     faro: false,
     fuso: false,
@@ -230,35 +249,51 @@ export function partiDi(t: number): Parti {
   return { giro: rad(9) * Math.sin((2 * Math.PI * t) / 11), alzo: rad(0.5) + rad(1.1) * Math.sin((2 * Math.PI * t) / 7.3), radar: rad(24) + (2 * Math.PI * t) / 6.5 };
 }
 
-/** I dettagli di F (l'autore, 16 novembre 2026: «una animazione di dettaglio, tipo inquadratura che mostra sensori e
- *  faro che si muovono alla ricerca»). La nave è quella della scala, nel suo tempo: avanza per inerzia, a reattori
- *  spenti, verso il relitto. La camera le sta addosso, bassa sul dorso, a dritta (il lato che il sole prende), e
- *  guarda avanti e in su: davanti c'è il fuso nero, alto fino a 22° sopra l'orizzonte, e sopra il suo bordo le
- *  stelle. L'obiettivo è largo, perché stiano nel quadro gli strumenti vicini e il bordo lontano. I sensori: il radar
- *  che gira, il faro più avanti. Il faro: la lampada che cerca, e il fascio che entra nel buio. */
-// Dopo la beta 14: i sensori si guardano da più avanti (nella beta 14 un dente del collare di presa, vicinissimo e in
-// ombra, faceva una scatola scura in basso a sinistra); il faro si guarda da davanti e di lato, con la lente accesa, il
-// radar che gira dietro e il fascio che esce dal quadro verso il buio (era di spalle, quasi tutto nero). In tutti e due
-// la camera fa un carrello lentissimo (metri al secondo, dal secondo `da` della scala): gli strumenti vicini scorrono
-// appena contro quello che sta lontano.
-const SENSORI = { da: [24.2, 6.8, 4.6] as V3, verso: [34, 7.75, -2.5] as V3, fov: 70, t0: 24, carrello: [0.08, 0, -0.03] as V3 };
-// il faro: da dritta, poco davanti alla lente (a sessanta gradi dal suo asse: più di fronte, il fascio visto quasi
-// d'infilata diventa una foschia; così è una colonna di luce che attraversa mezzo quadro ed esce a destra)
-const CERCA = { da: [35.0, 7.3, 6.2] as V3, verso: [31.2, 5.9, -0.6] as V3, fov: 55, t0: 38, carrello: [-0.05, 0.01, -0.06] as V3 };
+/** I dettagli di F (sensori e faro): composizione asimmetrica sui terzi, camera bassa sul dorso e lento arco
+ *  orbitale con lo sguardo vivo che fa scorrere i riflessi del sole e la parallasse contro il relitto e le stelle. */
+const SENSORI = {
+  da0: [23.8, 6.75, 4.8] as V3,
+  da1: [24.6, 6.45, 5.45] as V3,
+  mira0: [32.8, 7.15, -1.7] as V3,
+  mira1: [33.1, 7.25, -2.5] as V3,
+  fov0: 62,
+  fov1: 57,
+  roll0: -3.6,
+  roll1: -1.8,
+  t0: 24.1,
+  dura: 14.23,
+};
+// il faro: camera bassa di tre quarti; l'intero fanale acceso resta ancorato sul terzo sinistro per tutta la
+// ripresa mentre la colonna di luce piena di pulviscolo taglia tutto il lato destro verso il buio
+const CERCA = {
+  da0: [34.4, 6.35, 6.5] as V3,
+  da1: [35.3, 7.45, 7.75] as V3,
+  mira0: [33.4, 5.95, -0.7] as V3,
+  mira1: [33.8, 6.15, -1.35] as V3,
+  fov0: 54,
+  fov1: 49,
+  roll0: 3.2,
+  roll1: 1.2,
+  t0: 38.33,
+  dura: 17.4,
+};
 function dettaglio(q: "sensori" | "cerca", t: number): Inquadratura {
   const D = q === "sensori" ? SENSORI : CERCA;
   const nave: V3 = [NAVE.velocita * t, 0, 0];
-  const da = somma(D.da, per(D.carrello, t - D.t0));
+  const k = morbido(clamp01((t - D.t0) / D.dura));
+  const da = lerp3(D.da0, D.da1, k);
+  const mira = lerp3(D.mira0, D.mira1, k);
   return {
     pos: somma(nave, da),
     nave,
-    fov: rad(D.fov),
-    avanti: verso(D.da, D.verso),
+    fov: rad(lerp(D.fov0, D.fov1, k)),
+    avanti: verso(da, mira),
+    roll: rad(lerp(D.roll0, D.roll1, k)),
     sprite: "poppa",
     faro: true,
     fuso: true,
     polvere: true,
-    luceFaro: q === "cerca" ? 0.07 : 0.026,
+    luceFaro: q === "cerca" ? 0.095 : 0.032,
     parti: partiDi(t),
     ombraStretta: q === "sensori" ? { centro: [29, 6.8, 0], raggio: 13 } : { centro: [27, 7, 0], raggio: 14 },
   };
@@ -408,12 +443,24 @@ export function inquadratura(q: Quadro, t: number, faro = 0, faroGradi = 0, temp
   if (q === "passaggio") return passaggio(t);
   if (q === "sensori" || q === "cerca") return dettaglio(q, t);
   if (q === "margine") {
-    // la nave avanza; la camera, davanti e a babordo, è ferma. Con la nave vera, lunga ottanta metri, sta a
-    // due terzi della distanza di prima sulla stessa retta: la nave tiene nel quadro il posto che aveva lo still
-    // Dopo la beta 14 la camera sta a metà strada sulla stessa geometria (tutto scalato di un mezzo intorno alla rotta):
-    // guarda dalla stessa parte, e il cielo è quello di prima, ma la nave è grande il doppio nel quadro
+    // Il margine (diario di William): deriva orbitale dall'alto in leggero avvicinamento, lieve inclinazione a
+    // gravità zero e lento respiro focale che accompagnano la Santa Maria sulla diagonale della Via Lattea
+    // (calibra di Intro.tsx fa viaggiare t intorno a [-15, +6]: tutto il carrello si svolge lungo i 43 s)
     const nave: V3 = [NAVE.velocita * 3 * (t - 4), 0, 0];
-    return { pos: per(MARGINE.da, MARGINE.vicino), nave, fov: (34 * Math.PI) / 180, avanti: MARGINE.avanti, sprite: "prua", faro: false, fuso: false, polvere: false };
+    const k = morbido(clamp01((t + 15) / 21));
+    const pos = lerp3([212, 34, -224], [186, 13, -198], k);
+    const mira = lerp3([-34, 21, 0], [-14, 15, 0], k);
+    return {
+      pos,
+      nave,
+      fov: rad(lerp(36, 31, k)),
+      avanti: verso(pos, mira),
+      roll: rad(lerp(-3.8, -1.2, k)),
+      sprite: "prua",
+      faro: false,
+      fuso: false,
+      polvere: false,
+    };
   }
   if (q === "oblo" || q === "faro") {
     const faro = q === "faro";
@@ -423,9 +470,13 @@ export function inquadratura(q: Quadro, t: number, faro = 0, faroGradi = 0, temp
   return camera(t);
 }
 
-/** La direzione di riferimento del cielo: dove guarda il quadro (per la scala, alla fine), o dove guarda il suo cielo. */
+/** La direzione di riferimento del cielo: centrata sul mezzo del movimento di ogni quadro così le piccole
+ *  panoramiche e i rollii restano dentro il forno cotto una volta sola, a zero costo GPU. */
 const direzioneCielo = (q: Quadro): V3 => {
   if (q === "scala") return DIREZIONE;
+  if (q === "margine") return MARGINE.avanti;
+  if (q === "sensori") return inquadratura(q, SENSORI.t0 + SENSORI.dura * 0.5).avanti;
+  if (q === "cerca") return inquadratura(q, CERCA.t0 + CERCA.dura * 0.5).avanti;
   const cam = inquadratura(q, 0);
   return cam.cieloVerso ?? cam.avanti;
 };
@@ -1317,7 +1368,7 @@ export class Scala {
   /** Dove cade un punto del mondo sullo schermo (0–1, dall'alto a sinistra), e se sta davanti. */
   proiettaPunto(q: Quadro, t: number, P: V3, opz: OpzioniQuadro = {}, aspetto = 16 / 9): { x: number; y: number; davanti: boolean } {
     const cam = this.camera(q, t, opz);
-    const avanti = cam.avanti, destra = norm(croce(avanti, [0, 1, 0])), su = croce(destra, avanti);
+    const { destra, su, avanti } = assiCamera(cam.avanti, cam.roll);
     const d: V3 = [P[0] - cam.pos[0], P[1] - cam.pos[1], P[2] - cam.pos[2]];
     const z = d[0] * avanti[0] + d[1] * avanti[1] + d[2] * avanti[2];
     const tanX = Math.tan(cam.fov / 2), tanY = tanX / aspetto;
@@ -1329,7 +1380,7 @@ export class Scala {
   /** Il punto del fuso che cade nel punto (x, y) dello schermo (0–1), o null se lì non c'è il fuso. */
   puntoSulFuso(q: Quadro, t: number, x: number, y: number, opz: OpzioniQuadro = {}, aspetto = 16 / 9): V3 | null {
     const cam = this.camera(q, t, opz);
-    const avanti = cam.avanti, destra = norm(croce(avanti, [0, 1, 0])), su = croce(destra, avanti);
+    const { destra, su, avanti } = assiCamera(cam.avanti, cam.roll);
     const tanX = Math.tan(cam.fov / 2), tanY = tanX / aspetto;
     const dir = norm(somma(avanti, somma(per(destra, (x * 2 - 1) * tanX), per(su, (1 - y * 2) * tanY))));
     return puntoDelFuso(cam.pos, dir);
@@ -1438,7 +1489,7 @@ export class Scala {
   /** Dove cade la nave sullo schermo (0–1, dall'alto a sinistra), e quanto è larga. */
   proietta(q: Quadro, t: number, aspetto = 16 / 9): { x: number; y: number; larghezza: number; davanti: boolean } {
     const cam = inquadratura(q, t);
-    const avanti = cam.avanti, destra = norm(croce(avanti, [0, 1, 0])), su = croce(destra, avanti);
+    const { destra, su, avanti } = assiCamera(cam.avanti, cam.roll);
     const d: V3 = [cam.nave[0] - cam.pos[0], cam.nave[1] - cam.pos[1], cam.nave[2] - cam.pos[2]];
     const z = d[0] * avanti[0] + d[1] * avanti[1] + d[2] * avanti[2];
     const tanX = Math.tan(cam.fov / 2), tanY = tanX / aspetto;
@@ -1581,7 +1632,10 @@ export class Scala {
     const lato = Math.min(1536, Math.round(h * 1.5));
     const k = Math.min(1, 1920 / w) * (mosso ? 0.5 : 1);
     const W = quadrata ? lato : Math.round(w * k), H = quadrata ? lato : Math.round(h * k);
-    const tanX = Math.tan(inquadratura(q, 0).fov / 2) * 1.01, tanY = quadrata ? tanX : (tanX * H) / W;
+    // I quadri dell'intro con panoramica e rollio lieve cuociono il cielo con margine largo (1,34×), così stelle
+    // e Via Lattea ruotano solidali con la camera senza mai rifare il forno né toccarne i bordi
+    const margineForno = q === "margine" || q === "passaggio" || q === "scala" || q === "sensori" || q === "cerca" ? 1.34 : 1.01;
+    const tanX = Math.tan(inquadratura(q, 0).fov / 2) * margineForno, tanY = quadrata ? tanX : (tanX * H) / W;
     // la stessa tessitura, se la misura è quella: rifarla a ogni fotogramma non deve chiedere memoria nuova
     let b: Bersaglio;
     if (prima && prima.w === W && prima.h === H) b = { tex: prima.tex, fb: prima.fb, w: W, h: H };
@@ -1828,7 +1882,7 @@ export class Scala {
     const FARO = this.faro(q, cam.faroGradi ?? 0, cam);
     const cielo = this.cielo(q);
     const aspetto = B.w / B.h;
-    const avanti = cam.avanti, destra = norm(croce(avanti, [0, 1, 0])), su = croce(destra, avanti);
+    const { destra, su, avanti } = assiCamera(cam.avanti, cam.roll);
     // la camera che si volta: il fondo la segue; finché gira (anche pianissimo) è quello piccolo, rifatto ogni volta
     const forno = this.inforna(q, cielo, B.w, B.h, ridotta, cam.cieloSegue ? { destra, su, avanti } : cielo.rif, !!cam.cieloSegue && (cam.scia ?? 0) !== 0);
     const ot: Ottica = opz.ottica ?? { sca: [1, 1], off: [0, 0] };
@@ -1860,13 +1914,25 @@ export class Scala {
     };
 
     // il cielo e le stelle si guardano con gli assi del cielo del quadro, se ne ha di suoi (il passaggio: un'altra
-    // regione dello stesso cielo; le stelle stanno all'infinito, e la nave non se ne accorge)
+    // regione dello stesso cielo), applicando la stessa piccola panoramica e inclinazione della camera così le stelle
+    // scorrono solidali con lo scafo!
+    let cieloAssi = cielo.rif;
+    if (cam.cieloVerso) {
+      const ref0 = assiCamera(PASSAGGIO.guarda);
+      const ruota = (v: V3): V3 => {
+        const lx = v[0] * ref0.destra[0] + v[1] * ref0.destra[1] + v[2] * ref0.destra[2];
+        const ly = v[0] * ref0.su[0] + v[1] * ref0.su[1] + v[2] * ref0.su[2];
+        const lz = v[0] * ref0.avanti[0] + v[1] * ref0.avanti[1] + v[2] * ref0.avanti[2];
+        return norm(somma(somma(per(cielo.rif.destra, lx), per(cielo.rif.su, ly)), per(cielo.rif.avanti, lz)));
+      };
+      cieloAssi = { destra: ruota(destra), su: ruota(su), avanti: ruota(avanti) };
+    }
     const vistaCielo = (prog: Programma) => {
       vista(prog);
       if (!cam.cieloVerso) return;
-      gl.uniform3fv(prog.u.uDestra, cielo.rif.destra);
-      gl.uniform3fv(prog.u.uSu, cielo.rif.su);
-      gl.uniform3fv(prog.u.uAvanti, cielo.rif.avanti);
+      gl.uniform3fv(prog.u.uDestra, cieloAssi.destra);
+      gl.uniform3fv(prog.u.uSu, cieloAssi.su);
+      gl.uniform3fv(prog.u.uAvanti, cieloAssi.avanti);
     };
 
     // 1. il cielo

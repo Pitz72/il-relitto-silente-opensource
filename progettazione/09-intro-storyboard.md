@@ -1100,3 +1100,33 @@ di revisione) e **16,4 ms** in H (60 fotogrammi al secondo). Prove: 190 su 190 i
 con una prova nuova su `cameraPlancia3D`), build `tsc --noEmit && vite build` verde, `versione.mjs verifica` e
 `riconoscimenti.py --verifica` verdi. **Stato**: committato in locale sul solo ramo `plancia-3d`, non pushato, in
 attesa che l’autore guardi il risultato e decida se unirlo a `main` o chiedere ritocchi.
+
+**21.5 Regia e composizione delle cinque scene esterne (6 dicembre 2026).**
+Dopo l’approvazione del bordo dell’oblò (commit `d0eed8a`) e della leggibilità del display LCD passivo centrale
+(`ece0b1b`), l’autore ha chiesto di dare un pizzico di dinamismo e maggiore cura compositiva alle sole cinque riprese
+esterne della nave nell’intro, conservando intatti i tempi di 4:48,39, il ritmo alla *2001: Odissea nello spazio*, il
+suono, la plancia 3D e i finali (`app/src/intro/scala.ts`, `app/src/intro/Intro.tsx`):
+
+- **Motore di camera e cielo a costo zero**: aggiunto `roll` opzionale in `Inquadratura` e l’helper condiviso
+  `assiCamera` usato sia dal disegno sia dalle proiezioni (`proietta`, `proiettaPunto`, `puntoSulFuso`). Il margine di
+  cottura del cielo sale a `1,34` sulle cinque scene esterne (con direzione centrata a metà percorso in `sensori` e
+  `cerca`), e `vistaCielo` ruota il cielo anche quando è attivo `cieloVerso`, così le lenti panoramiche e i leggeri
+  rollii muovono stelle e Via Lattea senza ricuocere nulla.
+- **Il margine (B, William)**: lenta deriva orbitale in discesa con leggero inseguimento di mira, zoom morbido da 36°
+  a 31° e rollio in assenza di peso da −3,8° a −1,2°. In `Intro.tsx` la bisezione `cerca()` verifica `p.davanti` così
+  la calibrazione non si inverte mai se un punto supera il piano della camera.
+- **Il passaggio (B, Yusuf)**: scivolamento verticale-laterale con panoramica di circa sei gradi che accompagna lo
+  scafo ravvicinato e posa la poppa sul terzo destro, lasciando pulito il quadrante alto a sinistra per il credito, con
+  campo da 54° a 43° e rollio da +4,2° a +1,4°.
+- **La scala (E, arretramento)**: tolta la pausa statica iniziale di tre secondi; la ripresa attacca più vicina e
+  appena sotto la poppa (68 m) in moto continuo mentre i quattro reattori azzurri si spengono, disegna una curva
+  morbida raddrizzando l’orizzonte da −3,6° a 0° e converge esattamente al fotogramma canonico a 18 km a `t = 23 s`,
+  lasciando invariati `puntiDelFuso`, la spia verde di F, `allarga`, il titolo G e il raccordo su H.
+- **I sensori (F1)**: arco orbitale basso rasente allo scafo (campo da 62° a 57°, rollio da −3,6° a −1,8°) che tiene
+  l’antenna radar integra sul terzo sinistro sopra il credito per tutti i 14 secondi, il fanale al centro-destra, il
+  fascio con pulviscolo verso destra e le stelle sopra l’arco nero del relitto.
+- **Il faro (F2)**: lenta salita orbitale di tre quarti (campo da 54° a 49°, rollio da +3,2° a +1,2°) che tiene la
+  lente accesa integra sul terzo sinistro mentre il fascio volumetrico attraversa i due terzi destri contro le stelle.
+- **Verifica visiva e prove**: ispezionati dodici fotogrammi dal vivo a 1920 × 1080 in Edge WebGL2 (inizio e fine di
+  ciascuna delle cinque scene esterne più il titolo G): zero tagli di sagoma, zero ostruzioni sui titoli, raccordo
+  esatto su G; 190 prove su 190 verdi e build pulita.

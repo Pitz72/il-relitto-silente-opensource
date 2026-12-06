@@ -323,7 +323,8 @@ export default function Intro({
           let lo = -60, hi = 60;
           for (let i = 0; i < 60; i++) {
             const mid = (lo + hi) / 2;
-            if (m.proietta("margine", mid).x > x) lo = mid;
+            const p = m.proietta("margine", mid);
+            if (p.davanti && p.x > x) lo = mid;
             else hi = mid;
           }
           return (lo + hi) / 2;
