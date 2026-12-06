@@ -1040,14 +1040,16 @@ movimento (il carrello, il pulviscolo, il fanale che gira) l’ho visto solo a f
 
 ---
 
-## 21. La plancia 3D dal vivo con il poster (6 dicembre 2026, ramo `plancia-3d`)
+## 21. La plancia 3D dal vivo con il poster e la regia esterna (6 dicembre 2026 — integrata in `main`)
 
 Su richiesta dell’autore (6 dicembre 2026, dopo aver costruito e approvato la plancia 3D fotorealistica con il
 poster «SILENCE DOES NOT EXIST. ANYONE WHO SAYS THEY LOVE SPACE FOR THE SILENCE IS A TOURIST OR A LIAR.» sulla
 paratia sinistra e i due display centrali rifiniti), le sequenze interne dell’intro (scene **C**, **D** e **H**)
 e la vista della plancia nell’ovale in alto a destra del gioco (`app/public/intro/plancia.webp`) sono state
-portate sul modello 3D dal vivo, su un ramo di prova separato (`plancia-3d`, partito da `main` al commit `f4a748f`,
-che resta intatto finché l’autore non vede e approva il risultato).
+portate sul modello 3D dal vivo. Il lavoro è stato sviluppato prima sul ramo separato `plancia-3d` (partito da
+`main` al commit `f4a748f`), rifinito sul bordo dell’oblò, sulla leggibilità del display passivo centrale e sulle
+cinque riprese esterne, verificato sul filmato completo di 4 minuti e 48 con audio reale, **approvato dall’autore
+il 6 dicembre 2026** e integrato in `main`.
 
 **21.1 Esportazione e mappe cotte in Cycles** (`strumenti/intro/esporta_plancia.py` -> `app/public/intro/plancia/`).
 Lo script apre il sorgente Blender della plancia fotorealistica con il poster, buca davvero il disco dell’oblò
@@ -1098,8 +1100,9 @@ Verificato dal vivo in Edge senza finestra a 1920 × 1080 (RTX 2070, qualità pi
 WebGL o JavaScript. Costo misurato: **19,2 ms** in C (con profondità di campo attiva e aggiornamenti della barra
 di revisione) e **16,4 ms** in H (60 fotogrammi al secondo). Prove: 190 su 190 in node (`npm --prefix app run prove`,
 con una prova nuova su `cameraPlancia3D`), build `tsc --noEmit && vite build` verde, `versione.mjs verifica` e
-`riconoscimenti.py --verifica` verdi. **Stato**: committato in locale sul solo ramo `plancia-3d`, non pushato, in
-attesa che l’autore guardi il risultato e decida se unirlo a `main` o chiedere ritocchi.
+`riconoscimenti.py --verifica` verdi. **Stato**: approvato dall’autore sul filmato completo (`consegne/Plancia 3D
+2026-12-06/Intro completa - Plancia 3D e regia esterna (4m48).mp4`) e integrato in `main` il 6 dicembre 2026 (sotto
+`## [Non rilasciato]` nel `CHANGELOG.md`, `versione.json` resta a `0.2.5-beta.17` fino alla prossima beta).
 
 **21.5 Regia e composizione delle cinque scene esterne (6 dicembre 2026).**
 Dopo l’approvazione del bordo dell’oblò (commit `d0eed8a`) e della leggibilità del display LCD passivo centrale
