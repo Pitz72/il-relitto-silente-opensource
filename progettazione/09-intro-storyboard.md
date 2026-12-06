@@ -1056,10 +1056,11 @@ sotto il monitor verde: ausiliario, relè del faro e spia rossa), cuoce in Cycle
 ruvido/metallo (`pbr.webp`), illuminazione indiretta HDR (`luce.webp`), panorama 360° interno dei riflessi
 (`ambiente.webp`) e separa le tessiture nitide per il poster (`poster.webp`), il display LCD passivo opaco
 centrale (`lcd_centro.webp`), il mini-display sinistro sotto vetro lucido (`lcd_sinistra.webp`) e l’atlante 3×3
-dei pannelli (`pannelli.webp`). Esporta la geometria in binario compatto `PLN1` (`plancia.bin`, 2,97 MB, 80.452
-vertici, 44.472 triangoli opachi e 15.680 triangoli di vetri ottici) e i punti chiave in `plancia.json`. Lo stesso
-script rende in Cycles `app/public/intro/plancia.webp` (1280 × 535, 54 KB) con lo spazio e il fuso composti
-nell’oblò, così la chiusa di H entra nell’ovale in alto a destra senza scarto.
+dei pannelli (`pannelli.webp`). Esporta la geometria in binario compatto `PLN1` (`plancia.bin`, 2,91 MB, 79.171
+vertici, 44.472 triangoli opachi e 13.056 triangoli di vetri ottici, con il tubo interno e il vetro curvo incassati
+senza compenetrazioni dietro il cono della cornice) e i punti chiave in `plancia.json`. Lo stesso script rende in
+Cycles `app/public/intro/plancia.webp` (1280 × 535, 54 KB) con lo spazio e il fuso composti nell’oblò, così la
+chiusa di H entra nell’ovale in alto a destra senza scarto.
 
 **21.2 Il motore 3D dentro `Scala`** (`app/src/intro/plancia3d.ts`, nessuna libreria esterna).
 Condivide il contesto WebGL2 di `Scala` (`scala.ts`, `quadroPlancia3D`) e lavora nello stesso tubo HDR lineare

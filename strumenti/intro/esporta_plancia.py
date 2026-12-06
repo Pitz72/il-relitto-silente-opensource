@@ -122,16 +122,18 @@ def attiva_cuda():
 
 def prepara_scena():
     """Apre il foro reale dell'oblò nella paratia, toglie l'immagine orbitale e aggiunge i tasti sotto il radar."""
-    # 1. Via il vecchio disco radar dell'oblò, la luce azzurra finta, la paratia dietro la camera e il box volumetrico
-    for nome in ("Oblo_Display_Orbitale", "Luce_Oblo_Radar", "Paratia_Posteriore", "Atmosfera_Cabina_Volume"):
+    # 1. Via il vecchio disco radar dell'oblò, la sua guarnizione chiusa (sostituita dal tubo interno pulito),
+    #    la luce azzurra finta, la paratia dietro la camera e il box volumetrico
+    for nome in ("Oblo_Display_Orbitale", "Oblo_Guarnizione", "Luce_Oblo_Radar", "Paratia_Posteriore", "Atmosfera_Cabina_Volume"):
         ob = bpy.data.objects.get(nome)
         if ob:
             bpy.data.objects.remove(ob, do_unlink=True)
 
-    # 2. Foro reale circolare nell'oblò (raggio 0,318 m centrato su x=0,44, z=1,45) su paratia E guarnizione!
+    # 2. Foro circolare largo nella sola Paratia_Frontale (r = 0,350 m, completamente nascosto dietro
+    #    Oblo_Cornice_Principale che copre da r = 0,307 a r = 0,415: zero facce di booleana visibili!)
     bm = bmesh.new()
     bmesh.ops.create_cone(
-        bm, cap_ends=True, cap_tris=False, segments=64, radius1=0.318, radius2=0.318, depth=0.60
+        bm, cap_ends=True, cap_tris=False, segments=64, radius1=0.350, radius2=0.350, depth=0.60
     )
     me_taglio = bpy.data.meshes.new("_Taglio_Oblo")
     bm.to_mesh(me_taglio)
@@ -142,10 +144,8 @@ def prepara_scena():
     bpy.context.scene.collection.objects.link(taglio)
     bpy.context.view_layer.update()
 
-    for nome_buco in ("Paratia_Frontale", "Oblo_Guarnizione"):
-        ob_b = bpy.data.objects.get(nome_buco)
-        if not ob_b:
-            continue
+    ob_b = bpy.data.objects.get("Paratia_Frontale")
+    if ob_b:
         mod = ob_b.modifiers.new("Foro_Oblo", "BOOLEAN")
         mod.operation = "DIFFERENCE"
         mod.solver = "EXACT"
@@ -154,12 +154,13 @@ def prepara_scena():
         bpy.ops.object.modifier_apply(modifier=mod.name)
     bpy.data.objects.remove(taglio, do_unlink=True)
 
-    # 3. Tubo d'acciaio scuro nello spessore dell'oblò (si vede di scorcio nei carrelli di C, D e H)
+    # 3. Tubo d'acciaio scuro nello spessore dietro la cornice (parte esattamente da y = +0,005 dove finisce
+    #    Oblo_Cornice_Principale con r = 0,3070: continuità millimetrica, zero compenetrazioni e zero z-fighting!)
     col_oblo = bpy.data.collections.get("03_Oblo_Orbitale") or bpy.context.scene.collection
     bm = bmesh.new()
     segs = 64
-    r_in, r_out = 0.318, 0.342
-    y0, y1 = -0.044, 0.115
+    r_in, r_out = 0.3070, 0.355
+    y0, y1 = 0.0052, 0.115
     anelli = []
     for rad, yy in ((r_in, y0), (r_in, y1), (r_out, y1), (r_out, y0)):
         anelli.append([bm.verts.new((0.44 + math.cos(i * math.tau / segs) * rad, yy, 1.45 + math.sin(i * math.tau / segs) * rad)) for i in range(segs)])
@@ -177,6 +178,50 @@ def prepara_scena():
     col_oblo.objects.link(tubo)
     tubo.data.polygons.foreach_set("use_smooth", [True] * len(tubo.data.polygons))
     tubo.data.update()
+
+    # 3b. Vetro curvo ottico dell'oblò rifatto a misura esatta (r = 0,3065) dentro il collo cilindrico della cornice
+    #     (bordo a y = -0,007, cupola dolce verso la cabina a y = -0,017): nessuna compenetrazione col cono metallico!
+    vecchio_vetro = bpy.data.objects.get("Oblo_Vetro_Curvo_Ottico")
+    mat_vetro = vecchio_vetro.data.materials[0] if (vecchio_vetro and vecchio_vetro.data.materials) else bpy.data.materials.get("Mat_Photo_Glass_Porthole")
+    if vecchio_vetro:
+        bpy.data.objects.remove(vecchio_vetro, do_unlink=True)
+    bm = bmesh.new()
+    anelli_v = 12
+    segs_v = 64
+    r_vetro = 0.3065
+    v_centro = bm.verts.new((0.44, -0.017, 1.45))
+    cerchi = []
+    for a_i in range(1, anelli_v + 1):
+        f = a_i / anelli_v
+        rr = r_vetro * f
+        yy = -0.017 + 0.010 * (f * f)
+        cerchi.append([bm.verts.new((0.44 + math.cos(i * math.tau / segs_v) * rr, yy, 1.45 + math.sin(i * math.tau / segs_v) * rr)) for i in range(segs_v)])
+    uv_lay = bm.loops.layers.uv.new("UVMap")
+    for i in range(segs_v):
+        j = (i + 1) % segs_v
+        f0 = bm.faces.new((v_centro, cerchi[0][j], cerchi[0][i]))
+        for lp in f0.loops:
+            dx = (lp.vert.co.x - 0.44) / (2.0 * r_vetro) + 0.5
+            dz = (lp.vert.co.z - 1.45) / (2.0 * r_vetro) + 0.5
+            lp[uv_lay].uv = (dx, dz)
+    for a_i in range(anelli_v - 1):
+        for i in range(segs_v):
+            j = (i + 1) % segs_v
+            fa = bm.faces.new((cerchi[a_i][i], cerchi[a_i][j], cerchi[a_i + 1][j], cerchi[a_i + 1][i]))
+            for lp in fa.loops:
+                dx = (lp.vert.co.x - 0.44) / (2.0 * r_vetro) + 0.5
+                dz = (lp.vert.co.z - 1.45) / (2.0 * r_vetro) + 0.5
+                lp[uv_lay].uv = (dx, dz)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me_v = bpy.data.meshes.new("Oblo_Vetro_Curvo_Ottico")
+    bm.to_mesh(me_v)
+    bm.free()
+    vetro_ob = bpy.data.objects.new("Oblo_Vetro_Curvo_Ottico", me_v)
+    if mat_vetro:
+        vetro_ob.data.materials.append(mat_vetro)
+    col_oblo.objects.link(vetro_ob)
+    vetro_ob.data.polygons.foreach_set("use_smooth", [True] * len(vetro_ob.data.polygons))
+    vetro_ob.data.update()
 
     # 4. I tre piccoli tasti sulla cornice bassa del monitor verde (spento, relè ambra del faro, spia rossa prossimità)
     mon_root = bpy.data.objects.get("Monitor_Verde_Root")
@@ -315,7 +360,7 @@ def unisci_opachi_per_cottura():
     forno.data.uv_layers.active = forno.data.uv_layers["UV_Luce"]
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
-    bpy.ops.uv.smart_project(angle_limit=math.radians(62.0), island_margin=0.0035, area_weight=1.0, correct_aspect=True)
+    bpy.ops.uv.smart_project(angle_limit=math.radians(62.0), island_margin=0.005, area_weight=1.0, correct_aspect=True)
     bpy.ops.object.mode_set(mode="OBJECT")
     print(f"[plancia] Mesh unita per cottura: {len(forno.data.vertices)} vertici, {len(forno.data.polygons)} facce", flush=True)
     return forno, vetri_objs, nascosti
@@ -417,7 +462,7 @@ def cuoci_tutte_le_mappe(forno, campioni_luce=96):
 
     img_base = bpy.data.images.new("_Bake_Base", LATO, LATO, alpha=False, float_buffer=False)
     img_base.colorspace_settings.name = "sRGB"
-    cuoci_mappa(forno, img_base, "EMIT", campioni=8, margine=8)
+    cuoci_mappa(forno, img_base, "EMIT", campioni=8, margine=16)
     salva_immagine_png(img_base, GREZZI / "base.png")
 
     for nt, ns in temp_nodi:
@@ -451,7 +496,7 @@ def cuoci_tutte_le_mappe(forno, campioni_luce=96):
 
     img_pbr = bpy.data.images.new("_Bake_PBR", LATO, LATO, alpha=False, float_buffer=True)
     img_pbr.colorspace_settings.name = "Non-Color"
-    cuoci_mappa(forno, img_pbr, "EMIT", campioni=4, margine=8)
+    cuoci_mappa(forno, img_pbr, "EMIT", campioni=4, margine=16)
     salva_immagine_float(img_pbr, GREZZI / "pbr.exr")
 
     for nt, ns in temp_nodi:
@@ -492,7 +537,7 @@ def cuoci_tutte_le_mappe(forno, campioni_luce=96):
 
     img_luce = bpy.data.images.new("_Bake_Luce", LATO, LATO, alpha=False, float_buffer=True)
     img_luce.colorspace_settings.name = "Non-Color"
-    cuoci_mappa(forno, img_luce, "DIFFUSE", pass_filter={"DIRECT", "INDIRECT"}, campioni=campioni_luce, margine=10)
+    cuoci_mappa(forno, img_luce, "DIFFUSE", pass_filter={"DIRECT", "INDIRECT"}, campioni=campioni_luce, margine=16)
     salva_immagine_float(img_luce, GREZZI / "luce.exr")
 
     # Ripristina Metallic e luce radar
@@ -710,8 +755,8 @@ def esporta_binario(forno, vetri_objs, punti_tasti):
             "fovOrizzontaleGradi": round(math.degrees(cam_fov_x), 3),
         },
         "oblo": {
-            "centro": [0.44, 1.45, 0.045],
-            "raggio": 0.319,
+            "centro": [0.44, 1.45, 0.012],
+            "raggio": 0.307,
         },
         "radar": {
             "centro": centro_mesh("Monitor_Verde_Schermo"),

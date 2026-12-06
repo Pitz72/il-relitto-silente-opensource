@@ -1,8 +1,8 @@
 {
   "che cosa": "La plancia 3D della Santa Maria con il poster, per l'intro del gioco (documento 09, §21). Assi WebGL: x destra, y alto, z verso camera, in metri.",
-  "vertici": 80452,
+  "vertici": 79171,
   "triangoliOpachi": 44472,
-  "triangoliVetri": 15680,
+  "triangoliVetri": 13056,
   "cameraPrincipale": {
     "pos": [
       0.04,
@@ -20,9 +20,9 @@
     "centro": [
       0.44,
       1.45,
-      0.045
+      0.012
     ],
-    "raggio": 0.319
+    "raggio": 0.307
   },
   "radar": {
     "centro": [

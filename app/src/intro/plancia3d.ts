@@ -152,8 +152,9 @@ export function cameraPlancia3D(t: number, dati: DatiPlancia3D, tempi: TempiPlan
     const diottrie = mix(1 / distRadar, 1 / 12.0, kFuoco);
     const fuocoDist = 1 / diottrie;
     // Apertura in scala diottrica: in C sfoca nettamente l'oblò e lo spazio quando il fuoco è sul radar,
-    // e poi sfoca radar e bulloni quando il fuoco passa alle stelle; in D resta morbida sui bulloni vicini
-    const apertura = mix(1.22, 0.52, spinta);
+    // e poi sfoca radar e bulloni quando il fuoco passa alle stelle; in D scende dolce così il bordo metallico
+    // dell'oblò che scorre durante lo zoom resta pulito e senza artefatti di campionamento
+    const apertura = mix(1.22, 0.24, spinta);
     return { pos, mira, fovX, fuocoDist, apertura, nelVetro: 0 };
   }
 
@@ -163,8 +164,9 @@ export function cameraPlancia3D(t: number, dati: DatiPlancia3D, tempi: TempiPlan
   }
   const u = morbido(fra(t, taglioH, arretra1));
   const e = Math.pow(u, 0.85);
-  // Distanza Z davanti al vetro dell'oblò: cresce in scala logaritmica da 0,24 m (pieno vetro) a 2,675 m (camera principale)
-  const dz0 = 0.235;
+  // Distanza Z davanti al vetro dell'oblò: parte a 0,275 m (ben davanti al labbro della cornice, zero tagli del piano
+  // vicino!) con campo leggermente più largo, e arretra in scala logaritmica fino alla camera principale esatta
+  const dz0 = 0.275;
   const dz1 = principalePos[2] - oblo[2];
   const dz = Math.exp(mix(Math.log(dz0), Math.log(dz1), e));
   const fz = (dz - dz0) / (dz1 - dz0);
@@ -172,10 +174,10 @@ export function cameraPlancia3D(t: number, dati: DatiPlancia3D, tempi: TempiPlan
   const devia = Math.pow(fz, 1.35);
   const pos: V3 = [mix(oblo[0], principalePos[0], devia), mix(oblo[1], principalePos[1], devia), oblo[2] + dz];
   const mira: V3 = mix3(oblo, principaleMira, Math.pow(u, 1.4));
-  const fovX = mix(rad(76), fovPrincipale, Math.pow(u, 0.9));
-  // Profondità di campo: nitida sull'oblò in uscita, poi campo profondo sul totale della plancia
+  const fovX = mix(rad(82), fovPrincipale, Math.pow(u, 0.9));
+  // Profondità di campo: pulita sull'oblò in uscita e campo profondo sul totale della plancia
   const fuocoDist = mix(12.0, 2.55, morbido(fra(u, 0.15, 0.85)));
-  const apertura = mix(0.16, 0.03, u);
+  const apertura = mix(0.06, 0.02, u);
   return { pos, mira, fovX, fuocoDist, apertura, nelVetro: 1 - morbido(fra(u, 0, 0.18)) };
 }
 
@@ -198,7 +200,7 @@ export function otticaObloDa3D(
   const VP = matriceVP(cam.pos, basi.destra, basi.su, basi.avanti, fovY, aspetto);
 
   const c = dati.oblo.centro;
-  const r = dati.oblo.raggio * 1.03; // un filo largo così non resta nessun filetto nero sul bordo del tubo 3D
+  const r = dati.oblo.raggio * 1.08; // margine largo così non resta mai alcun filetto nero sul bordo del tubo 3D
   const pc = proietta(VP, c);
   const pdx = proietta(VP, [c[0] + r, c[1], c[2]]);
   const pdy = proietta(VP, [c[0], c[1] + r, c[2]]);
@@ -212,10 +214,13 @@ export function otticaObloDa3D(
   const ry = Math.abs(pdy.y - pc.y) * 0.5 * qh;
   const R = Math.max(rx, ry, 2);
 
-  const x0 = Math.max(qx, px - R);
-  const y0 = Math.max(qy, py - R);
-  const x1 = Math.min(qx + qw, px + R);
-  const y1 = Math.min(qy + qh, py + R);
+  // Da vicino (zoom di D e uscita di H), disegna lo spazio su tutto il quadro così la prospettiva del tubo
+  // non può mai sfiorare il rettangolo di ritaglio
+  const vicina = Math.abs(cam.pos[2] - c[2]) < 1.15;
+  const x0 = vicina ? qx : Math.max(qx, px - R * 1.15);
+  const y0 = vicina ? qy : Math.max(qy, py - R * 1.15);
+  const x1 = vicina ? qx + qw : Math.min(qx + qw, px + R * 1.15);
+  const y1 = vicina ? qy + qh : Math.min(qy + qh, py + R * 1.15);
   return {
     ottica: {
       sca: [(2 * R) / W, (2 * R) / H],
@@ -582,11 +587,11 @@ void main() {
     vec2 p = clamp(uv + dir * (r * rCerca) * uTexel, vec2(0.001), vec2(0.999));
     float zs = leggiZ(p);
     float cocS = cocDi(zs);
-    // Il primo piano fuori fuoco sborda morbidamente sopra lo sfondo nitido; lo sfondo sfocato non invade il primo piano nitido
-    float avanti = zs < z0 - 0.08 ? 1.0 : 0.0;
+    // Il primo piano fuori fuoco sborda morbidamente sopra lo sfondo nitido (transizione continua, zero gradini sul bordo!)
+    float avanti = smoothstep(0.02, 0.16, z0 - zs);
     float cocEff = mix(coc0, max(coc0, cocS), avanti);
     float dentro = smoothstep(cocEff * uRaggioMax + 1.5, max(0.0, cocEff * uRaggioMax - 1.5), r * rCerca);
-    float w = dentro * (avanti > 0.5 ? smoothstep(0.08, 0.35, cocS) : smoothstep(0.04, 0.18, coc0));
+    float w = dentro * mix(smoothstep(0.04, 0.18, coc0), smoothstep(0.08, 0.35, cocS), avanti);
     if (w > 0.001) {
       acc += texture(uScena, p).rgb * w;
       pesi += w;
