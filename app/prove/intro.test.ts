@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { ANTICIPO_VOCE, SCALETTA, VOCE, datiPerIlSuono, fermoPer, opacitaBlocco, pezziDellaVoce, scenaA } from "../src/intro/scaletta.ts";
 import { MESSAGGIO, REGISTRO } from "../src/intro/spazio.ts";
 import { reattori } from "../src/intro/scala.ts";
+import { cameraPlancia3D, type DatiPlancia3D } from "../src/intro/plancia3d.ts";
 
 const blocco = (id: string) => SCALETTA.blocchi.find((b) => b.id === id)!;
 
@@ -188,4 +189,32 @@ test("i reattori della Santa Maria: accesi quando la scala comincia, spenti prim
   assert.ok(reattori("scala", 20).brace < 0.01);
   // nel margine la nave arriva con i reattori accesi
   assert.deepEqual(reattori("margine", 10), { forza: 1, lunga: 1, brace: 0, vampa: 0 });
+});
+
+test("la plancia 3D: in C il fuoco passa dal radar allo spazio; in H arretra dal vetro alla camera principale", () => {
+  const M = SCALETTA.momenti;
+  const C0 = SCALETTA.scene[2].inizio;
+  const taglioH = M.raccordo[0] + 0.8;
+  const dati: DatiPlancia3D = {
+    vertici: 1,
+    triangoliOpachi: 1,
+    triangoliVetri: 1,
+    cameraPrincipale: { pos: [0.04, 1.3, 2.72], avanti: [-0.00735, 0.03674, -0.9993], fovOrizzontaleGradi: 92.604 },
+    oblo: { centro: [0.44, 1.45, 0.045], raggio: 0.319 },
+    radar: { centro: [0.38, 1.0281, 0.3], spiaRossa: [0.496, 0.9276, 0.3436], rele: [0.472, 0.9276, 0.3436] },
+    poster: { centro: [-0.5, 1.53, 0.0072] },
+    luci: { plafonieraSX: [-0.37, 2.145, 1.65], plafonieraDX: [0.37, 2.145, 1.65], spiaArancione: [-1.2486, 1.8838, 1.0086] },
+  };
+  const tempi = { C0, D0: SCALETTA.scene[3].inizio, E0: M.scala[0], fuoco: M.fuoco, faro: M.faro, arretra1: M.arretra[1], taglioH };
+  const primaFuoco = cameraPlancia3D(C0 + 1, dati, tempi, false);
+  const dopoFuoco = cameraPlancia3D(M.fuoco[1] + 0.5, dati, tempi, false);
+  // prima del cambio di fuoco la distanza di fuoco è vicina al monitor del radar (< 1,6 m); dopo va all'infinito
+  assert.ok(primaFuoco.fuocoDist > 1.0 && primaFuoco.fuocoDist < 1.6, `fuoco prima: ${primaFuoco.fuocoDist}`);
+  assert.ok(dopoFuoco.fuocoDist > 10, `fuoco dopo: ${dopoFuoco.fuocoDist}`);
+  assert.ok(primaFuoco.apertura > 0.2);
+  // in H parte vicinissima al vetro dell'oblò e alla fine dell'arretramento coincide con la camera principale
+  const inizioH = cameraPlancia3D(taglioH, dati, tempi, false);
+  const fineH = cameraPlancia3D(M.arretra[1], dati, tempi, false);
+  assert.ok(inizioH.pos[2] < 0.4 && inizioH.nelVetro > 0.9);
+  assert.ok(Math.hypot(fineH.pos[0] - 0.04, fineH.pos[1] - 1.3, fineH.pos[2] - 2.72) < 0.001);
 });

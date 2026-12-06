@@ -128,11 +128,13 @@ La Santa Maria da poppa, scontornata
   Simone Pizzi · dell’autore · lo still canonico della poppa (clip03) del sequel, scontornato con strumenti/intro/scontorna_poppa.py
 La Santa Maria di tre quarti dal davanti, scontornata
   Simone Pizzi · dell’autore · lo still canonico di tre quarti (v2) del sequel, scontornato con strumenti/intro/scontorna_prua.py
-La plancia, con la massa nell’oblò
-  Simone Pizzi · dell’autore · s_01_b del sequel; la vista nell’oblò resa in codice (strumenti/intro/plancia.py)
-La plancia dell’intro a piena risoluzione, con il vetro dell’oblò bucato (dietro, la vista fuori la disegna l’intro dal vivo)
+La plancia con il poster sulla paratia sinistra, e la massa nell’oblò (l’ovale in alto a destra nel gioco e la chiusa di H)
+  Simone Pizzi · dell’autore · resa in Blender (Cycles) dal modello della plancia 3D con strumenti/intro/esporta_plancia.py, con la vista nell’oblò composta in codice; contiene l’illustrazione del poster (poster.webp) generata con uno strumento di IA
+La plancia 3D della Santa Maria con il poster, per le scene C, D e H dell’intro dal vivo in WebGL2 (documento 09, §21)
+  Simone Pizzi · dell’autore · geometria e mappe di luce cotte in Blender (Cycles) da strumenti/intro/esporta_plancia.py; l’illustrazione del poster in poster.webp è generata con uno strumento di IA per questa scena, mentre tutta la geometria, i display e le mappe sono in Blender e codice
+La plancia a piena risoluzione con la mensola vuota e il vetro dell’oblò bucato (usata nei finali e come ripiego 2D dell’intro)
   Simone Pizzi · dell’autore · s_01_b del sequel, intera; il buco e l’ombra del vetro in codice (strumenti/intro/plancia_hd.py)
-La stessa, sfocata: il fondo del cambio di fuoco
+La stessa, sfocata: il fondo del cambio di fuoco nei finali e nel ripiego 2D
   Simone Pizzi · dell’autore · s_01_b del sequel; la sfocatura in codice (strumenti/intro/plancia_hd.py)
 Yusuf al comunicatore del Magazzino Quattro
   Simone Pizzi · dell’autore · il ritratto del sequel (YUSUF_COM, nella versione del gioco com-yusuf.webp)

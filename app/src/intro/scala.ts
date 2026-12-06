@@ -25,6 +25,8 @@
 //  destro.
 // ============================================================================
 
+import { Plancia3D, cameraPlancia3D, otticaObloDa3D, type TempiPlancia3D } from "./plancia3d.ts";
+
 // I tre ultimi sono delle scene dei finali (documento 43; app/src/finali): il muso della nave da sotto la prua, la
 // nave sola dove c'era il fuso, la partenza verso il Sole.
 export type Quadro = "scala" | "margine" | "oblo" | "faro" | "plancia" | "passaggio" | "sensori" | "cerca" | "muso" | "sola" | "partenza";
@@ -1135,6 +1137,9 @@ export class Scala {
   private nave: Nave | null = null;
   private strato: Strato | null = null;
   private ombre = new Map<string, Ombra>();
+  /** la plancia 3D della Santa Maria (documento 09, §21): se caricata, disegna dal vivo in C, D e H */
+  private plancia3d: Plancia3D | null = null;
+  private stelleVetro!: { vao: WebGLVertexArrayObject; b: WebGLBuffer };
 
   private canvas: HTMLCanvasElement;
 
@@ -1185,6 +1190,21 @@ export class Scala {
       gl.vertexAttribPointer(lP, 3, gl.FLOAT, false, 16, 0);
       gl.enableVertexAttribArray(lI);
       gl.vertexAttribPointer(lI, 1, gl.FLOAT, false, 16, 12);
+      return { vao, b };
+    })();
+    this.stelleVetro = (() => {
+      const vao = gl.createVertexArray()!;
+      gl.bindVertexArray(vao);
+      const b = gl.createBuffer()!;
+      gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(8 * 7), gl.DYNAMIC_DRAW);
+      const lD = gl.getAttribLocation(this.P.stelle.p, "aDir");
+      const lC = gl.getAttribLocation(this.P.stelle.p, "aCol");
+      gl.enableVertexAttribArray(lD);
+      gl.vertexAttribPointer(lD, 3, gl.FLOAT, false, 28, 0);
+      gl.enableVertexAttribArray(lC);
+      gl.vertexAttribPointer(lC, 4, gl.FLOAT, false, 28, 12);
+      gl.bindVertexArray(null);
       return { vao, b };
     })();
   }
@@ -1254,6 +1274,25 @@ export class Scala {
     this.ombre.clear();
   }
 
+  /** Carica la plancia 3D con il poster e le mappe di luce cotte da Cycles (documento 09, §21).
+   *  Se manca o non si legge torna false e l'intro resta sulla plancia 2D di ripiego. */
+  async caricaPlancia(base: string): Promise<boolean> {
+    try {
+      const p = new Plancia3D(this.gl, this.formato, this.vaoPieno);
+      await p.carica(base);
+      this.plancia3d = p;
+      return true;
+    } catch (e) {
+      console.warn("[plancia3d] non caricata, ripiego 2D:", e);
+      this.plancia3d = null;
+      return false;
+    }
+  }
+
+  get haPlancia3D(): boolean {
+    return this.plancia3d !== null;
+  }
+
   /** Prepara in anticipo il cielo di un quadro (le stelle si calcolano una volta). */
   prepara(q: Quadro): void {
     const cielo = this.cielo(q);
@@ -1303,6 +1342,88 @@ export class Scala {
     const B = this.B!;
     this.disegna(q, t, B.scena, opz);
     this.finale(0, this.bagliore(B.scena, opz.riflessi ?? this.riflessi), Math.floor(t * 24), opz);
+  }
+
+  /** Disegna la plancia 3D dal vivo con lo spazio nell'oblò, luci dinamiche e profondità di campo reale (09, §21). */
+  quadroPlancia3D(
+    tIntro: number,
+    tOblo: number,
+    tempiPlancia: TempiPlancia3D,
+    ritaglio: { x: number; y: number; w: number; h: number },
+    opz: OpzioniQuadro & { ridotto?: boolean; stelleVetro?: { dir: V3; luce: number }[] } = {},
+  ): void {
+    if (!this.plancia3d?.dati) return;
+    this.dimensiona(!!opz.ridotta);
+    const gl = this.gl;
+    const B = this.B!;
+    const cam3d = cameraPlancia3D(tIntro, this.plancia3d.dati, tempiPlancia, !!opz.ridotto);
+    const proj = otticaObloDa3D(cam3d, this.plancia3d.dati, ritaglio, B.w, B.h);
+
+    // 1. Lo spazio vivo dietro il foro 3D dell'oblò (stelle, Via Lattea, fuso nero, fascio del faro)
+    this.disegna("plancia", tOblo, B.scena, {
+      ridotta: opz.ridotta,
+      ottica: proj.ottica,
+      faro: opz.faro,
+      faroGradi: opz.faroGradi,
+      grana: false,
+      vignetta: false,
+      riflessi: false,
+    });
+
+    // 1b. Le quattro stelle più vive in C che si spengono al passaggio del bordo del fuso (in HDR, così la DoF le sfoca!)
+    const vive = opz.stelleVetro?.filter((s) => s.luce > 0.002) ?? [];
+    if (vive.length) {
+      const camOblo = inquadratura("plancia", tOblo);
+      const av = camOblo.avanti;
+      const de = norm(croce(av, [0, 1, 0]));
+      const su = croce(de, av);
+      const tan = Math.tan(camOblo.fov / 2);
+      const datiS = new Float32Array(vive.length * 7);
+      vive.forEach((s, k) => datiS.set([s.dir[0], s.dir[1], s.dir[2], 0.88, 0.94, 1.0, s.luce * 3.8], k * 7));
+      gl.bindFramebuffer(gl.FRAMEBUFFER, B.scena.fb);
+      gl.viewport(0, 0, B.w, B.h);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE);
+      gl.useProgram(this.P.stelle.p);
+      gl.uniform3fv(this.P.stelle.u.uDestra, de);
+      gl.uniform3fv(this.P.stelle.u.uSu, su);
+      gl.uniform3fv(this.P.stelle.u.uAvanti, av);
+      gl.uniform2f(this.P.stelle.u.uTan, tan, tan);
+      gl.uniform2f(this.P.stelle.u.uSca, proj.ottica.sca[0], proj.ottica.sca[1]);
+      gl.uniform2f(this.P.stelle.u.uOff, proj.ottica.off[0], proj.ottica.off[1]);
+      gl.uniform1f(this.P.stelle.u.uScala, Math.max(0.85, (B.h / 1080) * 1.15));
+      gl.uniform1f(this.P.stelle.u.uForza, 1);
+      gl.bindVertexArray(this.stelleVetro.vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.stelleVetro.b);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, datiS);
+      gl.drawArrays(gl.POINTS, 0, vive.length);
+      gl.disable(gl.BLEND);
+    }
+
+    // 2. La plancia 3D con il poster, i display rifiniti, le luci dinamiche, i vetri e la profondità di campo ottica
+    this.plancia3d.disegnaSopra(B.scena, cam3d, proj.VP, proj.basi, ritaglio, {
+      t: tIntro,
+      tempi: tempiPlancia,
+      faro: opz.faro ?? 0,
+      ridotta: !!opz.ridotta,
+      ridotto: !!opz.ridotto,
+    });
+
+    // 3. Bagliore HDR, ACES filmico, vignetta e grana (nello stesso tubo di tutto il resto dell'intro!)
+    //    Se il quadro è ritagliato (il volo di H verso l'ovale in alto a destra), il bagliore resta dentro il rettangolo
+    const ritagliato = ritaglio.w < 0.999 || ritaglio.h < 0.999;
+    this.finale(
+      0,
+      this.bagliore(B.scena, false),
+      Math.floor(tIntro * 24),
+      {
+        ...opz,
+        riflessi: false,
+        grana: opz.grana ?? false,
+        vignetta: opz.vignetta ?? true,
+      },
+      ritagliato ? [ritaglio.x, ritaglio.y, ritaglio.w, ritaglio.h] : undefined,
+    );
   }
 
   /** Il movimento ridotto: due quadri fermi e una dissolvenza (0 il primo, 1 il secondo). */
@@ -2075,10 +2196,18 @@ export class Scala {
     return B.catena[0];
   }
 
-  private finale(misto: number, bag: Bersaglio, seme: number, opz: OpzioniQuadro) {
+  private finale(misto: number, bag: Bersaglio, seme: number, opz: OpzioniQuadro, rit?: [number, number, number, number]) {
     const gl = this.gl, P = this.P, B = this.B!;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, B.w, B.h);
+    if (rit) {
+      gl.disable(gl.SCISSOR_TEST);
+      gl.clearColor(0, 0, 0, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.enable(gl.SCISSOR_TEST);
+      const rx = Math.round(rit[0] * B.w), ry = Math.round((1 - rit[1] - rit[3]) * B.h);
+      gl.scissor(rx, ry, Math.max(0, Math.round(rit[2] * B.w)), Math.max(0, Math.round(rit[3] * B.h)));
+    }
     gl.useProgram(P.finale.p);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, B.scena.tex);
@@ -2103,5 +2232,6 @@ export class Scala {
     gl.uniform1f(P.finale.u.uVignetta, opz.vignetta === false ? 0 : 1);
     gl.bindVertexArray(this.vaoPieno);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (rit) gl.disable(gl.SCISSOR_TEST);
   }
 }

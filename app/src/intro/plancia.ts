@@ -243,6 +243,83 @@ export class Plancia {
     this.stelle = stelle;
   }
 
+/** Le quattro stelle che si spengono in C, con la loro visibilità all'istante t (per la plancia 3D in WebGL2). */
+  stelleVive(t: number, m: Scala): { dir: V3; luce: number }[] {
+    if (t < M.fuoco[0] || t >= E0) return [];
+    const vis = morbido(fra(t, M.fuoco[0] + 0.6, M.fuoco[1]));
+    if (vis <= 0) return [];
+    const tq = tempoOblo(t);
+    const out: { dir: V3; luce: number }[] = [];
+    for (const st of this.stelle) {
+      let luce = st.luce * vis;
+      if (st.fuso) {
+        if (m.cieloDallOblo(st.dir, tq).coperta) continue;
+      } else luce *= 1 - morbido(fra(t, st.via, st.via + 0.12));
+      if (luce > 0.002) out.push({ dir: st.dir, luce });
+    }
+    return out;
+  }
+
+  /** Solo il velo 2D leggero sopra la plancia 3D (polvere in C/D, righe della telecamera di bordo e volo
+   *  finale dentro l'ovale in alto a destra con plancia.webp in H). Niente `ctx.filter`, così rende uguale anche
+   *  nel WebKitGTK di Linux. */
+  disegnaSovra3D(g: CanvasRenderingContext2D, t: number, W: number, H: number, ridotto: boolean): void {
+    const rs = riprese(t, ridotto);
+    if (!rs.length) return;
+    for (const { r, alfa } of rs) {
+      const mp = mappa(r, W, H);
+      const volo = morbido(fra(t, VOLO[0], VOLO[1]));
+      const inH = t >= TAGLIO_H;
+      const lenteFinale = inH ? morbido(fra(t, VOLO[0] + 0.1, VOLO[0] + 0.9)) : 0;
+      const feed = inH ? morbido(fra(t, M.interfaccia[0] + 0.25, VOLO[1])) : 0;
+
+      g.save();
+      g.globalAlpha = alfa;
+      const raggio = 0.003 * W * volo;
+      g.beginPath();
+      if (raggio > 0.2) g.roundRect(mp.qx, mp.qy, mp.qw, mp.qh, raggio);
+      else g.rect(mp.qx, mp.qy, mp.qw, mp.qh);
+      g.clip();
+
+      // 1. La polvere morbida nell'aria della cabina (solo in C e D, con il movimento pieno)
+      if (t < E0 && !ridotto) this.polvere(g, t, mp);
+
+      // 2. Nel volo di H, la plancia 3D lascia il posto all'immagine coordinata dell'ovale in alto a destra
+      //    con la stessa proiezione non deformata del 2D (si ritagliano appena i lati quando il quadro si fa più stretto)
+      if (lenteFinale > 0) {
+        g.save();
+        g.globalAlpha *= lenteFinale;
+        g.drawImage(this.img.lente, mp.ox, mp.oy + LENTE_IMG.y0 * mp.s, IMMAGINE.w * mp.s, LENTE_IMG.h * mp.s);
+        g.restore();
+      }
+
+      // 3. La telecamera di bordo: tinta calda leggera, righe del monitor, riga del cambio canale e cornice
+      if (feed > 0) {
+        g.fillStyle = `rgba(42, 30, 14, ${(0.20 * feed).toFixed(3)})`;
+        g.fillRect(mp.qx, mp.qy, mp.qw, mp.qh);
+        g.fillStyle = `rgba(0,0,0,${(0.22 * feed).toFixed(3)})`;
+        const passo = Math.max(3, (3 * H) / 1080);
+        for (let y = mp.qy; y < mp.qy + mp.qh; y += passo) g.fillRect(mp.qx, y, mp.qw, Math.max(1, passo / 3));
+        const canale = fra(t, M.interfaccia[0] + 0.15, M.interfaccia[0] + 0.8);
+        if (canale > 0 && canale < 1 && !ridotto) {
+          const yb = mp.qy + mp.qh * (1.1 - canale * 1.4);
+          const gr = g.createLinearGradient(0, yb - mp.qh * 0.06, 0, yb + mp.qh * 0.06);
+          gr.addColorStop(0, "rgba(240,232,214,0)");
+          gr.addColorStop(0.5, `rgba(240,232,214,${(0.28 * (1 - canale)).toFixed(3)})`);
+          gr.addColorStop(1, "rgba(240,232,214,0)");
+          g.fillStyle = gr;
+          g.fillRect(mp.qx, yb - mp.qh * 0.06, mp.qw, mp.qh * 0.12);
+        }
+        if (volo > 0) {
+          g.strokeStyle = `rgba(0,0,0,${(0.55 * volo).toFixed(3)})`;
+          g.lineWidth = Math.max(2, 0.010 * W);
+          g.strokeRect(mp.qx, mp.qy, mp.qw, mp.qh);
+        }
+      }
+      g.restore();
+    }
+  }
+
   /** Disegna la plancia dell'istante t (niente, fuori dalle sue scene). Torna l'ottica del motore
    *  per il vetro, se l'oblò si vede, e se la vista fuori va disegnata. */
   disegna(g: CanvasRenderingContext2D, t: number, W: number, H: number, m: Scala | null, ridotto: boolean): void {

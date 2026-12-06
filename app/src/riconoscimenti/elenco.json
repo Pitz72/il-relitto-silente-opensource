@@ -274,21 +274,28 @@
   },
   {
    "file": "plancia.webp",
-   "che_cosa": "la plancia, con la massa nell’oblò",
-   "da_dove": "s_01_b del sequel; la vista nell’oblò resa in codice (strumenti/intro/plancia.py)",
+   "che_cosa": "la plancia con il poster sulla paratia sinistra, e la massa nell’oblò (l’ovale in alto a destra nel gioco e la chiusa di H)",
+   "da_dove": "resa in Blender (Cycles) dal modello della plancia 3D con strumenti/intro/esporta_plancia.py, con la vista nell’oblò composta in codice; contiene l’illustrazione del poster (poster.webp) generata con uno strumento di IA",
+   "autore": "Simone Pizzi",
+   "licenza": "dell’autore"
+  },
+  {
+   "file": " (plancia.bin, plancia.json, base.webp, pbr.webp, luce.webp, ambiente.webp, poster.webp, lcd_centro.webp, lcd_sinistra.webp, pannelli.webp)",
+   "che_cosa": "la plancia 3D della Santa Maria con il poster, per le scene C, D e H dell’intro dal vivo in WebGL2 (documento 09, §21)",
+   "da_dove": "geometria e mappe di luce cotte in Blender (Cycles) da strumenti/intro/esporta_plancia.py; l’illustrazione del poster in poster.webp è generata con uno strumento di IA per questa scena, mentre tutta la geometria, i display e le mappe sono in Blender e codice",
    "autore": "Simone Pizzi",
    "licenza": "dell’autore"
   },
   {
    "file": "plancia-hd.webp",
-   "che_cosa": "la plancia dell’intro a piena risoluzione, con il vetro dell’oblò bucato (dietro, la vista fuori la disegna l’intro dal vivo)",
+   "che_cosa": "la plancia a piena risoluzione con la mensola vuota e il vetro dell’oblò bucato (usata nei finali e come ripiego 2D dell’intro)",
    "da_dove": "s_01_b del sequel, intera; il buco e l’ombra del vetro in codice (strumenti/intro/plancia_hd.py)",
    "autore": "Simone Pizzi",
    "licenza": "dell’autore"
   },
   {
    "file": "plancia-sfocata.webp",
-   "che_cosa": "la stessa, sfocata: il fondo del cambio di fuoco",
+   "che_cosa": "la stessa, sfocata: il fondo del cambio di fuoco nei finali e nel ripiego 2D",
    "da_dove": "s_01_b del sequel; la sfocatura in codice (strumenti/intro/plancia_hd.py)",
    "autore": "Simone Pizzi",
    "licenza": "dell’autore"

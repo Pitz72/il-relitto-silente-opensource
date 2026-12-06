@@ -1037,3 +1037,65 @@ quasi sparito: a ridosso, senza che si leggano uno sull’altro. L’intro dura 
 unica), le 17 partite nel motore audio; le scene fotografate e guardate più volte. Sei fotogrammi per l’autore in
 `consegne/Cinematica dopo la beta 14 2026-11-16/`. **Limiti**: non ho sentito niente (il suono è misurato); il
 movimento (il carrello, il pulviscolo, il fanale che gira) l’ho visto solo a fotogrammi fermi.
+
+---
+
+## 21. La plancia 3D dal vivo con il poster (6 dicembre 2026, ramo `plancia-3d`)
+
+Su richiesta dell’autore (6 dicembre 2026, dopo aver costruito e approvato la plancia 3D fotorealistica con il
+poster «SILENCE DOES NOT EXIST. ANYONE WHO SAYS THEY LOVE SPACE FOR THE SILENCE IS A TOURIST OR A LIAR.» sulla
+paratia sinistra e i due display centrali rifiniti), le sequenze interne dell’intro (scene **C**, **D** e **H**)
+e la vista della plancia nell’ovale in alto a destra del gioco (`app/public/intro/plancia.webp`) sono state
+portate sul modello 3D dal vivo, su un ramo di prova separato (`plancia-3d`, partito da `main` al commit `f4a748f`,
+che resta intatto finché l’autore non vede e approva il risultato).
+
+**21.1 Esportazione e mappe cotte in Cycles** (`strumenti/intro/esporta_plancia.py` -> `app/public/intro/plancia/`).
+Lo script apre il sorgente Blender della plancia fotorealistica con il poster, buca davvero il disco dell’oblò
+attraverso la paratia frontale e la guarnizione (aggiungendo il tubo interno d’acciaio scuro e i tre tasti fisici
+sotto il monitor verde: ausiliario, relè del faro e spia rossa), cuoce in Cycles le mappe di base (`base.webp`),
+ruvido/metallo (`pbr.webp`), illuminazione indiretta HDR (`luce.webp`), panorama 360° interno dei riflessi
+(`ambiente.webp`) e separa le tessiture nitide per il poster (`poster.webp`), il display LCD passivo opaco
+centrale (`lcd_centro.webp`), il mini-display sinistro sotto vetro lucido (`lcd_sinistra.webp`) e l’atlante 3×3
+dei pannelli (`pannelli.webp`). Esporta la geometria in binario compatto `PLN1` (`plancia.bin`, 2,97 MB, 80.452
+vertici, 44.472 triangoli opachi e 15.680 triangoli di vetri ottici) e i punti chiave in `plancia.json`. Lo stesso
+script rende in Cycles `app/public/intro/plancia.webp` (1280 × 535, 54 KB) con lo spazio e il fuso composti
+nell’oblò, così la chiusa di H entra nell’ovale in alto a destra senza scarto.
+
+**21.2 Il motore 3D dentro `Scala`** (`app/src/intro/plancia3d.ts`, nessuna libreria esterna).
+Condivide il contesto WebGL2 di `Scala` (`scala.ts`, `quadroPlancia3D`) e lavora nello stesso tubo HDR lineare
+prima del bagliore e del tonemapping ACES:
+
+- **Spazio dietro il foro vero dell’oblò**: `Scala` disegna cielo, Via Lattea, fuso nero, fascio del faro e le
+  quattro stelle che il bordo del fuso copre in C (ora in HDR, così la profondità di campo sfoca anche loro).
+- **Cabina 3D con luce mista (Cycles GI + PBR dal vivo)**: 4× MSAA sugli opachi e sui vetri ottici trasparenti
+  (oblò cristallino, lastrine lucide sui display di sinistra, vetri curvi dei CRT e dei manometri, cupola Fresnel
+  della spia arancione). Le luci vive (plafoniere, spia arancione tremolante sulla bombola, monitor radar verde
+  aggiornato a 30 fps con `CONTATTO / N.ID. / ECO — —`, spia rossa pulsante, relè ambra che scatta in D, riverbero
+  caldo del faro che entra dall’oblò) illuminano davvero la console e i metalli; l’esposizione è tarata su
+  `plancia.webp` così il raccordo di H è continuo.
+- **Profondità di campo fisica in diottrie** (`FS_DOF`): passata leggera di profondità lineare su 16 bit (il foro
+  dell’oblò resta all’infinito), cerchio di confusione proporzionale al divario diottrico fra il punto e il piano
+  di fuoco, disco bokeh circolare a spirale di Vogel ruotato per pixel con rumore a gradiente interlacciato
+  (20 campioni in qualità piena, 12 con la grafica ridotta o quando il campo è profondo, spenta a fine H). In C
+  il fuoco parte affilato sul radar, sulla spia rossa e sui display (con la paratia e le stelle morbide dietro) e
+  scivola otticamente fino alle stelle e al bordo del fuso (con radar, console e bulloni in bokeh morbido).
+- **Parallasse reale in C, D e H**: micro-carrello in C, accostamento all’oblò in D, arretramento logaritmico dal
+  vetro dell’oblò fino alla camera principale esatta in H; quando le bande nere si ritirano e la telecamera vola
+  nell’ovale in alto a destra, il campo verticale resta legato al taglio 2,39:1 di `plancia.webp` e il bagliore
+  HDR è ritagliato dentro il riquadro.
+
+**21.3 Ripiego, confronto e confini.**
+La plancia 2D originale (`plancia.ts` + `plancia-hd.webp` + `plancia-sfocata.webp`) resta intatta: se gli asset
+3D non si caricano l’intro ripiega in silenzio sul 2D; nella barra di `?intro&revisione` c’è la casella
+«plancia 3D» per confrontare dal vivo 3D e 2D sullo stesso fotogramma, e nello sviluppo `?plancia=2d` forza il 2D.
+**I finali (`app/src/finali/`) non sono stati toccati**: continuano a usare `plancia-hd.webp` e `plancia-sfocata.webp`
+con la mensola vuota dove William posa il seme.
+
+**21.4 Misure e prove.**
+Verificato dal vivo in Edge senza finestra a 1920 × 1080 (RTX 2070, qualità piena) su sei fotogrammi 3D (`165,0 s`,
+`171,8 s`, `180,5 s`, `282,0 s`, `284,5 s`, `285,8 s`) e due di confronto 2D (`165,0 s`, `180,5 s`), zero errori
+WebGL o JavaScript. Costo misurato: **19,2 ms** in C (con profondità di campo attiva e aggiornamenti della barra
+di revisione) e **16,4 ms** in H (60 fotogrammi al secondo). Prove: 190 su 190 in node (`npm --prefix app run prove`,
+con una prova nuova su `cameraPlancia3D`), build `tsc --noEmit && vite build` verde, `versione.mjs verifica` e
+`riconoscimenti.py --verifica` verdi. **Stato**: committato in locale sul solo ramo `plancia-3d`, non pushato, in
+attesa che l’autore guardi il risultato e decida se unirlo a `main` o chiedere ritocchi.

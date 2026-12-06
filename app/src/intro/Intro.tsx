@@ -98,6 +98,8 @@ interface Opzioni {
   ridotta: boolean;
   /** le voci si sentono (L.V., William, Yusuf): i loro testi non compaiono (l'autore, 30 ottobre 2026) */
   voce: boolean;
+  /** plancia 3D dal vivo in WebGL2 (documento 09, §21); spenta con ?plancia=2d o dal segno di spunta nella revisione */
+  plancia3d: boolean;
 }
 
 const preferisceMenoMovimento = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -231,7 +233,8 @@ export default function Intro({
   const giocoPronto = useRef<number | null>(null);
   const conPartita = !!onPartita && !revisione;
   // il movimento ridotto: l'opzione dell'app, se arriva dal gioco; se no, il sistema
-  const [opzioni, setOpzioni] = useState<Opzioni>(() => ({ ridotto: ridotto ?? preferisceMenoMovimento(), sottotitoli: revisione || sottotitoli, ridotta: leggera, voce }));
+  // nello sviluppo, &plancia=2d forza la plancia 2D di confronto
+  const [opzioni, setOpzioni] = useState<Opzioni>(() => ({ plancia3d: !(import.meta.env.DEV && new URLSearchParams(location.search).get("plancia") === "2d"), ridotto: ridotto ?? preferisceMenoMovimento(), sottotitoli: revisione || sottotitoli, ridotta: leggera, voce }));
   const opz = useRef(opzioni);
   opz.current = opzioni;
   // quello che l'app sa dopo che l'intro è nata (il suono che non è partito) arriva anche a intro montata
@@ -278,8 +281,9 @@ export default function Intro({
             i.onerror = () => rifiuta(new Error(`Manca l'immagine dell'intro: ${f}`));
             i.src = base + f;
           });
-        const [, hd, sfocata, lente] = await Promise.all([
+        const [, , hd, sfocata, lente] = await Promise.all([
           m.carica(`${base}nave/`),
+          m.caricaPlancia(`${base}plancia/`),
           immagine("plancia-hd.webp"),
           immagine("plancia-sfocata.webp"),
           immagine("plancia.webp"),
@@ -426,17 +430,39 @@ export default function Intro({
         if (rp) {
           // dal nero del taglio la vista fuori si accende piano
           const luce = t >= TAGLIO_H ? morbido(fra(t, TAGLIO_H, TAGLIO_H + 0.5)) : 1;
-          m.quadro("plancia", tempoOblo(t), { ridotta: o.ridotta, ottica: otticaOblo(rp.r, W, H), faro: f.luce, faroGradi: f.gradi, grana: false, vignetta: false, riflessi: false, luce });
+          const usa3d = o.plancia3d && m.haPlancia3D;
+          if (usa3d) {
+            const vig = t < E0 ? 1 : 1 - morbido(fra(t, M.interfaccia[0], M.interfaccia[0] + 1.2));
+            m.quadroPlancia3D(
+              t,
+              tempoOblo(t),
+              { C0, D0: S.scene[3].inizio, E0, fuoco: M.fuoco, faro: M.faro, arretra1: M.arretra[1], taglioH: TAGLIO_H },
+              rp.r.q,
+              {
+                ridotta: o.ridotta,
+                ridotto,
+                faro: f.luce,
+                faroGradi: f.gradi,
+                luce,
+                grana: false,
+                vignetta: vig > 0.05,
+                stelleVetro: plancia.current?.stelleVive(t, m) ?? [],
+              },
+            );
+          } else {
+            m.quadro("plancia", tempoOblo(t), { ridotta: o.ridotta, ottica: otticaOblo(rp.r, W, H), faro: f.luce, faroGradi: f.gradi, grana: false, vignetta: false, riflessi: false, luce });
+          }
         }
       }
-      // il fuoco sull'oblò: prima del cambio di fuoco la vista fuori è sfocata
+      // il fuoco sull'oblò: in 2D sfoca la vista fuori via CSS; in 3D la profondità di campo vera è già nel motore WebGL2
       if (sp) {
-        const sfoca = quadroGl === "plancia" ? (1 - fuochi(t).parete) * 8 * (H / 1080) : 0;
+        const usa3d = o.plancia3d && !!m?.haPlancia3D;
+        const sfoca = quadroGl === "plancia" && !usa3d ? (1 - fuochi(t).parete) * 8 * (H / 1080) : 0;
         const filtro = sfoca > 0.2 ? `blur(${sfoca.toFixed(1)}px)` : "";
         if (sp.style.filter !== filtro) sp.style.filter = filtro;
       }
 
-      // 2. la plancia: l'immagine, la console, la telecamera di bordo
+      // 2. la plancia: in 3D solo il velo leggero (polvere, telecamera di bordo e volo nell'ovale); in 2D l'immagine intera
       disegnaPlancia(t, W, H, ridotto);
 
       // 3. le bande che si ritirano, la grana sopra la plancia, la didascalia della telecamera
@@ -563,7 +589,9 @@ export default function Intro({
     const g = cv.getContext("2d")!;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, W, H);
-    plancia.current?.disegna(g, t, W, H, motore.current, ridotto);
+    const usa3d = opz.current.plancia3d && !!motore.current?.haPlancia3D;
+    if (usa3d) plancia.current?.disegnaSovra3D(g, t, W, H, ridotto);
+    else plancia.current?.disegna(g, t, W, H, motore.current, ridotto);
   };
 
   // ---- il disegno sopra (canvas 2D) ------------------------------------------------------
@@ -1107,6 +1135,10 @@ export default function Intro({
             <label>
               <input type="checkbox" checked={opzioni.voce} onChange={(e) => setOpzioni({ ...opzioni, voce: e.target.checked })} />
               con le voci (senza i loro testi)
+            </label>
+            <label>
+              <input type="checkbox" checked={opzioni.plancia3d} onChange={(e) => setOpzioni({ ...opzioni, plancia3d: e.target.checked })} />
+              plancia 3D
             </label>
             <span className="misura">{fps}</span>
           </div>
