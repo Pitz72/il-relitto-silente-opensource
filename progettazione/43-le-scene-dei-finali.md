@@ -736,4 +736,14 @@ del gioco, approvati integralmente il 7 dicembre 2026 e integrati in `main` con 
    `carta-stelle` (41,5 s) e filmato completo da 3 minuti e 50 secondi registrato direttamente dal motore di gioco
    compilato (1920 × 1080 a 30 fps), verificato e approvato dall’autore.
 
+## 18. Le frasi come sottotitoli (7 dicembre 2026)
 
+L’autore: «le frasi saranno tutte recitate. La modalità standard dovrebbe essere quella tipo sottotitoli». Vale per
+«Vivi» e per gli altri cinque finali.
+
+- Le frasi scritte stanno al centro della banda nera in basso, mai sopra l’immagine; le didascalie dei suoni nella
+  banda in alto. Non c’è più un posto diverso per ogni inquadratura.
+- Al massimo due righe, misurate a 1920 × 1080 su tutte le frasi, con i due caratteri e con «Testo grande». Con il
+  carattere ad alta leggibilità e «Testo grande» il limite è 1,98cqw: oltre, la frase del casco va su tre righe.
+- **Da chiedere all’autore**: quando la voce c’è, i sottotitoli di base si vedono o no? Oggi no (opzione
+  «Sottotitoli della cinematica», decisione del 30 ottobre).

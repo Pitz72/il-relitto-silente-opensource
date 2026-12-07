@@ -1307,15 +1307,15 @@ export default function Finale({
 
   const adesso = R.tratti.length ? trattoA(R, mostrato) : null;
   const frase = (d: Regia["dette"][number], i: number) => (
-    <div key={i} ref={(el) => void (testi.current[i] = el)} className={`detta di-${d.ripresa}`} aria-hidden="true">
-      {tipografico(d.testo)}
+    <div key={i} ref={(el) => void (testi.current[i] = el)} className="detta" aria-hidden="true">
+      <span>{tipografico(d.testo)}</span>
     </div>
   );
   const ore = useMemo(() => Array.from({ length: Math.floor(totale / 30) + 1 }, (_, i) => i * 30), [totale]);
 
   return (
     <div
-      className={`finale${revisione ? "" : " dal-gioco"}${!revisione && pronta && !inTitoli ? " in-corso" : ""}${R.momenti.stiva ? " con-la-stiva" : ""}`}
+      className={`finale${revisione ? "" : " dal-gioco"}${!revisione && pronta && !inTitoli ? " in-corso" : ""}`}
       data-carattere={carattere}
       data-testo={testoGrande ? "grande" : undefined}
       style={{ ["--barra" as string]: revisione ? "112px" : "0px" }}
@@ -1326,12 +1326,11 @@ export default function Finale({
           <canvas ref={spazio} aria-hidden="true" />
           <canvas ref={tela} className="tela" aria-hidden="true" />
           <div className="grana-finale" ref={strato} aria-hidden="true" style={{ backgroundImage: tessera ? `url(${tessera})` : undefined }} />
-          {R.dette.map((d, i) => (d.ripresa === "registro" ? null : frase(d, i)))}
         </Pellicola>
         <div className="banda su" />
         <div className="banda giu" />
-        {/* la riga del registro, stampata: sotto il quadro, sopra la banda nera */}
-        {R.dette.map((d, i) => (d.ripresa === "registro" ? frase(d, i) : null))}
+        {/* le frasi scritte, come sottotitoli: sotto il quadro, sopra la banda nera */}
+        {R.dette.map(frase)}
         <div className="suono" ref={suono} aria-hidden="true" />
         <div className="salta" ref={salta} aria-hidden="true">
           clic o Esc · salta

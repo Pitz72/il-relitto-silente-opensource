@@ -126,8 +126,9 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
   voce provvisoria). Dall’ultima mossa la scena parte, dura 3:27, i titoli salgono sul cielo, a 6:17 si torna al menu; 60
   fotogrammi al secondo, nessun errore nella pagina né nel flusso audio. `prova_eseguibile.py finali` e `salvataggi`
   riuscite. Due cose trovate, che si vedono **solo senza la voce di William**:
-  (1) le frasi scritte si leggono male sulle immagini 3D nuove (l’airlock, la mano, il ripiano). Proposta: tutte nella
-  banda nera in basso, come la riga del registro. **Aspetta il sì dell’autore**;
+  (1) le frasi scritte si leggono male sulle immagini 3D nuove (l’airlock, la mano, il ripiano). **Fatto**: ora
+  sono sottotitoli al centro della banda nera in basso (l’autore: «La modalità standard dovrebbe essere quella tipo
+  sottotitoli»; documento 43, §18). Da chiedere: di base si vedono anche quando la voce c’è?
   (2) silenzio completo da 4 a 22 secondi (tolto il portello) e da 49 a 76, le riprese da fuori: è la regola («fuori non
   c’è suono»), ma era pensata con la voce sopra. Se ne riparla quando ci sono le prese di Leonardo.
 

@@ -51,35 +51,26 @@
 /* la grana sopra le immagini della tela (la nave e il cielo hanno la loro, nel motore) */
 .finale .grana-finale { inset: 0; opacity: 0; mix-blend-mode: overlay; pointer-events: none; background-repeat: repeat; }
 
-/* le frasi: la voce di William, quando non si sente. Ogni inquadratura le mette dove l'immagine è vuota */
-.finale .detta { opacity: 0; visibility: hidden; text-align: center; left: 20cqw; width: 60cqw; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 1.77cqw; line-height: 1.42; color: var(--voce); text-shadow: 0 0 .7cqw rgba(0, 0, 0, .95), 0 0 .22cqw rgba(0, 0, 0, .95), 0 0 .08cqw #000; }
-.finale .detta.di-nero { top: 45%; text-shadow: none; }
-/* l'apertura con la stiva fuori fuoco: lì le frasi stanno in basso, come sulle altre immagini, con la loro ombra */
-.finale.con-la-stiva .detta.di-nero { top: auto; bottom: calc(12.8% + 2.6cqw); text-shadow: 0 0 .7cqw rgba(0, 0, 0, .95), 0 0 .22cqw rgba(0, 0, 0, .95), 0 0 .08cqw #000; }
-.finale .detta.di-risveglio, .finale .detta.di-oblo, .finale .detta.di-muso, .finale .detta.di-sola, .finale .detta.di-plancia, .finale .detta.di-partenza { bottom: calc(12.8% + 2.6cqw); }
-/* sopra la console, che è piena di luci, le frasi hanno dietro un'ombra larga e morbida */
-.finale .detta.di-risveglio, .finale .detta.di-oblo, .finale .detta.di-plancia { isolation: isolate; }
-.finale .detta.di-risveglio::before, .finale .detta.di-oblo::before, .finale .detta.di-plancia::before { content: ""; position: absolute; z-index: -1; inset: -1.3cqw -6cqw; background: radial-gradient(ellipse closest-side, rgba(0, 0, 0, .8), rgba(0, 0, 0, .62) 55%, rgba(0, 0, 0, 0)); }
-/* la riga del registro la scrive la penna sulla pagina: chi non sente la voce la legge anche stampata, sotto il
-   quadro, nella banda nera (sta sopra le bande: Finale.tsx la mette dopo) */
-.finale .detta.di-registro { left: 8cqw; width: 84cqw; top: 88.6%; text-shadow: none; }
-.finale .detta.di-pugno { left: 4.5cqw; width: 23cqw; top: 50%; text-align: left; }
-.finale .detta.di-ripiano { left: 22cqw; width: 48cqw; top: calc(12.8% + 2.4cqw); }
-.finale .detta.di-radio { top: calc(12.8% + 2.4cqw); }
-.finale .detta.di-comandi { left: 5cqw; width: 30cqw; top: 38%; text-align: left; }
+/* le frasi scritte sono sottotitoli (l'autore, 7 dicembre 2026: «La modalità standard dovrebbe essere quella tipo
+   sottotitoli»): tutte nello stesso posto, nella banda nera sotto il quadro, due righe al più. Sulle immagini chiare
+   non si leggevano. Finale.tsx le mette dopo le bande, fuori dalla pellicola: niente grana sulle parole. La larghezza
+   lascia libero «salta» a destra */
+.finale .detta { opacity: 0; visibility: hidden; left: 14cqw; width: 72cqw; bottom: 0; height: 12.8%; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 2cqw; line-height: 1.34; color: var(--voce); }
+.finale .detta > span { text-wrap: balance; }
 /* «Testo: grande» e il carattere Atkinson delle Opzioni, come nell'intro */
-.finale[data-testo="grande"] .detta { font-size: 2.02cqw; line-height: 1.36; }
+.finale[data-testo="grande"] .detta { font-size: 2.35cqw; line-height: 1.3; }
 .finale[data-testo="grande"] .suono { font-size: max(15px, 1.32cqw); }
 .finale[data-carattere="atkinson"] .detta, .finale[data-carattere="atkinson"] .suono { font-family: "Atkinson Hyperlegible Next", Verdana, sans-serif; font-style: normal; font-weight: 400; }
-.finale[data-carattere="atkinson"] .detta { font-size: 1.62cqw; }
-.finale[data-carattere="atkinson"][data-testo="grande"] .detta { font-size: 1.86cqw; }
+.finale[data-carattere="atkinson"] .detta { font-size: 1.72cqw; }
+.finale[data-carattere="atkinson"][data-testo="grande"] .detta { font-size: 1.96cqw; }
 
 /* le bande del formato, sopra a tutto il quadro */
 .finale .banda { left: 0; right: 0; height: 12.8%; background: #000; }
 .finale .banda.su { top: 0; }
 .finale .banda.giu { bottom: 0; }
 
-.finale .suono { left: 10cqw; right: 10cqw; bottom: 2.3%; text-align: center; font-family: var(--serif); font-style: italic; font-size: max(13px, 1.15cqw); color: var(--didascalia); opacity: 0; }
+/* le didascalie dei suoni nella banda di sopra: sotto ci sono le frasi */
+.finale .suono { left: 10cqw; right: 10cqw; top: 5%; text-align: center; font-family: var(--serif); font-style: italic; font-size: max(13px, 1.15cqw); color: var(--didascalia); opacity: 0; }
 .finale .salta { right: 2.4cqw; bottom: 4.2%; font-family: var(--mono); font-size: max(12px, .78cqw); letter-spacing: .14em; color: var(--tenue); opacity: 0; }
 .finale .preparazione { inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--tenue); }
 .finale .preparazione.errore { color: #ff8a80; white-space: pre-wrap; text-transform: none; letter-spacing: 0; padding: 24px; }

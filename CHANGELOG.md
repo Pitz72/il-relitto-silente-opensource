@@ -12,6 +12,7 @@ documenti di `progettazione/`.
 
 - **William racconta la sala delle teche e il vivaio** (Leonardo Tomassetti), con altre 28 battute: il groviglio che cerca la luce, il cavo spezzato, il bengala acceso, i germogli, la tavoletta.
 - **Il seme è piccolo come una mandorla** anche nel testo, come si vede nel finale.
+- **Nel finale «Vivi» le frasi di William sono sottotitoli**: in basso, al centro, sulla fascia nera, e più grandi con «Testo grande».
 
 ### Aggiunto
 
@@ -21,6 +22,7 @@ documenti di `progettazione/`.
 
 - **La grandezza del seme scuro** (`relitto-silente/vita.fav`; decisione dell’autore, 7 dicembre 2026): «della grandezza di una mandorla» al posto di «di un pugno chiuso». Nessuna sigla del copione si è spostata; `VI-043` diceva il testo di prima, esce dal gioco ed è da rifare.
 - Le righe «Per chi gioca» della 0.2.5-beta.18, non ancora pubblicata, dicono che cosa c’è di nuovo e non come è fatto (`sviluppo/VERSIONI.md`, §7), e non raccontano il finale. Non promettono più che William legga la riga del registro: la sua voce provvisoria non è nell’installazione.
+- **Le frasi della scena «Vivi» come sottotitoli** (`app/src/finali/Finale.tsx`, `finale.css`; decisione dell’autore, 7 dicembre 2026: «le frasi saranno tutte recitate. La modalità standard dovrebbe essere quella tipo sottotitoli»): tutte al centro della banda nera in basso, al massimo due righe, e non più sopra l’immagine in un posto diverso per ogni inquadratura. Le didascalie dei suoni stanno nella banda in alto. Documento 43, §18.
 
 ### Sicurezza
 
