@@ -688,3 +688,52 @@ stato toccato, solo annotato).
 Le domande del §9 restano aperte per quanto non detto qui: la stiva fuori fuoco (nessuna obiezione: la tengo come
 approvata, da confermare), la frase del seme.
 
+## 17. Rifacimento 3D del finale «Vivi» approvato dall’autore (7 dicembre 2026)
+
+Su richiesta dell’autore (undici punti iniziali + quattro rifiniture visive sul filmato registrato dal vivo dal motore
+del gioco, approvati integralmente il 7 dicembre 2026 e integrati in `main` con la versione `0.2.5-beta.18`), il finale
+«Vivi» è stato portato sul motore 3D della plancia e dell’airlock e attivato nella partita:
+
+1. **Apertura nell’airlock 3D con una sola tuta, sfilamento del casco e caduta POV in 3D** (`strumenti/finali/airlock.py`,
+   `app/public/finali/vivi/airlock-base.webp`, `airlock-caduta/{000…059}.webp`, `disegnaAirlock` in `Finale.tsx`): dal
+   modello dell’airlock è stata ricavata una copia separata (`C:\Users\Utente\Downloads\TEST 3D\airlock_finale_una_tuta.blend`,
+   originale intatto) senza la tuta indossata da William (`Tuta_1_Anteriore` e `Casco_1_Anteriore`). L’inquadratura apre
+   dall’interno del casco (bordo visiera in policarbonato, appannamento del respiro, sussulto sugli sganci, collare
+   opaco che si sfila verso l’alto con sbuffo d’aria fredda) e prosegue con una sequenza POV 3D di 60 fotogrammi
+   interpolati sub-frame fino alla caduta a terra con offuscamento progressivo e chiusura delle palpebre.
+2. **Plancia 3D dal vivo con il poster, console satinata, radio sul canale `CH-04` e 4 monitor di destra animati in
+   sequenza** (`app/src/intro/plancia3d.ts`, `app/src/intro/scala.ts`): le cinque riprese d’interno (`risveglio`, `oblo`,
+   `plancia`, `radio`, `comandi`) girano dal vivo in WebGL2 sulla plancia 3D con il poster e il radar vuoto; la
+   riflessione del piano d’acciaio spazzolato è stata resa satinata (rimosse le due strisce luminose verticali dei neon
+   a soffitto); `radio` inquadra direttamente `Console_Mod2` (`CMD KEYPAD // CH-04`, `04-882.5`, `SIG GAIN`, `LINK ACTV`
+   con impulso ambra); `comandi` inquadra i 4 monitor sulla paratia destra partendo da vetro spento e accendendoli uno
+   dopo l’altro con scansione CRT, bagliore iniziale e animazioni dal vivo (`AUX ON / LIFE-S`, `BIO-MON 01` con
+   oscilloscopio, `SIG-A 24.8 Hz` con orizzonte giroscopico e barre di spettro, `ENG-WARN` con celle di spinta in
+   sequenza e luce ambra sulla paratia).
+3. **Nuovo guanto EVA, seme bioluminescente, plancia 3D reale e radar vivo** (`strumenti/finali/mano_plancia3d.py`,
+   `app/public/finali/vivi/pugno/{000…120}.webp`, `mano-spenta/accesa.webp`, `ripiano-spento/acceso.webp`,
+   `disegnaRadarSuFoto` in `Finale.tsx`): copia dedicata `C:\Users\Utente\Downloads\TEST 3D\mano_seme_plancia3d.blend`
+   (originale della plancia intatto) con guanto EVA rifatto in geometria e materiali coerenti con la tuta, seme
+   realmente bioluminescente (emissione fisica e Fog Glow), sfondo della plancia 3D seduto in poltrona e proiezione
+   prospettica sfocata del radar verde che continua a ruotare dal vivo tanto sul pugno quanto sul seme posato sulla
+   console.
+4. **Deriva orbitale prima del pugno** (`sola` in `app/src/intro/scala.ts`): la macchina da presa scivola lateralmente
+   in orbita con lieve rollio e avanzamento dolce, eliminando del tutto l’illusione che la Santa Maria arretrasse.
+5. **Testo del risveglio e voce di William sul registro di bordo**: in `relitto-silente/finali.fav` e `frasi.ts` la
+   frase `R2` è stata riscritta senza formule da LLM e approvata dall’autore (*«Mi strappo il casco prima che la
+   pressione sia pareggiata, e l’aria fredda della stiva mi entra nei polmoni tutta insieme. È aria di casa.»*), con
+   copione (`copione.json`), `racconto.json`, `contesti.json` e trascrizioni aggiornati. La riga `V16` del registro
+   torna a William (`DEL_COMPUTER = new Set()`, `REGISTRI_FP` vuoto in `musica_file.rs`, `V16` in `VOCI_FP`,
+   `voce_provvisoria.py` e `voci.ts` rigenerati). *Nota aperta per la prossima sessione*: fuori dalla cinematica
+   (`app/src/motore/ponte.py`), verificare se spostare anche `SV-45-registro-carico-nessuno` quando Leonardo registrerà
+   il capitolo dei finali, e rigenerare il PDF del copione prima della sua sessione.
+6. **Chiusa «carta-stelle» attivata nella partita** (`regia.ts`, `registro.ts`, `Finale.tsx`, `Relitto.tsx`): la riga
+   del registro si scrive prima a inchiostro sul foglio di carta del diario di bordo, poi il foglio si dissolve nello
+   spazio profondo con la Via Lattea (senza aloni scuri sui tratti), la calligrafia passa al bianco avorio, svanisce e
+   lascia spazio ai titoli di coda ospitati sul cielo. `Relitto.tsx` apre «Vivi» con `apertura="stiva"` e
+   `chiusa="carta-stelle"` e, finiti i titoli dentro la scena, rientra pulito al menu (`alMenu("finita")`).
+7. **Filmati consegnati** (fuori da git, in `consegne/Finale Vivi 3D 2026-12-07/`): micro-sequenza dedicata
+   `carta-stelle` (41,5 s) e filmato completo da 3 minuti e 50 secondi registrato direttamente dal motore di gioco
+   compilato (1920 × 1080 a 30 fps), verificato e approvato dall’autore.
+
+
