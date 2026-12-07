@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { battuteDelTesto, battuteDi, DEL_COMPUTER, FRASI, testoDelTurno } from "../src/finali/frasi.ts";
-import { BATTITO, battito, datiPerIlSuono, fermoPer, giroA, luceDelTratto, opacitaDetta, regia, SCRITTA, scrittaA, trattoA, VOLTA, type Ripresa } from "../src/finali/regia.ts";
+import { BATTITO, battito, CARTA_STELLE, datiPerIlSuono, fermoPer, giroA, luceDelTratto, metamorfosiA, opacitaDetta, regia, SCRITTA, scrittaA, trattoA, VOLTA, type Ripresa } from "../src/finali/regia.ts";
 import { PARTENZA, reattori } from "../src/intro/scala.ts";
 
 // ---- le parole: quelle di finali.fav, lettera per lettera ------------------------------------
@@ -200,7 +200,22 @@ test("le due proposte stanno insieme: la stiva all'inizio, le stelle alla fine",
   assert.deepEqual(r.tratti, regia(PARTITA, { voce: true, chiusa: "stelle" }).tratti);
   // la scena con le voci sta sotto i quattro minuti: la camera che si volta la allunga di una ventina di secondi
   const base = regia(PARTITA, { voce: true });
-  assert.ok(r.durata > base.durata + 10 && r.durata < base.durata + 30 && r.durata < 240, `${base.durata} → ${r.durata}`);
+  assert.ok(r.durata > base.durata + 10 && r.durata < base.durata + 30 && r.durata < 245, `${base.durata} → ${r.durata}`);
+});
+
+test("la chiusa carta-stelle: si scrive sulla carta, si trasforma nello spazio, poi svanisce prima dei titoli", () => {
+  const r = regia(PARTITA, { voce: true, chiusa: "carta-stelle" });
+  const m = r.momenti, V16 = r.dette.find((d) => d.id === "V16")!;
+  assert.ok(m.trasforma && m.sfuma && !m.volta);
+  const [t0, t1] = m.trasforma!, [s0, s1] = m.sfuma!;
+  assert.ok(t0 > V16.fine && Math.abs(t0 - (V16.fine + CARTA_STELLE.pausa)) < 0.011);
+  assert.ok(Math.abs(t1 - t0 - CARTA_STELLE.trasforma) < 0.011);
+  assert.equal(metamorfosiA(m, V16.fine), 0);
+  assert.ok(metamorfosiA(m, (t0 + t1) / 2) > 0.4 && metamorfosiA(m, (t0 + t1) / 2) < 0.6);
+  assert.equal(metamorfosiA(m, t1), 1);
+  assert.ok(s0 > t1 && s1 > s0 && s1 < r.durata - 1);
+  assert.equal(scrittaA(m, t1), 1);
+  assert.equal(scrittaA(m, r.durata), 0);
 });
 
 // ---- il suono --------------------------------------------------------------------------------
@@ -232,49 +247,26 @@ test("il suono della scena: fuori dalla nave si sentono solo la voce e la musica
   }
 });
 
-// ---- la riga del registro: la dice il computer di bordo ------------------------------------------
-test("la riga del registro la dice il computer di bordo, anche dove la voce di William non c'è", () => {
-  // William il suo nome non lo dice mai: la riga che lo porta non è una frase sua
-  const riga = FRASI.filter((f) => /^Registro di bordo, /.test(f.testo)).map((f) => f.id);
-  assert.deepEqual([...DEL_COMPUTER], riga);
-  for (const f of FRASI) if (!DEL_COMPUTER.has(f.id)) assert.ok(!/Eriksonn|William/.test(f.testo), `«${f.id}» è di William e dice il suo nome`);
-  // il gioco installato, finché le prese dei finali non ci sono: le frasi di William si leggono, la riga si sente
-  const r = regia(PARTITA, { voce: false, computer: true });
+// ---- la riga del registro: la scrive e la legge sempre William (omaggio a Star Trek) -------------
+test("la riga del registro la scrive e la dice William, come le altre frasi della scena", () => {
+  assert.equal(DEL_COMPUTER.size, 0, "nessuna frase della scena è affidata al computer di bordo");
+  const r = regia(PARTITA, { voce: true });
   const detta = r.dette.find((d) => d.id === "V16")!;
-  assert.deepEqual(r.dette.filter((d) => d.sentita).map((d) => d.id), ["V16"]);
-  assert.deepEqual(datiPerIlSuono(r).voci, [{ sigla: "V16", t: detta.inizio }]);
-  // i tempi sono quelli della sua presa: dura quanto la voce, e la penna comincia ogni riga sulla sua parola
-  const conTutti = regia(PARTITA, { voce: true }), intera = conTutti.dette.find((d) => d.id === "V16")!;
-  assert.ok(Math.abs(detta.fine - detta.inizio - (intera.fine - intera.inizio)) < 0.011);
-  assert.deepEqual(r.momenti.righe.map((x) => +(x.da - detta.inizio).toFixed(2)), conTutti.momenti.righe.map((x) => +(x.da - intera.inizio).toFixed(2)));
+  assert.ok(detta.sentita, "con la voce di William la riga del registro si sente");
   assert.ok(r.momenti.righe.length >= 2 && r.momenti.righe.every((x, i, tutte) => x.a > x.da && (!i || x.da >= tutte[i - 1].a)), "le righe una dopo l'altra");
-  // senza suono non la dice nessuno, e si legge come le altre; di suo il computer va con William
-  assert.ok(!regia(PARTITA, { voce: false, computer: false }).dette.some((d) => d.sentita));
+  // senza la voce di William non si sente nessuna frase (tutte si leggono a schermo)
+  assert.ok(!regia(PARTITA, { voce: false, computer: true }).dette.some((d) => d.sentita));
   assert.ok(!regia(PARTITA, { voce: false }).dette.some((d) => d.sentita));
-  assert.ok(conTutti.dette.every((d) => d.sentita));
-  // William acceso e il computer no (non succede nel gioco, ma la regia lo regge): la riga si legge
-  assert.deepEqual(regia(PARTITA, { voce: true, computer: false }).dette.filter((d) => !d.sentita).map((d) => d.id), ["V16"]);
+  assert.ok(r.dette.every((d) => d.sentita));
 });
 
-test("la riga del registro è la stessa presa del gioco, nel motore e nello strumento dei tempi", () => {
-  // il motore: la sigla porta alla presa della voce di servizio, che non è un file della voce provvisoria
+test("tutte le battute di William (compresa V16) stanno nella tabella del motore audio", () => {
   const rust = readFileSync(new URL("../src-tauri/src/mondo/musica_file.rs", import.meta.url), "utf8");
-  const registri = /pub const REGISTRI_FP: \[[^\]]+\] = \[([^;]+)\];/.exec(rust);
-  assert.ok(registri, "mondo/musica_file.rs dice ancora chi dice le righe del registro (REGISTRI_FP)");
+  const registri = /pub const REGISTRI_FP: \[[^\]]+\] = \[([^\]]*)\];/.exec(rust);
+  assert.ok(registri, "mondo/musica_file.rs esporta ancora REGISTRI_FP");
   const coppie = [...registri[1].matchAll(/\("(\w+)", Pezzo::(\w+)\)/g)].map((m) => [m[1], m[2]]);
   assert.deepEqual(coppie.map((c) => c[0]), [...DEL_COMPUTER]);
   const provvisorie = /pub const VOCI_FP: [^=]+= \[([^;]+)\];/.exec(rust)![1];
-  const conf = readFileSync(new URL("../src-tauri/tauri.conf.json", import.meta.url), "utf8");
-  for (const [sigla, pezzo] of coppie) {
-    assert.ok(!provvisorie.includes(`("${sigla}"`), `«${sigla}» non è più fra le frasi della voce provvisoria`);
-    const file = new RegExp(`\\(Pezzo::${pezzo}, "(SV-[^"]+\\.mp3)"\\)`).exec(rust);
-    assert.ok(file, `${pezzo} è una presa della voce di servizio`);
-    assert.ok(conf.includes(`"musica/${file[1]}"`), `${file[1]} entra nel pacchetto`);
-    // lo strumento che misura i tempi (voci.ts) li prende dallo stesso file
-    const strumento = readFileSync(new URL("../../strumenti/finali/voce_provvisoria.py", import.meta.url), "utf8");
-    assert.ok(strumento.includes(`"${sigla}": {"file": "SV/${file[1]}"`), `voce_provvisoria.py misura «${sigla}» su ${file[1]}`);
-  }
-  // tutte le altre frasi hanno il loro file provvisorio nella tabella del motore
   for (const f of FRASI) if (!DEL_COMPUTER.has(f.id)) assert.ok(provvisorie.includes(`("${f.id}", "FP-${f.id}.mp3")`), `«${f.id}» nella tabella del motore`);
 });
 

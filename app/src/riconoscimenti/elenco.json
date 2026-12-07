@@ -336,23 +336,30 @@
    "licenza": "dell’autore"
   },
   {
+   "file": "{000…059}.webp",
+   "che_cosa": "l’airlock 3D della Santa Maria (con una sola tuta rimasta nella nicchia) e la sequenza POV della caduta sul pavimento in 60 fotogrammi, nell’apertura del finale «Vivi»",
+   "da_dove": "resi in Blender (Cycles) da strumenti/finali/airlock.py sul modello dedicato airlock_finale_una_tuta.blend (copia separata dall’originale); **nessuna immagine generata da strumenti di IA**",
+   "autore": "Simone Pizzi",
+   "licenza": "dell’autore"
+  },
+  {
    "file": "{000…120}.webp",
-   "che_cosa": "il pugno nel guanto della tuta che si apre sul seme, nella scena del finale «Vivi»: 121 fotogrammi, quattro secondi",
-   "da_dove": "resi in Blender da strumenti/finali/pugno.py (il guanto, il seme, la luce e la macchina di strumenti/finali/mano.py, costruiti da zero in codice), con il bagliore di strumenti/finali/immagini.py; **nessuna immagine generata da strumenti di IA**",
+   "che_cosa": "il pugno nel guanto EVA della tuta che si apre sul seme, seduto nella plancia 3D della Santa Maria (121 fotogrammi, quattro secondi)",
+   "da_dove": "resi in Blender (Cycles) da strumenti/finali/mano_plancia3d.py dentro la copia dedicata mano_seme_plancia3d.blend (il guanto EVA rifatto in codice e il seme bioluminescente con sfondo della plancia 3D e radar vivo in codice); **nessuna immagine generata da strumenti di IA**",
    "autore": "Simone Pizzi",
    "licenza": "dell’autore"
   },
   {
    "file": "mano-spenta.webp e mano-accesa.webp",
-   "che_cosa": "la mano aperta con il seme nel palmo, spento e acceso, nella scena del finale «Vivi» (il battito verde lo fa la scena, posando la seconda sulla prima)",
-   "da_dove": "rese in Blender da strumenti/finali/pugno.py (--fermi), con il bagliore di strumenti/finali/immagini.py; **nessuna immagine generata da strumenti di IA**",
+   "che_cosa": "la mano aperta con il seme nel palmo, spento e acceso, nella plancia 3D della Santa Maria (il battito bioluminescente lo compone la scena)",
+   "da_dove": "resi in Blender (Cycles) da strumenti/finali/mano_plancia3d.py (con bagliore bioluminescente fisico emesso dal seme); **nessuna immagine generata da strumenti di IA**",
    "autore": "Simone Pizzi",
    "licenza": "dell’autore"
   },
   {
    "file": "ripiano-spento.webp e ripiano-acceso.webp",
-   "che_cosa": "il seme sul ripiano della plancia, spento e acceso, nella scena del finale «Vivi»",
-   "da_dove": "rese in Blender da strumenti/finali/ripiano.py (la mensola d’acciaio della plancia rifatta in codice, il seme e la luce di strumenti/finali/mano.py), con il bagliore di strumenti/finali/immagini.py; **nessuna immagine generata da strumenti di IA**",
+   "che_cosa": "il seme posato sul piano della console 3D davanti al radar vivo della plancia, spento e acceso",
+   "da_dove": "resi in Blender (Cycles) da strumenti/finali/mano_plancia3d.py; **nessuna immagine generata da strumenti di IA**",
    "autore": "Simone Pizzi",
    "licenza": "dell’autore"
   },

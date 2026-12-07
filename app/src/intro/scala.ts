@@ -25,7 +25,8 @@
 //  destro.
 // ============================================================================
 
-import { Plancia3D, cameraPlancia3D, otticaObloDa3D, type TempiPlancia3D } from "./plancia3d.ts";
+import { Plancia3D, cameraPlancia3D, cameraPlancia3DFinale, otticaObloDa3D, type StatoPlancia3DFinale, type TempiPlancia3D } from "./plancia3d.ts";
+export type { StatoPlancia3DFinale, TempiPlancia3D };
 
 // I tre ultimi sono delle scene dei finali (documento 43; app/src/finali): il muso della nave da sotto la prua, la
 // nave sola dove c'era il fuso, la partenza verso il Sole.
@@ -316,10 +317,10 @@ function allargata(cam: Inquadratura, a: { distanza: number; fov: number }): Inq
  *  (centimetri al secondo), a velocità costante. Niente fuso: non c'è più. */
 export const MUSO = { da: [44.5, -7.4, 18.5] as V3, verso: [38.5, -1.6, 0] as V3, fov: 42, carrello: [-0.07, 0.012, -0.045] as V3 };
 /** La nave sola (sulla frase «Forse la massa nera è andata alla deriva»): la camera guarda dove guardava alla fine
- *  della scala, e dove c'era il fuso c'è il cielo intero, con il nucleo della galassia. La nave è piccola e ferma, in
- *  basso a sinistra; la camera arretra piano, a passo costante sulla scala logaritmica (`da` → `a` metri in `in`
- *  secondi). `posto`: dove sta la nave nel quadro (0–1, dall'alto a sinistra). */
-export const SOLA = { da: 200, a: 430, in: 18, fov: 42, posto: [0.4, 0.57] as [number, number] };
+ *  della scala, e dove c'era il fuso c'è il cielo intero, con il nucleo della galassia. La Santa Maria è a motori
+ *  spenti e scivola appena in avanti alla deriva mentre la camera le orbita piano intorno di lato (niente arretramento
+ *  che la faccia sembrare in retromarcia: nota dell'autore, 6 dicembre 2026). `posto`: dove sta la nave nel quadro. */
+export const SOLA = { distanza: 255, in: 18, fov: 42, posto: [0.42, 0.56] as [number, number], orbita: 6.5, deriva: 16, roll0: -2.2, roll1: 0.9 };
 /** La partenza (sulla frase «Il reattore ricomincia a cantare il suo re… e la Santa Maria si allontana»): la scala
  *  dell'intro all'incontrario. La camera è ferma, a poppa e appena a babordo; i quattro scarichi si accendono (le
  *  braci si scaldano, poi la fiamma scoppia), e la nave se ne va diritta verso il Sole, a passo costante sulla
@@ -371,12 +372,27 @@ function delFinale(q: "muso" | "sola" | "partenza", t: number, tempi?: TempiPart
   }
   if (q === "sola") {
     const S = SOLA;
-    const D = Math.exp(lerp(Math.log(S.da), Math.log(S.a), t / S.in));
-    const destra = norm(croce(DIREZIONE, [0, 1, 0])), su = croce(destra, DIREZIONE);
+    const k = clamp01(t / S.in);
+    const D = S.distanza;
+    // Lenta orbita laterale attorno allo scafo a motori spenti + impercettibile deriva in avanti (+X)
+    const ang = rad(lerp(-S.orbita * 0.45, S.orbita * 0.55, morbido(k)));
+    const ca = Math.cos(ang), sa = Math.sin(ang);
+    const dir: V3 = norm([DIREZIONE[0] * ca - DIREZIONE[2] * sa, DIREZIONE[1] + lerp(0.012, -0.014, k), DIREZIONE[0] * sa + DIREZIONE[2] * ca]);
+    const destra = norm(croce(dir, [0, 1, 0])), su = croce(destra, dir);
     const tanX = Math.tan(rad(S.fov) / 2), tanY = tanX / (16 / 9);
-    // la camera mira accanto alla nave, quanto serve perché la nave stia al suo posto nel quadro
-    const mira = somma(per(destra, (0.5 - S.posto[0]) * 2 * tanX * D), per(su, (S.posto[1] - 0.5) * 2 * tanY * D));
-    return { pos: somma(mira, per(DIREZIONE, -D)), nave: [0, 0, 0], fov: rad(S.fov), avanti: DIREZIONE, sprite: "sola", faro: false, fuso: false, polvere: false };
+    const nave: V3 = [lerp(-S.deriva * 0.4, S.deriva * 0.6, k), lerp(0.6, -0.5, k), 0];
+    const mira = somma(nave, somma(per(destra, (0.5 - S.posto[0]) * 2 * tanX * D), per(su, (S.posto[1] - 0.5) * 2 * tanY * D)));
+    return {
+      pos: somma(mira, per(dir, -D)),
+      nave,
+      fov: rad(S.fov),
+      avanti: dir,
+      roll: rad(lerp(S.roll0, S.roll1, morbido(k))),
+      sprite: "sola",
+      faro: false,
+      fuso: false,
+      polvere: false,
+    };
   }
   const P = PARTENZA;
   const u = clamp01((t - (tempi?.parte ?? P.parte)) / P.dura);
@@ -1477,6 +1493,55 @@ export class Scala {
     );
   }
 
+  /** Disegna la plancia 3D con il poster per le cinque inquadrature interne del finale «Vivi» (solo stelle
+   *  fuori dall'oblò, radar vuoto, luce verde del seme, radio ambra e i 4 CRT di destra che si svegliano). */
+  quadroPlancia3DFinale(
+    stato: StatoPlancia3DFinale,
+    ritaglio: { x: number; y: number; w: number; h: number },
+    opz: OpzioniQuadro = {},
+  ): void {
+    if (!this.plancia3d?.dati) return;
+    this.dimensiona(!!opz.ridotta);
+    const B = this.B!;
+    const cam3d = cameraPlancia3DFinale(stato);
+    const proj = otticaObloDa3D(cam3d, this.plancia3d.dati, ritaglio, B.w, B.h);
+
+    // 1. Solo cielo e stelle dietro il foro 3D dell'oblò (nessun fuso nero, nessun faro)
+    this.disegna("plancia", stato.t, B.scena, {
+      ridotta: opz.ridotta,
+      ottica: proj.ottica,
+      senzaFuso: true,
+      faro: 0,
+      grana: false,
+      vignetta: false,
+      riflessi: false,
+    });
+
+    // 2. La plancia 3D con il poster, luci dinamiche del finale e profondità di campo ottica reale
+    this.plancia3d.disegnaSopra(B.scena, cam3d, proj.VP, proj.basi, ritaglio, {
+      t: stato.t,
+      faro: 0,
+      ridotta: !!opz.ridotta,
+      ridotto: !!stato.ridotto,
+      finale: stato,
+    });
+
+    // 3. Bagliore HDR, ACES filmico, vignetta e grana coerenti con il resto del finale
+    const ritagliato = ritaglio.w < 0.999 || ritaglio.h < 0.999;
+    this.finale(
+      0,
+      this.bagliore(B.scena, false),
+      Math.floor(stato.t * 24),
+      {
+        ...opz,
+        riflessi: false,
+        grana: opz.grana ?? true,
+        vignetta: opz.vignetta ?? true,
+      },
+      ritagliato ? [ritaglio.x, ritaglio.y, ritaglio.w, ritaglio.h] : undefined,
+    );
+  }
+
   /** Il movimento ridotto: due quadri fermi e una dissolvenza (0 il primo, 1 il secondo). */
   dissolvenza(q: Quadro, tA: number, tB: number, misto: number, opz: OpzioniQuadro = {}, opzB: OpzioniQuadro = opz): void {
     this.dimensiona(!!opz.ridotta);
@@ -1634,7 +1699,7 @@ export class Scala {
     const W = quadrata ? lato : Math.round(w * k), H = quadrata ? lato : Math.round(h * k);
     // I quadri dell'intro con panoramica e rollio lieve cuociono il cielo con margine largo (1,34×), così stelle
     // e Via Lattea ruotano solidali con la camera senza mai rifare il forno né toccarne i bordi
-    const margineForno = q === "margine" || q === "passaggio" || q === "scala" || q === "sensori" || q === "cerca" ? 1.34 : 1.01;
+    const margineForno = q === "margine" || q === "passaggio" || q === "scala" || q === "sensori" || q === "cerca" || q === "sola" ? 1.34 : 1.01;
     const tanX = Math.tan(inquadratura(q, 0).fov / 2) * margineForno, tanY = quadrata ? tanX : (tanX * H) / W;
     // la stessa tessitura, se la misura è quella: rifarla a ogni fotogramma non deve chiedere memoria nuova
     let b: Bersaglio;

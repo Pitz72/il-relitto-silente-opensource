@@ -264,17 +264,19 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
   /** il motore audio suona davvero (c'è un dispositivo): se no, nell'intro le parole delle voci compaiono scritte */
   const [audioVivo, setAudioVivo] = useState(true);
 
-  // ---- la scena del finale (documento 43): per ora «Vivi». L'ultimo turno la apre sopra il gioco; finita, i
-  // titoli di coda. Se non si può fare (niente WebGL2, un testo che non conosce) il finale resta com'era, scritto.
-  // I file della voce di William: finché è una sintesi di prova non stanno nell'installatore, e allora le sue
-  // frasi si leggono. La riga del registro la dice il computer di bordo, e la sua presa c'è sempre, come nel gioco
+  // ---- la scena del finale (documento 43): per ora «Vivi», con stiva 3D in apertura e carta-stelle in chiusura.
+  // L'ultimo turno la apre sopra il gioco; i titoli di coda salgono sul cielo dentro la scena stessa, e quando
+  // finiscono si torna al menu con la partita chiusa. Se non si può fare (niente WebGL2, un testo che non conosce)
+  // il finale resta com'era, scritto. I file della voce di William (compresa la riga del registro): finché è una
+  // sintesi di prova non stanno nell'installatore, e allora le sue frasi si leggono.
   const vociDellaScena = useRef({ william: false, computer: false });
   const nelGioco = schermata.tipo === "gioco";
   useEffect(() => {
     if (!nelGioco || prova !== undefined || DEMO) return;
     let vivo = true;
     void vociDelFinale(FRASI.filter((f) => !DEL_COMPUTER.has(f.id)).map((f) => f.id)).then((si) => void (vivo && (vociDellaScena.current.william = si)));
-    void vociDelFinale([...DEL_COMPUTER]).then((si) => void (vivo && (vociDellaScena.current.computer = si)));
+    if (DEL_COMPUTER.size > 0) void vociDelFinale([...DEL_COMPUTER]).then((si) => void (vivo && (vociDellaScena.current.computer = si)));
+    else vociDellaScena.current.computer = false;
     // il codice della scena si scarica adesso, perché alla fine non ci sia da aspettarlo
     void import("./finali/Finale").catch(() => undefined);
     return () => {
@@ -296,7 +298,7 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
     },
     [segnaFinale, prova],
   );
-  const scenaFinita = useCallback(() => aiTitoli(), [aiTitoli]);
+  const scenaFinita = useCallback(() => alMenu("finita"), [alMenu]);
   const scenaRinunciata = useCallback(() => {
     setScena(null);
     setScenaMancata((n) => n + 1);
@@ -532,6 +534,8 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
               })()}
               carattere={opzioni.carattere}
               testoGrande={opzioni.testoGrande}
+              apertura="stiva"
+              chiusa="carta-stelle"
               onFine={scenaFinita}
               onRinuncia={scenaRinunciata}
             />

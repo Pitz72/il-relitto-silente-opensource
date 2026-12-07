@@ -309,7 +309,7 @@ pub enum Pezzo {
 
 /// Le frasi delle scene dei finali e i loro file (`audio/musica-ia/FP/`): la sigla è quella di
 /// `app/src/finali/frasi.ts` (R il risveglio comune, V «Vivi»), ed è quella che manda la pagina.
-pub const VOCI_FP: [(&str, &str); 23] = [
+pub const VOCI_FP: [(&str, &str); 24] = [
     ("R1", "FP-R1.mp3"),
     ("R2", "FP-R2.mp3"),
     ("R3", "FP-R3.mp3"),
@@ -333,12 +333,12 @@ pub const VOCI_FP: [(&str, &str); 23] = [
     ("V13", "FP-V13.mp3"),
     ("V14", "FP-V14.mp3"),
     ("V15", "FP-V15.mp3"),
+    ("V16", "FP-V16.mp3"),
 ];
 
-/// La riga del registro di bordo che chiude un finale non è di William, che il suo nome non lo dice mai
-/// (relitto.fav): la dice il computer di bordo, con la voce di servizio, e nel gioco la sua presa c'è già
-/// (`VOCI_SV`). Nella scena è la stessa presa, al secondo in cui la penna comincia a scriverla.
-pub const REGISTRI_FP: [(&str, Pezzo); 1] = [("V16", Pezzo::Sv45)];
+/// Eventuali righe dei finali dette dal computer di bordo anziché da William. Vuoto dal 7 dicembre 2026:
+/// per decisione dell'autore (documento 43, §16, omaggio a Star Trek) la riga del registro la legge sempre William.
+pub const REGISTRI_FP: [(&str, Pezzo); 0] = [];
 
 /// Le battute delle voci della nave e i loro file: il nome senza «.mp3» è quello che manda il
 /// ponte (`VOCI_NAVE` in ponte.py).

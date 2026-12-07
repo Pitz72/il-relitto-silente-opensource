@@ -69,13 +69,14 @@ async function pagina() {
   if (parametri.has("finale")) {
     const { battuteDi } = await import("./finali/frasi");
     const varianti = (parametri.get("varianti") ?? "").split(",").filter(Boolean);
+    const ch = parametri.get("chiusa");
     return (
       <Finale
         battute={battuteDi(varianti)}
         revisione={parametri.has("revisione")}
         voce={parametri.has("voce")}
         apertura={parametri.get("apertura") === "stiva" ? "stiva" : "nero"}
-        chiusa={parametri.get("chiusa") === "stelle" ? "stelle" : "carta"}
+        chiusa={ch === "stelle" || ch === "carta-stelle" ? ch : "carta"}
         titoliDiProva={Number(parametri.get("titoli")) || 0}
       />
     );

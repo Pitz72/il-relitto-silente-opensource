@@ -83,13 +83,9 @@ DETTO = {
 }
 
 
-# Le battute che hanno già la loro presa vera, e non sono di William: il file (in audio/musica-ia/) e quante parole
-# scritte cominciano in ogni tratto di parlato, fra una pausa e l'altra (zero: il tratto continua la parola di prima).
-# Di queste si misurano i tempi dal file.
-PRESE_VERE = {
-    # «Registro di bordo, | TSC- | 1972. | Operatore W. | T. Eriksonn. | Rotta ripresa. | Carico: | nessuno.»
-    "V16": {"file": "SV/SV-45-registro-carico-nessuno.mp3", "gruppi": [3, 1, 0, 2, 2, 2, 1, 1]},
-}
+# Eventuali battute lette da una presa già esistente fuori da William. Vuoto dal 7 dicembre 2026:
+# la riga del registro di bordo (V16) la scrive e la dice sempre William (omaggio a Star Trek).
+PRESE_VERE = {}
 
 
 def frasi():
@@ -232,7 +228,7 @@ def main():
         "// La voce provvisoria delle scene dei finali (strumenti/finali/voce_provvisoria.py, generato: non si ritocca a\n"
         "// mano). Una sintesi di base, «Microsoft Cosimo», finché non arrivano le prese di Leonardo Tomassetti. Per ogni\n"
         "// battuta: quanto dura il suo file (audio/musica-ia/FP/FP-<sigla>.mp3) e quando comincia ogni sua parola, in secondi.\n"
-        "// La riga del registro (V16) è la presa vera della voce di servizio, che nel gioco c'è già: i suoi tempi sono misurati.\n"
+        "// Anche la riga del registro (V16) la legge William (omaggio a Star Trek: decisione dell'autore, 6 dicembre 2026).\n"
         f"export const VOCI: Record<string, {{ dura: number; parole: number[] }}> = {corpo};\n",
         encoding="utf-8", newline="\n")
     totale = sum(v["dura"] for v in ordinata.values())

@@ -25,9 +25,9 @@ import { mandaFinale } from "../gioco/suono";
 import { BANDA, otticaOblo } from "../intro/plancia";
 import { MUSO, PARTENZA, Scala, SOLA, SOLE_NAVE } from "../intro/scala";
 import { tipografico, type Battuta } from "./frasi";
-import { PlanciaDelFinale, posa, type Interno, type Stato } from "./plancia";
-import { APERTURA, battito, datiPerIlSuono, formatoTempo, fra, giroA, luceDelTratto, morbido, opacitaDetta, regia, scrittaA, trattoA, VOLTA, type Apertura, type Chiusa, type Momenti, type Regia, type Ripresa } from "./regia";
-import { disegnaRegistro, scriviSulCielo, type Area } from "./registro";
+import { PlanciaDelFinale, PIENO, posa, type Interno, type Stato } from "./plancia";
+import { APERTURA, battito, datiPerIlSuono, formatoTempo, fra, giroA, luceDelTratto, metamorfosiA, morbido, opacitaDetta, regia, scrittaA, trattoA, VOLTA, type Apertura, type Chiusa, type Momenti, type Regia, type Ripresa } from "./regia";
+import { disegnaRegistro, disegnaRegistroVersoCielo, scriviSulCielo, type Area } from "./registro";
 import Titoli, { type TitoliVivi } from "../riconoscimenti/Titoli";
 import "../stile/caratteri.css";
 import "./finale.css";
@@ -55,8 +55,9 @@ interface Immagini {
   manoAccesa: HTMLImageElement;
   ripianoSpento: HTMLImageElement;
   ripianoAcceso: HTMLImageElement;
-  /** la stiva fuori fuoco (l'apertura «stiva»): due sfocature della stessa vista */
+  /** la stiva / airlock 3D in prima persona: immagine nitida, sfocatura per offuscamento e sequenza caduta POV */
   stiva: Sfocate | null;
+  airlock: { base: HTMLImageElement; offuscata: HTMLCanvasElement; caduta: HTMLImageElement[] } | null;
 }
 interface Sfocate {
   lieve: HTMLCanvasElement;
@@ -64,9 +65,150 @@ interface Sfocate {
 }
 
 const FOTOGRAMMI = 121;
+const CADUTA_FOTOGRAMMI = 60;
 /** dove sta il seme nelle due immagini (0–1 del quadro): la camera si avvicina verso di lui */
-const SEME_MANO = { x: 0.57, y: 0.65 };
-const SEME_RIPIANO = { x: 0.62, y: 0.68 };
+const SEME_MANO = { x: 0.509, y: 0.668 };
+const SEME_RIPIANO = { x: 0.508, y: 0.745 };
+/** i 4 vertici dello schermo verde del radar (TL, TR, BR, BL in 0–1 dell'immagine sorgente, proiettati esattamente da Blender) */
+type QuadNorm = readonly [readonly [number, number], readonly [number, number], readonly [number, number], readonly [number, number]];
+const RADAR_MANO: QuadNorm = [[0.5227, 0.0086], [0.6472, 0.0076], [0.6610, 0.2632], [0.5384, 0.2898]];
+const RADAR_RIPIANO: QuadNorm = [[0.3402, -0.5930], [0.7428, -0.4887], [0.7837, 0.2375], [0.3836, 0.2846]];
+
+/** Disegna dal vivo lo schermo verde del radar vuoto dentro la cornice del monitor sfocato in `ripiano` e `pugno`,
+ *  così la spazzata del radar continua a girare allo stesso passo della plancia 3D (3 s/giro) senza mai fermarsi! */
+function disegnaRadarSuFoto(
+  g: CanvasRenderingContext2D,
+  q: Area,
+  vicino: number,
+  c: { x: number; y: number },
+  t: number,
+  quad: QuadNorm,
+  sfocaPx: number,
+  fermo: boolean,
+): void {
+  // Mappa un punto normalizzato (nx, ny) dell'immagine sorgente nel rettangolo visibile `q` dopo il crop di `posa2`
+  const sx0 = c.x * (1 - 1 / vicino);
+  const sy0 = c.y * (1 - 1 / vicino);
+  const mapPt = (nx: number, ny: number): [number, number] => [
+    q.x + (nx - sx0) * vicino * q.w,
+    q.y + (ny - sy0) * vicino * q.h,
+  ];
+  // Interpolazione bilineare esatta dentro i 4 vertici prospettici del monitor (u=0..1 sinistra->destra, v=0..1 alto->basso)
+  const [tl, tr, br, bl] = quad;
+  const P = (u: number, v: number): [number, number] => {
+    const nx = (1 - u) * (1 - v) * tl[0] + u * (1 - v) * tr[0] + u * v * br[0] + (1 - u) * v * bl[0];
+    const ny = (1 - u) * (1 - v) * tl[1] + u * (1 - v) * tr[1] + u * v * br[1] + (1 - u) * v * bl[1];
+    return mapPt(nx, ny);
+  };
+  const scala = q.w / 1920;
+
+  g.save();
+  // Ritaglia esattamente dentro il vetro CRT (a filo della cornice nera)
+  const ins = 0.006;
+  const cTL = P(ins, ins), cTR = P(1 - ins, ins), cBR = P(1 - ins, 1 - ins), cBL = P(ins, 1 - ins);
+  g.beginPath();
+  g.moveTo(cTL[0], cTL[1]);
+  g.lineTo(cTR[0], cTR[1]);
+  g.lineTo(cBR[0], cBR[1]);
+  g.lineTo(cBL[0], cBL[1]);
+  g.closePath();
+  g.clip();
+
+  // Fondo vetro CRT scuro verde-fosforo (sostituisce pulitamente la spazzata statica cotta nel fotogramma!)
+  const gBg = g.createLinearGradient(cTL[0], cTL[1], cBR[0], cBR[1]);
+  gBg.addColorStop(0, "rgb(14,44,24)");
+  gBg.addColorStop(0.55, "rgb(22,62,34)");
+  gBg.addColorStop(1, "rgb(18,50,28)");
+  g.fillStyle = gBg;
+  g.fillRect(q.x, q.y, q.w, q.h);
+
+  // Sfocatura ottica coordinata al bokeh Cycles del monitor sullo sfondo
+  if (sfocaPx > 0.3) g.filter = `blur(${(sfocaPx * scala).toFixed(1)}px)`;
+
+  // Geometria del radar vuoto identica a plancia3d.ts (centro a u=0.37, v=0.50; raggio R_u=0.275, R_v=0.39)
+  const cu = 0.37, cv = 0.50, ru = 0.275, rv = 0.39;
+  const cen = P(cu, cv);
+  const pRad = (r: number, a: number) => P(cu + Math.cos(a) * ru * r, cv + Math.sin(a) * rv * r);
+
+  // 1. Alone fosforo morbido al centro del cerchio radar
+  const rim = P(cu + ru, cv);
+  const rPx = Math.hypot(rim[0] - cen[0], rim[1] - cen[1]);
+  const glRad = g.createRadialGradient(cen[0], cen[1], 0, cen[0], cen[1], rPx * 1.15);
+  glRad.addColorStop(0, "rgba(70,210,110,0.26)");
+  glRad.addColorStop(0.75, "rgba(42,155,74,0.14)");
+  glRad.addColorStop(1, "rgba(20,70,35,0)");
+  g.fillStyle = glRad;
+  g.fillRect(q.x, q.y, q.w, q.h);
+
+  // 2. Quattro cerchi concentrici + assi incrociati
+  g.strokeStyle = "rgba(92,222,126,0.52)";
+  g.lineWidth = Math.max(1.4, (sfocaPx > 3.5 ? 2.0 : 3.2) * scala);
+  for (const f of [0.25, 0.50, 0.75, 1.0]) {
+    g.beginPath();
+    for (let i = 0; i <= 48; i++) {
+      const a = (i / 48) * Math.PI * 2;
+      const pt = pRad(f, a);
+      if (i === 0) g.moveTo(pt[0], pt[1]);
+      else g.lineTo(pt[0], pt[1]);
+    }
+    g.closePath();
+    g.stroke();
+  }
+  g.strokeStyle = "rgba(82,195,112,0.28)";
+  g.lineWidth = Math.max(1, 2.0 * scala);
+  const axL = pRad(1, Math.PI), axR = pRad(1, 0), axT = pRad(1, -Math.PI / 2), axB = pRad(1, Math.PI / 2);
+  g.beginPath();
+  g.moveTo(axL[0], axL[1]); g.lineTo(axR[0], axR[1]);
+  g.moveTo(axT[0], axT[1]); g.lineTo(axB[0], axB[1]);
+  g.stroke();
+
+  // 3. Settore di spazzata viva che ruota a 3 secondi/giro (esattamente come il radar WebGL2 della plancia!)
+  const ang = ((fermo ? 1.1 : t) * Math.PI * 2) / 3.0;
+  const codaPassi = 18;
+  const codaArc = 1.25;
+  for (let i = 0; i < codaPassi; i++) {
+    const k0 = i / codaPassi, k1 = (i + 1) / codaPassi;
+    const a0 = ang - k0 * codaArc, a1 = ang - k1 * codaArc;
+    const p0 = pRad(1.0, a0), p1 = pRad(1.0, a1);
+    const alfa = Math.pow(1 - k0, 2.1) * 0.42;
+    g.fillStyle = `rgba(90,245,130,${alfa.toFixed(3)})`;
+    g.beginPath();
+    g.moveTo(cen[0], cen[1]);
+    g.lineTo(p0[0], p0[1]);
+    g.lineTo(p1[0], p1[1]);
+    g.closePath();
+    g.fill();
+  }
+  // Raggio brillante principale della spazzata
+  const punta = pRad(1.0, ang);
+  g.strokeStyle = "rgba(185,255,205,0.92)";
+  g.lineWidth = Math.max(1.8, (sfocaPx > 3.5 ? 3.2 : 5.0) * scala);
+  g.lineCap = "round";
+  g.beginPath();
+  g.moveTo(cen[0], cen[1]);
+  g.lineTo(punta[0], punta[1]);
+  g.stroke();
+
+  // 4. Piccole barre di telemetria a destra (coerenti con "NESSUN CONTATTO / ECO --" nel bokeh)
+  g.fillStyle = "rgba(115,235,145,0.48)";
+  for (const [v0, u0, u1] of [[0.31, 0.67, 0.87], [0.41, 0.66, 0.89], [0.55, 0.72, 0.82], [0.65, 0.73, 0.81]] as const) {
+    const pA = P(u0, v0 - 0.014), pB = P(u1, v0 - 0.014), pC = P(u1, v0 + 0.014), pD = P(u0, v0 + 0.014);
+    g.beginPath();
+    g.moveTo(pA[0], pA[1]); g.lineTo(pB[0], pB[1]); g.lineTo(pC[0], pC[1]); g.lineTo(pD[0], pD[1]);
+    g.closePath();
+    g.fill();
+  }
+
+  // 5. Riflesso vetroso morbido del tubo CRT + lieve oscuramento sui bordi per fondersi con la cornice Blender
+  g.filter = "none";
+  const rimShadow = g.createLinearGradient(cTL[0], cBL[1], cTL[0], cTL[1]);
+  rimShadow.addColorStop(0, "rgba(4,12,8,0.42)");
+  rimShadow.addColorStop(0.10, "rgba(4,12,8,0)");
+  rimShadow.addColorStop(1, "rgba(180,220,210,0.06)");
+  g.fillStyle = rimShadow;
+  g.fillRect(q.x, q.y, q.w, q.h);
+  g.restore();
+}
 /** quanto si avvicina la camera al seme, al più: le immagini ferme sono larghe 2400 punti per un quadro di 1920 */
 const VICINO_MANO = 1.22;
 const VICINO_RIPIANO = 1.07;
@@ -228,6 +370,242 @@ function disegnaStiva(g: CanvasRenderingContext2D, q: Area, img: Sfocate, mo: No
   g.fillRect(q.x, q.y, q.w, q.h);
 }
 
+/** L'airlock 3D in prima persona (una sola tuta rimasta): dietro la visiera del casco con respiro appannato,
+ *  doppio scatto sui fermi, sfilamento fisico del casco verso l'alto con sbuffo d'aria fredda su «Mi strappo il
+ *  casco», e caduta 3D POV verso la griglia metallica del pavimento con offuscamento e palpebre pesanti su
+ *  «Il pavimento si avvicina. Dormo.». */
+function disegnaAirlock(
+  g: CanvasRenderingContext2D,
+  q: Area,
+  air: NonNullable<Immagini["airlock"]>,
+  mo: NonNullable<Momenti["stiva"]>,
+  fermi: readonly number[],
+  casco: number | null,
+  t: number,
+  fermo: boolean,
+): void {
+  const sfila = casco === null ? 1 : morbido(fra(t, casco, casco + 0.88));
+  const cala = mo.cade ? fra(t, mo.cade[0], mo.cade[1]) : 0;
+  const calaM = morbido(cala);
+  const buio = mo.buio ? morbido(fra(t, mo.buio[0], mo.buio[1])) : 0;
+  const entra = morbido(fra(t, mo.sale[0], mo.sale[1]));
+  // Dietro la visiera è appena più scuro e chiuso; sfilato il casco l'airlock si apre limpido, poi cala nel buio
+  const visieraBuio = 0.72 + 0.28 * sfila;
+  const luce = entra * visieraBuio * (1 - 0.55 * calaM) * (1 - buio);
+
+  g.fillStyle = "#000";
+  g.fillRect(q.x, q.y, q.w, q.h);
+  if (luce <= 0.003) return;
+
+  const punto = q.w / 1920;
+  // Micro-respiro in piedi + sussulto sui due fermi + strappo verso l'alto quando toglie il casco
+  // (si attenua dolcemente all'inizio della caduta così non c'è mai uno scatto nel passaggio alla sequenza 3D!)
+  const attResp = 1 - morbido(fra(cala, 0, 0.22));
+  let dx = 0, dy = 0, ruota = 0;
+  const zoom = 1 + 0.03 * attResp;
+  if (!fermo && attResp > 0.002) {
+    dx = (Math.sin(t * 0.9) * 5.5 + Math.sin(t * 0.42 + 1.1) * 4) * punto * attResp;
+    dy = (Math.sin(t * 0.65 + 0.5) * 4.5 + Math.sin(t * 2.1) * 1.4) * punto * attResp;
+    ruota = ((Math.sin(t * 0.52 + 1.7) * 0.35 * Math.PI) / 180) * attResp;
+    // Doppio scatto fisico sui due fermi del casco
+    for (let i = 0; i < fermi.length; i++) {
+      const f = fra(t, fermi[i], fermi[i] + 0.28);
+      if (f > 0 && f < 1) {
+        const scatto = Math.sin(Math.PI * f) * (1 - f);
+        dx += (i === 0 ? -10 : 10) * scatto * punto * attResp;
+        ruota += (((i === 0 ? -0.9 : 0.9) * scatto * Math.PI) / 180) * attResp;
+      }
+    }
+    // Strappo deciso verso l'alto quando toglie il casco + leggero respiro di sollievo
+    if (casco !== null) {
+      const c = fra(t, casco - 0.08, casco + 1.15);
+      if (c > 0 && c < 1) {
+        dy -= Math.sin(Math.PI * c) * Math.pow(1 - c, 0.7) * 34 * punto * attResp;
+        ruota += ((Math.sin(Math.PI * c * 1.4) * 1.4 * (1 - c) * Math.PI) / 180) * attResp;
+      }
+    }
+  }
+
+  g.save();
+  g.beginPath();
+  g.rect(q.x, q.y, q.w, q.h);
+  g.clip();
+
+  // 1. Immagine base 3D o sequenza 3D POV della caduta verso la griglia metallica
+  const haCaduta = air.caduta.length > 0;
+  if (cala > 0.001 && !fermo && haCaduta) {
+    const posF = cala * (air.caduta.length - 1);
+    const i0 = Math.min(air.caduta.length - 1, Math.max(0, Math.floor(posF)));
+    const i1 = Math.min(air.caduta.length - 1, i0 + 1);
+    const frac = posF - i0;
+    const disegnaCaduta = (x: number, y: number, w: number, h: number) => {
+      g.drawImage(air.caduta[i0], x, y, w, h);
+      if (i1 !== i0 && frac > 0.01) {
+        const prev = g.globalAlpha;
+        g.globalAlpha = prev * frac;
+        g.drawImage(air.caduta[i1], x, y, w, h);
+        g.globalAlpha = prev;
+      }
+    };
+    g.save();
+    g.translate(q.x + q.w / 2 + dx, q.y + q.h / 2 + dy);
+    g.rotate(ruota);
+    g.scale(zoom, zoom);
+    disegnaCaduta(-q.w / 2, -q.h / 2, q.w, q.h);
+    g.restore();
+    // Offuscamento visivo crescente man mano che William sviene sulla griglia
+    const off = morbido(fra(cala, 0.12, 0.95));
+    if (off > 0.01) {
+      g.save();
+      g.globalAlpha = Math.min(0.88, off * 0.85);
+      g.filter = `blur(${(off * 10 * punto).toFixed(1)}px)`;
+      disegnaCaduta(q.x - 16 * punto, q.y - 10 * punto, q.w + 32 * punto, q.h + 20 * punto);
+      g.restore();
+    }
+  } else {
+    // In piedi nell'airlock (o caduta di ripiego con zoom/rotazione se la sequenza non è ancora presente)
+    const kC = fermo ? 0 : Math.pow(cala, 1.6);
+    const sc = zoom + kC * 0.42;
+    g.save();
+    g.translate(q.x + q.w / 2 + dx, q.y + q.h / 2 + dy - kC * 120 * punto);
+    g.rotate(ruota + (kC * 16 * Math.PI) / 180);
+    g.scale(sc, sc);
+    g.drawImage(air.base, -q.w / 2, -q.h / 2, q.w, q.h);
+    // Lieve sfocatura da fatica dietro la visiera che si schiarisce quando toglie il casco, poi torna forte nella caduta
+    const sf = Math.max((1 - sfila) * 0.24, kC * 0.92);
+    if (sf > 0.005) {
+      g.globalAlpha = sf;
+      g.drawImage(air.offuscata, -q.w / 2, -q.h / 2, q.w, q.h);
+      g.globalAlpha = 1;
+    }
+    g.restore();
+  }
+
+  // 2. Effetto visiera e sfilamento fisico del casco verso l'alto (Punto 2!)
+  if (sfila < 0.998) {
+    const al = 1 - sfila;
+    // Il casco si solleva appena sui due fermi, poi viene strappato via verso l'alto fuori dal quadro
+    let solleva = 0;
+    for (const f0 of fermi) solleva += morbido(fra(t, f0, f0 + 0.25)) * 0.022;
+    const offY = -(solleva + Math.pow(sfila, 1.45) * 1.18) * q.h;
+
+    g.save();
+    g.translate(0, offY);
+
+    // Ritaglia tinta, riflesso, condensa e guarnizione interna SOPRA il profilo curvo della ghiera inferiore del casco,
+    // così mentre il casco si sfila verso l'alto sotto il bordo curvo emerge subito l'aria limpida della stiva (zero bande!)
+    g.save();
+    g.beginPath();
+    g.moveTo(q.x - 40, q.y - q.h * 0.5);
+    g.lineTo(q.x + q.w + 40, q.y - q.h * 0.5);
+    g.lineTo(q.x + q.w + 40, q.y + q.h * 0.88);
+    g.quadraticCurveTo(q.x + q.w * 0.5, q.y + q.h * 1.01, q.x - 40, q.y + q.h * 0.88);
+    g.closePath();
+    g.clip();
+
+    // Leggera tinta fredda del policarbonato + riflesso curvo alto a sinistra della visiera
+    g.fillStyle = `rgba(10,20,28,${(0.24 * al).toFixed(3)})`;
+    g.fillRect(q.x, q.y - q.h * 0.2, q.w, q.h * 1.3);
+    const rif = g.createRadialGradient(q.x + q.w * 0.24, q.y + q.h * 0.16, q.h * 0.05, q.x + q.w * 0.28, q.y + q.h * 0.22, q.w * 0.42);
+    rif.addColorStop(0, `rgba(180,218,245,${(0.12 * al).toFixed(3)})`);
+    rif.addColorStop(0.55, `rgba(140,190,220,${(0.03 * al).toFixed(3)})`);
+    rif.addColorStop(1, "rgba(140,190,220,0)");
+    g.fillStyle = rif;
+    g.fillRect(q.x, q.y, q.w, q.h * 1.1);
+
+    // Condensa del respiro affannoso in basso sulla visiera (pulsa con il respiro prima dello strappo!)
+    const resp = 0.55 + 0.45 * Math.sin(t * 2.7);
+    const neb = g.createRadialGradient(q.x + q.w * 0.5, q.y + q.h * 1.02, q.h * 0.06, q.x + q.w * 0.5, q.y + q.h * 0.96, q.w * 0.34);
+    neb.addColorStop(0, `rgba(205,222,235,${(0.24 * resp * al).toFixed(3)})`);
+    neb.addColorStop(0.55, `rgba(185,206,222,${(0.08 * resp * al).toFixed(3)})`);
+    neb.addColorStop(1, "rgba(185,206,222,0)");
+    g.fillStyle = neb;
+    g.fillRect(q.x, q.y, q.w, q.h * 1.1);
+
+    // Cornice sagomata interna del casco (guarnizione scura sfocata: fronte e guance!)
+    const cx = q.x + q.w * 0.5, cy = q.y + q.h * 0.47;
+    g.save();
+    g.translate(cx, cy);
+    g.scale(q.w * 0.52, q.h * 0.54);
+    const bordo = g.createRadialGradient(0, 0.03, 0.72, 0, 0.03, 1.08);
+    bordo.addColorStop(0, "rgba(2,4,7,0)");
+    bordo.addColorStop(0.62, `rgba(3,5,8,${(0.24 * al).toFixed(3)})`);
+    bordo.addColorStop(0.84, `rgba(2,4,6,${(0.86 * al).toFixed(3)})`);
+    bordo.addColorStop(1, `rgba(1,2,4,${(0.98 * al).toFixed(3)})`);
+    g.fillStyle = bordo;
+    g.fillRect(-1.2, -1.2, 2.4, 2.4);
+    g.restore();
+    g.restore();
+
+    // Collare / mentoniera fisica del casco: resta opaco e solido mentre sale via dal campo visivo!
+    const alSolido = Math.min(1, 1 - Math.pow(sfila, 3.2));
+    const collare = g.createLinearGradient(0, q.y + q.h * 0.83, 0, q.y + q.h * 1.12);
+    collare.addColorStop(0, `rgba(5,8,12,${(0.98 * alSolido).toFixed(3)})`);
+    collare.addColorStop(0.65, `rgba(12,16,22,${(0.99 * alSolido).toFixed(3)})`);
+    collare.addColorStop(1, `rgba(3,5,8,${(0.96 * alSolido).toFixed(3)})`);
+    g.fillStyle = collare;
+    g.beginPath();
+    g.moveTo(q.x - 30, q.y + q.h * 0.835);
+    g.quadraticCurveTo(q.x + q.w * 0.5, q.y + q.h * 0.96, q.x + q.w + 30, q.y + q.h * 0.835);
+    g.lineTo(q.x + q.w + 30, q.y + q.h * 1.02);
+    g.quadraticCurveTo(q.x + q.w * 0.5, q.y + q.h * 1.15, q.x - 30, q.y + q.h * 1.02);
+    g.closePath();
+    g.fill();
+    // Riflesso metallico sottile sul bordo interno della guarnizione della visiera e sull'anello del collo
+    g.strokeStyle = `rgba(130,158,180,${(0.36 * alSolido).toFixed(3)})`;
+    g.lineWidth = Math.max(2, 4.5 * punto);
+    g.beginPath();
+    g.moveTo(q.x - 10, q.y + q.h * 0.848);
+    g.quadraticCurveTo(q.x + q.w * 0.5, q.y + q.h * 0.965, q.x + q.w + 10, q.y + q.h * 0.848);
+    g.stroke();
+    g.strokeStyle = `rgba(95,118,136,${(0.28 * alSolido).toFixed(3)})`;
+    g.lineWidth = Math.max(2, 3.5 * punto);
+    g.beginPath();
+    g.moveTo(q.x - 10, q.y + q.h * 1.01);
+    g.quadraticCurveTo(q.x + q.w * 0.5, q.y + q.h * 1.135, q.x + q.w + 10, q.y + q.h * 1.01);
+    g.stroke();
+
+    g.restore();
+  }
+
+  // 2b. Breve sbuffo d'aria fredda / condensa che si dirada appena strappato il casco
+  if (casco !== null) {
+    const p = fra(t, casco + 0.05, casco + 1.05);
+    if (p > 0 && p < 1) {
+      const puff = Math.sin(Math.PI * p) * (1 - p * 0.45);
+      const gr = g.createRadialGradient(q.x + q.w * 0.5, q.y + q.h * 0.6, q.h * 0.05, q.x + q.w * 0.5, q.y + q.h * 0.5, q.w * 0.58);
+      gr.addColorStop(0, `rgba(210,232,248,${(0.16 * puff).toFixed(3)})`);
+      gr.addColorStop(1, "rgba(210,232,248,0)");
+      g.fillStyle = gr;
+      g.fillRect(q.x, q.y, q.w, q.h);
+    }
+  }
+
+  // 3. Visione a tunnel / palpebre pesanti che si chiudono durante la caduta su «Il pavimento si avvicina. Dormo.»
+  const tun = morbido(fra(cala, 0.08, 0.96));
+  const vGr = g.createRadialGradient(
+    q.x + q.w * 0.5,
+    q.y + q.h * 0.5,
+    q.h * (0.34 - 0.24 * tun),
+    q.x + q.w * 0.5,
+    q.y + q.h * 0.5,
+    q.w * (0.62 - 0.22 * tun),
+  );
+  vGr.addColorStop(0, "rgba(0,0,0,0)");
+  vGr.addColorStop(0.68, `rgba(0,0,0,${(0.28 + 0.48 * tun).toFixed(3)})`);
+  vGr.addColorStop(1, `rgba(0,0,0,${(0.68 + 0.30 * tun).toFixed(3)})`);
+  g.fillStyle = vGr;
+  g.fillRect(q.x, q.y, q.w, q.h);
+
+  g.restore();
+
+  // Oscuramento generale (entrata dal nero e spegnimento su «Dormo.»)
+  if (luce < 0.999) {
+    g.fillStyle = `rgba(0,0,0,${(1 - luce).toFixed(3)})`;
+    g.fillRect(q.x, q.y, q.w, q.h);
+  }
+}
+
 const NOMI: Record<Ripresa, string> = {
   nero: "nel nero",
   risveglio: "il risveglio",
@@ -346,9 +724,10 @@ export default function Finale({
   const R = useMemo(() => regia(battute, { voce: opzioni.voce, computer: opzioni.computer, apertura, chiusa }), [battute, opzioni.voce, opzioni.computer, apertura, chiusa]);
   const reg = useRef<Regia>(R);
   reg.current = R;
-  // oltre la fine della scena, con la chiusa sulle stelle: nel gioco i titoli di coda vanno con il loro orologio,
-  // finché non finiscono; nella revisione sono tanti secondi in più sulla barra, e il tempo glielo dà la scena
-  const coda = chiusa === "stelle" ? (revisione ? Math.max(0, titoliDiProva) : Infinity) : 0;
+  // oltre la fine della scena, con la chiusa sulle stelle (o carta-stelle): nel gioco i titoli di coda vanno con il
+  // loro orologio, finché non finiscono; nella revisione sono tanti secondi in più sulla barra
+  const titoliSulCielo = chiusa === "stelle" || chiusa === "carta-stelle";
+  const coda = titoliSulCielo ? (revisione ? Math.max(0, titoliDiProva) : Infinity) : 0;
   const oltre = useRef(coda);
   oltre.current = coda;
   const totale = R.durata + (Number.isFinite(coda) ? coda : 0);
@@ -424,10 +803,24 @@ export default function Finale({
           });
         const intro = new URL("./intro/", location.href).href;
         const vivi = new URL("./finali/vivi/", location.href).href;
-        // la vista della stiva è quella del gioco: se non si carica, la scena si apre nel nero com'era
+        // l'airlock 3D con una sola tuta (e sequenza caduta POV); ripiego automatico sulla vecchia stiva 2D se manca
+        const vistaAirlock = apertura === "stiva" ? immagine(`${vivi}airlock-base.webp`).catch(() => null) : Promise.resolve(null);
         const vistaStiva = apertura === "stiva" ? immagine(new URL("./viste/stiva.webp", location.href).href).catch(() => null) : Promise.resolve(null);
-        const [, hd, sfocata, manoSpenta, manoAccesa, ripianoSpento, ripianoAcceso, ...pugno] = await Promise.all([
+        const caricaCaduta = async (): Promise<HTMLImageElement[]> => {
+          if (apertura !== "stiva") return [];
+          try {
+            const primo = await immagine(`${vivi}airlock-caduta/000.webp`);
+            const rest = await Promise.all(
+              Array.from({ length: CADUTA_FOTOGRAMMI - 1 }, (_, i) => immagine(`${vivi}airlock-caduta/${String(i + 1).padStart(3, "0")}.webp`)),
+            );
+            return [primo, ...rest];
+          } catch {
+            return [];
+          }
+        };
+        const [, , hd, sfocata, manoSpenta, manoAccesa, ripianoSpento, ripianoAcceso, ...pugno] = await Promise.all([
           m.carica(`${intro}nave/`),
+          m.caricaPlancia(`${intro}plancia/`).catch(() => undefined),
           immagine(`${intro}plancia-hd.webp`),
           immagine(`${intro}plancia-sfocata.webp`),
           immagine(`${vivi}mano-spenta.webp`),
@@ -446,8 +839,18 @@ export default function Finale({
         m.prepara("muso");
         m.prepara("sola");
         m.prepara("partenza");
-        const stiva = await vistaStiva;
-        immagini.current = { plancia: new PlanciaDelFinale({ hd, sfocata }), pugno, manoSpenta, manoAccesa, ripianoSpento, ripianoAcceso, stiva: stiva ? fuoriFuoco(stiva) : null };
+        const [airBase, stiva, caduta] = await Promise.all([vistaAirlock, vistaStiva, caricaCaduta()]);
+        const airOff = airBase ? fuoriFuoco(airBase)?.forte ?? null : null;
+        immagini.current = {
+          plancia: new PlanciaDelFinale({ hd, sfocata }),
+          pugno,
+          manoSpenta,
+          manoAccesa,
+          ripianoSpento,
+          ripianoAcceso,
+          stiva: stiva ? fuoriFuoco(stiva) : null,
+          airlock: airBase && airOff ? { base: airBase, offuscata: airOff, caduta } : null,
+        };
         // passano una volta nella scheda video adesso
         const g = tela.current?.getContext("2d");
         if (g) {
@@ -509,9 +912,11 @@ export default function Finale({
       const dentro = t - tr.inizio;
       const m = motore.current;
       const I = immagini.current;
-      // la chiusa sulle stelle: sotto la riga del registro c'è ancora lo spazio della partenza, con la camera voltata
+      // la chiusa sulle stelle (o carta-stelle): sotto la riga del registro c'è lo spazio profondo a 130° con la galassia
       const sulCielo = R.chiusa === "stelle" && rip === "registro";
-      const partenza = rip === "partenza" ? tr : sulCielo ? R.tratti.find((x) => x.ripresa === "partenza") : undefined;
+      const cartaStelle = R.chiusa === "carta-stelle" && rip === "registro";
+      const meta = cartaStelle ? metamorfosiA(mo, t) : 0;
+      const partenza = rip === "partenza" ? tr : sulCielo || cartaStelle ? R.tratti.find((x) => x.ripresa === "partenza") : undefined;
 
       // 1. lo spazio (WebGL): fuori, la nave; dentro, quello che si vede dall'oblò (solo le stelle)
       let gl = false;
@@ -525,21 +930,28 @@ export default function Finale({
         gl = true;
       } else if (m && partenza) {
         const da = partenza.inizio, qui = vero - da;
-        // la camera che si volta: di quanto ha girato, e di quanto gira mentre l'otturatore è aperto
-        const giro = fermo ? 0 : giroA(mo, t);
-        const scia = fermo ? 0 : giroA(mo, t + POSA / 2) - giroA(mo, t - POSA / 2);
-        const tempi = { accende: (mo.braci ?? da + PARTENZA.accende) - da, parte: (mo.parte ?? da + PARTENZA.parte) - da, quieta: fermo, giro, scia };
-        // con il movimento ridotto i reattori si accendono lo stesso (è una luce); poi la nave, invece di andare,
-        // passa in dissolvenza a metà del suo viaggio, ferma; e la camera, invece di voltarsi, passa in dissolvenza
-        // al cielo dall'altra parte
-        if (fermo && qui >= tempi.parte) {
-          const ferma = tempi.parte + PARTENZA.dura * META_DEL_VIAGGIO;
-          const voltata = mo.volta ? morbido(fra(t, mo.volta[0], mo.volta[0] + VOLTA_FERMA)) : 0;
-          const alle = { ridotta: o.ridotta, luce, tempi: { ...tempi, giro: VOLTA.gradi } };
-          if (voltata >= 1) m.quadro("partenza", ferma, alle);
-          else if (voltata > 0) m.dissolvenza("partenza", ferma, ferma, voltata, { ridotta: o.ridotta, luce, tempi }, alle);
-          else m.dissolvenza("partenza", tempi.parte, ferma, morbido(fra(qui, tempi.parte, tempi.parte + 5)), { ridotta: o.ridotta, luce, tempi });
-        } else m.quadro("partenza", qui, { ridotta: o.ridotta, luce, tempi });
+        if (cartaStelle) {
+          // Lo spazio profondo con il braccio della Via Lattea a 130° (dove finisce il giro di camera): la nave è già
+          // lontana e fuori dal quadro, così la carta si dissolve direttamente sulle stelle e sulla galassia
+          const tempi = { accende: 0, parte: 0, quieta: true, giro: VOLTA.gradi, scia: 0 };
+          m.quadro("partenza", PARTENZA.dura + 25, { ridotta: o.ridotta, luce: 1, tempi });
+        } else {
+          // la camera che si volta: di quanto ha girato, e di quanto gira mentre l'otturatore è aperto
+          const giro = fermo ? 0 : giroA(mo, t);
+          const scia = fermo ? 0 : giroA(mo, t + POSA / 2) - giroA(mo, t - POSA / 2);
+          const tempi = { accende: (mo.braci ?? da + PARTENZA.accende) - da, parte: (mo.parte ?? da + PARTENZA.parte) - da, quieta: fermo, giro, scia };
+          // con il movimento ridotto i reattori si accendono lo stesso (è una luce); poi la nave, invece di andare,
+          // passa in dissolvenza a metà del suo viaggio, ferma; e la camera, invece di voltarsi, passa in dissolvenza
+          // al cielo dall'altra parte
+          if (fermo && qui >= tempi.parte) {
+            const ferma = tempi.parte + PARTENZA.dura * META_DEL_VIAGGIO;
+            const voltata = mo.volta ? morbido(fra(t, mo.volta[0], mo.volta[0] + VOLTA_FERMA)) : 0;
+            const alle = { ridotta: o.ridotta, luce, tempi: { ...tempi, giro: VOLTA.gradi } };
+            if (voltata >= 1) m.quadro("partenza", ferma, alle);
+            else if (voltata > 0) m.dissolvenza("partenza", ferma, ferma, voltata, { ridotta: o.ridotta, luce, tempi }, alle);
+            else m.dissolvenza("partenza", tempi.parte, ferma, morbido(fra(qui, tempi.parte, tempi.parte + 5)), { ridotta: o.ridotta, luce, tempi });
+          } else m.quadro("partenza", qui, { ridotta: o.ridotta, luce, tempi });
+        }
         gl = true;
       } else if (eInterno(rip)) {
         const k = fermo ? 0.5 : fra(t, tr.inizio, tr.fine);
@@ -564,7 +976,30 @@ export default function Finale({
             ridotto: fermo,
           },
         };
-        if (m) {
+        if (m?.haPlancia3D) {
+          m.quadroPlancia3DFinale(
+            {
+              ripresa: rip,
+              k,
+              t,
+              fuoco,
+              seme: interno.stato.seme,
+              mensola: interno.stato.mensola,
+              radio: interno.stato.radio,
+              colonne: interno.stato.colonne,
+              bio: acceso(mo.sblocco !== null ? mo.sblocco + 0.75 : null, 0.85),
+              grafici: interno.stato.grafici,
+              motore: interno.stato.motore,
+              asse: interno.stato.asse,
+              ridotta: o.ridotta,
+              ridotto: fermo,
+            },
+            PIENO,
+            { ridotta: o.ridotta, luce, grana: true, vignetta: true },
+          );
+          gl = true;
+          interno = null; // la plancia 3D disegna tutto su WebGL2, la tela 2D resta nascosta
+        } else if (m) {
           const ottica = otticaOblo(ps, W, H);
           if (ottica.ritaglio && ottica.ritaglio[2] > 0.002 && ottica.ritaglio[3] > 0.002) {
             // il nero delle dissolvenze lo mette la tela, sopra: qui la vista è piena
@@ -581,9 +1016,9 @@ export default function Finale({
         if (sp.style.filter !== filtro) sp.style.filter = filtro;
       }
 
-      // 2. la tela: la plancia, la mano, il ripiano, la pagina del registro
+      // 2. la tela: la plancia (solo se ripiego 2D), la mano, il ripiano, la pagina del registro, l'airlock 3D
       const cv = tela.current;
-      const stiva = rip === "nero" && I?.stiva ? mo.stiva : null;
+      const stiva = rip === "nero" && (I?.airlock || I?.stiva) ? mo.stiva : null;
       const sullaTela = !!interno || rip === "pugno" || rip === "ripiano" || (rip === "registro" && vero <= R.durata) || !!stiva;
       if (cv) {
         cv.style.visibility = sullaTela && I ? "visible" : "hidden";
@@ -624,13 +1059,17 @@ export default function Finale({
               posa2(I.manoSpenta, 2400, 1004, vicino, SEME_MANO, ferma);
             }
             posa2(I.manoAccesa, 2400, 1004, vicino, SEME_MANO, verde);
+            disegnaRadarSuFoto(g, q, vicino, SEME_MANO, t, RADAR_MANO, 4.6, fermo);
           } else if (rip === "ripiano") {
             // la camera si accosta pianissimo, a velocità costante, dal primo all'ultimo fotogramma
             const vicino = fermo ? 1 : 1 + (VICINO_RIPIANO - 1) * fra(t, tr.inizio, tr.fine);
             posa2(I.ripianoSpento, 2400, 1004, vicino, SEME_RIPIANO);
             posa2(I.ripianoAcceso, 2400, 1004, vicino, SEME_RIPIANO, battito(mo, t));
+            disegnaRadarSuFoto(g, q, vicino, SEME_RIPIANO, t, RADAR_RIPIANO, 3.0, fermo);
           } else if (sulCielo) scriviSulCielo(g, q, mo.righe, t, fermo, scrittaA(mo, t));
+          else if (cartaStelle) disegnaRegistroVersoCielo(g, q, mo.righe, t, fermo, meta, scrittaA(mo, t));
           else if (rip === "registro") disegnaRegistro(g, q, mo.righe, t, fermo);
+          else if (stiva && I.airlock) disegnaAirlock(g, q, I.airlock, stiva, mo.fermi, mo.casco, t, fermo);
           else if (stiva && I.stiva) disegnaStiva(g, q, I.stiva, stiva, mo.casco, t, fermo);
           // il nero da cui sale e in cui torna
           if (luce < 0.999) {
@@ -648,7 +1087,7 @@ export default function Finale({
       // 3. la grana sopra le immagini della tela (la nave e il cielo hanno la loro, nel motore)
       const st = strato.current;
       if (st) {
-        const vis = grana === "no" || !sullaTela || sulCielo ? 0 : 1;
+        const vis = grana === "no" || !sullaTela || sulCielo ? 0 : cartaStelle ? 1 - meta : 1;
         st.style.opacity = String(0.42 * vis);
         st.style.visibility = vis > 0 ? "visible" : "hidden";
         if (vis > 0 && grana === "mossa" && !fermo) {
@@ -713,7 +1152,7 @@ export default function Finale({
   // ---- la fine della scena: i titoli di coda. Sulla carta li apre chi ha aperto la scena (`onFine`); sulle stelle
   // salgono qui, sul cielo, con la loro canzone (il suono della scena è già uscito), e `onFine` arriva dopo di loro
   const fineDellaScena = useCallback(() => {
-    if (reg.current.chiusa !== "stelle") {
+    if (reg.current.chiusa !== "stelle" && reg.current.chiusa !== "carta-stelle") {
       finita.current = true;
       onFine?.();
     } else if (!revisione && !neiTitoli.current) {
@@ -783,7 +1222,7 @@ export default function Finale({
       if (!revisione) void mandaFinale({ ...datiPerIlSuono(R), da: registro.inizio });
       return;
     }
-    if (R.chiusa === "stelle") {
+    if (R.chiusa === "stelle" || R.chiusa === "carta-stelle") {
       // sulle stelle: alla fine della scena cominciano i titoli; nella revisione, un salto ancora e sono in fondo
       if (revisione) vai(tempo.current < R.durata - 0.05 ? R.durata : R.durata + oltre.current);
       else {
@@ -898,8 +1337,8 @@ export default function Finale({
           clic o Esc · salta
         </div>
         <div className="solo-lettori" ref={annuncio} aria-live="polite" />
-        {/* la chiusa sulle stelle: i titoli di coda salgono sul cielo della scena */}
-        {chiusa === "stelle" && (revisione ? coda > 0 : inTitoli) && <Titoli ref={nastro} sulCielo daFuori={revisione} ridotto={opzioni.ridotto} onFine={titoliFiniti} />}
+        {/* la chiusa sulle stelle (o carta-stelle): i titoli di coda salgono sul cielo della scena */}
+        {titoliSulCielo && (revisione ? coda > 0 : inTitoli) && <Titoli ref={nastro} sulCielo daFuori={revisione} ridotto={opzioni.ridotto} onFine={titoliFiniti} />}
         {/* nel gioco la preparazione è un nero: dura un attimo, e sotto c'è la pagina che sfuma */}
         {!pronta && revisione && <div className={`preparazione${errore ? " errore" : ""}`}>{errore ?? "Preparazione…"}</div>}
       </div>

@@ -245,3 +245,156 @@ export function scriviSulCielo(g: CanvasRenderingContext2D, area: Area, righe: r
   g.globalAlpha = 1;
   g.restore();
 }
+
+/** Il foglio del registro con righe stampate, margine rosso e luce della plancia già cotti in una sola tela:
+ *  permette di dissolverlo in modo pulito sopra lo spazio profondo senza artefatti di composizione. */
+let foglioCotto: HTMLCanvasElement | null = null;
+function ilFoglio(): HTMLCanvasElement {
+  if (foglioCotto) return foglioCotto;
+  const w = CARTA.w, h = CARTA.h;
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const g = c.getContext("2d")!;
+  g.save();
+  g.translate(w / 2, h / 2);
+  g.rotate(PAGINA.storta);
+  g.translate(-w / 2, -h / 2);
+  const k = 1.04;
+  g.drawImage(laCarta(), -(k - 1) * w * 0.5, -(k - 1) * h * 0.5, w * k, h * k);
+  g.lineWidth = Math.max(1, h * 0.0016);
+  g.strokeStyle = "rgba(70,96,120,0.34)";
+  for (let i = -1; i < 6; i++) {
+    const yy = (PAGINA.prima + i * PAGINA.passo) * h + h * 0.012;
+    g.beginPath();
+    g.moveTo(-w * 0.05, yy);
+    g.lineTo(w * 1.05, yy);
+    g.stroke();
+  }
+  g.strokeStyle = "rgba(150,70,60,0.36)";
+  g.beginPath();
+  g.moveTo(w * (PAGINA.margine - 0.035), -h * 0.05);
+  g.lineTo(w * (PAGINA.margine - 0.035), h * 1.05);
+  g.stroke();
+  g.restore();
+
+  g.save();
+  g.globalCompositeOperation = "multiply";
+  const luce = g.createRadialGradient(w * 0.34, h * 0.3, h * 0.1, w * 0.42, h * 0.42, w * 0.78);
+  luce.addColorStop(0, "rgb(236,240,244)");
+  luce.addColorStop(0.45, "rgb(170,178,186)");
+  luce.addColorStop(1, "rgb(34,40,50)");
+  g.fillStyle = luce;
+  g.fillRect(0, 0, w, h);
+  g.restore();
+  foglioCotto = c;
+  return c;
+}
+
+const s01 = (x: number) => {
+  const u = Math.max(0, Math.min(1, x));
+  return u * u * (3 - 2 * u);
+};
+const mixN = (a: number, b: number, k: number) => a + (b - a) * k;
+
+/** Micro-sequenza «carta-stelle» (nota dell'autore, 6–7 dicembre 2026): la riga del registro si scrive prima a
+ *  inchiostro blu-nero sul foglio di carta (`meta = 0`), poi il foglio si dissolve lasciando emergere dietro di sé
+ *  lo spazio profondo con la galassia mentre la scritta resta ferma e vira dolcemente al bianco-avorio luminoso
+ *  (`meta = 1`), e infine svanisce (`alfa` da 1 a 0) prima che salgano i titoli di coda. */
+export function disegnaRegistroVersoCielo(
+  g: CanvasRenderingContext2D,
+  area: Area,
+  righe: readonly RigaScritta[],
+  t: number,
+  ridotto: boolean,
+  meta: number,
+  alfa = 1,
+): void {
+  const { x, y, w, h } = area;
+  const m = Math.max(0, Math.min(1, meta));
+  // Il foglio recede per primo; il tratto vira in modo pieno dal blu-nero all'avorio, e sia l'ombra morbida
+  // sia l'alone stellare nascono solo quando la carta è ormai quasi scomparsa (zero contorni scuri sulla carta!)
+  const cartaOp = 1 - s01(m / 0.78);
+  const inchiostroT = s01((m - 0.08) / 0.62);
+  const ombraCielo = s01((m - 0.56) / 0.42);
+  const aloneCielo = s01((m - 0.58) / 0.42);
+
+  g.save();
+  g.beginPath();
+  g.rect(x, y, w, h);
+  g.clip();
+
+  if (cartaOp > 0.002) {
+    // Leggero scurimento caldo mentre la carta svanisce nello spazio profondo
+    g.globalAlpha = cartaOp;
+    g.drawImage(ilFoglio(), x, y, w, h);
+    if (m > 0.002) {
+      g.fillStyle = `rgba(4,6,12,${(0.45 * s01(m / 0.65) * cartaOp).toFixed(3)})`;
+      g.fillRect(x, y, w, h);
+    }
+    g.globalAlpha = 1;
+  }
+
+  if (alfa > 0.002) {
+    // La leggera inclinazione del foglio si raddrizza impercettibilmente mentre la carta scompare
+    g.save();
+    g.translate(x + w / 2, y + h / 2);
+    g.rotate(PAGINA.storta * (1 - s01(m)));
+    g.translate(-w / 2, -h / 2);
+
+    const misurate = righe.map((r) => rigaDi(r.testo));
+    const piuLarga = Math.max(1, ...misurate.map((mr) => mr.larga));
+    const s = (PAGINA.larga * w) / piuLarga;
+    g.lineCap = "round";
+    g.lineJoin = "round";
+
+    const rCol = Math.round(mixN(20, 234, inchiostroT));
+    const gCol = Math.round(mixN(28, 230, inchiostroT));
+    const bCol = Math.round(mixN(44, 214, inchiostroT));
+    const trattoCol = `rgb(${rCol},${gCol},${bCol})`;
+
+    righe.forEach((r, i) => {
+      const mr = misurate[i];
+      const u = ridotto ? 1 : Math.max(0, Math.min(1, (t - r.da) / (r.a - r.da)));
+      const a = alfa * (ridotto ? Math.max(0, Math.min(1, (t - r.da) / 1.2)) : 1);
+      if (u <= 0 || a <= 0) return;
+      const fin = u * mr.strada;
+      const x0 = PAGINA.margine * w, y0 = (PAGINA.prima + i * PAGINA.passo) * h;
+      const traccia = () => cammino(g, mr, fin, x0, y0, s);
+
+      // Alone della carta assorbita (sparisce insieme alla carta, prima che il tratto schiarisca)
+      const aloneCarta = cartaOp * (1 - inchiostroT);
+      if (aloneCarta > 0.005) {
+        g.globalAlpha = 0.16 * aloneCarta * a;
+        g.strokeStyle = "#1c2a44";
+        g.lineWidth = Math.max(1.6, s * 46);
+        traccia();
+      }
+      // Alone stellare morbido quando la scritta è diventata bianca sulle stelle
+      if (aloneCielo > 0.002) {
+        g.globalAlpha = 0.07 * aloneCielo * a;
+        g.strokeStyle = "#eae6d6";
+        g.lineWidth = Math.max(5, s * 100);
+        traccia();
+        g.globalAlpha = 0.15 * aloneCielo * a;
+        g.lineWidth = Math.max(2.6, s * 54);
+        traccia();
+      }
+      // Tratto principale: da inchiostro blu-nero (s*21) ad avorio luminoso (s*27) con ombra gaussiana sulle stelle
+      g.save();
+      if (ombraCielo > 0.005) {
+        g.shadowColor = `rgba(3,5,11,${(0.92 * ombraCielo * a).toFixed(3)})`;
+        g.shadowBlur = Math.max(10, s * 130);
+      }
+      g.globalAlpha = mixN(0.92, 0.96, inchiostroT) * a;
+      g.strokeStyle = trattoCol;
+      g.lineWidth = Math.max(1.2, s * mixN(21, 27, inchiostroT));
+      traccia();
+      g.restore();
+    });
+    g.globalAlpha = 1;
+    g.restore();
+  }
+
+  g.restore();
+}

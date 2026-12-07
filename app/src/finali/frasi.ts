@@ -21,7 +21,7 @@ export interface Frase {
 /** Il risveglio comune (finali.fav, il demone prima dei «vinci») e «Vivi». */
 export const FRASI: readonly Frase[] = [
   { id: "R1", testo: "Il portello interno si chiude alle mie spalle." },
-  { id: "R2", testo: "Mi strappo il casco prima che la pressione sia pareggiata, e l'aria della stiva mi arriva addosso fredda, tutta insieme, e sa dell'olio di sempre." },
+  { id: "R2", testo: "Mi strappo il casco prima che la pressione sia pareggiata, e l'aria fredda della stiva mi entra nei polmoni tutta insieme. È aria di casa." },
   { id: "R3", testo: "Sotto il pavimento il reattore tiene il suo re, e per la prima volta lo sento: è lo stesso del sonaglio, nella cella del Piccolo.", se: "la nota è il sonaglio" },
   { id: "R4", testo: "Il pavimento si avvicina. Dormo." },
   { id: "R5", testo: "Mi sveglio in plancia, sulla mia poltrona. Non ricordo di esserci salito." },
@@ -46,10 +46,10 @@ export const FRASI: readonly Frase[] = [
   { id: "V16", testo: "Registro di bordo, TSC-1972. Operatore W. T. Eriksonn. Rotta ripresa. Carico: nessuno." },
 ];
 
-/** Le frasi che non dice William. La riga del registro di bordo porta il suo nome, e lui il suo nome non lo dice
- *  mai (relitto.fav): la dice il computer di bordo, con la voce di servizio, come nel gioco. La sua presa c'è già,
- *  anche nel gioco installato: si sente anche dove la voce di William per i finali non c'è ancora. */
-export const DEL_COMPUTER: ReadonlySet<string> = new Set(["V16"]);
+/** Le frasi dette dal computer di bordo invece che da William. Nessuna per «Vivi»: per decisione dell'autore
+ *  (6 dicembre 2026, documento 43 §16, omaggio a Star Trek) la riga del registro di bordo la scrive e la legge
+ *  sempre William. Resta il meccanismo vuoto per eventuali voci di servizio future. */
+export const DEL_COMPUTER: ReadonlySet<string> = new Set();
 
 /** Una battuta della scena: una frase riconosciuta (con la sua sigla) o un testo che la tabella non conosce. */
 export interface Battuta {

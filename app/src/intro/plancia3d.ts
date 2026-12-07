@@ -59,6 +59,25 @@ export interface CameraPlancia3D {
   nelVetro: number;
 }
 
+export type RipresaPlanciaFinale = "risveglio" | "oblo" | "plancia" | "radio" | "comandi";
+
+export interface StatoPlancia3DFinale {
+  ripresa: RipresaPlanciaFinale;
+  k: number;
+  t: number;
+  fuoco: number;
+  seme: number;
+  mensola: number;
+  radio: number;
+  colonne: number;
+  bio?: number;
+  grafici: number;
+  motore: number;
+  asse: number;
+  ridotta: boolean;
+  ridotto: boolean;
+}
+
 // ---- vettori e matrici -----------------------------------------------------
 const norm = (v: V3): V3 => {
   const l = Math.hypot(v[0], v[1], v[2]) || 1;
@@ -181,6 +200,63 @@ export function cameraPlancia3D(t: number, dati: DatiPlancia3D, tempi: TempiPlan
   return { pos, mira, fovX, fuocoDist, apertura, nelVetro: 1 - morbido(fra(u, 0, 0.18)) };
 }
 
+/** La regia 3D della plancia per le cinque riprese interne del finale «Vivi» (con il poster sulla sinistra,
+ *  la vista dalla poltrona, l'oblò con le sole stelle, la luce verde del seme, la radio ambra e i 4 CRT di destra). */
+export function cameraPlancia3DFinale(st: StatoPlancia3DFinale): CameraPlancia3D {
+  const k = st.ridotto ? 0.5 : st.k;
+  if (st.ripresa === "risveglio") {
+    return {
+      pos: mix3([-0.24, 1.28, 1.72], [-0.18, 1.29, 1.64], k),
+      mira: mix3([0.02, 1.28, 0.06], [0.04, 1.27, 0.06], k),
+      fovX: mix(rad(88), rad(85), k),
+      fuocoDist: 2.25,
+      apertura: mix(2.6, 0.06, morbido(st.fuoco)),
+      nelVetro: 0,
+    };
+  }
+  if (st.ripresa === "oblo") {
+    return {
+      pos: mix3([0.24, 1.21, 1.60], [0.30, 1.24, 1.52], k),
+      mira: mix3([0.40, 1.18, 0.12], [0.41, 1.20, 0.10], k),
+      fovX: mix(rad(60), rad(58), k),
+      fuocoDist: 1.55,
+      apertura: 0.24,
+      nelVetro: 0,
+    };
+  }
+  if (st.ripresa === "plancia") {
+    return {
+      pos: mix3([-0.22, 1.27, 1.66], [-0.16, 1.26, 1.60], k),
+      mira: [0.00, 1.22, 0.06],
+      fovX: rad(85),
+      fuocoDist: 2.1,
+      apertura: 0.10,
+      nelVetro: 0,
+    };
+  }
+  if (st.ripresa === "radio") {
+    // Inquadratura sul vero ricetrasmettitore radio della console (Console_Mod2: CMD KEYPAD // CH-04,
+    // frequenza 04-882.5, SIG GAIN, LINK ACTV, leva/cursore, 4 interruttori a levetta e tastierino!)
+    return {
+      pos: mix3([-0.24, 1.24, 0.82], [-0.28, 1.22, 0.76], k),
+      mira: [-0.45, 0.96, 0.27],
+      fovX: rad(46),
+      fuocoDist: 0.64,
+      apertura: 0.28,
+      nelVetro: 0,
+    };
+  }
+  // comandi: la parete destra con tutti e quattro i monitor interamente inquadrati mentre si svegliano
+  return {
+    pos: mix3([0.24, 1.25, 1.56], [0.30, 1.25, 1.50], k),
+    mira: [1.34, 1.24, 1.06],
+    fovX: rad(56),
+    fuocoDist: 1.18,
+    apertura: 0.26,
+    nelVetro: 0,
+  };
+}
+
 /** Calcola l'ottica di `Scala` perché lo spazio vivo cada esattamente dietro il cerchio 3D dell'oblò! */
 export function otticaObloDa3D(
   cam: CameraPlancia3D,
@@ -293,8 +369,10 @@ uniform sampler2D uPannelli;
 uniform sampler2D uRadar;
 
 uniform vec3 uOcchio;
-uniform vec3 uPlafSX, uPlafDX, uSpiaAra, uPosRadar, uPosRosso, uPosRele, uPosOblo;
+uniform vec3 uPlafSX, uPlafDX, uSpiaAra, uPosRadar, uPosRosso, uPosRele, uPosOblo, uPosSeme;
 uniform float uRadarVivo, uRosso, uRele, uFaro, uT;
+uniform vec4 uSchermi;
+uniform float uSeme, uRadioLuce, uMotoreLuce, uBuio, uAsse;
 uniform int uPassataVetro;
 
 const float PI = 3.14159265;
@@ -427,16 +505,118 @@ void main() {
     float ombraIncasso = mix(0.72, 1.0, bordo);
     emi = alb * vec3(0.74, 0.77, 0.74) * ombraIncasso;
   } else if (vTipo == 3) {
-    // Mini-display sinistro sotto la lastrina lucida (delicata retroilluminazione fredda, mai bruciato!)
+    // Mini-display radio/comandi (Console_Mod2: CMD KEYPAD // CH-04, 04-882.5, SIG GAIN, LINK ACTV)
     alb = texture(uLcdSinistra, vUV0).rgb;
     ruv = 0.24;
     met = 0.0;
-    emi = alb * 0.28;
+    emi = alb * (0.28 + 0.30 * uRadioLuce);
+    if (uRadioLuce > 0.002) {
+      // Impulso ambra vivo sul riquadro LINK ACTV (basso a destra) e oscillazione portante sulle barre SIG GAIN!
+      float inLink = step(0.655, vUV0.x) * step(vUV0.x, 0.955) * step(0.71, vUV0.y) * step(vUV0.y, 0.925);
+      float inSig = step(0.645, vUV0.x) * step(vUV0.x, 0.945) * step(0.24, vUV0.y) * step(vUV0.y, 0.43);
+      float barId = floor((vUV0.x - 0.645) / 0.038);
+      float barWave = 0.45 + 0.55 * sin(uT * 4.5 - barId * 0.75);
+      float linkGlow = (0.38 + 0.62 * uRadioLuce) * inLink;
+      emi = mix(emi, alb * vec3(1.15, 0.78, 0.34) + vec3(0.55, 0.26, 0.04) * uRadioLuce, linkGlow * 0.78);
+      emi += vec3(0.85, 0.46, 0.10) * inSig * barWave * uRadioLuce * 0.28;
+      // Sottile spia ambra di chiamata sul bordo alto a destra ("LOCK")
+      float inLock = step(0.80, vUV0.x) * step(vUV0.x, 0.94) * step(0.03, vUV0.y) * step(vUV0.y, 0.13);
+      emi += vec3(1.0, 0.54, 0.12) * inLock * uRadioLuce * 0.75;
+    }
   } else if (vTipo == 4) {
-    // Atlante 3×3: 4 CRT a destra, pannello ambra a sinistra, 3 manometri, etichetta bombola, fascia arancio
+    // Atlante 3×3 (in WebGL vUV0.y=0 è la riga alta!):
+    //   rig 0: col 0 = SIG-A 24.8 Hz, col 1 = ENG-WARN, col 2 = BIO-MON 01
+    //   rig 1: col 0 = AUX ON / LIFE-S, col 1 = PWR-A / AUX-1 / FUEL / CRYO, col 2 = manometro
     alb = texture(uPannelli, vUV0).rgb;
     if (vSub == 1) {
-      emi = alb * 0.72;
+      int col = int(floor(vUV0.x * 3.0));
+      int rig = int(floor(vUV0.y * 3.0));
+      vec2 cuv = clamp((fract(vUV0 * 3.0) - 0.015) / 0.97, 0.0, 1.0);
+      float scan = 0.93 + 0.07 * sin(cuv.y * 230.0 + uT * 10.0);
+
+      if (col == 1 && rig == 1) {
+        // Pannello sinistro PWR-A / AUX-1 / FUEL / CRYO: sempre acceso tenue
+        emi = alb * 0.62;
+      } else {
+        // Uno dei 4 monitor CRT della parete destra: si accendono uno dopo l'altro e si animano dal vivo!
+        float w = 1.0;
+        if (col == 0 && rig == 1) w = uSchermi.x;      // 1°: AUX ON / LIFE-S (su «Sblocco»)
+        else if (col == 2 && rig == 0) w = uSchermi.w; // 2°: BIO-MON 01 (dopo «Sblocco»)
+        else if (col == 0 && rig == 0) w = uSchermi.y; // 3°: SIG-A / giroscopi (su «rimetto»)
+        else if (col == 1 && rig == 0) w = uSchermi.z; // 4°: ENG-WARN / spinta (su «do spinta»)
+
+        // Apertura raster del tubo catodico dal centro verticale + leggero lampo di accensione
+        float banda = smoothstep(0.0, 0.50, w);
+        float visY = smoothstep(banda * 0.54 + 0.025, banda * 0.54 - 0.018, abs(cuv.y - 0.5));
+        float acceso = visY * smoothstep(0.01, 0.35, w);
+        float flash = exp(-pow((w - 0.24) / 0.13, 2.0)) * 0.72 * visY * step(0.01, w) * step(w, 0.99);
+        vec3 baseEmi = alb * (0.78 * acceso * scan);
+
+        if (col == 0 && rig == 1 && acceso > 0.01) {
+          // 1° AUX ON / LIFE-S: le due barre di stato in basso si riempiono progressivamente all'avvio
+          float inBarY = step(0.75, cuv.y) * step(cuv.y, 0.85);
+          float inSX = step(0.11, cuv.x) * step(cuv.x, 0.45);
+          float inDX = step(0.55, cuv.x) * step(cuv.x, 0.89);
+          float fillSX = smoothstep(0.0, 0.06, w * 0.95 - (cuv.x - 0.11) / 0.34);
+          float fillDX = smoothstep(0.0, 0.06, max(0.0, w * 1.15 - 0.18) - (cuv.x - 0.55) / 0.34);
+          float pulse = 0.88 + 0.12 * sin(uT * 2.8);
+          baseEmi *= mix(1.0, (inSX * fillSX + inDX * fillDX) * pulse, inBarY * (inSX + inDX));
+          baseEmi += vec3(0.12, 0.55, 0.22) * inBarY * (inSX * fillSX + inDX * fillDX) * 0.35 * acceso;
+        } else if (col == 2 && rig == 0 && acceso > 0.01) {
+          // 2° BIO-MON 01: spazzata oscilloscopio a fosfori verdi che scorre dal vivo lungo ECG e onda bassa!
+          float inWave = step(0.14, cuv.y) * step(cuv.y, 0.84);
+          float sw = fract(uT * 0.44);
+          float dx = fract(sw - cuv.x);
+          float coda = 0.36 + 0.95 * exp(-dx * 2.8);
+          float testa = exp(-dx * 46.0) * smoothstep(0.12, 0.45, alb.g);
+          baseEmi *= mix(1.0, coda, inWave);
+          baseEmi += vec3(0.45, 1.35, 0.65) * testa * inWave * acceso;
+        } else if (col == 0 && rig == 0 && acceso > 0.01) {
+          // 3° SIG-A 24.8 Hz: traccia viva in alto + equalizzatore a barre danzanti + asse giroscopi che si livella!
+          float inTop = step(0.13, cuv.y) * step(cuv.y, 0.62);
+          float sw = fract(uT * 0.58);
+          float dx = fract(sw - cuv.x);
+          baseEmi *= mix(1.0, 0.42 + 0.88 * exp(-dx * 2.6), inTop);
+          baseEmi += vec3(0.35, 1.25, 0.55) * exp(-dx * 42.0) * smoothstep(0.14, 0.45, alb.g) * inTop * acceso;
+          // Barre verticali equalizzatore in basso (16 colonne animate in altezza)
+          float inEq = step(0.64, cuv.y) * step(cuv.y, 0.86);
+          if (inEq > 0.5) {
+            float bi = floor(cuv.x * 16.0);
+            float hNorm = 0.25 + 0.75 * (0.5 + 0.5 * sin(uT * (3.2 + mod(bi * 1.41, 2.6)) + bi * 2.13));
+            float yDalBasso = clamp((0.86 - cuv.y) / 0.22, 0.0, 1.0);
+            float onBar = smoothstep(hNorm + 0.08, hNorm - 0.04, yDalBasso);
+            baseEmi *= mix(0.22, 1.28, onBar);
+          }
+          // Orizzonte dei giroscopi che oscilla e si fissa in asse su «rimetto i giroscopi in asse»
+          if (uAsse >= 0.0) {
+            vec2 p0 = cuv - vec2(0.5, 0.37);
+            float ang = 0.34 * exp(-uAsse / 0.85) * cos(6.28318 * uAsse / 1.15);
+            float ca = cos(ang), sa = sin(ang);
+            vec2 p = vec2(p0.x * ca - p0.y * sa, p0.x * sa + p0.y * ca);
+            float linea = smoothstep(0.016, 0.003, abs(p.y)) * smoothstep(0.38, 0.31, abs(p.x));
+            float tacca = smoothstep(0.013, 0.003, abs(p.x)) * smoothstep(0.06, 0.038, abs(p.y));
+            float vis = smoothstep(0.0, 0.35, uAsse) * (1.0 - 0.45 * smoothstep(2.8, 4.4, uAsse));
+            baseEmi += vec3(0.55, 1.50, 0.78) * max(linea, tacca) * vis * acceso;
+          }
+        } else if (col == 1 && rig == 0 && acceso > 0.01) {
+          // 4° ENG-WARN: icona motore che sale in pressione + 5 celle di spinta in basso che si accendono in sequenza!
+          float pulsa = 1.0 + 0.16 * sin(uT * 7.2) * w;
+          baseEmi *= (0.85 + 0.42 * w) * pulsa;
+          float inCelle = step(0.862, cuv.y) * step(cuv.y, 0.912) * step(0.085, cuv.x) * step(cuv.x, 0.915);
+          if (inCelle > 0.5) {
+            float idx = floor((cuv.x - 0.085) / 0.166);
+            float cellaOn = smoothstep(idx * 0.16, idx * 0.16 + 0.22, w);
+            float locX = fract((cuv.x - 0.085) / 0.166);
+            float bordoCella = step(0.10, locX) * step(locX, 0.84);
+            baseEmi = mix(baseEmi * 0.18, vec3(1.18, 0.62, 0.12) * pulsa, cellaOn * bordoCella);
+          }
+        }
+
+        vec3 flashCol = (col == 1 && rig == 0) ? vec3(1.0, 0.62, 0.20) : vec3(0.45, 1.0, 0.62);
+        emi = baseEmi + flashCol * flash;
+        // Quando lo schermo CRT è spento in attesa mostra vero vetro catodico scuro uniforme (zero grafiche fantasma!)
+        alb = mix(vec3(0.014, 0.018, 0.016), alb, acceso);
+      }
       ruv = 0.22;
       met = 0.0;
     } else {
@@ -473,16 +653,22 @@ void main() {
   // 1. Diffusa fisica dalla cottura Cycles GI (profondità e contrasto coerenti con plancia.webp!)
   vec3 c = alb * (1.0 - met * 0.86) * gi * 0.68;
 
-  // 2. Riflessi d'ambiente PBR dal panorama Cycles interno (contenuti così le pareti non schiariscono!)
+  // 2. Riflessi d'ambiente PBR dal panorama Cycles interno: sul pianale superiore della console attenuati e satinati
+  //    così i due neon del soffitto non stampano due strisce bianche nette sulla superficie metallica!
   vec3 R = reflect(-V, N);
+  float pianoConsole = (vTipo == 0) ? smoothstep(0.42, 0.82, N.y) * smoothstep(1.22, 0.96, vPos.y) : 0.0;
+  float ruvEnv = mix(ruv, max(ruv, 0.86), pianoConsole);
   vec3 F0 = mix(vec3(0.04), alb, met);
-  vec3 Fenv = F0 + (max(vec3(1.0 - ruv), F0) - F0) * pow(1.0 - NV, 5.0);
-  vec3 env = min(campionaAmbiente(R, ruv), vec3(2.4));
-  c += env * Fenv * occSpec * (0.22 + 0.34 * met);
+  vec3 Fenv = F0 + (max(vec3(1.0 - ruvEnv), F0) - F0) * pow(1.0 - NV, 5.0);
+  vec3 env = campionaAmbiente(R, ruvEnv);
+  env = env / (1.0 + env * mix(0.28, 1.65, pianoConsole));
+  c += env * Fenv * occSpec * (0.22 + 0.34 * met) * mix(1.0, 0.55, pianoConsole);
 
   // 3. Luci dinamiche reali dal vivo (riflessi sui metalli + luci che cambiano con la regia!)
-  c += lucePunto(vPos, N, V, vec3(0.0), met, max(ruv, 0.18), uPlafSX, vec3(0.90, 0.96, 1.04) * 0.42, 0.48) * occSpec;
-  c += lucePunto(vPos, N, V, vec3(0.0), met, max(ruv, 0.18), uPlafDX, vec3(0.88, 0.94, 1.02) * 0.38, 0.48) * occSpec;
+  float ruvPlaf = max(ruv, mix(0.18, 0.62, pianoConsole));
+  float kPlaf = mix(1.0, 0.42, pianoConsole);
+  c += lucePunto(vPos, N, V, vec3(0.0), met, ruvPlaf, uPlafSX, vec3(0.90, 0.96, 1.04) * 0.42 * kPlaf, 0.48) * occSpec;
+  c += lucePunto(vPos, N, V, vec3(0.0), met, ruvPlaf, uPlafDX, vec3(0.88, 0.94, 1.02) * 0.38 * kPlaf, 0.48) * occSpec;
   float tremaAra = 0.95 + 0.05 * sin(uT * 4.3);
   c += lucePunto(vPos, N, V, alb * 0.35, met, max(ruv, 0.16), uSpiaAra, vec3(1.0, 0.28, 0.02) * 0.85 * tremaAra, 0.18) * occSpec;
 
@@ -501,6 +687,21 @@ void main() {
   // Riverbero del faro di prua che entra dall'oblò quando si accende in D (illumina la ghiera e la console!)
   if (uFaro > 0.005) {
     c += lucePunto(vPos, N, V, alb, met, ruv, uPosOblo - vec3(0.0, -0.05, 0.32), vec3(0.92, 0.90, 0.84) * (0.24 * uFaro), 0.38);
+  }
+  // Luce dinamica del seme nel finale «Vivi» (dal pugno sul bracciolo o dal ripiano)
+  if (uSeme > 0.004) {
+    c += lucePunto(vPos, N, V, alb, met, ruv, uPosSeme, vec3(0.18, 1.0, 0.44) * (1.25 * uSeme), 0.38);
+  }
+  // Luce calda ambra della radio che chiama (Yusuf) sul ricetrasmettitore Console_Mod2 (CH-04 / 04-882.5)
+  if (uRadioLuce > 0.004) {
+    c += lucePunto(vPos, N, V, alb, met, ruv, vec3(-0.44, 1.05, 0.28), vec3(1.0, 0.56, 0.14) * (0.34 * uRadioLuce), 0.22);
+  }
+  // Riverbero caldo del monitor del motore quando si sveglia in «comandi»
+  if (uMotoreLuce > 0.004) {
+    c += lucePunto(vPos, N, V, alb, met, ruv, vec3(1.18, 1.38, 1.02), vec3(1.0, 0.48, 0.10) * (0.48 * uMotoreLuce), 0.36);
+  }
+  if (uBuio > 0.001) {
+    c *= (1.0 - 0.34 * uBuio);
   }
 
   // Esposizione tarata al millimetro su uEsp=1,55 di Scala perché combaci con plancia.webp (Cycles AgX)
@@ -635,6 +836,7 @@ export class Plancia3D {
   private radarCtx: CanvasRenderingContext2D;
   private texRadar: WebGLTexture | null = null;
   private ultimoRadar = -1;
+  private ultimoRadarVuoto = false;
 
   // Framebuffer MSAA per la plancia 3D + bersagli risolti e profondità lineare
   private msaa: { fb: WebGLFramebuffer; col: WebGLRenderbuffer; dep: WebGLRenderbuffer; w: number; h: number } | null = null;
@@ -853,11 +1055,12 @@ export class Plancia3D {
     this.prof = { fb: pFb, tex: pTex, dep: pDep, w, h };
   }
 
-  /** Disegna il radar a fosforo verde (identico a `plancia.ts`) sulla tessitura viva del monitor 3D. */
-  private aggiornaRadar(tc: number) {
+  /** Disegna il radar a fosforo verde sulla tessitura viva del monitor 3D (`vuoto` = nessun contatto, per i finali). */
+  private aggiornaRadar(tc: number, vuoto = false) {
     const passo = Math.floor(tc * 30);
-    if (passo === this.ultimoRadar || !this.texRadar) return;
+    if (passo === this.ultimoRadar && vuoto === this.ultimoRadarVuoto || !this.texRadar) return;
     this.ultimoRadar = passo;
+    this.ultimoRadarVuoto = vuoto;
     const g = this.radarCtx;
     const w = this.radarCanvas.width;
     const h = this.radarCanvas.height;
@@ -903,39 +1106,54 @@ export class Plancia3D {
     g.lineTo(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R);
     g.stroke();
 
-    const ECHI: [number, number][] = [[100, 0.42], [128, 0.71], [151, 0.33], [205, 0.86], [236, 0.55], [262, 0.24], [301, 0.78], [338, 0.62], [170, 0.9], [285, 0.45]];
-    for (const [gradi, rr] of ECHI) {
-      const a = (gradi * Math.PI) / 180;
-      const dopo = (((ang - a) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-      const luce = Math.exp(-dopo / 1.9);
-      g.fillStyle = `rgba(140,245,170,${0.12 + 0.78 * luce})`;
-      g.shadowBlur = 8 * luce;
-      g.beginPath();
-      g.arc(cx + Math.cos(a) * R * rr, cy + Math.sin(a) * R * rr, 3.6, 0, Math.PI * 2);
-      g.fill();
-    }
+    if (!vuoto) {
+      const ECHI: [number, number][] = [[100, 0.42], [128, 0.71], [151, 0.33], [205, 0.86], [236, 0.55], [262, 0.24], [301, 0.78], [338, 0.62], [170, 0.9], [285, 0.45]];
+      for (const [gradi, rr] of ECHI) {
+        const a = (gradi * Math.PI) / 180;
+        const dopo = (((ang - a) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const luce = Math.exp(-dopo / 1.9);
+        g.fillStyle = `rgba(140,245,170,${0.12 + 0.78 * luce})`;
+        g.shadowBlur = 8 * luce;
+        g.beginPath();
+        g.arc(cx + Math.cos(a) * R * rr, cy + Math.sin(a) * R * rr, 3.6, 0, Math.PI * 2);
+        g.fill();
+      }
 
-    g.shadowBlur = 0;
-    g.strokeStyle = "rgba(242,178,61,0.92)";
-    g.lineWidth = 3.5;
-    g.beginPath();
-    g.arc(cx, cy, R * 1.06, (-55 * Math.PI) / 180, (10 * Math.PI) / 180);
-    g.stroke();
+      g.shadowBlur = 0;
+      g.strokeStyle = "rgba(242,178,61,0.92)";
+      g.lineWidth = 3.5;
+      g.beginPath();
+      g.arc(cx, cy, R * 1.06, (-55 * Math.PI) / 180, (10 * Math.PI) / 180);
+      g.stroke();
+    } else {
+      g.shadowBlur = 0;
+    }
 
     g.font = '600 24px "IBM Plex Mono", Consolas, monospace';
     g.textAlign = "center";
     g.textBaseline = "middle";
     const tx = w * 0.80;
-    g.fillStyle = "rgba(155,255,180,0.95)";
-    g.shadowColor = "rgba(120,255,150,0.8)";
-    g.shadowBlur = 8;
-    g.fillText("CONTATTO", tx, h * 0.21);
-    g.fillText("N.ID.", tx, h * 0.34);
-    g.fillStyle = "rgba(120,205,145,0.8)";
-    g.fillText("ECO", tx, h * 0.56);
-    g.fillStyle = `rgba(242,178,61,${0.6 + 0.35 * Math.sin(tc * Math.PI) ** 2})`;
-    g.shadowColor = "rgba(242,178,61,0.75)";
-    g.fillText("— —", tx, h * 0.69);
+    if (vuoto) {
+      g.fillStyle = "rgba(135,230,158,0.85)";
+      g.shadowColor = "rgba(120,255,150,0.6)";
+      g.shadowBlur = 6;
+      g.fillText("NESSUN", tx, h * 0.21);
+      g.fillText("CONTATTO", tx, h * 0.34);
+      g.fillStyle = "rgba(120,200,140,0.65)";
+      g.fillText("ECO", tx, h * 0.56);
+      g.fillText("— —", tx, h * 0.69);
+    } else {
+      g.fillStyle = "rgba(155,255,180,0.95)";
+      g.shadowColor = "rgba(120,255,150,0.8)";
+      g.shadowBlur = 8;
+      g.fillText("CONTATTO", tx, h * 0.21);
+      g.fillText("N.ID.", tx, h * 0.34);
+      g.fillStyle = "rgba(120,205,145,0.8)";
+      g.fillText("ECO", tx, h * 0.56);
+      g.fillStyle = `rgba(242,178,61,${0.6 + 0.35 * Math.sin(tc * Math.PI) ** 2})`;
+      g.shadowColor = "rgba(242,178,61,0.75)";
+      g.fillText("— —", tx, h * 0.69);
+    }
     g.shadowBlur = 0;
 
     // Righe orizzontali del tubo CRT
@@ -958,7 +1176,14 @@ export class Plancia3D {
     VP: number[],
     basi: ReturnType<typeof basiCamera>,
     ritaglio: { x: number; y: number; w: number; h: number },
-    stato: { t: number; tempi: TempiPlancia3D; faro: number; ridotta: boolean; ridotto: boolean },
+    stato: {
+      t: number;
+      tempi?: TempiPlancia3D;
+      faro: number;
+      ridotta: boolean;
+      ridotto: boolean;
+      finale?: StatoPlancia3DFinale;
+    },
   ): void {
     if (!this.vao || !this.dati) return;
     const gl = this.gl;
@@ -966,12 +1191,22 @@ export class Plancia3D {
     const H = scenaSpazio.h;
     this.assicuraStrati(W, H);
 
-    const tc = Math.max(0, stato.t - stato.tempi.C0);
-    this.aggiornaRadar(tc);
+    const f = stato.finale;
+    const tc = f ? f.t : Math.max(0, stato.t - (stato.tempi?.C0 ?? 0));
+    this.aggiornaRadar(f && f.ridotto ? tc * 0.5 : tc, !!f);
 
     const radarVivo = 0.94 + 0.06 * Math.sin(tc * 2 * Math.PI * 0.37);
-    const rosso = stato.ridotto ? 0.6 : 0.2 + 0.8 * Math.sin((tc % 1) * Math.PI) ** 2;
-    const rele = morbido(fra(stato.t, stato.tempi.faro - 0.05, stato.tempi.faro + 0.1));
+    const rosso = f ? 0 : stato.ridotto ? 0.6 : 0.2 + 0.8 * Math.sin((tc % 1) * Math.PI) ** 2;
+    const rele = f || !stato.tempi ? 0 : morbido(fra(stato.t, stato.tempi.faro - 0.05, stato.tempi.faro + 0.1));
+    const schermi: [number, number, number, number] = f
+      ? [morbido(f.colonne), morbido(f.grafici), morbido(f.motore), morbido(f.bio ?? f.colonne)]
+      : [1, 1, 1, 1];
+    const semeLuce = f ? (f.ripresa === "plancia" ? f.seme : f.ripresa === "radio" ? f.mensola * 0.28 : 0) : 0;
+    const posSeme: V3 = f?.ripresa === "radio" ? [0.24, 0.90, 0.46] : [-0.26, 0.84, 1.15];
+    const radioLuce = f && f.ripresa === "radio" ? f.radio : 0;
+    const motoreLuce = f ? morbido(f.motore) : 0;
+    const buio = f && f.ripresa === "plancia" ? 1 : 0;
+    const asse = f ? (f.ridotto && f.asse >= 0 ? 10 : f.asse) : -1;
 
     // Rettangolo di viewport WebGL (origine in basso a sinistra)
     const vx = Math.round(ritaglio.x * W);
@@ -1003,11 +1238,18 @@ export class Plancia3D {
     gl.uniform3fv(Pp.u.uPosRosso, this.dati.radar.spiaRossa);
     gl.uniform3fv(Pp.u.uPosRele, this.dati.radar.rele);
     gl.uniform3fv(Pp.u.uPosOblo, this.dati.oblo.centro);
+    gl.uniform3fv(Pp.u.uPosSeme, posSeme);
     gl.uniform1f(Pp.u.uRadarVivo, radarVivo);
     gl.uniform1f(Pp.u.uRosso, rosso);
     gl.uniform1f(Pp.u.uRele, rele);
     gl.uniform1f(Pp.u.uFaro, stato.faro);
     gl.uniform1f(Pp.u.uT, stato.t);
+    gl.uniform4fv(Pp.u.uSchermi, schermi);
+    gl.uniform1f(Pp.u.uSeme, semeLuce);
+    gl.uniform1f(Pp.u.uRadioLuce, radioLuce);
+    gl.uniform1f(Pp.u.uMotoreLuce, motoreLuce);
+    gl.uniform1f(Pp.u.uBuio, buio);
+    gl.uniform1f(Pp.u.uAsse, asse);
 
     const bindTex: [string, WebGLTexture][] = [
       ["uBase", this.tex.base],

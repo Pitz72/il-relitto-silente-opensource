@@ -146,12 +146,14 @@ La sala macchine, nella telecamera di bordo
   Simone Pizzi · dell’autore · s_05 del sequel, ridotta a 1280 px
 La telecamera esterna: la Santa Maria davanti alla massa nera, legata dalle funi degli arpioni
   Simone Pizzi · dell’autore · composta in codice da strumenti/viste/scafo.py con il cielo e la massa di strumenti/copertina/componi.py e app/public/intro/prua.webp; **nessuna immagine generata da strumenti di IA**
-Il pugno nel guanto della tuta che si apre sul seme, nella scena del finale «Vivi»: 121 fotogrammi, quattro secondi
-  Simone Pizzi · dell’autore · resi in Blender da strumenti/finali/pugno.py (il guanto, il seme, la luce e la macchina di strumenti/finali/mano.py, costruiti da zero in codice), con il bagliore di strumenti/finali/immagini.py; **nessuna immagine generata da strumenti di IA**
-La mano aperta con il seme nel palmo, spento e acceso, nella scena del finale «Vivi» (il battito verde lo fa la scena, posando la seconda sulla prima)
-  Simone Pizzi · dell’autore · rese in Blender da strumenti/finali/pugno.py (--fermi), con il bagliore di strumenti/finali/immagini.py; **nessuna immagine generata da strumenti di IA**
-Il seme sul ripiano della plancia, spento e acceso, nella scena del finale «Vivi»
-  Simone Pizzi · dell’autore · rese in Blender da strumenti/finali/ripiano.py (la mensola d’acciaio della plancia rifatta in codice, il seme e la luce di strumenti/finali/mano.py), con il bagliore di strumenti/finali/immagini.py; **nessuna immagine generata da strumenti di IA**
+L’airlock 3D della Santa Maria (con una sola tuta rimasta nella nicchia) e la sequenza POV della caduta sul pavimento in 60 fotogrammi, nell’apertura del finale «Vivi»
+  Simone Pizzi · dell’autore · resi in Blender (Cycles) da strumenti/finali/airlock.py sul modello dedicato airlock_finale_una_tuta.blend (copia separata dall’originale); **nessuna immagine generata da strumenti di IA**
+Il pugno nel guanto EVA della tuta che si apre sul seme, seduto nella plancia 3D della Santa Maria (121 fotogrammi, quattro secondi)
+  Simone Pizzi · dell’autore · resi in Blender (Cycles) da strumenti/finali/mano_plancia3d.py dentro la copia dedicata mano_seme_plancia3d.blend (il guanto EVA rifatto in codice e il seme bioluminescente con sfondo della plancia 3D e radar vivo in codice); **nessuna immagine generata da strumenti di IA**
+La mano aperta con il seme nel palmo, spento e acceso, nella plancia 3D della Santa Maria (il battito bioluminescente lo compone la scena)
+  Simone Pizzi · dell’autore · resi in Blender (Cycles) da strumenti/finali/mano_plancia3d.py (con bagliore bioluminescente fisico emesso dal seme); **nessuna immagine generata da strumenti di IA**
+Il seme posato sul piano della console 3D davanti al radar vivo della plancia, spento e acceso
+  Simone Pizzi · dell’autore · resi in Blender (Cycles) da strumenti/finali/mano_plancia3d.py; **nessuna immagine generata da strumenti di IA**
 Il logo dell’eseguibile: il fuso nero che mangia le stelle, con il seme al centro (il master; da qui `tauri icon` ricava le icone dell’app in `app/src-tauri/icons/`)
   Simone Pizzi · dell’autore · disegnato in codice da strumenti/logo/disegna_logo.py (progettazione/24-copertina-e-logo.md, §3, strada A), su indicazione dell’autore
 Lo stesso logo, in vettoriale

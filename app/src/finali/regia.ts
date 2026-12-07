@@ -68,7 +68,7 @@ export type Apertura = "nero" | "stiva";
  *  dicembre 2026: «la camera si volti dall'altra parte, verso lo spazio stellato e i titoli di coda partano lì»).
  *  Sulle stelle la partenza non va nel nero: quando la nave è lontana la camera si volta, la riga del registro si
  *  scrive sul cielo mentre il computer di bordo la dice, e i titoli salgono su quel cielo. */
-export type Chiusa = "carta" | "stelle";
+export type Chiusa = "carta" | "stelle" | "carta-stelle";
 
 /** La camera che si volta, nella chiusa sulle stelle: comincia `dopo` secondi da quando la nave si è mossa (è già
  *  piccola, accanto al Sole), gira di `gradi` verso dritta in `dura` secondi; parte piano (`sale`, la parte del
@@ -88,6 +88,20 @@ const PASSI_STELLE: Partial<Record<Ripresa, Passo>> = {
 /** La riga scritta sul cielo: dopo l'ultima parola resta ferma `resta` secondi, se ne va in `esce`; poi resta il
  *  cielo da solo, fino alla fine della scena, e lì salgono i titoli di coda. */
 export const SCRITTA = { resta: 3.6, esce: 2.4 };
+/** La chiusa «carta-stelle» (nota dell'autore, 6–7 dicembre 2026): la riga si scrive prima sulla carta,
+ *  resta un respiro (`pausa`), poi la carta si dissolve nello spazio con la galassia mentre la scritta diventa
+ *  bianca (`trasforma`), resta sospesa sulle stelle (`resta`), svanisce (`esce`) e lascia il cielo ai titoli (`cielo`). */
+export const CARTA_STELLE = { pausa: 1.3, trasforma: 4.4, resta: 2.5, esce: 2.4, cielo: 1.8 };
+const PASSI_CARTA_STELLE: Partial<Record<Ripresa, Passo>> = {
+  partenza: { entra: 0, prima: 1.6, dopo: 13.0, esce: 2.4, nero: 0.5 },
+  registro: {
+    entra: 1.6,
+    prima: 1.6,
+    dopo: CARTA_STELLE.pausa + CARTA_STELLE.trasforma + CARTA_STELLE.resta + CARTA_STELLE.esce + CARTA_STELLE.cielo,
+    esce: 0,
+    nero: 0,
+  },
+};
 /** La partenza: quanto dopo le braci scoppia la fiamma, e quanto dopo la fiamma la nave si muove. */
 const FIAMMA_DOPO = 1.6;
 const PARTE_DOPO = 1.2;
@@ -199,7 +213,9 @@ export interface Momenti {
   righe: RigaScritta[];
   /** la chiusa sulle stelle: la camera si volta, da quando a quando */
   volta: [number, number] | null;
-  /** la chiusa sulle stelle: la riga scritta sul cielo se ne va, da quando a quando */
+  /** la chiusa «carta-stelle»: quando la pagina di carta si trasforma nello spazio con la galassia */
+  trasforma: [number, number] | null;
+  /** la chiusa sulle stelle (o carta-stelle): la riga scritta sul cielo se ne va, da quando a quando */
   sfuma: [number, number] | null;
   /** l'apertura con la stiva: l'immagine sale dal nero; «Il pavimento si avvicina» (il quadro si inclina e scende,
    *  da quando a quando); «Dormo» (si spegne, da quando a quando) */
@@ -249,7 +265,7 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
   const conVoce = opzioni.voce ?? true;
   const conComputer = opzioni.computer ?? conVoce;
   const apertura = opzioni.apertura ?? "nero", chiusa = opzioni.chiusa ?? "carta";
-  const passi: Record<Ripresa, Passo> = chiusa === "stelle" ? { ...PASSI, ...PASSI_STELLE } : PASSI;
+  const passi: Record<Ripresa, Passo> = chiusa === "stelle" ? { ...PASSI, ...PASSI_STELLE } : chiusa === "carta-stelle" ? { ...PASSI, ...PASSI_CARTA_STELLE } : PASSI;
   let volta: [number, number] | null = null;
   const tratti: Tratto[] = [];
   const dette: Detta[] = [];
@@ -371,7 +387,19 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     sola: V15 ? V15.fine : null,
     righe,
     volta,
-    sfuma: chiusa === "stelle" && V16 ? [r2(V16.fine + SCRITTA.resta), r2(V16.fine + SCRITTA.resta + SCRITTA.esce)] : null,
+    trasforma:
+      chiusa === "carta-stelle" && V16
+        ? [r2(V16.fine + CARTA_STELLE.pausa), r2(V16.fine + CARTA_STELLE.pausa + CARTA_STELLE.trasforma)]
+        : null,
+    sfuma:
+      chiusa === "stelle" && V16
+        ? [r2(V16.fine + SCRITTA.resta), r2(V16.fine + SCRITTA.resta + SCRITTA.esce)]
+        : chiusa === "carta-stelle" && V16
+          ? [
+              r2(V16.fine + CARTA_STELLE.pausa + CARTA_STELLE.trasforma + CARTA_STELLE.resta),
+              r2(V16.fine + CARTA_STELLE.pausa + CARTA_STELLE.trasforma + CARTA_STELLE.resta + CARTA_STELLE.esce),
+            ]
+          : null,
     stiva:
       apertura === "stiva" && tratto("nero")
         ? { sale: [STIVA.da, STIVA.a], cade: R4 && dormo !== null ? [R4.inizio, dormo] : null, buio: dormo === null ? null : [dormo, r2(dormo + STIVA.buio)] }
@@ -431,6 +459,11 @@ export function giroA(m: Momenti, t: number): number {
 /** Quanto si vede la riga scritta sul cielo all'istante t (0–1): piena, finché non se ne va. */
 export function scrittaA(m: Momenti, t: number): number {
   return m.sfuma ? 1 - morbido(fra(t, m.sfuma[0], m.sfuma[1])) : 1;
+}
+
+/** A che punto è la trasformazione dalla carta allo spazio con la galassia (0 carta, 1 spazio pieno). */
+export function metamorfosiA(m: Momenti, t: number): number {
+  return m.trasforma ? morbido(fra(t, m.trasforma[0], m.trasforma[1])) : 0;
 }
 
 /** L'inquadratura dell'istante t (l'ultima, oltre la fine). */
