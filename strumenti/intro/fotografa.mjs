@@ -10,7 +10,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { apriRevisione } from "./cdp_edge.mjs";
 
-// --film: com'è nel gioco di chi non ha toccato le opzioni (con la voce di L.V., senza i sottotitoli dei suoni)
+// --film: com'è nel gioco con «Sottotitoli delle cinematiche: no» (con la voce di L.V., senza i sottotitoli dei suoni)
 const comeNelGioco = process.argv.includes("--film");
 const [uscita, ...tempi] = process.argv.slice(2).filter((a) => a !== "--film");
 if (!uscita || !tempi.length) {

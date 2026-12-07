@@ -679,11 +679,11 @@ export default function Finale({
   /** il computer di bordo si sente (il suono c'è e il parlato non è a zero): dice la riga del registro, come nel
    *  gioco, anche dove la voce di William non c'è. Se non è detto, va con la voce */
   computer?: boolean;
-  /** le parole della voce compaiono anche scritte («Sottotitoli della cinematica» nelle Opzioni) */
+  /** le parole della voce compaiono anche scritte («Sottotitoli delle cinematiche» nelle Opzioni) */
   scritte?: boolean;
   /** l'effetto pellicola (scheda Grafica) */
   pellicola?: boolean;
-  /** le didascalie dei suoni («Sottotitoli della cinematica» nelle Opzioni, o il suono che non c'è) */
+  /** le didascalie dei suoni («Sottotitoli delle cinematiche» nelle Opzioni, o il suono che non c'è) */
   sottotitoli?: boolean;
   /** la scheda «Grafica» è su «leggera» o «essenziale»: lo spazio si disegna a metà risoluzione */
   leggera?: boolean;

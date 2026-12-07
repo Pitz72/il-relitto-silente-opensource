@@ -59,23 +59,24 @@
 
 /* i testi */
 .intro .blocco { opacity: 0; visibility: hidden; text-align: center; left: 20cqw; width: 60cqw; }
-.intro .blocco.lv, .intro .blocco.william, .intro .blocco.yusuf { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 1.77cqw; line-height: 1.42; color: var(--voce); }
+/* le parole delle voci sono sottotitoli (l'autore, 7 dicembre 2026), come nei finali (finali/finale.css): sulla banda
+   nera in basso, due righe al più. Una frase che continua la precedente (`sotto`) prende la riga di sotto */
+.intro .blocco.detta { left: 14cqw; width: 72cqw; bottom: 0; height: 12.8%; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 2cqw; line-height: 1.34; color: var(--voce); }
+.intro .blocco.detta > span { text-wrap: balance; }
+.intro .blocco.detta.sopra { padding-bottom: 1.34em; box-sizing: border-box; }
+.intro .blocco.detta.sotto { padding-top: 1.34em; box-sizing: border-box; }
 /* «Testo: grande» nelle Opzioni: le parole che si leggono, non i titoli di testa (revisione 37, L18). Il carattere
    Atkinson va detto qui: l'intro ha il suo `--serif`, per i titoli di testa, che restano come sono. */
-.intro[data-testo="grande"] .blocco.lv, .intro[data-testo="grande"] .blocco.william, .intro[data-testo="grande"] .blocco.yusuf { font-size: 2.02cqw; line-height: 1.36; }
+.intro[data-testo="grande"] .blocco.detta { font-size: 2.35cqw; line-height: 1.3; }
 .intro[data-testo="grande"] .suono { font-size: max(15px, 1.32cqw); }
-.intro[data-carattere="atkinson"] .blocco.lv, .intro[data-carattere="atkinson"] .blocco.william, .intro[data-carattere="atkinson"] .blocco.yusuf, .intro[data-carattere="atkinson"] .suono { font-family: "Atkinson Hyperlegible Next", Verdana, sans-serif; font-style: normal; font-weight: 400; }
-.intro[data-carattere="atkinson"] .blocco.lv, .intro[data-carattere="atkinson"] .blocco.william, .intro[data-carattere="atkinson"] .blocco.yusuf { font-size: 1.62cqw; }
-.intro[data-carattere="atkinson"][data-testo="grande"] .blocco.lv, .intro[data-carattere="atkinson"][data-testo="grande"] .blocco.william, .intro[data-carattere="atkinson"][data-testo="grande"] .blocco.yusuf { font-size: 1.86cqw; }
+.intro[data-carattere="atkinson"] .blocco.detta, .intro[data-carattere="atkinson"] .suono { font-family: "Atkinson Hyperlegible Next", Verdana, sans-serif; font-style: normal; font-weight: 400; }
+.intro[data-carattere="atkinson"] .blocco.detta { font-size: 1.72cqw; }
+.intro[data-carattere="atkinson"][data-testo="grande"] .blocco.detta { font-size: 1.86cqw; }
 .intro .blocco.apparecchio { font-family: var(--mono); font-size: max(12px, 1.02cqw); letter-spacing: .2em; text-transform: uppercase; color: var(--tenue); line-height: 1.7; }
 .intro .blocco.apparecchio .cursore { color: var(--verde); opacity: 0; margin-left: .05em; letter-spacing: 0; }
 .intro .blocco.apparecchio .resto { visibility: hidden; }
-.intro .blocco.scena-A { top: 52%; }
-.intro .blocco.scena-A.sotto { top: 57.5%; }
-.intro .blocco.scena-B { left: 60cqw; width: 33cqw; top: 19%; text-align: left; }
-.intro .blocco.scena-B.sotto { top: 29%; }
-.intro .blocco.scena-F { top: 39%; }
-.intro .blocco.scena-F.sotto { top: 44.5%; }
+.intro .blocco.apparecchio.scena-A { top: 52%; }
+.intro .blocco.apparecchio.scena-F { top: 39%; }
 
 /* I titoli di testa (documento 09, §16.1 e §17). L'autore, 15 novembre 2026: «dovresti usare la tipografia del
    poster per i titoli di testa. Sembrano più titolo da programma televisivo che di un'epopea cinematografica».
@@ -117,7 +118,7 @@
 .intro .banda.su { top: 0; }
 .intro .banda.giu { bottom: 0; }
 
-.intro .suono { left: 10cqw; right: 10cqw; bottom: 2.3%; text-align: center; font-family: var(--serif); font-style: italic; font-size: max(13px, 1.15cqw); color: var(--didascalia); opacity: 0; }
+.intro .suono { left: 10cqw; right: 10cqw; top: 5%; text-align: center; font-family: var(--serif); font-style: italic; font-size: max(13px, 1.15cqw); color: var(--didascalia); opacity: 0; }
 .intro .salta { right: 2.4cqw; bottom: 4.2%; font-family: var(--mono); font-size: max(12px, .78cqw); letter-spacing: .14em; color: var(--tenue); opacity: 0; }
 .intro .preparazione { inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--tenue); }
 .intro .preparazione.errore { color: #ff8a80; white-space: pre-wrap; text-transform: none; letter-spacing: 0; padding: 24px; }

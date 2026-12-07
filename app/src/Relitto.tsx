@@ -525,9 +525,9 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
               pellicola={opzioni.pellicola}
               voce={scena.voce}
               computer={scena.computer}
-              // «Sottotitoli della cinematica»: le parole della voce anche scritte, e le didascalie dei suoni
-              scritte={opzioni.sottotitoli}
-              sottotitoli={opzioni.sottotitoli || (dentroTauri() && (!audioVivo || opzioni.volume <= 0))}
+              // «Sottotitoli delle cinematiche»: le parole della voce anche scritte (di base), e le didascalie dei suoni
+              scritte={opzioni.sottotitoli !== "no"}
+              sottotitoli={opzioni.sottotitoli === "suoni" || (dentroTauri() && (!audioVivo || opzioni.volume <= 0))}
               leggera={(() => {
                 const q = qualitaDi(opzioni);
                 return q === "leggera" || q === "essenziale";
@@ -549,10 +549,10 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
               pellicola={opzioni.pellicola}
               attesa={loghiPrima && schermata.tipo === "intro"}
               onPronta={pronteLeImmagini}
-              // le voci si sentono, e nessuno ha chiesto i sottotitoli: allora le loro parole non compaiono scritte
-              // (l'autore, 30 ottobre 2026). Senza suono, o con «Sottotitoli della cinematica», compaiono (M8)
-              voce={dentroTauri() && audioVivo && opzioni.volume > 0 && opzioni.volumeParlato > 0 && !opzioni.sottotitoli}
-              sottotitoli={opzioni.sottotitoli || (dentroTauri() && (!audioVivo || opzioni.volume <= 0))}
+              // le parole delle voci compaiono scritte, di base (l'autore, 7 dicembre 2026); con «Sottotitoli delle
+              // cinematiche: no» solo se le voci non si sentono (M8)
+              voce={dentroTauri() && audioVivo && opzioni.volume > 0 && opzioni.volumeParlato > 0 && opzioni.sottotitoli === "no"}
+              sottotitoli={opzioni.sottotitoli === "suoni" || (dentroTauri() && (!audioVivo || opzioni.volume <= 0))}
               leggera={(() => {
                 const q = qualitaDi(opzioni);
                 return q === "leggera" || q === "essenziale";

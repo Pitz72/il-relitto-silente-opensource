@@ -745,5 +745,8 @@ L’autore: «le frasi saranno tutte recitate. La modalità standard dovrebbe es
   banda in alto. Non c’è più un posto diverso per ogni inquadratura.
 - Al massimo due righe, misurate a 1920 × 1080 su tutte le frasi, con i due caratteri e con «Testo grande». Con il
   carattere ad alta leggibilità e «Testo grande» il limite è 1,98cqw: oltre, la frase del casco va su tre righe.
-- **Da chiedere all’autore**: quando la voce c’è, i sottotitoli di base si vedono o no? Oggi no (opzione
-  «Sottotitoli della cinematica», decisione del 30 ottobre).
+- **Quando la voce c’è si vedono, di base** (l’autore, 7 dicembre: «Sì, di base»; supera la decisione del 30 ottobre),
+  nell’apertura e nei finali. «Sottotitoli delle cinematiche» ha tre valori: «no», «le parole» (la base), «parole e
+  suoni». Chi aveva il vecchio «no» salvato prende la base nuova.
+- Anche nell’apertura le parole dette stanno nella banda in basso, e i suoni in quella in alto. Lì il limite del
+  carattere ad alta leggibilità con «Testo grande» è 1,9cqw (la prima frase di Yusuf); è a 1,86.

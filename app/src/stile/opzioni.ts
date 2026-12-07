@@ -37,10 +37,10 @@ export interface Opzioni {
   /** la voce di William (documento 41): il racconto letto da Leonardo Tomassetti mentre compare. Spenta, si legge in
    *  silenzio; le altre voci restano */
   voceWilliam: boolean;
-  /** i sottotitoli della cinematica d'apertura: le parole delle voci e le didascalie dei suoni, anche scritte
-   *  (revisione 37, M8). Spenti di base: con le voci che si sentono i loro testi non compaiono (l'autore, 30 ottobre
-   *  2026); senza suono compaiono comunque */
-  sottotitoli: boolean;
+  /** i sottotitoli delle cinematiche, l'apertura e i finali: niente, le parole delle voci, o le parole e le didascalie
+   *  dei suoni. Di base le parole, anche con le voci che si sentono (l'autore, 7 dicembre 2026: «Sì, di base»; dal 30
+   *  ottobre erano spenti). Senza suono compaiono comunque parole e didascalie (revisione 37, M8) */
+  sottotitoli: "no" | "parole" | "suoni";
   mono: boolean;
   dinamicaRidotta: boolean;
   suoniIntensiRidotti: boolean;
@@ -98,7 +98,7 @@ export const OPZIONI_DI_BASE: Opzioni = {
   volumeMusica: 1,
   volumeParlato: 1,
   voceWilliam: true,
-  sottotitoli: false,
+  sottotitoli: "parole",
   mono: false,
   dinamicaRidotta: false,
   suoniIntensiRidotti: false,
@@ -113,6 +113,7 @@ const SCELTE: Partial<Record<keyof Opzioni, readonly string[]>> = {
   carattere: ["newsreader", "atkinson"],
   comandi: ["pulsanti", "scritti"],
   grana: ["mossa", "ferma", "no"],
+  sottotitoli: ["no", "parole", "suoni"],
 };
 
 /** Delle opzioni lette dal disco si tengono soltanto i valori del tipo giusto; per gli altri vale la base
@@ -130,6 +131,9 @@ export function ripulisci(dati: unknown): Opzioni {
       if (SCELTE[chiave as keyof Opzioni]?.includes(v as string)) out[chiave] = v;
     } else out[chiave] = v;
   }
+  // fino alla 0.2.5-beta.18 i sottotitoli erano un sì o un no: il sì accendeva anche le didascalie dei suoni; il no era
+  // la base di allora, e prende la base di adesso
+  if ((dati as Record<string, unknown>).sottotitoli === true) out.sottotitoli = "suoni";
   return out as unknown as Opzioni;
 }
 

@@ -12,7 +12,7 @@ documenti di `progettazione/`.
 
 - **William racconta la sala delle teche e il vivaio** (Leonardo Tomassetti), con altre 28 battute: il groviglio che cerca la luce, il cavo spezzato, il bengala acceso, i germogli, la tavoletta.
 - **Il seme è piccolo come una mandorla** anche nel testo, come si vede nel finale.
-- **Nel finale «Vivi» le frasi di William sono sottotitoli**: in basso, al centro, sulla fascia nera, e più grandi con «Testo grande».
+- **L’apertura e il finale «Vivi» hanno i sottotitoli**: le parole di chi parla, in basso sulla fascia nera, più grandi con «Testo grande». Si spengono nelle Opzioni, scheda Audio; lì si possono aggiungere anche le didascalie dei suoni.
 
 ### Aggiunto
 
@@ -23,6 +23,7 @@ documenti di `progettazione/`.
 - **La grandezza del seme scuro** (`relitto-silente/vita.fav`; decisione dell’autore, 7 dicembre 2026): «della grandezza di una mandorla» al posto di «di un pugno chiuso». Nessuna sigla del copione si è spostata; `VI-043` diceva il testo di prima, esce dal gioco ed è da rifare.
 - Le righe «Per chi gioca» della 0.2.5-beta.18, non ancora pubblicata, dicono che cosa c’è di nuovo e non come è fatto (`sviluppo/VERSIONI.md`, §7), e non raccontano il finale. Non promettono più che William legga la riga del registro: la sua voce provvisoria non è nell’installazione.
 - **Le frasi della scena «Vivi» come sottotitoli** (`app/src/finali/Finale.tsx`, `finale.css`; decisione dell’autore, 7 dicembre 2026: «le frasi saranno tutte recitate. La modalità standard dovrebbe essere quella tipo sottotitoli»): tutte al centro della banda nera in basso, al massimo due righe, e non più sopra l’immagine in un posto diverso per ogni inquadratura. Le didascalie dei suoni stanno nella banda in alto. Documento 43, §18.
+- **I sottotitoli delle cinematiche accesi di base** (decisione dell’autore, 7 dicembre 2026: «Sì, di base»; prende il posto di quella del 30 ottobre): l’opzione «Sottotitoli delle cinematiche» ha tre valori, «no», «le parole» (la base) e «parole e suoni» (`app/src/stile/opzioni.ts`). Il vecchio «sì» diventa «parole e suoni»; il vecchio «no», che era la base, diventa «le parole». Anche nell’apertura le parole di L.V., di William e di Yusuf stanno nella banda nera in basso (`app/src/intro/Intro.tsx`, `intro.css`); le scritte della scatola nera restano nell’immagine.
 
 ### Sicurezza
 

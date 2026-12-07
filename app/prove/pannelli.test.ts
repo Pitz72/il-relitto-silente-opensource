@@ -203,16 +203,20 @@ test("l'intro: il tempo dell'orologio, i sottotitoli, la qualità della scheda G
   const r = leggi("Relitto.tsx");
   // e i loghi prima dell'intro aspettano anche il motore del gioco, ma non per sempre
   assert.match(r, /parti=\{introPronta && \(motorePronto \|\| attesaFinita\)\}/);
-  // M8: i sottotitoli sono spenti di base; le voci scritte compaiono se il suono non c'è, o se li si chiede
-  assert.equal(OPZIONI_DI_BASE.sottotitoli, false);
-  assert.match(r, /voce=\{dentroTauri\(\) && audioVivo && opzioni\.volume > 0 && opzioni\.volumeParlato > 0 && !opzioni\.sottotitoli\}/);
-  assert.match(leggi("gioco/pannelli/Pannelli.tsx"), /riga\("Sottotitoli della cinematica", "sottotitoli"/);
+  // di base i sottotitoli dicono le parole, non i suoni (l'autore, 7 dicembre 2026); spenti, compaiono se il suono non
+  // c'è (M8). Il sì e il no di prima: il sì comprendeva i suoni, il no era la base
+  assert.equal(OPZIONI_DI_BASE.sottotitoli, "parole");
+  assert.equal(ripulisci({ sottotitoli: true }).sottotitoli, "suoni");
+  assert.equal(ripulisci({ sottotitoli: false }).sottotitoli, "parole");
+  assert.equal(ripulisci({ sottotitoli: "no" }).sottotitoli, "no");
+  assert.match(r, /voce=\{dentroTauri\(\) && audioVivo && opzioni\.volume > 0 && opzioni\.volumeParlato > 0 && opzioni\.sottotitoli === "no"\}/);
+  assert.match(leggi("gioco/pannelli/Pannelli.tsx"), /riga\("Sottotitoli delle cinematiche", "sottotitoli"/);
   // M9: «leggera» ed «essenziale» alleggeriscono lo spazio dell'intro
   assert.match(r, /return q === "leggera" \|\| q === "essenziale";/);
   assert.match(i, /ridotta: leggera, voce \}\)\);/);
   // L18: il carattere e il testo grande arrivano all'intro, e valgono per le parole che si leggono
   assert.match(i, /data-carattere=\{carattere\}\s+data-testo=\{testoGrande \? "grande" : undefined\}/);
   const css = senzaCommenti(leggi("intro/intro.css"));
-  assert.match(css, /\.intro\[data-testo="grande"\] \.blocco\.lv/);
-  assert.match(css, /\.intro\[data-carattere="atkinson"\] \.blocco\.lv[^{]*\{ font-family: "Atkinson Hyperlegible Next"/);
+  assert.match(css, /\.intro\[data-testo="grande"\] .blocco.detta/);
+  assert.match(css, /\.intro\[data-carattere="atkinson"\] .blocco.detta[^{]*\{ font-family: "Atkinson Hyperlegible Next"/);
 });

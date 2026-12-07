@@ -128,7 +128,8 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
   riuscite. Due cose trovate, che si vedono **solo senza la voce di William**:
   (1) le frasi scritte si leggono male sulle immagini 3D nuove (l’airlock, la mano, il ripiano). **Fatto**: ora
   sono sottotitoli al centro della banda nera in basso (l’autore: «La modalità standard dovrebbe essere quella tipo
-  sottotitoli»; documento 43, §18). Da chiedere: di base si vedono anche quando la voce c’è?
+  sottotitoli»; documento 43, §18). Di base si vedono anche
+  quando la voce c’è, nell’apertura e nei finali (l’autore: «Sì, di base»). Da riprovare nell’eseguibile prima della beta.
   (2) silenzio completo da 4 a 22 secondi (tolto il portello) e da 49 a 76, le riprese da fuori: è la regola («fuori non
   c’è suono»), ma era pensata con la voce sopra. Se ne riparla quando ci sono le prese di Leonardo.
 

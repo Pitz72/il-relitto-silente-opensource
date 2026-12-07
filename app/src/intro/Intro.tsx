@@ -189,7 +189,7 @@ export default function Intro({
   attesa?: boolean;
   /** l'intro è pronta (la nave, i cieli, le immagini): i loghi sopra possono partire (Relitto.tsx) */
   onPronta?: () => void;
-  /** le didascalie dei suoni («Sottotitoli della cinematica» nelle Opzioni, o il suono che non c'è): revisione 37, M8 */
+  /** le didascalie dei suoni («Sottotitoli delle cinematiche» nelle Opzioni, o il suono che non c'è): revisione 37, M8 */
   sottotitoli?: boolean;
   /** la scheda «Grafica» è su «leggera» o «essenziale»: lo spazio si disegna a metà risoluzione (M9) */
   leggera?: boolean;
@@ -1005,7 +1005,7 @@ export default function Intro({
       ref={(el) => {
         testi.current[b.id] = el;
       }}
-      className={`blocco ${b.voce} scena-${b.scena}${b.sottoA ? " sotto" : ""}`}
+      className={`blocco ${b.voce}${b.voce === "apparecchio" ? "" : " detta"} scena-${b.scena}${b.sottoA ? " sotto" : S.blocchi.some((x) => x.sottoA === b.id) ? " sopra" : ""}`}
       aria-hidden="true"
     >
       {b.voce === "apparecchio" ? (
@@ -1015,7 +1015,7 @@ export default function Intro({
           <span className="resto">{b.testo}</span>
         </>
       ) : (
-        b.testo
+        <span>{b.testo}</span>
       )}
     </div>
   );
@@ -1036,7 +1036,7 @@ export default function Intro({
           <canvas ref={canvasPlancia} className="plancia" aria-hidden="true" />
           <div className="grana-intro" ref={strato} aria-hidden="true" style={{ backgroundImage: tessera ? `url(${tessera})` : undefined }} />
           <canvas ref={sopra} aria-hidden="true" />
-          {S.blocchi.filter((b) => b.voce !== "titolo").map(blocco)}
+          {S.blocchi.filter((b) => b.voce === "apparecchio").map(blocco)}
           {S.crediti.map((c) => (
             <div key={c.id} ref={(el) => void (crediti.current[c.id] = el)} className={`credito ${c.posto}`} aria-hidden="true">
               {c.righe.map((r, i) => (
@@ -1054,6 +1054,8 @@ export default function Intro({
         </Pellicola>
         <div className="banda su" ref={(el) => void (bande.current[0] = el)} />
         <div className="banda giu" ref={(el) => void (bande.current[1] = el)} />
+        {/* le parole delle voci, come sottotitoli: sulla banda nera in basso, come nei finali */}
+        {S.blocchi.filter((b) => b.voce !== "titolo" && b.voce !== "apparecchio").map(blocco)}
         <div className="suono" ref={suono} aria-hidden="true" />
         <div className="salta" ref={salta} aria-hidden="true">
           clic o Esc · salta

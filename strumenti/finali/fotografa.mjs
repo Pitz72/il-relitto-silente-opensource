@@ -10,7 +10,7 @@
 //    --js "<espressione>"  da valutare nella pagina (per provare un'inquadratura: `__finale.MUSO.fov = 30`)
 //    --taglio x,y,l,a      solo quel rettangolo del quadro (in punti di 1920 × 1080), alla scala data
 //    --frasi               una foto per frase, a metà del suo tempo sullo schermo (senza la voce: le frasi si leggono)
-//  `--film`: com'è nel gioco di chi non ha toccato le opzioni (con la voce, senza le frasi e senza i
+//  `--film`: com'è nel gioco con «Sottotitoli delle cinematiche: no» (con la voce, senza le frasi e senza i
 //  sottotitoli dei suoni). RELITTO_INTRO cambia l'indirizzo (di suo «Vivi» con le varianti V5, V6 e V13).
 //  Il filmato intero lo fa `strumenti/intro/filma.mjs`, con lo stesso indirizzo.
 // ============================================================================
