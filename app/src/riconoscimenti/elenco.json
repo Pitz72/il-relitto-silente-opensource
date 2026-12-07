@@ -2333,7 +2333,7 @@
    },
    {
     "nome": "pin-project-lite",
-    "versione": "0.2.17",
+    "versione": "0.2.19",
     "licenza": "Apache-2.0 OR MIT",
     "usata": [
      "MIT"
@@ -2765,7 +2765,7 @@
    },
    {
     "nome": "serde_json",
-    "versione": "1.0.154",
+    "versione": "1.0.157",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -3929,7 +3929,31 @@
    },
    {
     "nome": "windows-sys",
+    "versione": "0.52.0",
+    "licenza": "MIT OR Apache-2.0",
+    "usata": [
+     "MIT"
+    ],
+    "copyright": [
+     "Copyright (c) Microsoft Corporation."
+    ],
+    "sorgente": "https://github.com/microsoft/windows-rs"
+   },
+   {
+    "nome": "windows-sys",
     "versione": "0.61.2",
+    "licenza": "MIT OR Apache-2.0",
+    "usata": [
+     "MIT"
+    ],
+    "copyright": [
+     "Copyright (c) Microsoft Corporation."
+    ],
+    "sorgente": "https://github.com/microsoft/windows-rs"
+   },
+   {
+    "nome": "windows-targets",
+    "versione": "0.52.6",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -3954,6 +3978,18 @@
    {
     "nome": "windows-version",
     "versione": "0.1.7",
+    "licenza": "MIT OR Apache-2.0",
+    "usata": [
+     "MIT"
+    ],
+    "copyright": [
+     "Copyright (c) Microsoft Corporation."
+    ],
+    "sorgente": "https://github.com/microsoft/windows-rs"
+   },
+   {
+    "nome": "windows_x86_64_msvc",
+    "versione": "0.52.6",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
