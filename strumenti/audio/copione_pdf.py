@@ -41,13 +41,21 @@ FATTE = set(json.load(open(os.path.join(RADICE, "audio", "musica-ia", "WI", "pre
 # IN-013 (l'autore, 20 novembre 2026: «se deve essere dalla, deve essere dalla») è arrivata rifatta il 21 novembre.
 # CO-004 e IN-083 (26 novembre) sono arrivate rifatte il 29; VI-010, VI-011 e VI-012 (la placca, testo cambiato dall'autore
 # il 29 novembre) il 30. Da rifare, adesso, niente.
-DA_RIFARE = {}
+# VI-043 (l'autore, 7 dicembre 2026: «Ok per la Mandorla»): il seme del finale è piccolo, e il testo è cambiato. La presa
+# di prima è fuori dal gioco.
+_MANDORLA = "il testo è cambiato: il seme è piccolo, «della grandezza di una mandorla». La presa di prima era giusta."
+# VI-064 (ascoltata dall'autore il 7 dicembre 2026: «sbagliato. Dice non si avvicinano»): resta nel gioco finché non
+# arriva quella nuova.
+_CI = "manca «ci»: «non ci si avvicinano»."
+DA_RIFARE = {"VI-043": _MANDORLA, "VI-064": _CI}
 # Dove sta l'errore, perché si veda a colpo d'occhio (l'autore, 26 novembre 2026: «evidenziagli dove ha sbagliato, nel
 # nuovo copione. Che gli sia chiaro»). Per ogni presa da rifare: quello che si sente e quello che va detto, con la
 # parola in questione fra [ ]. «giusto» è un tratto del testo della presa, parola per parola: lì si evidenzia. «come»,
 # se c'è, spiega nel riquadro come dirlo.
 # Per una presa da rifare si può dare anche «titolo» (al posto di «HAI DETTO»), «nota» e «come» (come dirla).
-ERRORI = {}
+ERRORI = {"VI-043": {"titolo": "IL TESTO DI PRIMA", "detto": "della grandezza di [un pugno chiuso]",
+                     "giusto": "della grandezza di [una mandorla]", "nota": "l’avevi detta bene, abbiamo cambiato noi"},
+          "VI-064": {"detto": "non [si] avvicinano", "giusto": "non [ci si] avvicinano"}}
 FATTE -= set(DA_RIFARE)
 
 FONT = r"C:\Windows\Fonts"

@@ -8,14 +8,32 @@ documenti di `progettazione/`.
 
 ## [Non rilasciato]
 
+### Per chi gioca
+
+- **William racconta la sala delle teche e il vivaio** (Leonardo Tomassetti), con altre 28 battute: il groviglio che cerca la luce, il cavo spezzato, il bengala acceso, i germogli, la tavoletta.
+- **Il seme è piccolo come una mandorla** anche nel testo, come si vede nel finale.
+
+### Aggiunto
+
+- La consegna di Leonardo del 7 dicembre 2026: `VI-064`…`VI-096` (28 prese; le altre sigle sono uguali a una che c’è già), controllate con Whisper e preparate da `strumenti/audio/voce_william.py`. Le prese nel gioco sono 284 su 616; `VI-064` è da rifare (manca «ci»). Il copione per Leonardo (333 prese da registrare) e il rapporto sono rifatti.
+
+### Cambiato
+
+- **La grandezza del seme scuro** (`relitto-silente/vita.fav`; decisione dell’autore, 7 dicembre 2026): «della grandezza di una mandorla» al posto di «di un pugno chiuso». Nessuna sigla del copione si è spostata; `VI-043` diceva il testo di prima, esce dal gioco ed è da rifare.
+- Le righe «Per chi gioca» della 0.2.5-beta.18, non ancora pubblicata, dicono che cosa c’è di nuovo e non come è fatto (`sviluppo/VERSIONI.md`, §7), e non raccontano il finale. Non promettono più che William legga la riga del registro: la sua voce provvisoria non è nell’installazione.
+
+### Sicurezza
+
+- `serde_json` 1.0.157 (due vulnerabilità note), `rustix` 1.1.6 e `pin-project-lite` 0.2.19, al posto delle versioni segnalate da `cargo audit`.
+
 ## [0.2.5-beta.18] - 2026-12-07
 
 ### Per chi gioca
 
-- **La plancia dell’apertura è in 3D dal vivo, con il poster sulla parete sinistra**: lo spazio e le stelle si vedono dal vero attraverso l’oblò, le luci del radar e delle spie illuminano la console, il cambio di fuoco tra gli strumenti e il cielo è una vera profondità di campo e la vista nell’ovale in alto a destra si accorda con la nuova plancia.
-- **Le cinque riprese esterne della nave nell’apertura hanno un movimento più vivo e un taglio più curato**: la macchina da presa segue la Santa Maria in orbita lenta lungo il margine e il passaggio, arretra con continuità dalla poppa fino alla vista d’insieme e scorre sul dorso fra il radar e il faro, lasciando invariati i tempi, le voci e il ritmo dell’apertura.
-- **Il finale «Vivi» ha la sua scena completa in 3D, come l’apertura**: dopo l’ultima mossa il gioco sfuma nell’airlock 3D (con una sola tuta rimasta nella nicchia, lo sfilamento del casco e la caduta in prima persona), poi nella plancia 3D dal vivo con il poster, la mano nel guanto della tuta che si apre sul seme bioluminescente, i quattro monitor di destra che si accendono uno dopo l’altro, la Santa Maria che riaccende i reattori e riparte verso il Sole, e infine la pagina del registro scritta a mano che si trasforma nello spazio profondo con la Via Lattea prima dei titoli di coda. William legge anche la riga del registro; si salta con Esc, un clic o Spazio.
-- **Due frasi ritoccate nei finali**: al risveglio «l’aria fredda della stiva mi entra nei polmoni tutta insieme. È aria di casa.», e in «Vivi», a chi ha promesso il carico a Yusuf, William dice «Non lo chiamerò».
+- **La plancia dell’apertura è in 3D**, con un poster sulla parete: dall’oblò si vedono le stelle, e le luci degli strumenti illuminano la console. Anche l’ovale in alto a destra mostra la plancia nuova.
+- **Nell’apertura la Santa Maria si vede con inquadrature nuove**, più mosse: la durata e le voci sono quelle di prima.
+- **Il finale «Vivi» ha la sua scena, come l’apertura**: quasi quattro minuti, e poi i titoli di coda. Si salta con Esc, un clic o Spazio.
+- **Due frasi ritoccate nei finali**: una al risveglio, una in «Vivi».
 - **William racconta anche la serra, il vivaio e la gola di mezzo** (Leonardo Tomassetti), con 11 battute nuove: il cristallo tiepido, il bengala, il groviglio, le teche.
 - **William racconta anche la camera di compensazione e il vestibolo delle gole** (Leonardo Tomassetti), con 18 battute nuove: il pannello e la porta interna, il primo brusio nella cuffia, le venature spente, il risuonatore.
 - **William racconta tutto l’ingresso nel relitto e arriva nel corridoio principale**, con altre 30 battute: il risuonatore staccato, il coro delle gole, la gola di mezzo con la voce che legge un elenco, il grande corridoio e le tacche sulla parete.

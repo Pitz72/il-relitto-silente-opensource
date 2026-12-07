@@ -122,6 +122,20 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 
 ## Dove siamo (7 dicembre 2026)
 
+- **La consegna di Leonardo del 7 dicembre, il seme a mandorla, la libreria** (7 dicembre, sera, di nuovo con Claude).
+  28 prese nuove (`VI-064`…`VI-096`, la sala delle teche e il vivaio) controllate con Whisper e messe nel gioco: 284 su
+  616. L’autore ha ascoltato i tre punti dubbi: `VI-064` è **da rifare** («sbagliato. Dice non si avvicinano»; resta nel
+  gioco finché non arriva quella nuova), `VI-069` e `VI-091` vanno bene. Senza `VI-064` sono 283, il 45,9 %. Il copione
+  in PDF (333 prese, con `VI-043` e `VI-064` in evidenza) e il rapporto del 7 dicembre sono rifatti e in Download.
+  `vita.fav:158`: «della grandezza di una mandorla» (l’autore: «Ok per la Mandorla»); `VI-043` è fuori dal gioco e da
+  rifare (`DA_RIFARE` in `copione_pdf.py`, già scritto). `VI-077` («Non qui.») non è scattata in nessuna prova.
+  `serde_json`, `rustix` e `pin-project-lite` aggiornati: `cargo audit` non trova più vulnerabilità.
+  **Le versioni di Antigravity sono in regola** (numero, file coerenti, CHANGELOG, commit, nessun tag a mano); corrette
+  le righe «Per chi gioca» della beta 18. Mancano le prove dentro l’eseguibile, da fare prima di pubblicare. La beta 18
+  non è pubblicata: il lavoro di oggi sta in «Non rilasciato» e prende il numero dopo, la beta 19.
+  I progetti Blender di `Downloads/TEST 3D` sono copiati (non spostati) in `F:/Backup/Il Relitto - progetti Blender -
+  2026-12-07`; le prese in `F:/Backup/Il Relitto - voci e musica fuori da GitHub - 2026-12-07`.
+
 - **Il finale «Vivi» 3D completo — approvato, attivato nel gioco e integrato in `main` (`0.2.5-beta.18`)** (7 dicembre —
   vedi la nota in cima per Claude Fable 5.2 e il **documento 43, §17**). Realizzati e approvati dal vivo sul filmato
   registrato dal motore di gioco (`consegne/Finale Vivi 3D 2026-12-07/Finale Vivi completo - Airlock 3D, Plancia 3D,
@@ -133,7 +147,7 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
   anche su `pugno` e `ripiano`, deriva orbitale laterale in `sola`, nuova frase `R2` approvata in `finali.fav` con
   copione/racconto/contesti/trascrizioni riallineati, `V16` tornata alla voce di William e nuova chiusa `carta-stelle`
   attivata in `Relitto.tsx` (`apertura="stiva"`, `chiusa="carta-stelle"`, rientro al menu dopo i titoli sul cielo).
-  Resta aperto da decidere con l’autore soltanto la frase del seme in `vita.fav:158` (`VI-043`, già registrata),
+  La frase del seme è decisa (la mandorla, qui sopra). Resta da
   verificare l’allineamento eventuale di `SV-45` nel ripiego testuale di `ponte.py`, rigenerare una volta sola il PDF
   del copione per Leonardo prima della sessione sui finali, provare «Vivi» nell’eseguibile Tauri vero con il suono dalle
   casse e poi costruire gli altri cinque finali, uno alla volta.

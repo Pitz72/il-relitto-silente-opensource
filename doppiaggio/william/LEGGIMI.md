@@ -84,3 +84,8 @@ novembre. Sono questi da mandare a Leonardo.
 Il 1° dicembre sono entrate 33 prese (consegna del 30 novembre; documento 41, §5), la placca rifatta compresa: ora sono
 246 su 616, il 39,9 %, e non c’è niente da rifare. Il PDF ha le 370 ancora da registrare; il rapporto è quello del 1°
 dicembre. Sono questi da mandare a Leonardo.
+
+Il 2 dicembre sono entrate 11 prese (`VI-053`…`VI-063`): 257 su 616. Il 7 dicembre altre 28 (`VI-064`…`VI-096`), e
+l’autore ha cambiato la grandezza del seme (`VI-043`, «di una mandorla»): la presa di prima è fuori dal gioco e da
+rifare. Anche `VI-064` è da rifare (manca «ci»), ma resta nel gioco. Ora sono 284 su 616; senza `VI-064` 283, il 45,9 %.
+Il PDF ha le 333 ancora da registrare; il rapporto è quello del 7 dicembre. Sono questi da mandare a Leonardo.

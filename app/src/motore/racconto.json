@@ -1,6 +1,6 @@
 {
 "nota": "Scritto da strumenti/audio/voce_william.py: non si corregge a mano.",
-"impronta_fav": "90eb29b1bb660f24ebec82777883f1fd2ca16ffd0e4eef30159bec6ca6c1a78d",
+"impronta_fav": "b6d11891deae5cbd5f17d3d6ded296ba13fa0fce2787187e694aee5c07121f97",
 "pezzi": [
 {
 "id": "SM-001",
@@ -2208,14 +2208,6 @@
 ]
 },
 {
-"id": "VI-043",
-"file": "VI-043",
-"tipo": "descrizione",
-"parti": [
-"piccolo scuro della grandezza di un pugno chiuso non pulsa non brilla pesa più di quanto dovrebbe"
-]
-},
-{
 "id": "VI-044",
 "file": "VI-044",
 "tipo": "risposta",
@@ -2387,11 +2379,315 @@
 ]
 },
 {
+"id": "VI-064",
+"file": "VI-064",
+"tipo": "descrizione",
+"parti": [
+"lungo le pareti le teche sono ancora sigillate bianche di brina lì il freddo tiene fermi i filamenti non ci si avvicinano"
+]
+},
+{
+"id": "VI-065",
+"file": "VI-065",
+"tipo": "descrizione",
+"parti": [
+"filamenti pallidi spessi come una fune che corrono sul pavimento e salgono nel buio dove li tocca la luce si muovono piano verso la luce e verso di me"
+]
+},
+{
+"id": "VI-066",
+"file": "VI-066",
+"tipo": "risposta",
+"parti": [
+"organico vivo cresciuto su se stesso per un tempo che lo scanner non sa datare senza un mondo in cui attecchire cerca calore e luce è quello che gli era stato promesso un sole e una terra e non è mai arrivato"
+]
+},
+{
+"id": "VI-067",
+"file": "VI-067",
+"tipo": "risposta",
+"parti": [
+"si muovono verso il guanto verso il caldo della mano ritraggo la mano prima che mi trovino"
+]
+},
+{
+"id": "VI-068",
+"file": "VI-068",
+"tipo": "descrizione",
+"parti": [
+"a est una strozzatura chiusa da un nodo di fibre spesso come un tronco dall altra parte se tengo ferma la mano sento un aria che si muove"
+]
+},
+{
+"id": "VI-069",
+"file": "VI-069",
+"tipo": "descrizione",
+"parti": [
+"un cavo guida di fabbricazione terrestre di un modello che non si usa da un secolo sottile di quelli che si srotolano da un rocchetto alla cintura per ritrovare la strada al buio è tranciato e il capo libero è avvolto da fibre pallide che non lo mollano"
+]
+},
+{
+"id": "VI-070",
+"file": "VI-070",
+"tipo": "risposta",
+"parti": [
+"un cavo guida di fabbricazione terrestre di un modello che non si usa da un secolo sottile di quelli che si srotolano da un rocchetto alla cintura per ritrovare la strada al buio è tranciato e il capo libero è avvolto da fibre pallide che non lo mollano qualcuno è arrivato fin qui attaccato alla sua linea e qui l ha persa"
+]
+},
+{
+"id": "VI-071",
+"file": "VI-071",
+"tipo": "risposta",
+"parti": [
+"lega terrestre centocinquant anni circa le fibre l hanno tranciato come si spezza un filo d erba"
+]
+},
+{
+"id": "VI-072",
+"file": "VI-072",
+"tipo": "demone",
+"parti": [
+"un filamento mi trova il fianco dove la tuta scalda di più e un altro la caviglia mi strappo via scalcio e risalgo la gola a spinte di gomiti senza voltarmi quando mi fermo sono nella gola di mezzo e la cifra sul visore è scesa di otto punti"
+]
+},
+{
+"id": "VI-073",
+"file": "VI-073",
+"tipo": "demone",
+"parti": [
+"il groviglio ha sentito il faro i filamenti più vicini si protendono verso la luce e verso di me piano a cercare l unica cosa calda e accesa in un posto morto uno mi sfiora lo stivale sul visore la cifra scende qui qualcosa beve il calore della tuta"
+]
+},
+{
+"id": "VI-074",
+"file": "VI-074",
+"tipo": "risposta",
+"parti": [
+"a est la strozzatura è chiusa dal nodo di fibre spesso come un tronco dall altra parte si sente un aria che si muove ma di qui non si passa"
+]
+},
+{
+"id": "VI-075a",
+"file": "VI-075a",
+"tipo": "risposta",
+"parti": [
+"il groviglio mi si stringe davanti verso la luce così non passo"
+]
+},
+{
+"id": "VI-075b",
+"file": "VI-075b",
+"tipo": "risposta",
+"parti": [
+"al buio fra le teche aperte perdo l orientamento le mani cercano qualcosa di freddo a cui tenersi"
+]
+},
+{
+"id": "VI-076a",
+"file": "VI-075a",
+"tipo": "risposta",
+"parti": [
+"il groviglio mi si stringe davanti verso la luce così non passo"
+]
+},
+{
+"id": "VI-076b",
+"file": "VI-075b",
+"tipo": "risposta",
+"parti": [
+"al buio fra le teche aperte perdo l orientamento le mani cercano qualcosa di freddo a cui tenersi"
+]
+},
+{
+"id": "VI-077",
+"file": "VI-077",
+"tipo": "risposta",
+"parti": [
+"non qui"
+]
+},
+{
+"id": "VI-078",
+"file": "VI-078",
+"tipo": "risposta",
+"parti": [
+"con il faro al massimo lungo le pareti il groviglio mi viene dietro"
+]
+},
+{
+"id": "VI-079a",
+"file": "VI-079a",
+"tipo": "risposta",
+"parti": [
+"metto la spalla contro le teche chiuse e mi tengo lì dove il freddo tiene fermi i filamenti passo corto il faro basso puntato sulle suole uno mi cerca all altezza del fianco e trova solo vetro gelato adesso so dove sono la parete mi porta verso la gola di mezzo su"
+]
+},
+{
+"id": "VI-079b",
+"file": "VI-079b",
+"tipo": "risposta",
+"parti": [
+"metto la spalla contro le teche chiuse e mi tengo lì dove il freddo tiene fermi i filamenti passo corto il faro basso puntato sulle suole uno mi cerca all altezza del fianco e trova solo vetro gelato adesso so dove sono la parete mi porta verso il passaggio a ovest"
+]
+},
+{
+"id": "VI-080",
+"file": "VI-078",
+"tipo": "risposta",
+"parti": [
+"con il faro al massimo lungo le pareti il groviglio mi viene dietro"
+]
+},
+{
+"id": "VI-081a",
+"file": "VI-079a",
+"tipo": "risposta",
+"parti": [
+"metto la spalla contro le teche chiuse e mi tengo lì dove il freddo tiene fermi i filamenti passo corto il faro basso puntato sulle suole uno mi cerca all altezza del fianco e trova solo vetro gelato adesso so dove sono la parete mi porta verso la gola di mezzo su"
+]
+},
+{
+"id": "VI-081b",
+"file": "VI-079b",
+"tipo": "risposta",
+"parti": [
+"metto la spalla contro le teche chiuse e mi tengo lì dove il freddo tiene fermi i filamenti passo corto il faro basso puntato sulle suole uno mi cerca all altezza del fianco e trova solo vetro gelato adesso so dove sono la parete mi porta verso il passaggio a ovest"
+]
+},
+{
+"id": "VI-082",
+"file": "VI-082",
+"tipo": "risposta",
+"parti": [
+"costeggiare cosa qui non serve"
+]
+},
+{
+"id": "VI-083",
+"file": "VI-078",
+"tipo": "risposta",
+"parti": [
+"con il faro al massimo lungo le pareti il groviglio mi viene dietro"
+]
+},
+{
+"id": "VI-084a",
+"file": "VI-079a",
+"tipo": "risposta",
+"parti": [
+"metto la spalla contro le teche chiuse e mi tengo lì dove il freddo tiene fermi i filamenti passo corto il faro basso puntato sulle suole uno mi cerca all altezza del fianco e trova solo vetro gelato adesso so dove sono la parete mi porta verso la gola di mezzo su"
+]
+},
+{
+"id": "VI-084b",
+"file": "VI-079b",
+"tipo": "risposta",
+"parti": [
+"metto la spalla contro le teche chiuse e mi tengo lì dove il freddo tiene fermi i filamenti passo corto il faro basso puntato sulle suole uno mi cerca all altezza del fianco e trova solo vetro gelato adesso so dove sono la parete mi porta verso il passaggio a ovest"
+]
+},
+{
+"id": "VI-085",
+"file": "VI-085",
+"tipo": "risposta",
+"parti": [
+"strappo la linguetta del bengala e lo lancio in mezzo alla sala luce rossa violenta e un calore che sento anche attraverso il guanto il groviglio si gira tutto insieme e striscia verso il finto sole per un poco la strada è libera"
+]
+},
+{
+"id": "VI-086",
+"file": "VI-085",
+"tipo": "risposta",
+"parti": [
+"strappo la linguetta del bengala e lo lancio in mezzo alla sala luce rossa violenta e un calore che sento anche attraverso il guanto il groviglio si gira tutto insieme e striscia verso il finto sole per un poco la strada è libera"
+]
+},
+{
+"id": "VI-087",
+"file": "VI-085",
+"tipo": "risposta",
+"parti": [
+"strappo la linguetta del bengala e lo lancio in mezzo alla sala luce rossa violenta e un calore che sento anche attraverso il guanto il groviglio si gira tutto insieme e striscia verso il finto sole per un poco la strada è libera"
+]
+},
+{
 "id": "VI-088",
 "file": "SM-070",
 "tipo": "risposta",
 "parti": [
 "è l unico che ho lo tengo per quando servirà davvero"
+]
+},
+{
+"id": "VI-089",
+"file": "VI-089",
+"tipo": "risposta",
+"parti": [
+"brucia e il groviglio gli sta addosso"
+]
+},
+{
+"id": "VI-090a",
+"file": "VI-090a",
+"tipo": "dopo",
+"parti": [
+"il bengala sfrigola si fa arancione poi si spegne il groviglio resta un momento dov era poi torna a cercare"
+]
+},
+{
+"id": "VI-090b",
+"file": "VI-090b",
+"tipo": "dopo",
+"parti": [
+"dalla sala delle teche arriva un ultimo bagliore rosso poi più niente il bengala si è spento"
+]
+},
+{
+"id": "VI-091",
+"file": "VI-091",
+"tipo": "descrizione",
+"parti": [
+"un locale basso e tiepido il primo posto caldo da quando sono entrato banchi di semina in file ordinate ognuno sotto la sua lampada spenta qui la semina era ancora sotto controllo niente è scappato niente è cresciuto storto al centro un germinatoio lavora ancora a malapena sui banchi colonne di simboli le tabelle di chi seminava a est si torna fra le teche"
+]
+},
+{
+"id": "VI-092",
+"file": "VI-092",
+"tipo": "descrizione",
+"parti": [
+"un vassoio di germogli lunghi un dito sotto un coperchio trasparente respira piano l ultima cosa verde della nave è verso questo calore che il groviglio di là preme chissà da quanto"
+]
+},
+{
+"id": "VI-093",
+"file": "VI-093",
+"tipo": "risposta",
+"parti": [
+"tiepido sotto il coperchio i germogli si piegano appena verso il guanto"
+]
+},
+{
+"id": "VI-094",
+"file": "VI-094",
+"tipo": "descrizione",
+"parti": [
+"banchi di semina puliti ordinati ognuno con la sua lampada chi lavorava qui sapeva cosa stava facendo e l ha fatto bene fino alla fine"
+]
+},
+{
+"id": "VI-095",
+"file": "VI-095",
+"tipo": "descrizione",
+"parti": [
+"colonne di simboli e di numeri ordinate tracciate con cura senza la matrice non dicono niente"
+]
+},
+{
+"id": "VI-096",
+"file": "VI-096",
+"tipo": "descrizione",
+"parti": [
+"una tavoletta rettangolare di pietra scura con tre simboli botanici e una sequenza di linee gli stessi tre simboli sono sotto la teca della serra"
 ]
 },
 {
@@ -2629,12 +2925,6 @@
 ],
 "muti": [
 [
-"a est la strozzatura è chiusa dal nodo di fibre spesso come un tronco dall altra parte si sente un aria che si muove ma di qui non si passa"
-],
-[
-"a est una strozzatura chiusa da un nodo di fibre spesso come un tronco dall altra parte se tengo ferma la mano sento un aria che si muove"
-],
-[
 "abbasso gli occhi sul visore",
 "quando li rialzo la figura guarda la stessa cifra",
 "una pausa"
@@ -2660,9 +2950,6 @@
 "io io che ho inciso",
 "l ultima",
 "non è la lingua impersonale degli archivi qui qualcuno parla in prima persona"
-],
-[
-"al buio fra le teche aperte perdo l orientamento le mani cercano qualcosa di freddo a cui tenersi"
 ],
 [
 "appena entro l ultimo pilastro smette di pulsare una fascia alla base si accende ambrata e resta accesa la corrente che ho ridato alla nave arriva fin qui ma è poca e il resto il terminale lo cerca addosso a me sul visore la cifra trema come quando ho toccato il risuonatore se resto il pilastro salirà una fascia alla volta e la tuta pagherà oppure la taglierina apre il bypass adesso"
@@ -2698,12 +2985,6 @@
 "aspetta"
 ],
 [
-"banchi di semina puliti ordinati ognuno con la sua lampada chi lavorava qui sapeva cosa stava facendo e l ha fatto bene fino alla fine"
-],
-[
-"brucia e il groviglio gli sta addosso"
-],
-[
 "c è soltanto l apertura accanto al sostegno e la gola che scende"
 ],
 [
@@ -2731,15 +3012,6 @@
 "colonne di simboli e di numeri la matrice riconosce che sono numeri e si ferma lì"
 ],
 [
-"colonne di simboli e di numeri ordinate tracciate con cura senza la matrice non dicono niente"
-],
-[
-"con il faro al massimo lungo le pareti il groviglio mi viene dietro"
-],
-[
-"costeggiare cosa qui non serve"
-],
-[
 "da qualche parte dietro di me qualcosa crolla con un rumore che non arriva lo sento nelle suole"
 ],
 [
@@ -2750,9 +3022,6 @@
 ],
 [
 "dalla nicchia il brusio sale uguale a sempre"
-],
-[
-"dalla sala delle teche arriva un ultimo bagliore rosso poi più niente il bengala si è spento"
 ],
 [
 "davanti a me una dopo l altra le venature delle pareti si accendono una luce fredda azzurra senza calore che corre giù e mi aspetta aveva tenuto le luci accese il navarca perché qualcuno trovasse la strada"
@@ -2777,9 +3046,6 @@
 ],
 [
 "fa sempre la stessa domanda"
-],
-[
-"filamenti pallidi spessi come una fune che corrono sul pavimento e salgono nel buio dove li tocca la luce si muovono piano verso la luce e verso di me"
 ],
 [
 "fra centocinquant anni forse qualcuno passerà di qui con un faro acceso e si chinerà a leggere"
@@ -2841,9 +3107,6 @@
 "il bengala brucia rosso in mezzo alla sala e tutto il groviglio sveglio gli sta addosso la strada verso la gola di mezzo è libera finché dura su la gola a ovest il vivaio a est la gola da cui sono arrivato"
 ],
 [
-"il bengala sfrigola si fa arancione poi si spegne il groviglio resta un momento dov era poi torna a cercare"
-],
-[
 "il brusio e sotto il brusio un ritmo lento con la cadenza di un elenco"
 ],
 [
@@ -2887,12 +3150,6 @@
 ],
 [
 "il generatore è morto non c è niente da cui ricaricare"
-],
-[
-"il groviglio ha sentito il faro i filamenti più vicini si protendono verso la luce e verso di me piano a cercare l unica cosa calda e accesa in un posto morto uno mi sfiora lo stivale sul visore la cifra scende qui qualcosa beve il calore della tuta"
-],
-[
-"il groviglio mi si stringe davanti verso la luce così non passo"
 ],
 [
 "il multiscanner registra confronta e non trova niente da segnalare"
@@ -3199,9 +3456,6 @@
 "le voci le ho lasciate laggiù ai piedi di chi le aveva"
 ],
 [
-"lega terrestre centocinquant anni circa le fibre l hanno tranciato come si spezza un filo d erba"
-],
-[
 "leggo la firma fino in fondo",
 "questa pietra è mia e ci scrivo il mio nome",
 "dopo un glifo solo incompiuto un solco profondo che si interrompe a metà del segno lo scriba non l ha più ripreso lì la matrice non ha niente da tradurre eppure è la riga che capisco meglio"
@@ -3241,16 +3495,7 @@
 "lungo la rotta accanto a ogni tappa galleggiano piccole annotazioni la matrice non le aggancia per ora sono decorazioni di luce su un viaggio che non so leggere"
 ],
 [
-"lungo le pareti le teche sono ancora sigillate bianche di brina lì il freddo tiene fermi i filamenti non ci si avvicinano"
-],
-[
 "lì la matrice non trova niente da tradurre il testo alieno è dappertutto se so dove guardare iscrizioni bassorilievi archivi"
-],
-[
-"metto la spalla contro le teche chiuse e mi tengo lì dove il freddo tiene fermi i filamenti passo corto il faro basso puntato sulle suole uno mi cerca all altezza del fianco e trova solo vetro gelato adesso so dove sono la parete mi porta verso il passaggio a ovest"
-],
-[
-"metto la spalla contro le teche chiuse e mi tengo lì dove il freddo tiene fermi i filamenti passo corto il faro basso puntato sulle suole uno mi cerca all altezza del fianco e trova solo vetro gelato adesso so dove sono la parete mi porta verso la gola di mezzo su"
 ],
 [
 "mi accorgo che ragiono più piano e che la cosa non mi spaventa è così che comincia"
@@ -3345,16 +3590,10 @@
 "non ho niente con cui incidere resto con le mani in grembo e va bene anche così"
 ],
 [
-"non qui"
-],
-[
 "non rispondo il fiato mi serve per arrivarci"
 ],
 [
 "non vedo nessuna stele l altare è ancora chiuso"
-],
-[
-"organico vivo cresciuto su se stesso per un tempo che lo scanner non sa datare senza un mondo in cui attecchire cerca calore e luce è quello che gli era stato promesso un sole e una terra e non è mai arrivato"
 ],
 [
 "passo il guanto piano perché su questa nave le cose a volte rispondono non succede niente"
@@ -3370,6 +3609,9 @@
 ],
 [
 "per un momento leggo i loro glifi senza più accorgermi che sono glifi"
+],
+[
+"piccolo scuro della grandezza di una mandorla non pulsa non brilla pesa più di quanto dovrebbe"
 ],
 [
 "poi lo sento un brusio che viene da giù dalla stiva dove ho lasciato il risuonatore la nave non c è più ma le sue voci sì tutte insieme chiamo yusuf non mi chiede da dove arriva la roba in due giorni ha un compratore su ganimede uno che paga e non fa domande a qualcuno laggiù avevo detto che ero venuto per vendere almeno quello era vero quando chiudo il margine sul quadrante è verde per la prima volta in un anno la notte in stiva il risuonatore continua a dire nomi il seme è rimasto su una nave che non c è più"
@@ -3465,9 +3707,6 @@
 "sfioro appena non succede niente"
 ],
 [
-"si muovono verso il guanto verso il caldo della mano ritraggo la mano prima che mi trovino"
-],
-[
 "simboli incisi nella pietra non proiettati tracciati a fondo con una pressione che ha un ritmo e un intenzione non un archivio una firma l ultimo glifo parte e non torna"
 ],
 [
@@ -3524,9 +3763,6 @@
 "poi più niente"
 ],
 [
-"strappo la linguetta del bengala e lo lancio in mezzo alla sala luce rossa violenta e un calore che sento anche attraverso il guanto il groviglio si gira tutto insieme e striscia verso il finto sole per un poco la strada è libera"
-],
-[
 "su una placca laggiù accanto a due lettere ce ne sono altre due"
 ],
 [
@@ -3553,9 +3789,6 @@
 "teche il groviglio sveglio le pareti fredde su"
 ],
 [
-"tiepido sotto il coperchio i germogli si piegano appena verso il guanto"
-],
-[
 "un apparecchio portatile un display a frequenza d onda e due manopole di calibrazione un rilevatore di anomalie ascolta gli echi che restano impressi nella materia"
 ],
 [
@@ -3566,12 +3799,6 @@
 ],
 [
 "un bozzolo di riposo grande la metà degli altri liscio dentro consumato da qualcuno che ci si girava spesso"
-],
-[
-"un cavo guida di fabbricazione terrestre di un modello che non si usa da un secolo sottile di quelli che si srotolano da un rocchetto alla cintura per ritrovare la strada al buio è tranciato e il capo libero è avvolto da fibre pallide che non lo mollano"
-],
-[
-"un cavo guida di fabbricazione terrestre di un modello che non si usa da un secolo sottile di quelli che si srotolano da un rocchetto alla cintura per ritrovare la strada al buio è tranciato e il capo libero è avvolto da fibre pallide che non lo mollano qualcuno è arrivato fin qui attaccato alla sua linea e qui l ha persa"
 ],
 [
 "un cristallo a molte facce che pulsa di luce ambrata dentro c è un ultima voce e lo scanner saprebbe estrarla"
@@ -3587,12 +3814,6 @@
 ],
 [
 "un filamento mi serra la caviglia viscido e forte e mi tira indietro"
-],
-[
-"un filamento mi trova il fianco dove la tuta scalda di più e un altro la caviglia mi strappo via scalcio e risalgo la gola a spinte di gomiti senza voltarmi quando mi fermo sono nella gola di mezzo e la cifra sul visore è scesa di otto punti"
-],
-[
-"un locale basso e tiepido il primo posto caldo da quando sono entrato banchi di semina in file ordinate ognuno sotto la sua lampada spenta qui la semina era ancora sotto controllo niente è scappato niente è cresciuto storto al centro un germinatoio lavora ancora a malapena sui banchi colonne di simboli le tabelle di chi seminava a est si torna fra le teche"
 ],
 [
 "un piccolo cilindro di metallo freddo e liscio un registratore personale lo scanner saprebbe leggerlo"
@@ -3611,9 +3832,6 @@
 ],
 [
 "un terminale d accesso al pilastro sul pannello di emergenza la spia è accesa il terminale beve dalla mia tuta senza toccarla come il risuonatore il bypass con la taglierina si aprirebbe subito"
-],
-[
-"un vassoio di germogli lunghi un dito sotto un coperchio trasparente respira piano l ultima cosa verde della nave è verso questo calore che il groviglio di là preme chissà da quanto"
 ],
 [
 "una biblioteca circolare senza libri dalle nicchie delle pareti i proiettori fanno girare a mezz aria globi di testo alieno illeggibili e bellissimi al centro una lastra scura e inclinata i bordi consumati intorno utensili dalle punte di misure diverse messi in ordine come li mette chi sa di aver finito in una nicchia a nord il proiettore è spento a est si torna al santuario una porta sottile a nord porta più in fondo"
@@ -3678,9 +3896,6 @@
 ],
 [
 "una stanza tonda più piccola del ponte con un silenzio da chiesa vuota le pareti sono divise in alcove a nido d ape su più livelli non letti nicchie lisce che fanno la stessa luce azzurrina del resto della nave in una delle alcove più basse riposa una forma immobile alta e sottile a sudovest si torna al corridoio a nord c è una porta più piccola delle altre"
-],
-[
-"una tavoletta rettangolare di pietra scura con tre simboli botanici e una sequenza di linee gli stessi tre simboli sono sotto la teca della serra"
 ],
 [
 "vestibolo la nicchia est"

@@ -28,7 +28,7 @@ USCITA = os.path.join(cp.CARTELLA, "resoconti", f"Il Relitto Silente - A che pun
 # passata alla voce della tuta, e le frasi di William che la contenevano sono state riscritte senza.
 CAMBIATE = "le frasi che contenevano la cifra dell’aria"
 # Le note sulle consegne dell'ultima volta: che cosa abbiamo sistemato noi, perché Leonardo lo sappia.
-NOTE = {"VI-053 … VI-063": "Undici prese nuove, tutte arrivate e tutte giuste: la serra, il vivaio, la gola di mezzo e le teche. Grazie."}
+NOTE = {"VI-064 … VI-096": "Ventotto prese nuove, tutte arrivate: la sala delle teche e il vivaio. Una sola è da rifare, la VI-064. La VI-043 invece l’avevi detta bene: abbiamo cambiato noi il testo. Grazie."}
 
 
 def numero(x, decimali=1):
