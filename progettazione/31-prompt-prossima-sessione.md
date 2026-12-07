@@ -122,6 +122,15 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 
 ## Dove siamo (7 dicembre 2026)
 
+- **«Vivi» provato nell’eseguibile vero** (7 dicembre, notte; build locale di `aa5ef2d`, com’è per chi installa: senza la
+  voce provvisoria). Dall’ultima mossa la scena parte, dura 3:27, i titoli salgono sul cielo, a 6:17 si torna al menu; 60
+  fotogrammi al secondo, nessun errore nella pagina né nel flusso audio. `prova_eseguibile.py finali` e `salvataggi`
+  riuscite. Due cose trovate, che si vedono **solo senza la voce di William**:
+  (1) le frasi scritte si leggono male sulle immagini 3D nuove (l’airlock, la mano, il ripiano). Proposta: tutte nella
+  banda nera in basso, come la riga del registro. **Aspetta il sì dell’autore**;
+  (2) silenzio completo da 4 a 22 secondi (tolto il portello) e da 49 a 76, le riprese da fuori: è la regola («fuori non
+  c’è suono»), ma era pensata con la voce sopra. Se ne riparla quando ci sono le prese di Leonardo.
+
 - **La consegna di Leonardo del 7 dicembre, il seme a mandorla, la libreria** (7 dicembre, sera, di nuovo con Claude).
   28 prese nuove (`VI-064`…`VI-096`, la sala delle teche e il vivaio) controllate con Whisper e messe nel gioco: 284 su
   616. L’autore ha ascoltato i tre punti dubbi: `VI-064` è **da rifare** («sbagliato. Dice non si avvicinano»; resta nel
