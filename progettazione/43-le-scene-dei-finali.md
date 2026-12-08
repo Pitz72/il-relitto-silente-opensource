@@ -176,6 +176,8 @@ Movimento ridotto: il pugno passa da chiuso ad aperto con una dissolvenza; la na
 
 ### La prima nota · musica `C2`
 
+*Superata dal progetto dell’8 dicembre 2026: §19.*
+
 Come «Vivi» fino al ripiano. Poi resta dentro la nave: è il finale in cui la nave e il seme si
 riconoscono.
 
@@ -750,3 +752,46 @@ L’autore: «le frasi saranno tutte recitate. La modalità standard dovrebbe es
   suoni». Chi aveva il vecchio «no» salvato prende la base nuova.
 - Anche nell’apertura le parole dette stanno nella banda in basso, e i suoni in quella in alto. Lì il limite del
   carattere ad alta leggibilità con «Testo grande» è 1,9cqw (la prima frase di Yusuf); è a 1,86.
+
+## 19. «La prima nota», il progetto (8 dicembre 2026)
+
+L’autore: «ora dobbiamo progettare il secondo finale e capire quanto del materiale del primo finale può essere
+riutilizzato». **Aspetta il suo sì**: niente è costruito. Prende il posto della tabella del §5.
+
+**L’idea.** Non più due onde sullo stesso schermo: se uno strumento della nave vede il seme, il testo («nessuno le
+sente tranne me») non è più vero. Il reattore è una luce ambra, il seme una luce verde. Respirano ognuno per conto
+suo, poi insieme. Intorno si spegne tutto il resto.
+
+**Quanto si riusa.** Delle circa 3:30 della scena, 2:50 sono di «Vivi» così come sono (quattro quinti): da «Il portello
+interno» a «mezza spinta di prua», e il registro con la carta che diventa cielo e i titoli. Non ci sono le riflessioni
+`V5`–`V9`, la radio (`V13`) e la partenza (`V15`). Con la nota presa dal sonaglio c’è `R3`, e la scena dura undici
+secondi di più. Le frasi nuove sono quattro (`N1`–`N4`); le altre sono uguali lettera per lettera, e a Leonardo si
+possono chiedere una volta sola per tutti e due i finali.
+
+| Tempo (stima) | La frase | Inquadratura | Che cosa si vede | Che cosa si sente |
+|---|---|---|---|---|
+| 0:00–2:13 | `R1`–`R8`, `V1`–`V4`, `V10`–`V12` | come in «Vivi» | come in «Vivi» | come in «Vivi», ma dal pugno la musica è `C2` |
+| 2:13–2:22 | `V14` «Sblocco i comandi…» | i quattro schermi, come in «Vivi» | il quarto schermo è quello del reattore: una linea ambra, piatta | i relè |
+| 2:22–2:31 | `N1` «Il reattore ricomincia a cantare il suo re, sotto il pavimento.» | **lo schermo del reattore**, da vicino | la linea si alza in un’onda lenta; la luce ambra respira sulla parete | entra il re del reattore |
+| 2:31–2:43 | `N2` «Nel seme, la luce verde batte a tempo.» | **il ripiano**, come in «Vivi» | il seme batte; da destra, sull’acciaio, va e viene l’ambra. Due respiri sfasati, poi uno solo, e la frase arriva lì | la musica, sul re |
+| 2:43–3:04 | `N3` «Due cose che non si sono mai conosciute…»; `N4` «Basta così.» | **le due luci**: dalla poltrona, il ripiano con il seme e la parete degli schermi (bozzetto) | gli schermi verdi, la console e il radar si spengono uno dopo l’altro. Restano il seme, l’onda ambra e le stelle | la musica se ne va e resta il re, che era la stessa nota |
+| 3:04–3:31 | `V16` il registro | come in «Vivi» | come in «Vivi» | solo il re; tace quando la carta diventa spazio |
+
+**La nota è davvero la stessa.** Misurato su `C2`: il suo fondo è a 73,4 hertz, la frequenza del re del reattore nel
+motore audio (73,42). Il brano passa dal sol fra 12 e 18 secondi e fra 30 e 36, dal la fra 24 e 30, e dai 36 in poi sta
+sul re: l’ultima copia va messa in modo che i 36 secondi cadano su `N2`. Nessun suono nuovo: il re è quello di `R3`.
+
+**Provato nella plancia 3D** (prova buttata via): le due luci si inquadrano dal vivo con `pos [-0.35, 1.42, 1.8]`, `mira
+[0.72, 1.14, 0.4]`, `fovX 1.42`, schermi `[0, 0, 1, 0]`, radar a 0,08, buio 1,6, luce del seme in `[0.24, 0.93, 0.46]`.
+
+**Da costruire.** Le tre inquadrature nuove; l’onda ambra sul quarto schermo; lo spegnersi di schermi, tasti bianchi e
+radar; il seme nell’inquadratura larga (sono diciassette punti a 1920); una resa di Blender del ripiano con la luce
+ambra da destra (`mano_seme_plancia3d.blend`); le frasi e i momenti in `frasi.ts`, `regia.ts` e `mondo/finale.rs`; quattro
+frasi della voce provvisoria. Da togliere, nell’inquadratura larga, la macchia tonda di luce sul vetro accanto al motore.
+Il battito resta sotto un colpo al secondo. Con il movimento ridotto le luci respirano lo stesso, la camera sta ferma.
+
+**Il quarto schermo di «Vivi»** mostra oggi la spia «motore guasto» delle automobili, con scritto `ENG-WARN` e `ERR 07`,
+mentre William dà la spinta. Qui non può stare: la mia raccomandazione è l’onda ambra anche in «Vivi». Da chiedere
+all’autore, che quella scena l’ha approvata com’è.
+
+Il bozzetto: `consegne/La prima nota - bozzetto 2026-12-08.jpg` (fuori da git).

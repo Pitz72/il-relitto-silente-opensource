@@ -120,7 +120,10 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
   più verosimile il fatto che ce la possano fare»; e «se così vincono sempre tutti, dove sta la sfida?»):
   `collaudo/verosimili.py`, con la fuga giocata da principianti veri.
 
-## Dove siamo (7 dicembre 2026)
+## Dove siamo (8 dicembre 2026)
+
+- **Il secondo finale, «La prima nota», è progettato** (documento 43, §19): quattro quinti sono immagini di «Vivi», tre
+  inquadrature sono nuove. **Aspetta il sì dell’autore**, e la sua risposta sul quarto schermo di «Vivi».
 
 - **«Vivi» provato nell’eseguibile vero** (7 dicembre, notte; build locale di `aa5ef2d`, com’è per chi installa: senza la
   voce provvisoria). Dall’ultima mossa la scena parte, dura 3:27, i titoli salgono sul cielo, a 6:17 si torna al menu; 60
