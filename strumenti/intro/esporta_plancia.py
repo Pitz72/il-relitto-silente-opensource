@@ -17,10 +17,11 @@
 #    app/public/intro/plancia/pannelli.webp   atlante 3×3 di schermi e targhe
 #  Con --lente rende anche app/public/intro/plancia.webp (1280 × 535), la
 #  stessa identica plancia 3D con il fuso nero nell'oblò e il radar verde per
-#  l'ovale in alto a destra e il raccordo finale della scena H.
+#  l'ovale in alto a destra e il raccordo finale della scena H. Con
+#  --solo-lente rende soltanto quella, e non tocca gli altri file.
 #
 #  Uso (Blender 5.2 LTS senza finestra):
-#    blender --background --python strumenti/intro/esporta_plancia.py -- [--lente] [--campioni 96]
+#    blender --background --python strumenti/intro/esporta_plancia.py -- [--lente | --solo-lente] [--campioni 96]
 #
 #  Assi nel file .bin: metri, mano destra WebGL (x destra, y alto, z verso la
 #  camera; la paratia con l'oblò sta su z ≈ 0, la camera su z ≈ +2,72).
@@ -776,6 +777,43 @@ def esporta_binario(forno, vetri_objs, punti_tasti):
     print(f"[plancia] Esportato {bin_path.name}: {len(posto)} vertici, {len(opachi)//3} tri opachi, {len(vetri)//3} tri vetri ({bin_path.stat().st_size/1e6:.2f} MB)", flush=True)
 
 
+def schermo_del_reattore():
+    """
+    Lo schermo del reattore com'è nel gioco quando è al minimo (documento 43, §22): una linea ambra piatta sulla sua
+    griglia, la stessa che disegna plancia3d.ts, al posto dell'icona del motore d'automobile che sta nel modello.
+    """
+    import numpy as np
+
+    n = 512
+    v, u = (np.mgrid[0:n, 0:n].astype(np.float32) + 0.5) / n
+    d = np.abs(v - 0.5)
+    griglia = np.maximum(np.abs((u * 8 + 0.5) % 1 - 0.5) < 0.016, np.abs((v * 10 + 0.5) % 1 - 0.5) < 0.020)
+    linea = np.clip((0.0185 - d) / 0.008, 0.0, 1.0)
+    orlo = np.clip(np.minimum(u, 1 - u) / 0.06, 0.0, 1.0)
+    col = np.array([0.0040, 0.0013, 0.0003]) + griglia[..., None] * np.array([0.020, 0.0070, 0.0012])
+    col = col + orlo[..., None] * (
+        linea[..., None] * np.array([1.0, 0.36, 0.05])
+        + np.exp(-d * d / 0.0012)[..., None] * np.array([0.11, 0.034, 0.004])
+        + np.exp(-d / 0.09)[..., None] * np.array([0.013, 0.0040, 0.0005])
+    )
+    col = np.clip(col, 0.0, 1.0)
+    srgb = np.where(col <= 0.0031308, col * 12.92, 1.055 * np.power(np.maximum(col, 1e-8), 1 / 2.4) - 0.055)
+    px = np.ones((n, n, 4), dtype=np.float32)
+    px[:, :, :3] = srgb
+    im = bpy.data.images.new("Schermo_Reattore", n, n, alpha=False, float_buffer=False)
+    im.pixels.foreach_set(px.ravel())
+    im.filepath_raw = str(GREZZI / "schermo_reattore.png")
+    im.file_format = "PNG"
+    im.save()
+    for nodo in bpy.data.materials["Mat_Screen_RightEngine"].node_tree.nodes:
+        if nodo.type == "TEX_IMAGE":
+            nodo.image = im
+    # la lucetta ambra faceva brillare l'icona; quella e la verde degli altri schermi si vedono attraverso il vetro curvo,
+    # e sullo schermo scuro farebbero un velo e una macchia
+    for nome in ("Luce_Schermo_Motore_DX", "CRT_Alto_DX_Engine_Vetro_Curvo"):
+        bpy.data.objects[nome].hide_render = True
+
+
 def rendi_plancia_lente(forno, nascosti):
     """
     Rende la plancia 3D con il poster, il radar a fosforo acceso, la spia rossa e l'oblò trasparente
@@ -856,10 +894,12 @@ Image.fromarray(arr.astype(np.uint8), "RGB").save(out)
     # così il buco dell'oblò esce con alfa 0 pulito e poi sopra lo spazio componiamo il riflesso freddo!
     for ob, old_h in nascosti:
         ob.hide_render = old_h
-    forno.hide_render = True
+    if forno:
+        forno.hide_render = True
     vetro_oblo = bpy.data.objects.get("Oblo_Vetro_Curvo_Ottico")
     if vetro_oblo:
         vetro_oblo.hide_render = True
+    schermo_del_reattore()
 
     sc = bpy.context.scene
     sc.camera = bpy.data.objects["Camera_Principale"]
@@ -877,7 +917,7 @@ Image.fromarray(arr.astype(np.uint8), "RGB").save(out)
     bpy.ops.render.render(write_still=True)
 
 
-def comprimi_e_componi(estratte, fai_lente):
+def comprimi_e_componi(estratte, fai_lente, solo_lente=False):
     """Converte gli EXR cotti con numpy e chiama il Python di sistema (Pillow) per WebP, atlante e plancia.webp."""
     import numpy as np
 
@@ -901,9 +941,10 @@ def comprimi_e_componi(estratte, fai_lente):
         bpy.data.images.remove(out)
         bpy.data.images.remove(im)
 
-    exr_a_png_cod(GREZZI / "pbr.exr", GREZZI / "pbr.png", scala_hdr=None)
-    exr_a_png_cod(GREZZI / "luce.exr", GREZZI / "luce_cod.png", scala_hdr=4.0)
-    exr_a_png_cod(GREZZI / "ambiente.exr", GREZZI / "ambiente_cod.png", scala_hdr=6.0)
+    if not solo_lente:
+        exr_a_png_cod(GREZZI / "pbr.exr", GREZZI / "pbr.png", scala_hdr=None)
+        exr_a_png_cod(GREZZI / "luce.exr", GREZZI / "luce_cod.png", scala_hdr=4.0)
+        exr_a_png_cod(GREZZI / "ambiente.exr", GREZZI / "ambiente_cod.png", scala_hdr=6.0)
 
     # Usa il Python di sistema con Pillow per WebP snelli, atlante 3×3 e composizione plancia.webp!
     script_post = GREZZI / "_post.py"
@@ -914,6 +955,7 @@ def comprimi_e_componi(estratte, fai_lente):
         "estratte": estratte,
         "atlante": {k: [v[0], v[1]] for k, v in ATLANTE_PANNELLI.items()},
         "fai_lente": fai_lente,
+        "solo_lente": solo_lente,
     }
     (GREZZI / "_post.json").write_text(json.dumps(dati_post), encoding="utf-8")
     script_post.write_text(
@@ -935,29 +977,30 @@ def salva_webp(src, dst, size=None, q=86, lossless=False):
     im.save(dst, "WEBP", quality=q, method=6, lossless=lossless)
     print(f"[webp] {dst.name}: {im.size} ({dst.stat().st_size/1024:.0f} KB)")
 
-salva_webp(G / "base.png", U / "base.webp", (2048, 2048), q=86)
-salva_webp(G / "pbr.png", U / "pbr.webp", (1024, 1024), q=90)
-salva_webp(G / "luce_cod.png", U / "luce.webp", (1024, 1024), q=90)
-salva_webp(G / "ambiente_cod.png", U / "ambiente.webp", (512, 256), q=90)
+if not D["solo_lente"]:
+    salva_webp(G / "base.png", U / "base.webp", (2048, 2048), q=86)
+    salva_webp(G / "pbr.png", U / "pbr.webp", (1024, 1024), q=90)
+    salva_webp(G / "luce_cod.png", U / "luce.webp", (1024, 1024), q=90)
+    salva_webp(G / "ambiente_cod.png", U / "ambiente.webp", (512, 256), q=90)
 
-if "Mat_Poster_Paper_Photo" in EST:
-    salva_webp(EST["Mat_Poster_Paper_Photo"], U / "poster.webp", (768, 1075), q=88)
-if "Mat_Screen_CenterLCD" in EST:
-    salva_webp(EST["Mat_Screen_CenterLCD"], U / "lcd_centro.webp", (1024, 432), q=88)
-if "Mat_Photo_Mod2_Display" in EST:
-    salva_webp(EST["Mat_Photo_Mod2_Display"], U / "lcd_sinistra.webp", (512, 310), q=88)
+    if "Mat_Poster_Paper_Photo" in EST:
+        salva_webp(EST["Mat_Poster_Paper_Photo"], U / "poster.webp", (768, 1075), q=88)
+    if "Mat_Screen_CenterLCD" in EST:
+        salva_webp(EST["Mat_Screen_CenterLCD"], U / "lcd_centro.webp", (1024, 432), q=88)
+    if "Mat_Photo_Mod2_Display" in EST:
+        salva_webp(EST["Mat_Photo_Mod2_Display"], U / "lcd_sinistra.webp", (512, 310), q=88)
 
-# Atlante 3×3 dei pannelli (1024×1024): cella (cx, cy) con cy=0 in basso in coordinate UV Blender -> riga (2-cy) in PIL!
-cella = 342
-atl = Image.new("RGB", (cella * 3, cella * 3), (8, 10, 12))
-for mn, (cx, cy) in D["atlante"].items():
-    p = EST.get(mn)
-    if not p or not os.path.exists(p):
-        continue
-    im = Image.open(p).convert("RGB").resize((cella, cella), Image.Resampling.LANCZOS)
-    atl.paste(im, (cx * cella, (2 - cy) * cella))
-atl.resize((1024, 1024), Image.Resampling.LANCZOS).save(U / "pannelli.webp", "WEBP", quality=86, method=6)
-print(f"[webp] pannelli.webp: 1024x1024 ({(U / 'pannelli.webp').stat().st_size/1024:.0f} KB)")
+    # Atlante 3×3 dei pannelli (1024×1024): cella (cx, cy) con cy=0 in basso in coordinate UV Blender -> riga (2-cy) in PIL!
+    cella = 342
+    atl = Image.new("RGB", (cella * 3, cella * 3), (8, 10, 12))
+    for mn, (cx, cy) in D["atlante"].items():
+        p = EST.get(mn)
+        if not p or not os.path.exists(p):
+            continue
+        im = Image.open(p).convert("RGB").resize((cella, cella), Image.Resampling.LANCZOS)
+        atl.paste(im, (cx * cella, (2 - cy) * cella))
+    atl.resize((1024, 1024), Image.Resampling.LANCZOS).save(U / "pannelli.webp", "WEBP", quality=86, method=6)
+    print(f"[webp] pannelli.webp: 1024x1024 ({(U / 'pannelli.webp').stat().st_size/1024:.0f} KB)")
 
 # Se richiesto, componi app/public/intro/plancia.webp (1280×535) per l'ovale in alto a destra e il raccordo finale di H!
 if D["fai_lente"] and (G / "plancia_lente_rgba.png").exists():
@@ -1016,11 +1059,18 @@ if D["fai_lente"] and (G / "plancia_lente_rgba.png").exists():
 def main():
     arg = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     campioni = int(arg[arg.index("--campioni") + 1]) if "--campioni" in arg else 96
-    fai_lente = "--lente" in arg
+    solo_lente = "--solo-lente" in arg
+    fai_lente = "--lente" in arg or solo_lente
 
     bpy.ops.wm.open_mainfile(filepath=SORGENTE)
     attiva_cuda()
     punti_tasti = prepara_scena()
+    if solo_lente:
+        GREZZI.mkdir(parents=True, exist_ok=True)
+        rendi_plancia_lente(None, [])
+        comprimi_e_componi({}, True, solo_lente=True)
+        print("[plancia] Vista dell'ovale rifatta.", flush=True)
+        return
     estratte = raccogli_immagini_originali()
     forno, vetri_objs, nascosti = unisci_opachi_per_cottura()
     cuoci_tutte_le_mappe(forno, campioni_luce=campioni)

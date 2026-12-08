@@ -842,6 +842,19 @@ allo stacco sulla nave che parte (`SPINTA`, `ondaA` in `regia.ts`; `schermo` nei
 punto la linea è ancora piatta. Durata e suono non cambiano. Una prova nuova in `app/prove/finali.test.ts`. Non riprovato
 nell’eseguibile: cambia solo il disegno di quello schermo.
 
-**Da chiedergli**: la stessa spia si vede, piccola, nella plancia dell’apertura e nell’immagine dell’ovale in alto a destra
-(`app/public/intro/plancia.webp`). Lì resta com’è finché non risponde; la mia raccomandazione è la linea ambra piatta, perché
-il reattore è al minimo.
+La stessa spia si vedeva, piccola, nella plancia dell’apertura e nell’immagine dell’ovale in alto a destra: §22.
+
+## 22. La linea piatta nell’apertura e nell’ovale (8 dicembre 2026)
+
+L’autore: «Si». Dove c’era la spia delle automobili ora c’è la linea ambra piatta: il reattore è al minimo, e l’onda arriva
+solo nei finali.
+
+- **L’apertura**: `plancia3d.ts` disegna sempre lo schermo del reattore; senza un finale l’onda vale zero. Il ramo con
+  l’icona è tolto (nell’atlante `pannelli.webp` la sua cella resta, ma non si vede più).
+- **L’ovale**: `plancia.webp` è resa di nuovo in Cycles dallo stesso modello, con `esporta_plancia.py -- --solo-lente` (poco
+  più di un minuto; gli altri file non si toccano). Nella resa sono spenti la lucetta ambra che faceva brillare l’icona e il vetro
+  curvo di quello schermo: attraverso il vetro le luci davanti agli schermi si vedevano, e sul fondo scuro facevano un velo e una
+  macchia. Fuori dal pannello l’immagine è quella di prima, a meno della grana.
+- **Il ripiego 2D** (`plancia-hd.webp`, solo se la plancia 3D non si carica) ha ancora l’icona dipinta.
+
+Guardate le foto della fine dell’apertura nel browser; non riprovato nell’eseguibile.

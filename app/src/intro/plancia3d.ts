@@ -423,8 +423,8 @@ uniform vec3 uPlafSX, uPlafDX, uSpiaAra, uPosRadar, uPosRosso, uPosRele, uPosObl
 uniform float uRadarVivo, uRosso, uRele, uFaro, uT;
 uniform vec4 uSchermi;
 uniform float uSeme, uRadioLuce, uMotoreLuce, uBuio, uAsse;
-// nei finali: l'onda del reattore (meno di zero, nell'apertura: lo schermo del motore com'è dipinto), la sua luce, dove è
-// arrivata; in «La prima nota» la console spenta, il corpo del seme, gli schermi che si spengono senza il lampo
+// l'onda sullo schermo del reattore (zero: la linea piatta, come nell'apertura), la sua luce, dove è arrivata; in «La
+// prima nota» la console spenta, il corpo del seme, gli schermi che si spengono senza il lampo
 uniform vec3 uOnda;
 uniform float uSpenta, uSemeCorpo, uQuieta;
 uniform int uPassataVetro;
@@ -652,9 +652,10 @@ void main() {
             float vis = smoothstep(0.0, 0.35, uAsse) * (1.0 - 0.45 * smoothstep(2.8, 4.4, uAsse));
             baseEmi += vec3(0.55, 1.50, 0.78) * max(linea, tacca) * vis * acceso;
           }
-        } else if (col == 1 && rig == 0 && acceso > 0.01 && uOnda.x >= 0.0) {
-          // nei finali, lo schermo del reattore: una linea ambra, piatta, che diventa un'onda larga e lenta con la sua luce
-          // (in «Vivi» quando lui dà la spinta, in «La prima nota» quando il reattore ricomincia a cantare)
+        } else if (col == 1 && rig == 0 && acceso > 0.01) {
+          // 4° il reattore: una linea ambra, piatta finché è al minimo (nell'apertura e nell'ovale), che nei finali diventa
+          // un'onda larga e lenta con la sua luce (in «Vivi» quando lui dà la spinta, in «La prima nota» quando il
+          // reattore ricomincia a cantare)
           alb = vec3(0.016, 0.013, 0.010);
           vec2 px = fwidth(cuv);
           vec2 quadri = cuv * vec2(8.0, 10.0);
@@ -672,18 +673,6 @@ void main() {
           baseEmi = vec3(0.0085, 0.0030, 0.0006) * (0.5 + luce) + vec3(0.034, 0.013, 0.0024) * griglia * (0.35 + 0.65 * luce);
           baseEmi += orlo * luce * (vec3(1.75, 0.82, 0.20) * linea + vec3(0.42, 0.155, 0.022) * exp(-d * d / 0.0010) + vec3(0.050, 0.017, 0.0024) * exp(-d / 0.09));
           baseEmi *= acceso * scan;
-        } else if (col == 1 && rig == 0 && acceso > 0.01) {
-          // 4° ENG-WARN: icona motore che sale in pressione + 5 celle di spinta in basso che si accendono in sequenza!
-          float pulsa = 1.0 + 0.16 * sin(uT * 7.2) * w;
-          baseEmi *= (0.85 + 0.42 * w) * pulsa;
-          float inCelle = step(0.862, cuv.y) * step(cuv.y, 0.912) * step(0.085, cuv.x) * step(cuv.x, 0.915);
-          if (inCelle > 0.5) {
-            float idx = floor((cuv.x - 0.085) / 0.166);
-            float cellaOn = smoothstep(idx * 0.16, idx * 0.16 + 0.22, w);
-            float locX = fract((cuv.x - 0.085) / 0.166);
-            float bordoCella = step(0.10, locX) * step(locX, 0.84);
-            baseEmi = mix(baseEmi * 0.18, vec3(1.18, 0.62, 0.12) * pulsa, cellaOn * bordoCella);
-          }
         }
 
         vec3 flashCol = (col == 1 && rig == 0) ? vec3(1.0, 0.62, 0.20) : vec3(0.45, 1.0, 0.62);
@@ -1368,7 +1357,7 @@ export class Plancia3D {
     gl.uniform1f(Pp.u.uBuio, buio);
     gl.uniform1f(Pp.u.uAsse, asse);
     // l'onda scorre piano: una cresta attraversa mezzo schermo in sei secondi; con il movimento ridotto sta ferma
-    gl.uniform3f(Pp.u.uOnda, f ? f.onda[0] : -1, f ? f.onda[1] : 0, f?.ridotto ? 0.1 : (tc * 0.16) % 1);
+    gl.uniform3f(Pp.u.uOnda, f ? f.onda[0] : 0, f ? f.onda[1] : 0, f?.ridotto ? 0.1 : (tc * 0.16) % 1);
     gl.uniform1f(Pp.u.uSpenta, sp(3));
     gl.uniform1f(Pp.u.uSemeCorpo, luci && f ? f.mensola : 0);
     gl.uniform1f(Pp.u.uQuieta, luci ? 1 : 0);
