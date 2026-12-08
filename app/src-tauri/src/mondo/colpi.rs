@@ -1384,6 +1384,12 @@ pub fn chiusura(caso: &mut Caso, sr: f32) -> Corpo {
     Corpo::Modale(Modale::nuovo(&modi, e, 10000.0, sr)).per(0.65)
 }
 
+/// Un cassetto di lamiera che scorre sulle sue guide: un rotolare basso, che si fa più chiaro mentre va.
+pub fn cassetto(durata: f32, caso: &mut Caso, sr: f32) -> Corpo {
+    let fc = caso.tra(330.0, 380.0);
+    Corpo::Fruscio(Fruscio::nuovo(durata, 0.62, (fc, fc * 1.7), 0.8, Filtro::Banda, sr).rosa().con_am(caso.tra(17.0, 21.0), 0.45)).per(1.6)
+}
+
 /// La ghiera del faro: quattro o cinque fermi.
 pub fn ghiera(caso: &mut Caso, sr: f32) -> Corpo {
     let mut e = Eccitatore::default();

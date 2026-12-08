@@ -100,13 +100,14 @@ pub struct DatiFinale {
     /// entra la musica della chiusura
     #[serde(default)]
     pub musica: Option<f32>,
-    /// quale musica: «C1» per «Vivi» (di base), «C2» per «La prima nota», «C3» per «La stiva piena»
+    /// quale musica: «C1» per «Vivi» (di base), «C2» per «La prima nota», «C3» per «La stiva piena», «C4» per
+    /// «Doppio fondo»
     #[serde(default)]
     pub brano: Option<String>,
     /// «La prima nota»: quando le due luci vanno a tempo; lì la musica arriva sul suo re tenuto
     #[serde(default)]
     pub accordo: Option<f32>,
-    /// «La prima nota» e «La stiva piena»: la musica se ne va prima della fine, da quando a quando
+    /// «La prima nota», «La stiva piena» e «Doppio fondo»: la musica se ne va prima della fine, da quando a quando
     #[serde(default)]
     pub congeda: Option<[f32; 2]>,
     /// «La prima nota»: la nota del reattore; comincia, è piena, comincia ad andarsene, non c'è più
@@ -122,6 +123,9 @@ pub struct DatiFinale {
     /// «La stiva piena»: la musica torna per il suo accordo finale
     #[serde(default)]
     pub chiude: Option<f32>,
+    /// «Doppio fondo»: il cassetto comincia a scorrere, è chiuso
+    #[serde(default)]
+    pub cassetto: Option<[f32; 2]>,
     /// la musica sale, quando la voce ha finito e la nave se ne va: da quando a quando
     #[serde(default)]
     pub sale: Option<[f32; 2]>,
@@ -171,6 +175,10 @@ pub enum Cue {
     ColpoDAria,
     /// la mezza spinta, sentita da dentro: un colpo sordo nella struttura
     Spinta,
+    /// il cassetto della plancia che scorre sulle guide, in tanti secondi
+    Scorre(f32),
+    /// il cassetto che si chiude: la lamiera, e il fermo
+    Chiuso,
     /// la fine della scena: tutto verso il silenzio, e poi smette di calcolare
     Fine(f32),
 }
@@ -282,6 +290,11 @@ pub fn partitura(d: &DatiFinale) -> Vec<(f32, Cue)> {
         p(t, Cue::Spinta);
     }
 
+    if let Some([a, b]) = d.cassetto {
+        p(a, Cue::Scorre((b - a).max(0.4)));
+        p(b - 0.04, Cue::Chiuso);
+    }
+
     // ---- la musica. Quella di «La prima nota» si conta all'indietro: l'ultima copia parte quando serve perché il suo re
     // cada sulle due luci che vanno a tempo; prima di lei tante copie quante ne servono, ognuna da un punto che la fa
     // arrivare al suo calo mentre la seguente entra
@@ -305,6 +318,11 @@ pub fn partitura(d: &DatiFinale) -> Vec<(f32, Cue)> {
         let [via, muta] = d.congeda.unwrap_or([t0 + C3_PIENO - 6.0, t0 + C3_PIENO]);
         p(via.max(t0 + 1.0), Cue::MusicaEsce((muta - via).max(0.5)));
         p(chiude.max(muta + 0.1), Cue::MusicaDa(C3_ACCORDO, 0.8));
+    } else if let (Some(t0), Some("C4")) = (d.musica, d.brano.as_deref()) {
+        // «Doppio fondo»: una copia sola, che non si risolve; se quando la teca va nel nero suona ancora, se ne va con lei
+        p(t0, Cue::Musica(0.5));
+        let [via, muta] = d.congeda.unwrap_or([d.durata - 4.6, d.durata - 0.6]);
+        p(via.max(t0 + 1.0), Cue::MusicaEsce((muta - via).max(0.5)));
     } else if let Some(t0) = d.musica {
         p(t0, Cue::Musica(4.0));
         // l'ultima copia parte quando serve perché il file finisca con la scena; fra l'entrata e lei, tante copie
@@ -435,7 +453,7 @@ impl Finale {
     pub fn con_cartella(&mut self, cartella: PathBuf) {
         let frasi = (0..VOCI_FP.len()).map(|i| Pezzo::Fp(i as u8)).chain(REGISTRI_FP.iter().map(|(_, p)| *p));
         self.voce.biblioteca = Some(Biblioteca::nuova_con(cartella.clone(), frasi));
-        self.musica.biblioteca = Some(Biblioteca::nuova_con(cartella, [Pezzo::C1, Pezzo::C2, Pezzo::C3].into_iter()));
+        self.musica.biblioteca = Some(Biblioteca::nuova_con(cartella, [Pezzo::C1, Pezzo::C2, Pezzo::C3, Pezzo::C4].into_iter()));
     }
 
     pub fn attiva(&self) -> bool {
@@ -470,6 +488,7 @@ impl Finale {
         self.brano = match d.brano.as_deref() {
             Some("C2") => Pezzo::C2,
             Some("C3") => Pezzo::C3,
+            Some("C4") => Pezzo::C4,
             _ => Pezzo::C1,
         };
         if d.musica.is_some() {
@@ -553,6 +572,17 @@ impl Finale {
             Cue::Spinta => {
                 let c = colpi::spinta(&mut self.caso, sr);
                 self.colpo(c, -12.0, 0.0, 0.0);
+            }
+            Cue::Scorre(s) => {
+                let c = colpi::cassetto(s, &mut self.caso, sr);
+                self.colpo(c, -24.0, 0.0, 0.0);
+            }
+            Cue::Chiuso => {
+                // i corpi che ci sono già: il tonfo corto della lamiera, e la chiusura della valigetta
+                let l = colpi::stivale(true, &mut self.caso, sr);
+                self.colpo(l, -13.0, 0.0, 0.0);
+                let c = colpi::chiusura(&mut self.caso, sr);
+                self.colpo(c, -15.0, 0.0, 0.012);
             }
             Cue::Fine(s) => {
                 self.vent.g.verso(0.0, s, sr);
@@ -720,6 +750,39 @@ mod prove {
         assert!(p.contains(&(120.0, Cue::Brusio(-23.0, 1.0, 0.8))));
         assert_eq!(quando(&p, &|c| matches!(c, Cue::MusicaDa(..))), vec![139.0]);
         assert!(quando(&p, &|c| matches!(c, Cue::MusicaRipresa)).is_empty());
+    }
+
+    #[test]
+    fn doppio_fondo_ha_una_musica_sola_e_il_cassetto_che_si_chiude() {
+        let json = r#"{"durata": 170.9, "brano": "C4", "musica": 90.2, "congeda": [139.7, 142.7], "cassetto": [107.7, 110.9]}"#;
+        let mut d: DatiFinale = serde_json::from_str(json).expect("i momenti di prova sono scritti male");
+        let p = partitura(&d);
+        assert_eq!(quando(&p, &|c| matches!(c, Cue::Musica(_))), vec![90.2], "una copia sola");
+        assert!(quando(&p, &|c| matches!(c, Cue::MusicaDaCapo(_) | Cue::MusicaDa(..))).is_empty());
+        assert_eq!(quando(&p, &|c| matches!(c, Cue::MusicaEsce(_))), vec![139.7]);
+        let mut f = Finale::nuovo(48000.0, 7);
+        f.avvia(&d);
+        let mut picco = |da: f32, a: f32| {
+            let mut alto = 0.0f32;
+            while f.t < a {
+                f.passo(64.0 / 48000.0);
+                for _ in 0..64 {
+                    let u = f.campione().suoni;
+                    if f.t >= da {
+                        alto = alto.max(u.0.abs()).max(u.1.abs());
+                    }
+                }
+            }
+            20.0 * (alto + 1e-9).log10()
+        };
+        let (prima, scorre, chiuso, dopo) = (picco(100.0, 107.5), picco(108.5, 110.6), picco(110.8, 111.2), picco(114.0, 116.0));
+        println!("il cassetto: scorre {scorre:.1}, si chiude {chiuso:.1} dBFS di picco");
+        assert!(prima < -100.0 && dopo < -80.0, "si sente dove non c'è: {prima:.1}, {dopo:.1}");
+        assert!((-36.0..-18.0).contains(&scorre) && (-26.0..-10.0).contains(&chiuso) && chiuso > scorre, "scorre a {scorre:.1}, si chiude a {chiuso:.1}");
+        // chi salta alla riga del registro non sente la musica ricominciare
+        d.da = 143.0;
+        let p = partitura(&d);
+        assert!(!p.iter().any(|(_, c)| matches!(c, Cue::Musica(_) | Cue::MusicaRipresa | Cue::Scorre(_) | Cue::Chiuso)));
     }
 
     #[test]

@@ -120,12 +120,15 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
   più verosimile il fatto che ce la possano fare»; e «se così vincono sempre tutti, dove sta la sfida?»):
   `collaudo/verosimili.py`, con la fuga giocata da principianti veri.
 
-## Dove siamo (8 dicembre 2026)
+## Dove siamo (9 dicembre 2026)
+
+- **Il quinto finale, «Doppio fondo», è costruito e sta nella partita** (documento 43, §26). La teca è costruita in Blender sull’immagine
+  dell’autore («ci tengo alla teca»). Il filmato è in `consegne/Finale Doppio fondo 2026-12-09/` e **aspetta le sue note**; gli va chiesto
+  se vuole lo stesso seme nella mano e nella teca. Resta un finale, «Due lettere», quasi tutto nuovo: quando lo dice lui.
 
 - **Il quarto finale, «La stiva piena», è costruito, approvato e sta nella partita** (documento 43, §25). Le casse sono ermetiche, non di
   legno, e posano tutte (la sua nota: «siamo nello spazio, in un futuro lontano»; vale per ogni scena). Il filmato è in
-  `consegne/Finale La stiva piena 2026-12-08/`: **«ottimo. Approvata»**. Poi: «per ora ci fermiamo qui». Restano due finali: «Doppio fondo» (il brusio, il quadrante
-  e il pugno ci sono già; nuovi il cassetto e la teca), poi «Due lettere», quasi tutto nuovo.
+  `consegne/Finale La stiva piena 2026-12-08/`: **«ottimo. Approvata»**. Poi: «per ora ci fermiamo qui».
 
 - **Il terzo finale, «Mani vuote», è costruito, approvato e sta nella partita** (documento 43, §24; l’autore: «ok parti con mani
   vuote»). Nessuna musica: l’aria della plancia e la nota bassa del reattore. Il filmato è in `consegne/Finale Mani vuote

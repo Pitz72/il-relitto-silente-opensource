@@ -970,3 +970,50 @@ inquadrature ferme, stesse luci. La copia in `consegne/Prova guidata 2026-12-08/
 
 **Prove**: tre nuove in `app/prove/finali.test.ts`, una in `finale.rs`. Per rivederla:
 `?finale=stiva-piena&revisione&varianti=S3,S5&apertura=stiva&chiusa=carta-stelle` (senza `S3` è William che chiama).
+
+## 26. «Doppio fondo», costruita (9 dicembre 2026)
+
+L’autore, con un’immagine: «Ok, ti ho caricato una immagine di come dovrebbe essere la teca, dovresti realizzarla identica in blender
+e poi realizzare tutto il resto che ti serve. Ma ci tengo alla teca». È dentro la partita; con la voce provvisoria dura 2:51 (di suo
+non ha varianti). **Il filmato aspetta le sue note.**
+
+Fino alla nave sola (1:10) è l’apertura comune. Poi:
+
+| La frase | Inquadratura | Che cosa si vede |
+|---|---|---|
+| «Mi accorgo di avere il pugno chiuso. Dentro c’è il seme, scuro. Da giù, dalla stiva, sale il brusio del risuonatore.» | `pugno` | il pugno di «Vivi» si apre fra le prime due frasi; il seme non si accende; la camera si accosta appena |
+| «Le voci le vendo.» | `vendute` | il risuonatore da vicino, con tutte le vene accese: su «vendo» si spegne |
+| «Yusuf trova il compratore in due giorni, su Ganimede, e il margine torna verde.» | `affare` | il quadrante del margine: la lancetta ci mette tre secondi, in «La stiva piena» più di cinque |
+| «Il seme lo tengo: prima in un cassetto della plancia,» | `cassetto` | il cassetto aperto, da sopra; su «prima» si passa dentro, accanto al seme, e il cassetto si chiude fino al buio |
+| «poi in una teca, e a nessuno dico che esiste. Ogni tanto, quando sono solo, nella teca batte un poco di luce verde.» | `teca` | la teca di notte; su «batte» due battiti di luce verde, poi più di sei secondi di buio, poi uno |
+| la riga del registro | `registro` | quattro righe a mano, la carta che diventa spazio, i titoli |
+
+Gli stacchi dell’affare sono netti e senza attese: è un commercio. L’unico nero lo fa il cassetto. Il filo di luce verde dalla fessura
+(documento 06, §11) non c’è: il testo dice che il seme è scuro, e la luce arriva solo nella teca.
+
+**La teca.** È quella del *Mistero della Santa Maria* (`zoom_s01_teca`), costruita in tre dimensioni da `strumenti/finali/teca.py`. Le
+misure vengono dall’immagine: da ventisette punti si ricava la macchina da presa, e da lì ogni contorno si riporta nello spazio. Il
+rilievo delle crepe e le tinte del campo azzurro (`teca_azzurro.py`) sono ricavati dall’immagine, che è generata con uno strumento di
+IA: lo dice `grafica/LICENZE.md`. Si rende con la luce dell’immagine (`--luce giorno`, per il confronto) e di notte, con il seme spento
+e acceso. **Il seme** nella teca è ovale e bruno, come nell’immagine; nella mano e nel cassetto è quello di «Vivi», verde scuro e
+a punta. **Da chiedere all’autore** se li vuole uguali.
+
+**Il cassetto.** `strumenti/finali/cassetto.py`, sotto la console della plancia 3D dell’autore, che non si risalva. Di lamiera, con un
+rotolo di nastro, un cavo, una penna e qualche fusibile. Il film da dentro è di 78 fotogrammi; si rende solo quello che da lì si vede.
+I cavi sotto la console qui sono neri: bruni, da così vicino, sembravano bastoni di legno.
+
+**Il suono.** In plancia la ventilazione, e il brusio che arriva da sotto il pavimento; accanto al risuonatore è pieno, e finisce su
+«vendo». `C4` entra con «Le voci le vendo», una volta sola, e se ne va con la teca. Sul registro resta la ventilazione, che tace quando
+la carta diventa spazio. L’unico suono nuovo è il cassetto che scorre (`colpi::cassetto`); la chiusura è fatta con suoni che ci sono già.
+
+**Per Leonardo**: le frasi nuove sono `D1`–`D9`. `D6` e `D7` sono una frase sola in due prese.
+
+**Provata nell’eseguibile vero** (9 dicembre, build locale con la voce provvisoria), dall’ultima mossa al menu: la scena dura 2:51, a
+5:41 si torna al menu. 60 fotogrammi al secondo, nessun errore nella pagina; a tre stacchi un fotogramma dura fra uno e due decimi di
+secondo. Non provato: il suono dalle casse (il volume era al minimo; è misurato sul file reso dallo stesso motore: voce intorno a −17,
+musica intorno a −30, brusio e ventilazione insieme −30). Guardato nelle foto il movimento ridotto:
+inquadrature ferme, la mano si apre in dissolvenza, e il cassetto, invece di scorrere, si fa buio. La copia in `consegne/Prova guidata 2026-12-08/` è aggiornata, e
+nel posto 6 ha questo finale.
+
+**Prove**: due nuove in `app/prove/finali.test.ts`, una in `finale.rs`. Per rivederla:
+`?finale=doppio-fondo&revisione&apertura=stiva&chiusa=carta-stelle`.

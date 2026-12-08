@@ -1,6 +1,6 @@
 // ============================================================================
-//  La scena di un finale (43-le-scene-dei-finali.md): «Vivi», «La prima nota», «Mani vuote» e «La stiva piena»,
-//  con il risveglio comune.
+//  La scena di un finale (43-le-scene-dei-finali.md): «Vivi», «La prima nota», «Mani vuote», «La stiva piena»
+//  e «Doppio fondo», con il risveglio comune.
 //  È fatta come l'intro (intro/Intro.tsx): un palco 16:9, il formato 2,39:1 con le bande, la pellicola; ogni
 //  fotogramma si disegna dal tempo, fuori da React. Che cosa si vede a ogni secondo lo dice la regia (regia.ts),
 //  che lo ricava dalle frasi che il motore ha stampato per quella partita e dai tempi della voce.
@@ -18,6 +18,8 @@
 //    «La stiva piena» (§25) al posto del pugno: la stiva vuota con il risuonatore, le sue vene che si accendono, la radio, il
 //                    quadrante del margine che torna verde, la stiva di notte con le casse intorno a lui, il cielo
 //                    dove c'era il fuso
+//    «Doppio fondo»  (§26) il pugno con il seme, che resta scuro; il risuonatore che si spegne, il margine, il cassetto della
+//                    plancia che si chiude sul seme, la teca di notte con un poco di luce verde, ogni tanto
 //    il registro     la riga che William firma, scritta a mano mentre il computer di bordo la dice (registro.ts)
 //  Si salta con Esc, Spazio o un clic: dalla scena alla riga del registro; ancora una volta, ai titoli di coda.
 //  Con il movimento ridotto ogni inquadratura ha la sua versione ferma (§2 dello storyboard).
@@ -34,7 +36,7 @@ import { BANDA, otticaOblo } from "../intro/plancia";
 import { MUSO, PARTENZA, Scala, SOLA, SOLE_NAVE } from "../intro/scala";
 import { tipografico, type Battuta } from "./frasi";
 import { PlanciaDelFinale, PIENO, posa, type Interno, type Stato } from "./plancia";
-import { APERTURA, battito, datiPerIlSuono, formatoTempo, fra, giroA, lancettaA, luceDelTratto, metamorfosiA, morbido, nomi, ondaA, opacitaDetta, radioA, regia, respiro, scrittaA, SPEGNE, trattoA, VOLTA, type Apertura, type Chiusa, type Momenti, type Regia, type Ripresa } from "./regia";
+import { APERTURA, battito, CASSETTO, datiPerIlSuono, formatoTempo, fra, giroA, lancettaA, luceDelTratto, metamorfosiA, morbido, nomi, ondaA, opacitaDetta, radioA, regia, respiro, scrittaA, SPEGNE, tecaA, trattoA, VOLTA, type Apertura, type Chiusa, type Momenti, type Regia, type Ripresa } from "./regia";
 import { disegnaRegistro, disegnaRegistroVersoCielo, scriviSulCielo, type Area } from "./registro";
 import Titoli, { type TitoliVivi } from "../riconoscimenti/Titoli";
 import "../stile/caratteri.css";
@@ -63,6 +65,8 @@ interface Immagini {
   vuote: Vuote | null;
   /** «La stiva piena»: la stiva, il risuonatore, il quadrante del margine */
   piena: Piena | null;
+  /** «Doppio fondo»: il risuonatore, il margine, il cassetto, la teca */
+  fondo: Fondo | null;
   /** «La prima nota»: la luce ambra del reattore sul ripiano, su fondo nero (si somma) */
   ripianoAmbra: HTMLImageElement | null;
   /** la stiva / airlock 3D in prima persona: immagine nitida, sfocatura per offuscamento e sequenza caduta POV */
@@ -73,9 +77,8 @@ interface ColSeme {
   /** il pugno che si apre: 121 fotogrammi, quattro secondi */
   pugno: HTMLImageElement[];
   manoSpenta: HTMLImageElement;
-  manoAccesa: HTMLImageElement;
-  ripianoSpento: HTMLImageElement;
-  ripianoAcceso: HTMLImageElement;
+  /** il seme acceso nella mano, e sul ripiano («Vivi», «La prima nota») */
+  luci: { manoAccesa: HTMLImageElement; ripianoSpento: HTMLImageElement; ripianoAcceso: HTMLImageElement } | null;
 }
 /** Le immagini di «Mani vuote» (strumenti/finali/mani_vuote.py). */
 interface Vuote {
@@ -95,6 +98,17 @@ interface Piena {
   margine: HTMLImageElement;
   notte: HTMLImageElement;
   notteVoci: HTMLImageElement;
+}
+/** Le immagini di «Doppio fondo» (strumenti/finali/cassetto.py, teca.py); il risuonatore e il quadrante sono quelli di «La
+ *  stiva piena». */
+interface Fondo {
+  arnese: HTMLImageElement;
+  vene: HTMLImageElement[];
+  margine: HTMLImageElement;
+  cassetto: HTMLImageElement;
+  film: HTMLImageElement[];
+  tecaSpenta: HTMLImageElement;
+  tecaAccesa: HTMLImageElement;
 }
 interface Sfocate {
   lieve: HTMLCanvasElement;
@@ -359,6 +373,12 @@ function disegnaLancetta(g: CanvasRenderingContext2D, q: Area, vicino: number, c
   g.fill();
   g.restore();
 }
+/** «Doppio fondo»: dove guarda la camera che si accosta, e di quanto */
+const CENTRO_CASSETTO = { x: 0.47, y: 0.74 };
+const CENTRO_TECA = { x: 0.503, y: 0.36 };
+const VICINO_CASSETTO = 1.06;
+const VICINO_TECA = 1.12;
+const VICINO_SCURO = 1.1;
 /** quanto si avvicina la camera al seme, al più: le immagini ferme sono larghe 2400 punti per un quadro di 1920 */
 const VICINO_MANO = 1.22;
 const VICINO_RIPIANO = 1.07;
@@ -781,6 +801,10 @@ const NOMI: Record<Ripresa, string> = {
   margine: "il margine",
   notte: "la notte",
   assente: "il cielo vuoto",
+  vendute: "le voci vendute",
+  affare: "l’affare",
+  cassetto: "il cassetto",
+  teca: "la teca",
   registro: "il registro",
 };
 const COLORI: Record<Ripresa, string> = {
@@ -809,6 +833,10 @@ const COLORI: Record<Ripresa, string> = {
   margine: "#6be38a",
   notte: "#5fd4dc",
   assente: "#9fb6d9",
+  vendute: "#5fd4dc",
+  affare: "#6be38a",
+  cassetto: "#f2c46d",
+  teca: "#8bf0a2",
   registro: "#e6eae8",
 };
 
@@ -931,12 +959,12 @@ export default function Finale({
   const [inPausa, setInPausa] = useState(false);
   const [fps, setFps] = useState<string>("");
 
-  // i fotogrammi del pugno (in «Mani vuote», dei due guanti) decodificati poco prima che servano (decodificarli tutti
+  // i fotogrammi del pugno (in «Mani vuote», dei due guanti; in «Doppio fondo», anche del cassetto) decodificati poco prima che servano (decodificarli tutti
   // terrebbe 750 MB, e allungherebbe il nero prima della scena), e lasciati dopo
   const pronti = useRef(new Map<number, ImageBitmap>());
   const inArrivo = useRef(new Set<number>());
   const finestra = useRef<[number, number]>([1, 0]);
-  const tieni = useCallback((da: number, a: number) => {
+  const tieni = useCallback((da: number, a: number, film?: HTMLImageElement[]) => {
     finestra.current = [da, a];
     for (const [i, b] of pronti.current) {
       if (i < da || i > a) {
@@ -944,8 +972,6 @@ export default function Finale({
         pronti.current.delete(i);
       }
     }
-    const I = immagini.current;
-    const film = I?.seme?.pugno ?? I?.vuote?.film;
     if (!film || typeof createImageBitmap !== "function") return;
     for (let i = da; i <= a; i++) {
       if (pronti.current.has(i) || inArrivo.current.has(i) || !film[i]) continue;
@@ -1009,6 +1035,23 @@ export default function Finale({
         };
         // la luce del reattore sul ripiano serve solo alla «Prima nota»; se manca, il ripiano resta com'è
         const ambra = reg.current.momenti.reattore ? immagine(new URL("./finali/prima-nota/ripiano-ambra.webp", location.href).href).catch(() => null) : Promise.resolve(null);
+        // in «Doppio fondo» il seme resta scuro: le immagini accese e il ripiano non servono
+        const colSemeScuro = async (): Promise<ColSeme> => {
+          const [manoSpenta, ...pugno] = await Promise.all([
+            immagine(`${vivi}mano-spenta.webp`),
+            ...Array.from({ length: FOTOGRAMMI }, (_, i) => immagine(`${vivi}pugno/${String(i).padStart(3, "0")}.webp`)),
+          ]);
+          return { manoSpenta, pugno, luci: null };
+        };
+        const colFondo = async (): Promise<Fondo> => {
+          const qui = new URL("./finali/doppio-fondo/", location.href).href, piena = new URL("./finali/stiva-piena/", location.href).href;
+          const [cassetto, tecaSpenta, tecaAccesa, arnese, margine, v1, v2, v3, ...film] = await Promise.all([
+            ...["cassetto", "teca-spenta", "teca-accesa"].map((n) => immagine(`${qui}${n}.webp`)),
+            ...["arnese", "margine", "arnese-1", "arnese-2", "arnese-3"].map((n) => immagine(`${piena}${n}.webp`)),
+            ...Array.from({ length: CASSETTO.fotogrammi }, (_, i) => immagine(`${qui}cassetto/${String(i).padStart(3, "0")}.webp`)),
+          ]);
+          return { cassetto, tecaSpenta, tecaAccesa, arnese, margine, vene: [v1, v2, v3], film };
+        };
         const colSeme = async (): Promise<ColSeme> => {
           const [manoSpenta, manoAccesa, ripianoSpento, ripianoAcceso, ...pugno] = await Promise.all([
             immagine(`${vivi}mano-spenta.webp`),
@@ -1017,7 +1060,7 @@ export default function Finale({
             immagine(`${vivi}ripiano-acceso.webp`),
             ...Array.from({ length: FOTOGRAMMI }, (_, i) => immagine(`${vivi}pugno/${String(i).padStart(3, "0")}.webp`)),
           ]);
-          return { manoSpenta, manoAccesa, ripianoSpento, ripianoAcceso, pugno };
+          return { manoSpenta, pugno, luci: { manoAccesa, ripianoSpento, ripianoAcceso } };
         };
         const aManiVuote = async (): Promise<Vuote> => {
           const qui = new URL("./finali/mani-vuote/", location.href).href;
@@ -1037,27 +1080,29 @@ export default function Finale({
           return { vuota, vuotaVoci, arnese, margine, notte, notteVoci, vene };
         };
         // ogni finale carica solo le sue
-        const haVuote = !!reg.current.momenti.mani, haPiena = !!reg.current.momenti.voci;
-        const [, , hd, sfocata, seme, vuote, piena] = await Promise.all([
+        const haVuote = !!reg.current.momenti.mani, haPiena = !!reg.current.momenti.voci, haFondo = !!reg.current.momenti.fondo;
+        const [, , hd, sfocata, seme, vuote, piena, fondo] = await Promise.all([
           m.carica(`${intro}nave/`),
           m.caricaPlancia(`${intro}plancia/`).catch(() => undefined),
           immagine(`${intro}plancia-hd.webp`),
           immagine(`${intro}plancia-sfocata.webp`),
-          haVuote || haPiena ? null : colSeme(),
+          haVuote || haPiena ? null : haFondo ? colSemeScuro() : colSeme(),
           haVuote ? aManiVuote() : null,
           haPiena ? conLaStivaPiena() : null,
+          haFondo ? colFondo() : null,
         ]);
         const grandi = [
           hd,
           sfocata,
-          ...(seme ? [seme.manoSpenta, seme.manoAccesa, seme.ripianoSpento, seme.ripianoAcceso] : []),
+          ...(seme ? [seme.manoSpenta, ...(seme.luci ? [seme.luci.manoAccesa, seme.luci.ripianoSpento, seme.luci.ripianoAcceso] : [])] : []),
           ...(vuote ? [vuote.mani, vuote.casco, vuote.palmo] : []),
           ...(piena ? [piena.vuota, piena.vuotaVoci, piena.arnese, ...piena.vene, piena.margine, piena.notte, piena.notteVoci] : []),
+          ...(fondo ? [fondo.arnese, ...fondo.vene, fondo.margine, fondo.cassetto, fondo.tecaSpenta, fondo.tecaAccesa] : []),
         ];
         // le immagini grandi decodificate prima, perché al loro stacco non fermino un fotogramma; con la finestra
         // nascosta la decodifica aspetta che torni visibile: si va avanti lo stesso
         const attesa = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-        await Promise.all([...grandi, ...(seme ? [seme.pugno[0]] : []), ...(vuote ? [vuote.film[0]] : [])].map((i) => Promise.race([i.decode().catch(() => undefined), attesa(1500)])));
+        await Promise.all([...grandi, ...(seme ? [seme.pugno[0]] : []), ...(vuote ? [vuote.film[0]] : []), ...(fondo ? [fondo.film[0]] : [])].map((i) => Promise.race([i.decode().catch(() => undefined), attesa(1500)])));
         await Promise.race([Promise.all([document.fonts?.load("italic 300 40px Newsreader"), document.fonts?.load('600 40px "IBM Plex Mono"')]).catch(() => null), attesa(1500)]);
         // i cieli e le ombre della nave si calcolano adesso, e non al primo fotogramma di ogni stacco
         m.prepara("plancia");
@@ -1073,6 +1118,7 @@ export default function Finale({
           seme,
           vuote,
           piena,
+          fondo,
           ripianoAmbra,
           stiva: stiva ? fuoriFuoco(stiva) : null,
           airlock: airBase && airOff ? { base: airBase, offuscata: airOff, caduta } : null,
@@ -1254,7 +1300,7 @@ export default function Finale({
       // 2. la tela: la plancia (solo se ripiego 2D), la mano, il ripiano, la pagina del registro, l'airlock 3D
       const cv = tela.current;
       const stiva = rip === "nero" && (I?.airlock || I?.stiva) ? mo.stiva : null;
-      const sullaTela = !!interno || rip === "pugno" || rip === "ripiano" || rip === "accordo" || rip === "mani" || rip === "visore" || rip === "palmo" || rip === "vuota" || rip === "arnese" || rip === "margine" || rip === "notte" || (rip === "registro" && vero <= R.durata) || !!stiva;
+      const sullaTela = !!interno || rip === "pugno" || rip === "ripiano" || rip === "accordo" || rip === "mani" || rip === "visore" || rip === "palmo" || rip === "vuota" || rip === "arnese" || rip === "margine" || rip === "notte" || rip === "vendute" || rip === "affare" || rip === "cassetto" || rip === "teca" || (rip === "registro" && vero <= R.durata) || !!stiva;
       if (cv) {
         cv.style.visibility = sullaTela && I ? "visible" : "hidden";
         if (sullaTela && I) {
@@ -1279,7 +1325,7 @@ export default function Finale({
           else if (I.seme && rip === "pugno") {
             const verde = battito(mo, t);
             // la camera si avvicina al seme solo dopo, sulle frasi delle varianti; mai mentre il pugno si apre
-            const vicino = mo.avvicina && !fermo ? 1 + (VICINO_MANO - 1) * avvio(fra(t, mo.avvicina[0], mo.avvicina[1])) : 1;
+            const vicino = mo.avvicina && !fermo ? 1 + ((mo.fondo ? VICINO_SCURO : VICINO_MANO) - 1) * avvio(fra(t, mo.avvicina[0], mo.avvicina[1])) : 1;
             const apre = mo.apre;
             if (!apre) posa2(I.seme.pugno[0], 1920, 804, 1, SEME_MANO);
             else if (fermo) {
@@ -1293,20 +1339,20 @@ export default function Finale({
               if (ferma < 1) posa2(pronti.current.get(n) ?? I.seme.pugno[n], 1920, 804, 1, SEME_MANO);
               posa2(I.seme.manoSpenta, 2400, 1004, vicino, SEME_MANO, ferma);
             }
-            posa2(I.seme.manoAccesa, 2400, 1004, vicino, SEME_MANO, verde);
+            if (I.seme.luci) posa2(I.seme.luci.manoAccesa, 2400, 1004, vicino, SEME_MANO, verde);
             disegnaRadarSuFoto(g, q, vicino, SEME_MANO, t, RADAR_MANO, 4.6, fermo);
-          } else if (I.seme && rip === "ripiano") {
+          } else if (I.seme?.luci && rip === "ripiano") {
             // la camera si accosta pianissimo, a velocità costante, dal primo all'ultimo fotogramma
             const vicino = fermo ? 1 : 1 + (VICINO_RIPIANO - 1) * fra(t, tr.inizio, tr.fine);
-            posa2(I.seme.ripianoSpento, 2400, 1004, vicino, SEME_RIPIANO);
-            posa2(I.seme.ripianoAcceso, 2400, 1004, vicino, SEME_RIPIANO, battito(mo, t));
+            posa2(I.seme.luci.ripianoSpento, 2400, 1004, vicino, SEME_RIPIANO);
+            posa2(I.seme.luci.ripianoAcceso, 2400, 1004, vicino, SEME_RIPIANO, battito(mo, t));
             disegnaRadarSuFoto(g, q, vicino, SEME_RIPIANO, t, RADAR_RIPIANO, 3.0, fermo);
-          } else if (I.seme && rip === "accordo") {
+          } else if (I.seme?.luci && rip === "accordo") {
             // «La prima nota»: la stessa inquadratura, più in penombra; il verde del seme e l'ambra del reattore, che
             // arriva da destra, battono ognuno per conto suo, e poi insieme
             const vicino = fermo ? VICINO_RIPIANO : VICINO_RIPIANO + (VICINO_ACCORDO - VICINO_RIPIANO) * fra(t, tr.inizio, tr.fine);
-            posa2(I.seme.ripianoSpento, 2400, 1004, vicino, SEME_RIPIANO);
-            posa2(I.seme.ripianoAcceso, 2400, 1004, vicino, SEME_RIPIANO, battito(mo, t));
+            posa2(I.seme.luci.ripianoSpento, 2400, 1004, vicino, SEME_RIPIANO);
+            posa2(I.seme.luci.ripianoAcceso, 2400, 1004, vicino, SEME_RIPIANO, battito(mo, t));
             disegnaRadarSuFoto(g, q, vicino, SEME_RIPIANO, t, RADAR_RIPIANO, 3.0, fermo);
             g.fillStyle = `rgba(0,0,0,${PENOMBRA})`;
             g.fillRect(q.x, q.y, q.w, q.h);
@@ -1365,6 +1411,35 @@ export default function Finale({
             g.globalCompositeOperation = "lighter";
             posa2(I.piena.notteVoci, 2400, 1004, vicino, CENTRO_NOTTE, fermo ? 0.7 : nomi(t));
             g.globalCompositeOperation = "source-over";
+          } else if (I.fondo && mo.fondo && rip === "vendute") {
+            // «Doppio fondo»: tutte le voci accese, e su «vendo» si spengono
+            const vicino = fermo ? 1 : 1 + (VICINO_ARNESE - 1) * fra(t, tr.inizio, tr.fine);
+            const restano = 1 - morbido(fra(t, mo.fondo.spegne[0], mo.fondo.spegne[1]));
+            posa2(I.fondo.arnese, 2400, 1004, vicino, CENTRO_ARNESE);
+            g.globalCompositeOperation = "lighter";
+            I.fondo.vene.forEach((v, i) => posa2(v, 2400, 1004, vicino, CENTRO_ARNESE, restano * (fermo ? 0.85 : 0.6 + 0.35 * nomi(t + i * 0.7))));
+            g.globalCompositeOperation = "source-over";
+          } else if (I.fondo && rip === "affare") {
+            const vicino = fermo ? 1 : 1 + (VICINO_MARGINE - 1) * fra(t, tr.inizio, tr.fine);
+            posa2(I.fondo.margine, 2400, 1004, vicino, CENTRO_MARGINE);
+            disegnaLancetta(g, q, vicino, CENTRO_MARGINE, lancettaA(mo, t));
+          } else if (I.fondo && mo.fondo && rip === "cassetto") {
+            // da sopra, come lo vede lui; poi da dentro, accanto al seme, finché non c'è più luce
+            const [dentroIl, scorre, chiuso] = mo.fondo.cassetto;
+            g.fillStyle = "#000";
+            g.fillRect(q.x, q.y, q.w, q.h);
+            if (t < dentroIl) posa2(I.fondo.cassetto, 2400, 1004, fermo ? 1 : 1 + (VICINO_CASSETTO - 1) * fra(t, tr.inizio, dentroIl), CENTRO_CASSETTO);
+            else if (fermo) posa2(I.fondo.film[0], 1920, 804, 1, CENTRO_CASSETTO, 1 - morbido(fra(t, scorre, chiuso)));
+            else if (t < chiuso) {
+              const n = Math.round(fra(t, scorre, chiuso) * (CASSETTO.fotogrammi - 1));
+              // l'ultima lama di luce sparisce mentre il cassetto arriva in fondo
+              posa2(pronti.current.get(n) ?? I.fondo.film[n], 1920, 804, 1, CENTRO_CASSETTO, 1 - morbido(fra(t, chiuso - 0.5, chiuso)));
+            }
+          } else if (I.fondo && rip === "teca") {
+            // di notte, solo la luce degli strumenti; ogni tanto il seme
+            const vicino = fermo ? 1 : 1 + (VICINO_TECA - 1) * fra(t, tr.inizio, tr.fine);
+            posa2(I.fondo.tecaSpenta, 2400, 1004, vicino, CENTRO_TECA);
+            posa2(I.fondo.tecaAccesa, 2400, 1004, vicino, CENTRO_TECA, tecaA(mo, t));
           } else if (sulCielo) scriviSulCielo(g, q, mo.righe, t, fermo, scrittaA(mo, t));
           else if (cartaStelle) disegnaRegistroVersoCielo(g, q, mo.righe, t, fermo, meta, scrittaA(mo, t));
           else if (rip === "registro") disegnaRegistro(g, q, mo.righe, t, fermo);
@@ -1380,11 +1455,15 @@ export default function Finale({
       // i fotogrammi del pugno si preparano da qualche secondo prima di «Lo apro.»
       if (I && mo.apre && !fermo && t > mo.apre[0] - 4 && t < mo.apre[1] + 0.5) {
         const n = Math.max(0, Math.min(FOTOGRAMMI - 1, Math.round(((t - mo.apre[0]) / APERTURA) * (FOTOGRAMMI - 1))));
-        tieni(n, Math.min(FOTOGRAMMI - 1, n + 36));
+        tieni(n, Math.min(FOTOGRAMMI - 1, n + 36), I.seme?.pugno);
       } else if (I?.vuote && mo.mani && !fermo && t > mo.mani[0] - 4 && t < mo.mani[1] + 0.5) {
         // e quelli dei guanti, da qualche secondo prima di «Sono vuote.»
         const n = Math.floor(fra(t, mo.mani[0], mo.mani[1]) * (MANI_FOTOGRAMMI - 1));
-        tieni(n, Math.min(MANI_FOTOGRAMMI - 1, n + 16));
+        tieni(n, Math.min(MANI_FOTOGRAMMI - 1, n + 16), I.vuote.film);
+      } else if (I?.fondo && mo.fondo && !fermo && t > mo.fondo.cassetto[0] - 3 && t < mo.fondo.cassetto[2] + 0.2) {
+        // e quelli del cassetto
+        const n = Math.floor(fra(t, mo.fondo.cassetto[1], mo.fondo.cassetto[2]) * (CASSETTO.fotogrammi - 1));
+        tieni(n, Math.min(CASSETTO.fotogrammi - 1, n + 20), I.fondo.film);
       } else if (pronti.current.size || inArrivo.current.size) tieni(1, 0);
 
       // 3. la grana sopra le immagini della tela (la nave e il cielo hanno la loro, nel motore)

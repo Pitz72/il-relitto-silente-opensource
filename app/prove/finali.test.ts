@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { battuteDelTesto, battuteDi, CON_LA_SCENA, DEL_COMPUTER, FRASI, frasiDi, testoDelTurno } from "../src/finali/frasi.ts";
-import { BATTITO, battito, CARTA_STELLE, datiPerIlSuono, fermoPer, giroA, LANCETTA, lancettaA, luceDelTratto, MANI, metamorfosiA, nomi, ondaA, opacitaDetta, radioA, regia, respiro, SCRITTA, scrittaA, SPEGNE, SPINTA, trattoA, VOLTA, type Ripresa } from "../src/finali/regia.ts";
+import { APERTURA, BATTITO, battito, CARTA_STELLE, CASSETTO, datiPerIlSuono, fermoPer, giroA, LANCETTA, lancettaA, luceDelTratto, MANI, metamorfosiA, nomi, ondaA, opacitaDetta, radioA, regia, respiro, SCRITTA, scrittaA, SPEGNE, SPINTA, TECA, tecaA, trattoA, VOLTA, type Ripresa } from "../src/finali/regia.ts";
 import { PARTENZA, reattori } from "../src/intro/scala.ts";
 
 // ---- le parole: quelle di finali.fav, lettera per lettera ------------------------------------
@@ -24,7 +24,8 @@ const VIVI = FAV[FAV.findIndex((r) => r.startsWith("# ★ «Vivi»")) + 1];
 const PRIMA_NOTA = FAV[FAV.findIndex((r) => r.startsWith("# ★ «La prima nota»")) + 1];
 const MANI_VUOTE = FAV[FAV.findIndex((r) => r.startsWith("# ★ «Mani vuote»")) + 1];
 const STIVA_PIENA = FAV[FAV.findIndex((r) => r.startsWith("# ★ «La stiva piena»")) + 1];
-const REGOLE = { vivi: VIVI, "prima-nota": PRIMA_NOTA, "mani-vuote": MANI_VUOTE, "stiva-piena": STIVA_PIENA };
+const DOPPIO_FONDO = FAV[FAV.findIndex((r) => r.startsWith("# ★ «Doppio fondo»")) + 1];
+const REGOLE = { vivi: VIVI, "prima-nota": PRIMA_NOTA, "mani-vuote": MANI_VUOTE, "stiva-piena": STIVA_PIENA, "doppio-fondo": DOPPIO_FONDO };
 /** L'ultimo turno di una partita di «Vivi» (o dell'altro finale con la scena), come lo stampa il motore: il risveglio,
  *  il finale, e quello che viene dopo. */
 const ultimoTurno = (vera: (condizione: string) => boolean, finale = VIVI) =>
@@ -59,6 +60,9 @@ test("le battute si riconoscono nel testo dell'ultimo turno, con le varianti e s
   assert.deepEqual(battuteDelTesto(ultimoTurno(() => true, STIVA_PIENA)), battuteDi(["R3", "S3", "S5"], "stiva-piena"));
   assert.deepEqual(battuteDelTesto(ultimoTurno(() => false, STIVA_PIENA)), battuteDi([], "stiva-piena"));
   assert.deepEqual([["S3"], []].map((v) => battuteDi(v, "stiva-piena").map((b) => b.id).filter((x) => x === "S3" || x === "S4")), [["S3"], ["S4"]]);
+  // «Doppio fondo»: di suo non ha varianti, e il suo pugno non si scambia con quello di «Vivi»
+  assert.deepEqual(battuteDelTesto(ultimoTurno(() => true, DOPPIO_FONDO)), battuteDi(["R3"], "doppio-fondo"));
+  assert.deepEqual(battuteDelTesto(ultimoTurno(() => false, DOPPIO_FONDO)), battuteDi([], "doppio-fondo"));
   // comincia dal portello e finisce alla riga del registro: quello che il motore stampa prima e dopo non è della scena
   assert.equal(tutte[0].testo, "Il portello interno si chiude alle mie spalle.");
   assert.match(tutte[tutte.length - 1].testo, /^Registro di bordo, .*Carico: nessuno\.$/);
@@ -451,7 +455,7 @@ test("«La stiva piena»: la stiva, il risuonatore, la radio, il margine, la not
       const mar = tratto("margine");
       assert.equal(lancettaA(m, mar.inizio), LANCETTA.da);
       assert.ok(Math.abs(lancettaA(m, verde + 0.2) - LANCETTA.verde) < 0.06, `su «verde» la lancetta è a ${lancettaA(m, verde + 0.2).toFixed(2)}`);
-      assert.ok(v.lancetta![1] <= mar.fine - mar.nero - mar.esce, "la lancetta è ferma prima del nero");
+      assert.ok(m.lancetta![1] <= mar.fine - mar.nero - mar.esce, "la lancetta è ferma prima del nero");
       // Yusuf chiama: la spia sale e scende, poi la linea è aperta; se chiama lui, non lampeggia niente
       const radio = tratto("radio"), chiama = varianti.includes("S3");
       assert.equal(m.chiama, chiama);
@@ -495,4 +499,64 @@ test("«La stiva piena»: il coro fino al quadrante, il brusio di notte, niente 
       s.brusio.forEach((b, i) => i && assert.ok(b.t > s.brusio[i - 1].t, "i punti del brusio sono in fila"));
       assert.equal(s.brusio[s.brusio.length - 1].livello, -120);
     }
+});
+
+// ---- «Doppio fondo» -------------------------------------------------------------------------
+test("«Doppio fondo»: il pugno con il seme scuro, le voci vendute, il margine in fretta, il cassetto, la teca", () => {
+  for (const voce of [true, false])
+    for (const varianti of [[], ["R3"]]) {
+      const r = regia(battuteDi(varianti, "doppio-fondo"), { voce, apertura: "stiva", chiusa: "carta-stelle" });
+      const m = r.momenti, v = m.fondo!;
+      const tratto = (x: Ripresa) => r.tratti.find((y) => y.ripresa === x)!;
+      const detta = (id: string) => r.dette.find((d) => d.id === id)!;
+      assert.deepEqual(r.tratti.map((x) => x.ripresa), ["nero", "risveglio", "oblo", "muso", "sola", "pugno", "vendute", "affare", "cassetto", "teca", "registro"]);
+      r.dette.forEach((d, i) => i && assert.ok(d.inizio >= r.dette[i - 1].fine, `«${d.id}» non parla sopra la frase di prima`));
+      // la mano si apre fra le prime due frasi, e il seme non si accende mai
+      assert.ok(m.apre![0] > detta("D1").fine && detta("D2").inizio >= m.apre![0] + 2.9 && m.apre![0] + APERTURA < tratto("pugno").fine);
+      for (let t = 0; t < r.durata; t += 0.5) assert.equal(battito(m, t), 0);
+      assert.ok(m.avvicina![0] >= m.apre![1], "la camera non si muove mentre il pugno si apre");
+      // le voci si spengono dentro la loro inquadratura; la lancetta entra nel verde su «verde», e ci mette meno che in «La stiva piena»
+      assert.ok(v.spegne[0] > detta("D4").inizio && v.spegne[1] < tratto("vendute").fine, `${v.spegne}`);
+      const verde = detta("D5").parole[detta("D5").testo.split(" ").indexOf("verde.")];
+      assert.ok(Math.abs(lancettaA(m, verde + 0.2) - LANCETTA.verde) < 0.06 && LANCETTA.inFretta < LANCETTA.sale);
+      assert.ok(m.lancetta![0] >= tratto("affare").inizio && m.lancetta![1] <= tratto("affare").fine, "la lancetta è ferma prima dello stacco");
+      // il cassetto si vede aperto, da sopra e da dentro, poi si chiude, e resta il buio
+      const c = tratto("cassetto");
+      assert.ok(v.cassetto[0] - c.inizio > 2 && v.cassetto[1] - v.cassetto[0] > 0.8 && c.fine - v.cassetto[2] > 1.2, `${v.cassetto} in ${c.inizio}–${c.fine}`);
+      assert.ok(Math.abs((v.cassetto[2] - v.cassetto[1]) * 24 - CASSETTO.fotogrammi) < 0.5, "78 fotogrammi a 24 al secondo");
+      // nella teca: buio finché lui dice «batte», poi due battiti, un pezzo di buio, e uno
+      const te = tratto("teca");
+      let colmi = 0, buio = 0, lungo = 0, prima = 0, su = false;
+      for (let t = te.inizio; t < te.fine; t += 0.02) {
+        const ora = tecaA(m, t);
+        assert.ok(ora <= TECA.colmo && Math.abs(ora - prima) < 0.05, `a ${t.toFixed(2)}: ${prima} → ${ora}`);
+        if (su && ora < prima) colmi++;
+        if (ora !== prima) su = ora > prima;
+        buio = ora === 0 && t > v.battiti[0] ? buio + 0.02 : 0;
+        lungo = Math.max(lungo, buio);
+        prima = ora;
+      }
+      assert.equal(tecaA(m, v.battiti[0]), 0);
+      assert.equal(colmi, 3);
+      assert.ok(lungo > 5, `il buio più lungo è di ${lungo.toFixed(1)} s`);
+      assert.ok(v.battiti[2] + TECA.sale + TECA.cala < te.fine - te.nero - te.esce, "l'ultimo battito finisce prima del nero");
+    }
+});
+
+test("«Doppio fondo»: il brusio da giù, poi la musica; il brusio finisce su «vendo», e con il registro c'è solo l'aria", () => {
+  for (const voce of [true, false]) {
+    const r = regia(battuteDi([], "doppio-fondo"), { voce, chiusa: "carta-stelle" }), s = datiPerIlSuono(r);
+    const tratto = (x: Ripresa) => r.tratti.find((y) => y.ripresa === x)!;
+    assert.equal(s.brano, "C4");
+    assert.ok(s.musica! >= tratto("vendute").inizio, "nel pugno la musica non c'è ancora");
+    assert.ok(s.congeda![1] <= tratto("registro").inizio, "con il registro la musica non c'è più");
+    assert.deepEqual(s.brusio.map((b) => b.livello > -100), [true, true, false]);
+    assert.ok(s.brusio[0].t > tratto("pugno").inizio && s.brusio[0].sordo > 0.8 && s.brusio[1].sordo === 0);
+    assert.deepEqual(s.cassetto, r.momenti.fondo!.cassetto.slice(1));
+    assert.equal(s.chiude, null);
+    // dopo il risveglio l'aria della plancia si sente nel pugno e sul registro, mai fuori
+    for (const a of s.aria) for (const x of ["muso", "sola"] as const) assert.ok(a.a <= tratto(x).inizio || a.da >= tratto(x).fine);
+    assert.equal(s.aria[s.aria.length - 1].a, r.momenti.trasforma![0]);
+  }
+  for (const f of ["vivi", "prima-nota", "mani-vuote", "stiva-piena"] as const) assert.equal(datiPerIlSuono(regia(battuteDi([], f), { voce: true })).cassetto, null);
 });

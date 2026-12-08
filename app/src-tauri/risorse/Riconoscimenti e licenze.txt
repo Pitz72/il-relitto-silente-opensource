@@ -168,8 +168,12 @@ Il risuonatore da vicino, e le sue vene di luce, nel finale «La stiva piena»
   Simone Pizzi · dell’autore · resa in Blender (Cycles) da strumenti/finali/stiva_piena.py sul modello della stiva dell’autore, che non si risalva; le casse e il risuonatore sono costruiti dallo strumento; **nessuna immagine generata da strumenti di IA**
 La stiva di notte: le casse ermetiche intorno al risuonatore, e la luce che esce dalla fessura, nel finale «La stiva piena»
   Simone Pizzi · dell’autore · resa in Blender (Cycles) da strumenti/finali/stiva_piena.py sul modello della stiva dell’autore, che non si risalva; le casse e il risuonatore sono costruiti dallo strumento; **nessuna immagine generata da strumenti di IA**
-Il quadrante del margine, nel finale «La stiva piena» (la lancetta la disegna la scena)
+Il quadrante del margine, nei finali «La stiva piena» e «Doppio fondo» (la lancetta la disegna la scena)
   Simone Pizzi · dell’autore · resa in Blender (Cycles) da strumenti/finali/margine.py sul modello della plancia dell’autore, che non si risalva; **nessuna immagine generata da strumenti di IA**
+La teca del seme, di notte, con il seme scuro e con la sua luce verde, nel finale «Doppio fondo»
+  Simone Pizzi · dell’autore · resa in Blender (Cycles) da strumenti/finali/teca.py e teca_azzurro.py; forma, materiali e luci sono costruiti dallo strumento, sul modello dell’immagine zoom_s01_teca.png del *Mistero della Santa Maria*, **generata con uno strumento di IA**: da lì sono ricalcati il rilievo delle crepe e le tinte del campo azzurro
+Il cassetto della plancia con il seme, da sopra e da dentro mentre si chiude, nel finale «Doppio fondo»
+  Simone Pizzi · dell’autore · resa in Blender (Cycles) da strumenti/finali/cassetto.py sul modello della plancia dell’autore, che non si risalva; il cassetto e le cose che ci sono dentro sono costruiti dallo strumento; **nessuna immagine generata da strumenti di IA**
 Il logo dell’eseguibile: il fuso nero che mangia le stelle, con il seme al centro (il master; da qui `tauri icon` ricava le icone dell’app in `app/src-tauri/icons/`)
   Simone Pizzi · dell’autore · disegnato in codice da strumenti/logo/disegna_logo.py (progettazione/24-copertina-e-logo.md, §3, strada A), su indicazione dell’autore
 Lo stesso logo, in vettoriale

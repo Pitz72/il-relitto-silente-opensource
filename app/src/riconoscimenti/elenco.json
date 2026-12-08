@@ -414,8 +414,22 @@
   },
   {
    "file": "margine.webp",
-   "che_cosa": "il quadrante del margine, nel finale «La stiva piena» (la lancetta la disegna la scena)",
+   "che_cosa": "il quadrante del margine, nei finali «La stiva piena» e «Doppio fondo» (la lancetta la disegna la scena)",
    "da_dove": "resa in Blender (Cycles) da strumenti/finali/margine.py sul modello della plancia dell’autore, che non si risalva; **nessuna immagine generata da strumenti di IA**",
+   "autore": "Simone Pizzi",
+   "licenza": "dell’autore"
+  },
+  {
+   "file": "teca-spenta.webp e teca-accesa.webp",
+   "che_cosa": "la teca del seme, di notte, con il seme scuro e con la sua luce verde, nel finale «Doppio fondo»",
+   "da_dove": "resa in Blender (Cycles) da strumenti/finali/teca.py e teca_azzurro.py; forma, materiali e luci sono costruiti dallo strumento, sul modello dell’immagine zoom_s01_teca.png del *Mistero della Santa Maria*, **generata con uno strumento di IA**: da lì sono ricalcati il rilievo delle crepe e le tinte del campo azzurro",
+   "autore": "Simone Pizzi",
+   "licenza": "dell’autore"
+  },
+  {
+   "file": "cassetto.webp e i suoi 78 fotogrammi",
+   "che_cosa": "il cassetto della plancia con il seme, da sopra e da dentro mentre si chiude, nel finale «Doppio fondo»",
+   "da_dove": "resa in Blender (Cycles) da strumenti/finali/cassetto.py sul modello della plancia dell’autore, che non si risalva; il cassetto e le cose che ci sono dentro sono costruiti dallo strumento; **nessuna immagine generata da strumenti di IA**",
    "autore": "Simone Pizzi",
    "licenza": "dell’autore"
   },

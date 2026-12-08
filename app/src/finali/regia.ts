@@ -13,7 +13,7 @@
 import { DEL_COMPUTER, parole, type Battuta } from "./frasi.ts";
 import { VOCI } from "./voci.ts";
 
-/** Le inquadrature di «Vivi», di «La prima nota», di «Mani vuote» e di «La stiva piena» (e dell'apertura comune). */
+/** Le inquadrature di «Vivi», di «La prima nota», di «Mani vuote», di «La stiva piena» e di «Doppio fondo» (e dell'apertura comune). */
 export type Ripresa =
   | "nero" // siamo dentro di lui: il portello, il casco, il sonno
   | "risveglio" // la plancia che sale dal nero
@@ -40,6 +40,10 @@ export type Ripresa =
   | "margine" // «La stiva piena»: il quadrante del margine, la lancetta che dal rosso arriva al verde
   | "notte" // «La stiva piena»: la stiva di notte, le casse intorno al risuonatore, la sua luce che esce fra l'una e l'altra
   | "assente" // «La stiva piena»: fuori, il cielo dove c'era il fuso
+  | "vendute" // «Doppio fondo»: il risuonatore da vicino, con tutte le vene accese, che si spegne
+  | "affare" // «Doppio fondo»: il quadrante del margine, più in fretta
+  | "cassetto" // «Doppio fondo»: il cassetto della plancia, da sopra e poi da dentro, accanto al seme, mentre si chiude
+  | "teca" // «Doppio fondo»: la teca di notte, e ogni tanto un poco di luce verde
   | "registro"; // la pagina del registro di bordo
 
 /** A quale inquadratura appartiene ogni frase. */
@@ -51,6 +55,7 @@ const DI: Record<string, Ripresa> = {
   N1: "reattore", N2: "accordo", N3: "luci", N4: "luci",
   M1: "mani", M2: "mani", M3: "scanner", M4: "radar", M5: "visore", M6: "palmo", M7: "palmo", M8: "radio", M9: "finestra", M10: "finestra", M11: "registro",
   S1: "vuota", S2: "arnese", S3: "radio", S4: "radio", S5: "radio", S6: "margine", S7: "notte", S8: "assente", S9: "registro",
+  D1: "pugno", D2: "pugno", D3: "pugno", D4: "vendute", D5: "affare", D6: "cassetto", D7: "teca", D8: "teca", D9: "registro",
 };
 
 /** I tempi di un'inquadratura, in secondi: in quanto sale dal nero; quanto passa dallo stacco alla prima parola;
@@ -94,6 +99,12 @@ const PASSI: Record<Ripresa, Passo> = {
   margine: { entra: 0, prima: 1.6, dopo: 3.0, esce: 1.8, nero: 0.7 },
   notte: { entra: 2.6, prima: 3.6, dopo: 3.6, esce: 0, nero: 0 },
   assente: { entra: 0, prima: 2.0, dopo: 3.4, esce: 2.4, nero: 0.6 },
+  // un affare: stacchi netti, e nessuna attesa
+  vendute: { entra: 0, prima: 1.2, dopo: 2.0, esce: 0, nero: 0 },
+  affare: { entra: 0, prima: 0.9, dopo: 1.8, esce: 0, nero: 0 },
+  // il nero, dopo, lo fa il cassetto
+  cassetto: { entra: 0, prima: 1.5, dopo: 1.2, esce: 0, nero: 0 },
+  teca: { entra: 2.8, prima: 2.8, dopo: 4.0, esce: 2.4, nero: 0.6 },
 };
 
 /** Come si apre la scena: nel nero (lo storyboard, §4), o con la stiva della Santa Maria fuori fuoco, vista con gli
@@ -146,7 +157,7 @@ const STIVA = { da: 0.3, a: 2.6, buio: 0.9 };
 
 /** La pausa fra due frasi della stessa inquadratura, e quelle più lunghe (dopo la frase con questa sigla). */
 const PAUSA = 0.9;
-const PAUSE: Record<string, number> = { R1: 1.2, R2: 1.4, R3: 1.1, V2: 1.1, V4: 1.2, N3: 1.5, M1: 1.3, M6: 1.3, M9: 1.3 };
+const PAUSE: Record<string, number> = { R1: 1.2, R2: 1.4, R3: 1.1, V2: 1.1, V4: 1.2, N3: 1.5, M1: 1.3, M6: 1.3, M9: 1.3, D2: 1.4, D7: 1.6 };
 /** Dopo le frasi delle varianti il seme ha già battuto a lungo: il pugno resta meno. */
 const DOPO_LE_VARIANTI = 1.4;
 
@@ -162,7 +173,16 @@ export const MANI = { dura: 3.2, fermi: 1.4 };
 /** «La stiva piena» (43, §25): la lancetta del margine, in parti della scala (0 l'inizio del rosso, 1 il fondo del verde):
  *  parte dal rosso, dove sta da martedì, e quando lui dice «verde» ci è appena entrata (`verde`: dove il verde comincia);
  *  si ferma poco oltre. `sale`: in quanti secondi. */
-export const LANCETTA = { da: 0.13, a: 0.67, verde: 0.56, sale: 5.4 };
+export const LANCETTA = { da: 0.13, a: 0.67, verde: 0.56, sale: 5.4, inFretta: 3.0 };
+/** «Doppio fondo» (43, §26). Il pugno si apre `apre` secondi dopo la prima frase, e la seconda aspetta la mano (`attesa`); il
+ *  risuonatore si spegne in `spegne`. */
+export const FONDO = { apre: 0.4, attesa: 3.0, spegne: 1.3 };
+/** Il cassetto: su «prima» si passa dentro, `fermo` secondi dopo comincia a scorrere, in `dura` è chiuso (i fotogrammi di
+ *  `cassetto.py`, a 24 al secondo), e resta il buio per almeno `buio`. */
+export const CASSETTO = { fotogrammi: 78, dura: 3.25, fermo: 0.9, buio: 1.3 };
+/** La luce nella teca: due battiti su «batte», poi niente per `ogni` secondi, poi uno. Ogni battito sale in `sale` e se ne va in
+ *  `cala`; un poco di luce (`colmo`), non tutta. */
+export const TECA = { periodo: 2.6, ogni: 6.4, sale: 0.75, cala: 1.8, colmo: 0.82, dopo: 1.6 };
 /** La radio che chiama: la sua luce sale e scende una volta ogni tanti secondi; con la linea aperta resta accesa a `aperta`. */
 export const RADIO = { periodo: 2.6, aperta: 0.8, apre: 0.6 };
 
@@ -289,9 +309,15 @@ export interface Momenti {
    *  piene, cominciano ad andarsene, non ci sono più (quando la carta del registro diventa spazio) */
   quiete: [number, number, number, number] | null;
   /** «La stiva piena»: il brusio comincia e la luce con lui (`lume`); le tre luci delle vene, una, alcune, tutte (`vene`);
-   *  la lancetta del margine parte e si ferma (`lancetta`); e quando la musica, uscita prima della notte, torna per il
+   *  e quando la musica, uscita prima della notte, torna per il
    *  suo accordo finale (`chiude`) */
-  voci: { lume: number; vene: [number, number, number]; lancetta: [number, number] | null; chiude: number } | null;
+  voci: { lume: number; vene: [number, number, number]; chiude: number } | null;
+  /** la lancetta del margine parte e si ferma («La stiva piena», «Doppio fondo») */
+  lancetta: [number, number] | null;
+  /** «Doppio fondo»: le vene del risuonatore si spengono, da quando a quando (`spegne`); il cassetto visto da dentro, che
+   *  comincia a scorrere, chiuso (`cassetto`); i battiti della luce nella teca, ognuno da quando comincia (`battiti`); la nave
+   *  tace (`tace`) */
+  fondo: { spegne: [number, number]; cassetto: [number, number, number]; battiti: number[]; tace: [number, number] } | null;
   /** la pagina del registro: le righe che la penna scrive */
   righe: RigaScritta[];
   /** la chiusa sulle stelle: la camera si volta, da quando a quando */
@@ -367,7 +393,7 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     t += P.prima;
     const prima = t;
     // quanto resta l'inquadratura dopo l'ultima frase (dopo le varianti il pugno resta meno)
-    const dopoVarianti = rip === "pugno" && battute[j - 1].id !== "V4" && battute[j - 1].id !== "V3";
+    const dopoVarianti = rip === "pugno" && !["V3", "V4", "D3"].includes(battute[j - 1].id ?? "");
     const dopo = dopoVarianti ? DOPO_LE_VARIANTI : P.dopo;
     for (let k = i; k < j; k++) {
       const b = battute[k];
@@ -385,11 +411,13 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
       const d: Detta = { id: b.id, testo: b.testo, ripresa: rip, inizio: r2(t), fine: r2(t + voce), sentita, parole: quando, entra: 0, pieno: 0, esce: 0, via: 0 };
       dette.push(d);
       if (b.id === "V2") apre = d.parole[d.parole.length - 1];
+      if (b.id === "D1") apre = r2(d.fine + FONDO.apre);
       t += dura;
       if (!ultima) {
         t += pausa;
         // dopo «Lo apro.» la frase che segue aspetta la mano
         if (b.id === "V2" && apre !== null) t = Math.max(t, apre + ATTESA_DELLA_MANO);
+        if (b.id === "D1" && apre !== null) t = Math.max(t, apre + FONDO.attesa);
       }
     }
     const ultimaVoce = t;
@@ -399,6 +427,9 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     // e nemmeno le due mani
     const vuote = rip === "mani" ? dette.find((d) => d.id === "M2") : undefined;
     if (vuote) t = Math.max(t, vuote.inizio + MANI.dura + MANI.fermi);
+    // «Doppio fondo»: il cassetto ha il tempo di chiudersi, e la luce nella teca di tornare
+    if (rip === "cassetto") t = Math.max(t, cassettoDi(dette[dette.length - 1])[2] + CASSETTO.buio);
+    if (rip === "teca") t = Math.max(t, battitiDi(dette[dette.length - 1])[2] + TECA.sale + TECA.cala + TECA.dopo);
     // la chiusa sulle stelle: la partenza dura finché la camera non ha quasi finito di voltarsi; il computer di
     // bordo comincia poco prima che sia ferma
     if (rip === "partenza" && chiusa === "stelle") {
@@ -439,7 +470,7 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
   // la riga che William firma: ogni finale ha la sua
   const firma = dette.find((d) => d.id !== null && DI[d.id] === "registro") ?? null;
   const pugno = tratto("pugno"), oblo = tratto("oblo"), radio = tratto("radio"), partenza = tratto("partenza"), mani = tratto("mani");
-  const varianti = dette.filter((d) => d.ripresa === "pugno" && d.id !== "V1" && d.id !== "V2" && d.id !== "V3" && d.id !== "V4");
+  const varianti = dette.filter((d) => d.ripresa === "pugno" && !["V1", "V2", "V3", "V4", "D1", "D2", "D3"].includes(d.id ?? ""));
   const braci = quando("V15", "ricomincia");
   const dormo = quando("R4", "dormo");
   const righe: RigaScritta[] = [];
@@ -479,10 +510,14 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
       ? {
           lume: quando("S1", "brusio") ?? vuota.voce[0],
           vene: [r2(arnese.inizio + 0.3), quando("S2", "voci")!, quando("S2", "tutte")!],
-          lancetta: margine && verde !== null ? lancettaPer(verde + 0.2, margine.inizio + 0.3) : null,
           chiude: tace[0],
         }
       : null;
+  // «Doppio fondo»
+  const D3 = frase("D3"), D4 = frase("D4"), D6 = frase("D6"), D8 = frase("D8"), affare = tratto("affare"), teca = tratto("teca");
+  const verdeInFretta = quando("D5", "verde"), vendo = quando("D4", "vendo");
+  const fondo: Momenti["fondo"] =
+    D3 && D4 && D6 && D8 && teca && vendo !== null ? { spegne: [r2(vendo + 0.1), r2(vendo + 0.1 + FONDO.spegne)], cassetto: cassettoDi(D6), battiti: battitiDi(D8), tace } : null;
   const spinta = quando("V14", "do"), comandi = tratto("comandi");
   const spengono: number[] = [];
   if (luci && N3) for (let i = 0; i < SPEGNE.quante; i++) spengono.push(r2(N3.inizio + 0.2 + ((N3.fine - N3.inizio) * i) / (SPEGNE.quante - 1) - (i === SPEGNE.quante - 1 ? 0.4 : 0)));
@@ -494,12 +529,13 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     re: R3 ? [R3.inizio, R4 ? R4.fine : R3.fine + 2] : null,
     radar: oblo ? [oblo.inizio, oblo.fine] : null,
     // in «La stiva piena» con «La nave non c'è più»: il coro è pieno su «tutte insieme»
-    musica: pugno ? pugno.inizio : voci ? r2(S2!.inizio - 0.6) : null,
+    // in «Doppio fondo» con «Le voci le vendo.»: prima, nel silenzio della plancia, si sente il brusio
+    musica: fondo ? r2(D4!.inizio - 0.6) : pugno ? pugno.inizio : voci ? r2(S2!.inizio - 0.6) : null,
     apre: apre === null ? null : [apre, r2(apre + APERTURA)],
     accende: quando("V4", "accende"),
     spegne: quando("V4", "spegne"),
     torna: quando("V4", "torna"),
-    avvicina: varianti.length ? [varianti[0].inizio, pugno!.fine] : null,
+    avvicina: varianti.length ? [varianti[0].inizio, pugno!.fine] : fondo && apre !== null ? [r2(apre + APERTURA + 0.4), pugno!.fine] : null,
     radio: radio ? [radio.inizio, radio.fine] : null,
     chiama: !!radio && !mani && !S4,
     linea: S3 ? quando("S3", "ha") : S4 ? r2(S4.inizio - 0.4) : null,
@@ -515,11 +551,24 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     reattore,
     spengono,
     // l'ultima nota della musica si spegne con le luci: su «Basta così.» c'è solo il reattore
-    // quella di «La stiva piena» se ne va con il quadrante: la notte è del brusio
-    congeda: N3 ? [r2(N3.inizio + (N3.fine - N3.inizio) * 0.45), r2((N4 ?? N3).fine + 0.6)] : voci && margine ? [r2(margine.voce[1] + 0.4), margine.fine] : null,
+    // quella di «La stiva piena» se ne va con il quadrante: la notte è del brusio; quella di «Doppio fondo» con la teca
+    congeda: N3
+      ? [r2(N3.inizio + (N3.fine - N3.inizio) * 0.45), r2((N4 ?? N3).fine + 0.6)]
+      : voci && margine
+        ? [r2(margine.voce[1] + 0.4), margine.fine]
+        : fondo
+          ? [r2(teca!.fine - teca!.nero - teca!.esce), teca!.fine]
+          : null,
     mani: M2 ? [M2.inizio, r2(M2.inizio + MANI.dura)] : null,
     quiete: mani ? [mani.inizio, r2(mani.inizio + 4), ...tace] : null,
     voci,
+    lancetta:
+      margine && verde !== null
+        ? lancettaPer(verde + 0.2, margine.inizio + 0.3, LANCETTA.sale)
+        : affare && verdeInFretta !== null
+          ? lancettaPer(verdeInFretta + 0.2, affare.inizio + 0.3, LANCETTA.inFretta)
+          : null,
+    fondo,
     righe,
     volta,
     trasforma: daCarta,
@@ -556,7 +605,7 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
   const daVicino = tratto("radar"), finestra = tratto("finestra");
   if (muso) dice(muso.inizio, (sola ?? muso).fine - 0.4, "fuori, nessun suono");
   else if (sola) dice(sola.inizio, sola.fine - 0.4, "fuori, nessun suono");
-  if (pugno) dice(pugno.inizio + 0.3, pugno.inizio + 4.3, "entra la musica");
+  if (pugno && !fondo) dice(pugno.inizio + 0.3, pugno.inizio + 4.3, "entra la musica");
   if (comandi) dice(comandi.inizio + 0.2, comandi.fine, "i relè dei comandi");
   if (partenza && momenti.sola !== null) dice(momenti.sola + 0.6, momenti.sola + 4.6, "la musica sale");
   if (reattore) {
@@ -578,14 +627,43 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     if (assente) dice(assente.inizio, assente.fine - 0.6, "fuori, nessun suono");
     if (registro) dice(registro.inizio + 0.4, registro.inizio + 4.4, "la ventilazione, e il brusio, da lontano");
     dice(voci.chiude + 1.4, voci.chiude + 5.4, "la musica: un ultimo accordo");
+  } else if (fondo) {
+    if (pugno) dice(pugno.inizio + 0.3, pugno.inizio + 4.3, "la ventilazione della plancia");
+    dice(D3!.inizio, momenti.musica, "un brusio, da giù: tante voci, nessuna intera");
+    dice(momenti.musica! + 0.1, fondo.spegne[0], "entra la musica");
+    dice(fondo.spegne[0], fondo.spegne[1] + 2.4, "il brusio si spegne, resta la musica: fredda, con un battito lento");
+    dice(fondo.cassetto[1], fondo.cassetto[2] + 1.2, "il cassetto scorre, e si chiude");
+    if (registro) dice(registro.inizio + 0.4, registro.inizio + 4.4, "la ventilazione della plancia");
+    if (daCarta) dice(daCarta[1], daCarta[1] + 3, "silenzio");
   } else if (registro) dice(registro.inizio + 0.4, registro.inizio + 4.4, "la musica, piano");
 
   return { apertura, chiusa, durata, tratti, dette, momenti, sottotitoli: s };
 }
 
+/** «Doppio fondo»: quando si passa dentro il cassetto (su «prima»), quando comincia a scorrere, quando è chiuso. */
+function cassettoDi(d: Detta): [number, number, number] {
+  const i = parole(d.testo).findIndex((p) => liscia(p) === "prima");
+  const dentro = r2((i < 0 ? d.inizio : d.parole[i]) - 0.15);
+  return [dentro, r2(dentro + CASSETTO.fermo), r2(dentro + CASSETTO.fermo + CASSETTO.dura)];
+}
+
+/** «Doppio fondo»: quando comincia ogni battito della luce nella teca: due dalla parola «batte», e uno dopo un pezzo. */
+function battitiDi(d: Detta): number[] {
+  const i = parole(d.testo).findIndex((p) => liscia(p) === "batte");
+  const da = i < 0 ? d.inizio : d.parole[i];
+  return [r2(da), r2(da + TECA.periodo), r2(da + TECA.periodo + TECA.sale + TECA.cala + TECA.ogni)];
+}
+
+/** Quanta luce verde c'è nella teca all'istante t (0–1). */
+export function tecaA(m: Momenti, t: number): number {
+  let l = 0;
+  for (const b of m.fondo?.battiti ?? []) l = Math.max(l, t < b + TECA.sale ? morbido(fra(t, b, b + TECA.sale)) : 1 - morbido(fra(t, b + TECA.sale, b + TECA.sale + TECA.cala)));
+  return TECA.colmo * l;
+}
+
 /** Quando parte e quando si ferma la lancetta del margine, perché entri nel verde all'istante `verde` (e non si muova prima
- *  di `mai`, che il quadrante si veda). */
-function lancettaPer(verde: number, mai: number): [number, number] {
+ *  di `mai`, che il quadrante si veda), salendo in `sale` secondi. */
+function lancettaPer(verde: number, mai: number, sale: number): [number, number] {
   const L = LANCETTA, quota = (L.verde - L.da) / (L.a - L.da);
   let a = 0, b = 1;
   for (let i = 0; i < 20; i++) {
@@ -593,13 +671,13 @@ function lancettaPer(verde: number, mai: number): [number, number] {
     if (morbido(u) < quota) a = u;
     else b = u;
   }
-  const da = Math.max(mai, verde - a * L.sale);
-  return [r2(da), r2(da + L.sale)];
+  const da = Math.max(mai, verde - a * sale);
+  return [r2(da), r2(da + sale)];
 }
 
 /** Dov'è la lancetta del margine all'istante t (0–1 della scala). */
 export function lancettaA(m: Momenti, t: number): number {
-  const l = m.voci?.lancetta;
+  const l = m.lancetta;
   return LANCETTA.da + (LANCETTA.a - LANCETTA.da) * (l ? morbido(fra(t, l[0], l[1])) : 0);
 }
 
@@ -729,9 +807,9 @@ export function battito(m: Momenti, t: number): number {
 
 /** Le inquadrature da fuori: nel vuoto non c'è suono (43, §2), si sentono solo la musica e la voce. */
 const FUORI: readonly Ripresa[] = ["muso", "sola", "partenza", "assente"];
-/** «La stiva piena»: quanto è forte il brusio in ogni posto, in dB, e quanto è sordo (0 accanto a lui, 1 da dietro le casse
+/** «La stiva piena» e «Doppio fondo»: quanto è forte il brusio in ogni posto, in dB, e quanto è sordo (0 accanto a lui, 1 da dietro le casse
  *  e due paratie). */
-const BRUSIO = { nasce: [-16, 0.15], pieno: [-9.5, 0], notte: [-10.5, 0.75], registro: [-20, 1] } as const;
+const BRUSIO = { nasce: [-16, 0.15], pieno: [-9.5, 0], notte: [-10.5, 0.75], registro: [-20, 1], plancia: [-12, 0.85] } as const;
 
 /** Quello che serve al motore audio (mondo/finale.rs) per suonare la scena con il suo orologio: le voci con i
  *  loro tempi, la musica, i pochi suoni della nave. */
@@ -754,9 +832,18 @@ export function datiPerIlSuono(r: Regia) {
   // «La stiva piena»: il brusio, e l'aria della nave sotto di lui; con la musica non c'è né l'uno né l'altra, e fuori nemmeno
   const brusio: { t: number; livello: number; sordo: number; in: number }[] = [];
   const vuota = tratto("vuota"), arnese = tratto("arnese"), notte = tratto("notte");
+  const va = (t: number, [livello, sordo]: readonly [number, number], in_: number) => brusio.push({ t: r2(t), livello, sordo, in: in_ });
+  const via = (t: number, in_: number) => brusio.push({ t: r2(t), livello: -120, sordo: 1, in: in_ });
+  // «Doppio fondo»: in plancia il brusio arriva da sotto il pavimento; accanto al risuonatore è pieno, e su «vendo» finisce
+  const D3 = r.dette.find((d) => d.id === "D3"), vendute = tratto("vendute");
+  if (m.fondo && pugno && D3 && vendute) {
+    aria.push({ da: r2(pugno.inizio + 0.2), a: r2(m.musica! + 1), entra: 2.5, esce: 4 });
+    va(D3.inizio - 0.5, BRUSIO.plancia, 3.5);
+    va(vendute.inizio, BRUSIO.pieno, 0.4);
+    via(m.fondo.spegne[0], FONDO.spegne);
+    if (registro) aria.push({ da: r2(registro.inizio + 0.2), a: m.fondo.tace[0], entra: 2.5, esce: 3 });
+  }
   if (m.voci && vuota && arnese) {
-    const va = (t: number, [livello, sordo]: readonly [number, number], in_: number) => brusio.push({ t: r2(t), livello, sordo, in: in_ });
-    const via = (t: number, in_: number) => brusio.push({ t: r2(t), livello: -120, sordo: 1, in: in_ });
     va(m.voci.lume - 0.6, BRUSIO.nasce, 5);
     va(m.voci.vene[1], BRUSIO.pieno, 2.5);
     via(arnese.fine - 0.4, 3);
@@ -785,7 +872,7 @@ export function datiPerIlSuono(r: Regia) {
     musica: m.musica,
     // «La prima nota»: la sua musica, con il re tenuto che cade quando le due luci vanno a tempo, e se ne va prima
     // della fine; la nota del reattore, dalla linea che si alza alla carta che diventa spazio
-    brano: m.reattore ? "C2" : m.voci ? "C3" : "C1",
+    brano: m.reattore ? "C2" : m.voci ? "C3" : m.fondo ? "C4" : "C1",
     accordo: m.reattore ? m.reattore.accorda[1] : null,
     congeda: m.congeda,
     canto: m.reattore ? [...m.reattore.alza, ...m.reattore.tace] : null,
@@ -795,6 +882,8 @@ export function datiPerIlSuono(r: Regia) {
     // con cui finisce quando la carta del registro diventa spazio
     brusio,
     chiude: m.voci ? m.voci.chiude : null,
+    // «Doppio fondo»: il cassetto comincia a scorrere, è chiuso
+    cassetto: m.fondo ? [m.fondo.cassetto[1], m.fondo.cassetto[2]] : null,
     // la musica sale quando la voce tace sulla partenza, e torna sotto prima della riga del registro
     sale: m.sola !== null && registro ? [r2(m.sola + 0.6), r2(registro.inizio - 0.4)] : null,
     rele: [m.sblocco, m.rimetto].filter((x): x is number => x !== null),

@@ -654,4 +654,5 @@ def main():
         rendi(sc, "piena-voci")
 
 
-main()
+if __name__ == "__main__":
+    main()

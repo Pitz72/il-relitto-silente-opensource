@@ -1,6 +1,6 @@
 // ============================================================================
-//  Le battute dei finali (43-le-scene-dei-finali.md, §4, §5, §19, §24 e §25): il risveglio comune, «Vivi», «La prima nota»,
-//  «Mani vuote» e «La stiva piena», divisi nelle frasi a cui si aggancia ogni immagine. Le parole sono quelle di
+//  Le battute dei finali (43-le-scene-dei-finali.md, §4, §5, §19 e §24–§26): il risveglio comune, «Vivi», «La prima nota»,
+//  «Mani vuote», «La stiva piena» e «Doppio fondo», divisi nelle frasi a cui si aggancia ogni immagine. Le parole sono quelle di
 //  `relitto-silente/finali.fav`, lettera per lettera: una prova le confronta con il file del gioco.
 //
 //  La scena non ha un testo suo: legge quello che il motore ha stampato per quella partita (le varianti
@@ -10,13 +10,13 @@
 // ============================================================================
 
 /** I finali che hanno la loro scena, con il nome che dà loro il gioco. */
-export const CON_LA_SCENA = ["vivi", "prima-nota", "mani-vuote", "stiva-piena"] as const;
+export const CON_LA_SCENA = ["vivi", "prima-nota", "mani-vuote", "stiva-piena", "doppio-fondo"] as const;
 export type FinaleInScena = (typeof CON_LA_SCENA)[number];
 export const haLaScena = (finale: string): finale is FinaleInScena => (CON_LA_SCENA as readonly string[]).includes(finale);
 
 export interface Frase {
-  /** la sigla: R il risveglio, V «Vivi», N «La prima nota», M «Mani vuote», S «La stiva piena»; è anche il nome del file
-   *  della voce (`FP-R1.mp3`; la riga del registro no, `DEL_COMPUTER`) */
+  /** la sigla: R il risveglio, V «Vivi», N «La prima nota», M «Mani vuote», S «La stiva piena», D «Doppio fondo»; è anche
+   *  il nome del file della voce (`FP-R1.mp3`; la riga del registro no, `DEL_COMPUTER`) */
   id: string;
   testo: string;
   /** c'è solo in certe partite: che cosa deve essere successo */
@@ -30,8 +30,8 @@ export interface Frase {
 /** i due finali con il seme nel pugno: «La prima nota» comincia come «Vivi» */
 const COL_SEME = ["vivi", "prima-nota"] as const;
 
-/** Il risveglio comune (finali.fav, il demone prima dei «vinci»), «Vivi», «La prima nota», «Mani vuote» e «La stiva
- *  piena», nell'ordine in cui si dicono. */
+/** Il risveglio comune (finali.fav, il demone prima dei «vinci»), «Vivi», «La prima nota», «Mani vuote», «La stiva
+ *  piena» e «Doppio fondo», nell'ordine in cui si dicono. */
 export const FRASI: readonly Frase[] = [
   { id: "R1", testo: "Il portello interno si chiude alle mie spalle." },
   { id: "R2", testo: "Mi strappo il casco prima che la pressione sia pareggiata, e l'aria fredda della stiva mi entra nei polmoni tutta insieme. È aria di casa." },
@@ -82,6 +82,16 @@ export const FRASI: readonly Frase[] = [
   { id: "S7", testo: "La notte, in stiva, il risuonatore continua a dire nomi.", solo: ["stiva-piena"] },
   { id: "S8", testo: "Il seme è rimasto su una nave che non c'è più.", solo: ["stiva-piena"] },
   { id: "S9", testo: "Registro di bordo, TSC-1972. Operatore W. T. Eriksonn. Carico: un manufatto, origine non dichiarata. Destinazione: Magazzino Quattro.", solo: ["stiva-piena"] },
+  { id: "D1", testo: "Mi accorgo di avere il pugno chiuso.", solo: ["doppio-fondo"] },
+  { id: "D2", testo: "Dentro c'è il seme, scuro.", solo: ["doppio-fondo"] },
+  { id: "D3", testo: "Da giù, dalla stiva, sale il brusio del risuonatore.", solo: ["doppio-fondo"] },
+  { id: "D4", testo: "Le voci le vendo.", solo: ["doppio-fondo"] },
+  { id: "D5", testo: "Yusuf trova il compratore in due giorni, su Ganimede, e il margine torna verde.", solo: ["doppio-fondo"] },
+  // una frase sola in due prese: il cassetto, e poi la teca
+  { id: "D6", testo: "Il seme lo tengo: prima in un cassetto della plancia,", solo: ["doppio-fondo"] },
+  { id: "D7", testo: "poi in una teca, e a nessuno dico che esiste.", solo: ["doppio-fondo"] },
+  { id: "D8", testo: "Ogni tanto, quando sono solo, nella teca batte un poco di luce verde.", solo: ["doppio-fondo"] },
+  { id: "D9", testo: "Registro di bordo, TSC-1972. Operatore W. T. Eriksonn. Carico: un manufatto. Nient'altro da dichiarare.", solo: ["doppio-fondo"] },
 ];
 
 /** Le frasi dette dal computer di bordo invece che da William. Nessuna per «Vivi»: per decisione dell'autore
