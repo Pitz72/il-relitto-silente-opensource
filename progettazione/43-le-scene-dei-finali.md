@@ -870,5 +870,12 @@ Li ha visti nel gioco, con la voce provvisoria: «i due finali sono molto molto 
 2. La musica dal pugno in poi è diversa nei due finali: «Vivi» ha `C1`, «La prima nota» ha `C2`, con la nota del reattore. Voleva
    solo la spiegazione: non si cambia.
 3. «Ho rifatto la strada di un altro» non è sparita: c’è solo in «Vivi», e solo con almeno quattro tracce di L.V. su cinque (il
-   salvataggio della prova ne aveva una). In «La prima nota» il testo non l’ha mai avuta. **Da chiedergli** se la vuole anche lì:
-   chi ci arriva di solito le tracce le ha trovate tutte.
+   salvataggio della prova ne aveva una). In «La prima nota» il testo non l’aveva mai avuta. **Fatto** («Sì, mettila»): ora c’è
+   anche lì, nello stesso punto (il seme acceso sul palmo, prima di «Non c’è nessuno a cui dirlo») e con la stessa condizione.
+   È la battuta `V5` di «Vivi», che in `frasi.ts` non è più di un finale solo; la scena si allunga di dieci secondi, e la musica
+   si conta all’indietro come prima. Provata nell’eseguibile vero, dal portello alla riga del registro.
+
+**La voce provvisoria nelle stanze.** Nella prima copia di prova dell’8 dicembre parlava soltanto nei finali: il gioco chiede la
+voce ai soli pezzi scritti in `racconto.json`, che ha le prese vere. Ora la copia si costruisce con la tabella intera
+(`RELITTO_RACCONTO`, si veda `strumenti/audio/voce_provvisoria_gioco.py`); le versioni da pubblicare no. Verificata nell’eseguibile:
+sullo scafo, con «guarda», William parla.

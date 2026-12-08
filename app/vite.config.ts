@@ -55,6 +55,20 @@ const NOVITA = {
 // La console di regia (src/console, Ctrl+Maiusc+M) è uno strumento di chi fa il gioco, non di chi
 // gioca: c'è nello sviluppo e nelle consegne di ascolto (RELITTO_REGIA=1), e non entra nelle
 // versioni da pubblicare. I livelli definitivi stanno in src/gioco/livelli.json.
+
+// La voce provvisoria (strumenti/audio/voce_provvisoria_gioco.py): nelle copie di prova dell'autore la tabella del
+// racconto è quella intera, con le battute che Leonardo non ha ancora registrato. Senza RELITTO_RACCONTO (le versioni
+// da pubblicare, lo sviluppo) resta src/motore/racconto.json, che ha soltanto le prese vere.
+const raccontoDiProva = process.env.RELITTO_RACCONTO;
+const raccontoProvvisorio = {
+  name: "racconto-provvisorio",
+  enforce: "pre" as const,
+  load(id: string) {
+    if (!raccontoDiProva || !id.replaceAll("\\", "/").endsWith("/src/motore/racconto.json?raw")) return null;
+    return `export default ${JSON.stringify(fs.readFileSync(raccontoDiProva, "utf8"))}`;
+  },
+};
+
 export default defineConfig(({ command }) => ({
   root: radice,
   base: "./",
@@ -63,7 +77,7 @@ export default defineConfig(({ command }) => ({
     __NOVITA__: JSON.stringify({ ...NOVITA, prossima: command === "serve" ? NOVITA.prossima : [] }),
     __REGIA__: JSON.stringify(command === "serve" || process.env.RELITTO_REGIA === "1"),
   },
-  plugins: [react()],
+  plugins: [react(), raccontoProvvisorio],
   clearScreen: false,
   envPrefix: ["VITE_", "TAURI_ENV_"],
   server: {

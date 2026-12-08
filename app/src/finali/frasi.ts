@@ -40,7 +40,7 @@ export const FRASI: readonly Frase[] = [
   { id: "V2", testo: "Lo apro." },
   { id: "V3", testo: "Dentro c'è il seme, scuro, piccolo, di nessun valore per nessun compratore al mondo." },
   { id: "V4", testo: "E allora, come se aspettasse proprio questo, dentro il seme si accende un battito di luce verde. Si spegne. Torna." },
-  { id: "V5", testo: "Ho rifatto la strada di un altro, dalla giuntura alla serra, e anche il mezzo metro che a lui è mancato.", se: "le tracce sono almeno quattro", solo: "vivi" },
+  { id: "V5", testo: "Ho rifatto la strada di un altro, dalla giuntura alla serra, e anche il mezzo metro che a lui è mancato.", se: "le tracce sono almeno quattro" },
   { id: "V6", testo: "Su una placca, laggiù, accanto a due lettere ce ne sono altre due.", se: "il segno è la firma", solo: "vivi" },
   { id: "V7", testo: "Su una placca, laggiù, una frase adesso arriva in fondo.", se: "il segno è la parola", solo: "vivi" },
   { id: "V8", testo: "Da qualche parte una domanda ha smesso di ricominciare.", se: "la risposta è vera", solo: "vivi" },

@@ -9,6 +9,14 @@ occupano altro spazio; se l'altro disco non li permette, copie), la voce provvis
 in `WI/` una sintesi per ogni sigla di `prese_william.rs` che non ha la sua presa. In `audio/musica-ia/WI/` non scrive
 niente: lì stanno solo le prese vere, e le sintesi non si distribuiscono. Rifatta, la cartella tiene le sintesi dello
 stesso testo e sostituisce quelle di cui è arrivata la presa.
+
+Il gioco chiede la voce soltanto ai pezzi scritti in `app/src/motore/racconto.json`, e lì ci sono le prese vere. Per
+sentire le altre serve un eseguibile fatto con la tabella intera, che lo strumento scrive nella cartella:
+
+    RELITTO_RACCONTO=<cartella>/racconto.json npm --prefix app run tauri build -- --no-bundle
+
+(solo per le copie di prova: l'eseguibile da pubblicare si fa senza RELITTO_RACCONTO). Una battuta con un'altra voce in
+mezzo suona intera, in una volta sola.
 """
 import hashlib
 import json
@@ -20,6 +28,8 @@ import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+from voce_william import DI_WILLIAM, parole
 
 RADICE = Path(__file__).resolve().parents[2]
 MUSICA = RADICE / "audio" / "musica-ia"
@@ -62,12 +72,17 @@ def main():
     uscita = Path(sys.argv[1]).resolve()
     if uscita == MUSICA or MUSICA in uscita.parents:
         sys.exit("La cartella non può stare in audio/musica-ia/")
-    testi = {}
+    tabella = json.loads((RADICE / "app/src/motore/racconto.json").read_text(encoding="utf-8"))
+    con_presa = {z["id"]: z for z in tabella["pezzi"]}
+    testi, pezzi = {}, []
     for c in json.loads((RADICE / "doppiaggio/william/copione.json").read_text(encoding="utf-8"))["capitoli"]:
         for b in c["blocchi"]:
             for p in b["prese"]:
                 for z in p["pezzi"]:
                     testi[z.get("id", p["id"])] = z["william"]
+                    dette = [parole(s[1]) for s in z["segmenti"] if s[0] in DI_WILLIAM and parole(s[1])]
+                    if "id" in z and dette:
+                        pezzi.append(con_presa.get(z["id"]) or {"id": z["id"], "file": z.get("uguale", z["id"]), "tipo": p["tipo"], "parti": dette})
     sigle = re.findall(r'\("([^"]+)", "([^"]+)"\)', (RADICE / "app/src-tauri/src/mondo/prese_william.rs").read_text(encoding="utf-8"))
 
     veri = 0
@@ -99,6 +114,8 @@ def main():
         with ThreadPoolExecutor(8) as ex:
             list(ex.map(comprimi, da_fare))
     fatte_file.write_text(json.dumps({s: impronta(s) for s, _ in mancano}, indent=1), encoding="utf-8", newline="\n")
+    tabella = {"nota": "La voce provvisoria: solo per le copie di prova.", "impronta_fav": tabella["impronta_fav"], "pezzi": pezzi, "muti": []}
+    (uscita / "racconto.json").write_text(json.dumps(tabella, ensure_ascii=False, indent=0) + "\n", encoding="utf-8", newline="\n")
     print(f"{veri} file veri; {len(mancano)} battute con la voce provvisoria ({len(da_fare)} rifatte adesso)")
 
 

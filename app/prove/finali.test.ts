@@ -43,7 +43,8 @@ test("le battute si riconoscono nel testo dell'ultimo turno, con le varianti e s
   assert.deepEqual(tutte.map((b) => b.id), frasiDi("vivi").map((f) => f.id));
   const nessuna = battuteDelTesto(ultimoTurno(() => false))!;
   assert.deepEqual(nessuna.map((b) => b.id), frasiDi("vivi").filter((f) => !f.se).map((f) => f.id));
-  // «La prima nota»: la sola variante è il re del sonaglio, e non si scambia con la partenza di «Vivi»
+  // «La prima nota»: le varianti sono il re del sonaglio e la strada di L.V., e non si scambia con la partenza di «Vivi»
+  assert.deepEqual(frasiDi("prima-nota").filter((f) => f.se).map((f) => f.id), ["R3", "V5"]);
   assert.deepEqual(battuteDelTesto(ultimoTurno(() => true, PRIMA_NOTA))!.map((b) => b.id), frasiDi("prima-nota").map((f) => f.id));
   assert.deepEqual(battuteDelTesto(ultimoTurno(() => false, PRIMA_NOTA)), battuteDi([], "prima-nota"));
   // comincia dal portello e finisce alla riga del registro: quello che il motore stampa prima e dopo non è della scena

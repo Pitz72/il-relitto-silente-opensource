@@ -88,4 +88,8 @@ dicembre. Sono questi da mandare a Leonardo.
 Il 2 dicembre sono entrate 11 prese (`VI-053`…`VI-063`): 257 su 616. Il 7 dicembre altre 28 (`VI-064`…`VI-096`), e
 l’autore ha cambiato la grandezza del seme (`VI-043`, «di una mandorla»): la presa di prima è fuori dal gioco e da
 rifare. Anche `VI-064` è da rifare (manca «ci»), ma resta nel gioco. Ora sono 284 su 616; senza `VI-064` 283, il 45,9 %.
-Il PDF ha le 333 ancora da registrare; il rapporto è quello del 7 dicembre. Sono questi da mandare a Leonardo.
+Il PDF ha le 333 ancora da registrare; il rapporto è quello del 7 dicembre.
+
+L’8 dicembre l’autore ha messo «Ho rifatto la strada di un altro…» anche nel finale «La prima nota»: `FI-002` è diventata
+`FI-002a`, `FI-002b` e `FI-002c`, e `FI-003a` e `FI-003b` sono uguali alle prime due. Nessuna era registrata e i totali non
+cambiano (284 su 616, 333 da registrare). Da mandare a Leonardo: il PDF dell’8 dicembre e il rapporto del 7.

@@ -1,9 +1,9 @@
 {
- "impronta_fav": "b6d11891deae5cbd5f17d3d6ded296ba13fa0fce2787187e694aee5c07121f97",
+ "impronta_fav": "3dc90a3dbd4246c786cd4c85b0c52635825688405dd0339b2459a0d68deb20fe",
  "totali": {
   "prese": 616,
-  "uguali": 134,
-  "parole": 16074,
+  "uguali": 136,
+  "parole": 16025,
   "parlato": 23,
   "citazione": 252,
   "william": 593
@@ -13849,7 +13849,31 @@
          "segmenti": [
           [
            "william",
-           "Mi accorgo di avere il pugno chiuso, e non so da quanto. Lo apro. Dentro c'è il seme, scuro, piccolo, di nessun valore per nessun compratore al mondo. E allora, come se aspettasse proprio questo, dentro il seme si accende un battito di luce verde. Si spegne. Torna.\nNon c'è nessuno a cui dirlo, e il silenzio della plancia, per la prima volta, non mi basta.\nLo appoggio sul ripiano, proprio davanti alla poltrona, in un punto dove mi cadrà l'occhio ogni volta. Prima o poi gli troverò un posto più sicuro, una teca, qualcosa di stagno: alla prima sosta. Sblocco i comandi, rimetto in asse i giroscopi, do mezza spinta di prua. Il reattore ricomincia a cantare il suo re, sotto il pavimento.\nNel seme, la luce verde batte a tempo.\nDue cose che non si sono mai conosciute tengono la stessa nota, e nessuno le sente tranne me. Basta così.\n\n",
+           "Mi accorgo di avere il pugno chiuso, e non so da quanto. Lo apro. Dentro c'è il seme, scuro, piccolo, di nessun valore per nessun compratore al mondo. E allora, come se aspettasse proprio questo, dentro il seme si accende un battito di luce verde. Si spegne. Torna.\n",
+           ""
+          ]
+         ],
+         "william": "Mi accorgo di avere il pugno chiuso, e non so da quanto. Lo apro. Dentro c'è il seme, scuro, piccolo, di nessun valore per nessun compratore al mondo. E allora, come se aspettasse proprio questo, dentro il seme si accende un battito di luce verde. Si spegne. Torna.",
+         "id": "FI-002a"
+        },
+        {
+         "condizione": "se le tracce è almeno 4",
+         "segmenti": [
+          [
+           "william",
+           "Ho rifatto la strada di un altro, dalla giuntura alla serra, e anche il mezzo metro che a lui è mancato. ",
+           ""
+          ]
+         ],
+         "william": "Ho rifatto la strada di un altro, dalla giuntura alla serra, e anche il mezzo metro che a lui è mancato.",
+         "id": "FI-002b"
+        },
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Non c'è nessuno a cui dirlo, e il silenzio della plancia, per la prima volta, non mi basta.\nLo appoggio sul ripiano, proprio davanti alla poltrona, in un punto dove mi cadrà l'occhio ogni volta. Prima o poi gli troverò un posto più sicuro, una teca, qualcosa di stagno: alla prima sosta. Sblocco i comandi, rimetto in asse i giroscopi, do mezza spinta di prua. Il reattore ricomincia a cantare il suo re, sotto il pavimento.\nNel seme, la luce verde batte a tempo.\nDue cose che non si sono mai conosciute tengono la stessa nota, e nessuno le sente tranne me. Basta così.\n\n",
            ""
           ],
           [
@@ -13858,8 +13882,8 @@
            ""
           ]
          ],
-         "william": "Mi accorgo di avere il pugno chiuso, e non so da quanto. Lo apro. Dentro c'è il seme, scuro, piccolo, di nessun valore per nessun compratore al mondo. E allora, come se aspettasse proprio questo, dentro il seme si accende un battito di luce verde. Si spegne. Torna.\nNon c'è nessuno a cui dirlo, e il silenzio della plancia, per la prima volta, non mi basta.\nLo appoggio sul ripiano, proprio davanti alla poltrona, in un punto dove mi cadrà l'occhio ogni volta. Prima o poi gli troverò un posto più sicuro, una teca, qualcosa di stagno: alla prima sosta. Sblocco i comandi, rimetto in asse i giroscopi, do mezza spinta di prua. Il reattore ricomincia a cantare il suo re, sotto il pavimento.\nNel seme, la luce verde batte a tempo.\nDue cose che non si sono mai conosciute tengono la stessa nota, e nessuno le sente tranne me. Basta così.",
-         "id": "FI-002"
+         "william": "Non c'è nessuno a cui dirlo, e il silenzio della plancia, per la prima volta, non mi basta.\nLo appoggio sul ripiano, proprio davanti alla poltrona, in un punto dove mi cadrà l'occhio ogni volta. Prima o poi gli troverò un posto più sicuro, una teca, qualcosa di stagno: alla prima sosta. Sblocco i comandi, rimetto in asse i giroscopi, do mezza spinta di prua. Il reattore ricomincia a cantare il suo re, sotto il pavimento.\nNel seme, la luce verde batte a tempo.\nDue cose che non si sono mai conosciute tengono la stessa nota, e nessuno le sente tranne me. Basta così.",
+         "id": "FI-002c"
         }
        ]
       }
@@ -13890,6 +13914,7 @@
           ]
          ],
          "william": "Mi accorgo di avere il pugno chiuso, e non so da quanto. Lo apro. Dentro c'è il seme, scuro, piccolo, di nessun valore per nessun compratore al mondo. E allora, come se aspettasse proprio questo, dentro il seme si accende un battito di luce verde. Si spegne. Torna.",
+         "uguale": "FI-002a",
          "id": "FI-003a"
         },
         {
@@ -13902,6 +13927,7 @@
           ]
          ],
          "william": "Ho rifatto la strada di un altro, dalla giuntura alla serra, e anche il mezzo metro che a lui è mancato.",
+         "uguale": "FI-002b",
          "id": "FI-003b"
         },
         {
