@@ -122,9 +122,9 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 
 ## Dove siamo (8 dicembre 2026)
 
-- **Il terzo finale, «Mani vuote», è costruito e sta nella partita** (documento 43, §24; l’autore: «ok parti con mani
+- **Il terzo finale, «Mani vuote», è costruito, approvato e sta nella partita** (documento 43, §24; l’autore: «ok parti con mani
   vuote»). Nessuna musica: l’aria della plancia e la nota bassa del reattore. Il filmato è in `consegne/Finale Mani vuote
-  2026-12-08/` e **aspetta le sue note**. Restano tre finali: «La stiva piena» e «Doppio fondo» (quasi tutto materiale che
+  2026-12-08/`: **«approvata»**, senza note. Restano tre finali: «La stiva piena» e «Doppio fondo» (quasi tutto materiale che
   c’è già), poi «Due lettere», quasi tutto nuovo.
 
 - **Il secondo finale, «La prima nota», è costruito e sta nella partita** (documento 43, §20; l’autore: «Sì,

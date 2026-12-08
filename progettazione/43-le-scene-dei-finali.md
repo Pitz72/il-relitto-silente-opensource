@@ -882,10 +882,10 @@ voce ai soli pezzi scritti in `racconto.json`, che ha le prese vere. Ora la copi
 (`RELITTO_RACCONTO`, si veda `strumenti/audio/voce_provvisoria_gioco.py`); le versioni da pubblicare no. Verificata nell’eseguibile:
 sullo scafo, con «guarda», William parla.
 
-## 24. «Mani vuote», costruita (8 dicembre 2026)
+## 24. «Mani vuote», costruita e approvata (8 dicembre 2026)
 
 L’autore: «ok parti con mani vuote». È dentro la partita; con la voce provvisoria dura 2:28, e 2:51 con le due varianti (il
-seme lasciato, il risuonatore restituito). **Il filmato aspetta le sue note.**
+seme lasciato, il risuonatore restituito). Visto il filmato: **«approvata»**, senza note.
 
 Fino alla nave sola (1:10) è l’apertura comune. Poi:
 
@@ -915,8 +915,8 @@ con l’ultimo turno.
 solo seme lasciato, dura 2:43, a 5:34 si torna al menu. 60 fotogrammi al secondo, nessun errore nella pagina; sulla visiera la cifra
 della partita (64). La preparazione, il nero prima della scena, è lunga come in «Vivi» (misurate una dopo l’altra). I fotogrammi
 dei guanti si preparano poco prima che servano, come il pugno. Agli stacchi qualche fotogramma dura un decimo di secondo. Non
-provati: il suono dalle casse (il volume era al minimo; il suono è misurato sul file, reso dallo stesso motore), il movimento
-ridotto. La copia in `consegne/Prova guidata 2026-12-08/` è aggiornata, e nel posto 4 ha questo finale.
+provato: il suono dalle casse (il volume era al minimo; il suono è misurato sul file, reso dallo stesso motore). Il movimento
+ridotto è guardato nelle foto: inquadrature ferme, e le mani si aprono con una dissolvenza. La copia in `consegne/Prova guidata 2026-12-08/` è aggiornata, e nel posto 4 ha questo finale.
 
 **Prove**: due nuove in `app/prove/finali.test.ts`, una in `finale.rs`. Per rivederla:
 `?finale=mani-vuote&revisione&varianti=M6,M7&apertura=stiva&chiusa=carta-stelle&aria=34`.
