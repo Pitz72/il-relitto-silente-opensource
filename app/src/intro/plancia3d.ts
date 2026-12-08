@@ -59,7 +59,7 @@ export interface CameraPlancia3D {
   nelVetro: number;
 }
 
-export type RipresaPlanciaFinale = "risveglio" | "oblo" | "plancia" | "radio" | "comandi" | "reattore" | "luci";
+export type RipresaPlanciaFinale = "risveglio" | "oblo" | "plancia" | "radio" | "comandi" | "reattore" | "luci" | "scanner" | "radar" | "finestra";
 
 export interface StatoPlancia3DFinale {
   ripresa: RipresaPlanciaFinale;
@@ -79,6 +79,8 @@ export interface StatoPlancia3DFinale {
   /** «La prima nota», le due luci: quanto sono spenti gli schermi di sotto, il grafico di sopra, il radar, la console e
    *  le plafoniere (0–1) */
   spente?: readonly number[];
+  /** «Mani vuote»: sullo schermo largo della console c'è la memoria del multiscanner, senza registrazioni */
+  memoria?: boolean;
   ridotta: boolean;
   ridotto: boolean;
 }
@@ -86,6 +88,86 @@ export interface StatoPlancia3DFinale {
 /** «La prima nota»: il seme sul ripiano, dove lo mette il progetto di Blender (`mano_plancia3d.py`), e quanto è grande:
  *  i tre raggi e di quanti gradi è girato sul piano. Nella plancia larga è piccolo, ma c'è. */
 const SEME = { posto: [0.24, 0.869, 0.46] as V3, raggi: [0.0124, 0.0106, 0.0205] as V3, gira: 52 };
+
+/** La pagina del multiscanner sullo schermo largo della console («Mani vuote»): lo stesso vetro grigio e le stesse righe
+ *  scure della pagina di navigazione (`lcd_centro.webp`), con dentro niente. */
+function paginaMemoria(): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = 2048;
+  c.height = 864;
+  const g = c.getContext("2d")!;
+  const scuro = "#0f161d", medio = "#36424b", fondo = "#a2a8a4";
+  g.fillStyle = fondo;
+  g.fillRect(0, 0, 2048, 864);
+  // il vetro più scuro verso i bordi, e la trama dei suoi punti
+  const ombra = g.createRadialGradient(1024, 432, 380, 1024, 432, 1180);
+  ombra.addColorStop(0, "rgba(20,28,32,0)");
+  ombra.addColorStop(1, "rgba(20,28,32,0.22)");
+  g.fillStyle = ombra;
+  g.fillRect(0, 0, 2048, 864);
+  g.fillStyle = "rgba(20,30,34,0.045)";
+  for (let x = 0; x < 2048; x += 6) g.fillRect(x, 0, 2, 864);
+  for (let y = 0; y < 864; y += 6) g.fillRect(0, y, 2048, 2);
+  g.textBaseline = "middle";
+  // le lettere dei cristalli liquidi fanno un'ombra sul fondo del vetro
+  const scrivi = (testo: string, x: number, y: number, corpo: number, colore = scuro, allinea: CanvasTextAlign = "left") => {
+    g.font = `600 ${corpo}px "IBM Plex Mono", Consolas, monospace`;
+    g.textAlign = allinea;
+    g.shadowColor = "rgba(15,22,29,0.30)";
+    g.shadowOffsetX = 4;
+    g.shadowOffsetY = 5;
+    g.shadowBlur = 3;
+    g.fillStyle = colore;
+    g.fillText(testo, x, y);
+    g.shadowColor = "transparent";
+  };
+  g.strokeStyle = scuro;
+  g.lineWidth = 6;
+  g.strokeRect(32, 30, 1984, 802);
+  g.fillStyle = "#26323b";
+  g.fillRect(44, 42, 1960, 98);
+  scrivi("MULTISCANNER // MEMORIA", 74, 94, 56, "#c3c9c5");
+  scrivi("COLLEGATO", 1974, 94, 44, "#c3c9c5", "right");
+  g.lineWidth = 5;
+  g.beginPath();
+  g.moveTo(32, 152);
+  g.lineTo(2016, 152);
+  g.moveTo(32, 640);
+  g.lineTo(2016, 640);
+  g.stroke();
+  // il riquadro dove starebbero le scansioni: la griglia, e nessuna traccia
+  g.strokeStyle = "rgba(54,66,75,0.42)";
+  g.lineWidth = 2;
+  g.beginPath();
+  for (let x = 32 + 124; x < 2016; x += 124) {
+    g.moveTo(x, 155);
+    g.lineTo(x, 637);
+  }
+  for (let y = 152 + 122; y < 640; y += 122) {
+    g.moveTo(35, y);
+    g.lineTo(2013, y);
+  }
+  g.stroke();
+  g.fillStyle = fondo;
+  g.fillRect(280, 300, 1488, 190);
+  g.strokeStyle = scuro;
+  g.lineWidth = 6;
+  g.strokeRect(280, 300, 1488, 190);
+  scrivi("NESSUNA REGISTRAZIONE", 1024, 399, 112, scuro, "center");
+  [["SCANSIONI", "0"], ["IMMAGINI", "0"], ["VOCI", "0"]].forEach(([nome, quante], i) => {
+    const x = 32 + (1984 / 3) * i;
+    if (i) {
+      g.lineWidth = 5;
+      g.beginPath();
+      g.moveTo(x, 640);
+      g.lineTo(x, 832);
+      g.stroke();
+    }
+    scrivi(nome, x + 46, 738, 62, medio);
+    scrivi(quante, x + 1984 / 3 - 50, 738, 92, scuro, "right");
+  });
+  return c;
+}
 
 /** La mandorla del seme, in triangoli: posizione e normale di ogni vertice, nel mondo. */
 function formaDelSeme(): Float32Array {
@@ -293,6 +375,41 @@ export function cameraPlancia3DFinale(st: StatoPlancia3DFinale): CameraPlancia3D
       fovX: mix(1.42, 1.24, e),
       fuocoDist: 1.7,
       apertura: 0.10,
+      nelVetro: 0,
+    };
+  }
+  if (st.ripresa === "scanner") {
+    // «Mani vuote»: lo schermo largo della console, dall'alto come lo guarda lui; la camera scende appena
+    return {
+      pos: mix3([-0.123, 1.275, 0.492], [-0.121, 1.258, 0.474], k),
+      mira: [-0.115, 0.969, 0.252],
+      fovX: rad(53),
+      fuocoDist: mix(0.385, 0.365, k),
+      apertura: 0.12,
+      nelVetro: 0,
+    };
+  }
+  if (st.ripresa === "radar") {
+    // «Mani vuote»: il monitor del radar, di poco di scorcio
+    return {
+      pos: mix3([0.27, 1.115, 0.82], [0.285, 1.11, 0.795], k),
+      mira: [0.39, 1.024, 0.30],
+      fovX: rad(54),
+      fuocoDist: mix(0.53, 0.505, k),
+      apertura: 0.16,
+      nelVetro: 0,
+    };
+  }
+  if (st.ripresa === "finestra") {
+    // «Mani vuote»: la griglia dell'aria in cima alla paratia («L'aria della plancia è buona.»), e da lì lo sguardo
+    // scende piano sull'oblò, alle stelle («Per oggi, basta quella.»); con il movimento ridotto è già sull'oblò
+    const e = st.ridotto ? 1 : morbido(fra(k, 0.16, 0.66));
+    return {
+      pos: mix3([0.47, 1.46, 1.02], [0.45, 1.455, 0.94 - 0.06 * k], e),
+      mira: mix3([0.41, 1.86, 0.06], [0.44, 1.45, 0.02], e),
+      fovX: rad(60),
+      fuocoDist: mix(1.05, 0.95, e),
+      apertura: 0.08,
       nelVetro: 0,
     };
   }
@@ -914,6 +1031,8 @@ export class Plancia3D {
   private opachi = 0;
   private vetri = 0;
   private tex: Record<string, WebGLTexture> = {};
+  /** fa la tessitura della pagina del multiscanner: solo in «Mani vuote», la prima volta che serve */
+  private memoria: (() => WebGLTexture) | null = null;
   private radarCanvas: HTMLCanvasElement;
   private radarCtx: CanvasRenderingContext2D;
   private texRadar: WebGLTexture | null = null;
@@ -1020,7 +1139,7 @@ export class Plancia3D {
     const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
     const maxAniso = aniso ? Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT) as number) : 0;
 
-    const creaTex = (im: HTMLImageElement, srgb: boolean, wrapRepeatX = false) => {
+    const creaTex = (im: TexImageSource, srgb: boolean, wrapRepeatX = false) => {
       const t = gl.createTexture()!;
       gl.bindTexture(gl.TEXTURE_2D, t);
       gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
@@ -1034,6 +1153,7 @@ export class Plancia3D {
       return t;
     };
 
+    this.memoria = () => creaTex(paginaMemoria(), true);
     this.tex = {
       base: creaTex(tBase, true),
       pbr: creaTex(tPbr, false),
@@ -1368,13 +1488,14 @@ export class Plancia3D {
     gl.uniform1f(Pp.u.uQuieta, luci ? 1 : 0);
     gl.uniform1f(Pp.u.uVuoto, f ? 1 : 0);
 
+    if (f?.memoria && !this.tex.lcdMemoria && this.memoria) this.tex.lcdMemoria = this.memoria();
     const bindTex: [string, WebGLTexture][] = [
       ["uBase", this.tex.base],
       ["uPbr", this.tex.pbr],
       ["uLuce", this.tex.luce],
       ["uAmbiente", this.tex.ambiente],
       ["uPoster", this.tex.poster],
-      ["uLcdCentro", this.tex.lcdCentro],
+      ["uLcdCentro", (f?.memoria && this.tex.lcdMemoria) || this.tex.lcdCentro],
       ["uLcdSinistra", this.tex.lcdSinistra],
       ["uPannelli", this.tex.pannelli],
       ["uRadar", this.texRadar!],

@@ -35,7 +35,7 @@ function tastoDelBrowser(e: KeyboardEvent): boolean {
 //                     con RELITTO_PROVA impostata, per le prove automatiche;
 //                     RELITTO_PROVA=salvataggi prova invece i salvataggi nel gioco)
 //   ?intro            l'intro (con &revisione, la barra per rivedere l'animatic)
-//   ?finale=vivi      la scena di un finale (documento 43), da sola (o ?finale=prima-nota): con &revisione la barra per rivederla;
+//   ?finale=vivi      la scena di un finale (documento 43), da sola (o prima-nota, o mani-vuote con &aria=14): con &revisione la barra per rivederla;
 //                     &varianti=V5,V6,V13 sceglie le frasi che ci sono solo in certe partite (frasi.ts);
 //                     &apertura=stiva e &chiusa=stelle provano le due proposte del documento 43, §14, e
 //                     &scritte lascia le parole anche con la voce, com'è di base nel gioco;
@@ -81,6 +81,7 @@ async function pagina() {
         apertura={parametri.get("apertura") === "stiva" ? "stiva" : "nero"}
         chiusa={ch === "stelle" || ch === "carta-stelle" ? ch : "carta"}
         titoliDiProva={Number(parametri.get("titoli")) || 0}
+        aria={parametri.has("aria") ? Number(parametri.get("aria")) : undefined}
       />
     );
   }

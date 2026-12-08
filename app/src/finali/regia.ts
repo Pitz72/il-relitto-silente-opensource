@@ -13,7 +13,7 @@
 import { DEL_COMPUTER, parole, type Battuta } from "./frasi.ts";
 import { VOCI } from "./voci.ts";
 
-/** Le inquadrature di «Vivi» e di «La prima nota» (e dell'apertura comune). */
+/** Le inquadrature di «Vivi», di «La prima nota» e di «Mani vuote» (e dell'apertura comune). */
 export type Ripresa =
   | "nero" // siamo dentro di lui: il portello, il casco, il sonno
   | "risveglio" // la plancia che sale dal nero
@@ -29,6 +29,12 @@ export type Ripresa =
   | "reattore" // «La prima nota»: lo schermo del reattore, la linea ambra che diventa onda
   | "accordo" // «La prima nota»: il seme sul ripiano e la luce ambra del reattore, che si mettono a tempo
   | "luci" // «La prima nota»: la plancia larga che si spegne, e restano le due luci
+  | "mani" // «Mani vuote»: i due guanti che si aprono, e non c'è niente
+  | "scanner" // «Mani vuote»: lo schermo della console, la memoria del multiscanner senza registrazioni
+  | "radar" // «Mani vuote»: il radar da vicino, vuoto
+  | "visore" // «Mani vuote»: il casco posato sulla console, con la cifra dell'aria di quella partita
+  | "palmo" // «Mani vuote»: la mano di «Vivi», aperta, senza il seme
+  | "finestra" // «Mani vuote»: dalla griglia dell'aria all'oblò con le stelle
   | "registro"; // la pagina del registro di bordo
 
 /** A quale inquadratura appartiene ogni frase. */
@@ -38,6 +44,7 @@ const DI: Record<string, Ripresa> = {
   V1: "pugno", V2: "pugno", V3: "pugno", V4: "pugno", V5: "pugno", V6: "pugno", V7: "pugno", V8: "pugno", V9: "pugno",
   V10: "plancia", V11: "ripiano", V12: "ripiano", V13: "radio", V14: "comandi", V15: "partenza", V16: "registro",
   N1: "reattore", N2: "accordo", N3: "luci", N4: "luci",
+  M1: "mani", M2: "mani", M3: "scanner", M4: "radar", M5: "visore", M6: "palmo", M7: "palmo", M8: "radio", M9: "finestra", M10: "finestra", M11: "registro",
 };
 
 /** I tempi di un'inquadratura, in secondi: in quanto sale dal nero; quanto passa dallo stacco alla prima parola;
@@ -67,6 +74,14 @@ const PASSI: Record<Ripresa, Passo> = {
   accordo: { entra: 0, prima: 7.4, dopo: 2.8, esce: 0, nero: 0 },
   // dopo «Basta così.» restano le due luci, e la nota
   luci: { entra: 0, prima: 1.8, dopo: 5.2, esce: 2.6, nero: 0.6 },
+  mani: { entra: 2.0, prima: 2.4, dopo: 2.8, esce: 0, nero: 0 },
+  // i tre strumenti sono una frase sola: gli stacchi cadono sulle sue virgole, e ognuno resta quanto serve a leggerlo
+  scanner: { entra: 0, prima: 1.5, dopo: 1.4, esce: 0, nero: 0 },
+  radar: { entra: 0, prima: 1.2, dopo: 1.4, esce: 0, nero: 0 },
+  visore: { entra: 0, prima: 1.3, dopo: 2.8, esce: 0, nero: 0 },
+  palmo: { entra: 0, prima: 1.6, dopo: 2.4, esce: 0, nero: 0 },
+  // dopo «Per oggi, basta quella.» restano le stelle e l'aria
+  finestra: { entra: 0, prima: 1.8, dopo: 4.6, esce: 2.6, nero: 0.6 },
 };
 
 /** Come si apre la scena: nel nero (lo storyboard, §4), o con la stiva della Santa Maria fuori fuoco, vista con gli
@@ -119,7 +134,7 @@ const STIVA = { da: 0.3, a: 2.6, buio: 0.9 };
 
 /** La pausa fra due frasi della stessa inquadratura, e quelle più lunghe (dopo la frase con questa sigla). */
 const PAUSA = 0.9;
-const PAUSE: Record<string, number> = { R1: 1.2, R2: 1.4, R3: 1.1, V2: 1.1, V4: 1.2, N3: 1.5 };
+const PAUSE: Record<string, number> = { R1: 1.2, R2: 1.4, R3: 1.1, V2: 1.1, V4: 1.2, N3: 1.5, M1: 1.3, M6: 1.3, M9: 1.3 };
 /** Dopo le frasi delle varianti il seme ha già battuto a lungo: il pugno resta meno. */
 const DOPO_LE_VARIANTI = 1.4;
 
@@ -127,6 +142,10 @@ const DOPO_LE_VARIANTI = 1.4;
  *  che la mano sia quasi aperta. */
 export const APERTURA = 4.0;
 const ATTESA_DELLA_MANO = 3.3;
+
+/** «Mani vuote»: i due guanti si aprono su «Sono vuote.», in tanti secondi (48 fotogrammi, `mani_vuote.py`); lo stacco
+ *  aspetta che siano aperti, e fermi da `fermi` secondi. */
+export const MANI = { dura: 3.2, fermi: 1.4 };
 
 /** I testi sullo schermo (quando la voce non si sente, o con i sottotitoli): entrano poco prima della prima
  *  parola, in nove decimi; escono in sette, prima che entri la frase dopo. */
@@ -242,6 +261,11 @@ export interface Momenti {
   spengono: number[];
   /** «La prima nota»: la musica se ne va, da quando a quando, e resta la nota del reattore */
   congeda: [number, number] | null;
+  /** «Mani vuote»: i due guanti si aprono, da quando a quando */
+  mani: [number, number] | null;
+  /** «Mani vuote»: non c'è musica. L'aria della plancia e la nota bassa del reattore, sempre uguali: cominciano, sono
+   *  piene, cominciano ad andarsene, non ci sono più (quando la carta del registro diventa spazio) */
+  quiete: [number, number, number, number] | null;
   /** la pagina del registro: le righe che la penna scrive */
   righe: RigaScritta[];
   /** la chiusa sulle stelle: la camera si volta, da quando a quando */
@@ -346,6 +370,9 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     t += dopo;
     // il pugno non se ne va prima di essersi aperto
     if (rip === "pugno" && apre !== null) t = Math.max(t, apre + APERTURA + 0.6);
+    // e nemmeno le due mani
+    const vuote = rip === "mani" ? dette.find((d) => d.id === "M2") : undefined;
+    if (vuote) t = Math.max(t, vuote.inizio + MANI.dura + MANI.fermi);
     // la chiusa sulle stelle: la partenza dura finché la camera non ha quasi finito di voltarsi; il computer di
     // bordo comincia poco prima che sia ferma
     if (rip === "partenza" && chiusa === "stelle") {
@@ -382,17 +409,19 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     const i = parole(d.testo).findIndex((p) => liscia(p).startsWith(inizioParola));
     return i < 0 ? d.inizio : d.parole[i];
   };
-  const R2 = frase("R2"), R3 = frase("R3"), R4 = frase("R4"), V15 = frase("V15"), V16 = frase("V16");
-  const pugno = tratto("pugno"), oblo = tratto("oblo"), radio = tratto("radio"), partenza = tratto("partenza");
+  const R2 = frase("R2"), R3 = frase("R3"), R4 = frase("R4"), V15 = frase("V15"), M2 = frase("M2");
+  // la riga che William firma: ogni finale ha la sua
+  const firma = dette.find((d) => d.id !== null && DI[d.id] === "registro") ?? null;
+  const pugno = tratto("pugno"), oblo = tratto("oblo"), radio = tratto("radio"), partenza = tratto("partenza"), mani = tratto("mani");
   const varianti = dette.filter((d) => d.ripresa === "pugno" && d.id !== "V1" && d.id !== "V2" && d.id !== "V3" && d.id !== "V4");
   const braci = quando("V15", "ricomincia");
   const dormo = quando("R4", "dormo");
   const righe: RigaScritta[] = [];
-  if (V16) {
-    const rr = righeDelRegistro(V16.testo);
+  if (firma) {
+    const rr = righeDelRegistro(firma.testo);
     rr.forEach((x, i) => {
-      const da = V16.parole[x.prima];
-      const a = i + 1 < rr.length ? V16.parole[rr[i + 1].prima] - 0.35 : V16.fine + 0.3;
+      const da = firma.parole[x.prima];
+      const a = i + 1 < rr.length ? firma.parole[rr[i + 1].prima] - 0.35 : firma.fine + 0.3;
       righe.push({ testo: x.testo, da: r2(da), a: r2(Math.max(da + 0.8, a)) });
     });
   }
@@ -400,7 +429,9 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
   const N2 = frase("N2"), N3 = frase("N3"), N4 = frase("N4"), accordo = tratto("accordo"), luci = tratto("luci"), carta = tratto("registro");
   const alza = quando("N1", "ricomincia"), torna = quando("V4", "torna");
   const daCarta: [number, number] | null =
-    chiusa === "carta-stelle" && V16 ? [r2(V16.fine + CARTA_STELLE.pausa), r2(V16.fine + CARTA_STELLE.pausa + CARTA_STELLE.trasforma)] : null;
+    chiusa === "carta-stelle" && firma ? [r2(firma.fine + CARTA_STELLE.pausa), r2(firma.fine + CARTA_STELLE.pausa + CARTA_STELLE.trasforma)] : null;
+  // la nave tace quando la carta del registro diventa spazio; sulla carta, con l'ultimo nero
+  const tace: [number, number] = daCarta ?? [r2(durata - (carta?.nero ?? 0) - (carta?.esce ?? 0)), r2(durata - (carta?.nero ?? 0))];
   let reattore: Momenti["reattore"] = null;
   if (alza !== null) {
     const contro = (accordo ? accordo.inizio : alza) + REATTORE.contro;
@@ -410,7 +441,7 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
       alza: [alza, r2(alza + REATTORE.sale)],
       fase: giro + 0.5 - contro / REATTORE.periodo,
       accorda: [r2(contro + REATTORE.lascia), r2(Math.max(contro + REATTORE.lascia + 2, aTempo))],
-      tace: daCarta ?? [r2(durata - (carta?.nero ?? 0) - (carta?.esce ?? 0)), r2(durata - (carta?.nero ?? 0))],
+      tace,
     };
   }
   const spinta = quando("V14", "do"), comandi = tratto("comandi");
@@ -443,16 +474,18 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     spengono,
     // l'ultima nota della musica si spegne con le luci: su «Basta così.» c'è solo il reattore
     congeda: N3 ? [r2(N3.inizio + (N3.fine - N3.inizio) * 0.45), r2((N4 ?? N3).fine + 0.6)] : null,
+    mani: M2 ? [M2.inizio, r2(M2.inizio + MANI.dura)] : null,
+    quiete: mani ? [mani.inizio, r2(mani.inizio + 4), ...tace] : null,
     righe,
     volta,
     trasforma: daCarta,
     sfuma:
-      chiusa === "stelle" && V16
-        ? [r2(V16.fine + SCRITTA.resta), r2(V16.fine + SCRITTA.resta + SCRITTA.esce)]
-        : chiusa === "carta-stelle" && V16
+      chiusa === "stelle" && firma
+        ? [r2(firma.fine + SCRITTA.resta), r2(firma.fine + SCRITTA.resta + SCRITTA.esce)]
+        : chiusa === "carta-stelle" && firma
           ? [
-              r2(V16.fine + CARTA_STELLE.pausa + CARTA_STELLE.trasforma + CARTA_STELLE.resta),
-              r2(V16.fine + CARTA_STELLE.pausa + CARTA_STELLE.trasforma + CARTA_STELLE.resta + CARTA_STELLE.esce),
+              r2(firma.fine + CARTA_STELLE.pausa + CARTA_STELLE.trasforma + CARTA_STELLE.resta),
+              r2(firma.fine + CARTA_STELLE.pausa + CARTA_STELLE.trasforma + CARTA_STELLE.resta + CARTA_STELLE.esce),
             ]
           : null,
     stiva:
@@ -476,6 +509,7 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
   if (R4) dice(R4.fine + 0.6, risveglio ? risveglio.inizio : R4.fine + 3, "silenzio");
   if (risveglio) dice(risveglio.inizio + 0.3, risveglio.fine, "la ventilazione della plancia");
   if (oblo) dice(oblo.inizio, oblo.fine, "il radar, un tic a ogni giro");
+  const daVicino = tratto("radar"), finestra = tratto("finestra");
   if (muso) dice(muso.inizio, (sola ?? muso).fine - 0.4, "fuori, nessun suono");
   else if (sola) dice(sola.inizio, sola.fine - 0.4, "fuori, nessun suono");
   if (pugno) dice(pugno.inizio + 0.3, pugno.inizio + 4.3, "entra la musica");
@@ -486,6 +520,12 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     dice(reattore.accorda[1], reattore.accorda[1] + 4.2, "la musica, sulla stessa nota");
     if (momenti.congeda) dice(momenti.congeda[0] + 1.2, momenti.congeda[1] + 3.6, "la musica se ne va, resta la nota del reattore");
     if (registro) dice(registro.inizio + 0.4, registro.inizio + 4.4, "la nota del reattore");
+    if (daCarta) dice(daCarta[1], daCarta[1] + 3, "silenzio");
+  } else if (momenti.quiete) {
+    dice(momenti.quiete[0] + 0.3, momenti.quiete[0] + 5.3, "la ventilazione, e il reattore: una nota bassa");
+    if (daVicino) dice(daVicino.inizio, daVicino.fine, "il tic del radar");
+    if (finestra) dice(finestra.inizio + 0.2, finestra.inizio + 5.2, "la ventilazione della plancia");
+    if (registro) dice(registro.inizio + 0.4, registro.inizio + 4.4, "la ventilazione, e la nota del reattore");
     if (daCarta) dice(daCarta[1], daCarta[1] + 3, "silenzio");
   } else if (registro) dice(registro.inizio + 0.4, registro.inizio + 4.4, "la musica, piano");
 
@@ -603,9 +643,9 @@ export function datiPerIlSuono(r: Regia) {
   const m = r.momenti;
   const tratto = (x: Ripresa) => r.tratti.find((y) => y.ripresa === x) ?? null;
   const oblo = tratto("oblo"), registro = tratto("registro"), risveglio = tratto("risveglio"), pugno = tratto("pugno");
-  // il radar: un tic a ogni giro (tre secondi), finché l'oblò è nel quadro
+  // il radar: un tic a ogni giro (tre secondi), finché il suo schermo è nel quadro
   const tic: number[] = [];
-  if (oblo) for (let t = oblo.inizio + 0.9; t < oblo.fine - 0.3; t += 3) tic.push(r2(t));
+  for (const x of [oblo, tratto("radar")]) if (x) for (let t = x.inizio + 0.9; t < x.fine - 0.3; t += 3) tic.push(r2(t));
   // l'aria della nave, dove si sente: nella stiva, dal casco tolto al sonno (se ne va piano, con lui); in plancia,
   // dal risveglio a quando si esce dalla nave (allo stacco: fuori non c'è suono) o a quando entra la musica
   const aria: { da: number; a: number; entra: number; esce: number }[] = [];
@@ -632,6 +672,8 @@ export function datiPerIlSuono(r: Regia) {
     accordo: m.reattore ? m.reattore.accorda[1] : null,
     congeda: m.congeda,
     canto: m.reattore ? [...m.reattore.alza, ...m.reattore.tace] : null,
+    // «Mani vuote»: senza musica, l'aria della plancia e la nota bassa del reattore
+    quiete: m.quiete,
     // la musica sale quando la voce tace sulla partenza, e torna sotto prima della riga del registro
     sale: m.sola !== null && registro ? [r2(m.sola + 0.6), r2(registro.inizio - 0.4)] : null,
     rele: [m.sblocco, m.rimetto].filter((x): x is number => x !== null),

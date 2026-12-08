@@ -1,6 +1,6 @@
 // ============================================================================
-//  Le battute dei finali (43-le-scene-dei-finali.md, §4, §5 e §19): il risveglio comune, «Vivi» e «La prima nota»,
-//  divisi nelle frasi a cui si aggancia ogni immagine. Le parole sono quelle di `relitto-silente/finali.fav`, lettera per lettera:
+//  Le battute dei finali (43-le-scene-dei-finali.md, §4, §5, §19 e §24): il risveglio comune, «Vivi», «La prima nota» e
+//  «Mani vuote», divisi nelle frasi a cui si aggancia ogni immagine. Le parole sono quelle di `relitto-silente/finali.fav`, lettera per lettera:
 //  una prova le confronta con il file del gioco.
 //
 //  La scena non ha un testo suo: legge quello che il motore ha stampato per quella partita (le varianti
@@ -10,23 +10,26 @@
 // ============================================================================
 
 /** I finali che hanno la loro scena, con il nome che dà loro il gioco. */
-export const CON_LA_SCENA = ["vivi", "prima-nota"] as const;
+export const CON_LA_SCENA = ["vivi", "prima-nota", "mani-vuote"] as const;
 export type FinaleInScena = (typeof CON_LA_SCENA)[number];
 export const haLaScena = (finale: string): finale is FinaleInScena => (CON_LA_SCENA as readonly string[]).includes(finale);
 
 export interface Frase {
-  /** la sigla: R il risveglio, V «Vivi», N «La prima nota»; è anche il nome del file della voce (`FP-R1.mp3`; la riga del registro
+  /** la sigla: R il risveglio, V «Vivi», N «La prima nota», M «Mani vuote»; è anche il nome del file della voce (`FP-R1.mp3`; la riga del registro
    *  no, `DEL_COMPUTER`) */
   id: string;
   testo: string;
   /** c'è solo in certe partite: che cosa deve essere successo */
   se?: string;
-  /** c'è solo in questo finale (se non è detto, in tutti e due: «La prima nota» comincia come «Vivi») */
-  solo?: FinaleInScena;
+  /** c'è solo in questi finali (se non è detto, in tutti: è il risveglio comune) */
+  solo?: readonly FinaleInScena[];
 }
 
-/** Il risveglio comune (finali.fav, il demone prima dei «vinci»), «Vivi» e «La prima nota», nell'ordine in cui si
- *  dicono. */
+/** i due finali con il seme nel pugno: «La prima nota» comincia come «Vivi» */
+const COL_SEME = ["vivi", "prima-nota"] as const;
+
+/** Il risveglio comune (finali.fav, il demone prima dei «vinci»), «Vivi», «La prima nota» e «Mani vuote», nell'ordine in
+ *  cui si dicono. */
 export const FRASI: readonly Frase[] = [
   { id: "R1", testo: "Il portello interno si chiude alle mie spalle." },
   { id: "R2", testo: "Mi strappo il casco prima che la pressione sia pareggiata, e l'aria fredda della stiva mi entra nei polmoni tutta insieme. È aria di casa." },
@@ -36,26 +39,38 @@ export const FRASI: readonly Frase[] = [
   { id: "R6", testo: "Fuori dall'oblò non c'è niente: il radar batte il vuoto e ridà vuoto." },
   { id: "R7", testo: "I cavi degli arpioni risultano riavvolti, e non ricordo di averli mollati." },
   { id: "R8", testo: "Forse la massa nera è andata alla deriva. Forse non c'è mai stata, e un uomo solo, con poca aria e meno sonno, si è inventato una compagnia." },
-  { id: "V1", testo: "Mi accorgo di avere il pugno chiuso, e non so da quanto." },
-  { id: "V2", testo: "Lo apro." },
-  { id: "V3", testo: "Dentro c'è il seme, scuro, piccolo, di nessun valore per nessun compratore al mondo." },
-  { id: "V4", testo: "E allora, come se aspettasse proprio questo, dentro il seme si accende un battito di luce verde. Si spegne. Torna." },
-  { id: "V5", testo: "Ho rifatto la strada di un altro, dalla giuntura alla serra, e anche il mezzo metro che a lui è mancato.", se: "le tracce sono almeno quattro" },
-  { id: "V6", testo: "Su una placca, laggiù, accanto a due lettere ce ne sono altre due.", se: "il segno è la firma", solo: "vivi" },
-  { id: "V7", testo: "Su una placca, laggiù, una frase adesso arriva in fondo.", se: "il segno è la parola", solo: "vivi" },
-  { id: "V8", testo: "Da qualche parte una domanda ha smesso di ricominciare.", se: "la risposta è vera", solo: "vivi" },
-  { id: "V9", testo: "Le voci le ho lasciate laggiù, ai piedi di chi le aveva.", se: "la restituzione è fatta", solo: "vivi" },
-  { id: "V10", testo: "Non c'è nessuno a cui dirlo, e il silenzio della plancia, per la prima volta, non mi basta." },
-  { id: "V11", testo: "Lo appoggio sul ripiano, proprio davanti alla poltrona, in un punto dove mi cadrà l'occhio ogni volta." },
-  { id: "V12", testo: "Prima o poi gli troverò un posto più sicuro, una teca, qualcosa di stagno: alla prima sosta." },
-  { id: "V13", testo: "Yusuf aspetta la mia chiamata. Non lo chiamerò.", se: "la promessa è il carico", solo: "vivi" },
-  { id: "V14", testo: "Sblocco i comandi, rimetto in asse i giroscopi, do mezza spinta di prua." },
-  { id: "V15", testo: "Il reattore ricomincia a cantare il suo re, sotto il pavimento, e la Santa Maria si allontana.", solo: "vivi" },
-  { id: "N1", testo: "Il reattore ricomincia a cantare il suo re, sotto il pavimento.", solo: "prima-nota" },
-  { id: "N2", testo: "Nel seme, la luce verde batte a tempo.", solo: "prima-nota" },
-  { id: "N3", testo: "Due cose che non si sono mai conosciute tengono la stessa nota, e nessuno le sente tranne me.", solo: "prima-nota" },
-  { id: "N4", testo: "Basta così.", solo: "prima-nota" },
-  { id: "V16", testo: "Registro di bordo, TSC-1972. Operatore W. T. Eriksonn. Rotta ripresa. Carico: nessuno." },
+  { id: "V1", testo: "Mi accorgo di avere il pugno chiuso, e non so da quanto.", solo: COL_SEME },
+  { id: "V2", testo: "Lo apro.", solo: COL_SEME },
+  { id: "V3", testo: "Dentro c'è il seme, scuro, piccolo, di nessun valore per nessun compratore al mondo.", solo: COL_SEME },
+  { id: "V4", testo: "E allora, come se aspettasse proprio questo, dentro il seme si accende un battito di luce verde. Si spegne. Torna.", solo: COL_SEME },
+  { id: "V5", testo: "Ho rifatto la strada di un altro, dalla giuntura alla serra, e anche il mezzo metro che a lui è mancato.", se: "le tracce sono almeno quattro", solo: COL_SEME },
+  { id: "V6", testo: "Su una placca, laggiù, accanto a due lettere ce ne sono altre due.", se: "il segno è la firma", solo: ["vivi"] },
+  { id: "V7", testo: "Su una placca, laggiù, una frase adesso arriva in fondo.", se: "il segno è la parola", solo: ["vivi"] },
+  { id: "V8", testo: "Da qualche parte una domanda ha smesso di ricominciare.", se: "la risposta è vera", solo: ["vivi"] },
+  { id: "V9", testo: "Le voci le ho lasciate laggiù, ai piedi di chi le aveva.", se: "la restituzione è fatta", solo: ["vivi"] },
+  { id: "V10", testo: "Non c'è nessuno a cui dirlo, e il silenzio della plancia, per la prima volta, non mi basta.", solo: COL_SEME },
+  { id: "V11", testo: "Lo appoggio sul ripiano, proprio davanti alla poltrona, in un punto dove mi cadrà l'occhio ogni volta.", solo: COL_SEME },
+  { id: "V12", testo: "Prima o poi gli troverò un posto più sicuro, una teca, qualcosa di stagno: alla prima sosta.", solo: COL_SEME },
+  { id: "V13", testo: "Yusuf aspetta la mia chiamata. Non lo chiamerò.", se: "la promessa è il carico", solo: ["vivi"] },
+  { id: "V14", testo: "Sblocco i comandi, rimetto in asse i giroscopi, do mezza spinta di prua.", solo: COL_SEME },
+  { id: "V15", testo: "Il reattore ricomincia a cantare il suo re, sotto il pavimento, e la Santa Maria si allontana.", solo: ["vivi"] },
+  { id: "N1", testo: "Il reattore ricomincia a cantare il suo re, sotto il pavimento.", solo: ["prima-nota"] },
+  { id: "N2", testo: "Nel seme, la luce verde batte a tempo.", solo: ["prima-nota"] },
+  { id: "N3", testo: "Due cose che non si sono mai conosciute tengono la stessa nota, e nessuno le sente tranne me.", solo: ["prima-nota"] },
+  { id: "N4", testo: "Basta così.", solo: ["prima-nota"] },
+  { id: "V16", testo: "Registro di bordo, TSC-1972. Operatore W. T. Eriksonn. Rotta ripresa. Carico: nessuno.", solo: COL_SEME },
+  { id: "M1", testo: "Mi guardo le mani.", solo: ["mani-vuote"] },
+  { id: "M2", testo: "Sono vuote.", solo: ["mani-vuote"] },
+  // una frase sola in tre prese: a ogni virgola uno strumento diverso
+  { id: "M3", testo: "Lo scanner non ha registrazioni,", solo: ["mani-vuote"] },
+  { id: "M4", testo: "il radar non ha tracce,", solo: ["mani-vuote"] },
+  { id: "M5", testo: "il visore ha la cifra dell'aria che ho consumato e nessuna spiegazione.", solo: ["mani-vuote"] },
+  { id: "M6", testo: "Il seme l'ho lasciato dov'era. L'ultima voce mi aveva chiesto di non prendere, o forse no: fra un vuoto e l'altro, non lo saprò mai.", se: "il seme è nel santuario centrale", solo: ["mani-vuote"] },
+  { id: "M7", testo: "Il risuonatore l'ho posato ai piedi del sostegno, e le voci sono rimaste a casa loro.", se: "la restituzione è fatta", solo: ["mani-vuote"] },
+  { id: "M8", testo: "Restano sei settimane di stiva vuota, e Yusuf da chiamare.", solo: ["mani-vuote"] },
+  { id: "M9", testo: "L'aria della plancia è buona.", solo: ["mani-vuote"] },
+  { id: "M10", testo: "Per oggi, basta quella.", solo: ["mani-vuote"] },
+  { id: "M11", testo: "Registro di bordo, TSC-1972. Operatore W. T. Eriksonn. Nessun evento da registrare.", solo: ["mani-vuote"] },
 ];
 
 /** Le frasi dette dal computer di bordo invece che da William. Nessuna per «Vivi»: per decisione dell'autore
@@ -119,7 +134,7 @@ export const parole = (testo: string) => testo.split(/\s+/).filter(Boolean);
 export const tipografico = (testo: string) => testo.replace(/'/g, "’");
 
 /** Le frasi che un finale può dire, varianti comprese. */
-export const frasiDi = (finale: FinaleInScena) => FRASI.filter((f) => !f.solo || f.solo === finale);
+export const frasiDi = (finale: FinaleInScena) => FRASI.filter((f) => !f.solo || f.solo.includes(finale));
 
 /** Le battute di una partita scelta a mano (per la revisione e per il filmato): quali varianti ci sono, e di quale
  *  finale. */

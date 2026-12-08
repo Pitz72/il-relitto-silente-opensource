@@ -371,6 +371,27 @@
    "licenza": "dell’autore"
   },
   {
+   "file": "casco.webp",
+   "che_cosa": "il casco di William posato sulla console, con la visiera scura su cui la scena scrive la cifra dell’aria, nel finale «Mani vuote»",
+   "da_dove": "resa in Blender (Cycles) da strumenti/finali/mani_vuote.py sulla stessa copia mano_seme_plancia3d.blend; **nessuna immagine generata da strumenti di IA**",
+   "autore": "Simone Pizzi",
+   "licenza": "dell’autore"
+  },
+  {
+   "file": "palmo.webp",
+   "che_cosa": "la mano aperta di «Vivi», senza il seme, nel finale «Mani vuote»",
+   "da_dove": "resa in Blender (Cycles) da strumenti/finali/mani_vuote.py sulla stessa copia mano_seme_plancia3d.blend; **nessuna immagine generata da strumenti di IA**",
+   "autore": "Simone Pizzi",
+   "licenza": "dell’autore"
+  },
+  {
+   "file": "mani.webp e i suoi 48 fotogrammi",
+   "che_cosa": "i due guanti che si aprono vuoti sopra la console, nel finale «Mani vuote»",
+   "da_dove": "resa in Blender (Cycles) da strumenti/finali/mani_vuote.py sulla stessa copia mano_seme_plancia3d.blend; **nessuna immagine generata da strumenti di IA**",
+   "autore": "Simone Pizzi",
+   "licenza": "dell’autore"
+  },
+  {
    "file": "relitto-1024.png",
    "che_cosa": "il logo dell’eseguibile: il fuso nero che mangia le stelle, con il seme al centro (il master; da qui `tauri icon` ricava le icone dell’app in `app/src-tauri/icons/`)",
    "da_dove": "disegnato in codice da strumenti/logo/disegna_logo.py (progettazione/24-copertina-e-logo.md, §3, strada A), su indicazione dell’autore",

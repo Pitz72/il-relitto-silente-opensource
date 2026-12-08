@@ -14,7 +14,7 @@
 //  `--apertura stiva` e `--chiusa stelle`: le due proposte del 5 dicembre 2026 (la stiva
 //  fuori fuoco al posto del nero; la camera che si volta verso le stelle). Di base
 //  il nero e la pagina di carta.
-//  `--finale prima-nota`: l'altro finale che ha la sua scena (di base «Vivi»).
+//  `--finale prima-nota`, `--finale mani-vuote`: gli altri finali che hanno la loro scena (di base «Vivi»).
 //  `--tempi` stampa invece la scaletta, da leggere: le inquadrature e le frasi.
 // ============================================================================
 import { battuteDi } from "../../app/src/finali/frasi.ts";

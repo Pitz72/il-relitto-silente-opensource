@@ -156,6 +156,12 @@ Il seme posato sul piano della console 3D davanti al radar vivo della plancia, s
   Simone Pizzi · dell’autore · resi in Blender (Cycles) da strumenti/finali/mano_plancia3d.py; **nessuna immagine generata da strumenti di IA**
 La luce ambra dello schermo del reattore sul piano della console e sul seme, da sola su fondo nero (la scena la somma al ripiano di «Vivi»), nel finale «La prima nota»
   Simone Pizzi · dell’autore · resa in Blender (Cycles) da strumenti/finali/ripiano_ambra.py sulla stessa copia mano_seme_plancia3d.blend; **nessuna immagine generata da strumenti di IA**
+Il casco di William posato sulla console, con la visiera scura su cui la scena scrive la cifra dell’aria, nel finale «Mani vuote»
+  Simone Pizzi · dell’autore · resa in Blender (Cycles) da strumenti/finali/mani_vuote.py sulla stessa copia mano_seme_plancia3d.blend; **nessuna immagine generata da strumenti di IA**
+La mano aperta di «Vivi», senza il seme, nel finale «Mani vuote»
+  Simone Pizzi · dell’autore · resa in Blender (Cycles) da strumenti/finali/mani_vuote.py sulla stessa copia mano_seme_plancia3d.blend; **nessuna immagine generata da strumenti di IA**
+I due guanti che si aprono vuoti sopra la console, nel finale «Mani vuote»
+  Simone Pizzi · dell’autore · resa in Blender (Cycles) da strumenti/finali/mani_vuote.py sulla stessa copia mano_seme_plancia3d.blend; **nessuna immagine generata da strumenti di IA**
 Il logo dell’eseguibile: il fuso nero che mangia le stelle, con il seme al centro (il master; da qui `tauri icon` ricava le icone dell’app in `app/src-tauri/icons/`)
   Simone Pizzi · dell’autore · disegnato in codice da strumenti/logo/disegna_logo.py (progettazione/24-copertina-e-logo.md, §3, strada A), su indicazione dell’autore
 Lo stesso logo, in vettoriale

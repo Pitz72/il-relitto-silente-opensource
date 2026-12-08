@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { battuteDelTesto, battuteDi, CON_LA_SCENA, DEL_COMPUTER, FRASI, frasiDi, testoDelTurno } from "../src/finali/frasi.ts";
-import { BATTITO, battito, CARTA_STELLE, datiPerIlSuono, fermoPer, giroA, luceDelTratto, metamorfosiA, ondaA, opacitaDetta, regia, respiro, SCRITTA, scrittaA, SPEGNE, SPINTA, trattoA, VOLTA, type Ripresa } from "../src/finali/regia.ts";
+import { BATTITO, battito, CARTA_STELLE, datiPerIlSuono, fermoPer, giroA, luceDelTratto, MANI, metamorfosiA, ondaA, opacitaDetta, regia, respiro, SCRITTA, scrittaA, SPEGNE, SPINTA, trattoA, VOLTA, type Ripresa } from "../src/finali/regia.ts";
 import { PARTENZA, reattori } from "../src/intro/scala.ts";
 
 // ---- le parole: quelle di finali.fav, lettera per lettera ------------------------------------
@@ -22,6 +22,8 @@ function testoDellaRegola(riga: string, vera: (condizione: string) => boolean): 
 const RISVEGLIO = FAV.find((r) => r.includes('dire "Il portello interno si chiude'))!;
 const VIVI = FAV[FAV.findIndex((r) => r.startsWith("# ★ «Vivi»")) + 1];
 const PRIMA_NOTA = FAV[FAV.findIndex((r) => r.startsWith("# ★ «La prima nota»")) + 1];
+const MANI_VUOTE = FAV[FAV.findIndex((r) => r.startsWith("# ★ «Mani vuote»")) + 1];
+const REGOLE = { vivi: VIVI, "prima-nota": PRIMA_NOTA, "mani-vuote": MANI_VUOTE };
 /** L'ultimo turno di una partita di «Vivi» (o dell'altro finale con la scena), come lo stampa il motore: il risveglio,
  *  il finale, e quello che viene dopo. */
 const ultimoTurno = (vera: (condizione: string) => boolean, finale = VIVI) =>
@@ -31,7 +33,8 @@ test("le frasi della scena sono quelle di finali.fav, lettera per lettera", () =
   assert.ok(RISVEGLIO && VIVI?.includes("vinci"), "il risveglio e «Vivi» si trovano nel file del gioco");
   assert.ok(PRIMA_NOTA?.includes("vinci") && PRIMA_NOTA !== VIVI, "«La prima nota» si trova nel file del gioco");
   for (const finale of CON_LA_SCENA) {
-    const tutto = ultimoTurno(() => true, finale === "vivi" ? VIVI : PRIMA_NOTA);
+    assert.ok(REGOLE[finale]?.includes("vinci"), `la regola di «${finale}» si trova nel file del gioco`);
+    const tutto = ultimoTurno(() => true, REGOLE[finale]);
     for (const f of frasiDi(finale)) assert.ok(tutto.replace(/\s+/g, " ").includes(f.testo), `«${f.id}» non è più nel testo del gioco: ${f.testo}`);
     // e nel testo del gioco non c'è una frase che la scena non conosce
     assert.deepEqual(battuteDelTesto(tutto)!.filter((b) => b.id === null), []);
@@ -47,6 +50,10 @@ test("le battute si riconoscono nel testo dell'ultimo turno, con le varianti e s
   assert.deepEqual(frasiDi("prima-nota").filter((f) => f.se).map((f) => f.id), ["R3", "V5"]);
   assert.deepEqual(battuteDelTesto(ultimoTurno(() => true, PRIMA_NOTA))!.map((b) => b.id), frasiDi("prima-nota").map((f) => f.id));
   assert.deepEqual(battuteDelTesto(ultimoTurno(() => false, PRIMA_NOTA)), battuteDi([], "prima-nota"));
+  // «Mani vuote»: il seme lasciato, il risuonatore restituito; la sua riga del registro è un'altra
+  assert.deepEqual(frasiDi("mani-vuote").filter((f) => f.se).map((f) => f.id), ["R3", "M6", "M7"]);
+  assert.deepEqual(battuteDelTesto(ultimoTurno(() => true, MANI_VUOTE))!.map((b) => b.id), frasiDi("mani-vuote").map((f) => f.id));
+  assert.deepEqual(battuteDelTesto(ultimoTurno(() => false, MANI_VUOTE)), battuteDi([], "mani-vuote"));
   // comincia dal portello e finisce alla riga del registro: quello che il motore stampa prima e dopo non è della scena
   assert.equal(tutte[0].testo, "Il portello interno si chiude alle mie spalle.");
   assert.match(tutte[tutte.length - 1].testo, /^Registro di bordo, .*Carico: nessuno\.$/);
@@ -377,4 +384,47 @@ test("alla partenza i reattori scoppiano una volta, e poi tengono", () => {
   for (let t = fiamma; t < fiamma + 6; t += 0.05) assert.ok(reattori("partenza", t, { accende: P.accende, parte: P.parte, quieta: true }).forza <= P.spinta + 1e-9);
   // e la nave comincia ad andare poco dopo il colpo
   assert.ok(P.parte > fiamma && P.parte < fiamma + 2);
+});
+
+// ---- «Mani vuote» (43, §24) ------------------------------------------------------------------
+test("«Mani vuote»: i guanti, i tre strumenti, il palmo solo se c'è qualcosa da dire, l'aria", () => {
+  for (const voce of [true, false])
+    for (const varianti of [[], ["M6"], ["M7"], ["R3", "M6", "M7"]]) {
+      const r = regia(battuteDi(varianti, "mani-vuote"), { voce, apertura: "stiva", chiusa: "carta-stelle" });
+      const palmo = varianti.some((v) => v !== "R3") ? ["palmo"] : [];
+      assert.deepEqual(r.tratti.map((x) => x.ripresa), ["nero", "risveglio", "oblo", "muso", "sola", "mani", "scanner", "radar", "visore", ...palmo, "radio", "finestra", "registro"]);
+      r.tratti.forEach((x, i) => i && assert.equal(x.inizio, r.tratti[i - 1].fine));
+      for (const d of r.dette) assert.ok(d.entra < d.pieno && d.pieno < d.esce && d.esce < d.via && d.via <= trattoA(r, d.inizio).fine, `i tempi del testo di «${d.id}»`);
+      if (!voce) for (const d of r.dette) assert.ok(d.esce - d.pieno >= fermoPer(d.testo) - 0.05, `«${d.id}» resta ${(d.esce - d.pieno).toFixed(2)} s`);
+      // i guanti si aprono su «Sono vuote.», e lo stacco li aspetta
+      const mani = r.tratti.find((x) => x.ripresa === "mani")!, vuote = r.dette.find((d) => d.id === "M2")!;
+      assert.equal(r.momenti.mani![0], vuote.inizio);
+      assert.ok(mani.fine >= r.momenti.mani![1] + MANI.fermi - 0.02);
+      // ogni strumento resta abbastanza da leggerlo
+      for (const q of ["scanner", "radar", "visore"]) {
+        const x = r.tratti.find((y) => y.ripresa === q)!;
+        assert.ok(x.fine - x.inizio >= 4, `«${q}» dura ${(x.fine - x.inizio).toFixed(1)} s`);
+      }
+      // la riga del registro è la sua, scritta riga per riga
+      assert.equal(r.momenti.righe.at(-1)!.testo, "Nessun evento da registrare.");
+      assert.ok(r.momenti.trasforma && r.momenti.sfuma);
+    }
+});
+
+test("«Mani vuote»: niente musica, e l'aria della plancia fino alla carta che diventa spazio", () => {
+  for (const chiusa of ["carta", "carta-stelle"] as const) {
+    const r = regia(battuteDi([], "mani-vuote"), { voce: true, chiusa }), s = datiPerIlSuono(r);
+    assert.deepEqual([s.musica, s.sale, s.canto, s.congeda, s.accordo, s.spinta], [null, null, null, null, null, null]);
+    const mani = r.tratti.find((x) => x.ripresa === "mani")!, registro = r.tratti.find((x) => x.ripresa === "registro")!;
+    assert.equal(s.quiete![0], mani.inizio);
+    assert.ok(s.quiete![2] >= registro.voce[1] && s.quiete![3] <= r.durata);
+    if (chiusa === "carta-stelle") assert.deepEqual(s.quiete!.slice(2), r.momenti.trasforma);
+    // il radar batte dove si vede: dall'oblò, e da vicino
+    const radar = r.tratti.find((x) => x.ripresa === "radar")!;
+    assert.ok(s.tic.some((t) => t > radar.inizio && t < radar.fine));
+    // nessuna didascalia parla di una musica che non c'è
+    assert.ok(r.sottotitoli.every((x) => !x.testo.includes("musica")), JSON.stringify(r.sottotitoli));
+  }
+  // gli altri due finali restano com'erano
+  for (const f of ["vivi", "prima-nota"] as const) assert.equal(datiPerIlSuono(regia(battuteDi([], f), { voce: true })).quiete, null);
 });

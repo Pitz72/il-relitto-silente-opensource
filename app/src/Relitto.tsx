@@ -160,7 +160,7 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
 
   /** la scena del finale, sopra il gioco (documento 43): le battute di questa partita, e chi si sente (William
    *  nelle sue frasi, il computer di bordo nella riga del registro) */
-  const [scena, setScena] = useState<{ battute: Battuta[]; voce: boolean; computer: boolean } | null>(null);
+  const [scena, setScena] = useState<{ battute: Battuta[]; voce: boolean; computer: boolean; aria: number | null } | null>(null);
   /** cresce quando la scena non si è potuta fare: il gioco fa suonare il suo ultimo turno com'era */
   const [scenaMancata, setScenaMancata] = useState(0);
 
@@ -288,14 +288,14 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
   const perLaScena = useRef({ opzioni, audioVivo });
   perLaScena.current = { opzioni, audioVivo };
   const alFinale = useCallback(
-    (finale: string, riga: string | null, testo: string): boolean => {
+    (finale: string, riga: string | null, testo: string, aria: number | null): boolean => {
       segnaFinale(finale, riga);
       if (!haLaScena(finale) || prova !== undefined || DEMO) return false;
       const battute = battuteDelTesto(testo);
       if (!battute) return false;
       const { opzioni: o, audioVivo: vivo } = perLaScena.current;
       const parlato = dentroTauri() && vivo && o.volume > 0 && o.volumeParlato > 0;
-      setScena({ battute, voce: parlato && o.voceWilliam && !!vociDellaScena.current.william[finale], computer: parlato && vociDellaScena.current.computer });
+      setScena({ battute, voce: parlato && o.voceWilliam && !!vociDellaScena.current.william[finale], computer: parlato && vociDellaScena.current.computer, aria });
       return true;
     },
     [segnaFinale, prova],
@@ -527,6 +527,7 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
               pellicola={opzioni.pellicola}
               voce={scena.voce}
               computer={scena.computer}
+              aria={scena.aria ?? undefined}
               // «Sottotitoli delle cinematiche»: le parole della voce anche scritte (di base), e le didascalie dei suoni
               scritte={opzioni.sottotitoli !== "no"}
               sottotitoli={opzioni.sottotitoli === "suoni" || (dentroTauri() && (!audioVivo || opzioni.volume <= 0))}

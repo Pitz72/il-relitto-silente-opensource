@@ -19,6 +19,8 @@
 //! sentirebbe come un'altra musica (l'autore sull'intro, 16 novembre 2026). L'eccezione è «La prima nota» (43, §19),
 //! che di quello parla: il reattore riprende a cantare sotto la sua musica (`C2`, che ha la stessa fondamentale), la
 //! musica arriva sulla stessa nota quando le due luci vanno a tempo, poi se ne va, e resta il reattore da solo.
+//! «Mani vuote» (43, §24) non ha musica: dai due guanti alla riga del registro si sentono l'aria della plancia e la
+//! nota bassa del reattore, ferme.
 //!
 //! La musica non si abbassa e non si alza a ogni frase (l'autore, 2 novembre 2026: «fa troppo radio»): entra sotto
 //! la voce, sale una volta sola quando William ha finito e la nave se ne va, e torna sotto per la riga del
@@ -98,6 +100,10 @@ pub struct DatiFinale {
     /// «La prima nota»: la nota del reattore; comincia, è piena, comincia ad andarsene, non c'è più
     #[serde(default)]
     pub canto: Option<[f32; 4]>,
+    /// «Mani vuote»: senza musica, l'aria della plancia e la nota bassa del reattore; cominciano, sono piene, cominciano
+    /// ad andarsene, non ci sono più
+    #[serde(default)]
+    pub quiete: Option<[f32; 4]>,
     /// la musica sale, quando la voce ha finito e la nave se ne va: da quando a quando
     #[serde(default)]
     pub sale: Option<[f32; 2]>,
@@ -186,6 +192,9 @@ const NORM_RE: f32 = 1.58;
 /// soli non escono da un portatile.
 const LIV_CANTO: (f32, f32) = (-20.0, 0.5);
 const LIV_CANTO_SOLO: (f32, f32) = (-16.0, 0.65);
+/// «Mani vuote»: la nota del reattore sotto l'aria della plancia (che è quella del risveglio), in dB e in armonici. Insieme
+/// stanno circa quattordici decibel sotto le parole di William, come la musica negli altri finali (misurato).
+const LIV_RE_QUIETE: (f32, f32) = (-22.0, 0.5);
 
 /// La partitura della scena: (secondo, cue), in ordine. Pura: si prova senza il motore.
 pub fn partitura(d: &DatiFinale) -> Vec<(f32, Cue)> {
@@ -224,6 +233,12 @@ pub fn partitura(d: &DatiFinale) -> Vec<(f32, Cue)> {
         if let Some([m, n]) = d.congeda {
             p(m, Cue::Re(LIV_CANTO_SOLO.0, LIV_CANTO_SOLO.1, (n - m).max(0.5)));
         }
+        p(b, Cue::Re(SPENTO, 0.0, (via - b).max(0.5)));
+    }
+    if let Some([a, piena, b, via]) = d.quiete {
+        p(a, Cue::Vent(LIV_VENT_PLANCIA, (piena - a).max(0.5)));
+        p(a, Cue::Re(LIV_RE_QUIETE.0, LIV_RE_QUIETE.1, (piena - a).max(0.5)));
+        p(b, Cue::Vent(SPENTO, (via - b).max(0.5)));
         p(b, Cue::Re(SPENTO, 0.0, (via - b).max(0.5)));
     }
     // ---- la plancia: il radar, i comandi
@@ -753,6 +768,44 @@ mod prove {
         assert!(sola > sotto + 2.0 && sotto > -60.0, "la nota del reattore: {sotto:.1} dB sotto la musica, {sola:.1} da sola");
         assert!(media(&sez, 207.5, 211.0, 0) < sola - 28.0, "sulle stelle si sente ancora il reattore ({:.1} dB)", media(&sez, 207.5, 211.0, 0));
         assert!(!f.attiva());
+    }
+
+    /// I momenti di «Mani vuote» (`node strumenti/finali/momenti.mjs --finale mani-vuote --chiusa carta-stelle`).
+    fn mani_vuote_di_prova() -> DatiFinale {
+        let mut d = momenti_di_prova();
+        d.durata = 148.0;
+        d.voci = vec![
+            VoceDetta { sigla: "M1".into(), t: 72.7 },
+            VoceDetta { sigla: "M9".into(), t: 109.2 },
+            VoceDetta { sigla: "M11".into(), t: 124.2 },
+        ];
+        d.rele = vec![];
+        d.spinta = None;
+        d.musica = None;
+        d.sale = None;
+        d.quiete = Some([70.3, 74.3, 136.9, 141.3]);
+        d
+    }
+
+    #[test]
+    fn in_mani_vuote_non_c_e_musica_e_resta_l_aria_della_plancia() {
+        let mut d = mani_vuote_di_prova();
+        let musica = |c: &Cue| matches!(c, Cue::Musica(_) | Cue::MusicaDa(..) | Cue::MusicaDaCapo(_) | Cue::MusicaRipresa);
+        let p = partitura(&d);
+        assert!(!p.iter().any(|(_, c)| musica(c)), "suona una musica");
+        assert_eq!(quando(&p, &|c| matches!(c, Cue::Voce(_))).len(), 3, "le frasi di «Mani vuote» non sono nella tabella");
+        for (nome, acceso, spento) in [
+            ("l'aria", quando(&p, &|c| matches!(c, Cue::Vent(l, _) if *l > SPENTO)), quando(&p, &|c| matches!(c, Cue::Vent(l, _) if *l <= SPENTO))),
+            ("il reattore", quando(&p, &|c| matches!(c, Cue::Re(l, ..) if *l > SPENTO)), quando(&p, &|c| matches!(c, Cue::Re(l, ..) if *l <= SPENTO))),
+        ] {
+            assert_eq!((*acceso.last().unwrap(), *spento.last().unwrap()), (70.3, 136.9), "{nome}: {acceso:?} {spento:?}");
+        }
+        // saltando alla riga del registro, si riaccendono lì tutti e due
+        d.da = 122.6;
+        let p = partitura(&d);
+        assert!(p.iter().any(|(t, c)| *t == 122.6 && matches!(c, Cue::Vent(l, _) if *l > SPENTO)));
+        assert!(p.iter().any(|(t, c)| *t == 122.6 && matches!(c, Cue::Re(l, ..) if *l > SPENTO)));
+        assert!(!p.iter().any(|(_, c)| musica(c)));
     }
 
     fn rendi(f: &mut Finale, secondi: f32, sr: f32) -> Vec<(f32, f32, f32, f32)> {

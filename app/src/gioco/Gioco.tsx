@@ -67,9 +67,9 @@ interface Props {
    *  rifiutato e la partita di prima resta), con un avviso se serve */
   alMenu?: (esito: string, avviso?: string) => void;
   /** un finale raggiunto, con la riga del registro di bordo se il finale la scrive */
-  /** un finale: la sua riga per il registro dei finali, e il testo dell'ultimo turno. Chi risponde `true` ne fa
+  /** un finale: la sua riga per il registro dei finali, il testo dell'ultimo turno e l'aria che restava. Chi risponde `true` ne fa
    *  la scena (documento 43): allora il suono di quel turno è della scena, e qui non si manda */
-  alFinale?: (finale: string, riga: string | null, testo: string) => boolean | void;
+  alFinale?: (finale: string, riga: string | null, testo: string, aria: number | null) => boolean | void;
   /** cresce quando la scena del finale non si è potuta fare: il turno suona come ha sempre fatto */
   scenaMancata?: number;
   /** dopo un finale, «Titoli di coda»: li fa partire l'app, e poi si torna al menu */
@@ -425,7 +425,7 @@ export default function Gioco({ prova, inizio = { tipo: "nuova" }, alMenu, alFin
       const finale = t.suono.eventi.find((e) => e.evento === "finale");
       if (finale && typeof finale.finale === "string") {
         finaleRef.current = finale.finale;
-        const scena = alFinale?.(finale.finale, rigaDelRegistro(t.eventi), testoDelTurno(t.eventi)) === true;
+        const scena = alFinale?.(finale.finale, rigaDelRegistro(t.eventi), testoDelTurno(t.eventi), t.stato.aria) === true;
         turnoDellaScena.current = scena ? t : null;
       }
     },

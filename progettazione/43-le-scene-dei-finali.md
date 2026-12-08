@@ -211,6 +211,8 @@ riconoscono.
 
 ### Mani vuote · nessuna musica
 
+(Superata dalla scaletta del §24, 8 dicembre 2026.)
+
 | Tempo | Inquadratura | Che cosa si vede | Che cosa si sente |
 |---|---|---|---|
 | 0–16 s | R | l’apertura comune | il reattore, e basta |
@@ -879,3 +881,42 @@ Li ha visti nel gioco, con la voce provvisoria: «i due finali sono molto molto 
 voce ai soli pezzi scritti in `racconto.json`, che ha le prese vere. Ora la copia si costruisce con la tabella intera
 (`RELITTO_RACCONTO`, si veda `strumenti/audio/voce_provvisoria_gioco.py`); le versioni da pubblicare no. Verificata nell’eseguibile:
 sullo scafo, con «guarda», William parla.
+
+## 24. «Mani vuote», costruita (8 dicembre 2026)
+
+L’autore: «ok parti con mani vuote». È dentro la partita; con la voce provvisoria dura 2:28, e 2:51 con le due varianti (il
+seme lasciato, il risuonatore restituito). **Il filmato aspetta le sue note.**
+
+Fino alla nave sola (1:10) è l’apertura comune. Poi:
+
+| La frase | Inquadratura | Che cosa si vede |
+|---|---|---|
+| «Mi guardo le mani. Sono vuote.» | `mani` | i due guanti socchiusi sopra la console; su «Sono vuote.» si aprono in tre secondi |
+| «Lo scanner non ha registrazioni,» | `scanner` | lo schermo largo della console: «MULTISCANNER // MEMORIA», «NESSUNA REGISTRAZIONE», tre zeri |
+| «il radar non ha tracce,» | `radar` | il radar da vicino, vuoto |
+| «il visore ha la cifra dell’aria che ho consumato e nessuna spiegazione.» | `visore` | il casco posato sulla console, e sulla visiera la cifra vera di quella partita («ARIA 34%»): verde, ambra fino a 60, rossa sotto 30 con «PROTEZIONE VITALE» |
+| il seme lasciato; il risuonatore restituito (solo in quelle partite) | `palmo` | la mano aperta di «Vivi», nello stesso posto, senza il seme |
+| «Restano sei settimane di stiva vuota, e Yusuf da chiamare.» | `radio` | la radio di «Vivi», con la luce spenta: non chiama nessuno, deve chiamare lui |
+| «L’aria della plancia è buona. Per oggi, basta quella.» | `finestra` | la griglia dell’aria in cima alla paratia; da lì lo sguardo scende piano sull’oblò, alle stelle |
+| la riga del registro | `registro` | «Nessun evento da registrare.», la carta che diventa spazio, i titoli |
+
+**Il suono.** Nessuna musica: dai guanti alla riga del registro l’aria della plancia e, sotto, la nota bassa del reattore, sempre
+uguali (`quiete` in `regia.ts` e in `mondo/finale.rs`). Tacciono mentre la carta diventa spazio. Il tic del radar quando lo si vede.
+Il guanto non scricchiola (il §5 lo prevedeva): nessun suono nuovo.
+
+**Com’è fatta.** I guanti, il palmo e il casco sono resi in Blender da `strumenti/finali/mani_vuote.py`, sulla stessa copia
+`mano_seme_plancia3d.blend` (che non si risalva), in `app/public/finali/mani-vuote/`. Scanner, radar e oblò sono la plancia 3D
+dal vivo. La scena carica solo le immagini del suo finale. In `frasi.ts` `solo` è un elenco di finali. L’aria arriva da `Gioco.tsx`
+con l’ultimo turno.
+
+**Per Leonardo**: le frasi nuove sono `M1`–`M11`; quella dei tre strumenti è divisa in tre prese (`M3`, `M4`, `M5`), una per stacco.
+
+**Provata nell’eseguibile vero** (8 dicembre, build locale con la voce provvisoria), dall’ultima mossa al menu: la scena, con il
+solo seme lasciato, dura 2:43, a 5:34 si torna al menu. 60 fotogrammi al secondo, nessun errore nella pagina; sulla visiera la cifra
+della partita (64). La preparazione, il nero prima della scena, è lunga come in «Vivi» (misurate una dopo l’altra). I fotogrammi
+dei guanti si preparano poco prima che servano, come il pugno. Agli stacchi qualche fotogramma dura un decimo di secondo. Non
+provati: il suono dalle casse (il volume era al minimo; il suono è misurato sul file, reso dallo stesso motore), il movimento
+ridotto. La copia in `consegne/Prova guidata 2026-12-08/` è aggiornata, e nel posto 4 ha questo finale.
+
+**Prove**: due nuove in `app/prove/finali.test.ts`, una in `finale.rs`. Per rivederla:
+`?finale=mani-vuote&revisione&varianti=M6,M7&apertura=stiva&chiusa=carta-stelle&aria=34`.
