@@ -122,9 +122,9 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 
 ## Dove siamo (8 dicembre 2026)
 
-- **Il quarto finale, «La stiva piena», è costruito e sta nella partita** (documento 43, §25). Le casse sono ermetiche, non di
+- **Il quarto finale, «La stiva piena», è costruito, approvato e sta nella partita** (documento 43, §25). Le casse sono ermetiche, non di
   legno, e posano tutte (la sua nota: «siamo nello spazio, in un futuro lontano»; vale per ogni scena). Il filmato è in
-  `consegne/Finale La stiva piena 2026-12-08/` e **aspetta le sue note**. Restano due finali: «Doppio fondo» (il brusio, il quadrante
+  `consegne/Finale La stiva piena 2026-12-08/`: **«ottimo. Approvata»**. Poi: «per ora ci fermiamo qui». Restano due finali: «Doppio fondo» (il brusio, il quadrante
   e il pugno ci sono già; nuovi il cassetto e la teca), poi «Due lettere», quasi tutto nuovo.
 
 - **Il terzo finale, «Mani vuote», è costruito, approvato e sta nella partita** (documento 43, §24; l’autore: «ok parti con mani

@@ -923,10 +923,11 @@ ridotto è guardato nelle foto: inquadrature ferme, e le mani si aprono con una 
 **Prove**: due nuove in `app/prove/finali.test.ts`, una in `finale.rs`. Per rivederla:
 `?finale=mani-vuote&revisione&varianti=M6,M7&apertura=stiva&chiusa=carta-stelle&aria=34`.
 
-## 25. «La stiva piena», costruita (8 dicembre 2026)
+## 25. «La stiva piena», costruita e approvata (8 dicembre 2026)
 
 L’autore: «si, ok. Ricordati che hai già la stiva, forse va riempita di casse da disegnare in Blender o qualcosa del genere».
 È dentro la partita; con la voce provvisoria dura 2:55, e 3:02 quando Yusuf richiama da solo e William ha detto la verità.
+Visto il filmato: **«ottimo. Approvata»**, senza altre note.
 
 **La sua nota sulla prima prova**: «l’inquadratura mi piace. Sfrutta uno spazio ristretto senza mostrare tutto il set della stiva.
 Ma ci sono dei problemi. Sembrano casse di legno, siamo nello spazio, in un futuro lontano, credo servano delle casse ermetiche
