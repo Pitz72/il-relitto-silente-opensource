@@ -35,9 +35,10 @@ function tastoDelBrowser(e: KeyboardEvent): boolean {
 //                     con RELITTO_PROVA impostata, per le prove automatiche;
 //                     RELITTO_PROVA=salvataggi prova invece i salvataggi nel gioco)
 //   ?intro            l'intro (con &revisione, la barra per rivedere l'animatic)
-//   ?finale=vivi      la scena di un finale (documento 43), da sola: con &revisione la barra per rivederla;
+//   ?finale=vivi      la scena di un finale (documento 43), da sola (o ?finale=prima-nota): con &revisione la barra per rivederla;
 //                     &varianti=V5,V6,V13 sceglie le frasi che ci sono solo in certe partite (frasi.ts);
 //                     &apertura=stiva e &chiusa=stelle provano le due proposte del documento 43, §14, e
+//                     &scritte lascia le parole anche con la voce, com'è di base nel gioco;
 //                     &titoli=40 mette sulla barra quaranta secondi dei titoli di coda che salgono sulle stelle
 //   ?campionario      il campionario del sistema visivo: caratteri, atmosfere, contrasti
 //                     (solo nello sviluppo: non entra nelle versioni da pubblicare;
@@ -67,14 +68,16 @@ const parametri = new URLSearchParams(location.search);
 async function pagina() {
   if (parametri.has("intro")) return <Intro revisione={parametri.has("revisione")} />;
   if (parametri.has("finale")) {
-    const { battuteDi } = await import("./finali/frasi");
+    const { battuteDi, haLaScena } = await import("./finali/frasi");
+    const quale = parametri.get("finale") ?? "";
     const varianti = (parametri.get("varianti") ?? "").split(",").filter(Boolean);
     const ch = parametri.get("chiusa");
     return (
       <Finale
-        battute={battuteDi(varianti)}
+        battute={battuteDi(varianti, haLaScena(quale) ? quale : "vivi")}
         revisione={parametri.has("revisione")}
         voce={parametri.has("voce")}
+        scritte={parametri.has("scritte")}
         apertura={parametri.get("apertura") === "stiva" ? "stiva" : "nero"}
         chiusa={ch === "stelle" || ch === "carta-stelle" ? ch : "carta"}
         titoliDiProva={Number(parametri.get("titoli")) || 0}

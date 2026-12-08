@@ -14,6 +14,7 @@
 //  `--apertura stiva` e `--chiusa stelle`: le due proposte del 5 dicembre 2026 (la stiva
 //  fuori fuoco al posto del nero; la camera che si volta verso le stelle). Di base
 //  il nero e la pagina di carta.
+//  `--finale prima-nota`: l'altro finale che ha la sua scena (di base «Vivi»).
 //  `--tempi` stampa invece la scaletta, da leggere: le inquadrature e le frasi.
 // ============================================================================
 import { battuteDi } from "../../app/src/finali/frasi.ts";
@@ -22,11 +23,12 @@ import { datiPerIlSuono, regia } from "../../app/src/finali/regia.ts";
 const arg = process.argv.slice(2);
 const opzione = (nome, senza) => (arg.includes(`--${nome}`) ? arg[arg.indexOf(`--${nome}`) + 1] : senza);
 const apertura = opzione("apertura", "nero"), chiusa = opzione("chiusa", "carta");
-const varianti = (arg.find((a, i) => !a.startsWith("--") && !/^[\d.]+$/.test(a) && !["--apertura", "--chiusa"].includes(arg[i - 1])) ?? "V5,V6,V13").split(",").filter(Boolean);
+const finale = opzione("finale", "vivi");
+const varianti = (arg.find((a, i) => !a.startsWith("--") && !/^[\d.]+$/.test(a) && !["--apertura", "--chiusa", "--finale"].includes(arg[i - 1])) ?? (finale === "vivi" ? "V5,V6,V13" : "")).split(",").filter(Boolean);
 const installato = arg.includes("--installato");
 const voce = !arg.includes("--senza-voce") && !installato;
 const da = arg.includes("--da") ? Number(arg[arg.indexOf("--da") + 1]) : 0;
-const r = regia(battuteDi(varianti), { voce, computer: voce || installato, apertura, chiusa });
+const r = regia(battuteDi(varianti, finale), { voce, computer: voce || installato, apertura, chiusa });
 if (arg.includes("--tempi")) {
   const s = (t) => t.toFixed(1).padStart(6);
   console.log(`durata ${s(r.durata)} s (${Math.floor(r.durata / 60)}:${(r.durata % 60).toFixed(1).padStart(4, "0")})`);

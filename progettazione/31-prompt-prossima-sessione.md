@@ -122,8 +122,10 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 
 ## Dove siamo (8 dicembre 2026)
 
-- **Il secondo finale, «La prima nota», è progettato** (documento 43, §19): quattro quinti sono immagini di «Vivi», tre
-  inquadrature sono nuove. **Aspetta il sì dell’autore**, e la sua risposta sul quarto schermo di «Vivi».
+- **Il secondo finale, «La prima nota», è costruito e sta nella partita** (documento 43, §20; l’autore: «Sì,
+  costruiscila»), provato nell’eseguibile vero con i sottotitoli nuovi. Il filmato è consegnato (`consegne/Finale La prima nota 2026-12-08/`): **aspettano le sue note**, e la sua
+  risposta sul quarto schermo di «Vivi» (oggi la spia «motore guasto» delle automobili; la proposta è l’onda ambra anche
+  lì). Poi gli altri quattro finali, uno alla volta, con lui. Nessuna beta: solo su suo ordine.
 
 - **«Vivi» provato nell’eseguibile vero** (7 dicembre, notte; build locale di `aa5ef2d`, com’è per chi installa: senza la
   voce provvisoria). Dall’ultima mossa la scena parte, dura 3:27, i titoli salgono sul cielo, a 6:17 si torna al menu; 60
@@ -132,7 +134,7 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
   (1) le frasi scritte si leggono male sulle immagini 3D nuove (l’airlock, la mano, il ripiano). **Fatto**: ora
   sono sottotitoli al centro della banda nera in basso (l’autore: «La modalità standard dovrebbe essere quella tipo
   sottotitoli»; documento 43, §18). Di base si vedono anche
-  quando la voce c’è, nell’apertura e nei finali (l’autore: «Sì, di base»). Da riprovare nell’eseguibile prima della beta.
+  quando la voce c’è, nell’apertura e nei finali (l’autore: «Sì, di base»). Riprovati nell’eseguibile l’8 dicembre con «La prima nota»; l’apertura no.
   (2) silenzio completo da 4 a 22 secondi (tolto il portello) e da 49 a 76, le riprese da fuori: è la regola («fuori non
   c’è suono»), ma era pensata con la voce sopra. Se ne riparla quando ci sono le prese di Leonardo.
 

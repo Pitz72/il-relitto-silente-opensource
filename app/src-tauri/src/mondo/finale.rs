@@ -16,7 +16,9 @@
 //! I suoni sono quelli che il gioco ha già, approvati dall'autore: nessuno nuovo. Il guanto che si apre e la penna
 //! sulla pagina non hanno suono (dove un suono non è sicuro, meglio il silenzio: 43, §7), e il re del reattore
 //! si sente solo dove il testo lo dice nel nero, prima che entri la musica: sotto una musica una nota tenuta si
-//! sentirebbe come un'altra musica (l'autore sull'intro, 16 novembre 2026).
+//! sentirebbe come un'altra musica (l'autore sull'intro, 16 novembre 2026). L'eccezione è «La prima nota» (43, §19),
+//! che di quello parla: il reattore riprende a cantare sotto la sua musica (`C2`, che ha la stessa fondamentale), la
+//! musica arriva sulla stessa nota quando le due luci vanno a tempo, poi se ne va, e resta il reattore da solo.
 //!
 //! La musica non si abbassa e non si alza a ogni frase (l'autore, 2 novembre 2026: «fa troppo radio»): entra sotto
 //! la voce, sale una volta sola quando William ha finito e la nave se ne va, e torna sotto per la riga del
@@ -84,6 +86,18 @@ pub struct DatiFinale {
     /// entra la musica della chiusura
     #[serde(default)]
     pub musica: Option<f32>,
+    /// quale musica: «C1» per «Vivi» (di base), «C2» per «La prima nota»
+    #[serde(default)]
+    pub brano: Option<String>,
+    /// «La prima nota»: quando le due luci vanno a tempo; lì la musica arriva sul suo re tenuto
+    #[serde(default)]
+    pub accordo: Option<f32>,
+    /// «La prima nota»: la musica se ne va prima della fine, da quando a quando
+    #[serde(default)]
+    pub congeda: Option<[f32; 2]>,
+    /// «La prima nota»: la nota del reattore; comincia, è piena, comincia ad andarsene, non c'è più
+    #[serde(default)]
+    pub canto: Option<[f32; 4]>,
     /// la musica sale, quando la voce ha finito e la nave se ne va: da quando a quando
     #[serde(default)]
     pub sale: Option<[f32; 2]>,
@@ -107,6 +121,8 @@ pub enum Cue {
     Musica(f32),
     /// la musica ricomincia da capo: la copia che suonava esce mentre la nuova entra, in tanti secondi
     MusicaDaCapo(f32),
+    /// la musica suona da un suo secondo, e quella che c'era esce intanto: (da che secondo del brano, secondi)
+    MusicaDa(f32, f32),
     /// dopo un salto: la musica deve suonare; se suona già resta com'è, se no entra adesso
     MusicaRipresa,
     /// il livello della musica sopra quello che ha sotto la voce: (dB, secondi)
@@ -156,11 +172,20 @@ const INCROCIO: f32 = 8.0;
 const CODA: f32 = 1.0;
 /// Sotto questo tempo fra l'entrata e l'ultima copia non vale la pena di ricominciare: la copia che c'è basta.
 const MIN_PER_RICOMINCIARE: f32 = 20.0;
+/// Il brano di «La prima nota» (`C2`, «Sustained D bis»): da che suo secondo tiene il re, fino in fondo; e fino a quando
+/// resta pieno (poi cala da solo, e a sessanta è finito). Misurati.
+const C2_SUL_RE: f32 = 36.0;
+const C2_PIENO: f32 = 52.5;
 /// L'aria della nave e il re, in dB (0 dB di ogni strato vale circa −30 dBFS di valore efficace, come nell'intro).
 const LIV_VENT_STIVA: f32 = -18.0;
 const LIV_VENT_PLANCIA: f32 = -21.0;
 const LIV_RE: f32 = -16.0;
 const NORM_RE: f32 = 1.58;
+/// La nota del reattore in «La prima nota», in dB e in armonici: sotto la musica, e poi da sola (forte come la musica che
+/// se n'è andata: misurato). Con più armonici che nel nero della stiva: qui è quello che c'è da sentire, e 73 hertz da
+/// soli non escono da un portatile.
+const LIV_CANTO: (f32, f32) = (-20.0, 0.5);
+const LIV_CANTO_SOLO: (f32, f32) = (-16.0, 0.65);
 
 /// La partitura della scena: (secondo, cue), in ordine. Pura: si prova senza il motore.
 pub fn partitura(d: &DatiFinale) -> Vec<(f32, Cue)> {
@@ -194,6 +219,13 @@ pub fn partitura(d: &DatiFinale) -> Vec<(f32, Cue)> {
         p(a, Cue::Re(LIV_RE, 0.35, 3.5));
         p(b, Cue::Re(SPENTO, 0.0, 2.5));
     }
+    if let Some([a, piena, b, via]) = d.canto {
+        p(a, Cue::Re(LIV_CANTO.0, LIV_CANTO.1, (piena - a).max(0.5)));
+        if let Some([m, n]) = d.congeda {
+            p(m, Cue::Re(LIV_CANTO_SOLO.0, LIV_CANTO_SOLO.1, (n - m).max(0.5)));
+        }
+        p(b, Cue::Re(SPENTO, 0.0, (via - b).max(0.5)));
+    }
     // ---- la plancia: il radar, i comandi
     for t in &d.tic {
         p(*t, Cue::Tic(2000.0, -22.0, 0.25));
@@ -205,8 +237,24 @@ pub fn partitura(d: &DatiFinale) -> Vec<(f32, Cue)> {
         p(t, Cue::Spinta);
     }
 
-    // ---- la musica
-    if let Some(t0) = d.musica {
+    // ---- la musica. Quella di «La prima nota» si conta all'indietro: l'ultima copia parte quando serve perché il suo re
+    // cada sulle due luci che vanno a tempo; prima di lei tante copie quante ne servono, ognuna da un punto che la fa
+    // arrivare al suo calo mentre la seguente entra
+    if let (Some(t0), Some(accordo)) = (d.musica, d.accordo) {
+        let ultima = accordo - C2_SUL_RE;
+        if ultima > t0 + 4.0 {
+            let n = ((ultima - t0) / C2_PIENO).ceil().max(1.0);
+            let passo = (ultima - t0) / n;
+            for k in 0..n as usize {
+                p(t0 + passo * k as f32, Cue::MusicaDa(C2_PIENO - passo, if k == 0 { 4.0 } else { INCROCIO }));
+            }
+            p(ultima, Cue::MusicaDa(0.0, INCROCIO));
+        } else {
+            p(t0, Cue::MusicaDa((t0 - ultima).clamp(0.0, C2_SUL_RE), 4.0));
+        }
+        let [via, muta] = d.congeda.unwrap_or([d.durata - 4.6, d.durata - 0.6]);
+        p(via.max(t0 + 1.0), Cue::MusicaEsce((muta - via).max(0.5)));
+    } else if let Some(t0) = d.musica {
         p(t0, Cue::Musica(4.0));
         // l'ultima copia parte quando serve perché il file finisca con la scena; fra l'entrata e lei, tante copie
         // quante ne servono perché ognuna lasci il posto prima di calare
@@ -246,7 +294,10 @@ pub fn partitura(d: &DatiFinale) -> Vec<(f32, Cue)> {
             }
         }
         let uscita = prima.iter().any(|(_, q)| matches!(q, Cue::MusicaEsce(_)));
-        if !uscita && prima.iter().any(|(_, q)| matches!(q, Cue::Musica(_) | Cue::MusicaDaCapo(_))) {
+        if uscita {
+            // a quel punto la musica se n'è già andata: se sta ancora suonando (si salta da prima), se ne va adesso
+            ora.push((d.da, Cue::MusicaEsce(1.2)));
+        } else if prima.iter().any(|(_, q)| matches!(q, Cue::Musica(_) | Cue::MusicaDaCapo(_) | Cue::MusicaDa(..))) {
             ora.push((d.da, Cue::MusicaRipresa));
             if let Some(Cue::Livello(l, _)) = ultimo(&|q| matches!(q, Cue::Livello(..))) {
                 ora.push((d.da, Cue::Livello(l, 0.8)));
@@ -255,7 +306,7 @@ pub fn partitura(d: &DatiFinale) -> Vec<(f32, Cue)> {
             }
         }
         // dopo il salto la musica non ricomincia più: quella che suona arriva alla fine, ed esce con la scena
-        ora.extend(dopo.into_iter().filter(|(_, q)| !matches!(q, Cue::MusicaDaCapo(_))));
+        ora.extend(dopo.into_iter().filter(|(_, q)| !matches!(q, Cue::MusicaDaCapo(_) | Cue::MusicaDa(..))));
         c = ora;
     }
     c
@@ -286,6 +337,8 @@ pub struct Finale {
     /// le frasi di William e la musica: due lettori, perché vanno su due cursori
     voce: Lettore,
     musica: Lettore,
+    /// quale musica suona questa scena
+    brano: Pezzo,
     /// il livello della musica sopra quello che ha sotto la voce (lineare)
     liv: Scorrevole,
     /// il volume di tutta la scena (l'avvio e l'uscita)
@@ -307,6 +360,7 @@ impl Finale {
             colpi: Vec::with_capacity(MAX_COLPI),
             voce: Lettore::nuovo(sr),
             musica: Lettore::nuovo(sr),
+            brano: Pezzo::C1,
             liv: Scorrevole::nuovo(1.0),
             master: Scorrevole::nuovo(0.0),
         }
@@ -316,7 +370,7 @@ impl Finale {
     pub fn con_cartella(&mut self, cartella: PathBuf) {
         let frasi = (0..VOCI_FP.len()).map(|i| Pezzo::Fp(i as u8)).chain(REGISTRI_FP.iter().map(|(_, p)| *p));
         self.voce.biblioteca = Some(Biblioteca::nuova_con(cartella.clone(), frasi));
-        self.musica.biblioteca = Some(Biblioteca::nuova_con(cartella, [Pezzo::C1].into_iter()));
+        self.musica.biblioteca = Some(Biblioteca::nuova_con(cartella, [Pezzo::C1, Pezzo::C2].into_iter()));
     }
 
     pub fn attiva(&self) -> bool {
@@ -347,8 +401,9 @@ impl Finale {
                 self.voce.precarica(p);
             }
         }
+        self.brano = if d.brano.as_deref() == Some("C2") { Pezzo::C2 } else { Pezzo::C1 };
         if d.musica.is_some() {
-            self.musica.precarica(Pezzo::C1);
+            self.musica.precarica(self.brano);
         }
         self.master.verso(1.0, 0.3, sr);
     }
@@ -363,8 +418,8 @@ impl Finale {
         self.esegui(Cue::Fine(secondi));
     }
 
-    fn brano(&self, da: f32, entra: f32) -> Richiesta {
-        Richiesta { pezzo: Pezzo::C1, da, a: None, entra, dopo: Dopo::Niente, incrocio: 0.0, esce: 0.0, livello: LIV_MUSICA_SOTTO }
+    fn musica_da(&self, da: f32, entra: f32) -> Richiesta {
+        Richiesta { pezzo: self.brano, da, a: None, entra, dopo: Dopo::Niente, incrocio: 0.0, esce: 0.0, livello: LIV_MUSICA_SOTTO }
     }
 
     fn esegui(&mut self, c: Cue) {
@@ -372,18 +427,23 @@ impl Finale {
         match c {
             Cue::Voce(pezzo) => self.voce.avvia(Richiesta { pezzo, da: 0.0, a: None, entra: 0.02, dopo: Dopo::Niente, incrocio: 0.0, esce: 0.0, livello: LIV_VOCE }),
             Cue::Musica(entra) => {
-                let r = self.brano(0.0, entra);
+                let r = self.musica_da(0.0, entra);
                 self.musica.avvia(r);
             }
             // la copia che suonava esce nello stesso tempo in cui la nuova entra: `avvia` da solo non la fermerebbe
             Cue::MusicaDaCapo(incrocio) => {
                 self.musica.tace(incrocio);
-                let r = self.brano(DA_CAPO_DA, incrocio);
+                let r = self.musica_da(DA_CAPO_DA, incrocio);
+                self.musica.avvia(r);
+            }
+            Cue::MusicaDa(da, entra) => {
+                self.musica.tace(entra);
+                let r = self.musica_da(da, entra);
                 self.musica.avvia(r);
             }
             Cue::MusicaRipresa => {
                 if !self.musica.vivo() {
-                    let r = self.brano(DA_CAPO_DA, 2.5);
+                    let r = self.musica_da(DA_CAPO_DA, 2.5);
                     self.musica.avvia(r);
                 }
             }
@@ -618,6 +678,81 @@ mod prove {
         let re: Vec<(f32, f32)> = p.iter().filter_map(|(t, c)| if let Cue::Re(l, _, _) = c { Some((*t, *l)) } else { None }).collect();
         assert_eq!(re.len(), 2);
         assert!(re[0].1 > SPENTO && re[1].1 <= SPENTO && re[1].0 < d.musica.unwrap(), "{re:?}");
+    }
+
+    /// I momenti di «La prima nota» (`node strumenti/finali/momenti.mjs --finale prima-nota --chiusa carta-stelle`).
+    fn prima_nota_di_prova() -> DatiFinale {
+        let mut d = momenti_di_prova();
+        d.durata = 211.9;
+        d.voci = vec![
+            VoceDetta { sigla: "V1".into(), t: 72.5 },
+            VoceDetta { sigla: "N1".into(), t: 143.8 },
+            VoceDetta { sigla: "N2".into(), t: 159.0 },
+            VoceDetta { sigla: "N3".into(), t: 167.0 },
+            VoceDetta { sigla: "N4".into(), t: 175.3 },
+            VoceDetta { sigla: "V16".into(), t: 186.4 },
+        ];
+        d.rele = vec![134.5, 136.2];
+        d.spinta = Some(138.6);
+        d.musica = Some(70.25);
+        d.sale = None;
+        d.brano = Some("C2".into());
+        d.accordo = Some(158.5);
+        d.congeda = Some([170.0, 177.0]);
+        d.canto = Some([144.7, 148.9, 200.8, 205.2]);
+        d
+    }
+
+    #[test]
+    fn la_prima_nota_arriva_sul_re_con_le_due_luci_e_poi_resta_il_reattore() {
+        let mut d = prima_nota_di_prova();
+        // l'entrata vicina, com'è con la voce, e più lontana, come quando le frasi si leggono
+        for musica in [70.25, 63.0, 20.0] {
+            d.musica = Some(musica);
+            let p = partitura(&d);
+            let copie: Vec<(f32, f32)> = p.iter().filter_map(|(t, c)| if let Cue::MusicaDa(da, _) = c { Some((*t, *da)) } else { None }).collect();
+            assert_eq!(copie[0].0, musica);
+            let (t, da) = *copie.last().unwrap();
+            assert!((t + C2_SUL_RE - da - 158.5).abs() < 0.01, "il re non cade con le due luci: {copie:?}");
+            // ogni copia lascia il posto prima di finire, e non prima di essere arrivata dove comincia a calare
+            for w in copie.windows(2) {
+                assert!(w[0].1 >= 0.0 && (w[0].1 + w[1].0 - w[0].0 - C2_PIENO).abs() < 0.01, "{copie:?}");
+            }
+            assert!(!p.iter().any(|(_, c)| matches!(c, Cue::Musica(_) | Cue::MusicaDaCapo(_))), "suona anche la musica di «Vivi»");
+            assert_eq!(quando(&p, &|c| matches!(c, Cue::MusicaEsce(_))), vec![170.0]);
+        }
+        // saltando alla riga del registro: la musica se ne va, la nota del reattore c'è
+        d.da = 184.8;
+        let p = partitura(&d);
+        assert_eq!(quando(&p, &|c| matches!(c, Cue::MusicaEsce(_))), vec![184.8]);
+        assert!(p.iter().any(|(t, c)| *t == 184.8 && matches!(c, Cue::Re(l, _, _) if *l > SPENTO)));
+        assert!(!p.iter().any(|(_, c)| matches!(c, Cue::MusicaRipresa | Cue::MusicaDa(..))));
+    }
+
+    #[test]
+    fn la_prima_nota_suona_dai_file() {
+        let Some((mut f, sr)) = con_i_file() else { return };
+        let d = prima_nota_di_prova();
+        f.avvia(&d);
+        for _ in 0..600 {
+            f.musica.passo(0.0);
+            if f.musica.biblioteca.as_ref().is_some_and(|b| b.pronto(Pezzo::C2).is_some()) {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+        let sez = rendi(&mut f, d.durata + 2.0, sr);
+        // dall'entrata al congedo nessun buco; poi niente musica, e la nota da sola, forte più o meno come lei
+        let mut s = 76.0;
+        while s < 168.0 {
+            assert!(media(&sez, s, s + 2.0, 1) > -52.0, "un buco nella musica a {s:.0} s ({:.1} dB)", media(&sez, s, s + 2.0, 1));
+            s += 2.0;
+        }
+        assert!(media(&sez, 179.0, 200.0, 1) < -90.0, "la musica non se n'è andata ({:.1} dB)", media(&sez, 179.0, 200.0, 1));
+        let (sotto, sola) = (media(&sez, 150.0, 168.0, 0), media(&sez, 179.0, 199.0, 0));
+        assert!(sola > sotto + 2.0 && sotto > -60.0, "la nota del reattore: {sotto:.1} dB sotto la musica, {sola:.1} da sola");
+        assert!(media(&sez, 207.5, 211.0, 0) < sola - 28.0, "sulle stelle si sente ancora il reattore ({:.1} dB)", media(&sez, 207.5, 211.0, 0));
+        assert!(!f.attiva());
     }
 
     fn rendi(f: &mut Finale, secondi: f32, sr: f32) -> Vec<(f32, f32, f32, f32)> {

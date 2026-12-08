@@ -59,7 +59,7 @@ export interface CameraPlancia3D {
   nelVetro: number;
 }
 
-export type RipresaPlanciaFinale = "risveglio" | "oblo" | "plancia" | "radio" | "comandi";
+export type RipresaPlanciaFinale = "risveglio" | "oblo" | "plancia" | "radio" | "comandi" | "reattore" | "luci";
 
 export interface StatoPlancia3DFinale {
   ripresa: RipresaPlanciaFinale;
@@ -74,8 +74,35 @@ export interface StatoPlancia3DFinale {
   grafici: number;
   motore: number;
   asse: number;
+  /** «La prima nota» (43, §19): il quarto schermo è quello del reattore: quanto si è alzata la sua onda, e la luce del
+   *  suo respiro (0–1). Se manca, è lo schermo del motore di «Vivi» */
+  onda?: readonly [number, number];
+  /** «La prima nota», le due luci: quanto sono spenti gli schermi di sotto, il grafico di sopra, il radar, la console e
+   *  le plafoniere (0–1) */
+  spente?: readonly number[];
   ridotta: boolean;
   ridotto: boolean;
+}
+
+/** «La prima nota»: il seme sul ripiano, dove lo mette il progetto di Blender (`mano_plancia3d.py`), e quanto è grande:
+ *  i tre raggi e di quanti gradi è girato sul piano. Nella plancia larga è piccolo, ma c'è. */
+const SEME = { posto: [0.24, 0.869, 0.46] as V3, raggi: [0.0124, 0.0106, 0.0205] as V3, gira: 52 };
+
+/** La mandorla del seme, in triangoli: posizione e normale di ogni vertice, nel mondo. */
+function formaDelSeme(): Float32Array {
+  const punte = 18, spicchi = 16, [a, b, c] = SEME.raggi, g = rad(SEME.gira);
+  const punto = (i: number, j: number) => {
+    const z = -Math.cos((Math.PI * i) / punte), r = Math.pow(Math.max(0, 1 - z * z), 0.72), f = (2 * Math.PI * j) / spicchi;
+    const x = r * Math.cos(f) * a, y = r * Math.sin(f) * b, zz = z * c;
+    const n = norm([Math.cos(f) / a, Math.sin(f) / b, (1.44 * z * Math.pow(Math.max(0.02, 1 - z * z), -0.28)) / c]);
+    const gira = ([p, q, s]: V3): V3 => [p * Math.cos(g) + s * Math.sin(g), q, -p * Math.sin(g) + s * Math.cos(g)];
+    const P = gira([x, y, zz]), N = gira(n);
+    return [P[0] + SEME.posto[0], P[1] + SEME.posto[1], P[2] + SEME.posto[2], ...N];
+  };
+  const v: number[] = [];
+  for (let i = 0; i < punte; i++)
+    for (let j = 0; j < spicchi; j++) for (const [p, q] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) v.push(...punto(i + p, j + q));
+  return new Float32Array(v);
 }
 
 // ---- vettori e matrici -----------------------------------------------------
@@ -246,6 +273,30 @@ export function cameraPlancia3DFinale(st: StatoPlancia3DFinale): CameraPlancia3D
       nelVetro: 0,
     };
   }
+  if (st.ripresa === "reattore") {
+    // «La prima nota»: lo schermo del reattore da vicino, un poco di scorcio; la camera ci si accosta appena
+    return {
+      pos: mix3([0.52, 1.33, 1.18], [0.57, 1.335, 1.185], k),
+      mira: [1.36, 1.394, 1.238],
+      fovX: rad(39),
+      fuocoDist: mix(0.84, 0.79, k),
+      apertura: 0.30,
+      nelVetro: 0,
+    };
+  }
+  if (st.ripresa === "luci") {
+    // «La prima nota»: la plancia larga dalla poltrona, con il seme sul ripiano, l'oblò e lo schermo del reattore;
+    // mentre le luci si spengono la camera si stringe piano sulle due che restano
+    const e = morbido(k) * 0.5 + k * 0.5;
+    return {
+      pos: mix3([-0.35, 1.42, 1.80], [-0.31, 1.415, 1.76], e),
+      mira: mix3([0.72, 1.14, 0.4], [0.71, 1.135, 0.72], e),
+      fovX: mix(1.42, 1.24, e),
+      fuocoDist: 1.7,
+      apertura: 0.10,
+      nelVetro: 0,
+    };
+  }
   // comandi: la parete destra con tutti e quattro i monitor interamente inquadrati mentre si svegliano
   return {
     pos: mix3([0.24, 1.25, 1.56], [0.30, 1.25, 1.50], k),
@@ -373,6 +424,11 @@ uniform vec3 uPlafSX, uPlafDX, uSpiaAra, uPosRadar, uPosRosso, uPosRele, uPosObl
 uniform float uRadarVivo, uRosso, uRele, uFaro, uT;
 uniform vec4 uSchermi;
 uniform float uSeme, uRadioLuce, uMotoreLuce, uBuio, uAsse;
+// «La prima nota»: l'onda del reattore (meno di zero: lo schermo del motore di «Vivi»), la sua luce, dove è arrivata;
+// la console spenta;
+// il corpo del seme; gli schermi si spengono senza il lampo
+uniform vec3 uOnda;
+uniform float uSpenta, uSemeCorpo, uQuieta;
 uniform int uPassataVetro;
 
 const float PI = 3.14159265;
@@ -549,7 +605,7 @@ void main() {
         float banda = smoothstep(0.0, 0.50, w);
         float visY = smoothstep(banda * 0.54 + 0.025, banda * 0.54 - 0.018, abs(cuv.y - 0.5));
         float acceso = visY * smoothstep(0.01, 0.35, w);
-        float flash = exp(-pow((w - 0.24) / 0.13, 2.0)) * 0.72 * visY * step(0.01, w) * step(w, 0.99);
+        float flash = exp(-pow((w - 0.24) / 0.13, 2.0)) * 0.72 * visY * step(0.01, w) * step(w, 0.99) * (1.0 - uQuieta);
         vec3 baseEmi = alb * (0.78 * acceso * scan);
 
         if (col == 0 && rig == 1 && acceso > 0.01) {
@@ -598,6 +654,26 @@ void main() {
             float vis = smoothstep(0.0, 0.35, uAsse) * (1.0 - 0.45 * smoothstep(2.8, 4.4, uAsse));
             baseEmi += vec3(0.55, 1.50, 0.78) * max(linea, tacca) * vis * acceso;
           }
+        } else if (col == 1 && rig == 0 && acceso > 0.01 && uOnda.x >= 0.0) {
+          // «La prima nota»: lo schermo del reattore. Una linea ambra, piatta; quando il reattore ricomincia a cantare
+          // diventa un'onda larga e lenta, che respira con la sua luce
+          alb = vec3(0.016, 0.013, 0.010);
+          vec2 px = fwidth(cuv);
+          vec2 quadri = cuv * vec2(8.0, 10.0);
+          vec2 lq = abs(fract(quadri + 0.5) - 0.5) / max(fwidth(quadri), 1e-4);
+          float griglia = max(1.0 - smoothstep(0.35, 1.1, lq.x), 1.0 - smoothstep(0.35, 1.1, lq.y));
+          float x = 6.28318 * (cuv.x * 2.0 - uOnda.z);
+          float alta = 0.205 * uOnda.x * (0.80 + 0.20 * uOnda.y);
+          float centro = 0.5 + alta * sin(x);
+          float pende = alta * cos(x) * 12.566;
+          float d = abs(cuv.y - centro) / sqrt(1.0 + pende * pende * 1.3);
+          float spessa = max(0.009, px.y * 0.9);
+          float linea = 1.0 - smoothstep(spessa * 0.55, spessa * 1.55, d);
+          float luce = mix(0.62, 0.40 + 0.95 * uOnda.y, smoothstep(0.0, 0.25, uOnda.x));
+          float orlo = smoothstep(0.0, 0.06, cuv.x) * smoothstep(0.0, 0.06, 1.0 - cuv.x);
+          baseEmi = vec3(0.0085, 0.0030, 0.0006) * (0.5 + luce) + vec3(0.034, 0.013, 0.0024) * griglia * (0.35 + 0.65 * luce);
+          baseEmi += orlo * luce * (vec3(1.75, 0.82, 0.20) * linea + vec3(0.42, 0.155, 0.022) * exp(-d * d / 0.0010) + vec3(0.050, 0.017, 0.0024) * exp(-d / 0.09));
+          baseEmi *= acceso * scan;
         } else if (col == 1 && rig == 0 && acceso > 0.01) {
           // 4° ENG-WARN: icona motore che sale in pressione + 5 celle di spinta in basso che si accendono in sequenza!
           float pulsa = 1.0 + 0.16 * sin(uT * 7.2) * w;
@@ -626,7 +702,7 @@ void main() {
   } else if (vTipo == 5) {
     // Monitor verde del radar: tessitura viva aggiornata a ogni fotogramma, verde fosforo pulito e leggibile
     vec3 radCol = texture(uRadar, vUV0).rgb;
-    alb = radCol * 0.28;
+    alb = radCol * (0.28 * min(uRadarVivo, 1.0));
     emi = radCol * (0.94 * uRadarVivo);
     ruv = 0.20;
     met = 0.0;
@@ -648,7 +724,20 @@ void main() {
     emi = (vSub == 2) ? vec3(1.0, 0.30, 0.02) * 7.5 : vec3(0.86, 0.93, 1.0) * 3.8;
     ruv = 0.15;
     met = 0.0;
+  } else if (vTipo == 10) {
+    // «La prima nota»: il seme sul ripiano, scuro, con le sue vene verdi accese da dentro
+    float vene = smoothstep(0.10, 0.0, abs(rumore(vPos * 210.0) - 0.5));
+    alb = vec3(0.060, 0.058, 0.030);
+    ruv = 0.34;
+    met = 0.0;
+    gi = vec3(0.16, 0.19, 0.22);
+    occSpec = 0.5;
+    emi = (vec3(0.05, 0.62, 0.22) + vec3(0.35, 1.9, 0.85) * vene) * uSemeCorpo;
   }
+  // la console che si spegne: i suoi schermi bianchi, il pannello di sinistra, le plafoniere, la spia
+  if (vTipo == 2 || vTipo == 3 || vTipo == 7 || vTipo == 9 || (vTipo == 4 && vPos.x < 0.0)) emi *= 1.0 - uSpenta;
+  // e i tasti bianchi e la carta del poster, che nel buio resterebbero le cose più chiare
+  if (uSpenta > 0.0) alb *= 1.0 - 0.62 * uSpenta * smoothstep(0.30, 0.70, max(alb.r, max(alb.g, alb.b)));
 
   // 1. Diffusa fisica dalla cottura Cycles GI (profondità e contrasto coerenti con plancia.webp!)
   vec3 c = alb * (1.0 - met * 0.86) * gi * 0.68;
@@ -697,7 +786,8 @@ void main() {
     c += lucePunto(vPos, N, V, alb, met, ruv, vec3(-0.44, 1.05, 0.28), vec3(1.0, 0.56, 0.14) * (0.34 * uRadioLuce), 0.22);
   }
   // Riverbero caldo del monitor del motore quando si sveglia in «comandi»
-  if (uMotoreLuce > 0.004) {
+  // (nella «Prima nota» non sui vetri degli schermi: ci lascerebbe una macchia tonda)
+  if (uMotoreLuce > 0.004 && !(uOnda.x >= 0.0 && vTipo == 4 && vSub == 1)) {
     c += lucePunto(vPos, N, V, alb, met, ruv, vec3(1.18, 1.38, 1.02), vec3(1.0, 0.48, 0.10) * (0.48 * uMotoreLuce), 0.36);
   }
   if (uBuio > 0.001) {
@@ -1165,6 +1255,30 @@ export class Plancia3D {
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, this.radarCanvas);
   }
 
+  /** Il seme sul ripiano («La prima nota»): la sua forma si fa la prima volta che serve. */
+  private seme: { vao: WebGLVertexArrayObject; n: number } | null = null;
+  private disegnaSeme(): void {
+    const gl = this.gl;
+    if (!this.seme) {
+      const v = formaDelSeme(), vao = gl.createVertexArray()!;
+      gl.bindVertexArray(vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.enableVertexAttribArray(1);
+      gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+      gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+      this.seme = { vao, n: v.length / 6 };
+    }
+    gl.bindVertexArray(this.seme.vao);
+    // gli altri attributi sono uguali per tutti i vertici: il tipo 10 dello shader, nient'altro (la normale ha tre
+    // numeri: il quarto vale uno, che per il seme non conta)
+    gl.vertexAttrib4f(2, 0, 0, 0, 0);
+    gl.vertexAttrib4f(3, 0, 0, 0, 0);
+    gl.vertexAttrib4f(4, 0, 0, 0, 10 / 255);
+    gl.drawArrays(gl.TRIANGLES, 0, this.seme.n);
+  }
+
   /**
    * Disegna la plancia 3D sopra lo spazio già reso in `scenaSpazio`, fonde i due strati
    * e applica la profondità di campo ottica (DoF) guidata dallo Z-buffer reale, scrivendo
@@ -1195,17 +1309,22 @@ export class Plancia3D {
     const tc = f ? f.t : Math.max(0, stato.t - (stato.tempi?.C0 ?? 0));
     this.aggiornaRadar(f && f.ridotto ? tc * 0.5 : tc, !!f);
 
-    const radarVivo = 0.94 + 0.06 * Math.sin(tc * 2 * Math.PI * 0.37);
+    // «La prima nota»: le luci della plancia che si spengono, una dopo l'altra
+    const sp = (i: number) => morbido(f?.spente?.[i] ?? 0);
+    const radarVivo = (0.94 + 0.06 * Math.sin(tc * 2 * Math.PI * 0.37)) * (1 - sp(2));
     const rosso = f ? 0 : stato.ridotto ? 0.6 : 0.2 + 0.8 * Math.sin((tc % 1) * Math.PI) ** 2;
     const rele = f || !stato.tempi ? 0 : morbido(fra(stato.t, stato.tempi.faro - 0.05, stato.tempi.faro + 0.1));
     const schermi: [number, number, number, number] = f
-      ? [morbido(f.colonne), morbido(f.grafici), morbido(f.motore), morbido(f.bio ?? f.colonne)]
+      ? [morbido(f.colonne) * (1 - sp(0)), morbido(f.grafici) * (1 - sp(1)), morbido(f.motore), morbido(f.bio ?? f.colonne) * (1 - sp(0))]
       : [1, 1, 1, 1];
-    const semeLuce = f ? (f.ripresa === "plancia" ? f.seme : f.ripresa === "radio" ? f.mensola * 0.28 : 0) : 0;
-    const posSeme: V3 = f?.ripresa === "radio" ? [0.24, 0.90, 0.46] : [-0.26, 0.84, 1.15];
+    const luci = f?.ripresa === "luci";
+    const buio = luci ? 0.35 + 0.2 * (sp(0) + sp(1) + sp(2)) + 0.3 * sp(3) + 1.0 * sp(4) : f && f.ripresa === "plancia" ? 1 : 0;
+    // il buio toglie luce a tutto, anche alle due luci che restano: la riprendono qui
+    const resta = luci ? 1 / (1 - 0.34 * buio) : 1;
+    const semeLuce = f ? (f.ripresa === "plancia" ? f.seme : f.ripresa === "radio" ? f.mensola * 0.28 : luci ? f.mensola * 0.05 * resta : 0) : 0;
+    const posSeme: V3 = luci ? [0.24, 0.93, 0.46] : f?.ripresa === "radio" ? [0.24, 0.90, 0.46] : [-0.26, 0.84, 1.15];
     const radioLuce = f && f.ripresa === "radio" ? f.radio : 0;
-    const motoreLuce = f ? morbido(f.motore) : 0;
-    const buio = f && f.ripresa === "plancia" ? 1 : 0;
+    const motoreLuce = f ? morbido(f.motore) * (f.onda ? (0.22 + (f.ripresa === "reattore" ? 2.1 : 1.0) * f.onda[1]) * resta : 1) : 0;
     const asse = f ? (f.ridotto && f.asse >= 0 ? 10 : f.asse) : -1;
 
     // Rettangolo di viewport WebGL (origine in basso a sinistra)
@@ -1250,6 +1369,11 @@ export class Plancia3D {
     gl.uniform1f(Pp.u.uMotoreLuce, motoreLuce);
     gl.uniform1f(Pp.u.uBuio, buio);
     gl.uniform1f(Pp.u.uAsse, asse);
+    // l'onda scorre piano: una cresta attraversa mezzo schermo in sei secondi; con il movimento ridotto sta ferma
+    gl.uniform3f(Pp.u.uOnda, f?.onda ? f.onda[0] : -1, f?.onda ? f.onda[1] : 0, f?.ridotto ? 0.1 : (tc * 0.16) % 1);
+    gl.uniform1f(Pp.u.uSpenta, sp(3));
+    gl.uniform1f(Pp.u.uSemeCorpo, luci && f ? f.mensola : 0);
+    gl.uniform1f(Pp.u.uQuieta, luci ? 1 : 0);
 
     const bindTex: [string, WebGLTexture][] = [
       ["uBase", this.tex.base],
@@ -1272,8 +1396,10 @@ export class Plancia3D {
     // 1a. Opachi (scrivono profondità e alfa 1; il foro dell'oblò resta a alfa 0!)
     gl.uniform1i(Pp.u.uPassataVetro, 0);
     gl.drawElements(gl.TRIANGLES, this.opachi, gl.UNSIGNED_INT, 0);
+    if (luci) this.disegnaSeme();
 
     // 1b. Vetri ottici trasparenti (blending premoltiplicato leggero sopra gli opachi e sopra il buco dell'oblò!)
+    gl.bindVertexArray(this.vao);
     gl.enable(gl.BLEND);
     gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.depthMask(false);

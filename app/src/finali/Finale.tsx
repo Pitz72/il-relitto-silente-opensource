@@ -1,5 +1,5 @@
 // ============================================================================
-//  La scena di un finale (43-le-scene-dei-finali.md): per ora «Vivi», con il risveglio comune.
+//  La scena di un finale (43-le-scene-dei-finali.md): «Vivi» e «La prima nota», con il risveglio comune.
 //  È fatta come l'intro (intro/Intro.tsx): un palco 16:9, il formato 2,39:1 con le bande, la pellicola; ogni
 //  fotogramma si disegna dal tempo, fuori da React. Che cosa si vede a ogni secondo lo dice la regia (regia.ts),
 //  che lo ricava dalle frasi che il motore ha stampato per quella partita e dai tempi della voce.
@@ -10,6 +10,8 @@
 //                    (strumenti/finali/pugno.py); il battito verde è l'immagine accesa posata sulla spenta
 //    la plancia, il ripiano, la radio, i comandi
 //    la partenza     i reattori si accendono e la Santa Maria se ne va verso il Sole
+//    «La prima nota» (§19) al posto della partenza: lo schermo del reattore, il seme e il reattore che si mettono a
+//                    tempo, la plancia che si spegne e le due luci che restano
 //    il registro     la riga che William firma, scritta a mano mentre il computer di bordo la dice (registro.ts)
 //  Si salta con Esc, Spazio o un clic: dalla scena alla riga del registro; ancora una volta, ai titoli di coda.
 //  Con il movimento ridotto ogni inquadratura ha la sua versione ferma (§2 dello storyboard).
@@ -26,7 +28,7 @@ import { BANDA, otticaOblo } from "../intro/plancia";
 import { MUSO, PARTENZA, Scala, SOLA, SOLE_NAVE } from "../intro/scala";
 import { tipografico, type Battuta } from "./frasi";
 import { PlanciaDelFinale, PIENO, posa, type Interno, type Stato } from "./plancia";
-import { APERTURA, battito, datiPerIlSuono, formatoTempo, fra, giroA, luceDelTratto, metamorfosiA, morbido, opacitaDetta, regia, scrittaA, trattoA, VOLTA, type Apertura, type Chiusa, type Momenti, type Regia, type Ripresa } from "./regia";
+import { APERTURA, battito, datiPerIlSuono, formatoTempo, fra, giroA, luceDelTratto, metamorfosiA, morbido, opacitaDetta, regia, respiro, scrittaA, SPEGNE, trattoA, VOLTA, type Apertura, type Chiusa, type Momenti, type Regia, type Ripresa } from "./regia";
 import { disegnaRegistro, disegnaRegistroVersoCielo, scriviSulCielo, type Area } from "./registro";
 import Titoli, { type TitoliVivi } from "../riconoscimenti/Titoli";
 import "../stile/caratteri.css";
@@ -55,6 +57,8 @@ interface Immagini {
   manoAccesa: HTMLImageElement;
   ripianoSpento: HTMLImageElement;
   ripianoAcceso: HTMLImageElement;
+  /** «La prima nota»: la luce ambra del reattore sul ripiano, su fondo nero (si somma) */
+  ripianoAmbra: HTMLImageElement | null;
   /** la stiva / airlock 3D in prima persona: immagine nitida, sfocatura per offuscamento e sequenza caduta POV */
   stiva: Sfocate | null;
   airlock: { base: HTMLImageElement; offuscata: HTMLCanvasElement; caduta: HTMLImageElement[] } | null;
@@ -212,6 +216,7 @@ function disegnaRadarSuFoto(
 /** quanto si avvicina la camera al seme, al più: le immagini ferme sono larghe 2400 punti per un quadro di 1920 */
 const VICINO_MANO = 1.22;
 const VICINO_RIPIANO = 1.07;
+const VICINO_ACCORDO = 1.14;
 /** la radio chiama: la sua luce sale e scende una volta ogni tanti secondi */
 const RADIO_PERIODO = 2.6;
 /** con il movimento ridotto la nave che parte resta ferma a questa parte del suo viaggio */
@@ -618,6 +623,9 @@ const NOMI: Record<Ripresa, string> = {
   radio: "la radio",
   comandi: "i comandi",
   partenza: "la partenza",
+  reattore: "il reattore",
+  accordo: "a tempo",
+  luci: "le due luci",
   registro: "il registro",
 };
 const COLORI: Record<Ripresa, string> = {
@@ -632,6 +640,9 @@ const COLORI: Record<Ripresa, string> = {
   radio: "#f2c46d",
   comandi: "#5fd4dc",
   partenza: "#f2a03d",
+  reattore: "#f2a03d",
+  accordo: "#8bf0a2",
+  luci: "#f2c46d",
   registro: "#e6eae8",
 };
 
@@ -642,7 +653,11 @@ const caso = (a: number, b = 0) => {
 };
 /** Un cammino a velocità costante che parte da fermo senza strappo: il primo tratto (`a`) accelera, poi va diritto. */
 const avvio = (u: number, a = 0.12) => (u < a ? (u * u) / (2 * a) : u - a / 2) / (1 - a / 2);
-const eInterno = (r: Ripresa): r is Interno => r === "risveglio" || r === "oblo" || r === "plancia" || r === "radio" || r === "comandi";
+const eInterno = (r: Ripresa): r is Interno | "reattore" | "luci" => r === "risveglio" || r === "oblo" || r === "plancia" || r === "radio" || r === "comandi" || r === "reattore" || r === "luci";
+/** senza la plancia 3D le inquadrature della «Prima nota» si vedono da quelle che la plancia dipinta ha già */
+const dipinta = (r: Interno | "reattore" | "luci"): Interno => (r === "reattore" ? "comandi" : r === "luci" ? "plancia" : r);
+/** «La prima nota»: quanto è abbassata la luce della stanza quando il seme e il reattore si mettono a tempo */
+const PENOMBRA = 0.2;
 
 export default function Finale({
   battute,
@@ -818,6 +833,8 @@ export default function Finale({
             return [];
           }
         };
+        // la luce del reattore sul ripiano serve solo alla «Prima nota»; se manca, il ripiano resta com'è
+        const ambra = reg.current.momenti.reattore ? immagine(new URL("./finali/prima-nota/ripiano-ambra.webp", location.href).href).catch(() => null) : Promise.resolve(null);
         const [, , hd, sfocata, manoSpenta, manoAccesa, ripianoSpento, ripianoAcceso, ...pugno] = await Promise.all([
           m.carica(`${intro}nave/`),
           m.caricaPlancia(`${intro}plancia/`).catch(() => undefined),
@@ -840,6 +857,8 @@ export default function Finale({
         m.prepara("sola");
         m.prepara("partenza");
         const [airBase, stiva, caduta] = await Promise.all([vistaAirlock, vistaStiva, caricaCaduta()]);
+        const ripianoAmbra = await ambra;
+        if (ripianoAmbra) await Promise.race([ripianoAmbra.decode().catch(() => undefined), attesa(1500)]);
         const airOff = airBase ? fuoriFuoco(airBase)?.forte ?? null : null;
         immagini.current = {
           plancia: new PlanciaDelFinale({ hd, sfocata }),
@@ -848,6 +867,7 @@ export default function Finale({
           manoAccesa,
           ripianoSpento,
           ripianoAcceso,
+          ripianoAmbra,
           stiva: stiva ? fuoriFuoco(stiva) : null,
           airlock: airBase && airOff ? { base: airBase, offuscata: airOff, caduta } : null,
         };
@@ -916,7 +936,8 @@ export default function Finale({
       const sulCielo = R.chiusa === "stelle" && rip === "registro";
       const cartaStelle = R.chiusa === "carta-stelle" && rip === "registro";
       const meta = cartaStelle ? metamorfosiA(mo, t) : 0;
-      const partenza = rip === "partenza" ? tr : sulCielo || cartaStelle ? R.tratti.find((x) => x.ripresa === "partenza") : undefined;
+      // (in «La prima nota» la partenza non si vede: il cielo della chiusa è lo stesso)
+      const partenza = rip === "partenza" ? tr : sulCielo || cartaStelle ? (R.tratti.find((x) => x.ripresa === "partenza") ?? tr) : undefined;
 
       // 1. lo spazio (WebGL): fuori, la nave; dentro, quello che si vede dall'oblò (solo le stelle)
       let gl = false;
@@ -955,13 +976,16 @@ export default function Finale({
         gl = true;
       } else if (eInterno(rip)) {
         const k = fermo ? 0.5 : fra(t, tr.inizio, tr.fine);
-        const ps = posa(rip, k);
+        const ps = posa(dipinta(rip), k);
         // il risveglio: la plancia viene a fuoco mentre sale dal nero
         const fuoco = rip === "risveglio" ? morbido(fra(dentro, 0.8, 4.8)) : 1;
         const acceso = (quando: number | null, in_: number) => (quando === null ? 0 : fra(t, quando, quando + in_));
         const chiama = rip === "radio" ? 0.5 - 0.5 * Math.cos((2 * Math.PI * Math.max(0, dentro - 0.4)) / RADIO_PERIODO) : 0;
+        // «La prima nota»: lo schermo del reattore, e le luci della plancia che si spengono
+        const onda = mo.reattore ? ([morbido(fra(t, mo.reattore.alza[0], mo.reattore.alza[1])), respiro(mo, t)] as const) : undefined;
+        const spente = rip === "luci" ? mo.spengono.map((x) => fra(t, x, x + SPEGNE.dura)) : undefined;
         interno = {
-          q: rip,
+          q: dipinta(rip),
           posa: ps,
           stato: {
             t,
@@ -991,6 +1015,8 @@ export default function Finale({
               grafici: interno.stato.grafici,
               motore: interno.stato.motore,
               asse: interno.stato.asse,
+              onda,
+              spente,
               ridotta: o.ridotta,
               ridotto: fermo,
             },
@@ -1019,7 +1045,7 @@ export default function Finale({
       // 2. la tela: la plancia (solo se ripiego 2D), la mano, il ripiano, la pagina del registro, l'airlock 3D
       const cv = tela.current;
       const stiva = rip === "nero" && (I?.airlock || I?.stiva) ? mo.stiva : null;
-      const sullaTela = !!interno || rip === "pugno" || rip === "ripiano" || (rip === "registro" && vero <= R.durata) || !!stiva;
+      const sullaTela = !!interno || rip === "pugno" || rip === "ripiano" || rip === "accordo" || (rip === "registro" && vero <= R.durata) || !!stiva;
       if (cv) {
         cv.style.visibility = sullaTela && I ? "visible" : "hidden";
         if (sullaTela && I) {
@@ -1066,6 +1092,22 @@ export default function Finale({
             posa2(I.ripianoSpento, 2400, 1004, vicino, SEME_RIPIANO);
             posa2(I.ripianoAcceso, 2400, 1004, vicino, SEME_RIPIANO, battito(mo, t));
             disegnaRadarSuFoto(g, q, vicino, SEME_RIPIANO, t, RADAR_RIPIANO, 3.0, fermo);
+          } else if (rip === "accordo") {
+            // «La prima nota»: la stessa inquadratura, più in penombra; il verde del seme e l'ambra del reattore, che
+            // arriva da destra, battono ognuno per conto suo, e poi insieme
+            const vicino = fermo ? VICINO_RIPIANO : VICINO_RIPIANO + (VICINO_ACCORDO - VICINO_RIPIANO) * fra(t, tr.inizio, tr.fine);
+            posa2(I.ripianoSpento, 2400, 1004, vicino, SEME_RIPIANO);
+            posa2(I.ripianoAcceso, 2400, 1004, vicino, SEME_RIPIANO, battito(mo, t));
+            disegnaRadarSuFoto(g, q, vicino, SEME_RIPIANO, t, RADAR_RIPIANO, 3.0, fermo);
+            g.fillStyle = `rgba(0,0,0,${PENOMBRA})`;
+            g.fillRect(q.x, q.y, q.w, q.h);
+            if (I.ripianoAmbra) {
+              g.globalCompositeOperation = "lighter";
+              // un terzo in più di quella resa, perché il respiro si veda anche da lontano
+              posa2(I.ripianoAmbra, 2400, 1004, vicino, SEME_RIPIANO, respiro(mo, t));
+              posa2(I.ripianoAmbra, 2400, 1004, vicino, SEME_RIPIANO, 0.35 * respiro(mo, t));
+              g.globalCompositeOperation = "source-over";
+            }
           } else if (sulCielo) scriviSulCielo(g, q, mo.righe, t, fermo, scrittaA(mo, t));
           else if (cartaStelle) disegnaRegistroVersoCielo(g, q, mo.righe, t, fermo, meta, scrittaA(mo, t));
           else if (rip === "registro") disegnaRegistro(g, q, mo.righe, t, fermo);

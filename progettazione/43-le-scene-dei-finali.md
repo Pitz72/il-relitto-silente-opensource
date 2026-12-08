@@ -756,7 +756,7 @@ L’autore: «le frasi saranno tutte recitate. La modalità standard dovrebbe es
 ## 19. «La prima nota», il progetto (8 dicembre 2026)
 
 L’autore: «ora dobbiamo progettare il secondo finale e capire quanto del materiale del primo finale può essere
-riutilizzato». **Aspetta il suo sì**: niente è costruito. Prende il posto della tabella del §5.
+riutilizzato». **Costruito con il suo sì** («Sì, costruiscila»): com’è venuto è nel §20. Prende il posto della tabella del §5.
 
 **L’idea.** Non più due onde sullo stesso schermo: se uno strumento della nave vede il seme, il testo («nessuno le
 sente tranne me») non è più vero. Il reattore è una luce ambra, il seme una luce verde. Respirano ognuno per conto
@@ -795,3 +795,42 @@ mentre William dà la spinta. Qui non può stare: la mia raccomandazione è l’
 all’autore, che quella scena l’ha approvata com’è.
 
 Il bozzetto: `consegne/La prima nota - bozzetto 2026-12-08.jpg` (fuori da git).
+
+## 20. «La prima nota», costruita (8 dicembre 2026)
+
+L’autore: «Sì, costruiscila». È dentro la partita, dura 3:32 con la voce provvisoria (3:47 quando le frasi si leggono),
+e il filmato è consegnato: **aspetta le sue note**. «Vivi» non è toccato: il suo quarto schermo resta com’è finché non
+risponde.
+
+**Com’è fatta.** Le frasi sono nella stessa tabella di «Vivi» (`frasi.ts`): quelle di un finale solo hanno `solo`, le altre
+sono comuni, e `frasiDi(finale)` dà le une e le altre in ordine. Tre inquadrature nuove nella regia:
+
+- **`reattore`** (`plancia3d.ts`): lo schermo da vicino. Una linea ambra piatta che su «ricomincia» si alza in un’onda, in
+  quattro secondi; la sua luce respira sulla parete. Lo schermo lo disegna lo shader (`uOnda`; sotto zero c’è quello di
+  «Vivi»).
+- **`accordo`**: il ripiano di «Vivi», un poco in penombra, con in più la luce ambra da destra
+  (`finali/prima-nota/ripiano-ambra.webp`, resa da `strumenti/finali/ripiano_ambra.py`: è solo la luce, su fondo nero, e la
+  scena la somma quanta ne serve). Il reattore respira ogni 2,4 secondi, il seme ogni 2,1: allo stacco sono l’uno contro
+  l’altro, il seme lo raggiunge da sé in sei secondi, e poi ne prende il passo. La frase arriva quando vanno insieme.
+- **`luci`**: la plancia larga. Mentre lui parla si spengono gli schermi di sotto, il grafico, il radar, la console, le
+  plafoniere; la camera si stringe piano. Restano il seme (una mandorla vera, in 3D, sul ripiano), l’onda e le stelle.
+
+**Il suono** (`mondo/finale.rs`). La musica è `C2`, contata all’indietro perché il suo re tenuto cominci quando le due luci
+vanno a tempo. Se ne va durante `N3`; su «Basta così.» c’è solo la nota del reattore, forte come la musica che c’era
+(−30 dBFS misurati; sotto la musica −34). Tace mentre la carta diventa spazio. Chi salta alla riga del registro sente la
+nota e non la musica. Nessun suono nuovo.
+
+**La posizione della luce ambra** sul ripiano è un poco più avanti e più in basso dello schermo vero: dal suo posto
+finiva quasi tutta sul telaio del radar, e sul metallo accanto al seme non si vedeva niente.
+
+**Prove**: tre nuove in `app/prove/finali.test.ts` (le due luci opposte e poi insieme, mai più di un colpo al secondo,
+nessuno scatto), due in `finale.rs`. Per rivederla: `?finale=prima-nota&revisione&apertura=stiva&chiusa=carta-stelle`
+(con `&scritte` ci sono anche le parole quando la voce si sente); per il suono `momenti.mjs --finale prima-nota`.
+
+**Provata nell’eseguibile vero** (8 dicembre, build locale, com’è per chi installa: senza la voce provvisoria). Dall’ultima
+mossa la scena parte, i titoli cominciano a 3:50, a 6:40 si torna al menu. 60 fotogrammi al secondo, nessun errore nella
+pagina né nel flusso audio; i sottotitoli stanno nella banda nera. La preparazione tiene fermo il nero iniziale per quasi
+due secondi, come in «Vivi» (1,85 e 1,78).
+
+**Le voci**: un finale parla quando ci sono tutte le sue frasi, e quelle dell’altro non contano (`Relitto.tsx`). Per
+Leonardo le frasi nuove di questo finale sono le quattro `N1`–`N4`.

@@ -36,7 +36,7 @@ import FinestraNovita from "./menu/FinestraNovita";
 import { daMostrare, leggiVista, ricordaVista, righeDalleNote, type Novita as NovitaVersione } from "./menu/novita";
 import type { Avanzamento } from "./menu/avanzamento";
 import { avviaSuono, menuSuono, mixSuono, suonaTocco, suonoVivo, vociDelFinale } from "./gioco/suono";
-import { battuteDelTesto, DEL_COMPUTER, FRASI, type Battuta } from "./finali/frasi";
+import { battuteDelTesto, CON_LA_SCENA, DEL_COMPUTER, frasiDi, haLaScena, type Battuta, type FinaleInScena } from "./finali/frasi";
 import { gestoDelClic } from "./gioco/tocco";
 import { archivio, type Posto } from "./gioco/salvataggi";
 import type { Inizio } from "./gioco/Gioco";
@@ -264,17 +264,19 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
   /** il motore audio suona davvero (c'è un dispositivo): se no, nell'intro le parole delle voci compaiono scritte */
   const [audioVivo, setAudioVivo] = useState(true);
 
-  // ---- la scena del finale (documento 43): per ora «Vivi», con stiva 3D in apertura e carta-stelle in chiusura.
+  // ---- la scena del finale (documento 43): per ora «Vivi» e «La prima nota», con stiva 3D in apertura e carta-stelle in chiusura.
   // L'ultimo turno la apre sopra il gioco; i titoli di coda salgono sul cielo dentro la scena stessa, e quando
   // finiscono si torna al menu con la partita chiusa. Se non si può fare (niente WebGL2, un testo che non conosce)
   // il finale resta com'era, scritto. I file della voce di William (compresa la riga del registro): finché è una
   // sintesi di prova non stanno nell'installatore, e allora le sue frasi si leggono.
-  const vociDellaScena = useRef({ william: false, computer: false });
+  const vociDellaScena = useRef<{ william: Partial<Record<FinaleInScena, boolean>>; computer: boolean }>({ william: {}, computer: false });
   const nelGioco = schermata.tipo === "gioco";
   useEffect(() => {
     if (!nelGioco || prova !== undefined || DEMO) return;
     let vivo = true;
-    void vociDelFinale(FRASI.filter((f) => !DEL_COMPUTER.has(f.id)).map((f) => f.id)).then((si) => void (vivo && (vociDellaScena.current.william = si)));
+    // un finale parla se ci sono tutte le sue frasi: quelle dell'altro non contano
+    for (const finale of CON_LA_SCENA)
+      void vociDelFinale(frasiDi(finale).filter((f) => !DEL_COMPUTER.has(f.id)).map((f) => f.id)).then((si) => void (vivo && (vociDellaScena.current.william[finale] = si)));
     if (DEL_COMPUTER.size > 0) void vociDelFinale([...DEL_COMPUTER]).then((si) => void (vivo && (vociDellaScena.current.computer = si)));
     else vociDellaScena.current.computer = false;
     // il codice della scena si scarica adesso, perché alla fine non ci sia da aspettarlo
@@ -288,12 +290,12 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
   const alFinale = useCallback(
     (finale: string, riga: string | null, testo: string): boolean => {
       segnaFinale(finale, riga);
-      if (finale !== "vivi" || prova !== undefined || DEMO) return false;
+      if (!haLaScena(finale) || prova !== undefined || DEMO) return false;
       const battute = battuteDelTesto(testo);
       if (!battute) return false;
       const { opzioni: o, audioVivo: vivo } = perLaScena.current;
       const parlato = dentroTauri() && vivo && o.volume > 0 && o.volumeParlato > 0;
-      setScena({ battute, voce: parlato && o.voceWilliam && vociDellaScena.current.william, computer: parlato && vociDellaScena.current.computer });
+      setScena({ battute, voce: parlato && o.voceWilliam && !!vociDellaScena.current.william[finale], computer: parlato && vociDellaScena.current.computer });
       return true;
     },
     [segnaFinale, prova],

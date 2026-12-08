@@ -12,10 +12,12 @@ documenti di `progettazione/`.
 
 - **William racconta la sala delle teche e il vivaio** (Leonardo Tomassetti), con altre 28 battute: il groviglio che cerca la luce, il cavo spezzato, il bengala acceso, i germogli, la tavoletta.
 - **Il seme è piccolo come una mandorla** anche nel testo, come si vede nel finale.
-- **L’apertura e il finale «Vivi» hanno i sottotitoli**: le parole di chi parla, in basso sulla fascia nera, più grandi con «Testo grande». Si spengono nelle Opzioni, scheda Audio; lì si possono aggiungere anche le didascalie dei suoni.
+- **Anche il finale «La prima nota» ha la sua scena**, come «Vivi»: quasi quattro minuti, e poi i titoli di coda. Si salta con Esc, un clic o Spazio.
+- **L’apertura e i due finali con la scena hanno i sottotitoli**: le parole di chi parla, in basso sulla fascia nera, più grandi con «Testo grande». Si spengono nelle Opzioni, scheda Audio; lì si possono aggiungere anche le didascalie dei suoni.
 
 ### Aggiunto
 
+- **La scena del finale «La prima nota»** (documento 43, §19 e §20; l’autore, 8 dicembre 2026: «Sì, costruiscila»): quattro quinti sono di «Vivi», con le stesse frasi e le stesse immagini; di suo ha tre inquadrature. Lo schermo del reattore, una linea ambra che si alza in un’onda; il seme e la luce del reattore, che battono l’uno contro l’altra e poi insieme; la plancia che si spegne una luce alla volta. Le frasi di un finale solo hanno `solo` in `frasi.ts`, e `haLaScena` dice a `Relitto.tsx` quali finali hanno la scena. Le inquadrature `reattore` e `luci`, lo schermo con l’onda e il seme in 3D sono in `app/src/intro/plancia3d.ts`; la luce ambra sul ripiano è resa in Blender (`strumenti/finali/ripiano_ambra.py`). Il suono è in `mondo/finale.rs`: la musica `C2` contata all’indietro sul momento in cui le due luci vanno a tempo, e la nota del reattore che resta sola; nessun suono nuovo. Tre prove in `app/prove/finali.test.ts`, due in Rust. «Vivi» resta com’era.
 - La consegna di Leonardo del 7 dicembre 2026: `VI-064`…`VI-096` (28 prese; le altre sigle sono uguali a una che c’è già), controllate con Whisper e preparate da `strumenti/audio/voce_william.py`. Le prese nel gioco sono 284 su 616; `VI-064` è da rifare (manca «ci»). Il copione per Leonardo (333 prese da registrare) e il rapporto sono rifatti.
 
 ### Cambiato

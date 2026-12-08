@@ -13,7 +13,7 @@
 import { DEL_COMPUTER, parole, type Battuta } from "./frasi.ts";
 import { VOCI } from "./voci.ts";
 
-/** Le inquadrature di «Vivi» (e dell'apertura comune). */
+/** Le inquadrature di «Vivi» e di «La prima nota» (e dell'apertura comune). */
 export type Ripresa =
   | "nero" // siamo dentro di lui: il portello, il casco, il sonno
   | "risveglio" // la plancia che sale dal nero
@@ -26,6 +26,9 @@ export type Ripresa =
   | "radio" // la spia della radio che chiama
   | "comandi" // la parete degli strumenti che si risveglia
   | "partenza" // fuori, da poppa: i reattori, il Sole, la nave che se ne va
+  | "reattore" // «La prima nota»: lo schermo del reattore, la linea ambra che diventa onda
+  | "accordo" // «La prima nota»: il seme sul ripiano e la luce ambra del reattore, che si mettono a tempo
+  | "luci" // «La prima nota»: la plancia larga che si spegne, e restano le due luci
   | "registro"; // la pagina del registro di bordo
 
 /** A quale inquadratura appartiene ogni frase. */
@@ -34,6 +37,7 @@ const DI: Record<string, Ripresa> = {
   R5: "risveglio", R6: "oblo", R7: "muso", R8: "sola",
   V1: "pugno", V2: "pugno", V3: "pugno", V4: "pugno", V5: "pugno", V6: "pugno", V7: "pugno", V8: "pugno", V9: "pugno",
   V10: "plancia", V11: "ripiano", V12: "ripiano", V13: "radio", V14: "comandi", V15: "partenza", V16: "registro",
+  N1: "reattore", N2: "accordo", N3: "luci", N4: "luci",
 };
 
 /** I tempi di un'inquadratura, in secondi: in quanto sale dal nero; quanto passa dallo stacco alla prima parola;
@@ -58,6 +62,11 @@ const PASSI: Record<Ripresa, Passo> = {
   comandi: { entra: 0, prima: 0.7, dopo: 1.8, esce: 0, nero: 0 },
   partenza: { entra: 0, prima: 1.6, dopo: 13.0, esce: 2.6, nero: 0.7 },
   registro: { entra: 1.6, prima: 1.8, dopo: 3.8, esce: 2.6, nero: 1.0 },
+  reattore: { entra: 0, prima: 1.6, dopo: 2.8, esce: 0, nero: 0 },
+  // prima della frase le due luci battono ognuna per conto suo, e si mettono a tempo
+  accordo: { entra: 0, prima: 7.4, dopo: 2.8, esce: 0, nero: 0 },
+  // dopo «Basta così.» restano le due luci, e la nota
+  luci: { entra: 0, prima: 1.8, dopo: 5.2, esce: 2.6, nero: 0.6 },
 };
 
 /** Come si apre la scena: nel nero (lo storyboard, §4), o con la stiva della Santa Maria fuori fuoco, vista con gli
@@ -110,7 +119,7 @@ const STIVA = { da: 0.3, a: 2.6, buio: 0.9 };
 
 /** La pausa fra due frasi della stessa inquadratura, e quelle più lunghe (dopo la frase con questa sigla). */
 const PAUSA = 0.9;
-const PAUSE: Record<string, number> = { R1: 1.2, R2: 1.4, R3: 1.1, V2: 1.1, V4: 1.2 };
+const PAUSE: Record<string, number> = { R1: 1.2, R2: 1.4, R3: 1.1, V2: 1.1, V4: 1.2, N3: 1.5 };
 /** Dopo le frasi delle varianti il seme ha già battuto a lungo: il pugno resta meno. */
 const DOPO_LE_VARIANTI = 1.4;
 
@@ -126,6 +135,16 @@ const TESTO = { anticipo: 0.25, entra: 0.9, esce: 0.7, stacco: 0.3, coda: 1.8 };
 /** Il battito del seme: da quando «torna», un colpo morbido ogni tanti secondi (mai più di uno al secondo:
  *  43, §2), che sale in fretta e cala piano, e non si spegne mai del tutto. */
 export const BATTITO = { periodo: 2.1, sale: 0.22, fondo: 0.2, accende: 1.3, spegne: 1.0, torna: 1.1 };
+
+/** «La prima nota» (43, §19): il reattore. La linea ambra sul suo schermo si alza su «ricomincia», in `sale` secondi; la
+ *  sua luce respira un poco più piano del seme (`periodo`), e non si spegne mai del tutto (`fondo`). Nell'inquadratura
+ *  del ripiano le due luci cominciano l'una contro l'altra (`contro`: a tanti secondi dallo stacco quando una è al
+ *  colmo l'altra è al fondo); il seme, che va più in fretta, la raggiunge da sé, e da `lascia` secondi dopo prende il
+ *  passo del reattore: a tempo `anticipo` secondi prima della frase. */
+export const REATTORE = { periodo: 2.4, fondo: 0.34, sale: 4.2, contro: 1.2, lascia: 2.0, anticipo: 0.5 };
+/** «La prima nota»: le luci della plancia che si spengono una dopo l'altra mentre lui parla: quante sono (gli schermi di
+ *  sotto, il grafico di sopra, il radar, la console, le plafoniere), e in quanto si spegne ognuna. */
+export const SPEGNE = { quante: 5, dura: 1.1 };
 
 export interface Tratto {
   ripresa: Ripresa;
@@ -209,6 +228,14 @@ export interface Momenti {
   fiamma: number | null;
   parte: number | null;
   sola: number | null;
+  /** «La prima nota»: il reattore. La linea sul suo schermo si alza (da quando a quando), e la nota con lei; `fase`: a
+   *  che punto del suo respiro è la luce ambra al secondo zero; `accorda`: il seme si mette a tempo, da quando a
+   *  quando; `tace`: la nota se ne va (quando la carta del registro diventa spazio: fuori non c'è suono) */
+  reattore: { alza: [number, number]; fase: number; accorda: [number, number]; tace: [number, number] } | null;
+  /** «La prima nota»: quando comincia a spegnersi ognuna delle luci della plancia (`SPEGNE`) */
+  spengono: number[];
+  /** «La prima nota»: la musica se ne va, da quando a quando, e resta la nota del reattore */
+  congeda: [number, number] | null;
   /** la pagina del registro: le righe che la penna scrive */
   righe: RigaScritta[];
   /** la chiusa sulle stelle: la camera si volta, da quando a quando */
@@ -363,6 +390,25 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
       righe.push({ testo: x.testo, da: r2(da), a: r2(Math.max(da + 0.8, a)) });
     });
   }
+  // «La prima nota»: la luce del reattore comincia contro quella del seme, e il seme la raggiunge
+  const N2 = frase("N2"), N3 = frase("N3"), N4 = frase("N4"), accordo = tratto("accordo"), luci = tratto("luci"), carta = tratto("registro");
+  const alza = quando("N1", "ricomincia"), torna = quando("V4", "torna");
+  const daCarta: [number, number] | null =
+    chiusa === "carta-stelle" && V16 ? [r2(V16.fine + CARTA_STELLE.pausa), r2(V16.fine + CARTA_STELLE.pausa + CARTA_STELLE.trasforma)] : null;
+  let reattore: Momenti["reattore"] = null;
+  if (alza !== null) {
+    const contro = (accordo ? accordo.inizio : alza) + REATTORE.contro;
+    const giro = torna === null ? 0 : giroDelSeme(torna, contro);
+    const aTempo = N2 ? N2.inizio - REATTORE.anticipo : contro + 6;
+    reattore = {
+      alza: [alza, r2(alza + REATTORE.sale)],
+      fase: giro + 0.5 - contro / REATTORE.periodo,
+      accorda: [r2(contro + REATTORE.lascia), r2(Math.max(contro + REATTORE.lascia + 2, aTempo))],
+      tace: daCarta ?? [r2(durata - (carta?.nero ?? 0) - (carta?.esce ?? 0)), r2(durata - (carta?.nero ?? 0))],
+    };
+  }
+  const spengono: number[] = [];
+  if (luci && N3) for (let i = 0; i < SPEGNE.quante; i++) spengono.push(r2(N3.inizio + 0.2 + ((N3.fine - N3.inizio) * i) / (SPEGNE.quante - 1) - (i === SPEGNE.quante - 1 ? 0.4 : 0)));
   const momenti: Momenti = {
     portello: 0.5,
     fermi: R2 ? [r2(R2.inizio - 0.62), r2(R2.inizio - 0.3)] : [],
@@ -385,12 +431,13 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     // la nave si muove poco dopo il colpo dell'accensione: su «si allontana» si sta già allontanando
     parte: braci === null ? null : r2(braci + FIAMMA_DOPO + PARTE_DOPO),
     sola: V15 ? V15.fine : null,
+    reattore,
+    spengono,
+    // l'ultima nota della musica si spegne con le luci: su «Basta così.» c'è solo il reattore
+    congeda: N3 ? [r2(N3.inizio + (N3.fine - N3.inizio) * 0.45), r2((N4 ?? N3).fine + 0.6)] : null,
     righe,
     volta,
-    trasforma:
-      chiusa === "carta-stelle" && V16
-        ? [r2(V16.fine + CARTA_STELLE.pausa), r2(V16.fine + CARTA_STELLE.pausa + CARTA_STELLE.trasforma)]
-        : null,
+    trasforma: daCarta,
     sfuma:
       chiusa === "stelle" && V16
         ? [r2(V16.fine + SCRITTA.resta), r2(V16.fine + SCRITTA.resta + SCRITTA.esce)]
@@ -426,7 +473,13 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
   if (pugno) dice(pugno.inizio + 0.3, pugno.inizio + 4.3, "entra la musica");
   if (comandi) dice(comandi.inizio + 0.2, comandi.fine, "i relè dei comandi");
   if (partenza && momenti.sola !== null) dice(momenti.sola + 0.6, momenti.sola + 4.6, "la musica sale");
-  if (registro) dice(registro.inizio + 0.4, registro.inizio + 4.4, "la musica, piano");
+  if (reattore) {
+    dice(reattore.alza[0] + 0.3, reattore.alza[0] + 5, "il reattore: una nota bassa, ferma");
+    dice(reattore.accorda[1], reattore.accorda[1] + 4.2, "la musica, sulla stessa nota");
+    if (momenti.congeda) dice(momenti.congeda[0] + 1.2, momenti.congeda[1] + 3.6, "la musica se ne va, resta la nota del reattore");
+    if (registro) dice(registro.inizio + 0.4, registro.inizio + 4.4, "la nota del reattore");
+    if (daCarta) dice(daCarta[1], daCarta[1] + 3, "silenzio");
+  } else if (registro) dice(registro.inizio + 0.4, registro.inizio + 4.4, "la musica, piano");
 
   return { apertura, chiusa, durata, tratti, dette, momenti, sottotitoli: s };
 }
@@ -493,7 +546,24 @@ export function morbido(x: number): number {
   return x * x * (3 - 2 * x);
 }
 
-/** Quanta luce verde ha il seme all'istante t (0–1): si accende, si spegne, torna; da lì batte piano. */
+/** Un colpo di luce, a una parte del suo giro: sale in fretta, cala piano (0–1). */
+function colpo(giro: number): number {
+  const B = BATTITO, fase = giro - Math.floor(giro);
+  return fase < B.sale ? morbido(fase / B.sale) : Math.pow(1 - morbido((fase - B.sale) / (1 - B.sale)), 1.35);
+}
+/** A che giro del suo battito è il seme, da quando la luce «torna» (al primo colmo è a `BATTITO.sale`). */
+function giroDelSeme(torna: number, t: number): number {
+  return (t - torna - BATTITO.torna) / BATTITO.periodo + BATTITO.sale;
+}
+/** Quanta luce ambra ha il reattore all'istante t (0–1; zero finché la linea sul suo schermo è piatta). */
+export function respiro(m: Momenti, t: number): number {
+  const r = m.reattore;
+  if (!r || t <= r.alza[0]) return 0;
+  return morbido(fra(t, r.alza[0], r.alza[1])) * (REATTORE.fondo + (1 - REATTORE.fondo) * colpo(r.fase + t / REATTORE.periodo));
+}
+
+/** Quanta luce verde ha il seme all'istante t (0–1): si accende, si spegne, torna; da lì batte piano, e in «La prima
+ *  nota» si mette a tempo con il reattore. */
 export function battito(m: Momenti, t: number): number {
   if (m.accende === null || t < m.accende) return 0;
   const B = BATTITO;
@@ -504,9 +574,10 @@ export function battito(m: Momenti, t: number): number {
   const pieno = torna + B.torna;
   if (t < pieno) return morbido(fra(t, torna, pieno));
   // il battito regolare, dal suo colmo
-  const fase = ((t - pieno) / B.periodo + B.sale) % 1;
-  const onda = fase < B.sale ? morbido(fase / B.sale) : Math.pow(1 - morbido((fase - B.sale) / (1 - B.sale)), 1.35);
-  return B.fondo + (1 - B.fondo) * onda;
+  let giro = giroDelSeme(torna, t);
+  const r = m.reattore;
+  if (r && t > r.accorda[0]) giro += (r.fase + t / REATTORE.periodo - giro) * morbido(fra(t, r.accorda[0], r.accorda[1]));
+  return B.fondo + (1 - B.fondo) * colpo(giro);
 }
 
 /** Le inquadrature da fuori: nel vuoto non c'è suono (43, §2), si sentono solo la musica e la voce. */
@@ -541,6 +612,12 @@ export function datiPerIlSuono(r: Regia) {
     re: m.re,
     tic,
     musica: m.musica,
+    // «La prima nota»: la sua musica, con il re tenuto che cade quando le due luci vanno a tempo, e se ne va prima
+    // della fine; la nota del reattore, dalla linea che si alza alla carta che diventa spazio
+    brano: m.reattore ? "C2" : "C1",
+    accordo: m.reattore ? m.reattore.accorda[1] : null,
+    congeda: m.congeda,
+    canto: m.reattore ? [...m.reattore.alza, ...m.reattore.tace] : null,
     // la musica sale quando la voce tace sulla partenza, e torna sotto prima della riga del registro
     sale: m.sola !== null && registro ? [r2(m.sola + 0.6), r2(registro.inizio - 0.4)] : null,
     rele: [m.sblocco, m.rimetto].filter((x): x is number => x !== null),

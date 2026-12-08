@@ -364,6 +364,13 @@
    "licenza": "dell’autore"
   },
   {
+   "file": "ripiano-ambra.webp",
+   "che_cosa": "la luce ambra dello schermo del reattore sul piano della console e sul seme, da sola su fondo nero (la scena la somma al ripiano di «Vivi»), nel finale «La prima nota»",
+   "da_dove": "resa in Blender (Cycles) da strumenti/finali/ripiano_ambra.py sulla stessa copia mano_seme_plancia3d.blend; **nessuna immagine generata da strumenti di IA**",
+   "autore": "Simone Pizzi",
+   "licenza": "dell’autore"
+  },
+  {
    "file": "relitto-1024.png",
    "che_cosa": "il logo dell’eseguibile: il fuso nero che mangia le stelle, con il seme al centro (il master; da qui `tauri icon` ricava le icone dell’app in `app/src-tauri/icons/`)",
    "da_dove": "disegnato in codice da strumenti/logo/disegna_logo.py (progettazione/24-copertina-e-logo.md, §3, strada A), su indicazione dell’autore",

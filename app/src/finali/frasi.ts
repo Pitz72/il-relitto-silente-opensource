@@ -1,6 +1,6 @@
 // ============================================================================
-//  Le battute dei finali (43-le-scene-dei-finali.md, §4 e §5): il risveglio comune e «Vivi», divisi nelle frasi
-//  a cui si aggancia ogni immagine. Le parole sono quelle di `relitto-silente/finali.fav`, lettera per lettera:
+//  Le battute dei finali (43-le-scene-dei-finali.md, §4, §5 e §19): il risveglio comune, «Vivi» e «La prima nota»,
+//  divisi nelle frasi a cui si aggancia ogni immagine. Le parole sono quelle di `relitto-silente/finali.fav`, lettera per lettera:
 //  una prova le confronta con il file del gioco.
 //
 //  La scena non ha un testo suo: legge quello che il motore ha stampato per quella partita (le varianti
@@ -9,16 +9,24 @@
 //  Puro: niente React, niente DOM.
 // ============================================================================
 
+/** I finali che hanno la loro scena, con il nome che dà loro il gioco. */
+export const CON_LA_SCENA = ["vivi", "prima-nota"] as const;
+export type FinaleInScena = (typeof CON_LA_SCENA)[number];
+export const haLaScena = (finale: string): finale is FinaleInScena => (CON_LA_SCENA as readonly string[]).includes(finale);
+
 export interface Frase {
-  /** la sigla: R il risveglio, V «Vivi»; è anche il nome del file della voce (`FP-R1.mp3`; la riga del registro
+  /** la sigla: R il risveglio, V «Vivi», N «La prima nota»; è anche il nome del file della voce (`FP-R1.mp3`; la riga del registro
    *  no, `DEL_COMPUTER`) */
   id: string;
   testo: string;
   /** c'è solo in certe partite: che cosa deve essere successo */
   se?: string;
+  /** c'è solo in questo finale (se non è detto, in tutti e due: «La prima nota» comincia come «Vivi») */
+  solo?: FinaleInScena;
 }
 
-/** Il risveglio comune (finali.fav, il demone prima dei «vinci») e «Vivi». */
+/** Il risveglio comune (finali.fav, il demone prima dei «vinci»), «Vivi» e «La prima nota», nell'ordine in cui si
+ *  dicono. */
 export const FRASI: readonly Frase[] = [
   { id: "R1", testo: "Il portello interno si chiude alle mie spalle." },
   { id: "R2", testo: "Mi strappo il casco prima che la pressione sia pareggiata, e l'aria fredda della stiva mi entra nei polmoni tutta insieme. È aria di casa." },
@@ -32,17 +40,21 @@ export const FRASI: readonly Frase[] = [
   { id: "V2", testo: "Lo apro." },
   { id: "V3", testo: "Dentro c'è il seme, scuro, piccolo, di nessun valore per nessun compratore al mondo." },
   { id: "V4", testo: "E allora, come se aspettasse proprio questo, dentro il seme si accende un battito di luce verde. Si spegne. Torna." },
-  { id: "V5", testo: "Ho rifatto la strada di un altro, dalla giuntura alla serra, e anche il mezzo metro che a lui è mancato.", se: "le tracce sono almeno quattro" },
-  { id: "V6", testo: "Su una placca, laggiù, accanto a due lettere ce ne sono altre due.", se: "il segno è la firma" },
-  { id: "V7", testo: "Su una placca, laggiù, una frase adesso arriva in fondo.", se: "il segno è la parola" },
-  { id: "V8", testo: "Da qualche parte una domanda ha smesso di ricominciare.", se: "la risposta è vera" },
-  { id: "V9", testo: "Le voci le ho lasciate laggiù, ai piedi di chi le aveva.", se: "la restituzione è fatta" },
+  { id: "V5", testo: "Ho rifatto la strada di un altro, dalla giuntura alla serra, e anche il mezzo metro che a lui è mancato.", se: "le tracce sono almeno quattro", solo: "vivi" },
+  { id: "V6", testo: "Su una placca, laggiù, accanto a due lettere ce ne sono altre due.", se: "il segno è la firma", solo: "vivi" },
+  { id: "V7", testo: "Su una placca, laggiù, una frase adesso arriva in fondo.", se: "il segno è la parola", solo: "vivi" },
+  { id: "V8", testo: "Da qualche parte una domanda ha smesso di ricominciare.", se: "la risposta è vera", solo: "vivi" },
+  { id: "V9", testo: "Le voci le ho lasciate laggiù, ai piedi di chi le aveva.", se: "la restituzione è fatta", solo: "vivi" },
   { id: "V10", testo: "Non c'è nessuno a cui dirlo, e il silenzio della plancia, per la prima volta, non mi basta." },
   { id: "V11", testo: "Lo appoggio sul ripiano, proprio davanti alla poltrona, in un punto dove mi cadrà l'occhio ogni volta." },
   { id: "V12", testo: "Prima o poi gli troverò un posto più sicuro, una teca, qualcosa di stagno: alla prima sosta." },
-  { id: "V13", testo: "Yusuf aspetta la mia chiamata. Non lo chiamerò.", se: "la promessa è il carico" },
+  { id: "V13", testo: "Yusuf aspetta la mia chiamata. Non lo chiamerò.", se: "la promessa è il carico", solo: "vivi" },
   { id: "V14", testo: "Sblocco i comandi, rimetto in asse i giroscopi, do mezza spinta di prua." },
-  { id: "V15", testo: "Il reattore ricomincia a cantare il suo re, sotto il pavimento, e la Santa Maria si allontana." },
+  { id: "V15", testo: "Il reattore ricomincia a cantare il suo re, sotto il pavimento, e la Santa Maria si allontana.", solo: "vivi" },
+  { id: "N1", testo: "Il reattore ricomincia a cantare il suo re, sotto il pavimento.", solo: "prima-nota" },
+  { id: "N2", testo: "Nel seme, la luce verde batte a tempo.", solo: "prima-nota" },
+  { id: "N3", testo: "Due cose che non si sono mai conosciute tengono la stessa nota, e nessuno le sente tranne me.", solo: "prima-nota" },
+  { id: "N4", testo: "Basta così.", solo: "prima-nota" },
   { id: "V16", testo: "Registro di bordo, TSC-1972. Operatore W. T. Eriksonn. Rotta ripresa. Carico: nessuno." },
 ];
 
@@ -106,7 +118,13 @@ export const parole = (testo: string) => testo.split(/\s+/).filter(Boolean);
 /** Il testo con gli apostrofi tipografici, come si mostra sullo schermo (la sola trasformazione permessa: 06, §7). */
 export const tipografico = (testo: string) => testo.replace(/'/g, "’");
 
-/** Le battute di una partita di «Vivi» scelta a mano (per la revisione e per il filmato): quali varianti ci sono. */
-export function battuteDi(varianti: readonly string[]): Battuta[] {
-  return FRASI.filter((f) => !f.se || varianti.includes(f.id)).map((f) => ({ id: f.id, testo: f.testo }));
+/** Le frasi che un finale può dire, varianti comprese. */
+export const frasiDi = (finale: FinaleInScena) => FRASI.filter((f) => !f.solo || f.solo === finale);
+
+/** Le battute di una partita scelta a mano (per la revisione e per il filmato): quali varianti ci sono, e di quale
+ *  finale. */
+export function battuteDi(varianti: readonly string[], finale: FinaleInScena = "vivi"): Battuta[] {
+  return frasiDi(finale)
+    .filter((f) => !f.se || varianti.includes(f.id))
+    .map((f) => ({ id: f.id, testo: f.testo }));
 }

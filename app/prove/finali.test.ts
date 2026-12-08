@@ -4,8 +4,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { battuteDelTesto, battuteDi, DEL_COMPUTER, FRASI, testoDelTurno } from "../src/finali/frasi.ts";
-import { BATTITO, battito, CARTA_STELLE, datiPerIlSuono, fermoPer, giroA, luceDelTratto, metamorfosiA, opacitaDetta, regia, SCRITTA, scrittaA, trattoA, VOLTA, type Ripresa } from "../src/finali/regia.ts";
+import { battuteDelTesto, battuteDi, CON_LA_SCENA, DEL_COMPUTER, FRASI, frasiDi, testoDelTurno } from "../src/finali/frasi.ts";
+import { BATTITO, battito, CARTA_STELLE, datiPerIlSuono, fermoPer, giroA, luceDelTratto, metamorfosiA, opacitaDetta, regia, respiro, SCRITTA, scrittaA, SPEGNE, trattoA, VOLTA, type Ripresa } from "../src/finali/regia.ts";
 import { PARTENZA, reattori } from "../src/intro/scala.ts";
 
 // ---- le parole: quelle di finali.fav, lettera per lettera ------------------------------------
@@ -21,24 +21,31 @@ function testoDellaRegola(riga: string, vera: (condizione: string) => boolean): 
 }
 const RISVEGLIO = FAV.find((r) => r.includes('dire "Il portello interno si chiude'))!;
 const VIVI = FAV[FAV.findIndex((r) => r.startsWith("# ★ «Vivi»")) + 1];
-/** L'ultimo turno di una partita di «Vivi», come lo stampa il motore: il risveglio, il finale, e quello che viene dopo. */
-const ultimoTurno = (vera: (condizione: string) => boolean) =>
-  testoDelTurno([{ testo: "Rientro nella stiva." }, { testo: testoDellaRegola(RISVEGLIO, vera) }, { testo: testoDellaRegola(VIVI, vera) }, { testo: "Fine della partita." }]);
+const PRIMA_NOTA = FAV[FAV.findIndex((r) => r.startsWith("# ★ «La prima nota»")) + 1];
+/** L'ultimo turno di una partita di «Vivi» (o dell'altro finale con la scena), come lo stampa il motore: il risveglio,
+ *  il finale, e quello che viene dopo. */
+const ultimoTurno = (vera: (condizione: string) => boolean, finale = VIVI) =>
+  testoDelTurno([{ testo: "Rientro nella stiva." }, { testo: testoDellaRegola(RISVEGLIO, vera) }, { testo: testoDellaRegola(finale, vera) }, { testo: "Fine della partita." }]);
 
 test("le frasi della scena sono quelle di finali.fav, lettera per lettera", () => {
   assert.ok(RISVEGLIO && VIVI?.includes("vinci"), "il risveglio e «Vivi» si trovano nel file del gioco");
-  const tutto = ultimoTurno(() => true).replace(/\s+/g, " ");
-  for (const f of FRASI) assert.ok(tutto.includes(f.testo), `«${f.id}» non è più nel testo del gioco: ${f.testo}`);
-  // e nel testo del gioco non c'è una frase che la scena non conosce
-  const battute = battuteDelTesto(ultimoTurno(() => true))!;
-  assert.deepEqual(battute.filter((b) => b.id === null), []);
+  assert.ok(PRIMA_NOTA?.includes("vinci") && PRIMA_NOTA !== VIVI, "«La prima nota» si trova nel file del gioco");
+  for (const finale of CON_LA_SCENA) {
+    const tutto = ultimoTurno(() => true, finale === "vivi" ? VIVI : PRIMA_NOTA);
+    for (const f of frasiDi(finale)) assert.ok(tutto.replace(/\s+/g, " ").includes(f.testo), `«${f.id}» non è più nel testo del gioco: ${f.testo}`);
+    // e nel testo del gioco non c'è una frase che la scena non conosce
+    assert.deepEqual(battuteDelTesto(tutto)!.filter((b) => b.id === null), []);
+  }
 });
 
 test("le battute si riconoscono nel testo dell'ultimo turno, con le varianti e senza", () => {
   const tutte = battuteDelTesto(ultimoTurno(() => true))!;
-  assert.deepEqual(tutte.map((b) => b.id), FRASI.map((f) => f.id));
+  assert.deepEqual(tutte.map((b) => b.id), frasiDi("vivi").map((f) => f.id));
   const nessuna = battuteDelTesto(ultimoTurno(() => false))!;
-  assert.deepEqual(nessuna.map((b) => b.id), FRASI.filter((f) => !f.se).map((f) => f.id));
+  assert.deepEqual(nessuna.map((b) => b.id), frasiDi("vivi").filter((f) => !f.se).map((f) => f.id));
+  // «La prima nota»: la sola variante è il re del sonaglio, e non si scambia con la partenza di «Vivi»
+  assert.deepEqual(battuteDelTesto(ultimoTurno(() => true, PRIMA_NOTA))!.map((b) => b.id), frasiDi("prima-nota").map((f) => f.id));
+  assert.deepEqual(battuteDelTesto(ultimoTurno(() => false, PRIMA_NOTA)), battuteDi([], "prima-nota"));
   // comincia dal portello e finisce alla riga del registro: quello che il motore stampa prima e dopo non è della scena
   assert.equal(tutte[0].testo, "Il portello interno si chiude alle mie spalle.");
   assert.match(tutte[tutte.length - 1].testo, /^Registro di bordo, .*Carico: nessuno\.$/);
@@ -268,6 +275,64 @@ test("tutte le battute di William (compresa V16) stanno nella tabella del motore
   assert.deepEqual(coppie.map((c) => c[0]), [...DEL_COMPUTER]);
   const provvisorie = /pub const VOCI_FP: [^=]+= \[([^;]+)\];/.exec(rust)![1];
   for (const f of FRASI) if (!DEL_COMPUTER.has(f.id)) assert.ok(provvisorie.includes(`("${f.id}", "FP-${f.id}.mp3")`), `«${f.id}» nella tabella del motore`);
+});
+
+// ---- «La prima nota» (43, §19) ----------------------------------------------------------------
+test("«La prima nota»: come «Vivi» fino ai comandi, poi resta dentro la nave fino al registro", () => {
+  for (const voce of [true, false]) {
+    const r = regia(battuteDi([], "prima-nota"), { voce, apertura: "stiva", chiusa: "carta-stelle" });
+    const come = regia(battuteDi([]), { voce, apertura: "stiva", chiusa: "carta-stelle" });
+    assert.deepEqual(r.tratti.map((x) => x.ripresa), ["nero", "risveglio", "oblo", "muso", "sola", "pugno", "plancia", "ripiano", "comandi", "reattore", "accordo", "luci", "registro"]);
+    // senza le frasi delle varianti le due scene sono la stessa, al centesimo, fino ai comandi
+    const n = r.tratti.findIndex((x) => x.ripresa === "reattore");
+    assert.deepEqual(r.tratti.slice(0, n), come.tratti.slice(0, n));
+    r.tratti.forEach((x, i) => i && assert.equal(x.inizio, r.tratti[i - 1].fine));
+    assert.ok(r.durata > 195 && r.durata < 235, `dura ${r.durata} s`);
+    for (const d of r.dette) assert.ok(d.entra < d.pieno && d.pieno < d.esce && d.esce < d.via && d.via <= trattoA(r, d.inizio).fine, `i tempi del testo di «${d.id}»`);
+    if (!voce) for (const d of r.dette) assert.ok(d.esce - d.pieno >= fermoPer(d.testo) - 0.05, `«${d.id}» resta ${(d.esce - d.pieno).toFixed(2)} s`);
+  }
+});
+
+test("«La prima nota»: le due luci cominciano l'una contro l'altra, e sulla frase battono insieme", () => {
+  const r = regia(battuteDi([], "prima-nota"), { voce: true, chiusa: "carta-stelle" });
+  const m = r.momenti, re = m.reattore!, accordo = r.tratti.find((x) => x.ripresa === "accordo")!, luci = r.tratti.find((x) => x.ripresa === "luci")!;
+  const N2 = r.dette.find((d) => d.id === "N2")!, N3 = r.dette.find((d) => d.id === "N3")!, N4 = r.dette.find((d) => d.id === "N4")!;
+  assert.equal(respiro(m, re.alza[0]), 0, "la linea è piatta finché il reattore non ricomincia");
+  /** i colmi di una luce fra due istanti */
+  const colmi = (luce: (t: number) => number, da: number, a: number) => {
+    const c: number[] = [];
+    for (let t = da; t < a; t += 0.01) if (luce(t) > luce(t - 0.01) && luce(t) >= luce(t + 0.01) && luce(t) > 0.9) c.push(t);
+    return c;
+  };
+  const verde = (t: number) => battito(m, t), ambra = (t: number) => respiro(m, t);
+  const distanza = (t: number) => Math.min(...colmi(ambra, t - 3, t + 3).map((x) => Math.abs(x - t)));
+  const prima = colmi(verde, accordo.inizio + 0.1, accordo.inizio + 2.4), dopo = colmi(verde, N2.inizio - 0.4, luci.fine - luci.esce - luci.nero);
+  assert.ok(prima.length >= 1 && distanza(prima[0]) > 0.75, `all'inizio i due colmi distano ${distanza(prima[0]).toFixed(2)} s`);
+  assert.ok(dopo.length >= 7 && dopo.every((t) => distanza(t) < 0.03), "dalla frase in poi i colmi cadono insieme");
+  // mai più di un battito al secondo, e nessuno scatto, neanche mentre il seme cambia passo
+  for (const luce of [verde, ambra]) {
+    const c = colmi(luce, re.alza[1] + 0.5, luci.fine);
+    c.forEach((t, i) => i && assert.ok(t - c[i - 1] > 1.6 && t - c[i - 1] < 3, `fra due colmi ${(t - c[i - 1]).toFixed(2)} s`));
+    for (let t = accordo.inizio; t < luci.fine; t += 0.02) assert.ok(Math.abs(luce(t + 0.02) - luce(t)) < 0.09, `uno scatto a ${t.toFixed(2)} s`);
+  }
+  // le luci della plancia si spengono una dopo l'altra mentre lui parla: su «Basta così.» restano le due
+  assert.equal(m.spengono.length, SPEGNE.quante);
+  m.spengono.forEach((t, i) => assert.ok(t >= N3.inizio && (!i || t > m.spengono[i - 1] + 1) && t + SPEGNE.dura <= N4.inizio + 0.01, `la luce ${i + 1} a ${t}`));
+});
+
+test("«La prima nota»: la musica arriva sul re con le due luci, se ne va, e la nota tace quando la carta diventa spazio", () => {
+  for (const voce of [true, false]) {
+    const r = regia(battuteDi(["R3"], "prima-nota"), { voce, apertura: "stiva", chiusa: "carta-stelle" });
+    const s = datiPerIlSuono(r), m = r.momenti, registro = r.tratti.find((x) => x.ripresa === "registro")!;
+    assert.equal(s.brano, "C2");
+    assert.equal(datiPerIlSuono(regia(PARTITA, { voce })).brano, "C1");
+    assert.ok(s.accordo === m.reattore!.accorda[1] && s.accordo - s.musica! > 40);
+    assert.ok(s.congeda![1] < registro.inizio, "sotto la riga del registro la musica non c'è più");
+    const [comincia, piena, cala, via] = s.canto!;
+    assert.ok(comincia > s.musica! && piena > comincia && cala === m.trasforma![0] && via === m.trasforma![1]);
+    assert.equal(s.sale, null);
+    for (const x of r.tratti.filter((y) => y.ripresa === "muso" || y.ripresa === "sola")) assert.ok(comincia > x.fine);
+  }
 });
 
 // ---- i reattori alla partenza ------------------------------------------------------------------
