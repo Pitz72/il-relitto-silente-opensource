@@ -1,7 +1,7 @@
 // ============================================================================
-//  Le battute dei finali (43-le-scene-dei-finali.md, §4, §5, §19 e §24): il risveglio comune, «Vivi», «La prima nota» e
-//  «Mani vuote», divisi nelle frasi a cui si aggancia ogni immagine. Le parole sono quelle di `relitto-silente/finali.fav`, lettera per lettera:
-//  una prova le confronta con il file del gioco.
+//  Le battute dei finali (43-le-scene-dei-finali.md, §4, §5, §19, §24 e §25): il risveglio comune, «Vivi», «La prima nota»,
+//  «Mani vuote» e «La stiva piena», divisi nelle frasi a cui si aggancia ogni immagine. Le parole sono quelle di
+//  `relitto-silente/finali.fav`, lettera per lettera: una prova le confronta con il file del gioco.
 //
 //  La scena non ha un testo suo: legge quello che il motore ha stampato per quella partita (le varianti
 //  comprese) e ci riconosce le battute, in ordine. Quello che non riconosce (un testo cambiato dopo) resta una
@@ -10,17 +10,19 @@
 // ============================================================================
 
 /** I finali che hanno la loro scena, con il nome che dà loro il gioco. */
-export const CON_LA_SCENA = ["vivi", "prima-nota", "mani-vuote"] as const;
+export const CON_LA_SCENA = ["vivi", "prima-nota", "mani-vuote", "stiva-piena"] as const;
 export type FinaleInScena = (typeof CON_LA_SCENA)[number];
 export const haLaScena = (finale: string): finale is FinaleInScena => (CON_LA_SCENA as readonly string[]).includes(finale);
 
 export interface Frase {
-  /** la sigla: R il risveglio, V «Vivi», N «La prima nota», M «Mani vuote»; è anche il nome del file della voce (`FP-R1.mp3`; la riga del registro
-   *  no, `DEL_COMPUTER`) */
+  /** la sigla: R il risveglio, V «Vivi», N «La prima nota», M «Mani vuote», S «La stiva piena»; è anche il nome del file
+   *  della voce (`FP-R1.mp3`; la riga del registro no, `DEL_COMPUTER`) */
   id: string;
   testo: string;
   /** c'è solo in certe partite: che cosa deve essere successo */
   se?: string;
+  /** c'è quando non c'è quella con questa sigla (l'altra metà di un «altrimenti» del testo) */
+  invece?: string;
   /** c'è solo in questi finali (se non è detto, in tutti: è il risveglio comune) */
   solo?: readonly FinaleInScena[];
 }
@@ -28,8 +30,8 @@ export interface Frase {
 /** i due finali con il seme nel pugno: «La prima nota» comincia come «Vivi» */
 const COL_SEME = ["vivi", "prima-nota"] as const;
 
-/** Il risveglio comune (finali.fav, il demone prima dei «vinci»), «Vivi», «La prima nota» e «Mani vuote», nell'ordine in
- *  cui si dicono. */
+/** Il risveglio comune (finali.fav, il demone prima dei «vinci»), «Vivi», «La prima nota», «Mani vuote» e «La stiva
+ *  piena», nell'ordine in cui si dicono. */
 export const FRASI: readonly Frase[] = [
   { id: "R1", testo: "Il portello interno si chiude alle mie spalle." },
   { id: "R2", testo: "Mi strappo il casco prima che la pressione sia pareggiata, e l'aria fredda della stiva mi entra nei polmoni tutta insieme. È aria di casa." },
@@ -71,6 +73,15 @@ export const FRASI: readonly Frase[] = [
   { id: "M9", testo: "L'aria della plancia è buona.", solo: ["mani-vuote"] },
   { id: "M10", testo: "Per oggi, basta quella.", solo: ["mani-vuote"] },
   { id: "M11", testo: "Registro di bordo, TSC-1972. Operatore W. T. Eriksonn. Nessun evento da registrare.", solo: ["mani-vuote"] },
+  { id: "S1", testo: "Poi lo sento: un brusio che viene da giù, dalla stiva, dove ho lasciato il risuonatore.", solo: ["stiva-piena"] },
+  { id: "S2", testo: "La nave non c'è più, ma le sue voci sì, tutte insieme.", solo: ["stiva-piena"] },
+  { id: "S3", testo: "Yusuf richiama prima che io lo chiami. Ha già un compratore, su Ganimede, uno che paga e non chiede da dove arriva la roba.", se: "la promessa è carico", solo: ["stiva-piena"] },
+  { id: "S4", testo: "Chiamo Yusuf. Non mi chiede da dove arriva la roba: in due giorni ha un compratore, su Ganimede, uno che paga e non fa domande.", invece: "S3", solo: ["stiva-piena"] },
+  { id: "S5", testo: "A qualcuno, laggiù, avevo detto che ero venuto per vendere. Almeno quello era vero.", se: "l'onestà è detta", solo: ["stiva-piena"] },
+  { id: "S6", testo: "Quando chiudo, il margine sul quadrante è verde per la prima volta in un anno.", solo: ["stiva-piena"] },
+  { id: "S7", testo: "La notte, in stiva, il risuonatore continua a dire nomi.", solo: ["stiva-piena"] },
+  { id: "S8", testo: "Il seme è rimasto su una nave che non c'è più.", solo: ["stiva-piena"] },
+  { id: "S9", testo: "Registro di bordo, TSC-1972. Operatore W. T. Eriksonn. Carico: un manufatto, origine non dichiarata. Destinazione: Magazzino Quattro.", solo: ["stiva-piena"] },
 ];
 
 /** Le frasi dette dal computer di bordo invece che da William. Nessuna per «Vivi»: per decisione dell'autore
@@ -140,6 +151,6 @@ export const frasiDi = (finale: FinaleInScena) => FRASI.filter((f) => !f.solo ||
  *  finale. */
 export function battuteDi(varianti: readonly string[], finale: FinaleInScena = "vivi"): Battuta[] {
   return frasiDi(finale)
-    .filter((f) => !f.se || varianti.includes(f.id))
+    .filter((f) => (f.invece ? !varianti.includes(f.invece) : !f.se || varianti.includes(f.id)))
     .map((f) => ({ id: f.id, testo: f.testo }));
 }

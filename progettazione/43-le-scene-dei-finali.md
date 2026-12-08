@@ -189,6 +189,8 @@ riconoscono.
 
 ### La stiva piena · musica `C3`
 
+*Superata da quella costruita l’8 dicembre 2026: §25.*
+
 | Tempo | Inquadratura | Che cosa si vede | Che cosa si sente |
 |---|---|---|---|
 | 0–16 s | R | l’apertura comune | |
@@ -920,3 +922,50 @@ ridotto è guardato nelle foto: inquadrature ferme, e le mani si aprono con una 
 
 **Prove**: due nuove in `app/prove/finali.test.ts`, una in `finale.rs`. Per rivederla:
 `?finale=mani-vuote&revisione&varianti=M6,M7&apertura=stiva&chiusa=carta-stelle&aria=34`.
+
+## 25. «La stiva piena», costruita (8 dicembre 2026)
+
+L’autore: «si, ok. Ricordati che hai già la stiva, forse va riempita di casse da disegnare in Blender o qualcosa del genere».
+È dentro la partita; con la voce provvisoria dura 2:55, e 3:02 quando Yusuf richiama da solo e William ha detto la verità.
+
+**La sua nota sulla prima prova**: «l’inquadratura mi piace. Sfrutta uno spazio ristretto senza mostrare tutto il set della stiva.
+Ma ci sono dei problemi. Sembrano casse di legno, siamo nello spazio, in un futuro lontano, credo servano delle casse ermetiche
+credibili. Poi una delle casse sembra levitare». Vale per tutte le scene: **niente legno nello spazio, e niente che stia per aria**.
+L’inquadratura è rimasta quella; tutto il resto è rifatto (sotto).
+
+Fino alla nave sola (1:10) è l’apertura comune. Poi:
+
+| La frase | Inquadratura | Che cosa si vede |
+|---|---|---|
+| «Poi lo sento: un brusio che viene da giù, dalla stiva…» | `vuota` | la stiva vuota da sei settimane, e in mezzo il risuonatore sopra una cassa rovesciata, che si accende piano |
+| «La nave non c’è più, ma le sue voci sì, tutte insieme.» | `arnese` | il risuonatore da vicino: una vena di luce, poi alcune, poi tutte |
+| Yusuf richiama, oppure lo chiama William; «avevo detto che ero venuto per vendere» (solo in quelle partite) | `radio` | la radio di «Vivi»: se chiama Yusuf la luce batte e poi resta accesa, se chiama William si accende una volta |
+| «Quando chiudo, il margine sul quadrante è verde…» | `margine` | la lancetta lascia il rosso e si ferma nel verde |
+| «La notte, in stiva, il risuonatore continua a dire nomi.» | `notte` | la stessa stiva, con le casse accatastate intorno al risuonatore: la sua luce esce dalla fessura fra due casse |
+| «Il seme è rimasto su una nave che non c’è più.» | `assente` | il cielo dell’oblò dell’apertura, dove c’era il relitto: solo stelle |
+| la riga del registro | `registro` | quattro righe a mano, la carta che diventa spazio, i titoli |
+
+**Le casse e il testo.** Il testo dice che il carico è un manufatto solo. Le casse sono quelle vuote della nave, che William ha messo
+intorno al risuonatore per nasconderlo: non lo dice nessuno, si vede.
+
+**Come sono fatte.** `strumenti/finali/stiva_piena.py`, sul modello `stiva_nave.blend` dell’autore, che non si risalva. Ogni cassa ha
+il guscio verniciato, le cornici e gli angolari d’alluminio, la guarnizione nera, le chiusure a farfalla, la valvola della pressione, il
+numero e «TSC-1972 / TENUTA STAGNA» con lo stampino. Le facce sono lisce: le nervature verticali, da lontano, sembravano assi.
+`appoggi()` ferma la resa se una cassa non posa in piano su quelle sotto. Nel modello sono nascosti i bancali, le casse di legno e la
+catasta di travi, e le costole delle pareti sono verniciate del grigio azzurro della nave. Il quadrante è di `strumenti/finali/margine.py`, dalla
+plancia 3D; la lancetta la disegna la scena (`disegnaLancetta`).
+
+**Il suono.** `C3` entra su «tutte insieme», resta ferma sotto la voce e se ne va con la lancetta; il suo accordo finale torna quando
+la carta diventa spazio. Sotto, il brusio del risuonatore che c’è già nel gioco: nasce nella stiva, è pieno da vicino, di notte è chiuso
+dietro le casse, sotto il registro si sente appena. Fuori, davanti alle stelle, silenzio. Nessun suono nuovo.
+
+**Per Leonardo**: le frasi nuove sono `S1`–`S9`. `S3` e `S4` sono l’una al posto dell’altra (`invece` in `frasi.ts`): servono tutte e due.
+
+**Provata nell’eseguibile vero** (8 dicembre, build locale con la voce provvisoria), dall’ultima mossa al menu, con William che
+chiama Yusuf: la scena dura 2:55, a 5:45 si torna al menu. 60 fotogrammi al secondo, nessun errore nella pagina; a due stacchi un
+fotogramma dura un decimo di secondo. Non provato: il suono dalle casse (il volume era al minimo; è misurato sul file reso dallo stesso
+motore: voce intorno a −19, musica intorno a −31, brusio e ventilazione insieme −30). Guardata nelle foto l’altra variante, e il movimento ridotto:
+inquadrature ferme, stesse luci. La copia in `consegne/Prova guidata 2026-12-08/` è aggiornata, e nel posto 5 ha questo finale.
+
+**Prove**: tre nuove in `app/prove/finali.test.ts`, una in `finale.rs`. Per rivederla:
+`?finale=stiva-piena&revisione&varianti=S3,S5&apertura=stiva&chiusa=carta-stelle` (senza `S3` è William che chiama).

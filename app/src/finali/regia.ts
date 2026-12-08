@@ -13,7 +13,7 @@
 import { DEL_COMPUTER, parole, type Battuta } from "./frasi.ts";
 import { VOCI } from "./voci.ts";
 
-/** Le inquadrature di «Vivi», di «La prima nota» e di «Mani vuote» (e dell'apertura comune). */
+/** Le inquadrature di «Vivi», di «La prima nota», di «Mani vuote» e di «La stiva piena» (e dell'apertura comune). */
 export type Ripresa =
   | "nero" // siamo dentro di lui: il portello, il casco, il sonno
   | "risveglio" // la plancia che sale dal nero
@@ -35,6 +35,11 @@ export type Ripresa =
   | "visore" // «Mani vuote»: il casco posato sulla console, con la cifra dell'aria di quella partita
   | "palmo" // «Mani vuote»: la mano di «Vivi», aperta, senza il seme
   | "finestra" // «Mani vuote»: dalla griglia dell'aria all'oblò con le stelle
+  | "vuota" // «La stiva piena»: la stiva vuota, il risuonatore da solo sulla cassa rovesciata
+  | "arnese" // «La stiva piena»: il risuonatore da vicino, le vene che si accendono
+  | "margine" // «La stiva piena»: il quadrante del margine, la lancetta che dal rosso arriva al verde
+  | "notte" // «La stiva piena»: la stiva di notte, le casse intorno al risuonatore, la sua luce che esce fra l'una e l'altra
+  | "assente" // «La stiva piena»: fuori, il cielo dove c'era il fuso
   | "registro"; // la pagina del registro di bordo
 
 /** A quale inquadratura appartiene ogni frase. */
@@ -45,6 +50,7 @@ const DI: Record<string, Ripresa> = {
   V10: "plancia", V11: "ripiano", V12: "ripiano", V13: "radio", V14: "comandi", V15: "partenza", V16: "registro",
   N1: "reattore", N2: "accordo", N3: "luci", N4: "luci",
   M1: "mani", M2: "mani", M3: "scanner", M4: "radar", M5: "visore", M6: "palmo", M7: "palmo", M8: "radio", M9: "finestra", M10: "finestra", M11: "registro",
+  S1: "vuota", S2: "arnese", S3: "radio", S4: "radio", S5: "radio", S6: "margine", S7: "notte", S8: "assente", S9: "registro",
 };
 
 /** I tempi di un'inquadratura, in secondi: in quanto sale dal nero; quanto passa dallo stacco alla prima parola;
@@ -82,6 +88,12 @@ const PASSI: Record<Ripresa, Passo> = {
   palmo: { entra: 0, prima: 1.6, dopo: 2.4, esce: 0, nero: 0 },
   // dopo «Per oggi, basta quella.» restano le stelle e l'aria
   finestra: { entra: 0, prima: 1.8, dopo: 4.6, esce: 2.6, nero: 0.6 },
+  vuota: { entra: 2.2, prima: 3.0, dopo: 1.6, esce: 0, nero: 0 },
+  arnese: { entra: 0, prima: 2.0, dopo: 3.4, esce: 0, nero: 0 },
+  // dopo il quadrante passa la sera
+  margine: { entra: 0, prima: 1.6, dopo: 3.0, esce: 1.8, nero: 0.7 },
+  notte: { entra: 2.6, prima: 3.6, dopo: 3.6, esce: 0, nero: 0 },
+  assente: { entra: 0, prima: 2.0, dopo: 3.4, esce: 2.4, nero: 0.6 },
 };
 
 /** Come si apre la scena: nel nero (lo storyboard, §4), o con la stiva della Santa Maria fuori fuoco, vista con gli
@@ -146,6 +158,13 @@ const ATTESA_DELLA_MANO = 3.3;
 /** «Mani vuote»: i due guanti si aprono su «Sono vuote.», in tanti secondi (48 fotogrammi, `mani_vuote.py`); lo stacco
  *  aspetta che siano aperti, e fermi da `fermi` secondi. */
 export const MANI = { dura: 3.2, fermi: 1.4 };
+
+/** «La stiva piena» (43, §25): la lancetta del margine, in parti della scala (0 l'inizio del rosso, 1 il fondo del verde):
+ *  parte dal rosso, dove sta da martedì, e quando lui dice «verde» ci è appena entrata (`verde`: dove il verde comincia);
+ *  si ferma poco oltre. `sale`: in quanti secondi. */
+export const LANCETTA = { da: 0.13, a: 0.67, verde: 0.56, sale: 5.4 };
+/** La radio che chiama: la sua luce sale e scende una volta ogni tanti secondi; con la linea aperta resta accesa a `aperta`. */
+export const RADIO = { periodo: 2.6, aperta: 0.8, apre: 0.6 };
 
 /** I testi sullo schermo (quando la voce non si sente, o con i sottotitoli): entrano poco prima della prima
  *  parola, in nove decimi; escono in sette, prima che entri la frase dopo. */
@@ -238,8 +257,11 @@ export interface Momenti {
   torna: number | null;
   /** le frasi delle varianti: la camera si avvicina pianissimo, da quando a quando */
   avvicina: [number, number] | null;
-  /** la spia della radio chiama */
+  /** la spia della radio, da quando a quando si vede; se qualcuno chiama (in «Mani vuote» no, e nemmeno quando in «La
+   *  stiva piena» è lui a chiamare Yusuf); e da quando la linea è aperta, se lo è */
   radio: [number, number] | null;
+  chiama: boolean;
+  linea: number | null;
   /** «Sblocco i comandi, rimetto in asse i giroscopi, do mezza spinta di prua.» */
   sblocco: number | null;
   rimetto: number | null;
@@ -266,6 +288,10 @@ export interface Momenti {
   /** «Mani vuote»: non c'è musica. L'aria della plancia e la nota bassa del reattore, sempre uguali: cominciano, sono
    *  piene, cominciano ad andarsene, non ci sono più (quando la carta del registro diventa spazio) */
   quiete: [number, number, number, number] | null;
+  /** «La stiva piena»: il brusio comincia e la luce con lui (`lume`); le tre luci delle vene, una, alcune, tutte (`vene`);
+   *  la lancetta del margine parte e si ferma (`lancetta`); e quando la musica, uscita prima della notte, torna per il
+   *  suo accordo finale (`chiude`) */
+  voci: { lume: number; vene: [number, number, number]; lancetta: [number, number] | null; chiude: number } | null;
   /** la pagina del registro: le righe che la penna scrive */
   righe: RigaScritta[];
   /** la chiusa sulle stelle: la camera si volta, da quando a quando */
@@ -444,6 +470,19 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
       tace,
     };
   }
+  // «La stiva piena»: le voci
+  const S2 = frase("S2"), S3 = frase("S3"), S4 = frase("S4");
+  const vuota = tratto("vuota"), arnese = tratto("arnese"), margine = tratto("margine"), notte = tratto("notte"), assente = tratto("assente");
+  const verde = quando("S6", "verde");
+  const voci: Momenti["voci"] =
+    vuota && arnese && S2
+      ? {
+          lume: quando("S1", "brusio") ?? vuota.voce[0],
+          vene: [r2(arnese.inizio + 0.3), quando("S2", "voci")!, quando("S2", "tutte")!],
+          lancetta: margine && verde !== null ? lancettaPer(verde + 0.2, margine.inizio + 0.3) : null,
+          chiude: tace[0],
+        }
+      : null;
   const spinta = quando("V14", "do"), comandi = tratto("comandi");
   const spengono: number[] = [];
   if (luci && N3) for (let i = 0; i < SPEGNE.quante; i++) spengono.push(r2(N3.inizio + 0.2 + ((N3.fine - N3.inizio) * i) / (SPEGNE.quante - 1) - (i === SPEGNE.quante - 1 ? 0.4 : 0)));
@@ -454,13 +493,16 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     aria: R2 ? [quando("R2", "aria")!, R4 ? (quando("R4", "dormo") ?? R4.fine) : r2(R2.fine + 2)] : null,
     re: R3 ? [R3.inizio, R4 ? R4.fine : R3.fine + 2] : null,
     radar: oblo ? [oblo.inizio, oblo.fine] : null,
-    musica: pugno ? pugno.inizio : null,
+    // in «La stiva piena» con «La nave non c'è più»: il coro è pieno su «tutte insieme»
+    musica: pugno ? pugno.inizio : voci ? r2(S2!.inizio - 0.6) : null,
     apre: apre === null ? null : [apre, r2(apre + APERTURA)],
     accende: quando("V4", "accende"),
     spegne: quando("V4", "spegne"),
     torna: quando("V4", "torna"),
     avvicina: varianti.length ? [varianti[0].inizio, pugno!.fine] : null,
     radio: radio ? [radio.inizio, radio.fine] : null,
+    chiama: !!radio && !mani && !S4,
+    linea: S3 ? quando("S3", "ha") : S4 ? r2(S4.inizio - 0.4) : null,
     sblocco: quando("V14", "sblocco"),
     rimetto: quando("V14", "rimetto"),
     spinta,
@@ -473,9 +515,11 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     reattore,
     spengono,
     // l'ultima nota della musica si spegne con le luci: su «Basta così.» c'è solo il reattore
-    congeda: N3 ? [r2(N3.inizio + (N3.fine - N3.inizio) * 0.45), r2((N4 ?? N3).fine + 0.6)] : null,
+    // quella di «La stiva piena» se ne va con il quadrante: la notte è del brusio
+    congeda: N3 ? [r2(N3.inizio + (N3.fine - N3.inizio) * 0.45), r2((N4 ?? N3).fine + 0.6)] : voci && margine ? [r2(margine.voce[1] + 0.4), margine.fine] : null,
     mani: M2 ? [M2.inizio, r2(M2.inizio + MANI.dura)] : null,
     quiete: mani ? [mani.inizio, r2(mani.inizio + 4), ...tace] : null,
+    voci,
     righe,
     volta,
     trasforma: daCarta,
@@ -527,9 +571,58 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     if (finestra) dice(finestra.inizio + 0.2, finestra.inizio + 5.2, "la ventilazione della plancia");
     if (registro) dice(registro.inizio + 0.4, registro.inizio + 4.4, "la ventilazione, e la nota del reattore");
     if (daCarta) dice(daCarta[1], daCarta[1] + 3, "silenzio");
+  } else if (voci) {
+    dice(voci.lume, voci.lume + 4.5, "un brusio: tante voci, nessuna intera");
+    dice(momenti.musica! + 0.6, momenti.musica! + 5.2, "entra la musica: un coro");
+    if (notte) dice(notte.inizio + 0.6, notte.fine, "il brusio, soffocato dalle casse");
+    if (assente) dice(assente.inizio, assente.fine - 0.6, "fuori, nessun suono");
+    if (registro) dice(registro.inizio + 0.4, registro.inizio + 4.4, "la ventilazione, e il brusio, da lontano");
+    dice(voci.chiude + 1.4, voci.chiude + 5.4, "la musica: un ultimo accordo");
   } else if (registro) dice(registro.inizio + 0.4, registro.inizio + 4.4, "la musica, piano");
 
   return { apertura, chiusa, durata, tratti, dette, momenti, sottotitoli: s };
+}
+
+/** Quando parte e quando si ferma la lancetta del margine, perché entri nel verde all'istante `verde` (e non si muova prima
+ *  di `mai`, che il quadrante si veda). */
+function lancettaPer(verde: number, mai: number): [number, number] {
+  const L = LANCETTA, quota = (L.verde - L.da) / (L.a - L.da);
+  let a = 0, b = 1;
+  for (let i = 0; i < 20; i++) {
+    const u = (a + b) / 2;
+    if (morbido(u) < quota) a = u;
+    else b = u;
+  }
+  const da = Math.max(mai, verde - a * L.sale);
+  return [r2(da), r2(da + L.sale)];
+}
+
+/** Dov'è la lancetta del margine all'istante t (0–1 della scala). */
+export function lancettaA(m: Momenti, t: number): number {
+  const l = m.voci?.lancetta;
+  return LANCETTA.da + (LANCETTA.a - LANCETTA.da) * (l ? morbido(fra(t, l[0], l[1])) : 0);
+}
+
+/** Quanta luce ha la spia della radio all'istante t (0–1): chiama, o la linea è aperta, o tace. */
+export function radioA(m: Momenti, t: number): number {
+  if (!m.radio || t < m.radio[0] || t >= m.radio[1]) return 0;
+  const x = m.chiama ? 0.5 - 0.5 * Math.cos((2 * Math.PI * Math.max(0, t - m.radio[0] - 0.4)) / RADIO.periodo) : 0;
+  const aperta = m.linea === null ? 0 : morbido(fra(t, m.linea, m.linea + RADIO.apre));
+  return morbido(x) * (1 - aperta) + RADIO.aperta * aperta;
+}
+
+/** La luce del risuonatore mentre dice i nomi (0–1): un nome dopo l'altro, ognuno con il suo passo e la sua forza; sale e
+ *  cala morbida, mai più di una volta al secondo (43, §2), e non si spegne mai. */
+export function nomi(t: number): number {
+  const passo = 2.3, n = Math.floor(t / passo);
+  let l = 0;
+  for (let k = n - 1; k <= n + 1; k++) {
+    const caso = (a: number) => Math.abs((Math.sin((k + 11) * a) * 43758.5453) % 1);
+    const colmo = (k + 0.35 + 0.3 * caso(12.9898)) * passo, forza = 0.45 + 0.55 * caso(78.233);
+    const x = t < colmo ? fra(t, colmo - 0.9, colmo) : 1 - fra(t, colmo, colmo + 1.5);
+    l = Math.max(l, forza * morbido(x));
+  }
+  return 0.3 + 0.7 * l;
 }
 
 /** Quando la nave si muove, dalla frase della partenza («Il reattore ricomincia a cantare…»): le braci si scaldano
@@ -635,7 +728,10 @@ export function battito(m: Momenti, t: number): number {
 }
 
 /** Le inquadrature da fuori: nel vuoto non c'è suono (43, §2), si sentono solo la musica e la voce. */
-const FUORI: readonly Ripresa[] = ["muso", "sola", "partenza"];
+const FUORI: readonly Ripresa[] = ["muso", "sola", "partenza", "assente"];
+/** «La stiva piena»: quanto è forte il brusio in ogni posto, in dB, e quanto è sordo (0 accanto a lui, 1 da dietro le casse
+ *  e due paratie). */
+const BRUSIO = { nasce: [-16, 0.15], pieno: [-9.5, 0], notte: [-10.5, 0.75], registro: [-20, 1] } as const;
 
 /** Quello che serve al motore audio (mondo/finale.rs) per suonare la scena con il suo orologio: le voci con i
  *  loro tempi, la musica, i pochi suoni della nave. */
@@ -655,6 +751,27 @@ export function datiPerIlSuono(r: Regia) {
     const fino = Math.min(fuori ? fuori.inizio : r.durata, pugno ? pugno.inizio : r.durata);
     aria.push({ da: r2(risveglio.inizio + 0.3), a: r2(fino), entra: 3.5, esce: fuori && fuori.inizio === fino ? 0.08 : 2 });
   }
+  // «La stiva piena»: il brusio, e l'aria della nave sotto di lui; con la musica non c'è né l'uno né l'altra, e fuori nemmeno
+  const brusio: { t: number; livello: number; sordo: number; in: number }[] = [];
+  const vuota = tratto("vuota"), arnese = tratto("arnese"), notte = tratto("notte");
+  if (m.voci && vuota && arnese) {
+    const va = (t: number, [livello, sordo]: readonly [number, number], in_: number) => brusio.push({ t: r2(t), livello, sordo, in: in_ });
+    const via = (t: number, in_: number) => brusio.push({ t: r2(t), livello: -120, sordo: 1, in: in_ });
+    va(m.voci.lume - 0.6, BRUSIO.nasce, 5);
+    va(m.voci.vene[1], BRUSIO.pieno, 2.5);
+    via(arnese.fine - 0.4, 3);
+    aria.push({ da: r2(vuota.inizio + 0.2), a: r2(m.musica! + 1), entra: 2.5, esce: 4 });
+    if (notte) {
+      va(notte.inizio, BRUSIO.notte, 3.5);
+      via(notte.fine, 0.08);
+      aria.push({ da: notte.inizio, a: notte.fine, entra: 2.5, esce: 0.08 });
+    }
+    if (registro) {
+      va(registro.inizio + 0.2, BRUSIO.registro, 2.5);
+      via(m.voci.chiude, 3);
+      aria.push({ da: r2(registro.inizio + 0.2), a: m.voci.chiude, entra: 2.5, esce: 3 });
+    }
+  }
   return {
     durata: r.durata,
     // le frasi che una voce dice davvero: quelle di William, e la riga del registro del computer di bordo
@@ -668,12 +785,16 @@ export function datiPerIlSuono(r: Regia) {
     musica: m.musica,
     // «La prima nota»: la sua musica, con il re tenuto che cade quando le due luci vanno a tempo, e se ne va prima
     // della fine; la nota del reattore, dalla linea che si alza alla carta che diventa spazio
-    brano: m.reattore ? "C2" : "C1",
+    brano: m.reattore ? "C2" : m.voci ? "C3" : "C1",
     accordo: m.reattore ? m.reattore.accorda[1] : null,
     congeda: m.congeda,
     canto: m.reattore ? [...m.reattore.alza, ...m.reattore.tace] : null,
     // «Mani vuote»: senza musica, l'aria della plancia e la nota bassa del reattore
     quiete: m.quiete,
+    // «La stiva piena»: il brusio del risuonatore; la sua musica se ne va prima della notte (`congeda`), e torna per l'accordo
+    // con cui finisce quando la carta del registro diventa spazio
+    brusio,
+    chiude: m.voci ? m.voci.chiude : null,
     // la musica sale quando la voce tace sulla partenza, e torna sotto prima della riga del registro
     sale: m.sola !== null && registro ? [r2(m.sola + 0.6), r2(registro.inizio - 0.4)] : null,
     rele: [m.sblocco, m.rimetto].filter((x): x is number => x !== null),

@@ -35,8 +35,9 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
+use super::brusio::Brusio;
 use super::colpi::{self, Bus, Colpo, Corpo};
-use super::dsp::{db, Caso, Scorrevole};
+use super::dsp::{db, Biquad, Caso, Scorrevole};
 use super::fondi::Ventilazione;
 use super::musica_file::{Biblioteca, Dopo, Lettore, Pezzo, Richiesta, REGISTRI_FP, VOCI_FP};
 use super::re::Re;
@@ -56,6 +57,17 @@ pub struct Aria {
     pub a: f32,
     pub entra: f32,
     pub esce: f32,
+}
+
+/// «La stiva piena»: il brusio del risuonatore va a un livello (dB; −120 tace), più o meno sordo (0 accanto a lui, 1 da dietro
+/// le casse e le paratie), in tanti secondi.
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+pub struct PuntoDelBrusio {
+    pub t: f32,
+    pub livello: f32,
+    pub sordo: f32,
+    #[serde(rename = "in")]
+    pub in_: f32,
 }
 
 /// Quello che la pagina manda quando la scena comincia (o quando salta avanti): `datiPerIlSuono` in regia.ts.
@@ -88,13 +100,13 @@ pub struct DatiFinale {
     /// entra la musica della chiusura
     #[serde(default)]
     pub musica: Option<f32>,
-    /// quale musica: «C1» per «Vivi» (di base), «C2» per «La prima nota»
+    /// quale musica: «C1» per «Vivi» (di base), «C2» per «La prima nota», «C3» per «La stiva piena»
     #[serde(default)]
     pub brano: Option<String>,
     /// «La prima nota»: quando le due luci vanno a tempo; lì la musica arriva sul suo re tenuto
     #[serde(default)]
     pub accordo: Option<f32>,
-    /// «La prima nota»: la musica se ne va prima della fine, da quando a quando
+    /// «La prima nota» e «La stiva piena»: la musica se ne va prima della fine, da quando a quando
     #[serde(default)]
     pub congeda: Option<[f32; 2]>,
     /// «La prima nota»: la nota del reattore; comincia, è piena, comincia ad andarsene, non c'è più
@@ -104,6 +116,12 @@ pub struct DatiFinale {
     /// ad andarsene, non ci sono più
     #[serde(default)]
     pub quiete: Option<[f32; 4]>,
+    /// «La stiva piena»: il brusio del risuonatore
+    #[serde(default)]
+    pub brusio: Vec<PuntoDelBrusio>,
+    /// «La stiva piena»: la musica torna per il suo accordo finale
+    #[serde(default)]
+    pub chiude: Option<f32>,
     /// la musica sale, quando la voce ha finito e la nave se ne va: da quando a quando
     #[serde(default)]
     pub sale: Option<[f32; 2]>,
@@ -139,6 +157,8 @@ pub enum Cue {
     Vent(f32, f32),
     /// il re del reattore: (livello dB, armonici 0–1, secondi)
     Re(f32, f32, f32),
+    /// il brusio del risuonatore: (livello dB, quanto è sordo 0–1, secondi)
+    Brusio(f32, f32, f32),
     /// un tic: (chiarezza, livello dB, posto)
     Tic(f32, f32, f32),
     /// un relè: (livello dB, posto)
@@ -182,6 +202,13 @@ const MIN_PER_RICOMINCIARE: f32 = 20.0;
 /// resta pieno (poi cala da solo, e a sessanta è finito). Misurati.
 const C2_SUL_RE: f32 = 36.0;
 const C2_PIENO: f32 = 52.5;
+/// Il brano di «La stiva piena» (`C3`, «G-sharp Resonance»): fino a quando il coro resta pieno; da che suo secondo comincia
+/// l'accordo con cui finisce, dopo un mezzo silenzio. Misurati.
+const C3_PIENO: f32 = 56.0;
+const C3_ACCORDO: f32 = 60.5;
+/// Quante voci ha il brusio del risuonatore, e dove lo tagliano (in hertz) l'aria della stiva e, quando è sordo, le casse.
+const VOCI_DEL_BRUSIO: f32 = 24.0;
+const TAGLIO_BRUSIO: (f32, f32) = (4200.0, 620.0);
 /// L'aria della nave e il re, in dB (0 dB di ogni strato vale circa −30 dBFS di valore efficace, come nell'intro).
 const LIV_VENT_STIVA: f32 = -18.0;
 const LIV_VENT_PLANCIA: f32 = -21.0;
@@ -241,6 +268,9 @@ pub fn partitura(d: &DatiFinale) -> Vec<(f32, Cue)> {
         p(b, Cue::Vent(SPENTO, (via - b).max(0.5)));
         p(b, Cue::Re(SPENTO, 0.0, (via - b).max(0.5)));
     }
+    for b in &d.brusio {
+        p(b.t, Cue::Brusio(b.livello, b.sordo, b.in_));
+    }
     // ---- la plancia: il radar, i comandi
     for t in &d.tic {
         p(*t, Cue::Tic(2000.0, -22.0, 0.25));
@@ -269,6 +299,12 @@ pub fn partitura(d: &DatiFinale) -> Vec<(f32, Cue)> {
         }
         let [via, muta] = d.congeda.unwrap_or([d.durata - 4.6, d.durata - 0.6]);
         p(via.max(t0 + 1.0), Cue::MusicaEsce((muta - via).max(0.5)));
+    } else if let (Some(t0), Some(chiude)) = (d.musica, d.chiude) {
+        // «La stiva piena»: una copia sola, che lascia il posto alla notte; poi il suo accordo finale
+        p(t0, Cue::Musica(0.5));
+        let [via, muta] = d.congeda.unwrap_or([t0 + C3_PIENO - 6.0, t0 + C3_PIENO]);
+        p(via.max(t0 + 1.0), Cue::MusicaEsce((muta - via).max(0.5)));
+        p(chiude.max(muta + 0.1), Cue::MusicaDa(C3_ACCORDO, 0.8));
     } else if let Some(t0) = d.musica {
         p(t0, Cue::Musica(4.0));
         // l'ultima copia parte quando serve perché il file finisca con la scena; fra l'entrata e lei, tante copie
@@ -308,6 +344,9 @@ pub fn partitura(d: &DatiFinale) -> Vec<(f32, Cue)> {
                 ora.push((d.da, Cue::Re(l, a, 0.8)));
             }
         }
+        if let Some(Cue::Brusio(l, s, _)) = ultimo(&|q| matches!(q, Cue::Brusio(..))) {
+            ora.push((d.da, Cue::Brusio(l, s, 0.8)));
+        }
         let uscita = prima.iter().any(|(_, q)| matches!(q, Cue::MusicaEsce(_)));
         if uscita {
             // a quel punto la musica se n'è già andata: se sta ancora suonando (si salta da prima), se ne va adesso
@@ -320,8 +359,10 @@ pub fn partitura(d: &DatiFinale) -> Vec<(f32, Cue)> {
                 ora.push((d.da, Cue::Livello(0.0, 0.8)));
             }
         }
-        // dopo il salto la musica non ricomincia più: quella che suona arriva alla fine, ed esce con la scena
-        ora.extend(dopo.into_iter().filter(|(_, q)| !matches!(q, Cue::MusicaDaCapo(_) | Cue::MusicaDa(..))));
+        // dopo il salto la musica non ricomincia più: quella che suona arriva alla fine, ed esce con la scena (l'accordo
+        // finale di «La stiva piena» invece è ancora da sentire)
+        let accordo = d.chiude.is_some();
+        ora.extend(dopo.into_iter().filter(|(_, q)| !matches!(q, Cue::MusicaDaCapo(_)) && (accordo || !matches!(q, Cue::MusicaDa(..)))));
         c = ora;
     }
     c
@@ -348,6 +389,11 @@ pub struct Finale {
     prossimo: usize,
     vent: Ventilazione,
     re: Re,
+    brusio: Brusio,
+    brusio_g: Scorrevole,
+    /// il brusio passa per due strade, aperta e sorda; quanto della seconda (0–1)
+    brusio_sordo: Scorrevole,
+    brusio_filtri: [Biquad; 3],
     colpi: Vec<Colpo>,
     /// le frasi di William e la musica: due lettori, perché vanno su due cursori
     voce: Lettore,
@@ -372,6 +418,10 @@ impl Finale {
             prossimo: 0,
             vent: Ventilazione::nuova(sr, seme ^ 0x7E27),
             re: Re::nuovo(sr, seme ^ 0x2E),
+            brusio: Brusio::nuovo(sr, seme ^ 0xB005),
+            brusio_g: Scorrevole::nuovo(0.0),
+            brusio_sordo: Scorrevole::nuovo(0.0),
+            brusio_filtri: [Biquad::passaalto(150.0, 0.7, sr), Biquad::passabasso(TAGLIO_BRUSIO.0, 0.7, sr), Biquad::passabasso(TAGLIO_BRUSIO.1, 0.7, sr)],
             colpi: Vec::with_capacity(MAX_COLPI),
             voce: Lettore::nuovo(sr),
             musica: Lettore::nuovo(sr),
@@ -385,7 +435,7 @@ impl Finale {
     pub fn con_cartella(&mut self, cartella: PathBuf) {
         let frasi = (0..VOCI_FP.len()).map(|i| Pezzo::Fp(i as u8)).chain(REGISTRI_FP.iter().map(|(_, p)| *p));
         self.voce.biblioteca = Some(Biblioteca::nuova_con(cartella.clone(), frasi));
-        self.musica.biblioteca = Some(Biblioteca::nuova_con(cartella, [Pezzo::C1, Pezzo::C2].into_iter()));
+        self.musica.biblioteca = Some(Biblioteca::nuova_con(cartella, [Pezzo::C1, Pezzo::C2, Pezzo::C3].into_iter()));
     }
 
     pub fn attiva(&self) -> bool {
@@ -404,6 +454,7 @@ impl Finale {
         self.colpi.clear();
         self.vent.g.verso(0.0, 0.3, sr);
         self.re.g.verso(0.0, 0.3, sr);
+        self.brusio_g.verso(0.0, 0.3, sr);
         // la frase che si stava dicendo tace: dopo un salto non si riprende a metà
         self.voce.tace(0.15);
         if !salto {
@@ -416,7 +467,11 @@ impl Finale {
                 self.voce.precarica(p);
             }
         }
-        self.brano = if d.brano.as_deref() == Some("C2") { Pezzo::C2 } else { Pezzo::C1 };
+        self.brano = match d.brano.as_deref() {
+            Some("C2") => Pezzo::C2,
+            Some("C3") => Pezzo::C3,
+            _ => Pezzo::C1,
+        };
         if d.musica.is_some() {
             self.musica.precarica(self.brano);
         }
@@ -469,6 +524,15 @@ impl Finale {
                 self.re.g.verso(lin(liv) * NORM_RE, s, sr);
                 self.re.alti.verso(alti, s, sr);
             }
+            Cue::Brusio(liv, sordo, s) => {
+                if liv > SPENTO {
+                    self.brusio.quanti.verso(VOCI_DEL_BRUSIO, s, sr);
+                    self.brusio.guadagno.verso(1.0, 0.05, sr);
+                    // se tace già, il taglio è subito quello del posto
+                    self.brusio_sordo.verso(sordo, if self.brusio_g.v < 1e-5 { 0.0 } else { s }, sr);
+                }
+                self.brusio_g.verso(lin(liv), s, sr);
+            }
             Cue::Tic(chiaro, liv, posto) => self.colpo(colpi::tic(chiaro, sr), liv, posto, 0.0),
             Cue::Rele(liv, posto) => {
                 let c = colpi::rele(true, &mut self.caso, sr);
@@ -493,6 +557,7 @@ impl Finale {
             Cue::Fine(s) => {
                 self.vent.g.verso(0.0, s, sr);
                 self.re.g.verso(0.0, s, sr);
+                self.brusio_g.verso(0.0, s, sr);
                 self.voce.tace(s);
                 self.musica.tace(s);
                 self.master.verso(0.0, s.max(0.05), sr);
@@ -555,6 +620,18 @@ impl Finale {
             l += rl;
             r += rr;
         }
+        // il brusio del risuonatore
+        let bg = self.brusio_g.passo();
+        if bg > 1e-6 {
+            let sordo = self.brusio_sordo.passo();
+            let (bl, br) = self.brusio.campione();
+            for (lato, (x, uscita)) in [(bl, &mut l), (br, &mut r)].into_iter().enumerate() {
+                let x = self.brusio_filtri[0].elabora(x, lato);
+                let aperto = self.brusio_filtri[1].elabora(x, lato);
+                let chiuso = self.brusio_filtri[2].elabora(x, lato);
+                *uscita += (aperto * (1.0 - sordo) + chiuso * sordo) * bg;
+            }
+        }
         // i colpi
         let mut k = 0;
         while k < self.colpi.len() {
@@ -602,6 +679,47 @@ mod prove {
 
     fn quando(p: &[(f32, Cue)], f: &dyn Fn(&Cue) -> bool) -> Vec<f32> {
         p.iter().filter(|(_, c)| f(c)).map(|(t, _)| *t).collect()
+    }
+
+    #[test]
+    fn la_stiva_piena_ha_il_brusio_e_il_suo_accordo_anche_dopo_un_salto() {
+        let json = r#"{"durata": 150.0, "brano": "C3", "musica": 60.0, "congeda": [92.0, 96.0], "chiude": 139.0,
+            "brusio": [{"t": 52.0, "livello": -19.0, "sordo": 0.15, "in": 5.0}, {"t": 62.0, "livello": -13.0, "sordo": 0.0, "in": 2.5},
+                       {"t": 66.0, "livello": -120.0, "sordo": 1.0, "in": 3.0}, {"t": 118.0, "livello": -23.0, "sordo": 1.0, "in": 2.5},
+                       {"t": 139.0, "livello": -120.0, "sordo": 1.0, "in": 3.0}]}"#;
+        let mut d: DatiFinale = serde_json::from_str(json).expect("i momenti di prova sono scritti male");
+        let p = partitura(&d);
+        assert_eq!(quando(&p, &|c| matches!(c, Cue::Brusio(..))).len(), 5);
+        assert_eq!(quando(&p, &|c| matches!(c, Cue::Musica(_))), vec![60.0], "una copia sola");
+        assert!(quando(&p, &|c| matches!(c, Cue::MusicaDaCapo(_))).is_empty());
+        assert_eq!(quando(&p, &|c| *c == Cue::MusicaDa(C3_ACCORDO, 0.8)), vec![139.0]);
+        // il brusio si sente davvero, e tace quando deve
+        let mut f = Finale::nuovo(48000.0, 7);
+        f.avvia(&d);
+        let mut livello = |da: f32, a: f32| {
+            let mut somma = 0.0f64;
+            let mut n = 0u32;
+            while f.t < a {
+                f.passo(64.0 / 48000.0);
+                for _ in 0..64 {
+                    let u = f.campione().suoni;
+                    if f.t >= da {
+                        somma += (u.0 * u.0 + u.1 * u.1) as f64 / 2.0;
+                        n += 1;
+                    }
+                }
+            }
+            10.0 * ((somma / n.max(1) as f64) + 1e-12).log10()
+        };
+        let (prima, pieno, dopo) = (livello(48.0, 51.5), livello(64.6, 66.0), livello(72.0, 75.0));
+        assert!(prima < -100.0 && dopo < -100.0, "il brusio si sente dove non c'è: {prima:.1}, {dopo:.1}");
+        assert!((-42.0..-30.0).contains(&pieno), "il brusio pieno è a {pieno:.1} dBFS");
+        // chi salta alla riga del registro ritrova il brusio lontano, e l'accordo alla fine
+        d.da = 120.0;
+        let p = partitura(&d);
+        assert!(p.contains(&(120.0, Cue::Brusio(-23.0, 1.0, 0.8))));
+        assert_eq!(quando(&p, &|c| matches!(c, Cue::MusicaDa(..))), vec![139.0]);
+        assert!(quando(&p, &|c| matches!(c, Cue::MusicaRipresa)).is_empty());
     }
 
     #[test]

@@ -1,5 +1,6 @@
 // ============================================================================
-//  La scena di un finale (43-le-scene-dei-finali.md): «Vivi», «La prima nota» e «Mani vuote», con il risveglio comune.
+//  La scena di un finale (43-le-scene-dei-finali.md): «Vivi», «La prima nota», «Mani vuote» e «La stiva piena»,
+//  con il risveglio comune.
 //  È fatta come l'intro (intro/Intro.tsx): un palco 16:9, il formato 2,39:1 con le bande, la pellicola; ogni
 //  fotogramma si disegna dal tempo, fuori da React. Che cosa si vede a ogni secondo lo dice la regia (regia.ts),
 //  che lo ricava dalle frasi che il motore ha stampato per quella partita e dai tempi della voce.
@@ -14,6 +15,9 @@
 //                    tempo, la plancia che si spegne e le due luci che restano
 //    «Mani vuote»    (§24) al posto del pugno: i due guanti che si aprono vuoti, la memoria dello scanner, il radar, il
 //                    casco con la cifra dell'aria di quella partita, il palmo, la radio muta, l'oblò. Niente musica
+//    «La stiva piena» (§25) al posto del pugno: la stiva vuota con il risuonatore, le sue vene che si accendono, la radio, il
+//                    quadrante del margine che torna verde, la stiva di notte con le casse intorno a lui, il cielo
+//                    dove c'era il fuso
 //    il registro     la riga che William firma, scritta a mano mentre il computer di bordo la dice (registro.ts)
 //  Si salta con Esc, Spazio o un clic: dalla scena alla riga del registro; ancora una volta, ai titoli di coda.
 //  Con il movimento ridotto ogni inquadratura ha la sua versione ferma (§2 dello storyboard).
@@ -30,7 +34,7 @@ import { BANDA, otticaOblo } from "../intro/plancia";
 import { MUSO, PARTENZA, Scala, SOLA, SOLE_NAVE } from "../intro/scala";
 import { tipografico, type Battuta } from "./frasi";
 import { PlanciaDelFinale, PIENO, posa, type Interno, type Stato } from "./plancia";
-import { APERTURA, battito, datiPerIlSuono, formatoTempo, fra, giroA, luceDelTratto, metamorfosiA, morbido, ondaA, opacitaDetta, regia, respiro, scrittaA, SPEGNE, trattoA, VOLTA, type Apertura, type Chiusa, type Momenti, type Regia, type Ripresa } from "./regia";
+import { APERTURA, battito, datiPerIlSuono, formatoTempo, fra, giroA, lancettaA, luceDelTratto, metamorfosiA, morbido, nomi, ondaA, opacitaDetta, radioA, regia, respiro, scrittaA, SPEGNE, trattoA, VOLTA, type Apertura, type Chiusa, type Momenti, type Regia, type Ripresa } from "./regia";
 import { disegnaRegistro, disegnaRegistroVersoCielo, scriviSulCielo, type Area } from "./registro";
 import Titoli, { type TitoliVivi } from "../riconoscimenti/Titoli";
 import "../stile/caratteri.css";
@@ -57,6 +61,8 @@ interface Immagini {
   seme: ColSeme | null;
   /** «Mani vuote»: i guanti, il casco, il palmo */
   vuote: Vuote | null;
+  /** «La stiva piena»: la stiva, il risuonatore, il quadrante del margine */
+  piena: Piena | null;
   /** «La prima nota»: la luce ambra del reattore sul ripiano, su fondo nero (si somma) */
   ripianoAmbra: HTMLImageElement | null;
   /** la stiva / airlock 3D in prima persona: immagine nitida, sfocatura per offuscamento e sequenza caduta POV */
@@ -78,6 +84,17 @@ interface Vuote {
   mani: HTMLImageElement;
   casco: HTMLImageElement;
   palmo: HTMLImageElement;
+}
+/** Le immagini di «La stiva piena» (strumenti/finali/stiva_piena.py, margine.py). Quelle delle voci sono luce su nero: si
+ *  sommano alle altre. */
+interface Piena {
+  vuota: HTMLImageElement;
+  vuotaVoci: HTMLImageElement;
+  arnese: HTMLImageElement;
+  vene: HTMLImageElement[];
+  margine: HTMLImageElement;
+  notte: HTMLImageElement;
+  notteVoci: HTMLImageElement;
 }
 interface Sfocate {
   lieve: HTMLCanvasElement;
@@ -269,12 +286,83 @@ function disegnaCifra(g: CanvasRenderingContext2D, q: Area, vicino: number, c: {
   scritta(0.92, 0, 0);
   g.restore();
 }
+/** «La stiva piena»: dove guarda la camera che si accosta, e di quanto */
+const CENTRO_STIVA = { x: 0.49, y: 0.68 };
+const CENTRO_ARNESE = { x: 0.42, y: 0.58 };
+const CENTRO_MARGINE = { x: 0.505, y: 0.49 };
+const CENTRO_NOTTE = { x: 0.487, y: 0.6 };
+const VICINO_STIVA = 1.1;
+const VICINO_ARNESE = 1.07;
+const VICINO_MARGINE = 1.06;
+const VICINO_NOTTE = 1.1;
+/** il piano della lancetta del margine nell'immagine: i vertici del quadrato che contiene la scala (margine.py li stampa) */
+const PIANO_LANCETTA: QuadNorm = [[0.352, 0.2467], [0.6034, 0.1727], [0.6568, 0.73], [0.3898, 0.821]];
+
+/** La lancetta del margine, a una parte `u` della scala (0 in basso a sinistra, 1 in basso a destra): nera come quelle
+ *  degli altri due quadranti, con la sua ombra sulla scala (la luce viene da sinistra, dall'alto). */
+function disegnaLancetta(g: CanvasRenderingContext2D, q: Area, vicino: number, c: { x: number; y: number }, u: number): void {
+  const P = ([nx, ny]: readonly [number, number]): [number, number] => [q.x + (nx - c.x * (1 - 1 / vicino)) * vicino * q.w, q.y + (ny - c.y * (1 - 1 / vicino)) * vicino * q.h];
+  const [tl, tr, br, bl] = PIANO_LANCETTA.map(P);
+  // il quadrato visto in prospettiva è quasi un parallelogramma: i suoi due assi, dal centro
+  const cx = (tl[0] + tr[0] + br[0] + bl[0]) / 4, cy = (tl[1] + tr[1] + br[1] + bl[1]) / 4;
+  const ax = (tr[0] + br[0] - tl[0] - bl[0]) / 4, ay = (tr[1] + br[1] - tl[1] - bl[1]) / 4;
+  const bx = (bl[0] + br[0] - tl[0] - tr[0]) / 4, by = (bl[1] + br[1] - tl[1] - tr[1]) / 4;
+  const giro = ((225 - 270 * u) * Math.PI) / 180;
+  const forma = () => {
+    g.beginPath();
+    g.moveTo(-0.23, -0.032);
+    g.lineTo(0.3, -0.024);
+    g.lineTo(0.765, -0.008);
+    g.lineTo(0.765, 0.008);
+    g.lineTo(0.3, 0.024);
+    g.lineTo(-0.23, 0.032);
+    g.closePath();
+  };
+  g.save();
+  g.transform(ax, ay, bx, by, cx, cy);
+  // l'ombra: la stessa forma, spostata, ripetuta un poco più larga e più chiara
+  for (let i = 0; i < 5; i++) {
+    g.save();
+    g.translate(0.026 + i * 0.004, 0.024 + i * 0.004);
+    g.rotate(-giro);
+    forma();
+    g.lineJoin = "round";
+    g.strokeStyle = g.fillStyle = "rgba(22,20,18,0.085)";
+    g.fill();
+    if (i) {
+      g.lineWidth = i * 0.012;
+      g.stroke();
+    }
+    g.restore();
+  }
+  g.save();
+  g.rotate(-giro);
+  forma();
+  g.fillStyle = "#121315";
+  g.fill();
+  // la costa che prende la luce
+  g.strokeStyle = "rgba(190,196,204,0.30)";
+  g.lineWidth = 0.007;
+  g.beginPath();
+  g.moveTo(-0.2, 0);
+  g.lineTo(0.74, 0);
+  g.stroke();
+  g.restore();
+  // il perno
+  const perno = g.createRadialGradient(-0.03, -0.035, 0.005, 0, 0, 0.085);
+  perno.addColorStop(0, "#4a4d52");
+  perno.addColorStop(0.6, "#1d1f22");
+  perno.addColorStop(1, "#0d0e10");
+  g.fillStyle = perno;
+  g.beginPath();
+  g.arc(0, 0, 0.085, 0, Math.PI * 2);
+  g.fill();
+  g.restore();
+}
 /** quanto si avvicina la camera al seme, al più: le immagini ferme sono larghe 2400 punti per un quadro di 1920 */
 const VICINO_MANO = 1.22;
 const VICINO_RIPIANO = 1.07;
 const VICINO_ACCORDO = 1.14;
-/** la radio chiama: la sua luce sale e scende una volta ogni tanti secondi */
-const RADIO_PERIODO = 2.6;
 /** con il movimento ridotto la nave che parte resta ferma a questa parte del suo viaggio */
 const META_DEL_VIAGGIO = 0.55;
 const GUARDIA_DEL_CLIC = 1.0;
@@ -688,6 +776,11 @@ const NOMI: Record<Ripresa, string> = {
   visore: "il visore",
   palmo: "il palmo",
   finestra: "l’aria",
+  vuota: "la stiva",
+  arnese: "il risuonatore",
+  margine: "il margine",
+  notte: "la notte",
+  assente: "il cielo vuoto",
   registro: "il registro",
 };
 const COLORI: Record<Ripresa, string> = {
@@ -711,6 +804,11 @@ const COLORI: Record<Ripresa, string> = {
   visore: "#f2a03d",
   palmo: "#9fb6d9",
   finestra: "#5fd4dc",
+  vuota: "#f2c46d",
+  arnese: "#5fd4dc",
+  margine: "#6be38a",
+  notte: "#5fd4dc",
+  assente: "#9fb6d9",
   registro: "#e6eae8",
 };
 
@@ -931,17 +1029,31 @@ export default function Finale({
           ]);
           return { mani, casco, palmo, film };
         };
+        const conLaStivaPiena = async (): Promise<Piena> => {
+          const qui = new URL("./finali/stiva-piena/", location.href).href;
+          const [vuota, vuotaVoci, arnese, margine, notte, notteVoci, ...vene] = await Promise.all(
+            ["vuota", "vuota-voci", "arnese", "margine", "piena", "piena-voci", "arnese-1", "arnese-2", "arnese-3"].map((n) => immagine(`${qui}${n}.webp`)),
+          );
+          return { vuota, vuotaVoci, arnese, margine, notte, notteVoci, vene };
+        };
         // ogni finale carica solo le sue
-        const haVuote = !!reg.current.momenti.mani;
-        const [, , hd, sfocata, seme, vuote] = await Promise.all([
+        const haVuote = !!reg.current.momenti.mani, haPiena = !!reg.current.momenti.voci;
+        const [, , hd, sfocata, seme, vuote, piena] = await Promise.all([
           m.carica(`${intro}nave/`),
           m.caricaPlancia(`${intro}plancia/`).catch(() => undefined),
           immagine(`${intro}plancia-hd.webp`),
           immagine(`${intro}plancia-sfocata.webp`),
-          haVuote ? null : colSeme(),
+          haVuote || haPiena ? null : colSeme(),
           haVuote ? aManiVuote() : null,
+          haPiena ? conLaStivaPiena() : null,
         ]);
-        const grandi = [hd, sfocata, ...(seme ? [seme.manoSpenta, seme.manoAccesa, seme.ripianoSpento, seme.ripianoAcceso] : []), ...(vuote ? [vuote.mani, vuote.casco, vuote.palmo] : [])];
+        const grandi = [
+          hd,
+          sfocata,
+          ...(seme ? [seme.manoSpenta, seme.manoAccesa, seme.ripianoSpento, seme.ripianoAcceso] : []),
+          ...(vuote ? [vuote.mani, vuote.casco, vuote.palmo] : []),
+          ...(piena ? [piena.vuota, piena.vuotaVoci, piena.arnese, ...piena.vene, piena.margine, piena.notte, piena.notteVoci] : []),
+        ];
         // le immagini grandi decodificate prima, perché al loro stacco non fermino un fotogramma; con la finestra
         // nascosta la decodifica aspetta che torni visibile: si va avanti lo stesso
         const attesa = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -960,6 +1072,7 @@ export default function Finale({
           plancia: new PlanciaDelFinale({ hd, sfocata }),
           seme,
           vuote,
+          piena,
           ripianoAmbra,
           stiva: stiva ? fuoriFuoco(stiva) : null,
           airlock: airBase && airOff ? { base: airBase, offuscata: airOff, caduta } : null,
@@ -1042,6 +1155,10 @@ export default function Finale({
       } else if (m && rip === "sola") {
         m.quadro("sola", fermo ? SOLA.in / 2 : dentro, { ridotta: o.ridotta, luce });
         gl = true;
+      } else if (m && rip === "assente") {
+        // «La stiva piena»: il cielo che si vedeva dietro il fuso nell'intro, senza il fuso
+        m.quadro("plancia", fermo ? 0 : dentro, { ridotta: o.ridotta, luce, senzaFuso: true });
+        gl = true;
       } else if (m && partenza) {
         const da = partenza.inizio, qui = vero - da;
         if (cartaStelle) {
@@ -1073,8 +1190,6 @@ export default function Finale({
         // il risveglio: la plancia viene a fuoco mentre sale dal nero
         const fuoco = rip === "risveglio" ? morbido(fra(dentro, 0.8, 4.8)) : 1;
         const acceso = (quando: number | null, in_: number) => (quando === null ? 0 : fra(t, quando, quando + in_));
-        // la radio chiama; in «Mani vuote» non chiama nessuno: è lui che deve chiamare Yusuf
-        const chiama = rip === "radio" && !mo.mani ? 0.5 - 0.5 * Math.cos((2 * Math.PI * Math.max(0, dentro - 0.4)) / RADIO_PERIODO) : 0;
         // «La prima nota»: le luci della plancia che si spengono
         const spente = rip === "luci" ? mo.spengono.map((x) => fra(t, x, x + SPEGNE.dura)) : undefined;
         interno = {
@@ -1085,7 +1200,7 @@ export default function Finale({
             fuoco,
             seme: battito(mo, t),
             mensola: battito(mo, t),
-            radio: chiama * chiama * (3 - 2 * chiama),
+            radio: radioA(mo, t),
             colonne: acceso(mo.sblocco, 0.9),
             grafici: acceso(mo.rimetto, 0.9),
             motore: acceso(mo.spinta, 1.3),
@@ -1139,7 +1254,7 @@ export default function Finale({
       // 2. la tela: la plancia (solo se ripiego 2D), la mano, il ripiano, la pagina del registro, l'airlock 3D
       const cv = tela.current;
       const stiva = rip === "nero" && (I?.airlock || I?.stiva) ? mo.stiva : null;
-      const sullaTela = !!interno || rip === "pugno" || rip === "ripiano" || rip === "accordo" || rip === "mani" || rip === "visore" || rip === "palmo" || (rip === "registro" && vero <= R.durata) || !!stiva;
+      const sullaTela = !!interno || rip === "pugno" || rip === "ripiano" || rip === "accordo" || rip === "mani" || rip === "visore" || rip === "palmo" || rip === "vuota" || rip === "arnese" || rip === "margine" || rip === "notte" || (rip === "registro" && vero <= R.durata) || !!stiva;
       if (cv) {
         cv.style.visibility = sullaTela && I ? "visible" : "hidden";
         if (sullaTela && I) {
@@ -1223,6 +1338,33 @@ export default function Finale({
             const vicino = fermo ? 1 : 1 + (VICINO_PALMO - 1) * fra(t, tr.inizio, tr.fine);
             posa2(I.vuote.palmo, 2400, 1004, vicino, SEME_MANO);
             disegnaRadarSuFoto(g, q, vicino, SEME_MANO, t, RADAR_MANO, 4.6, fermo);
+          } else if (I.piena && mo.voci && rip === "vuota") {
+            // «La stiva piena»: la luce del risuonatore comincia con il brusio, piano
+            const vicino = fermo ? 1 : 1 + (VICINO_STIVA - 1) * fra(t, tr.inizio, tr.fine);
+            const lume = morbido(fra(t, mo.voci.lume, mo.voci.lume + 3.5));
+            posa2(I.piena.vuota, 2400, 1004, vicino, CENTRO_STIVA);
+            g.globalCompositeOperation = "lighter";
+            posa2(I.piena.vuotaVoci, 2400, 1004, vicino, CENTRO_STIVA, lume * (fermo ? 0.6 : 0.35 + 0.4 * nomi(t)));
+            g.globalCompositeOperation = "source-over";
+          } else if (I.piena && mo.voci && rip === "arnese") {
+            // una vena, alcune, e su «tutte insieme» tutte
+            const vicino = fermo ? 1 : 1 + (VICINO_ARNESE - 1) * fra(t, tr.inizio, tr.fine);
+            posa2(I.piena.arnese, 2400, 1004, vicino, CENTRO_ARNESE);
+            g.globalCompositeOperation = "lighter";
+            const V = mo.voci.vene;
+            I.piena.vene.forEach((v, i) => posa2(v, 2400, 1004, vicino, CENTRO_ARNESE, morbido(fra(t, V[i], V[i] + (i === 2 ? 1.8 : 1.4))) * (fermo ? 0.85 : 0.6 + 0.35 * nomi(t + i * 0.7))));
+            g.globalCompositeOperation = "source-over";
+          } else if (I.piena && rip === "margine") {
+            const vicino = fermo ? 1 : 1 + (VICINO_MARGINE - 1) * fra(t, tr.inizio, tr.fine);
+            posa2(I.piena.margine, 2400, 1004, vicino, CENTRO_MARGINE);
+            disegnaLancetta(g, q, vicino, CENTRO_MARGINE, lancettaA(mo, t));
+          } else if (I.piena && rip === "notte") {
+            // la stessa inquadratura della stiva vuota: la luce esce fra una cassa e l'altra, un nome dopo l'altro
+            const vicino = fermo ? 1 : 1 + (VICINO_NOTTE - 1) * fra(t, tr.inizio, tr.fine);
+            posa2(I.piena.notte, 2400, 1004, vicino, CENTRO_NOTTE);
+            g.globalCompositeOperation = "lighter";
+            posa2(I.piena.notteVoci, 2400, 1004, vicino, CENTRO_NOTTE, fermo ? 0.7 : nomi(t));
+            g.globalCompositeOperation = "source-over";
           } else if (sulCielo) scriviSulCielo(g, q, mo.righe, t, fermo, scrittaA(mo, t));
           else if (cartaStelle) disegnaRegistroVersoCielo(g, q, mo.righe, t, fermo, meta, scrittaA(mo, t));
           else if (rip === "registro") disegnaRegistro(g, q, mo.righe, t, fermo);

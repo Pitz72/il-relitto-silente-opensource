@@ -392,6 +392,34 @@
    "licenza": "dell’autore"
   },
   {
+   "file": "vuota.webp e vuota-voci.webp",
+   "che_cosa": "la stiva della Santa Maria con il risuonatore sopra una cassa rovesciata, e la sua luce, nel finale «La stiva piena»",
+   "da_dove": "resa in Blender (Cycles) da strumenti/finali/stiva_piena.py sul modello della stiva dell’autore, che non si risalva; le casse e il risuonatore sono costruiti dallo strumento; **nessuna immagine generata da strumenti di IA**",
+   "autore": "Simone Pizzi",
+   "licenza": "dell’autore"
+  },
+  {
+   "file": "arnese.webp e le sue tre luci",
+   "che_cosa": "il risuonatore da vicino, e le sue vene di luce, nel finale «La stiva piena»",
+   "da_dove": "resa in Blender (Cycles) da strumenti/finali/stiva_piena.py sul modello della stiva dell’autore, che non si risalva; le casse e il risuonatore sono costruiti dallo strumento; **nessuna immagine generata da strumenti di IA**",
+   "autore": "Simone Pizzi",
+   "licenza": "dell’autore"
+  },
+  {
+   "file": "piena.webp e piena-voci.webp",
+   "che_cosa": "la stiva di notte: le casse ermetiche intorno al risuonatore, e la luce che esce dalla fessura, nel finale «La stiva piena»",
+   "da_dove": "resa in Blender (Cycles) da strumenti/finali/stiva_piena.py sul modello della stiva dell’autore, che non si risalva; le casse e il risuonatore sono costruiti dallo strumento; **nessuna immagine generata da strumenti di IA**",
+   "autore": "Simone Pizzi",
+   "licenza": "dell’autore"
+  },
+  {
+   "file": "margine.webp",
+   "che_cosa": "il quadrante del margine, nel finale «La stiva piena» (la lancetta la disegna la scena)",
+   "da_dove": "resa in Blender (Cycles) da strumenti/finali/margine.py sul modello della plancia dell’autore, che non si risalva; **nessuna immagine generata da strumenti di IA**",
+   "autore": "Simone Pizzi",
+   "licenza": "dell’autore"
+  },
+  {
    "file": "relitto-1024.png",
    "che_cosa": "il logo dell’eseguibile: il fuso nero che mangia le stelle, con il seme al centro (il master; da qui `tauri icon` ricava le icone dell’app in `app/src-tauri/icons/`)",
    "da_dove": "disegnato in codice da strumenti/logo/disegna_logo.py (progettazione/24-copertina-e-logo.md, §3, strada A), su indicazione dell’autore",

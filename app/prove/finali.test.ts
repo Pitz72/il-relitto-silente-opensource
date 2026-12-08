@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { battuteDelTesto, battuteDi, CON_LA_SCENA, DEL_COMPUTER, FRASI, frasiDi, testoDelTurno } from "../src/finali/frasi.ts";
-import { BATTITO, battito, CARTA_STELLE, datiPerIlSuono, fermoPer, giroA, luceDelTratto, MANI, metamorfosiA, ondaA, opacitaDetta, regia, respiro, SCRITTA, scrittaA, SPEGNE, SPINTA, trattoA, VOLTA, type Ripresa } from "../src/finali/regia.ts";
+import { BATTITO, battito, CARTA_STELLE, datiPerIlSuono, fermoPer, giroA, LANCETTA, lancettaA, luceDelTratto, MANI, metamorfosiA, nomi, ondaA, opacitaDetta, radioA, regia, respiro, SCRITTA, scrittaA, SPEGNE, SPINTA, trattoA, VOLTA, type Ripresa } from "../src/finali/regia.ts";
 import { PARTENZA, reattori } from "../src/intro/scala.ts";
 
 // ---- le parole: quelle di finali.fav, lettera per lettera ------------------------------------
@@ -16,14 +16,15 @@ function testoDellaRegola(riga: string, vera: (condizione: string) => boolean): 
   assert.ok(da > 0 && a > da, "la regola ha il suo testo fra virgolette");
   return riga
     .slice(da + 1, a)
-    .replace(/\[se ([^\]]+)\]([\s\S]*?)\[fine\]/g, (_, condizione: string, dentro: string) => (vera(condizione) ? dentro : ""))
+    .replace(/\[se ([^\]]+)\]([\s\S]*?)(?:\[altrimenti\]([\s\S]*?))?\[fine\]/g, (_, condizione: string, dentro: string, invece?: string) => (vera(condizione) ? dentro : (invece ?? "")))
     .replace(/\\n/g, "\n");
 }
 const RISVEGLIO = FAV.find((r) => r.includes('dire "Il portello interno si chiude'))!;
 const VIVI = FAV[FAV.findIndex((r) => r.startsWith("# ★ «Vivi»")) + 1];
 const PRIMA_NOTA = FAV[FAV.findIndex((r) => r.startsWith("# ★ «La prima nota»")) + 1];
 const MANI_VUOTE = FAV[FAV.findIndex((r) => r.startsWith("# ★ «Mani vuote»")) + 1];
-const REGOLE = { vivi: VIVI, "prima-nota": PRIMA_NOTA, "mani-vuote": MANI_VUOTE };
+const STIVA_PIENA = FAV[FAV.findIndex((r) => r.startsWith("# ★ «La stiva piena»")) + 1];
+const REGOLE = { vivi: VIVI, "prima-nota": PRIMA_NOTA, "mani-vuote": MANI_VUOTE, "stiva-piena": STIVA_PIENA };
 /** L'ultimo turno di una partita di «Vivi» (o dell'altro finale con la scena), come lo stampa il motore: il risveglio,
  *  il finale, e quello che viene dopo. */
 const ultimoTurno = (vera: (condizione: string) => boolean, finale = VIVI) =>
@@ -34,10 +35,10 @@ test("le frasi della scena sono quelle di finali.fav, lettera per lettera", () =
   assert.ok(PRIMA_NOTA?.includes("vinci") && PRIMA_NOTA !== VIVI, "«La prima nota» si trova nel file del gioco");
   for (const finale of CON_LA_SCENA) {
     assert.ok(REGOLE[finale]?.includes("vinci"), `la regola di «${finale}» si trova nel file del gioco`);
-    const tutto = ultimoTurno(() => true, REGOLE[finale]);
-    for (const f of frasiDi(finale)) assert.ok(tutto.replace(/\s+/g, " ").includes(f.testo), `«${f.id}» non è più nel testo del gioco: ${f.testo}`);
+    const tutto = ultimoTurno(() => true, REGOLE[finale]), niente = ultimoTurno(() => false, REGOLE[finale]);
+    for (const f of frasiDi(finale)) assert.ok((f.invece ? niente : tutto).replace(/\s+/g, " ").includes(f.testo), `«${f.id}» non è più nel testo del gioco: ${f.testo}`);
     // e nel testo del gioco non c'è una frase che la scena non conosce
-    assert.deepEqual(battuteDelTesto(tutto)!.filter((b) => b.id === null), []);
+    for (const t of [tutto, niente]) assert.deepEqual(battuteDelTesto(t)!.filter((b) => b.id === null), []);
   }
 });
 
@@ -54,6 +55,10 @@ test("le battute si riconoscono nel testo dell'ultimo turno, con le varianti e s
   assert.deepEqual(frasiDi("mani-vuote").filter((f) => f.se).map((f) => f.id), ["R3", "M6", "M7"]);
   assert.deepEqual(battuteDelTesto(ultimoTurno(() => true, MANI_VUOTE))!.map((b) => b.id), frasiDi("mani-vuote").map((f) => f.id));
   assert.deepEqual(battuteDelTesto(ultimoTurno(() => false, MANI_VUOTE)), battuteDi([], "mani-vuote"));
+  // «La stiva piena»: Yusuf richiama, oppure lo chiama lui: mai tutte e due, mai nessuna
+  assert.deepEqual(battuteDelTesto(ultimoTurno(() => true, STIVA_PIENA)), battuteDi(["R3", "S3", "S5"], "stiva-piena"));
+  assert.deepEqual(battuteDelTesto(ultimoTurno(() => false, STIVA_PIENA)), battuteDi([], "stiva-piena"));
+  assert.deepEqual([["S3"], []].map((v) => battuteDi(v, "stiva-piena").map((b) => b.id).filter((x) => x === "S3" || x === "S4")), [["S3"], ["S4"]]);
   // comincia dal portello e finisce alla riga del registro: quello che il motore stampa prima e dopo non è della scena
   assert.equal(tutte[0].testo, "Il portello interno si chiude alle mie spalle.");
   assert.match(tutte[tutte.length - 1].testo, /^Registro di bordo, .*Carico: nessuno\.$/);
@@ -427,4 +432,67 @@ test("«Mani vuote»: niente musica, e l'aria della plancia fino alla carta che 
   }
   // gli altri due finali restano com'erano
   for (const f of ["vivi", "prima-nota"] as const) assert.equal(datiPerIlSuono(regia(battuteDi([], f), { voce: true })).quiete, null);
+});
+
+// ---- «La stiva piena» -----------------------------------------------------------------------
+test("«La stiva piena»: la stiva, il risuonatore, la radio, il margine, la notte, il cielo", () => {
+  for (const voce of [true, false])
+    for (const varianti of [[], ["S3"], ["S5"], ["R3", "S3", "S5"]]) {
+      const r = regia(battuteDi(varianti, "stiva-piena"), { voce, apertura: "stiva", chiusa: "carta-stelle" });
+      const m = r.momenti, v = m.voci!;
+      const tratto = (x: Ripresa) => r.tratti.find((y) => y.ripresa === x)!;
+      assert.deepEqual(r.tratti.map((x) => x.ripresa), ["nero", "risveglio", "oblo", "muso", "sola", "vuota", "arnese", "radio", "margine", "notte", "assente", "registro"]);
+      r.dette.forEach((d, i) => i && assert.ok(d.inizio >= r.dette[i - 1].fine, `«${d.id}» non parla sopra la frase di prima`));
+      // le vene si accendono in fila, dentro la loro inquadratura, e prima dello stacco sono tutte accese
+      assert.ok(v.lume > tratto("vuota").inizio && v.lume < tratto("vuota").fine - 3, "la luce ha il tempo di salire");
+      assert.ok(v.vene[0] > tratto("arnese").inizio && v.vene[0] < v.vene[1] && v.vene[1] < v.vene[2] && v.vene[2] + 1.8 < tratto("arnese").fine, `le vene: ${v.vene}`);
+      // la lancetta parte dal rosso, entra nel verde quando lui lo dice, ed è ferma prima che il quadrante vada nel nero
+      const S6 = r.dette.find((d) => d.id === "S6")!, verde = S6.parole[S6.testo.split(" ").indexOf("verde")];
+      const mar = tratto("margine");
+      assert.equal(lancettaA(m, mar.inizio), LANCETTA.da);
+      assert.ok(Math.abs(lancettaA(m, verde + 0.2) - LANCETTA.verde) < 0.06, `su «verde» la lancetta è a ${lancettaA(m, verde + 0.2).toFixed(2)}`);
+      assert.ok(v.lancetta![1] <= mar.fine - mar.nero - mar.esce, "la lancetta è ferma prima del nero");
+      // Yusuf chiama: la spia sale e scende, poi la linea è aperta; se chiama lui, non lampeggia niente
+      const radio = tratto("radio"), chiama = varianti.includes("S3");
+      assert.equal(m.chiama, chiama);
+      assert.ok(m.linea! > radio.inizio && m.linea! < radio.fine - 2);
+      assert.ok(chiama ? radioA(m, radio.inizio + 1.7) > 0.9 : radioA(m, m.linea! - 0.01) === 0, "la spia della radio");
+      assert.ok(Math.abs(radioA(m, radio.fine - 0.1) - 0.8) < 1e-6, "la linea resta aperta");
+    }
+});
+
+test("«La stiva piena»: la luce dei nomi non si spegne, non scatta, e non batte più di una volta al secondo", () => {
+  let prima = nomi(0), su = false, colmi = 0;
+  for (let t = 0.02; t < 120; t += 0.02) {
+    const ora = nomi(t);
+    assert.ok(ora >= 0.3 && ora <= 1 && Math.abs(ora - prima) < 0.03, `a ${t.toFixed(2)}: ${prima} → ${ora}`);
+    if (su && ora < prima) colmi++;
+    if (ora !== prima) su = ora > prima;
+    prima = ora;
+  }
+  assert.ok(colmi > 30 && colmi < 60, `${colmi} colmi in due minuti`);
+});
+
+test("«La stiva piena»: il coro fino al quadrante, il brusio di notte, niente fuori, l'accordo quando la carta diventa spazio", () => {
+  for (const voce of [true, false])
+    for (const varianti of [[], ["S3", "S5"]]) {
+      const r = regia(battuteDi(varianti, "stiva-piena"), { voce, chiusa: "carta-stelle" }), s = datiPerIlSuono(r);
+      const tratto = (x: Ripresa) => r.tratti.find((y) => y.ripresa === x)!;
+      assert.equal(s.brano, "C3");
+      assert.ok(s.musica! > tratto("vuota").voce[1] && s.musica! < r.momenti.voci!.vene[2] - 2, "il coro ha il tempo di salire prima di «tutte insieme»");
+      // una copia sola del brano basta: resta pieno cinquantasei secondi
+      assert.ok(s.congeda![1] - s.musica! < 56, `la musica suona ${(s.congeda![1] - s.musica!).toFixed(1)} s`);
+      assert.ok(s.congeda![1] <= tratto("notte").inizio, "di notte la musica non c'è");
+      assert.equal(s.chiude, r.momenti.trasforma![0]);
+      // l'accordo è lungo nove secondi, e finisce con la scena
+      assert.ok(r.durata - s.chiude! > 9, `dall'accordo alla fine ci sono ${(r.durata - s.chiude!).toFixed(1)} s`);
+      // fuori non c'è suono: il brusio e l'aria si spengono allo stacco
+      const fuori = tratto("assente");
+      const spento = s.brusio.find((b) => b.t === fuori.inizio)!;
+      assert.ok(spento.livello === -120 && spento.in < 0.1);
+      assert.ok(!s.brusio.some((b) => b.t > fuori.inizio && b.t < fuori.fine));
+      for (const a of s.aria) assert.ok(a.a <= fuori.inizio || a.da >= fuori.fine, `l'aria da ${a.da} a ${a.a} si sente fuori`);
+      s.brusio.forEach((b, i) => i && assert.ok(b.t > s.brusio[i - 1].t, "i punti del brusio sono in fila"));
+      assert.equal(s.brusio[s.brusio.length - 1].livello, -120);
+    }
 });
