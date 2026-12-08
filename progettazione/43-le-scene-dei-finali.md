@@ -858,3 +858,17 @@ solo nei finali.
 - **Il ripiego 2D** (`plancia-hd.webp`, solo se la plancia 3D non si carica) ha ancora l’icona dipinta.
 
 Guardate le foto della fine dell’apertura nel browser; non riprovato nell’eseguibile.
+
+## 23. Le note dell’autore sui due finali giocati (8 dicembre 2026)
+
+Li ha visti nel gioco, con la voce provvisoria: «i due finali sono molto molto belli».
+
+1. «Nelle inquadrature di plancia si vede ancora la luce forte nel radar come se il relitto fosse ancora li». **Fatto.** Non era
+   un contatto: la luce verde che il radar fa sulla console sta dodici centimetri davanti al suo vetro, e ci si rifletteva in
+   una macchia tonda. Nei finali sul vetro non c’è più (`uVuoto` in `plancia3d.ts`), e la spia rossa della prossimità è spenta.
+   Nell’apertura resta, perché lì sembra il relitto, e il relitto c’è.
+2. La musica dal pugno in poi è diversa nei due finali: «Vivi» ha `C1`, «La prima nota» ha `C2`, con la nota del reattore. Voleva
+   solo la spiegazione: non si cambia.
+3. «Ho rifatto la strada di un altro» non è sparita: c’è solo in «Vivi», e solo con almeno quattro tracce di L.V. su cinque (il
+   salvataggio della prova ne aveva una). In «La prima nota» il testo non l’ha mai avuta. **Da chiedergli** se la vuole anche lì:
+   chi ci arriva di solito le tracce le ha trovate tutte.

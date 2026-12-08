@@ -123,10 +123,11 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 ## Dove siamo (8 dicembre 2026)
 
 - **Il secondo finale, «La prima nota», è costruito e sta nella partita** (documento 43, §20; l’autore: «Sì,
-  costruiscila»), provato nell’eseguibile vero con i sottotitoli nuovi. Il filmato è consegnato (`consegne/Finale La prima nota 2026-12-08/`): **aspettano le sue note**. In «Vivi» la
+  costruiscila»), provato nell’eseguibile vero con i sottotitoli nuovi. Il filmato è consegnato (`consegne/Finale La prima nota 2026-12-08/`). In «Vivi» la
   spia «motore guasto» delle automobili è diventata l’onda ambra («Sì, anche lì»; §21); nell’apertura e
   nell’ovale in alto a destra è la linea ambra piatta (§22). **Le prove per l’autore hanno la voce provvisoria in tutto il
-  gioco** («A me aiuterebbe tanto»): `strumenti/audio/voce_provvisoria_gioco.py`; la prima è `consegne/Prova guidata 2026-12-08/`. Poi gli altri quattro finali, uno alla volta, con lui. Nessuna beta: solo su suo ordine.
+  gioco** («A me aiuterebbe tanto»): `strumenti/audio/voce_provvisoria_gioco.py`; la prima è `consegne/Prova guidata 2026-12-08/`. Li ha visti: «i due finali sono
+  molto molto belli»; le sue tre note, e una domanda aperta su una frase, sono nel §23. Poi gli altri quattro finali, uno alla volta, con lui. Nessuna beta: solo su suo ordine.
 
 - **«Vivi» provato nell’eseguibile vero** (7 dicembre, notte; build locale di `aa5ef2d`, com’è per chi installa: senza la
   voce provvisoria). Dall’ultima mossa la scena parte, dura 3:27, i titoli salgono sul cielo, a 6:17 si torna al menu; 60

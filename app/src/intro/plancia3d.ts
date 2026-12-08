@@ -427,6 +427,8 @@ uniform float uSeme, uRadioLuce, uMotoreLuce, uBuio, uAsse;
 // prima nota» la console spenta, il corpo del seme, gli schermi che si spengono senza il lampo
 uniform vec3 uOnda;
 uniform float uSpenta, uSemeCorpo, uQuieta;
+// nei finali non c'è più niente lì fuori: il radar senza la macchia di luce, la spia rossa della prossimità spenta
+uniform float uVuoto;
 uniform int uPassataVetro;
 
 const float PI = 3.14159265;
@@ -696,7 +698,9 @@ void main() {
   } else if (vTipo == 7) {
     // Spia rossa della prossimità sotto il monitor verde
     alb = vec3(0.18, 0.03, 0.02);
-    emi = vec3(1.0, 0.14, 0.07) * (0.20 + 3.4 * uRosso);
+    emi = vec3(1.0, 0.14, 0.07) * (0.20 + 3.4 * uRosso) * (1.0 - uVuoto);
+    // (la luce cotta in Blender è quella della spia accesa)
+    gi *= 1.0 - 0.94 * uVuoto;
     ruv = 0.22;
     met = 0.0;
   } else if (vTipo == 8) {
@@ -749,7 +753,8 @@ void main() {
   c += lucePunto(vPos, N, V, alb * 0.35, met, max(ruv, 0.16), uSpiaAra, vec3(1.0, 0.28, 0.02) * 0.85 * tremaAra, 0.18) * occSpec;
 
   // Luce verde viva del radar a fosforo (illumina la console, i tasti e il bordo basso dell'oblò!)
-  float kRadar = (vTipo == 2) ? 0.42 : 1.0;
+  // sul suo stesso vetro fa una macchia tonda, che nell'apertura sembra il relitto: nei finali non c'è
+  float kRadar = (vTipo == 2) ? 0.42 : (vTipo == 5) ? 1.0 - uVuoto : 1.0;
   c += lucePunto(vPos, N, V, alb, met, ruv, uPosRadar + vec3(0.0, 0.02, 0.12), vec3(0.16, 0.92, 0.36) * (0.22 * uRadarVivo * kRadar), 0.22);
 
   // Luce rossa pulsante della spia di prossimità sulla console
@@ -1361,6 +1366,7 @@ export class Plancia3D {
     gl.uniform1f(Pp.u.uSpenta, sp(3));
     gl.uniform1f(Pp.u.uSemeCorpo, luci && f ? f.mensola : 0);
     gl.uniform1f(Pp.u.uQuieta, luci ? 1 : 0);
+    gl.uniform1f(Pp.u.uVuoto, f ? 1 : 0);
 
     const bindTex: [string, WebGLTexture][] = [
       ["uBase", this.tex.base],
