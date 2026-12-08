@@ -799,8 +799,7 @@ Il bozzetto: `consegne/La prima nota - bozzetto 2026-12-08.jpg` (fuori da git).
 ## 20. «La prima nota», costruita (8 dicembre 2026)
 
 L’autore: «Sì, costruiscila». È dentro la partita, dura 3:32 con la voce provvisoria (3:47 quando le frasi si leggono),
-e il filmato è consegnato: **aspetta le sue note**. «Vivi» non è toccato: il suo quarto schermo resta com’è finché non
-risponde.
+e il filmato è consegnato: **aspetta le sue note**. Il quarto schermo di «Vivi»: §21.
 
 **Com’è fatta.** Le frasi sono nella stessa tabella di «Vivi» (`frasi.ts`): quelle di un finale solo hanno `solo`, le altre
 sono comuni, e `frasiDi(finale)` dà le une e le altre in ordine. Tre inquadrature nuove nella regia:
@@ -834,3 +833,15 @@ due secondi, come in «Vivi» (1,85 e 1,78).
 
 **Le voci**: un finale parla quando ci sono tutte le sue frasi, e quelle dell’altro non contano (`Relitto.tsx`). Per
 Leonardo le frasi nuove di questo finale sono le quattro `N1`–`N4`.
+
+## 21. Lo schermo del reattore in «Vivi» (8 dicembre 2026)
+
+L’autore, alla domanda del §19: «Sì, anche lì». Sul quarto schermo non c’è più la spia «motore guasto»: su «do mezza
+spinta» si accende la linea ambra, e in poco più di due secondi si alza in un’onda; la sua luce sale sulla parete e resta, fino
+allo stacco sulla nave che parte (`SPINTA`, `ondaA` in `regia.ts`; `schermo` nei momenti). In «La prima nota» nello stesso
+punto la linea è ancora piatta. Durata e suono non cambiano. Una prova nuova in `app/prove/finali.test.ts`. Non riprovato
+nell’eseguibile: cambia solo il disegno di quello schermo.
+
+**Da chiedergli**: la stessa spia si vede, piccola, nella plancia dell’apertura e nell’immagine dell’ovale in alto a destra
+(`app/public/intro/plancia.webp`). Lì resta com’è finché non risponde; la mia raccomandazione è la linea ambra piatta, perché
+il reattore è al minimo.

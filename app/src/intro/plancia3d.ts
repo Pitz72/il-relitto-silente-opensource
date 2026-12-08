@@ -74,9 +74,8 @@ export interface StatoPlancia3DFinale {
   grafici: number;
   motore: number;
   asse: number;
-  /** «La prima nota» (43, §19): il quarto schermo è quello del reattore: quanto si è alzata la sua onda, e la luce del
-   *  suo respiro (0–1). Se manca, è lo schermo del motore di «Vivi» */
-  onda?: readonly [number, number];
+  /** il quarto schermo, quello del reattore (43, §19 e §21): quanto si è alzata la sua onda, e quanta luce fa (0–1) */
+  onda: readonly [number, number];
   /** «La prima nota», le due luci: quanto sono spenti gli schermi di sotto, il grafico di sopra, il radar, la console e
    *  le plafoniere (0–1) */
   spente?: readonly number[];
@@ -424,9 +423,8 @@ uniform vec3 uPlafSX, uPlafDX, uSpiaAra, uPosRadar, uPosRosso, uPosRele, uPosObl
 uniform float uRadarVivo, uRosso, uRele, uFaro, uT;
 uniform vec4 uSchermi;
 uniform float uSeme, uRadioLuce, uMotoreLuce, uBuio, uAsse;
-// «La prima nota»: l'onda del reattore (meno di zero: lo schermo del motore di «Vivi»), la sua luce, dove è arrivata;
-// la console spenta;
-// il corpo del seme; gli schermi si spengono senza il lampo
+// nei finali: l'onda del reattore (meno di zero, nell'apertura: lo schermo del motore com'è dipinto), la sua luce, dove è
+// arrivata; in «La prima nota» la console spenta, il corpo del seme, gli schermi che si spengono senza il lampo
 uniform vec3 uOnda;
 uniform float uSpenta, uSemeCorpo, uQuieta;
 uniform int uPassataVetro;
@@ -599,7 +597,7 @@ void main() {
         if (col == 0 && rig == 1) w = uSchermi.x;      // 1°: AUX ON / LIFE-S (su «Sblocco»)
         else if (col == 2 && rig == 0) w = uSchermi.w; // 2°: BIO-MON 01 (dopo «Sblocco»)
         else if (col == 0 && rig == 0) w = uSchermi.y; // 3°: SIG-A / giroscopi (su «rimetto»)
-        else if (col == 1 && rig == 0) w = uSchermi.z; // 4°: ENG-WARN / spinta (su «do spinta»)
+        else if (col == 1 && rig == 0) w = uSchermi.z; // 4°: il reattore (su «do mezza spinta»)
 
         // Apertura raster del tubo catodico dal centro verticale + leggero lampo di accensione
         float banda = smoothstep(0.0, 0.50, w);
@@ -655,8 +653,8 @@ void main() {
             baseEmi += vec3(0.55, 1.50, 0.78) * max(linea, tacca) * vis * acceso;
           }
         } else if (col == 1 && rig == 0 && acceso > 0.01 && uOnda.x >= 0.0) {
-          // «La prima nota»: lo schermo del reattore. Una linea ambra, piatta; quando il reattore ricomincia a cantare
-          // diventa un'onda larga e lenta, che respira con la sua luce
+          // nei finali, lo schermo del reattore: una linea ambra, piatta, che diventa un'onda larga e lenta con la sua luce
+          // (in «Vivi» quando lui dà la spinta, in «La prima nota» quando il reattore ricomincia a cantare)
           alb = vec3(0.016, 0.013, 0.010);
           vec2 px = fwidth(cuv);
           vec2 quadri = cuv * vec2(8.0, 10.0);
@@ -786,8 +784,8 @@ void main() {
     c += lucePunto(vPos, N, V, alb, met, ruv, vec3(-0.44, 1.05, 0.28), vec3(1.0, 0.56, 0.14) * (0.34 * uRadioLuce), 0.22);
   }
   // Riverbero caldo del monitor del motore quando si sveglia in «comandi»
-  // (nella «Prima nota» non sui vetri degli schermi: ci lascerebbe una macchia tonda)
-  if (uMotoreLuce > 0.004 && !(uOnda.x >= 0.0 && vTipo == 4 && vSub == 1)) {
+  // (non sui vetri degli schermi: ci lascerebbe una macchia tonda)
+  if (uMotoreLuce > 0.004 && !(vTipo == 4 && vSub == 1)) {
     c += lucePunto(vPos, N, V, alb, met, ruv, vec3(1.18, 1.38, 1.02), vec3(1.0, 0.48, 0.10) * (0.48 * uMotoreLuce), 0.36);
   }
   if (uBuio > 0.001) {
@@ -1324,7 +1322,7 @@ export class Plancia3D {
     const semeLuce = f ? (f.ripresa === "plancia" ? f.seme : f.ripresa === "radio" ? f.mensola * 0.28 : luci ? f.mensola * 0.05 * resta : 0) : 0;
     const posSeme: V3 = luci ? [0.24, 0.93, 0.46] : f?.ripresa === "radio" ? [0.24, 0.90, 0.46] : [-0.26, 0.84, 1.15];
     const radioLuce = f && f.ripresa === "radio" ? f.radio : 0;
-    const motoreLuce = f ? morbido(f.motore) * (f.onda ? (0.22 + (f.ripresa === "reattore" ? 2.1 : 1.0) * f.onda[1]) * resta : 1) : 0;
+    const motoreLuce = f ? morbido(f.motore) * (0.22 + (f.ripresa === "reattore" ? 2.1 : 1.0) * f.onda[1]) * resta : 0;
     const asse = f ? (f.ridotto && f.asse >= 0 ? 10 : f.asse) : -1;
 
     // Rettangolo di viewport WebGL (origine in basso a sinistra)
@@ -1370,7 +1368,7 @@ export class Plancia3D {
     gl.uniform1f(Pp.u.uBuio, buio);
     gl.uniform1f(Pp.u.uAsse, asse);
     // l'onda scorre piano: una cresta attraversa mezzo schermo in sei secondi; con il movimento ridotto sta ferma
-    gl.uniform3f(Pp.u.uOnda, f?.onda ? f.onda[0] : -1, f?.onda ? f.onda[1] : 0, f?.ridotto ? 0.1 : (tc * 0.16) % 1);
+    gl.uniform3f(Pp.u.uOnda, f ? f.onda[0] : -1, f ? f.onda[1] : 0, f?.ridotto ? 0.1 : (tc * 0.16) % 1);
     gl.uniform1f(Pp.u.uSpenta, sp(3));
     gl.uniform1f(Pp.u.uSemeCorpo, luci && f ? f.mensola : 0);
     gl.uniform1f(Pp.u.uQuieta, luci ? 1 : 0);

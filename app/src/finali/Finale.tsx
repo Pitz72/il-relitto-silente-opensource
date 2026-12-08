@@ -28,7 +28,7 @@ import { BANDA, otticaOblo } from "../intro/plancia";
 import { MUSO, PARTENZA, Scala, SOLA, SOLE_NAVE } from "../intro/scala";
 import { tipografico, type Battuta } from "./frasi";
 import { PlanciaDelFinale, PIENO, posa, type Interno, type Stato } from "./plancia";
-import { APERTURA, battito, datiPerIlSuono, formatoTempo, fra, giroA, luceDelTratto, metamorfosiA, morbido, opacitaDetta, regia, respiro, scrittaA, SPEGNE, trattoA, VOLTA, type Apertura, type Chiusa, type Momenti, type Regia, type Ripresa } from "./regia";
+import { APERTURA, battito, datiPerIlSuono, formatoTempo, fra, giroA, luceDelTratto, metamorfosiA, morbido, ondaA, opacitaDetta, regia, respiro, scrittaA, SPEGNE, trattoA, VOLTA, type Apertura, type Chiusa, type Momenti, type Regia, type Ripresa } from "./regia";
 import { disegnaRegistro, disegnaRegistroVersoCielo, scriviSulCielo, type Area } from "./registro";
 import Titoli, { type TitoliVivi } from "../riconoscimenti/Titoli";
 import "../stile/caratteri.css";
@@ -981,8 +981,7 @@ export default function Finale({
         const fuoco = rip === "risveglio" ? morbido(fra(dentro, 0.8, 4.8)) : 1;
         const acceso = (quando: number | null, in_: number) => (quando === null ? 0 : fra(t, quando, quando + in_));
         const chiama = rip === "radio" ? 0.5 - 0.5 * Math.cos((2 * Math.PI * Math.max(0, dentro - 0.4)) / RADIO_PERIODO) : 0;
-        // «La prima nota»: lo schermo del reattore, e le luci della plancia che si spengono
-        const onda = mo.reattore ? ([morbido(fra(t, mo.reattore.alza[0], mo.reattore.alza[1])), respiro(mo, t)] as const) : undefined;
+        // «La prima nota»: le luci della plancia che si spengono
         const spente = rip === "luci" ? mo.spengono.map((x) => fra(t, x, x + SPEGNE.dura)) : undefined;
         interno = {
           q: dipinta(rip),
@@ -1015,7 +1014,7 @@ export default function Finale({
               grafici: interno.stato.grafici,
               motore: interno.stato.motore,
               asse: interno.stato.asse,
-              onda,
+              onda: ondaA(mo, t),
               spente,
               ridotta: o.ridotta,
               ridotto: fermo,

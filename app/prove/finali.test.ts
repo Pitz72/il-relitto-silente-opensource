@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { battuteDelTesto, battuteDi, CON_LA_SCENA, DEL_COMPUTER, FRASI, frasiDi, testoDelTurno } from "../src/finali/frasi.ts";
-import { BATTITO, battito, CARTA_STELLE, datiPerIlSuono, fermoPer, giroA, luceDelTratto, metamorfosiA, opacitaDetta, regia, respiro, SCRITTA, scrittaA, SPEGNE, trattoA, VOLTA, type Ripresa } from "../src/finali/regia.ts";
+import { BATTITO, battito, CARTA_STELLE, datiPerIlSuono, fermoPer, giroA, luceDelTratto, metamorfosiA, ondaA, opacitaDetta, regia, respiro, SCRITTA, scrittaA, SPEGNE, SPINTA, trattoA, VOLTA, type Ripresa } from "../src/finali/regia.ts";
 import { PARTENZA, reattori } from "../src/intro/scala.ts";
 
 // ---- le parole: quelle di finali.fav, lettera per lettera ------------------------------------
@@ -332,6 +332,18 @@ test("«La prima nota»: la musica arriva sul re con le due luci, se ne va, e la
     assert.ok(comincia > s.musica! && piena > comincia && cala === m.trasforma![0] && via === m.trasforma![1]);
     assert.equal(s.sale, null);
     for (const x of r.tratti.filter((y) => y.ripresa === "muso" || y.ripresa === "sola")) assert.ok(comincia > x.fine);
+  }
+});
+
+test("«Vivi»: sullo schermo del reattore la linea si alza mentre lui dà la spinta, ed è un'onda prima dello stacco", () => {
+  for (const voce of [true, false]) {
+    const r = regia(PARTITA, { voce }), m = r.momenti, comandi = r.tratti.find((x) => x.ripresa === "comandi")!;
+    assert.deepEqual(ondaA(m, m.spinta! + 0.5), [0, 0]);
+    assert.ok(m.schermo![1] - m.schermo![0] > 1.5 && m.schermo![1] < comandi.fine, `si alza in ${(m.schermo![1] - m.schermo![0]).toFixed(2)} s`);
+    assert.deepEqual(ondaA(m, comandi.fine), [1, SPINTA.luce]);
+    // in «La prima nota» nello stesso punto è ancora piatta
+    const n = regia(battuteDi([], "prima-nota"), { voce });
+    assert.deepEqual(ondaA(n.momenti, n.tratti.find((x) => x.ripresa === "comandi")!.fine), [0, 0]);
   }
 });
 

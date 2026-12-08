@@ -123,9 +123,9 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 ## Dove siamo (8 dicembre 2026)
 
 - **Il secondo finale, «La prima nota», è costruito e sta nella partita** (documento 43, §20; l’autore: «Sì,
-  costruiscila»), provato nell’eseguibile vero con i sottotitoli nuovi. Il filmato è consegnato (`consegne/Finale La prima nota 2026-12-08/`): **aspettano le sue note**, e la sua
-  risposta sul quarto schermo di «Vivi» (oggi la spia «motore guasto» delle automobili; la proposta è l’onda ambra anche
-  lì). Poi gli altri quattro finali, uno alla volta, con lui. Nessuna beta: solo su suo ordine.
+  costruiscila»), provato nell’eseguibile vero con i sottotitoli nuovi. Il filmato è consegnato (`consegne/Finale La prima nota 2026-12-08/`): **aspettano le sue note**. In «Vivi» la
+  spia «motore guasto» delle automobili è diventata l’onda ambra («Sì, anche lì»; §21); la stessa spia resta, piccola,
+  nell’apertura e nell’ovale in alto a destra: da chiedergli. Poi gli altri quattro finali, uno alla volta, con lui. Nessuna beta: solo su suo ordine.
 
 - **«Vivi» provato nell’eseguibile vero** (7 dicembre, notte; build locale di `aa5ef2d`, com’è per chi installa: senza la
   voce provvisoria). Dall’ultima mossa la scena parte, dura 3:27, i titoli salgono sul cielo, a 6:17 si torna al menu; 60

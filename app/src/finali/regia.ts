@@ -142,6 +142,9 @@ export const BATTITO = { periodo: 2.1, sale: 0.22, fondo: 0.2, accende: 1.3, spe
  *  colmo l'altra è al fondo); il seme, che va più in fretta, la raggiunge da sé, e da `lascia` secondi dopo prende il
  *  passo del reattore: a tempo `anticipo` secondi prima della frase. */
 export const REATTORE = { periodo: 2.4, fondo: 0.34, sale: 4.2, contro: 1.2, lascia: 2.0, anticipo: 0.5 };
+/** Lo schermo del reattore in «Vivi» (43, §21): la linea ambra si alza in un'onda mentre lui dà la spinta, `dopo` secondi
+ *  da «do» (lo schermo si è appena acceso), ed è alta `prima` secondi avanti lo stacco; la sua luce sale con lei e resta. */
+export const SPINTA = { dopo: 0.9, prima: 0.5, luce: 0.8 };
 /** «La prima nota»: le luci della plancia che si spengono una dopo l'altra mentre lui parla: quante sono (gli schermi di
  *  sotto, il grafico di sopra, il radar, la console, le plafoniere), e in quanto si spegne ognuna. */
 export const SPEGNE = { quante: 5, dura: 1.1 };
@@ -222,6 +225,9 @@ export interface Momenti {
   sblocco: number | null;
   rimetto: number | null;
   spinta: number | null;
+  /** sullo schermo del reattore la linea ambra diventa un'onda, da quando a quando: in «Vivi» con la spinta, in «La
+   *  prima nota» quando il reattore ricomincia a cantare */
+  schermo: [number, number] | null;
   /** la partenza: le braci si scaldano, la fiamma cresce, la nave comincia ad andare; e quando l'ultima parola
    *  è detta (la musica sale) */
   braci: number | null;
@@ -407,6 +413,7 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
       tace: daCarta ?? [r2(durata - (carta?.nero ?? 0) - (carta?.esce ?? 0)), r2(durata - (carta?.nero ?? 0))],
     };
   }
+  const spinta = quando("V14", "do"), comandi = tratto("comandi");
   const spengono: number[] = [];
   if (luci && N3) for (let i = 0; i < SPEGNE.quante; i++) spengono.push(r2(N3.inizio + 0.2 + ((N3.fine - N3.inizio) * i) / (SPEGNE.quante - 1) - (i === SPEGNE.quante - 1 ? 0.4 : 0)));
   const momenti: Momenti = {
@@ -425,7 +432,8 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     radio: radio ? [radio.inizio, radio.fine] : null,
     sblocco: quando("V14", "sblocco"),
     rimetto: quando("V14", "rimetto"),
-    spinta: quando("V14", "do"),
+    spinta,
+    schermo: reattore ? reattore.alza : spinta !== null && comandi ? [r2(spinta + SPINTA.dopo), r2(comandi.fine - SPINTA.prima)] : null,
     braci,
     fiamma: braci === null ? null : r2(braci + FIAMMA_DOPO),
     // la nave si muove poco dopo il colpo dell'accensione: su «si allontana» si sta già allontanando
@@ -459,7 +467,7 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     if (inizio === null || inizio === undefined || fine === null || fine === undefined || fine <= inizio) return;
     s.push({ inizio: r2(inizio), fine: r2(fine), testo });
   };
-  const risveglio = tratto("risveglio"), muso = tratto("muso"), sola = tratto("sola"), comandi = tratto("comandi"), registro = tratto("registro");
+  const risveglio = tratto("risveglio"), muso = tratto("muso"), sola = tratto("sola"), registro = tratto("registro");
   dice(momenti.portello - 0.2, momenti.portello + 2.4, "il portello si chiude");
   if (momenti.fermi.length) dice(momenti.fermi[0] - 0.1, momenti.casco ?? momenti.fermi[0] + 2.2, "i fermi del casco");
   if (momenti.casco !== null) dice(momenti.casco, momenti.aria ? momenti.aria[0] : momenti.casco + 3, "un colpo d'aria");
@@ -560,6 +568,12 @@ export function respiro(m: Momenti, t: number): number {
   const r = m.reattore;
   if (!r || t <= r.alza[0]) return 0;
   return morbido(fra(t, r.alza[0], r.alza[1])) * (REATTORE.fondo + (1 - REATTORE.fondo) * colpo(r.fase + t / REATTORE.periodo));
+}
+
+/** Lo schermo del reattore all'istante t: quanto si è alzata la sua onda, e quanta luce fa (0–1). */
+export function ondaA(m: Momenti, t: number): [number, number] {
+  const alta = m.schermo ? morbido(fra(t, m.schermo[0], m.schermo[1])) : 0;
+  return [alta, m.reattore ? respiro(m, t) : SPINTA.luce * alta];
 }
 
 /** Quanta luce verde ha il seme all'istante t (0–1): si accende, si spegne, torna; da lì batte piano, e in «La prima
