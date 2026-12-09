@@ -1021,7 +1021,7 @@ nel posto 6 ha questo finale.
 
 ---
 
-## 27. «Due lettere», costruita (9 dicembre 2026)
+## 27. «Due lettere», costruita e approvata (9 dicembre 2026)
 
 L’autore, chiesto dell’ultimo finale, ha mandato la cartella delle immagini di pre-produzione del *Mistero della Santa Maria*:
 «Dovresti trovare anche la taglierina». È dentro la partita. Con la voce provvisoria dura da un minuto (senza la taglierina) a
@@ -1082,7 +1082,7 @@ durati più di cinque centesimi (al più un decimo). Non provato: il suono dalle
 
 **I filmati** sono due, perché le varianti cambiano quasi tutte le inquadrature: sullo scafo con la firma e la fuga (2:47 con i
 primi 44 secondi dei titoli) e dentro il relitto con il groviglio e il faro (2:30). Sono in `consegne/Finale Due lettere 2026-12-09/`,
-con le copie per il telefono, e **aspettano le sue note**. Filmandoli ho trovato che il groviglio si posava a una misura sbagliata
+con le copie per il telefono. Visti i filmati: **«onestamente non ho nulla da dire. Approvo questi tristi finali»**. Filmandoli ho trovato che il groviglio si posava a una misura sbagliata
 (Blender lo rende a 1920 punti, il codice lo voleva a 2400): corretto prima del filmato consegnato.
 
 **Prove**: tre nuove in `app/prove/finali.test.ts` (le frasi riconosciute in cinque partite; la voce che aspetta la mano, la musica, il

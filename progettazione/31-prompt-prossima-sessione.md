@@ -122,12 +122,12 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 
 ## Dove siamo (9 dicembre 2026)
 
-- **Il sesto e ultimo finale, «Due lettere», è costruito e sta nella partita** (documento 43, §27): **tutti e sei i finali hanno la loro
+- **Il sesto e ultimo finale, «Due lettere», è costruito, approvato e sta nella partita** (documento 43, §27): **tutti e sei i finali hanno la loro
   scena**. La taglierina viene dalle immagini di pre-produzione del *Mistero della Santa Maria* («Dovresti trovare anche la
   taglierina»), modellata a occhio in Blender. Tre scelte mie dette all’autore: la taglierina non fa rumore, nella fuga i cavi lasciano
   da soli, dopo i titoli si torna ai pulsanti della fine della partita e non al menu. La fuga va verso il Sole. I due filmati
   (sullo scafo, con la placca e la fuga; dentro il relitto, con il groviglio e il faro) sono in `consegne/Finale Due lettere 2026-12-09/`
-  e **aspettano le sue note**. Il posto 3 della prova guidata porta a questo finale.
+  L’autore: **«onestamente non ho nulla da dire. Approvo questi tristi finali»**. Il posto 3 della prova guidata porta a questo finale.
 
 - **Il quinto finale, «Doppio fondo», è costruito, approvato e sta nella partita** (documento 43, §26). La teca è costruita in Blender sull’immagine
   dell’autore («ci tengo alla teca»). Il filmato è in `consegne/Finale Doppio fondo 2026-12-09/`: **«approvata»**. Il seme è
