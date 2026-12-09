@@ -124,6 +124,24 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 
 ## Dove siamo (9 dicembre 2026)
 
+- **Interrotto dal limite d’uso, il 9 dicembre dopo mezzogiorno (da qui si riparte).** L’autore ha detto sì alle quattro
+  proposte sull’aspetto dei finali, e sono fatte e su GitHub (`2bf1cf3`): la riga del registro in basso una frase per volta con la
+  penna (`pezzi` in `regia.ts`); William sullo scafo con la tuta a 10 watt (`scafo.webp` reso di nuovo); lo schermo verde a metà luce
+  dove il seme è acceso (`RADAR_DIETRO_AL_SEME`); con «Testo: grande» crescono «clic o Esc · salta» (su due righe dove non ha posto su
+  una, anche nell’apertura e nelle finestre sotto i 1538 punti) e le righe del «Registro dei finali» (la pagina si allarga, le sei
+  righe restano in vista a 1920 × 1080). Le 205 prove passano. **Resta da fare**: provarle nell’eseguibile vero (ricostruire, e
+  avvisarlo prima di aprirlo); scriverle nel documento 43 (§28) e nel `CHANGELOG.md` («Per chi gioca» compreso); guardare le
+  fotografie dello schermo verde già fatte.
+- **La sua domanda sul boccaporto** («il boccaporto visto dall’esterno quando William è morto è corrispondente al modello della
+  nave?»). Verificato: sì, la scena sullo scafo di «Due lettere» costruisce la nave con `strumenti/nave/modello.py`, e il portello è
+  lo stesso pezzo per pezzo (anta con l’oblò, fascia arancione, lampada gialla, pedana con il corrimano, pioli). **Non corrisponde
+  invece come la nave sta sul relitto**: nella scena lo scafo nero passa sotto la pedana come un pavimento e nasconde i quattro metri
+  di nave che il modello ha sotto il portello; e per la decisione N5 del documento 38 la nave sta affiancata sul fianco destro, con
+  il nero *di fronte* al portello. È una libertà mia del 9 dicembre, non detta. Gliel’ho detto; **aspetta la sua risposta**: se
+  vuole che la rifaccia fedele al progetto (il fianco della nave sopra William, il relitto sotto), prima gli va mostrata una
+  prova accanto all’immagine di adesso. Le rese del modello in piena luce sono nella cartella di lavoro provvisoria e si rifanno
+  in un minuto.
+
 - **La verifica d’insieme dei sei finali** (documento 43, §28; 9 dicembre, dopo la chiusura della mattina; l’autore: «verifica la
   corretta integrazione dei sei finali e controlla se l’aspetto estetico può essere migliorato»). L’integrazione è giusta: prove
   verdi, 198 combinazioni del testo nel motore vero, tutte le immagini al loro posto, e **sei finali su sei nell’eseguibile vero**,
