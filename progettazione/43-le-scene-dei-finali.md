@@ -1165,22 +1165,71 @@ passano.
   focus»): riguarda il menu e chi usa un lettore di schermo, non i finali. Da guardare.
 - I silenzi lunghi delle inquadrature di fuori, quando la voce non c’è: da riascoltare con le prese di Leonardo.
 
-**Le proposte sull’aspetto**, con un’immagine «adesso / proposta» ciascuna in `consegne/Revisione dei finali 2026-12-09/`. Niente è
-cambiato: aspettano il sì o il no dell’autore.
+**Le quattro modifiche sull’aspetto.** Erano quattro proposte, con un’immagine «adesso / proposta» ciascuna in
+`consegne/Revisione dei finali 2026-12-09/`; l’autore, lo stesso 9 dicembre: «Sì, applica tutte quante le modifiche che tu hai
+suggerito». Sono nel gioco.
 
-1. *La pagina del registro.* In basso, sulla banda nera, la riga intera compare tutta insieme mentre la penna è alle prime parole:
-   l’ultima frase («Carico: nessuno.») si legge una decina di secondi prima che la penna la scriva. La proposta: in basso una frase
-   per volta, quella che la penna sta scrivendo. Le righe della pagina hanno già i tempi delle parole (`righe` in `regia.ts`), e
-   con la voce di William resta tutto insieme: la voce, la penna, la frase.
-2. *William seduto sullo scafo* («Due lettere», quando finisce fuori). Si distingue appena, soprattutto senza il risuonatore in
-   mano: intorno alla figura la luce media è 5,1 su 255 senza il risuonatore e 7,9 con. La proposta: la lampada della tuta da 2,2 a
-   10 watt, solo in quell’immagine (`Tuta` in `scafo()`, `strumenti/finali/due_lettere_luoghi.py`): 9,1 e 12,1, ancora buia, e il
-   resto del quadro non cambia. Provate anche 4,5 e 7 watt (poco) e 14 (il limite di sopra). La prova a 2,2 watt rifà l’immagine
-   del gioco a mezzo livello di differenza: la prova è fedele.
-3. *Lo schermo verde dietro il seme acceso*, in «Vivi», nell’inquadratura della mano aperta e in quella del ripiano. Lo schermo del
-   radar è acceso quanto il seme, e gli sta proprio sopra. La proposta: quello schermo a metà luce in quelle due inquadrature
-   (`disegnaRadarSuFoto`), così di verde acceso resta il seme. Una finezza; si vede di più nella mano.
-4. *«clic o Esc · salta»*, in basso a destra, non cresce con «Testo: grande», né qui né nell’apertura. Farla crescere è una riga.
+1. *La pagina del registro.* In basso, sulla banda nera, la riga intera compariva tutta insieme mentre la penna era alle prime
+   parole: l’ultima frase («Carico: nessuno.») si leggeva una decina di secondi prima che la penna la scrivesse. Adesso in basso
+   c’è una frase per volta, quella che la penna sta scrivendo. La frase del registro ha i suoi `pezzi` (`regia.ts`), uno per ogni
+   riga della pagina (`momenti.righe`): il primo entra con la frase intera e sale dal basso come le altre, l’ultimo se ne va con
+   lei, e in mezzo una lascia il posto all’altra 15 centesimi prima che la penna cominci la riga nuova (`A_PEZZI`: 45 centesimi per
+   arrivare, 30 per andarsene, senza salire). La voce, il suo file e i tempi delle parole restano quelli della frase intera.
+   `scritteInBasso` dà a `Finale.tsx` l’elenco di quello che compare in basso, e chi usa un lettore di schermo sente una frase
+   per volta. Vale per i cinque finali con la pagina; «Due lettere» non ce l’ha.
+2. *William seduto sullo scafo* («Due lettere», quando finisce fuori). Si distingueva appena. La lampada della tuta è passata da
+   2,2 a 10 watt, solo in quell’immagine (`Tuta` in `scafo()`, `strumenti/finali/due_lettere_luoghi.py`), e `scafo.webp` è resa di
+   nuovo: intorno alla figura la luce media passa da 2,7 a 8,1 su 255, e la metà del quadro con il boccaporto non cambia. La luce
+   delle voci e la vista dal casco, rese di nuovo anche loro, differivano da quelle di prima solo per il rumore della resa: sono
+   rimaste quelle di prima.
+3. *Lo schermo verde dietro il seme acceso.* Lo schermo del radar era acceso quanto il seme, e gli sta proprio sopra. Ora è a
+   metà luce (`RADAR_DIETRO_AL_SEME` in `Finale.tsx`) nella mano aperta e sul ripiano di «Vivi». Un’aggiunta non chiesta, per
+   coerenza: lo è anche nell’inquadratura dell’accordo di «La prima nota», che è la stessa del ripiano in penombra. In «Mani
+   vuote», dove il seme non c’è, lo schermo resta a luce piena.
+4. *«Testo: grande».* «clic o Esc · salta» cresce di un quinto, nei finali e nell’apertura. Misurandola contro la fine di ogni
+   frase (le 76 dei finali e le 22 dell’apertura, da 1280 × 720 a 2560 × 1440, con Newsreader e con Atkinson) è uscito che su una
+   riga sola, più grossa, finiva sopra le frasi più lunghe (fino a 41 punti a 1280 × 720), e che a 1280 × 720 le toccava già
+   prima, di 9 punti. Ora, dove su una riga non ha posto, va su due, a destra («clic o Esc» sopra, «salta» sotto): con «Testo:
+   grande», e nelle finestre sotto i 1538 punti. Il respiro minimo è 35 punti nei finali e 19 nell’apertura. Nel «Registro dei
+   finali» crescono la targa, le date, i titoli e le righe (prima cresceva solo il titolo della pagina); la pagina si allarga di un
+   quinto, così le righe vanno a capo negli stessi punti, e le sei righe restano in vista senza scorrere a 1920 × 1080, a
+   1600 × 900 e a 1366 × 768. A 1280 × 720 scorrono dentro la pagina, e «chiudi» resta in vista.
+
+**Provate.** Nella pagina di sviluppo: la pagina del registro fotografata frase per frase, la mano e il ripiano con lo schermo
+verde, la scritta «salta» e la pagina del «Registro dei finali» misurate come detto. Le prove automatiche sono 206, una nuova per
+le frasi del registro. E nell’eseguibile vero, ricostruito, con la voce provvisoria (il pomeriggio del 9 dicembre): «La prima
+nota» (219,3 s, 21 frasi), «Vivi» (194,3 s, 17 frasi) e «Due lettere» sullo scafo (110,3 s, 8 frasi), dall’ultima mossa ai titoli
+e al ritorno, senza errori della pagina. In basso la riga del registro è passata in quattro frasi, una per volta, le stesse che
+la penna scrive, ognuna entro sette decimi dall’inizio della sua riga sulla pagina (lo strumento guarda lo schermo ogni quattro
+decimi, e conta una frase quando è a più di metà luce). Nelle fotografie lo schermo verde è a metà luce nella mano, sul ripiano
+e nell’accordo, e William sullo scafo si distingue. 59 fotogrammi al secondo; quelli oltre i 50 millesimi sono sette in tre scene:
+sei nella prima metà di una salita dal nero, e il più lungo (133) nel nero dell’apertura. «Testo: grande» è misurato nella pagina
+di sviluppo e non nell’eseguibile: lo strumento non cambia le opzioni. `tratti.mjs` ora rimette insieme le frasi del registro
+viste una per volta, e dice di quanto ognuna arriva rispetto alla penna.
+
+**Il boccaporto e il progetto della nave** (l’autore, 9 dicembre 2026: «il boccaporto visto dall’esterno quando William è morto
+è corrispondente al modello della nave Santa Maria fatta in 3D in Blender?»).
+
+- *Il boccaporto: sì.* `scafo()` non lo ridisegna: costruisce la nave con `strumenti/nave/modello.py`. Messo accanto al modello
+  da solo, in piena luce, dallo stesso punto e con la stessa lente, è lo stesso pezzo per pezzo: l’anta con l’oblò tondo, la
+  fascia arancione scrostata, la lampada gialla sopra, la pedana con il corrimano, i pioli che salgono verso il dorso.
+- *Come la nave sta sul relitto: no.* Nella scena lo scafo nero passa appena sotto la pedana, come un pavimento, e nasconde i
+  quattro metri di nave che il modello ha sotto il boccaporto. Per la decisione N5 del documento 38 la nave è affiancata al
+  relitto sul fianco destro, e il nero sta *di fronte* al boccaporto, a pochi metri. Era una libertà presa costruendo la scena,
+  e non detta all’autore.
+- *La prova* (l’autore: «Sì, fammi la prova»): `consegne/Revisione dei finali 2026-12-09/4 - Il boccaporto - adesso e la prova
+  con la nave affiancata.jpg`, e accanto la stessa prova in piena luce. Lo scafo nero è a 3,8 metri dal fianco della nave (2,4
+  dal bordo della pedana). Per chi siede sul relitto il «giù» è il nero, e la nave gli sta sopra: William è seduto in basso a
+  sinistra contro la fascia di stelle fra i due scafi, il fianco della Santa Maria riempie l’alto del quadro, con il boccaporto e
+  la sua lampada in alto a destra. La macchina da presa è bassa sullo scafo nero e guarda attraverso la nave, dal dorso verso il
+  ventre, con una lente da 14 millimetri che non si inclina (il quadro sale con lo spostamento della lente): così William resta
+  dritto e il boccaporto, visto da sotto, si schiaccia di meno. Il cavo di sicurezza, senza peso, non si posa: va dal portello
+  all’anello sul petto restando sospeso.
+- È una prova fuori dal gioco: lo script (`prova_affiancata.py`) e le rese sono in `consegne/Revisione dei finali
+  2026-12-09/prova del boccaporto/`. Se l’autore dice sì entra in `scafo()`, e con lei vanno rifatte la luce delle voci
+  (`scafo-voci`), la vista dal casco (`visore-scafo`) e i due punti dove la camera si accosta (`CENTRO_DUE.scafo` e
+  `MANI_DUE.scafo` in `Finale.tsx`); il film delle lettere sullo scafo va riguardato per la luce gialla. **Aspetta la sua
+  risposta.**
 
 **Guardato, e da lasciare com’è**: la teca, il relitto nero contro il cielo, l’airlock, le mani e il cassetto, la taglierina, il
 groviglio, le strisce sull’oblò di «Mani vuote», il muso della nave, il cielo senza il fuso, i titoli di coda, la grandezza e il posto

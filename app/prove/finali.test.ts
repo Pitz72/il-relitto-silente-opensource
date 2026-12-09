@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { battuteDelTesto, battuteDi, CON_LA_SCENA, DEL_COMPUTER, FRASI, frasiDi, testoDelTurno } from "../src/finali/frasi.ts";
 const parole = (id: string) => FRASI.find((f) => f.id === id)!.testo.split(/\s+/).map((p) => p.toLowerCase().replace(/[^a-zà-ú0-9]/g, ""));
-import { APERTURA, BATTITO, battito, CARTA_STELLE, CASSETTO, datiPerIlSuono, fermoPer, giroA, LANCETTA, lancettaA, LETTERE, luceDelTratto, MANI, metamorfosiA, MUSICA_DUE, nomi, ondaA, opacitaDetta, radioA, regia, respiro, SCRITTA, scrittaA, SPEGNE, SPINTA, TECA, tecaA, trattoA, VOLTA, type Ripresa } from "../src/finali/regia.ts";
+import { APERTURA, BATTITO, battito, CARTA_STELLE, CASSETTO, datiPerIlSuono, fermoPer, giroA, LANCETTA, lancettaA, LETTERE, luceDelTratto, MANI, metamorfosiA, MUSICA_DUE, nomi, ondaA, opacitaDetta, radioA, regia, respiro, SCRITTA, scrittaA, scritteInBasso, SPEGNE, SPINTA, TECA, tecaA, trattoA, VOLTA, type Ripresa } from "../src/finali/regia.ts";
 import { PARTENZA, reattori } from "../src/intro/scala.ts";
 
 // ---- le parole: quelle di finali.fav, lettera per lettera ------------------------------------
@@ -656,4 +656,45 @@ test("«Due lettere» senza taglierina: le mani in grembo, e la chiusa va nel ne
     assert.equal(r.momenti.due!.incise, false);
     assert.equal(datiPerIlSuono(r).brusio.length, 0);
   }
+});
+
+test("la riga del registro, in basso: una frase per volta, con la penna", () => {
+  // documento 43, §28: nei cinque finali con la pagina la frase intera non compare più tutta insieme (erano due righe
+  // fitte sotto una pagina che ne scrive una per volta); la voce e i suoi tempi restano quelli della frase intera
+  const CON_LA_PAGINA = [["vivi", ["V5", "V6", "V8", "V13"]], ["prima-nota", ["R3", "V5"]], ["mani-vuote", ["R3", "M6", "M7"]], ["stiva-piena", []], ["doppio-fondo", []]] as const;
+  for (const [finale, varianti] of CON_LA_PAGINA)
+    for (const voce of [true, false]) {
+      const r = regia(battuteDi(varianti, finale), { voce, apertura: "stiva", chiusa: "carta-stelle" });
+      const firme = r.dette.filter((d) => d.pezzi);
+      assert.equal(firme.length, 1, `«${finale}» ha una riga del registro, e una sola frase va a pezzi`);
+      const firma = firme[0], pezzi = firma.pezzi!, righe = r.momenti.righe;
+      // le frasi sono quelle che la penna scrive, nello stesso ordine, e insieme fanno la frase intera
+      assert.ok(pezzi.length >= 2);
+      assert.deepEqual(pezzi.map((x) => x.testo), righe.map((x) => x.testo));
+      assert.equal(pezzi.map((x) => x.testo).join(" "), firma.testo.replace(/\s+/g, " "));
+      // la prima entra con la frase intera e l'ultima se ne va con lei; in mezzo una lascia il posto all'altra, poco
+      // prima che la penna cominci la riga nuova
+      assert.deepEqual([pezzi[0].entra, pezzi[0].pieno], [firma.entra, firma.pieno]);
+      assert.deepEqual([pezzi.at(-1)!.esce, pezzi.at(-1)!.via], [firma.esce, firma.via]);
+      pezzi.forEach((x, i) => {
+        assert.ok(x.entra < x.pieno && x.pieno < x.esce && x.esce < x.via, `i tempi di «${x.testo}» in «${finale}»`);
+        if (!i) return;
+        assert.equal(x.entra, pezzi[i - 1].via);
+        assert.ok(x.entra < righe[i].da && righe[i].da - x.entra < 0.3, `«${x.testo}» compare ${(righe[i].da - x.entra).toFixed(2)} s prima della penna`);
+        assert.ok(x.pieno - x.entra <= 0.5, "il cambio è svelto: la frase nuova non arriva da lontano");
+      });
+      // sullo schermo ce n'è una per volta, e mentre la penna scrive una riga la sua frase è lì
+      for (let t = firma.entra; t <= firma.via; t += 0.05) assert.ok(pezzi.filter((x) => opacitaDetta(x, t) > 0).length <= 1, `a ${t.toFixed(2)} s due frasi insieme`);
+      righe.forEach((riga, i) => assert.ok(opacitaDetta(pezzi[i], (riga.da + riga.a) / 2) > 0.9, `a metà di «${riga.testo}» la sua frase si legge`));
+      // quello che compare in basso: le altre frasi intere, questa a pezzi; solo il primo pezzo sale dal basso
+      const basso = scritteInBasso(r), sue = basso.filter((x) => x.detta === firma);
+      assert.equal(basso.length, r.dette.length - 1 + pezzi.length);
+      assert.deepEqual(sue.map((x) => [x.testo, x.entra, x.via]), pezzi.map((x) => [x.testo, x.entra, x.via]));
+      assert.deepEqual(sue.map((x) => x.sale), pezzi.map((_, i) => i === 0));
+      for (const x of basso) if (x.detta !== firma) assert.deepEqual([x.testo, x.entra, x.pieno, x.esce, x.via, x.sale], [x.detta.testo, x.detta.entra, x.detta.pieno, x.detta.esce, x.detta.via, true]);
+    }
+  // «Due lettere» non ha la pagina: nessuna frase a pezzi
+  const due = regia(battuteDi(["L2", "L3", "L6", "L12", "L13"], "due-lettere"), { voce: true });
+  assert.ok(due.dette.every((d) => !d.pezzi));
+  assert.equal(scritteInBasso(due).length, due.dette.length);
 });

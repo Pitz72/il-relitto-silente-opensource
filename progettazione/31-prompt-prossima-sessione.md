@@ -124,23 +124,29 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 
 ## Dove siamo (9 dicembre 2026)
 
-- **Interrotto dal limite d’uso, il 9 dicembre dopo mezzogiorno (da qui si riparte).** L’autore ha detto sì alle quattro
-  proposte sull’aspetto dei finali, e sono fatte e su GitHub (`2bf1cf3`): la riga del registro in basso una frase per volta con la
-  penna (`pezzi` in `regia.ts`); William sullo scafo con la tuta a 10 watt (`scafo.webp` reso di nuovo); lo schermo verde a metà luce
-  dove il seme è acceso (`RADAR_DIETRO_AL_SEME`); con «Testo: grande» crescono «clic o Esc · salta» (su due righe dove non ha posto su
-  una, anche nell’apertura e nelle finestre sotto i 1538 punti) e le righe del «Registro dei finali» (la pagina si allarga, le sei
-  righe restano in vista a 1920 × 1080). Le 205 prove passano. **Resta da fare**: provarle nell’eseguibile vero (ricostruire, e
-  avvisarlo prima di aprirlo); scriverle nel documento 43 (§28) e nel `CHANGELOG.md` («Per chi gioca» compreso); guardare le
-  fotografie dello schermo verde già fatte.
-- **La sua domanda sul boccaporto** («il boccaporto visto dall’esterno quando William è morto è corrispondente al modello della
-  nave?»). Verificato: sì, la scena sullo scafo di «Due lettere» costruisce la nave con `strumenti/nave/modello.py`, e il portello è
-  lo stesso pezzo per pezzo (anta con l’oblò, fascia arancione, lampada gialla, pedana con il corrimano, pioli). **Non corrisponde
-  invece come la nave sta sul relitto**: nella scena lo scafo nero passa sotto la pedana come un pavimento e nasconde i quattro metri
-  di nave che il modello ha sotto il portello; e per la decisione N5 del documento 38 la nave sta affiancata sul fianco destro, con
-  il nero *di fronte* al portello. È una libertà mia del 9 dicembre, non detta. Gliel’ho detto; **aspetta la sua risposta**: se
-  vuole che la rifaccia fedele al progetto (il fianco della nave sopra William, il relitto sotto), prima gli va mostrata una
-  prova accanto all’immagine di adesso. Le rese del modello in piena luce sono nella cartella di lavoro provvisoria e si rifanno
-  in un minuto.
+- **Il boccaporto di «Due lettere»: aspetta la sua risposta sulla prova (da qui si riparte).** Ha chiesto se il boccaporto visto
+  da fuori, quando William muore sullo scafo, corrisponde al modello della nave. Il boccaporto sì, pezzo per pezzo (la scena
+  costruisce la nave con `strumenti/nave/modello.py`). **Come la nave sta sul relitto, no**: nella scena lo scafo nero fa da
+  pavimento sotto la pedana, mentre per la decisione N5 del documento 38 la nave è affiancata e il nero sta *di fronte* al
+  boccaporto. Era una libertà mia, non detta: gliel’ho detto. Ha risposto **«Sì, fammi la prova»**, e la prova gli è stata
+  mandata il 9 dicembre pomeriggio: `consegne/Revisione dei finali 2026-12-09/4 - Il boccaporto - adesso e la prova con la nave
+  affiancata.jpg` (sopra com’è adesso, sotto la prova) e `4b`, la stessa prova in piena luce. Nella prova William è seduto in
+  basso a sinistra sullo scafo nero, contro le stelle, e il fianco della Santa Maria gli sta sopra, con il boccaporto e la sua
+  lampada in alto a destra; il cavo va dal portello al petto, sospeso. **Nel gioco non è cambiato niente.** La domanda che ha
+  davanti: «La metto nel gioco al posto di quella di adesso?» (io consiglio di sì).
+  - *Se dice sì*: portare la prova in `scafo()` (`strumenti/finali/due_lettere_luoghi.py`; lo script della prova, con tutte le
+    misure, è in `consegne/Revisione dei finali 2026-12-09/prova del boccaporto/prova_affiancata.py`), rendere di nuovo `scafo`,
+    `scafo-voci` e `visore-scafo`, spostare i due punti dove la camera si accosta (`CENTRO_DUE.scafo` e `MANI_DUE.scafo` in
+    `Finale.tsx`), riguardare la luce gialla nel film delle lettere sullo scafo, fargli il filmato della scena, e un giro
+    nell’eseguibile vero (avvisarlo prima).
+  - *Se dice no*: la scena resta com’è, e nel documento 43 (§28) si scrive che è una sua scelta.
+- **Le quattro modifiche sull’aspetto dei finali sono fatte e su GitHub** (documento 43, §28; l’autore, 9 dicembre: «Sì, applica
+  tutte quante le modifiche che tu hai suggerito»): la riga del registro in basso compare una frase per volta, con la penna;
+  William seduto sullo scafo si distingue (la lampada della tuta a 10 watt); lo schermo verde è a metà luce dove il seme è acceso
+  (anche nell’accordo di «La prima nota»: un’aggiunta mia, detta); con «Testo: grande» crescono «clic o Esc · salta» (su due righe
+  dove su una non ha posto, anche nell’apertura e nelle finestre piccole) e le righe del «Registro dei finali». Le prove sono 206.
+  Provate nella pagina di sviluppo e, il pomeriggio del 9 dicembre, nell’eseguibile vero ricostruito, con la voce provvisoria:
+  «La prima nota», «Vivi» e «Due lettere» sullo scafo, senza errori («Testo: grande» solo nella pagina di sviluppo). Nessuna beta.
 
 - **La verifica d’insieme dei sei finali** (documento 43, §28; 9 dicembre, dopo la chiusura della mattina; l’autore: «verifica la
   corretta integrazione dei sei finali e controlla se l’aspetto estetico può essere migliorato»). L’integrazione è giusta: prove
@@ -148,18 +154,8 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
   due volte (come installato, e con la voce provvisoria), dall’ultima mossa ai titoli e al ritorno, con il registro dei finali
   scritto bene. Corretti due piccoli difetti: il «Registro dei finali» del menu, che con sei righe non lasciava vedere «chiudi» nelle
   finestre piccole, e uno scatto di due decimi una volta per scena, poco prima che la mano si apra. Gli strumenti sono nel
-  progetto: `strumenti/finali/eseguibile.mjs` e `tratti.mjs`. **Sull’aspetto niente è cambiato: quattro proposte aspettano il suo sì
-  o il suo no**, ognuna con l’immagine «adesso / proposta» in `consegne/Revisione dei finali 2026-12-09/`:
-  1. *la pagina del registro*: in basso una frase per volta, insieme alla penna, e non tutta la riga subito (oggi «Carico:
-     nessuno.» si legge una decina di secondi prima che la penna lo scriva);
-  2. *William seduto sullo scafo* («Due lettere»): oggi si distingue appena; la lampada della tuta da 2,2 a 10 watt, solo in
-     quell’immagine (`scafo.webp`, da rendere di nuovo a 224 campioni con `strumenti/finali/due_lettere_luoghi.py`);
-  3. *lo schermo verde del radar dietro il seme acceso* («Vivi», la mano e il ripiano): a metà luce, così di verde acceso resta il
-     seme;
-  4. *«clic o Esc · salta»* che cresce con «Testo: grande», nei finali e nell’apertura.
-
-  Dopo le sue risposte: farle, poi un giro nell’eseguibile vero con `eseguibile.mjs` (il gioco si apre da solo a schermo intero:
-  avvisarlo prima). Mio, senza chiedergli niente: l’avviso «aria-hidden» che il menu scrive a ogni clic su «Carica».
+  progetto: `strumenti/finali/eseguibile.mjs` e `tratti.mjs`. Le quattro proposte sull’aspetto che ne sono uscite le ha approvate tutte, e sono fatte (la
+  voce qui sopra). Mio, senza chiedergli niente: l’avviso «aria-hidden» che il menu scrive a ogni clic su «Carica».
 
 - **La consegna di Leonardo del 9 dicembre** (in una sessione a parte, aperta da quella dei finali; documento 41, §5). Undici prese:
   `TE-001`…`TE-009`, il laboratorio dell’energia, e le due da rifare, `VI-043` (il seme «di una mandorla») e `VI-064` («non ci si
