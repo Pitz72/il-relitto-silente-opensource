@@ -971,11 +971,11 @@ inquadrature ferme, stesse luci. La copia in `consegne/Prova guidata 2026-12-08/
 **Prove**: tre nuove in `app/prove/finali.test.ts`, una in `finale.rs`. Per rivederla:
 `?finale=stiva-piena&revisione&varianti=S3,S5&apertura=stiva&chiusa=carta-stelle` (senza `S3` è William che chiama).
 
-## 26. «Doppio fondo», costruita (9 dicembre 2026)
+## 26. «Doppio fondo», costruita e approvata (9 dicembre 2026)
 
 L’autore, con un’immagine: «Ok, ti ho caricato una immagine di come dovrebbe essere la teca, dovresti realizzarla identica in blender
 e poi realizzare tutto il resto che ti serve. Ma ci tengo alla teca». È dentro la partita; con la voce provvisoria dura 2:51 (di suo
-non ha varianti). **Il filmato aspetta le sue note.**
+non ha varianti). Visto il filmato: **«approvata»**, senza note.
 
 Fino alla nave sola (1:10) è l’apertura comune. Poi:
 
