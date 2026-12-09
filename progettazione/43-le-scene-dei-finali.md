@@ -1089,3 +1089,104 @@ con le copie per il telefono. Visti i filmati: **«onestamente non ho nulla da d
 brusio, la ventola, il rombo; senza la taglierina, il nero), una in `finale.rs`. Per rivederla:
 `?finale=due-lettere&revisione&voce&chiusa=carta-stelle&varianti=L2,L3,L6,L12,L13` (sullo scafo, con la fuga) o
 `varianti=L2,L5,L7,L14` (dentro, con il groviglio e il faro).
+
+## 28. La verifica d’insieme dei sei finali (9 dicembre 2026)
+
+L’autore, il 9 dicembre, con i sei finali approvati: **«verifica la corretta integrazione dei sei finali e controlla se l’aspetto
+estetico può essere migliorato»**. La prima metà è una verifica, con le correzioni che ne sono uscite; la seconda una revisione che
+individua e propone, senza cambiare niente (come per l’interfaccia il 24 novembre): le proposte aspettano la sua risposta.
+
+**Che cosa è stato verificato.**
+
+- *Le prove.* `npm run prove`, 205 su 205; `cargo test --lib --release`, 154 passate e 5 ignorate.
+- *Il testo, nel motore vero.* Attraverso il ponte dell’app (`ponte.py`) il motore ha giocato le 17 partite del collaudo; poi, per
+  ogni finale, la partita del collaudo fino alla penultima mossa, lo stato forzato in tutte le combinazioni che cambiano il testo del
+  finale, e l’ultima mossa: 198 partite finite. Ognuna fa la sua scena, e ogni frase è riconosciuta (nessuna battuta senza nome).
+- *Le immagini e i suoni.* Le 1214 immagini che le scene chiedono ci sono sul disco, nel repository e nella costruzione; la musica e
+  le voci dei finali dichiarate nell’installatore ci sono tutte.
+- *Le scene, guardate.* Fotografate dalla pagina di revisione lungo tutta la durata, le sei (e le due versioni di «Due lettere»,
+  dentro il relitto e sullo scafo, con e senza il risuonatore), più i titoli di coda sul cielo e sul nero.
+- *Nell’eseguibile vero, due giri* (costruito da `3090e34`, a schermo intero, 1920 × 1080, il volume al minimo), con lo strumento
+  nuovo `strumenti/finali/eseguibile.mjs`: carica un salvataggio a una mossa dal finale, clicca la mossa, guarda la scena fino in
+  fondo, aspetta i titoli, li salta, controlla dove si torna e che cosa c’è nel registro dei finali.
+  - *Come installato* (senza i file della voce dei finali: le frasi si leggono). Sei su sei, nessun errore della pagina. «Mani
+    vuote» 179,1 s e 17 frasi; «La prima nota» 236,0 s e 21; «Vivi» 203,9 s e 17; «La stiva piena» 182,5 s e 14; «Doppio fondo»
+    179,9 s e 16; «Due lettere» 114,3 s e 8. Le durate sono quelle della regia ricostruita dalle frasi viste; la scena è pronta fra
+    1,7 e 2,8 secondi dopo l’ultima mossa; 58–60 fotogrammi al secondo. Dopo i titoli (saltati con Esc; in «Doppio fondo» lasciati
+    scorrere fino in fondo, 2:51) si torna al menu; dopo «Due lettere» si resta nella partita finita, con «Annulla l’ultima mossa»,
+    «Ricomincia», «Carica» e «Titoli di coda». Il registro dei finali sul disco ha sei righe, nell’ordine giocato, ognuna con la sua
+    riga del registro di bordo; «Due lettere» non ne ha, com’è deciso.
+  - *Con la voce provvisoria* (`--musica audio/musica-ia`), partendo dal registro del primo giro. Sei su sei, nessun errore. Le
+    scene durano meno, perché i tempi sono quelli della voce: 163,2 s, 219,3, 194,3, 174,7, 170,9 e 110,3. I file della voce sono
+    trovati per tutti e sei; il livello d’uscita del motore audio con una frase in basso è da 13 a 17 decibel sopra quello senza
+    (intorno a −88 contro −101…−106, con il volume a 0,02): la voce suona dove la frase compare. Nel flusso audio nessun errore, e il
+    buco più lungo è di 11 millesimi. Il registro dei finali è rimasto identico: un finale già trovato non si riscrive, la prima
+    data resta.
+  - La pagina «Registro dei finali» del menu, nel gioco vero, con le sei righe: giusta.
+- *Il movimento ridotto.* Le sei scene (sette con le due di «Due lettere»), diciotto istanti ciascuna: ogni inquadratura ha la sua
+  versione ferma; i soli neri sono quelli voluti (lo svenimento, il passaggio alla pagina).
+- *Altre finestre* (1280 × 720, 1920 × 1200, 2560 × 1080): il quadro resta 2,39:1 con le bande, e il sottotitolo sta su due righe
+  dentro la banda (25,6 punti a 1280, 38,4 a 1920).
+
+**Che cosa è stato corretto.**
+
+- *Il «Registro dei finali» con tutte e sei le righe* era più alto della finestra: a 1280 × 720 e a 1366 × 768 «chiudi» finiva sotto
+  il bordo (restava Esc), e a 1920 × 1080 la pagina scorreva già di 27 punti. Ora il pannello prende fino al 92 per cento
+  dell’altezza (95 sotto le 800 righe, con i margini più stretti), e se non basta scorrono le righe e non la pagina, così «chiudi»
+  resta in vista (`menu.css`). Misurato a 1920 × 1080, 1600 × 900, 1366 × 768 e 1280 × 720: le sei righe intere, senza scorrere;
+  con «Testo: grande» e il carattere Atkinson lo stesso, tranne a 1280 × 720, dove le righe scorrono di 23 punti e «chiudi» resta.
+- *Uno scatto, una volta per scena.* Quando la scena comincia a preparare i fotogrammi di un film (il pugno quattro secondi prima di
+  «Lo apro.», i guanti, il cassetto, la taglierina) li chiedeva tutti insieme, 37 per il pugno: 183 millesimi di immagine ferma
+  nell’eseguibile, nei due giri allo stesso istante, su un’inquadratura quasi immobile. Ora `tieni` (`Finale.tsx`) ne chiede uno per
+  fotogramma dello schermo, il più vicino per primo: la finestra si apre con secondi di anticipo, e il film più svelto (il pugno, 30
+  al secondo) ne consuma uno ogni due. Nella pagina di revisione, a velocità vera: prima 167 millesimi per il pugno e 100 per i
+  guanti; dopo, nessun fotogramma oltre i 30, e i quattro film a 60 fotogrammi al secondo per tutta la durata. (Una misura sola ha
+  mostrato tre pause di un secondo nel film della taglierina; con lo stesso codice non si sono ripetute nelle sei misure seguenti, e
+  venivano dal computer.)
+- *I commenti rimasti indietro*: dicevano ancora la riga del registro «del computer di bordo» e cinque finali con la scena.
+
+**Le correzioni nell’eseguibile vero** (ricostruito da `8e0215c`; un terzo giro, corto, con la voce provvisoria: «Vivi» e «Due
+lettere», i due film più esigenti, il pugno a 30 fotogrammi al secondo e la taglierina a 24 per trentatré secondi). Due su due,
+nessun errore. In «Vivi» lo scatto a quattro secondi da «Lo apro.» non c’è più: restano 200 millesimi nel nero del primo secondo
+della scena, e 117 sullo stacco verso il pugno e verso la pagina, tutti e due nel nero da cui l’inquadratura sale. In «Due lettere»
+l’inquadratura della taglierina non ha un fotogramma oltre i 50 millesimi (prima uno di 83, sullo stacco); 59 fotogrammi al secondo.
+Il «Registro dei finali» con le sei righe, a 1920 × 1080, è come nella pagina di prova, con «chiudi» in vista. Le 205 prove
+passano.
+
+**Quello che resta com’era, e si sa.**
+
+- Nel gioco installato la voce dei finali non c’è (il capitolo dei finali è ancora da registrare, e la voce provvisoria non sta
+  nell’installatore): le frasi si leggono, compresa la riga del registro.
+- Il primo fotogramma di un’inquadratura nuova costa da 50 a 130 millesimi, quando la sua immagine si disegna per la prima volta:
+  cade sullo stacco, dove l’immagine cambia comunque, o nel nero da cui l’inquadratura sale.
+- Fuori dalla scena, il ripiego scritto di `ponte.py` fa ancora dire le righe del registro alla voce di servizio (la nota del §17,
+  per quando Leonardo registrerà il capitolo).
+- A ogni clic su «Carica» nel menu la pagina scrive un avviso («Blocked aria-hidden on an element because its descendant retained
+  focus»): riguarda il menu e chi usa un lettore di schermo, non i finali. Da guardare.
+- I silenzi lunghi delle inquadrature di fuori, quando la voce non c’è: da riascoltare con le prese di Leonardo.
+
+**Le proposte sull’aspetto**, con un’immagine «adesso / proposta» ciascuna in `consegne/Revisione dei finali 2026-12-09/`. Niente è
+cambiato: aspettano il sì o il no dell’autore.
+
+1. *La pagina del registro.* In basso, sulla banda nera, la riga intera compare tutta insieme mentre la penna è alle prime parole:
+   l’ultima frase («Carico: nessuno.») si legge una decina di secondi prima che la penna la scriva. La proposta: in basso una frase
+   per volta, quella che la penna sta scrivendo. Le righe della pagina hanno già i tempi delle parole (`righe` in `regia.ts`), e
+   con la voce di William resta tutto insieme: la voce, la penna, la frase.
+2. *William seduto sullo scafo* («Due lettere», quando finisce fuori). Si distingue appena, soprattutto senza il risuonatore in
+   mano: intorno alla figura la luce media è 5,1 su 255 senza il risuonatore e 7,9 con. La proposta: la lampada della tuta da 2,2 a
+   10 watt, solo in quell’immagine (`Tuta` in `scafo()`, `strumenti/finali/due_lettere_luoghi.py`): 9,1 e 12,1, ancora buia, e il
+   resto del quadro non cambia. Provate anche 4,5 e 7 watt (poco) e 14 (il limite di sopra). La prova a 2,2 watt rifà l’immagine
+   del gioco a mezzo livello di differenza: la prova è fedele.
+3. *Lo schermo verde dietro il seme acceso*, in «Vivi», nell’inquadratura della mano aperta e in quella del ripiano. Lo schermo del
+   radar è acceso quanto il seme, e gli sta proprio sopra. La proposta: quello schermo a metà luce in quelle due inquadrature
+   (`disegnaRadarSuFoto`), così di verde acceso resta il seme. Una finezza; si vede di più nella mano.
+4. *«clic o Esc · salta»*, in basso a destra, non cresce con «Testo: grande», né qui né nell’apertura. Farla crescere è una riga.
+
+**Guardato, e da lasciare com’è**: la teca, il relitto nero contro il cielo, l’airlock, le mani e il cassetto, la taglierina, il
+groviglio, le strisce sull’oblò di «Mani vuote», il muso della nave, il cielo senza il fuso, i titoli di coda, la grandezza e il posto
+dei sottotitoli, il risuonatore da vicino, il quadrante del margine, la stiva di notte, il radar, il casco e il palmo di «Mani
+vuote», la fuga e il faro di «Due lettere», i tasti chiari della radio.
+
+**Gli strumenti**: `strumenti/finali/eseguibile.mjs` (i sei finali nell’eseguibile vero; il gioco si apre a schermo intero e gioca
+da solo, e prima si avvisa l’autore) e `strumenti/finali/tratti.mjs` (il suo rapporto accanto alla regia: le frasi non riconosciute,
+i fotogrammi lunghi inquadratura per inquadratura, il livello del suono con e senza una frase in basso).

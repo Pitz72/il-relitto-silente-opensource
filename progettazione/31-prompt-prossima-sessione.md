@@ -18,7 +18,8 @@
 
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
-Aggiornato il 9 dicembre 2026, in mattinata, quando l’autore ha chiuso la sessione: «salva tutto, allinea tutto e per ora ci fermiamo qui». **Tutti e sei i finali hanno la loro scena e sono approvati** («Approvo questi tristi finali»; documento 43, §19–27); la consegna di Leonardo del 9 dicembre è nel gioco (294 su 616, tre da rifare per «schermi»), copione e rapporto sono già da lui. Sulla saga (tre storie, in tutte William porta via solo il seme e lo tiene segreto): «Vivi» è la storia vera, gli altri finali sono quello che sarebbe potuto succedere e non hanno conseguenze nei seguiti; le conseguenze delle altre scelte le penserà lui «a suo tempo» (detto «d’accordo» alla mia proposta). Tutto su GitHub, prove verdi, niente di rilasciato. Alla prossima: quello che sceglie lui. Da proporgli: le frasi nuove dei finali nel copione di Leonardo (oggi le dice la voce provvisoria), e una beta con i sei finali quando lo dice lui.
+Aggiornato il 9 dicembre 2026, a mezzogiorno: **la verifica d’insieme dei sei finali** (documento 43, §28), chiesta dall’autore dopo la chiusura della mattina («verifica la corretta integrazione dei sei finali e controlla se l’aspetto estetico può essere migliorato»). Sei su sei nell’eseguibile vero, come installato e con la voce provvisoria; due piccoli difetti corretti (il «Registro dei finali» che non si chiudeva nelle finestre piccole, uno scatto prima che la mano si apra). **Quattro proposte sull’aspetto aspettano il suo sì o il suo no** (in «Dove siamo», con le immagini). Nessuna beta.
+Prima, il 9 dicembre 2026, in mattinata, quando l’autore ha chiuso la sessione: «salva tutto, allinea tutto e per ora ci fermiamo qui». **Tutti e sei i finali hanno la loro scena e sono approvati** («Approvo questi tristi finali»; documento 43, §19–27); la consegna di Leonardo del 9 dicembre è nel gioco (294 su 616, tre da rifare per «schermi»), copione e rapporto sono già da lui. Sulla saga (tre storie, in tutte William porta via solo il seme e lo tiene segreto): «Vivi» è la storia vera, gli altri finali sono quello che sarebbe potuto succedere e non hanno conseguenze nei seguiti; le conseguenze delle altre scelte le penserà lui «a suo tempo» (detto «d’accordo» alla mia proposta). Tutto su GitHub, prove verdi, niente di rilasciato. Alla prossima: quello che sceglie lui. Da proporgli: le frasi nuove dei finali nel copione di Leonardo (oggi le dice la voce provvisoria), e una beta con i sei finali quando lo dice lui.
 Prima, il 7 dicembre 2026 (chiusura dell’intervento di Antigravity, versione `0.2.5-beta.18`): **il rifacimento 3D completo del finale «Vivi»** (airlock 3D con una tuta, casco e caduta POV, plancia 3D dal vivo con poster, console satinata, radio `CH-04`, 4 monitor di destra animati in sequenza, nuovo guanto EVA, seme bioluminescente con radar vivo, deriva orbitale di `sola`, nuova frase `R2`, voce di William su `V16` e chiusa `carta-stelle` con titoli sul cielo) **è approvato dall’autore, attivato in `Relitto.tsx` e integrato in `main`** (`0.2.5-beta.18`, nessun tag creato, `origin/main` allineato e prove verdi; vedi nota in cima e documento 43, §17).
 Prima, il 6 dicembre 2026, sera (intervento di Antigravity): **la plancia 3D dal vivo con il poster nell’intro (e nell’ovale in alto a destra) e la rifinitura della regia delle cinque riprese esterne della nave sono approvate dall’autore e integrate in `main`** (documento 09, §21 e §21.5).
 Prima, il 6 dicembre 2026, mattina: **le sue note sul filmato nuovo di «Vivi»** (documento 43, §16), solo annotate perché la quota della settimana è finita. Alla prossima, in quest’ordine: (1) la breve sequenza della pagina di carta che diventa lo spazio, da fargli vedere da sola; (2) la riga del registro torna a William (omaggio a Star Trek: la mia correzione del §14 era sbagliata); (3) una frase nuova al posto di «sa dell’olio di sempre», passata con humanizer e gli antipattern, da proporgli; (4) la nave sola prima del pugno non deve sembrare andare all’indietro.
@@ -122,6 +123,25 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
   `collaudo/verosimili.py`, con la fuga giocata da principianti veri.
 
 ## Dove siamo (9 dicembre 2026)
+
+- **La verifica d’insieme dei sei finali** (documento 43, §28; 9 dicembre, dopo la chiusura della mattina; l’autore: «verifica la
+  corretta integrazione dei sei finali e controlla se l’aspetto estetico può essere migliorato»). L’integrazione è giusta: prove
+  verdi, 198 combinazioni del testo nel motore vero, tutte le immagini al loro posto, e **sei finali su sei nell’eseguibile vero**,
+  due volte (come installato, e con la voce provvisoria), dall’ultima mossa ai titoli e al ritorno, con il registro dei finali
+  scritto bene. Corretti due piccoli difetti: il «Registro dei finali» del menu, che con sei righe non lasciava vedere «chiudi» nelle
+  finestre piccole, e uno scatto di due decimi una volta per scena, poco prima che la mano si apra. Gli strumenti sono nel
+  progetto: `strumenti/finali/eseguibile.mjs` e `tratti.mjs`. **Sull’aspetto niente è cambiato: quattro proposte aspettano il suo sì
+  o il suo no**, ognuna con l’immagine «adesso / proposta» in `consegne/Revisione dei finali 2026-12-09/`:
+  1. *la pagina del registro*: in basso una frase per volta, insieme alla penna, e non tutta la riga subito (oggi «Carico:
+     nessuno.» si legge una decina di secondi prima che la penna lo scriva);
+  2. *William seduto sullo scafo* («Due lettere»): oggi si distingue appena; la lampada della tuta da 2,2 a 10 watt, solo in
+     quell’immagine (`scafo.webp`, da rendere di nuovo a 224 campioni con `strumenti/finali/due_lettere_luoghi.py`);
+  3. *lo schermo verde del radar dietro il seme acceso* («Vivi», la mano e il ripiano): a metà luce, così di verde acceso resta il
+     seme;
+  4. *«clic o Esc · salta»* che cresce con «Testo: grande», nei finali e nell’apertura.
+
+  Dopo le sue risposte: farle, poi un giro nell’eseguibile vero con `eseguibile.mjs` (il gioco si apre da solo a schermo intero:
+  avvisarlo prima). Mio, senza chiedergli niente: l’avviso «aria-hidden» che il menu scrive a ogni clic su «Carica».
 
 - **La consegna di Leonardo del 9 dicembre** (in una sessione a parte, aperta da quella dei finali; documento 41, §5). Undici prese:
   `TE-001`…`TE-009`, il laboratorio dell’energia, e le due da rifare, `VI-043` (il seme «di una mandorla») e `VI-064` («non ci si
