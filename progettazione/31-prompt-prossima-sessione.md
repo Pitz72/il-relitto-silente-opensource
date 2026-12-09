@@ -18,7 +18,7 @@
 
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
-Aggiornato il 9 dicembre 2026, la sera: **la nave affiancata è nel gioco** (documento 43, §28). L’autore ha chiesto il mio consiglio sulla prova del boccaporto e poi ha detto «Sì, mettila»: nella scena di «Due lettere» sullo scafo la Santa Maria ora sta sopra William, come nel progetto della nave. Gli ho mandato il filmato e i confronti. **Una domanda aspetta la sua risposta: il cavo di sicurezza** (in «Dove siamo», la prima voce). Nessuna beta.
+Aggiornato il 9 dicembre 2026, la sera: **la nave affiancata è nel gioco** (documento 43, §28). L’autore ha chiesto il mio consiglio sulla prova del boccaporto e poi ha detto «Sì, mettila»: nella scena di «Due lettere» sullo scafo la Santa Maria ora sta sopra William, come nel progetto della nave. Gli ho mandato il filmato e i confronti. **Il cavo di sicurezza resta tranciato, come dice il testo**: alla mia domanda ha chiesto «come dovrebbe essere?», e alla risposta ha detto «Sì, lascialo così» (in «Dove siamo», la prima voce). Di questa sessione non resta nessuna domanda aperta. Nessuna beta.
 Prima, lo stesso giorno, a mezzogiorno: **la verifica d’insieme dei sei finali** (documento 43, §28), chiesta dall’autore dopo la chiusura della mattina («verifica la corretta integrazione dei sei finali e controlla se l’aspetto estetico può essere migliorato»). Sei su sei nell’eseguibile vero, come installato e con la voce provvisoria; due piccoli difetti corretti (il «Registro dei finali» che non si chiudeva nelle finestre piccole, uno scatto prima che la mano si apra). **Quattro proposte sull’aspetto aspettano il suo sì o il suo no** (in «Dove siamo», con le immagini). Nessuna beta.
 Prima, il 9 dicembre 2026, in mattinata, quando l’autore ha chiuso la sessione: «salva tutto, allinea tutto e per ora ci fermiamo qui». **Tutti e sei i finali hanno la loro scena e sono approvati** («Approvo questi tristi finali»; documento 43, §19–27); la consegna di Leonardo del 9 dicembre è nel gioco (294 su 616, tre da rifare per «schermi»), copione e rapporto sono già da lui. Sulla saga (tre storie, in tutte William porta via solo il seme e lo tiene segreto): «Vivi» è la storia vera, gli altri finali sono quello che sarebbe potuto succedere e non hanno conseguenze nei seguiti; le conseguenze delle altre scelte le penserà lui «a suo tempo» (detto «d’accordo» alla mia proposta). Tutto su GitHub, prove verdi, niente di rilasciato. Alla prossima: quello che sceglie lui. Da proporgli: le frasi nuove dei finali nel copione di Leonardo (oggi le dice la voce provvisoria), e una beta con i sei finali quando lo dice lui.
 Prima, il 7 dicembre 2026 (chiusura dell’intervento di Antigravity, versione `0.2.5-beta.18`): **il rifacimento 3D completo del finale «Vivi»** (airlock 3D con una tuta, casco e caduta POV, plancia 3D dal vivo con poster, console satinata, radio `CH-04`, 4 monitor di destra animati in sequenza, nuovo guanto EVA, seme bioluminescente con radar vivo, deriva orbitale di `sola`, nuova frase `R2`, voce di William su `V16` e chiusa `carta-stelle` con titoli sul cielo) **è approvato dall’autore, attivato in `Relitto.tsx` e integrato in `main`** (`0.2.5-beta.18`, nessun tag creato, `origin/main` allineato e prove verdi; vedi nota in cima e documento 43, §17).
@@ -125,19 +125,19 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 
 ## Dove siamo (9 dicembre 2026)
 
-- **Il cavo di sicurezza in «Due lettere»: aspetta la sua risposta (da qui si riparte).** La sera del 9 dicembre ha detto
-  **«Sì, mettila»**, e la scena sullo scafo con la nave affiancata è nel gioco (documento 43, §28, «La nave affiancata, nel
-  gioco»): William seduto in basso a sinistra sullo scafo nero, il fianco della Santa Maria sopra di lui, il boccaporto dritto
-  con la lampada in cima e la pedana sotto; dal casco, il boccaporto visto da sotto. Portandola nel gioco ho riletto il testo e
-  ho trovato **un errore mio**: nell’immagine che aveva approvato la mattina, e nella prova, il cavo andava intero dal
-  boccaporto a lui, mentre nel testo il relitto lo trancia quando William entra (gli resta un metro alla cintura, e il resto
-  pende dal bordo del varco). L’ho disegnato come dice il testo e gliel’ho detto, con il confronto (`consegne/Revisione dei
-  finali 2026-12-09/8 - Il cavo di sicurezza - come dice il testo e intero.jpg`, e `8b` da vicino). La domanda che ha davanti:
-  «Il cavo lo lascio come dice il testo, o lo rimetto intero com’era?» (io consiglio come dice il testo).
-  - *Se dice «come dice il testo»*: non c’è niente da fare.
-  - *Se dice «intero»*: rendere di nuovo le tre immagini con il cavo dal boccaporto all’anello sul petto, senza il varco e
-    senza il moncone (le misure sono in `prova del boccaporto/prova_cavo.py`, con `--cavo intero`), e rifare il filmato.
-  - Gli ho detto anche il limite della pedana: da quel lato se ne vede la faccia di sopra, un riquadro chiaro. Se la vuole più
+- **«Due lettere» sullo scafo con la nave affiancata: fatta, e il cavo di sicurezza resta tranciato (da qui si riparte).** La
+  sera del 9 dicembre ha detto **«Sì, mettila»**, e la scena sullo scafo con la nave affiancata è nel gioco (documento 43, §28,
+  «La nave affiancata, nel gioco»): William seduto in basso a sinistra sullo scafo nero, il fianco della Santa Maria sopra di
+  lui, il boccaporto dritto con la lampada in cima e la pedana sotto; dal casco, il boccaporto visto da sotto. Portandola nel
+  gioco ho riletto il testo e ho trovato **un errore mio**: nell’immagine che aveva approvato la mattina, e nella prova, il
+  cavo andava intero dal boccaporto a lui, mentre nel testo il relitto lo trancia quando William entra (gli resta un metro alla
+  cintura, e il resto pende dal bordo del varco). L’ho disegnato come dice il testo e gliel’ho detto, con il confronto
+  (`consegne/Revisione dei finali 2026-12-09/8 - Il cavo di sicurezza - come dice il testo e intero.jpg`, e `8b` da vicino),
+  chiedendogli se lasciarlo così o rimetterlo intero. Ha risposto con una domanda, **«come dovrebbe essere?»**; gli ho messo in
+  fila le tre righe del suo testo (intero prima di entrare, tranciato quando il relitto si richiude, il resto che pende dal
+  bordo del varco nella fuga) e ha detto **«Sì, lascialo così»**. Il cavo resta com’è nel gioco, e di questa scena non c’è
+  altro da fare. Da lui possono arrivare le note sul filmato, se ne ha: si riparte da quelle.
+  - Gli ho detto il limite della pedana: da quel lato se ne vede la faccia di sopra, un riquadro chiaro. Se la vuole più
     leggibile, la proposta è aggiungere delle costole antiscivolo nel modello della nave (documento 40): prima il suo sì.
   - Il filmato della scena nuova è in `consegne/Finale Due lettere 2026-12-09/` («…sullo scafo, con la nave affiancata…»);
     quello della mattina, con la scena di prima, è rimasto accanto. Le immagini di prima sono in git, al commit `4548797`.

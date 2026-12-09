@@ -1248,9 +1248,10 @@ visto cambiano tre cose.
   così: il resto del cavo si srotola dal boccaporto, passa sopra la pedana e sotto il corrimano, e scende nel varco, un taglio
   buio a mandorla nello scafo nero, a poco più di due metri da lui; alla cintura gli resta il suo metro, lungo la coscia. Le
   funi degli arpioni, che il testo nomina, partono dalla prua e restano fuori dal quadro. Detto all’autore la sera stessa, con
-  il confronto (`8 - Il cavo di sicurezza - come dice il testo e intero.jpg` e `8b`, da vicino): **aspetta la sua risposta**,
-  come dice il testo o intero com’era. La variante intera si rende con `prova_cavo.py` (`--cavo intero`), nella cartella della
-  prova.
+  il confronto (`8 - Il cavo di sicurezza - come dice il testo e intero.jpg` e `8b`, da vicino) e con la domanda: così, o
+  intero com’era? Ha chiesto **«come dovrebbe essere?»**; alla risposta (tranciato: le tre righe del testo, in fila) ha detto
+  **«Sì, lascialo così»**. **Resta tranciato.** La variante intera si rendeva con `prova_cavo.py` (`--cavo intero`), nella
+  cartella della prova.
 - *Dal casco.* William è in piedi sullo scafo nero, dalla parte della lampada, e guarda in su di 28 gradi: il boccaporto gli
   sta sopra, dritto, con la lampada in cima e la pedana sotto, e il resto del cavo che gli scende accanto. In basso a sinistra,
   dove il visore scrive la cifra dell’aria, c’è il cielo.
