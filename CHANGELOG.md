@@ -19,6 +19,7 @@ documenti di `progettazione/`.
 - **Nei finali i sottotitoli seguono la penna del registro di bordo**: in basso compare una frase per volta, quella che la penna sta scrivendo sulla pagina.
 - **Con «Testo grande» crescono anche l’invito «clic o Esc · salta»**, nell’apertura e nei finali, **e le righe del «Registro dei finali»**.
 - **Due ritocchi alle immagini dei finali**: in una scena buia William si distingue meglio, e in un’altra lo schermo verde della plancia non ruba più l’occhio al resto.
+- **«Carica» con la tastiera porta subito sul primo salvataggio**, anche quando il posto automatico è vuoto.
 
 ### Aggiunto
 
@@ -52,11 +53,15 @@ documenti di `progettazione/`.
 
 - **Il «Registro dei finali» con tutti e sei i finali scritti** (`app/src/menu/menu.css`; verifica d’insieme del 9 dicembre 2026, documento 43, §28): la pagina era più alta della finestra, e a 1280 × 720 e a 1366 × 768 il pulsante «chiudi» finiva sotto il bordo (restava Esc). Ora il pannello prende un poco più di finestra, nelle finestre basse stringe i margini, e se non basta scorrono le righe e non la pagina: «chiudi» resta in vista. Misurato a 1920 × 1080, 1600 × 900, 1366 × 768 e 1280 × 720: le sei righe intere, senza scorrere.
 - **Uno scatto nelle scene dei finali, poco prima che la mano si apra** (`tieni` in `app/src/finali/Finale.tsx`; documento 43, §28): quando la scena cominciava a preparare i fotogrammi di un film (il pugno, i guanti, il cassetto, la taglierina) li chiedeva tutti insieme, e l’immagine restava ferma per uno o due decimi di secondo, una volta per scena (183 ms misurati nell’eseguibile). Ora ne chiede uno per fotogramma dello schermo, il più vicino per primo. Nella pagina di prova, a velocità vera: da 167 ms a nessun fotogramma oltre i 30, con i quattro film a 60 fotogrammi al secondo per tutta la loro durata.
+- **Il fuoco nel pannello «Carica»** (`useTrappola` e `Salvataggi` in `app/src/gioco/pannelli/Pannelli.tsx`; la verifica generale del 9 dicembre 2026): il segno del primo pulsante andava sul primo posto dell’elenco anche quando era vuoto, e un pulsante spento non prende il fuoco. Il fuoco restava sulla voce «Carica» del menu, dietro il pannello: con la tastiera il Tab non entrava nel pannello, e a ogni clic la pagina scriveva l’avviso «Blocked aria-hidden on an element because its descendant retained focus». Ora il segno va sul primo posto che si può caricare, e la trappola non sceglie mai un pulsante spento. Una prova nuova in `app/prove/pannelli.test.ts`.
 - I commenti che dicevano ancora la riga del registro «del computer di bordo» e cinque finali con la scena (`Finale.tsx`, `regia.ts`, `Relitto.tsx`, `suono.ts`, `lib.rs`, `mondo/finale.rs`, `mondo/musica_file.rs`): dal 6 dicembre la dice William, e i finali con la scena sono sei.
 
 ### Sicurezza
 
 - `serde_json` 1.0.157 (due vulnerabilità note), `rustix` 1.1.6 e `pin-project-lite` 0.2.19, al posto delle versioni segnalate da `cargo audit`.
+- **Tauri 2.13.0** (con `tauri-build` 2.8.0 e `tauri-plugin-updater` 2.14.1; `rust-version` 1.92), e le altre librerie Rust alle ultime versioni compatibili (`cargo update`; fra le altre `kira` 0.12.6, `wry` 0.58). Su Linux porta `glib` 0.22.11 al posto della 0.18.5: l’avviso di GitHub GHSA-wrw7-89jp-8q8g, che aspettava questa versione dal 26 novembre, si chiude. `cargo audit` non trova vulnerabilità (resta l’avviso su `chrono`, non più mantenuta).
+- `ws` 8.23.2 al posto della 8.22.0 (una vulnerabilità alta; la usa soltanto Pyodide fuori dal gioco, in Node). `npm audit` non trova vulnerabilità.
+- Le librerie dell’interfaccia: `@tauri-apps/api` e `@tauri-apps/cli` 2.13.0, `@tauri-apps/plugin-updater` 2.14.1, React 19.3.1, Vite 8.4.2, `@vitejs/plugin-react` 6.3.1, `@types/react` 19.3.3; i caratteri Atkinson Hyperlegible Next, Big Shoulders Stencil e Newsreader 5.3.1 (i file dei caratteri sono identici). Restano com’erano Pyodide 0.27.8 (la 314 cambia il Python dentro cui gira il motore: è un lavoro a sé) e IBM Plex Mono 5.3.0 (la 5.3.2 cambia i file del carattere, e l’aspetto approvato non si tocca senza vederlo).
 
 ## [0.2.5-beta.18] - 2026-12-07
 

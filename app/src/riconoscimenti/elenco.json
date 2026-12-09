@@ -507,7 +507,7 @@
  "caratteri": [
   {
    "nome": "@fontsource-variable/atkinson-hyperlegible-next",
-   "versione": "5.3.0",
+   "versione": "5.3.1",
    "licenza": "OFL-1.1",
    "copyright": [
     "Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors (https://github.com/googlefonts/atkinson-hyperlegible-next)"
@@ -521,7 +521,7 @@
   },
   {
    "nome": "@fontsource-variable/big-shoulders-stencil",
-   "versione": "5.3.0",
+   "versione": "5.3.1",
    "licenza": "OFL-1.1",
    "copyright": [
     "Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)"
@@ -535,7 +535,7 @@
   },
   {
    "nome": "@fontsource-variable/newsreader",
-   "versione": "5.3.0",
+   "versione": "5.3.1",
    "licenza": "OFL-1.1",
    "copyright": [
     "Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)"
@@ -662,7 +662,7 @@
   },
   {
    "nome": "Tauri",
-   "versione": "2.12.3",
+   "versione": "2.13.0",
    "licenza": "Apache-2.0 OR MIT",
    "usata": [
     "MIT"
@@ -675,7 +675,7 @@
   },
   {
    "nome": "kira",
-   "versione": "0.12.5",
+   "versione": "0.12.6",
    "licenza": "MIT OR Apache-2.0",
    "usata": [
     "MIT"
@@ -689,7 +689,7 @@
   },
   {
    "nome": "React",
-   "versione": "19.3.0",
+   "versione": "19.3.1",
    "licenza": "MIT",
    "copyright": [
     "Copyright (c) Meta Platforms, Inc. and affiliates."
@@ -704,7 +704,7 @@
  "javascript": [
   {
    "nome": "@tauri-apps/api",
-   "versione": "2.12.3",
+   "versione": "2.13.0",
    "licenza": "Apache-2.0 OR MIT",
    "copyright": [
     "Copyright (c) 2017 - Present Tauri Apps Contributors"
@@ -729,7 +729,7 @@
   },
   {
    "nome": "@tauri-apps/plugin-updater",
-   "versione": "2.14.0",
+   "versione": "2.14.1",
    "licenza": "MIT OR Apache-2.0",
    "copyright": [],
    "sorgente": "https://github.com/tauri-apps/plugins-workspace",
@@ -742,7 +742,7 @@
   },
   {
    "nome": "react",
-   "versione": "19.3.0",
+   "versione": "19.3.1",
    "licenza": "MIT",
    "copyright": [
     "Copyright (c) Meta Platforms, Inc. and affiliates."
@@ -754,7 +754,7 @@
   },
   {
    "nome": "react-dom",
-   "versione": "19.3.0",
+   "versione": "19.3.1",
    "licenza": "MIT",
    "copyright": [
     "Copyright (c) Meta Platforms, Inc. and affiliates."
@@ -830,7 +830,7 @@
    },
    {
     "nome": "anyhow",
-    "versione": "1.0.104",
+    "versione": "1.0.105",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -881,18 +881,6 @@
    },
    {
     "nome": "base64",
-    "versione": "0.22.1",
-    "licenza": "MIT OR Apache-2.0",
-    "usata": [
-     "MIT"
-    ],
-    "copyright": [
-     "Copyright (c) 2015 Alice Maz"
-    ],
-    "sorgente": "https://github.com/marshallpierce/rust-base64"
-   },
-   {
-    "nome": "base64",
     "versione": "0.23.1",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
@@ -905,19 +893,7 @@
    },
    {
     "nome": "bit-set",
-    "versione": "0.8.0",
-    "licenza": "Apache-2.0 OR MIT",
-    "usata": [
-     "MIT"
-    ],
-    "copyright": [
-     "Copyright (c) 2023 The Rust Project Developers"
-    ],
-    "sorgente": "https://github.com/contain-rs/bit-set"
-   },
-   {
-    "nome": "bit-vec",
-    "versione": "0.8.0",
+    "versione": "0.11.1",
     "licenza": "Apache-2.0 OR MIT",
     "usata": [
      "MIT"
@@ -928,16 +904,16 @@
     "sorgente": "https://github.com/contain-rs/bit-vec"
    },
    {
-    "nome": "bitflags",
-    "versione": "1.3.2",
-    "licenza": "MIT/Apache-2.0",
+    "nome": "bit-vec",
+    "versione": "0.10.2",
+    "licenza": "Apache-2.0 OR MIT",
     "usata": [
      "MIT"
     ],
     "copyright": [
-     "Copyright (c) 2014 The Rust Project Developers"
+     "Copyright (c) 2023 The Rust Project Developers"
     ],
-    "sorgente": "https://github.com/bitflags/bitflags"
+    "sorgente": "https://github.com/contain-rs/bit-vec"
    },
    {
     "nome": "bitflags",
@@ -953,19 +929,19 @@
    },
    {
     "nome": "block-buffer",
-    "versione": "0.10.4",
+    "versione": "0.12.2",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
     ],
     "copyright": [
-     "Copyright (c) 2018-2019 The RustCrypto Project Developers"
+     "Copyright (c) 2018-2025 The RustCrypto Project Developers"
     ],
     "sorgente": "https://github.com/RustCrypto/utils"
    },
    {
     "nome": "brotli",
-    "versione": "9.0.0",
+    "versione": "9.1.5",
     "licenza": "BSD-3-Clause AND MIT",
     "usata": [
      "MIT",
@@ -979,7 +955,7 @@
    },
    {
     "nome": "brotli-decompressor",
-    "versione": "6.0.1",
+    "versione": "6.4.2",
     "licenza": "BSD-3-Clause/MIT",
     "usata": [
      "MIT"
@@ -1003,7 +979,7 @@
    },
    {
     "nome": "byteorder",
-    "versione": "1.5.0",
+    "versione": "1.5.1",
     "licenza": "Unlicense OR MIT",
     "usata": [
      "MIT"
@@ -1015,7 +991,7 @@
    },
    {
     "nome": "bytes",
-    "versione": "1.12.1",
+    "versione": "1.12.2",
     "licenza": "MIT",
     "usata": [
      "MIT"
@@ -1043,7 +1019,7 @@
    },
    {
     "nome": "cargo-platform",
-    "versione": "0.1.9",
+    "versione": "0.3.3",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -1056,7 +1032,7 @@
    },
    {
     "nome": "cargo_metadata",
-    "versione": "0.19.2",
+    "versione": "0.23.1",
     "licenza": "MIT",
     "usata": [
      "MIT"
@@ -1092,6 +1068,18 @@
     "sorgente": "https://github.com/rust-lang/cfg-if"
    },
    {
+    "nome": "const-oid",
+    "versione": "0.10.3",
+    "licenza": "Apache-2.0 OR MIT",
+    "usata": [
+     "MIT"
+    ],
+    "copyright": [
+     "Copyright (c) 2020-2026 The RustCrypto Project Developers"
+    ],
+    "sorgente": "https://github.com/RustCrypto/formats"
+   },
+   {
     "nome": "cookie",
     "versione": "0.18.3",
     "licenza": "MIT OR Apache-2.0",
@@ -1120,19 +1108,19 @@
    },
    {
     "nome": "cpufeatures",
-    "versione": "0.2.17",
+    "versione": "0.3.2",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
     ],
     "copyright": [
-     "Copyright (c) 2020-2025 The RustCrypto Project Developers"
+     "Copyright (c) 2020-2026 The RustCrypto Project Developers"
     ],
     "sorgente": "https://github.com/RustCrypto/utils"
    },
    {
     "nome": "crc32fast",
-    "versione": "1.5.2",
+    "versione": "1.5.6",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -1170,19 +1158,19 @@
    },
    {
     "nome": "crypto-common",
-    "versione": "0.1.7",
+    "versione": "0.2.2",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
     ],
     "copyright": [
-     "Copyright (c) 2021 RustCrypto Developers"
+     "Copyright (c) 2021-2026 RustCrypto Developers"
     ],
     "sorgente": "https://github.com/RustCrypto/traits"
    },
    {
     "nome": "cssparser",
-    "versione": "0.37.0",
+    "versione": "0.38.0",
     "licenza": "MPL-2.0",
     "usata": [
      "MPL-2.0"
@@ -1208,7 +1196,7 @@
    },
    {
     "nome": "ctor",
-    "versione": "1.0.13",
+    "versione": "1.0.14",
     "licenza": "Apache-2.0 OR MIT",
     "usata": [
      "MIT"
@@ -1306,12 +1294,13 @@
    },
    {
     "nome": "digest",
-    "versione": "0.10.7",
+    "versione": "0.11.3",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
     ],
     "copyright": [
+     "Copyright (c) 2017-2025 RustCrypto Developers",
      "Copyright (c) 2017 Artyom Pavlov"
     ],
     "sorgente": "https://github.com/RustCrypto/traits"
@@ -1355,7 +1344,7 @@
    },
    {
     "nome": "dom_query",
-    "versione": "0.28.0",
+    "versione": "0.30.0",
     "licenza": "MIT",
     "usata": [
      "MIT"
@@ -1447,7 +1436,7 @@
    },
    {
     "nome": "erased-serde",
-    "versione": "0.4.10",
+    "versione": "0.4.11",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -1498,7 +1487,7 @@
    },
    {
     "nome": "flate2",
-    "versione": "1.1.10",
+    "versione": "1.1.11",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -1623,18 +1612,6 @@
     "sorgente": "https://github.com/rust-lang/futures-rs"
    },
    {
-    "nome": "generic-array",
-    "versione": "0.14.7",
-    "licenza": "MIT",
-    "usata": [
-     "MIT"
-    ],
-    "copyright": [
-     "Copyright (c) 2015 Bartłomiej Kamiński"
-    ],
-    "sorgente": "https://github.com/fizyk20/generic-array.git"
-   },
-   {
     "nome": "getrandom",
     "versione": "0.2.17",
     "licenza": "MIT OR Apache-2.0",
@@ -1662,7 +1639,7 @@
    },
    {
     "nome": "getrandom",
-    "versione": "0.4.3",
+    "versione": "0.4.4",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -1675,7 +1652,7 @@
    },
    {
     "nome": "glam",
-    "versione": "0.33.12",
+    "versione": "0.34.3",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -1711,7 +1688,7 @@
    },
    {
     "nome": "hashbrown",
-    "versione": "0.17.1",
+    "versione": "0.17.2",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -1735,7 +1712,7 @@
    },
    {
     "nome": "html5ever",
-    "versione": "0.39.0",
+    "versione": "0.40.1",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -1747,7 +1724,7 @@
    },
    {
     "nome": "http",
-    "versione": "1.5.0",
+    "versione": "1.6.0",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -1794,8 +1771,20 @@
     "sorgente": "https://github.com/seanmonstar/httparse"
    },
    {
+    "nome": "hybrid-array",
+    "versione": "0.4.16",
+    "licenza": "MIT OR Apache-2.0",
+    "usata": [
+     "MIT"
+    ],
+    "copyright": [
+     "Copyright (c) 2022-2026 The RustCrypto Project Developers"
+    ],
+    "sorgente": "https://github.com/RustCrypto/hybrid-array"
+   },
+   {
     "nome": "hyper",
-    "versione": "1.12.0",
+    "versione": "1.13.1",
     "licenza": "MIT",
     "usata": [
      "MIT"
@@ -1819,7 +1808,7 @@
    },
    {
     "nome": "hyper-util",
-    "versione": "0.1.21",
+    "versione": "0.1.22",
     "licenza": "MIT",
     "usata": [
      "MIT"
@@ -1831,7 +1820,7 @@
    },
    {
     "nome": "ico",
-    "versione": "0.5.0",
+    "versione": "0.6.0",
     "licenza": "MIT",
     "usata": [
      "MIT"
@@ -1843,7 +1832,7 @@
    },
    {
     "nome": "icu_collections",
-    "versione": "2.3.0",
+    "versione": "2.4.0",
     "licenza": "Unicode-3.0",
     "usata": [
      "Unicode-3.0"
@@ -1855,7 +1844,7 @@
    },
    {
     "nome": "icu_locale_core",
-    "versione": "2.3.0",
+    "versione": "2.4.0",
     "licenza": "Unicode-3.0",
     "usata": [
      "Unicode-3.0"
@@ -1867,7 +1856,7 @@
    },
    {
     "nome": "icu_normalizer",
-    "versione": "2.3.0",
+    "versione": "2.4.0",
     "licenza": "Unicode-3.0",
     "usata": [
      "Unicode-3.0"
@@ -1879,7 +1868,7 @@
    },
    {
     "nome": "icu_normalizer_data",
-    "versione": "2.3.0",
+    "versione": "2.4.0",
     "licenza": "Unicode-3.0",
     "usata": [
      "Unicode-3.0"
@@ -1891,7 +1880,7 @@
    },
    {
     "nome": "icu_properties",
-    "versione": "2.3.0",
+    "versione": "2.4.0",
     "licenza": "Unicode-3.0",
     "usata": [
      "Unicode-3.0"
@@ -1903,7 +1892,7 @@
    },
    {
     "nome": "icu_properties_data",
-    "versione": "2.3.0",
+    "versione": "2.4.0",
     "licenza": "Unicode-3.0",
     "usata": [
      "Unicode-3.0"
@@ -1915,7 +1904,7 @@
    },
    {
     "nome": "icu_provider",
-    "versione": "2.3.1",
+    "versione": "2.4.0",
     "licenza": "Unicode-3.0",
     "usata": [
      "Unicode-3.0"
@@ -2000,7 +1989,7 @@
    },
    {
     "nome": "ipnet",
-    "versione": "2.12.2",
+    "versione": "2.12.3",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2012,7 +2001,7 @@
    },
    {
     "nome": "itoa",
-    "versione": "1.0.18",
+    "versione": "1.0.19",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2025,7 +2014,7 @@
    },
    {
     "nome": "json-patch",
-    "versione": "4.2.0",
+    "versione": "5.0.0",
     "licenza": "MIT/Apache-2.0",
     "usata": [
      "MIT"
@@ -2037,7 +2026,7 @@
    },
    {
     "nome": "jsonptr",
-    "versione": "0.7.1",
+    "versione": "0.8.2",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2062,7 +2051,7 @@
    },
    {
     "nome": "kira",
-    "versione": "0.12.5",
+    "versione": "0.12.6",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2088,7 +2077,7 @@
    },
    {
     "nome": "libc",
-    "versione": "0.2.190",
+    "versione": "0.2.191",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2124,7 +2113,7 @@
    },
    {
     "nome": "log",
-    "versione": "0.4.34",
+    "versione": "0.4.35",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2136,7 +2125,7 @@
    },
    {
     "nome": "markup5ever",
-    "versione": "0.39.0",
+    "versione": "0.40.0",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2148,7 +2137,7 @@
    },
    {
     "nome": "memchr",
-    "versione": "2.8.3",
+    "versione": "2.8.4",
     "licenza": "Unlicense OR MIT",
     "usata": [
      "MIT"
@@ -2160,7 +2149,7 @@
    },
    {
     "nome": "mime",
-    "versione": "0.3.17",
+    "versione": "0.3.18",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2228,7 +2217,7 @@
    },
    {
     "nome": "mio",
-    "versione": "1.2.4",
+    "versione": "1.2.5",
     "licenza": "MIT",
     "usata": [
      "MIT"
@@ -2240,7 +2229,7 @@
    },
    {
     "nome": "muda",
-    "versione": "0.20.0",
+    "versione": "0.22.2",
     "licenza": "Apache-2.0 OR MIT",
     "usata": [
      "MIT"
@@ -2376,7 +2365,7 @@
    },
    {
     "nome": "phf",
-    "versione": "0.13.1",
+    "versione": "0.14.0",
     "licenza": "MIT",
     "usata": [
      "MIT"
@@ -2388,7 +2377,7 @@
    },
    {
     "nome": "phf_generator",
-    "versione": "0.13.1",
+    "versione": "0.14.0",
     "licenza": "MIT",
     "usata": [
      "MIT"
@@ -2400,7 +2389,7 @@
    },
    {
     "nome": "phf_macros",
-    "versione": "0.13.1",
+    "versione": "0.14.0",
     "licenza": "MIT",
     "usata": [
      "MIT"
@@ -2412,7 +2401,7 @@
    },
    {
     "nome": "phf_shared",
-    "versione": "0.13.1",
+    "versione": "0.14.0",
     "licenza": "MIT",
     "usata": [
      "MIT"
@@ -2437,7 +2426,7 @@
    },
    {
     "nome": "plist",
-    "versione": "1.10.1",
+    "versione": "1.10.5",
     "licenza": "MIT",
     "usata": [
      "MIT"
@@ -2446,18 +2435,6 @@
      "Copyright (c) 2015 Edward Barnard"
     ],
     "sorgente": "https://github.com/ebarnard/rust-plist/"
-   },
-   {
-    "nome": "png",
-    "versione": "0.17.16",
-    "licenza": "MIT OR Apache-2.0",
-    "usata": [
-     "MIT"
-    ],
-    "copyright": [
-     "Copyright (c) 2015 nwin"
-    ],
-    "sorgente": "https://github.com/image-rs/image-png"
    },
    {
     "nome": "png",
@@ -2561,7 +2538,7 @@
    },
    {
     "nome": "regex",
-    "versione": "1.13.1",
+    "versione": "1.13.2",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2573,7 +2550,7 @@
    },
    {
     "nome": "regex-automata",
-    "versione": "0.4.18",
+    "versione": "0.4.19",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2597,7 +2574,7 @@
    },
    {
     "nome": "regex-syntax",
-    "versione": "0.8.11",
+    "versione": "0.8.12",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2637,7 +2614,7 @@
    },
    {
     "nome": "rtrb",
-    "versione": "0.4.0",
+    "versione": "0.4.1",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2651,7 +2628,7 @@
    },
    {
     "nome": "rustc-hash",
-    "versione": "2.1.3",
+    "versione": "2.1.4",
     "licenza": "Apache-2.0 OR MIT",
     "usata": [
      "MIT"
@@ -2664,7 +2641,7 @@
    },
    {
     "nome": "rustls",
-    "versione": "0.23.46",
+    "versione": "0.23.48",
     "licenza": "Apache-2.0 OR ISC OR MIT",
     "usata": [
      "MIT"
@@ -2676,7 +2653,7 @@
    },
    {
     "nome": "rustls-pki-types",
-    "versione": "1.15.1",
+    "versione": "1.16.0",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2761,7 +2738,7 @@
    },
    {
     "nome": "selectors",
-    "versione": "0.38.0",
+    "versione": "0.41.0",
     "licenza": "MPL-2.0",
     "usata": [
      "MPL-2.0"
@@ -2787,7 +2764,7 @@
    },
    {
     "nome": "serde",
-    "versione": "1.0.229",
+    "versione": "1.0.230",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2814,7 +2791,7 @@
    },
    {
     "nome": "serde_core",
-    "versione": "1.0.229",
+    "versione": "1.0.230",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2828,7 +2805,7 @@
    },
    {
     "nome": "serde_derive",
-    "versione": "1.0.229",
+    "versione": "1.0.230",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2882,7 +2859,7 @@
    },
    {
     "nome": "serde_spanned",
-    "versione": "1.1.2",
+    "versione": "1.1.3",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2894,7 +2871,7 @@
    },
    {
     "nome": "serde_with",
-    "versione": "3.24.0",
+    "versione": "3.25.0",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2906,7 +2883,7 @@
    },
    {
     "nome": "serde_with_macros",
-    "versione": "3.24.0",
+    "versione": "3.25.0",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2942,7 +2919,7 @@
    },
    {
     "nome": "servo_arc",
-    "versione": "0.4.3",
+    "versione": "0.5.0",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -2955,15 +2932,16 @@
    },
    {
     "nome": "sha2",
-    "versione": "0.10.9",
+    "versione": "0.11.3",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
     ],
     "copyright": [
-     "Copyright (c) 2006-2009 Graydon Hoare",
+     "Copyright (c) 2016-2026 The RustCrypto Project Developers",
+     "Copyright (c) 2016 Artyom Pavlov",
      "Copyright (c) 2009-2013 Mozilla Foundation",
-     "Copyright (c) 2016 Artyom Pavlov"
+     "Copyright (c) 2006-2009 Graydon Hoare"
     ],
     "sorgente": "https://github.com/RustCrypto/hashes"
    },
@@ -3006,7 +2984,7 @@
    },
    {
     "nome": "smallvec",
-    "versione": "1.16.3",
+    "versione": "1.16.6",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -3014,7 +2992,7 @@
     "copyright": [
      "Copyright (c) 2018 The Servo Project Developers"
     ],
-    "sorgente": "https://github.com/servo/rust-smallvec"
+    "sorgente": "https://github.com/smallvec/smallvec"
    },
    {
     "nome": "socket2",
@@ -3054,7 +3032,7 @@
    },
    {
     "nome": "string_cache",
-    "versione": "0.9.0",
+    "versione": "0.11.0",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -3237,7 +3215,7 @@
    },
    {
     "nome": "syn",
-    "versione": "3.0.9",
+    "versione": "3.0.10",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -3250,7 +3228,7 @@
    },
    {
     "nome": "sync_wrapper",
-    "versione": "1.0.2",
+    "versione": "1.0.3",
     "licenza": "Apache-2.0",
     "usata": [
      "Apache-2.0"
@@ -3275,7 +3253,7 @@
    },
    {
     "nome": "tao",
-    "versione": "0.37.1",
+    "versione": "0.38.0",
     "licenza": "Apache-2.0",
     "usata": [
      "Apache-2.0"
@@ -3289,7 +3267,7 @@
    },
    {
     "nome": "tauri",
-    "versione": "2.12.3",
+    "versione": "2.13.0",
     "licenza": "Apache-2.0 OR MIT",
     "usata": [
      "MIT"
@@ -3301,7 +3279,7 @@
    },
    {
     "nome": "tauri-codegen",
-    "versione": "2.7.2",
+    "versione": "2.8.0",
     "licenza": "Apache-2.0 OR MIT",
     "usata": [
      "MIT"
@@ -3313,7 +3291,7 @@
    },
    {
     "nome": "tauri-macros",
-    "versione": "2.7.2",
+    "versione": "2.8.0",
     "licenza": "Apache-2.0 OR MIT",
     "usata": [
      "MIT"
@@ -3337,7 +3315,7 @@
    },
    {
     "nome": "tauri-plugin-updater",
-    "versione": "2.14.0",
+    "versione": "2.14.1",
     "licenza": "Apache-2.0 OR MIT",
     "usata": [
      "MIT"
@@ -3349,7 +3327,7 @@
    },
    {
     "nome": "tauri-runtime",
-    "versione": "2.12.1",
+    "versione": "2.13.0",
     "licenza": "Apache-2.0 OR MIT",
     "usata": [
      "MIT"
@@ -3361,7 +3339,7 @@
    },
    {
     "nome": "tauri-runtime-wry",
-    "versione": "2.12.1",
+    "versione": "2.13.0",
     "licenza": "Apache-2.0 OR MIT",
     "usata": [
      "MIT"
@@ -3373,7 +3351,7 @@
    },
    {
     "nome": "tauri-utils",
-    "versione": "2.10.2",
+    "versione": "2.11.0",
     "licenza": "Apache-2.0 OR MIT",
     "usata": [
      "MIT"
@@ -3471,7 +3449,7 @@
    },
    {
     "nome": "tinystr",
-    "versione": "0.8.4",
+    "versione": "0.8.5",
     "licenza": "Unicode-3.0",
     "usata": [
      "Unicode-3.0"
@@ -3483,7 +3461,7 @@
    },
    {
     "nome": "tokio",
-    "versione": "1.53.3",
+    "versione": "1.54.1",
     "licenza": "MIT",
     "usata": [
      "MIT"
@@ -3519,7 +3497,7 @@
    },
    {
     "nome": "toml",
-    "versione": "1.1.8+spec-1.1.0",
+    "versione": "1.2.3+spec-1.1.0",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -3531,7 +3509,7 @@
    },
    {
     "nome": "toml_datetime",
-    "versione": "1.1.2+spec-1.1.0",
+    "versione": "1.1.3+spec-1.1.0",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -3543,7 +3521,7 @@
    },
    {
     "nome": "toml_parser",
-    "versione": "1.1.5+spec-1.1.0",
+    "versione": "1.1.7+spec-1.1.0",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -3555,7 +3533,7 @@
    },
    {
     "nome": "toml_writer",
-    "versione": "1.1.3+spec-1.1.0",
+    "versione": "1.2.0+spec-1.1.0",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -3639,7 +3617,7 @@
    },
    {
     "nome": "triple_buffer",
-    "versione": "9.0.0",
+    "versione": "9.0.1",
     "licenza": "MPL-2.0",
     "usata": [
      "MPL-2.0"
@@ -3703,7 +3681,7 @@
    },
    {
     "nome": "unicode-segmentation",
-    "versione": "1.13.3",
+    "versione": "1.14.0",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -3752,7 +3730,7 @@
    },
    {
     "nome": "utf8_iter",
-    "versione": "1.0.4",
+    "versione": "1.1.0",
     "licenza": "Apache-2.0 OR MIT",
     "usata": [
      "MIT"
@@ -3763,8 +3741,20 @@
     "sorgente": "https://github.com/hsivonen/utf8_iter"
    },
    {
+    "nome": "utf_types",
+    "versione": "1.0.0",
+    "licenza": "Apache-2.0 OR MIT",
+    "usata": [
+     "MIT"
+    ],
+    "copyright": [
+     "Copyright Mozilla Foundation"
+    ],
+    "sorgente": "https://github.com/hsivonen/utf_types"
+   },
+   {
     "nome": "uuid",
-    "versione": "1.28.0",
+    "versione": "1.29.3",
     "licenza": "Apache-2.0 OR MIT",
     "usata": [
      "MIT"
@@ -3777,7 +3767,7 @@
    },
    {
     "nome": "walkdir",
-    "versione": "2.5.0",
+    "versione": "2.5.1",
     "licenza": "Unlicense/MIT",
     "usata": [
      "MIT"
@@ -3813,7 +3803,7 @@
    },
    {
     "nome": "web_atoms",
-    "versione": "0.2.6",
+    "versione": "0.3.0",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -3960,6 +3950,18 @@
    },
    {
     "nome": "windows-link",
+    "versione": "0.101.0",
+    "licenza": "MIT OR Apache-2.0",
+    "usata": [
+     "MIT"
+    ],
+    "copyright": [
+     "Copyright (c) Microsoft Corporation."
+    ],
+    "sorgente": "https://github.com/microsoft/windows-rs"
+   },
+   {
+    "nome": "windows-link",
     "versione": "0.2.1",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
@@ -3984,7 +3986,19 @@
    },
    {
     "nome": "windows-registry",
-    "versione": "0.6.1",
+    "versione": "0.101.0",
+    "licenza": "MIT OR Apache-2.0",
+    "usata": [
+     "MIT"
+    ],
+    "copyright": [
+     "Copyright (c) Microsoft Corporation."
+    ],
+    "sorgente": "https://github.com/microsoft/windows-rs"
+   },
+   {
+    "nome": "windows-result",
+    "versione": "0.101.0",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -4008,6 +4022,18 @@
    },
    {
     "nome": "windows-strings",
+    "versione": "0.101.0",
+    "licenza": "MIT OR Apache-2.0",
+    "usata": [
+     "MIT"
+    ],
+    "copyright": [
+     "Copyright (c) Microsoft Corporation."
+    ],
+    "sorgente": "https://github.com/microsoft/windows-rs"
+   },
+   {
+    "nome": "windows-strings",
     "versione": "0.5.1",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
@@ -4020,7 +4046,7 @@
    },
    {
     "nome": "windows-sys",
-    "versione": "0.52.0",
+    "versione": "0.101.0",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -4033,18 +4059,6 @@
    {
     "nome": "windows-sys",
     "versione": "0.61.2",
-    "licenza": "MIT OR Apache-2.0",
-    "usata": [
-     "MIT"
-    ],
-    "copyright": [
-     "Copyright (c) Microsoft Corporation."
-    ],
-    "sorgente": "https://github.com/microsoft/windows-rs"
-   },
-   {
-    "nome": "windows-targets",
-    "versione": "0.52.6",
     "licenza": "MIT OR Apache-2.0",
     "usata": [
      "MIT"
@@ -4079,20 +4093,8 @@
     "sorgente": "https://github.com/microsoft/windows-rs"
    },
    {
-    "nome": "windows_x86_64_msvc",
-    "versione": "0.52.6",
-    "licenza": "MIT OR Apache-2.0",
-    "usata": [
-     "MIT"
-    ],
-    "copyright": [
-     "Copyright (c) Microsoft Corporation."
-    ],
-    "sorgente": "https://github.com/microsoft/windows-rs"
-   },
-   {
     "nome": "winnow",
-    "versione": "1.0.4",
+    "versione": "1.0.5",
     "licenza": "MIT",
     "usata": [
      "MIT"
@@ -4117,7 +4119,7 @@
    },
    {
     "nome": "wry",
-    "versione": "0.57.0",
+    "versione": "0.58.2",
     "licenza": "Apache-2.0 OR MIT",
     "usata": [
      "MIT"
@@ -4129,7 +4131,7 @@
    },
    {
     "nome": "yoke",
-    "versione": "0.8.3",
+    "versione": "0.8.4",
     "licenza": "Unicode-3.0",
     "usata": [
      "Unicode-3.0"
@@ -4177,7 +4179,7 @@
    },
    {
     "nome": "zeroize",
-    "versione": "1.9.1",
+    "versione": "1.9.2",
     "licenza": "Apache-2.0 OR MIT",
     "usata": [
      "MIT"
@@ -4201,7 +4203,7 @@
    },
    {
     "nome": "zerovec",
-    "versione": "0.11.8",
+    "versione": "0.11.9",
     "licenza": "Unicode-3.0",
     "usata": [
      "Unicode-3.0"
@@ -4213,7 +4215,7 @@
    },
    {
     "nome": "zerovec-derive",
-    "versione": "0.11.6",
+    "versione": "0.11.7",
     "licenza": "Unicode-3.0",
     "usata": [
      "Unicode-3.0"

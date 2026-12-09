@@ -24,7 +24,11 @@ function useTrappola(ref: React.RefObject<HTMLElement | null>, daSolo = false) {
     const el = ref.current;
     if (!el) return;
     const prima = document.activeElement as HTMLElement | null;
-    el.querySelector<HTMLElement>("[data-primo], button:not(:disabled):not([tabindex='-1'])")?.focus({ preventScroll: true, focusVisible: daSolo ? false : undefined });
+    // un pulsante spento non prende il fuoco: se il primo posto di «Carica» era vuoto, il fuoco restava sulla
+    // voce del menu, nascosta dietro il pannello (e la pagina scriveva l'avviso «aria-hidden» a ogni clic)
+    const primo =
+      el.querySelector<HTMLElement>("[data-primo]:not(:disabled)") ?? el.querySelector<HTMLElement>("button:not(:disabled):not([tabindex='-1'])");
+    primo?.focus({ preventScroll: true, focusVisible: daSolo ? false : undefined });
     const tab = (e: KeyboardEvent) => {
       if (e.key !== "Tab") return;
       // le schede non scelte (tabindex −1) si raggiungono con le frecce, non con Tab; i cursori dei volumi sono
@@ -224,37 +228,39 @@ export function Salvataggi({
 }) {
   const elenco = (posti ?? []).filter((p) => modo === "carica" || p.posto !== "automatico");
   const ordine = (p: Posto) => (p.posto === "automatico" ? -1 : POSTI.indexOf(p.posto as IdPosto));
+  const spento = (p: Posto) => modo === "carica" && (!p.presente || !p.leggibile);
+  const ordinati = [...elenco].sort((a, b) => ordine(a) - ordine(b));
+  // il fuoco va sul primo posto che si può scegliere, non sul primo dell'elenco
+  const primoUsabile = ordinati.findIndex((p) => !spento(p));
   return (
     <Pannello forma={forma} titolo={modo === "salva" ? "Salva la partita" : "Carica una partita"} classe="salvataggi">
       {!posti ? (
         <p className="sotto">Lettura dei posti…</p>
       ) : (
         <div className="posti">
-          {[...elenco]
-            .sort((a, b) => ordine(a) - ordine(b))
-            .map((p, i) => {
-              const vuoto = !p.presente;
-              const disabilitato = modo === "carica" && (vuoto || !p.leggibile);
-              const r = p.riassunto;
-              return (
-                <button key={p.posto} type="button" className={`posto${vuoto ? " vuoto" : ""}${p.posto === "automatico" ? " automatico" : ""}`} disabled={disabilitato} data-primo={i === 0 ? "" : undefined} data-tocco="conferma" onClick={() => scegli(p)}>
-                  <span className="nome-posto">{p.posto === "automatico" ? "automatico" : `posto ${p.posto}`}</span>
-                  {vuoto ? (
-                    <span className="stanza-posto">vuoto</span>
-                  ) : !p.leggibile ? (
-                    <span className="stanza-posto">illeggibile</span>
-                  ) : (
-                    <>
-                      <span className="stanza-posto">{(r?.nome_stanza ?? r?.stanza ?? "").replace(/'/g, "’").replace(/^./, (x) => x.toUpperCase())}</span>
-                      <span className="dettagli-posto">
-                        {r ? `Atto ${romano(r.atto)} · turno ${r.turno}${r.aria !== null ? ` · aria ${r.aria}` : ""}` : ""}
-                      </span>
-                      <span className="data-posto">{quando(p.creato)}</span>
-                    </>
-                  )}
-                </button>
-              );
-            })}
+          {ordinati.map((p, i) => {
+            const vuoto = !p.presente;
+            const disabilitato = spento(p);
+            const r = p.riassunto;
+            return (
+              <button key={p.posto} type="button" className={`posto${vuoto ? " vuoto" : ""}${p.posto === "automatico" ? " automatico" : ""}`} disabled={disabilitato} data-primo={i === primoUsabile ? "" : undefined} data-tocco="conferma" onClick={() => scegli(p)}>
+                <span className="nome-posto">{p.posto === "automatico" ? "automatico" : `posto ${p.posto}`}</span>
+                {vuoto ? (
+                  <span className="stanza-posto">vuoto</span>
+                ) : !p.leggibile ? (
+                  <span className="stanza-posto">illeggibile</span>
+                ) : (
+                  <>
+                    <span className="stanza-posto">{(r?.nome_stanza ?? r?.stanza ?? "").replace(/'/g, "’").replace(/^./, (x) => x.toUpperCase())}</span>
+                    <span className="dettagli-posto">
+                      {r ? `Atto ${romano(r.atto)} · turno ${r.turno}${r.aria !== null ? ` · aria ${r.aria}` : ""}` : ""}
+                    </span>
+                    <span className="data-posto">{quando(p.creato)}</span>
+                  </>
+                )}
+              </button>
+            );
+          })}
         </div>
       )}
       <p className="dove">I salvataggi stanno in {dove}.</p>

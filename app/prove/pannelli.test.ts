@@ -69,6 +69,16 @@ test("la conferma: non prende S e N con Ctrl, e una domanda arrivata da sola ha 
   assert.match(p, /data-primo=\{domanda\.daSolo \? "" : undefined\}\s+data-risposta="no"/);
 });
 
+test("il fuoco entra nel pannello anche quando il primo posto di «Carica» è vuoto", () => {
+  const p = leggi("gioco/pannelli/Pannelli.tsx");
+  // un pulsante spento non prende il fuoco: il segno del primo va sul primo posto che si può scegliere,
+  // e la trappola non sceglie mai un `data-primo` spento (9 dicembre 2026: l'avviso «aria-hidden» su «Carica»)
+  assert.match(p, /querySelector<HTMLElement>\("\[data-primo\]:not\(:disabled\)"\) \?\? el\.querySelector<HTMLElement>\("button:not\(:disabled\)/);
+  assert.match(p, /const primoUsabile = ordinati\.findIndex\(\(p\) => !spento\(p\)\);/);
+  assert.match(p, /data-primo=\{i === primoUsabile \? "" : undefined\}/);
+  assert.doesNotMatch(p, /data-primo=\{i === 0 \? "" : undefined\}/);
+});
+
 test("nei pannelli il Tab si ferma anche sui cursori dei volumi", () => {
   const p = leggi("gioco/pannelli/Pannelli.tsx");
   assert.match(p, /TAPPE_DEL_TAB = "button:not\(:disabled\):not\(\[tabindex='-1'\]\), input:not\(:disabled\):not\(\[tabindex='-1'\]\), \[tabindex='0'\]"/);
