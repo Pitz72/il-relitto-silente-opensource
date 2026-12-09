@@ -1018,3 +1018,74 @@ nel posto 6 ha questo finale.
 
 **Prove**: due nuove in `app/prove/finali.test.ts`, una in `finale.rs`. Per rivederla:
 `?finale=doppio-fondo&revisione&apertura=stiva&chiusa=carta-stelle`.
+
+---
+
+## 27. «Due lettere», costruita (9 dicembre 2026)
+
+L’autore, chiesto dell’ultimo finale, ha mandato la cartella delle immagini di pre-produzione del *Mistero della Santa Maria*:
+«Dovresti trovare anche la taglierina». È dentro la partita. Con la voce provvisoria dura da un minuto (senza la taglierina) a
+poco più di due (sullo scafo, con la firma e la fuga), più i titoli. È l’unico finale senza l’apertura comune: William non torna a bordo, e la
+scena comincia dal casco.
+
+Tre scelte mie, dette all’autore prima di costruire: **la taglierina non fa rumore** (fuori non c’è aria, e dentro il casco non
+saprei che suono darle); **nella fuga i cavi degli arpioni lasciano da soli**; **dopo i titoli non si torna al menu** ma ai pulsanti
+della fine della partita (annulla, ricomincia, carica, titoli), perché questa è una partita persa e da lì si può tornare indietro di
+un turno. Gli altri cinque finali tornano al menu come prima.
+
+| La frase | Inquadratura | Che cosa si vede |
+|---|---|---|
+| «La cifra sul visore è a zero, e il visore non ha più niente da dirmi.» (`L1`) | `zero` | da dentro il casco: «ARIA 0%» e «PROTEZIONE VITALE» in rosso, sfocati sul vetro; il visore si spegne |
+| «Nella mano il brusio continua…» (`L2`, se ha il risuonatore) | `zero` | la stessa visiera spenta; il brusio sale dalla mano |
+| «Mi siedo sullo scafo nero…» (`L3`) o «Mi siedo. La schiena trova una parete…» (`L4`) | `siede` | lui seduto, da lontano: sullo scafo, a pochi metri dal boccaporto giallo della Santa Maria con la sua luce; o dentro, contro una parete del relitto, con le venature appena accese. Con il risuonatore la luce ciano gli sta in mano |
+| «Intorno, nel buio, il groviglio si avvicina…» (`L5`, nella sala delle teche) | `groviglio` | ventiquattro fotogrammi: il groviglio che entra dai bordi verso di lui, piano |
+| «Regolo la taglierina al minimo…» (`L6` o `L7`), «Incido una lettera, piano.», «Poi la seconda.», «Il nome intero, a chi lo direi?» | `incide` | da vicino, un film di 424 fotogrammi (17,7 secondi): la mano porta la taglierina alla superficie, la punta incide una W, poi una E; il solco resta acceso e si raffredda. Ogni frase aspetta il suo gesto |
+| «Non ho niente con cui incidere…» (`L11`) | `grembo` | i guanti in grembo, fermi; la camera si accosta appena |
+| «Nella serra, su una placca, le mie due lettere ci sono già…» (`L12`, con la firma) | `placca` | la placca della serra di traverso, con «L.V.» e accanto «WE» |
+| «Sotto di me la nave trema, e poi, dopo tanto tempo, si muove. Mi porta con sé.» (`L13`) | `fuga` | dal punto della fine della scala, a diciotto chilometri: la Santa Maria resta dov’è con la sua luce, e il fuso nero se ne va verso il Sole, piccolo, scoprendo le stelle |
+| «Fra centocinquant’anni, forse, qualcuno passerà di qui con un faro acceso…» (`L14`) | `faro` | le due lettere nel buio; da sinistra arriva un fascio caldo e le tocca. Senza lettere, il fascio tocca il luogo dove lui è rimasto |
+| — | `lettere` | la chiusa dell’autore (§5, 5 dicembre): da vicino, sulla superficie dove sono incise, la camera si avvicina piano finché la W e la E riempiono lo schermo; tutto sfuma, restano le due lettere sole nel nero, poi sfumano anche loro, e partono i titoli |
+
+**Senza la taglierina** non ci sono lettere, e la chiusa non c’è: dopo le mani in grembo o il faro la scena va al nero. Avevo scritto
+che la camera sarebbe andata al punto dove la mano è rimasta (§5, «inventato da me»): con le mani già in quadro sarebbe stato
+ripetere la stessa immagine.
+
+**La taglierina.** È modellata a occhio su `zoom_s07_materiale_bosendo.png` della cartella di pre-produzione, un’immagine generata con
+uno strumento di IA: dall’immagine si prende solo la forma, e nel gioco non c’è nessuna parte dell’immagine (lo dice
+`grafica/LICENZE.md`). Il modello è `strumenti/finali/taglierina.py`; il film delle lettere, sulla parete e sullo scafo, lo rende
+`strumenti/finali/due_lettere.py`. I luoghi, il visore, la placca e le immagini delle lettere sono di `due_lettere_luoghi.py`, con la
+Santa Maria di `strumenti/nave/modello.py` e la tuta e il casco dell’airlock dell’autore.
+
+**La fuga verso il Sole.** Nel quadro della fine della scala il nucleo della Via Lattea è quasi davanti alla camera: allontanarsi dal
+Sole avrebbe voluto dire andare verso la galassia, che nel Sistema Solare non si fa. Il fuso va quindi verso il Sole (`FUGA` in
+`app/src/intro/scala.ts`), e la Santa Maria resta.
+
+**Il suono.** Nel casco la ventola della tuta e il respiro, gli stessi del gioco e con la stessa voce del casco; su `L1` la ventola si
+ferma e vengono gli ultimi respiri (`fiato.ultimi()`), poi silenzio. Con il risuonatore il brusio sta nella mano, vicino, e da `L2`
+alla chiusa. La taglierina non fa rumore. Nella fuga, il rombo della nave che trema e che parte (`colpi::crollo` e `colpi::salita`),
+quattro decibel sotto il gioco, perché lì arrivava quasi alla voce. Fuori, nessun suono. La musica è `C5` dal suo trentunesimo
+secondo, nella chiusa; quando la scena è corta il motore sposta l’attacco, perché il brano finisca con la scena (`finale.rs`).
+Misurato sul file reso dallo stesso motore: la voce intorno a −20, il rombo da solo intorno a −20 di media e sotto i sessanta hertz,
+la musica intorno a −30.
+
+**Per Leonardo**: le frasi nuove sono `L1`–`L14`. `L8`, `L9` e `L10` vanno dette staccate, una per gesto.
+
+**La prova nel gioco.** Il posto 3 della copia in `consegne/Prova guidata 2026-12-08/` porta a questo finale con un «aspetta» (aria al 6
+per cento, sullo scafo, con la taglierina, il risuonatore e la fuga iniziata); prima aveva una variante di «Vivi».
+
+**Provata nell’eseguibile vero** (9 dicembre, build locale con la voce provvisoria), dal posto 3: con «aspetta» la scena parte, va fino
+ai titoli (1:50 di scena) e poi se ne va da sola; resta la partita finita, con l’aria a zero e la riga «La partita è finita. Scrivi
+ANNULLA…», in silenzio. Con «annulla» si torna allo scafo con l’aria al 6 per cento, e il suono del gioco riprende allo stesso livello
+di prima (intorno a −55). Con Esc: la prima volta alla chiusa, la seconda ai titoli, la terza li chiude, e si arriva allo stesso
+punto. Nessun errore nella pagina. I fotogrammi sono stati 43 al secondo in media, ma Blender rendeva nello stesso momento; tre sono
+durati più di cinque centesimi (al più un decimo). Non provato: il suono dalle casse (volume basso; è misurato sul file reso).
+
+**I filmati** sono due, perché le varianti cambiano quasi tutte le inquadrature: sullo scafo con la firma e la fuga (2:47 con i
+primi 44 secondi dei titoli) e dentro il relitto con il groviglio e il faro (2:30). Sono in `consegne/Finale Due lettere 2026-12-09/`,
+con le copie per il telefono, e **aspettano le sue note**. Filmandoli ho trovato che il groviglio si posava a una misura sbagliata
+(Blender lo rende a 1920 punti, il codice lo voleva a 2400): corretto prima del filmato consegnato.
+
+**Prove**: tre nuove in `app/prove/finali.test.ts` (le frasi riconosciute in cinque partite; la voce che aspetta la mano, la musica, il
+brusio, la ventola, il rombo; senza la taglierina, il nero), una in `finale.rs`. Per rivederla:
+`?finale=due-lettere&revisione&voce&chiusa=carta-stelle&varianti=L2,L3,L6,L12,L13` (sullo scafo, con la fuga) o
+`varianti=L2,L5,L7,L14` (dentro, con il groviglio e il faro).

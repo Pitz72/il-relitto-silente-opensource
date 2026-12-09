@@ -20,6 +20,10 @@
 //                    dove c'era il fuso
 //    «Doppio fondo»  (§26) il pugno con il seme, che resta scuro; il risuonatore che si spegne, il margine, il cassetto della
 //                    plancia che si chiude sul seme, la teca di notte con un poco di luce verde, ogni tanto
+//    «Due lettere»   (§27) senza risveglio: con i suoi occhi la cifra dell'aria a zero e il visore che si spegne; lui seduto
+//                    contro la parete della nave, o sullo scafo; il groviglio; la taglierina che incide le due lettere (un film
+//                    reso in Blender, strumenti/finali/due_lettere.py), o le mani in grembo; la placca; e la chiusa: il fuso che se
+//                    ne va con lui, o il faro di chi passerà fra centocinquant'anni; poi la camera si avvicina alle lettere
 //    il registro     la riga che William firma, scritta a mano mentre il computer di bordo la dice (registro.ts)
 //  Si salta con Esc, Spazio o un clic: dalla scena alla riga del registro; ancora una volta, ai titoli di coda.
 //  Con il movimento ridotto ogni inquadratura ha la sua versione ferma (§2 dello storyboard).
@@ -33,10 +37,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Pellicola, { type PellicolaViva } from "../pellicola/Pellicola";
 import { mandaFinale } from "../gioco/suono";
 import { BANDA, otticaOblo } from "../intro/plancia";
-import { MUSO, PARTENZA, Scala, SOLA, SOLE_NAVE } from "../intro/scala";
+import { FUGA, MUSO, PARTENZA, Scala, SOLA, SOLE_NAVE } from "../intro/scala";
 import { tipografico, type Battuta } from "./frasi";
 import { PlanciaDelFinale, PIENO, posa, type Interno, type Stato } from "./plancia";
-import { APERTURA, battito, CASSETTO, datiPerIlSuono, formatoTempo, fra, giroA, lancettaA, luceDelTratto, metamorfosiA, morbido, nomi, ondaA, opacitaDetta, radioA, regia, respiro, scrittaA, SPEGNE, tecaA, trattoA, VOLTA, type Apertura, type Chiusa, type Momenti, type Regia, type Ripresa } from "./regia";
+import { APERTURA, battito, CASSETTO, datiPerIlSuono, formatoTempo, fra, giroA, lancettaA, LETTERE, luceDelTratto, metamorfosiA, morbido, nomi, ondaA, opacitaDetta, radioA, regia, respiro, scrittaA, SPEGNE, tecaA, trattoA, VOLTA, type Apertura, type Chiusa, type Momenti, type Regia, type Ripresa } from "./regia";
 import { disegnaRegistro, disegnaRegistroVersoCielo, scriviSulCielo, type Area } from "./registro";
 import Titoli, { type TitoliVivi } from "../riconoscimenti/Titoli";
 import "../stile/caratteri.css";
@@ -67,6 +71,8 @@ interface Immagini {
   piena: Piena | null;
   /** «Doppio fondo»: il risuonatore, il margine, il cassetto, la teca */
   fondo: Fondo | null;
+  /** «Due lettere»: il visore, il luogo, la taglierina, la placca, le lettere */
+  due: Due | null;
   /** «La prima nota»: la luce ambra del reattore sul ripiano, su fondo nero (si somma) */
   ripianoAmbra: HTMLImageElement | null;
   /** la stiva / airlock 3D in prima persona: immagine nitida, sfocatura per offuscamento e sequenza caduta POV */
@@ -109,6 +115,20 @@ interface Fondo {
   film: HTMLImageElement[];
   tecaSpenta: HTMLImageElement;
   tecaAccesa: HTMLImageElement;
+}
+/** Le immagini di «Due lettere» (strumenti/finali/due_lettere.py, due_lettere_luoghi.py): quelle di questa partita, dentro la
+ *  nave o sullo scafo. `voci` è la luce del risuonatore nella sua mano, da sola su nero (si somma). Le lettere, da vicino:
+ *  con la luce della nave che se ne va (`nave`), con quella del faro (`faro`), e da sole su nero (`sole`). */
+interface Due {
+  visore: HTMLImageElement;
+  luogo: HTMLImageElement;
+  voci: HTMLImageElement | null;
+  groviglio: HTMLImageElement[];
+  film: HTMLImageElement[];
+  fredda: HTMLImageElement | null;
+  placca: HTMLImageElement | null;
+  lettere: HTMLImageElement | null;
+  sole: HTMLImageElement | null;
 }
 interface Sfocate {
   lieve: HTMLCanvasElement;
@@ -300,6 +320,114 @@ function disegnaCifra(g: CanvasRenderingContext2D, q: Area, vicino: number, c: {
   scritta(0.92, 0, 0);
   g.restore();
 }
+/** «Due lettere»: dove guarda la camera che si accosta, e di quanto. Lui seduto (dentro e sullo scafo), le sue mani in
+ *  grembo, la placca; le lettere riempiono lo schermo (i solchi sono larghi poco meno di metà del quadro) */
+const CENTRO_DUE = { dentro: { x: 0.4, y: 0.66 }, scafo: { x: 0.26, y: 0.74 } };
+const MANI_DUE = { dentro: { x: 0.385, y: 0.8 }, scafo: { x: 0.27, y: 0.86 } };
+const CENTRO_PLACCA = { x: 0.42, y: 0.62 };
+const CENTRO_LETTERE = { x: 0.5, y: 0.5 };
+const VICINO_DUE = 1.08;
+const VICINO_GREMBO: [number, number] = [1.3, 1.46];
+const VICINO_LETTERE = 2.05;
+const GROVIGLIO = 24;
+/** Con il movimento ridotto il film della taglierina passa in dissolvenza fra pochi fotogrammi: questi. */
+const FILM_FERMO = [0, 100, 228, 320, 423];
+
+/** «Due lettere»: con i suoi occhi, dentro il casco. Il bordo della visiera, un'ombra morbida; e in basso a
+ *  sinistra, sul vetro, la cifra dell'aria come la scrive il visore del gioco (sotto trenta rossa, con «PROTEZIONE VITALE»):
+ *  1 %, poi 0 %, poi si spegne (`resta`, da 1 a 0). Se ha il risuonatore, dal basso sale un poco della sua luce. */
+function disegnaVisiera(g: CanvasRenderingContext2D, q: Area, n: number, resta: number, voci: number): void {
+  g.save();
+  if (voci > 0.002) {
+    g.globalCompositeOperation = "lighter";
+    const v = g.createRadialGradient(q.x + q.w * 0.5, q.y + q.h * 1.18, 0, q.x + q.w * 0.5, q.y + q.h * 1.18, q.h * 0.95);
+    v.addColorStop(0, `rgba(40,190,255,${(0.26 * voci).toFixed(3)})`);
+    v.addColorStop(1, "rgba(40,190,255,0)");
+    g.fillStyle = v;
+    g.fillRect(q.x, q.y, q.w, q.h);
+    g.globalCompositeOperation = "source-over";
+  }
+  // il bordo della visiera: un'ellisse appena più larga del quadro, che scurisce gli angoli
+  g.translate(q.x + q.w / 2, q.y + q.h / 2);
+  g.scale(1, (q.h / q.w) * 1.55);
+  const r = q.w * 0.5;
+  const b = g.createRadialGradient(0, 0, r * 0.62, 0, 0, r * 1.05);
+  b.addColorStop(0, "rgba(0,0,0,0)");
+  b.addColorStop(0.72, "rgba(2,4,6,0.55)");
+  b.addColorStop(1, "rgba(2,4,6,0.96)");
+  g.fillStyle = b;
+  g.fillRect(-r * 1.2, -r * 1.2, r * 2.4, r * 2.4);
+  g.restore();
+  // la cifra, sul vetro, vicina all'occhio: un poco sfocata
+  if (resta <= 0.002) return;
+  g.save();
+  g.globalCompositeOperation = "lighter";
+  g.textBaseline = "alphabetic";
+  g.textAlign = "left";
+  const k = q.h / 804;
+  const x = q.x + q.w * 0.12, y = q.y + q.h * 0.8;
+  const scrivi = (alfa: number, dx: number, dy: number) => {
+    g.fillStyle = `rgba(255,72,52,${(alfa * resta).toFixed(3)})`;
+    g.font = `600 ${Math.round(46 * k)}px "IBM Plex Mono", Consolas, monospace`;
+    g.fillText(`ARIA ${n}%`, x + dx, y + dy);
+    g.font = `500 ${Math.round(19 * k)}px "IBM Plex Mono", Consolas, monospace`;
+    g.fillText("PROTEZIONE VITALE", x + dx, y + 30 * k + dy);
+  };
+  g.filter = `blur(${(1.4 * k).toFixed(2)}px)`;
+  scrivi(0.16, 3 * k, 4 * k);
+  g.shadowColor = `rgba(255,72,52,${(0.6 * resta).toFixed(3)})`;
+  g.shadowBlur = 12 * k;
+  scrivi(0.82, 0, 0);
+  g.restore();
+}
+
+/** «Due lettere»: un'immagine nel buio, e la luce di un faro che arriva da sinistra e ci si posa sopra (`u`, da 0 a 1). Il
+ *  buio non è nero del tutto: si vede appena quello che c'è. Sulle lettere la luce si allarga (l'immagine è già resa con la
+ *  luce calda del faro); su di lui, senza lettere, resta un cerchio (`largo`, in larghezze del quadro), e la luce fredda
+ *  dell'immagine diventa calda (`tinta`). */
+function disegnaAlFaro(g: CanvasRenderingContext2D, q: Area, tela: HTMLCanvasElement, disegna: (h: CanvasRenderingContext2D) => void, u: number, dove: { x: number; y: number }, largo = 0.72, tinta?: string): void {
+  const w = Math.max(2, Math.round(q.w)), h = Math.max(2, Math.round(q.h));
+  if (tela.width !== w || tela.height !== h) {
+    tela.width = w;
+    tela.height = h;
+  }
+  const o = tela.getContext("2d")!;
+  o.globalCompositeOperation = "source-over";
+  o.clearRect(0, 0, w, h);
+  o.save();
+  o.translate(-q.x, -q.y);
+  disegna(o);
+  o.restore();
+  if (tinta) {
+    // il colore della luce, e la luminosità dell'immagine
+    o.globalCompositeOperation = "color";
+    o.globalAlpha = 0.6;
+    o.fillStyle = tinta;
+    o.fillRect(0, 0, w, h);
+    o.globalAlpha = 1;
+    o.globalCompositeOperation = "source-over";
+  }
+  // il buio
+  g.globalAlpha = 0.07;
+  g.drawImage(tela, q.x, q.y, q.w, q.h);
+  g.globalAlpha = 1;
+  if (u <= 0.002) return;
+  // la luce: un cerchio morbido che entra da fuori e si allarga sopra le lettere
+  const cx = (-0.35 + (dove.x + 0.35) * morbido(u)) * w, cy = (dove.y + 0.18 * (1 - morbido(u))) * h;
+  const raggio = w * (Math.min(0.22, largo * 0.6) + (largo - Math.min(0.22, largo * 0.6)) * morbido(u));
+  o.globalCompositeOperation = "destination-in";
+  const m = o.createRadialGradient(cx, cy, 0, cx, cy, raggio);
+  m.addColorStop(0, "rgba(0,0,0,1)");
+  m.addColorStop(0.55, `rgba(0,0,0,${(0.75 + 0.25 * u).toFixed(3)})`);
+  m.addColorStop(1, "rgba(0,0,0,0)");
+  o.fillStyle = m;
+  o.fillRect(0, 0, w, h);
+  o.globalCompositeOperation = "source-over";
+  g.globalAlpha = Math.min(1, 0.35 + 0.65 * u);
+  g.drawImage(tela, q.x, q.y, q.w, q.h);
+  g.globalAlpha = 1;
+}
+
 /** «La stiva piena»: dove guarda la camera che si accosta, e di quanto */
 const CENTRO_STIVA = { x: 0.49, y: 0.68 };
 const CENTRO_ARNESE = { x: 0.42, y: 0.58 };
@@ -805,6 +933,15 @@ const NOMI: Record<Ripresa, string> = {
   affare: "l’affare",
   cassetto: "il cassetto",
   teca: "la teca",
+  zero: "l’aria a zero",
+  siede: "seduto",
+  groviglio: "il groviglio",
+  incide: "le due lettere",
+  grembo: "le mani in grembo",
+  placca: "la placca",
+  fuga: "la fuga",
+  faro: "il faro",
+  lettere: "le lettere",
   registro: "il registro",
 };
 const COLORI: Record<Ripresa, string> = {
@@ -837,6 +974,15 @@ const COLORI: Record<Ripresa, string> = {
   affare: "#6be38a",
   cassetto: "#f2c46d",
   teca: "#8bf0a2",
+  zero: "#ff6a52",
+  siede: "#9fb6d9",
+  groviglio: "#5fd4dc",
+  incide: "#f2c46d",
+  grembo: "#9fb6d9",
+  placca: "#e6eae8",
+  fuga: "#9fb6d9",
+  faro: "#f2a03d",
+  lettere: "#e6eae8",
   registro: "#e6eae8",
 };
 
@@ -853,6 +999,8 @@ const eInterno = (r: Ripresa): r is keyof typeof INTERNI => r in INTERNI;
 const dipinta = (r: keyof typeof INTERNI): Interno => INTERNI[r];
 /** «La prima nota»: quanto è abbassata la luce della stanza quando il seme e il reattore si mettono a tempo */
 const PENOMBRA = 0.2;
+/** «Due lettere»: le inquadrature che stanno sulla tela (la fuga è del motore dello spazio) */
+const DUE_SULLA_TELA: readonly Ripresa[] = ["zero", "siede", "groviglio", "incide", "grembo", "placca", "faro", "lettere"];
 
 export default function Finale({
   battute,
@@ -923,6 +1071,9 @@ export default function Finale({
   const salta = useRef<HTMLDivElement>(null);
   const annuncio = useRef<HTMLDivElement>(null);
   const nastro = useRef<TitoliVivi>(null);
+  /** «Due lettere»: una tela di lavoro, per la luce del faro */
+  const buio = useRef<HTMLCanvasElement | null>(null);
+  const alBuio = () => (buio.current ??= document.createElement("canvas"));
 
   const [opzioni, setOpzioni] = useState<Opzioni>(() => ({ ridotto: ridotto ?? preferisceMenoMovimento(), sottotitoli: revisione || sottotitoli, ridotta: leggera, voce, computer: computer ?? voce, scritte }));
   const ariaRef = useRef(aria);
@@ -1018,11 +1169,14 @@ export default function Finale({
           });
         const intro = new URL("./intro/", location.href).href;
         const vivi = new URL("./finali/vivi/", location.href).href;
+        // «Due lettere» non ha il risveglio: niente stiva, niente plancia
+        const haDue = !!reg.current.momenti.due;
+        const conStiva = apertura === "stiva" && !haDue;
         // l'airlock 3D con una sola tuta (e sequenza caduta POV); ripiego automatico sulla vecchia stiva 2D se manca
-        const vistaAirlock = apertura === "stiva" ? immagine(`${vivi}airlock-base.webp`).catch(() => null) : Promise.resolve(null);
-        const vistaStiva = apertura === "stiva" ? immagine(new URL("./viste/stiva.webp", location.href).href).catch(() => null) : Promise.resolve(null);
+        const vistaAirlock = conStiva ? immagine(`${vivi}airlock-base.webp`).catch(() => null) : Promise.resolve(null);
+        const vistaStiva = conStiva ? immagine(new URL("./viste/stiva.webp", location.href).href).catch(() => null) : Promise.resolve(null);
         const caricaCaduta = async (): Promise<HTMLImageElement[]> => {
-          if (apertura !== "stiva") return [];
+          if (!conStiva) return [];
           try {
             const primo = await immagine(`${vivi}airlock-caduta/000.webp`);
             const rest = await Promise.all(
@@ -1079,17 +1233,36 @@ export default function Finale({
           );
           return { vuota, vuotaVoci, arnese, margine, notte, notteVoci, vene };
         };
+        const conDue = async (): Promise<Due> => {
+          const R = reg.current, d = R.momenti.due!, qui = new URL("./finali/due-lettere/", location.href).href;
+          const c = new Set(R.dette.map((x) => x.id));
+          const S = d.scafo ? "-scafo" : "", luogo = d.scafo ? "scafo" : "dentro";
+          const tre = (i: number) => String(i).padStart(3, "0");
+          const [visore, posto, voci, placca, fredda, lettere, sole, groviglio, film] = await Promise.all([
+            immagine(`${qui}visore${S}.webp`),
+            immagine(`${qui}${luogo}.webp`),
+            c.has("L2") ? immagine(`${qui}${luogo}-voci.webp`) : null,
+            c.has("L12") ? immagine(`${qui}placca.webp`) : null,
+            d.incise ? immagine(`${qui}fredda${S}.webp`) : null,
+            d.incise ? immagine(`${qui}lettere-${c.has("L13") ? "nave" : "faro"}${S}.webp`) : null,
+            d.incise ? immagine(`${qui}lettere-sole.webp`) : null,
+            c.has("L5") ? Promise.all(Array.from({ length: GROVIGLIO }, (_, i) => immagine(`${qui}groviglio/${String(i).padStart(2, "0")}.webp`))) : [],
+            d.incise ? Promise.all(Array.from({ length: LETTERE.fotogrammi }, (_, i) => immagine(`${qui}film${S}/${tre(i)}.webp`))) : [],
+          ]);
+          return { visore, luogo: posto, voci, placca, fredda, lettere, sole, groviglio, film };
+        };
         // ogni finale carica solo le sue
         const haVuote = !!reg.current.momenti.mani, haPiena = !!reg.current.momenti.voci, haFondo = !!reg.current.momenti.fondo;
-        const [, , hd, sfocata, seme, vuote, piena, fondo] = await Promise.all([
+        const [, , hd, sfocata, seme, vuote, piena, fondo, due] = await Promise.all([
           m.carica(`${intro}nave/`),
-          m.caricaPlancia(`${intro}plancia/`).catch(() => undefined),
+          haDue ? undefined : m.caricaPlancia(`${intro}plancia/`).catch(() => undefined),
           immagine(`${intro}plancia-hd.webp`),
           immagine(`${intro}plancia-sfocata.webp`),
-          haVuote || haPiena ? null : haFondo ? colSemeScuro() : colSeme(),
+          haVuote || haPiena || haDue ? null : haFondo ? colSemeScuro() : colSeme(),
           haVuote ? aManiVuote() : null,
           haPiena ? conLaStivaPiena() : null,
           haFondo ? colFondo() : null,
+          haDue ? conDue() : null,
         ]);
         const grandi = [
           hd,
@@ -1098,17 +1271,26 @@ export default function Finale({
           ...(vuote ? [vuote.mani, vuote.casco, vuote.palmo] : []),
           ...(piena ? [piena.vuota, piena.vuotaVoci, piena.arnese, ...piena.vene, piena.margine, piena.notte, piena.notteVoci] : []),
           ...(fondo ? [fondo.arnese, ...fondo.vene, fondo.margine, fondo.cassetto, fondo.tecaSpenta, fondo.tecaAccesa] : []),
+          ...(due ? [due.visore, due.luogo, due.voci, due.placca, due.fredda, due.lettere, due.sole].filter((x): x is HTMLImageElement => !!x) : []),
         ];
         // le immagini grandi decodificate prima, perché al loro stacco non fermino un fotogramma; con la finestra
         // nascosta la decodifica aspetta che torni visibile: si va avanti lo stesso
         const attesa = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-        await Promise.all([...grandi, ...(seme ? [seme.pugno[0]] : []), ...(vuote ? [vuote.film[0]] : []), ...(fondo ? [fondo.film[0]] : [])].map((i) => Promise.race([i.decode().catch(() => undefined), attesa(1500)])));
+        await Promise.all(
+          [...grandi, ...(seme ? [seme.pugno[0]] : []), ...(vuote ? [vuote.film[0]] : []), ...(fondo ? [fondo.film[0]] : []), ...(due?.film.length ? [due.film[0]] : []), ...(due?.groviglio.length ? [due.groviglio[0]] : [])].map((i) =>
+            Promise.race([i.decode().catch(() => undefined), attesa(1500)]),
+          ),
+        );
         await Promise.race([Promise.all([document.fonts?.load("italic 300 40px Newsreader"), document.fonts?.load('600 40px "IBM Plex Mono"')]).catch(() => null), attesa(1500)]);
         // i cieli e le ombre della nave si calcolano adesso, e non al primo fotogramma di ogni stacco
-        m.prepara("plancia");
-        m.prepara("muso");
-        m.prepara("sola");
-        m.prepara("partenza");
+        if (haDue) {
+          if (reg.current.momenti.due?.fuso) m.prepara("fuga");
+        } else {
+          m.prepara("plancia");
+          m.prepara("muso");
+          m.prepara("sola");
+          m.prepara("partenza");
+        }
         const [airBase, stiva, caduta] = await Promise.all([vistaAirlock, vistaStiva, caricaCaduta()]);
         const ripianoAmbra = await ambra;
         if (ripianoAmbra) await Promise.race([ripianoAmbra.decode().catch(() => undefined), attesa(1500)]);
@@ -1119,6 +1301,7 @@ export default function Finale({
           vuote,
           piena,
           fondo,
+          due,
           ripianoAmbra,
           stiva: stiva ? fuoriFuoco(stiva) : null,
           airlock: airBase && airOff ? { base: airBase, offuscata: airOff, caduta } : null,
@@ -1200,6 +1383,13 @@ export default function Finale({
         gl = true;
       } else if (m && rip === "sola") {
         m.quadro("sola", fermo ? SOLA.in / 2 : dentro, { ridotta: o.ridotta, luce });
+        gl = true;
+      } else if (m && rip === "fuga" && mo.due) {
+        // «Due lettere»: il fuso se ne va, sempre più in fretta; con il movimento ridotto passa in dissolvenza a dove arriva
+        const f = mo.due.fuso;
+        const u = f ? fra(t, f[0], f[1]) : 0;
+        if (fermo && f) m.dissolvenza("fuga", 0, 0, morbido(fra(t, f[0], f[0] + 5)), { ridotta: o.ridotta, luce, fuso: 0 }, { ridotta: o.ridotta, luce, fuso: FUGA.fino * 0.6 });
+        else m.quadro("fuga", dentro, { ridotta: o.ridotta, luce, fuso: FUGA.fino * Math.pow(u, 2.2) });
         gl = true;
       } else if (m && rip === "assente") {
         // «La stiva piena»: il cielo che si vedeva dietro il fuso nell'intro, senza il fuso
@@ -1300,7 +1490,7 @@ export default function Finale({
       // 2. la tela: la plancia (solo se ripiego 2D), la mano, il ripiano, la pagina del registro, l'airlock 3D
       const cv = tela.current;
       const stiva = rip === "nero" && (I?.airlock || I?.stiva) ? mo.stiva : null;
-      const sullaTela = !!interno || rip === "pugno" || rip === "ripiano" || rip === "accordo" || rip === "mani" || rip === "visore" || rip === "palmo" || rip === "vuota" || rip === "arnese" || rip === "margine" || rip === "notte" || rip === "vendute" || rip === "affare" || rip === "cassetto" || rip === "teca" || (rip === "registro" && vero <= R.durata) || !!stiva;
+      const sullaTela = !!interno || rip === "pugno" || rip === "ripiano" || rip === "accordo" || rip === "mani" || rip === "visore" || rip === "palmo" || rip === "vuota" || rip === "arnese" || rip === "margine" || rip === "notte" || rip === "vendute" || rip === "affare" || rip === "cassetto" || rip === "teca" || (rip === "registro" && vero <= R.durata) || !!stiva || (!!I?.due && DUE_SULLA_TELA.includes(rip));
       if (cv) {
         cv.style.visibility = sullaTela && I ? "visible" : "hidden";
         if (sullaTela && I) {
@@ -1440,6 +1630,69 @@ export default function Finale({
             const vicino = fermo ? 1 : 1 + (VICINO_TECA - 1) * fra(t, tr.inizio, tr.fine);
             posa2(I.fondo.tecaSpenta, 2400, 1004, vicino, CENTRO_TECA);
             posa2(I.fondo.tecaAccesa, 2400, 1004, vicino, CENTRO_TECA, tecaA(mo, t));
+          } else if (I.due && mo.due) {
+            const D = I.due, d = mo.due, dove = d.scafo ? "scafo" : "dentro";
+            const k = fermo ? 0.5 : fra(t, tr.inizio, tr.fine);
+            /** la luce del risuonatore nella sua mano: si somma, e va con i nomi */
+            const voci = (vicino: number, c: { x: number; y: number }) => {
+              if (!D.voci || !d.voci) return;
+              const l = morbido(fra(t, d.voci[0], d.voci[0] + 2.5)) * (1 - morbido(fra(t, d.voci[1] - 2.6, d.voci[1])));
+              g.globalCompositeOperation = "lighter";
+              posa2(D.voci, 2400, 1004, vicino, c, l * (fermo ? 0.6 : 0.3 + 0.5 * nomi(t)));
+              g.globalCompositeOperation = "source-over";
+            };
+            /** il groviglio, all'istante t: ventiquattro passi, sfumati l'uno nell'altro */
+            const groviglio = (vicino: number, c: { x: number; y: number }, u: number) => {
+              const x = u * (GROVIGLIO - 1), n = Math.min(GROVIGLIO - 1, Math.floor(x));
+              posa2(pronti.current.get(n) ?? D.groviglio[n], 1920, 804, vicino, c);
+              if (n + 1 < GROVIGLIO) posa2(pronti.current.get(n + 1) ?? D.groviglio[n + 1], 1920, 804, vicino, c, x - n);
+            };
+            if (rip === "zero") {
+              posa2(D.visore, 2400, 1004, fermo ? 1 : 1 + 0.03 * k, { x: 0.5, y: 0.5 });
+              const v = d.voci ? morbido(fra(t, d.voci[0], d.voci[0] + 3)) * (fermo ? 0.7 : 0.45 + 0.55 * nomi(t)) : 0;
+              disegnaVisiera(g, q, t < d.zero ? 1 : 0, 1 - morbido(fra(t, d.spegne[0], d.spegne[1])), v);
+            } else if (rip === "siede") {
+              const vicino = fermo ? 1 : 1 + (VICINO_DUE - 1) * k;
+              posa2(D.luogo, 2400, 1004, vicino, CENTRO_DUE[dove]);
+              voci(vicino, CENTRO_DUE[dove]);
+            } else if (rip === "groviglio" && D.groviglio.length) {
+              const vicino = fermo ? VICINO_DUE : VICINO_DUE + 0.04 * k;
+              groviglio(vicino, CENTRO_DUE[dove], fermo ? 0 : k);
+              if (fermo) posa2(D.groviglio[GROVIGLIO - 1], 1920, 804, vicino, CENTRO_DUE[dove], morbido(fra(t, tr.inizio + 1, tr.fine - 1)));
+              voci(vicino, CENTRO_DUE[dove]);
+            } else if (rip === "incide" && D.film.length && d.film !== null) {
+              const c = { x: 0.5, y: 0.5 };
+              const u = (t - d.film) * 24;
+              if (fermo) {
+                // poche immagini, in dissolvenza l'una nell'altra
+                const i = FILM_FERMO.findIndex((_, j) => j === FILM_FERMO.length - 1 || u < FILM_FERMO[j + 1]);
+                const a = FILM_FERMO[Math.max(0, i)], b = FILM_FERMO[Math.min(FILM_FERMO.length - 1, i + 1)];
+                posa2(D.film[a], 1920, 804, 1, c);
+                if (b > a) posa2(D.film[b], 1920, 804, 1, c, morbido(fra(u, b - 30, b)));
+              } else {
+                const n = Math.max(0, Math.min(LETTERE.fotogrammi - 1, Math.round(u)));
+                posa2(pronti.current.get(n) ?? D.film[n], 1920, 804, 1, c);
+              }
+              if (D.fredda && d.fredda) posa2(D.fredda, 1920, 804, 1, c, morbido(fra(t, d.fredda[0], d.fredda[1])));
+            } else if (rip === "grembo") {
+              const vicino = fermo ? VICINO_GREMBO[0] : VICINO_GREMBO[0] + (VICINO_GREMBO[1] - VICINO_GREMBO[0]) * k;
+              if (D.groviglio.length) posa2(D.groviglio[GROVIGLIO - 1], 1920, 804, vicino, MANI_DUE[dove]);
+              else posa2(D.luogo, 2400, 1004, vicino, MANI_DUE[dove]);
+              voci(vicino, MANI_DUE[dove]);
+            } else if (rip === "placca" && D.placca) {
+              posa2(D.placca, 2400, 1004, fermo ? 1 : 1 + 0.06 * k, CENTRO_PLACCA);
+            } else if (rip === "faro") {
+              const u = d.faro ? fra(t, d.faro[0], d.faro[1]) : 0;
+              const L = D.lettere;
+              if (L) disegnaAlFaro(g, q, alBuio(), (h) => h.drawImage(L, q.x, q.y, q.w, q.h), fermo ? morbido(u) : u, CENTRO_LETTERE);
+              else disegnaAlFaro(g, q, alBuio(), (h) => h.drawImage(D.luogo, q.x, q.y, q.w, q.h), fermo ? morbido(u) : u, CENTRO_DUE[dove], 0.3, "rgb(255,168,92)");
+            } else if (rip === "lettere" && D.lettere) {
+              const a = d.avvicina;
+              const vicino = fermo || !a ? 1 : 1 + (VICINO_LETTERE - 1) * avvio(fra(t, a[0], a[1]), 0.2);
+              const iw = D.lettere.naturalWidth, ih = D.lettere.naturalHeight;
+              posa2(D.lettere, iw, ih, vicino, CENTRO_LETTERE);
+              if (D.sole && d.sole) posa2(D.sole, D.sole.naturalWidth, D.sole.naturalHeight, vicino, CENTRO_LETTERE, morbido(fra(t, d.sole[0], d.sole[1])));
+            }
           } else if (sulCielo) scriviSulCielo(g, q, mo.righe, t, fermo, scrittaA(mo, t));
           else if (cartaStelle) disegnaRegistroVersoCielo(g, q, mo.righe, t, fermo, meta, scrittaA(mo, t));
           else if (rip === "registro") disegnaRegistro(g, q, mo.righe, t, fermo);
@@ -1464,6 +1717,15 @@ export default function Finale({
         // e quelli del cassetto
         const n = Math.floor(fra(t, mo.fondo.cassetto[1], mo.fondo.cassetto[2]) * (CASSETTO.fotogrammi - 1));
         tieni(n, Math.min(CASSETTO.fotogrammi - 1, n + 20), I.fondo.film);
+      } else if (I?.due && mo.due?.film != null && rip === "incide" && !fermo) {
+        // e quelli della taglierina, un secondo avanti
+        const n = Math.max(0, Math.min(LETTERE.fotogrammi - 1, Math.round((t - mo.due.film) * 24)));
+        tieni(n, Math.min(LETTERE.fotogrammi - 1, n + 24), I.due.film);
+      } else if (I?.due?.groviglio.length && (rip === "groviglio" || (rip === "siede" && tr.fine - t < 3)) && !fermo) {
+        const n = rip === "groviglio" ? Math.floor(fra(t, tr.inizio, tr.fine) * (GROVIGLIO - 1)) : 0;
+        tieni(n, Math.min(GROVIGLIO - 1, n + 3), I.due.groviglio);
+      } else if (I?.due?.film.length && mo.due?.film != null && rip !== "incide" && t > mo.due.film - 4 && t < mo.due.film) {
+        tieni(0, 24, I.due.film);
       } else if (pronti.current.size || inArrivo.current.size) tieni(1, 0);
 
       // 3. la grana sopra le immagini della tela (la nave e il cielo hanno la loro, nel motore)
@@ -1598,7 +1860,7 @@ export default function Finale({
   const saltaAvanti = useCallback(() => {
     if (neiTitoli.current || (finita.current && !revisione)) return;
     const R = reg.current;
-    const registro = R.tratti.find((x) => x.ripresa === "registro");
+    const registro = R.tratti.find((x) => x.ripresa === "registro") ?? (R.momenti.due ? R.tratti.find((x) => x.ripresa === "fuga" || x.ripresa === "faro") : undefined);
     if (registro && tempo.current < registro.inizio - 0.05) {
       vai(registro.inizio);
       if (!revisione) void mandaFinale({ ...datiPerIlSuono(R), da: registro.inizio });

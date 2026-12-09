@@ -160,7 +160,7 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
 
   /** la scena del finale, sopra il gioco (documento 43): le battute di questa partita, e chi si sente (William
    *  nelle sue frasi, il computer di bordo nella riga del registro) */
-  const [scena, setScena] = useState<{ battute: Battuta[]; voce: boolean; computer: boolean; aria: number | null } | null>(null);
+  const [scena, setScena] = useState<{ finale: FinaleInScena; battute: Battuta[]; voce: boolean; computer: boolean; aria: number | null } | null>(null);
   /** cresce quando la scena non si è potuta fare: il gioco fa suonare il suo ultimo turno com'era */
   const [scenaMancata, setScenaMancata] = useState(0);
 
@@ -295,12 +295,16 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
       if (!battute) return false;
       const { opzioni: o, audioVivo: vivo } = perLaScena.current;
       const parlato = dentroTauri() && vivo && o.volume > 0 && o.volumeParlato > 0;
-      setScena({ battute, voce: parlato && o.voceWilliam && !!vociDellaScena.current.william[finale], computer: parlato && vociDellaScena.current.computer, aria });
+      setScena({ finale, battute, voce: parlato && o.voceWilliam && !!vociDellaScena.current.william[finale], computer: parlato && vociDellaScena.current.computer, aria });
       return true;
     },
     [segnaFinale, prova],
   );
-  const scenaFinita = useCallback(() => alMenu("finita"), [alMenu]);
+  // «Due lettere» è una partita persa: dopo i titoli la scena se ne va e restano i pulsanti della fine del gioco (annulla,
+  // ricomincia, carica, titoli), come sempre. Gli altri finali tornano al menu con la partita chiusa
+  const scenaInCorso = useRef(scena);
+  scenaInCorso.current = scena;
+  const scenaFinita = useCallback(() => (scenaInCorso.current?.finale === "due-lettere" ? setScena(null) : alMenu("finita")), [alMenu]);
   const scenaRinunciata = useCallback(() => {
     setScena(null);
     setScenaMancata((n) => n + 1);

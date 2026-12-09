@@ -5,7 +5,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { battuteDelTesto, battuteDi, CON_LA_SCENA, DEL_COMPUTER, FRASI, frasiDi, testoDelTurno } from "../src/finali/frasi.ts";
-import { APERTURA, BATTITO, battito, CARTA_STELLE, CASSETTO, datiPerIlSuono, fermoPer, giroA, LANCETTA, lancettaA, luceDelTratto, MANI, metamorfosiA, nomi, ondaA, opacitaDetta, radioA, regia, respiro, SCRITTA, scrittaA, SPEGNE, SPINTA, TECA, tecaA, trattoA, VOLTA, type Ripresa } from "../src/finali/regia.ts";
+const parole = (id: string) => FRASI.find((f) => f.id === id)!.testo.split(/\s+/).map((p) => p.toLowerCase().replace(/[^a-zà-ú0-9]/g, ""));
+import { APERTURA, BATTITO, battito, CARTA_STELLE, CASSETTO, datiPerIlSuono, fermoPer, giroA, LANCETTA, lancettaA, LETTERE, luceDelTratto, MANI, metamorfosiA, MUSICA_DUE, nomi, ondaA, opacitaDetta, radioA, regia, respiro, SCRITTA, scrittaA, SPEGNE, SPINTA, TECA, tecaA, trattoA, VOLTA, type Ripresa } from "../src/finali/regia.ts";
 import { PARTENZA, reattori } from "../src/intro/scala.ts";
 
 // ---- le parole: quelle di finali.fav, lettera per lettera ------------------------------------
@@ -25,7 +26,8 @@ const PRIMA_NOTA = FAV[FAV.findIndex((r) => r.startsWith("# ★ «La prima nota�
 const MANI_VUOTE = FAV[FAV.findIndex((r) => r.startsWith("# ★ «Mani vuote»")) + 1];
 const STIVA_PIENA = FAV[FAV.findIndex((r) => r.startsWith("# ★ «La stiva piena»")) + 1];
 const DOPPIO_FONDO = FAV[FAV.findIndex((r) => r.startsWith("# ★ «Doppio fondo»")) + 1];
-const REGOLE = { vivi: VIVI, "prima-nota": PRIMA_NOTA, "mani-vuote": MANI_VUOTE, "stiva-piena": STIVA_PIENA, "doppio-fondo": DOPPIO_FONDO };
+const DUE_LETTERE = FAV[FAV.findIndex((r) => r.startsWith("# ✗★ «Due lettere»")) + 3];
+const REGOLE = { vivi: VIVI, "prima-nota": PRIMA_NOTA, "mani-vuote": MANI_VUOTE, "stiva-piena": STIVA_PIENA, "doppio-fondo": DOPPIO_FONDO, "due-lettere": DUE_LETTERE };
 /** L'ultimo turno di una partita di «Vivi» (o dell'altro finale con la scena), come lo stampa il motore: il risveglio,
  *  il finale, e quello che viene dopo. */
 const ultimoTurno = (vera: (condizione: string) => boolean, finale = VIVI) =>
@@ -35,6 +37,7 @@ test("le frasi della scena sono quelle di finali.fav, lettera per lettera", () =
   assert.ok(RISVEGLIO && VIVI?.includes("vinci"), "il risveglio e «Vivi» si trovano nel file del gioco");
   assert.ok(PRIMA_NOTA?.includes("vinci") && PRIMA_NOTA !== VIVI, "«La prima nota» si trova nel file del gioco");
   for (const finale of CON_LA_SCENA) {
+    if (finale === "due-lettere") continue; // senza risveglio: la sua prova è più giù
     assert.ok(REGOLE[finale]?.includes("vinci"), `la regola di «${finale}» si trova nel file del gioco`);
     const tutto = ultimoTurno(() => true, REGOLE[finale]), niente = ultimoTurno(() => false, REGOLE[finale]);
     for (const f of frasiDi(finale)) assert.ok((f.invece ? niente : tutto).replace(/\s+/g, " ").includes(f.testo), `«${f.id}» non è più nel testo del gioco: ${f.testo}`);
@@ -559,4 +562,98 @@ test("«Doppio fondo»: il brusio da giù, poi la musica; il brusio finisce su �
     assert.equal(s.aria[s.aria.length - 1].a, r.momenti.trasforma![0]);
   }
   for (const f of ["vivi", "prima-nota", "mani-vuote", "stiva-piena"] as const) assert.equal(datiPerIlSuono(regia(battuteDi([], f), { voce: true })).cassetto, null);
+});
+
+// ---- «Due lettere» (43, §27) ------------------------------------------------------------------
+/** L'ultimo turno di una partita di «Due lettere», come lo stampa il motore: quello che lui ha fatto, il finale con le
+ *  condizioni di quella partita (`fatti`: «il giocatore ha il risuonatore», «il giocatore è sullo scafo»…), e il messaggio
+ *  della partita finita. */
+function ultimoTurnoDue(fatti: readonly string[]): string {
+  const vera = (c: string) =>
+    c.split(" e ").every((a) => {
+      const no = / non /.test(a);
+      return fatti.includes(a.replace(" non ", " ")) !== no;
+    });
+  return testoDelTurno([{ testo: "Aspetto." }, { testo: testoDellaRegola(DUE_LETTERE, vera) }, { testo: "(La partita è finita. Scrivi ANNULLA per tornare indietro di un turno, RICOMINCIA per ripartire da capo, CARICA per riprendere un salvataggio o FINE per uscire.)" }]);
+}
+const TUTTO_DUE = ["il giocatore ha il risuonatore", "il giocatore è sullo scafo", "il giocatore è nella sala delle teche", "il giocatore ha la taglierina", "il segno è firma", "la fuga è iniziata"];
+
+test("«Due lettere»: le frasi sono quelle di finali.fav, e si riconoscono in ogni partita", () => {
+  assert.ok(DUE_LETTERE?.includes("perdi") && DUE_LETTERE.includes("La cifra sul visore"), "la regola di «Due lettere» si trova nel file del gioco");
+  const partite: [string[], string[]][] = [
+    [TUTTO_DUE, ["L1", "L2", "L3", "L5", "L6", "L8", "L9", "L10", "L12", "L13"]],
+    [[], ["L1", "L4", "L11", "L14"]],
+    [["il giocatore ha la taglierina"], ["L1", "L4", "L7", "L8", "L9", "L10", "L14"]],
+    [["il giocatore ha il risuonatore", "il giocatore ha la taglierina", "il giocatore è nella sala delle teche"], ["L1", "L2", "L4", "L5", "L7", "L8", "L9", "L10", "L14"]],
+    [["il giocatore è sullo scafo", "la fuga è iniziata", "il segno è firma"], ["L1", "L3", "L11", "L12", "L13"]],
+  ];
+  for (const [fatti, sigle] of partite) {
+    const b = battuteDelTesto(ultimoTurnoDue(fatti));
+    assert.ok(b, `nessuna scena per ${fatti.join(", ")}`);
+    assert.deepEqual(b.map((x) => x.id), sigle, fatti.join(", "));
+    // le stesse della revisione, scelte a mano
+    assert.deepEqual(battuteDi(sigle.filter((x) => ["L2", "L3", "L5", "L6", "L7", "L12", "L13"].includes(x)), "due-lettere"), b);
+  }
+  // ogni frase di «Due lettere» sta in almeno una di quelle partite, e nessuna del risveglio
+  const dette = new Set(partite.flatMap((p) => p[1]));
+  assert.deepEqual(frasiDi("due-lettere").map((f) => f.id).filter((x) => !dette.has(x)), []);
+  assert.ok(frasiDi("due-lettere").every((f) => f.id.startsWith("L")));
+  assert.ok(frasiDi("vivi").every((f) => !f.id.startsWith("L")));
+  // il risveglio non diventa «Due lettere», e il visore a zero da solo non fa la scena
+  assert.equal(battuteDelTesto(ultimoTurno(() => true))![0].id, "R1");
+  assert.equal(battuteDelTesto("La cifra sul visore è a zero, e il visore non ha più niente da dirmi."), null);
+});
+
+test("«Due lettere»: la voce aspetta la mano che incide, e la chiusa finisce sulle lettere", () => {
+  for (const voce of [true, false])
+    for (const fuga of [true, false]) {
+      const varianti = ["L2", "L5", "L7", ...(fuga ? ["L13"] : [])];
+      const r = regia(battuteDi(varianti, "due-lettere"), { voce, apertura: "stiva", chiusa: "carta-stelle" });
+      const tratto = (x: Ripresa) => r.tratti.find((y) => y.ripresa === x)!;
+      const frase = (id: string) => r.dette.find((d) => d.id === id)!;
+      const d = r.momenti.due!;
+      assert.deepEqual(r.tratti.map((x) => x.ripresa), ["zero", "siede", "groviglio", "incide", fuga ? "fuga" : "faro", "lettere"]);
+      // niente portello, niente risveglio, niente registro
+      assert.equal(r.momenti.casco, null);
+      assert.ok(!r.sottotitoli.some((x) => x.testo.includes("portello")));
+      // la cifra è già a zero quando lui comincia a parlare, e il visore si spegne sulla sua frase
+      assert.ok(d.zero < frase("L1").inizio && d.zero > tratto("zero").inizio + 0.5);
+      assert.ok(d.spegne[0] > frase("L1").inizio && d.spegne[0] < frase("L1").fine);
+      // il film: la mano incide la prima lettera su «Incido», la seconda su «Poi la seconda», ed è uscita prima del nome
+      const al = (f: number) => d.film! + f / 24;
+      assert.ok(Math.abs(al(LETTERE.incido) - frase("L8").inizio) < 0.01);
+      assert.ok(frase("L9").inizio >= al(LETTERE.seconda) - 0.01);
+      assert.ok(frase("L10").inizio >= al(LETTERE.uscita) + LETTERE.respiro - 0.01);
+      assert.ok(d.film! >= tratto("incide").inizio, "il film comincia dentro la sua inquadratura");
+      assert.ok(d.fredda![1] <= tratto("incide").fine - tratto("incide").nero - tratto("incide").esce + 0.01, "le lettere sono fredde prima del nero");
+      // la chiusa: la camera si avvicina, tutto sfuma nelle lettere sole, e poi il nero
+      const l = tratto("lettere");
+      assert.ok(d.avvicina![0] >= l.inizio && d.sole![0] > d.avvicina![0] && d.sole![1] < l.fine - l.nero - l.esce);
+      assert.equal(r.durata, l.fine);
+      assert.equal(luceDelTratto(l, r.durata), 0);
+      if (fuga) assert.ok(d.fuso![0] > frase("L13").inizio && d.trema! < d.muove!);
+      else assert.ok(Math.abs(d.faro![1] - r.dette.find((x) => x.id === "L14")!.parole[parole("L14").indexOf("acceso")]) < 0.01);
+      // il suono: il brusio dalla sua frase alla chiusa; la musica è l'ultimo pezzo del suo brano, e finisce con la scena
+      const s = datiPerIlSuono(r);
+      assert.equal(s.brano, "C5");
+      assert.equal(s.portello, null);
+      assert.ok(s.musica! >= (fuga ? tratto("fuga") : tratto("faro")).inizio);
+      assert.ok(Math.abs(s.musica! + MUSICA_DUE.dura + MUSICA_DUE.coda - r.durata) < 0.02 || s.musica! > r.durata - MUSICA_DUE.dura);
+      assert.deepEqual(s.brusio.map((b) => b.livello > -100), [true, true, false]);
+      assert.equal(s.brusio[s.brusio.length - 1].t, (fuga ? tratto("fuga") : tratto("faro")).inizio);
+      assert.equal(s.ventola, d.spegne[0]);
+      assert.equal(s.trema, fuga ? d.trema : null);
+    }
+});
+
+test("«Due lettere» senza taglierina: le mani in grembo, e la chiusa va nel nero senza lettere", () => {
+  for (const fuga of [true, false]) {
+    const r = regia(battuteDi(fuga ? ["L13"] : [], "due-lettere"), { voce: true });
+    assert.deepEqual(r.tratti.map((x) => x.ripresa), ["zero", "siede", "grembo", fuga ? "fuga" : "faro"]);
+    const ultimo = r.tratti[r.tratti.length - 1];
+    assert.ok(ultimo.esce > 0 && luceDelTratto(ultimo, r.durata) === 0, "finisce nel nero");
+    assert.equal(r.momenti.due!.film, null);
+    assert.equal(r.momenti.due!.incise, false);
+    assert.equal(datiPerIlSuono(r).brusio.length, 0);
+  }
 });

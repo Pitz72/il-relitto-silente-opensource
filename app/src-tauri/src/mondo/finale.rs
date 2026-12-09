@@ -38,7 +38,8 @@ use serde::{Deserialize, Serialize};
 use super::brusio::Brusio;
 use super::colpi::{self, Bus, Colpo, Corpo};
 use super::dsp::{db, Biquad, Caso, Scorrevole};
-use super::fondi::Ventilazione;
+use super::fiato::Fiato;
+use super::fondi::{Ventilazione, Ventola};
 use super::musica_file::{Biblioteca, Dopo, Lettore, Pezzo, Richiesta, REGISTRI_FP, VOCI_FP};
 use super::re::Re;
 
@@ -101,7 +102,7 @@ pub struct DatiFinale {
     #[serde(default)]
     pub musica: Option<f32>,
     /// quale musica: «C1» per «Vivi» (di base), «C2» per «La prima nota», «C3» per «La stiva piena», «C4» per
-    /// «Doppio fondo»
+    /// «Doppio fondo», «C5» per «Due lettere»
     #[serde(default)]
     pub brano: Option<String>,
     /// «La prima nota»: quando le due luci vanno a tempo; lì la musica arriva sul suo re tenuto
@@ -135,6 +136,17 @@ pub struct DatiFinale {
     /// la mezza spinta di prua
     #[serde(default)]
     pub spinta: Option<f32>,
+    /// «Due lettere»: la ventola della tuta suona dall'inizio, e qui rallenta e si ferma
+    #[serde(default)]
+    pub ventola: Option<f32>,
+    /// «Due lettere»: da qui il fiato, con l'aria a zero; si fa lento, e poi l'ultimo, quando la ventola si ferma
+    #[serde(default)]
+    pub respiro: Option<f32>,
+    /// «Due lettere»: la nave trema (un rombo nella struttura), e poi si muove (una nota bassa che scende)
+    #[serde(default)]
+    pub trema: Option<f32>,
+    #[serde(default)]
+    pub muove: Option<f32>,
     /// da che secondo si comincia (0 dall'inizio; dopo un salto, la riga del registro)
     #[serde(default)]
     pub da: f32,
@@ -179,6 +191,18 @@ pub enum Cue {
     Scorre(f32),
     /// il cassetto che si chiude: la lamiera, e il fermo
     Chiuso,
+    /// «Due lettere»: la ventola della tuta entra (in tanti secondi)
+    Ventola(f32),
+    /// la ventola rallenta e si ferma
+    VentolaFerma,
+    /// il fiato comincia, con l'aria a zero
+    Respiro,
+    /// gli ultimi respiri
+    Ultimi,
+    /// la nave trema: il rombo nella struttura
+    Trema,
+    /// la nave si muove: la nota bassa che scende
+    Muove,
     /// la fine della scena: tutto verso il silenzio, e poi smette di calcolare
     Fine(f32),
 }
@@ -230,6 +254,19 @@ const LIV_CANTO_SOLO: (f32, f32) = (-16.0, 0.65);
 /// «Mani vuote»: la nota del reattore sotto l'aria della plancia (che è quella del risveglio), in dB e in armonici. Insieme
 /// stanno circa quattordici decibel sotto le parole di William, come la musica negli altri finali (misurato).
 const LIV_RE_QUIETE: (f32, f32) = (-22.0, 0.5);
+/// «Due lettere»: la ventola della tuta e il fiato, ai livelli che hanno nel gioco (la ventola −17 e il suo canale −6, il
+/// fiato il suo canale −10), meno i quattro decibel che il mixer dà ai suoni della scena; e il rombo della nave che trema e
+/// che si muove, quattro decibel sotto il gioco (−6 e −8 nelle ossa): al livello del gioco arrivava quasi alla voce (misurato).
+/// Nel casco passano per la stessa voce del casco del gioco (due picchi).
+const LIV_VENTOLA: f32 = -27.0;
+const LIV_FIATO: f32 = -14.0;
+const LIV_TREMA: f32 = -14.0;
+const LIV_MUOVE: f32 = -16.0;
+/// Il brano di «Due lettere» (`C5`, «Below the Hull»): suona solo da questo suo secondo, fino in fondo (misurato: la sua
+/// ultima frase, e il file che finisce); la pagina lo fa partire perché finisca con la scena. Se parte più tardi (la
+/// chiusa è corta) comincia un poco più avanti, perché la sua fine cada comunque sulla fine della scena.
+const C5_DA: f32 = 31.0;
+const C5_FINE: f32 = 52.82;
 
 /// La partitura della scena: (secondo, cue), in ordine. Pura: si prova senza il motore.
 pub fn partitura(d: &DatiFinale) -> Vec<(f32, Cue)> {
@@ -295,6 +332,22 @@ pub fn partitura(d: &DatiFinale) -> Vec<(f32, Cue)> {
         p(b - 0.04, Cue::Chiuso);
     }
 
+    // ---- «Due lettere»: la tuta che muore, e la nave
+    if let Some(t) = d.ventola {
+        p(0.0, Cue::Ventola(1.5));
+        p(t, Cue::VentolaFerma);
+        p(t, Cue::Ultimi);
+    }
+    if let Some(t) = d.respiro {
+        p(t, Cue::Respiro);
+    }
+    if let Some(t) = d.trema {
+        p(t, Cue::Trema);
+    }
+    if let Some(t) = d.muove {
+        p(t, Cue::Muove);
+    }
+
     // ---- la musica. Quella di «La prima nota» si conta all'indietro: l'ultima copia parte quando serve perché il suo re
     // cada sulle due luci che vanno a tempo; prima di lei tante copie quante ne servono, ognuna da un punto che la fa
     // arrivare al suo calo mentre la seguente entra
@@ -318,6 +371,10 @@ pub fn partitura(d: &DatiFinale) -> Vec<(f32, Cue)> {
         let [via, muta] = d.congeda.unwrap_or([t0 + C3_PIENO - 6.0, t0 + C3_PIENO]);
         p(via.max(t0 + 1.0), Cue::MusicaEsce((muta - via).max(0.5)));
         p(chiude.max(muta + 0.1), Cue::MusicaDa(C3_ACCORDO, 0.8));
+    } else if let (Some(t0), Some("C5")) = (d.musica, d.brano.as_deref()) {
+        // «Due lettere»: solo l'ultimo pezzo, che finisce con la scena
+        let ritardo = (t0 + (C5_FINE - C5_DA) + 0.4 - d.durata).max(0.0);
+        p(t0, Cue::MusicaDa((C5_DA + ritardo).min(C5_FINE - 6.0), 2.0));
     } else if let (Some(t0), Some("C4")) = (d.musica, d.brano.as_deref()) {
         // «Doppio fondo»: una copia sola, che non si risolve; se quando la teca va nel nero suona ancora, se ne va con lei
         p(t0, Cue::Musica(0.5));
@@ -379,7 +436,7 @@ pub fn partitura(d: &DatiFinale) -> Vec<(f32, Cue)> {
         }
         // dopo il salto la musica non ricomincia più: quella che suona arriva alla fine, ed esce con la scena (l'accordo
         // finale di «La stiva piena» invece è ancora da sentire)
-        let accordo = d.chiude.is_some();
+        let accordo = d.chiude.is_some() || d.brano.as_deref() == Some("C5");
         ora.extend(dopo.into_iter().filter(|(_, q)| !matches!(q, Cue::MusicaDaCapo(_)) && (accordo || !matches!(q, Cue::MusicaDa(..)))));
         c = ora;
     }
@@ -407,6 +464,10 @@ pub struct Finale {
     prossimo: usize,
     vent: Ventilazione,
     re: Re,
+    /// «Due lettere»: la ventola della tuta e il fiato, nel casco (con i due picchi della voce del casco)
+    ventola: Ventola,
+    fiato: Fiato,
+    casco: [Biquad; 2],
     brusio: Brusio,
     brusio_g: Scorrevole,
     /// il brusio passa per due strade, aperta e sorda; quanto della seconda (0–1)
@@ -436,6 +497,9 @@ impl Finale {
             prossimo: 0,
             vent: Ventilazione::nuova(sr, seme ^ 0x7E27),
             re: Re::nuovo(sr, seme ^ 0x2E),
+            ventola: Ventola::nuova(sr, seme ^ 0x7E0),
+            fiato: Fiato::nuovo(sr, seme ^ 0xF1A7),
+            casco: [Biquad::picco(700.0, 1.2, 4.0, sr), Biquad::picco(1500.0, 2.0, 3.0, sr)],
             brusio: Brusio::nuovo(sr, seme ^ 0xB005),
             brusio_g: Scorrevole::nuovo(0.0),
             brusio_sordo: Scorrevole::nuovo(0.0),
@@ -453,7 +517,7 @@ impl Finale {
     pub fn con_cartella(&mut self, cartella: PathBuf) {
         let frasi = (0..VOCI_FP.len()).map(|i| Pezzo::Fp(i as u8)).chain(REGISTRI_FP.iter().map(|(_, p)| *p));
         self.voce.biblioteca = Some(Biblioteca::nuova_con(cartella.clone(), frasi));
-        self.musica.biblioteca = Some(Biblioteca::nuova_con(cartella, [Pezzo::C1, Pezzo::C2, Pezzo::C3, Pezzo::C4].into_iter()));
+        self.musica.biblioteca = Some(Biblioteca::nuova_con(cartella, [Pezzo::C1, Pezzo::C2, Pezzo::C3, Pezzo::C4, Pezzo::C5].into_iter()));
     }
 
     pub fn attiva(&self) -> bool {
@@ -473,6 +537,16 @@ impl Finale {
         self.vent.g.verso(0.0, 0.3, sr);
         self.re.g.verso(0.0, 0.3, sr);
         self.brusio_g.verso(0.0, 0.3, sr);
+        if !salto {
+            self.ventola.g.verso(0.0, 0.0, sr);
+            self.ventola.giri.verso(1.0, 0.0, sr);
+            self.fiato.acceso = false;
+            self.fiato.riprendi();
+        } else {
+            // dopo il salto (alla chiusa) lui non respira più, e la ventola è ferma
+            self.ventola.g.verso(0.0, 0.3, sr);
+            self.fiato.acceso = false;
+        }
         // la frase che si stava dicendo tace: dopo un salto non si riprende a metà
         self.voce.tace(0.15);
         if !salto {
@@ -489,6 +563,7 @@ impl Finale {
             Some("C2") => Pezzo::C2,
             Some("C3") => Pezzo::C3,
             Some("C4") => Pezzo::C4,
+            Some("C5") => Pezzo::C5,
             _ => Pezzo::C1,
         };
         if d.musica.is_some() {
@@ -584,7 +659,25 @@ impl Finale {
                 let c = colpi::chiusura(&mut self.caso, sr);
                 self.colpo(c, -15.0, 0.0, 0.012);
             }
+            Cue::Ventola(s) => self.ventola.g.verso(db(LIV_VENTOLA), s, sr),
+            // come nel gioco, «il visore non ha più niente da dirmi»
+            Cue::VentolaFerma => {
+                self.ventola.giri.verso(0.15, 5.0, sr);
+                self.ventola.g.verso(0.0, 6.0, sr);
+            }
+            Cue::Respiro => {
+                self.fiato.aria = 0.0;
+                self.fiato.acceso = true;
+            }
+            Cue::Ultimi => self.fiato.ultimi(),
+            Cue::Trema => {
+                let c = colpi::crollo(&mut self.caso, sr);
+                self.colpo(c, LIV_TREMA, 0.0, 0.0);
+            }
+            Cue::Muove => self.colpo(colpi::salita(28.0, 18.0, 6.0, 0.3, sr), LIV_MUOVE, 0.0, 0.0),
             Cue::Fine(s) => {
+                self.ventola.g.verso(0.0, s.min(0.6), sr);
+                self.fiato.acceso = false;
                 self.vent.g.verso(0.0, s, sr);
                 self.re.g.verso(0.0, s, sr);
                 self.brusio_g.verso(0.0, s, sr);
@@ -643,6 +736,14 @@ impl Finale {
             let (vl, vr) = self.vent.campione();
             l += vl;
             r += vr;
+        }
+        // la ventola della tuta e il fiato, al centro, nel casco
+        let k = self.ventola.campione() + self.fiato.campione() * db(LIV_FIATO);
+        if k != 0.0 {
+            let k = self.casco[0].elabora(k, 0);
+            let k = self.casco[1].elabora(k, 0);
+            l += k;
+            r += k;
         }
         // il re del reattore
         if self.re.g.v > 1e-6 || self.re.g.meta() > 0.0 {
@@ -783,6 +884,47 @@ mod prove {
         d.da = 143.0;
         let p = partitura(&d);
         assert!(!p.iter().any(|(_, c)| matches!(c, Cue::Musica(_) | Cue::MusicaRipresa | Cue::Scorre(_) | Cue::Chiuso)));
+    }
+
+    #[test]
+    fn due_lettere_ha_la_ventola_che_si_ferma_gli_ultimi_respiri_e_la_nave_che_trema() {
+        let json = r#"{"durata": 150.0, "brano": "C5", "musica": 127.7, "ventola": 8.0, "respiro": 0.2, "trema": 100.0, "muove": 103.0, "portello": null}"#;
+        let mut d: DatiFinale = serde_json::from_str(json).expect("i momenti di prova sono scritti male");
+        let p = partitura(&d);
+        assert_eq!(quando(&p, &|c| *c == Cue::MusicaDa(C5_DA, 2.0)), vec![127.7], "solo l'ultimo pezzo del brano");
+        // in una scena più corta il brano comincia più avanti, e finisce comunque con lei
+        let corta: DatiFinale = serde_json::from_str(r#"{"durata": 56.16, "brano": "C5", "musica": 37.66}"#).unwrap();
+        let da = partitura(&corta).iter().find_map(|(_, c)| if let Cue::MusicaDa(da, _) = c { Some(*da) } else { None }).unwrap();
+        assert!((37.66 + (C5_FINE - da) + 0.4 - 56.16).abs() < 0.01, "da {da}");
+        assert!(quando(&p, &|c| matches!(c, Cue::Musica(_) | Cue::MusicaDaCapo(_) | Cue::MusicaEsce(_) | Cue::Portello)).is_empty());
+        assert_eq!(quando(&p, &|c| *c == Cue::VentolaFerma), vec![8.0]);
+        assert_eq!(quando(&p, &|c| *c == Cue::Ultimi), vec![8.0]);
+        assert_eq!(quando(&p, &|c| *c == Cue::Trema), vec![100.0]);
+        let mut f = Finale::nuovo(48000.0, 11);
+        f.avvia(&d);
+        let mut picco = |da: f32, a: f32| {
+            let mut alto = 0.0f32;
+            while f.t < a {
+                f.passo(64.0 / 48000.0);
+                for _ in 0..64 {
+                    let u = f.campione().suoni;
+                    if f.t >= da {
+                        alto = alto.max(u.0.abs()).max(u.1.abs());
+                    }
+                }
+            }
+            20.0 * (alto + 1e-9).log10()
+        };
+        let (casco, fermo, rombo) = (picco(3.0, 7.5), picco(60.0, 95.0), picco(100.0, 106.0));
+        println!("«Due lettere»: nel casco {casco:.1}, dopo gli ultimi respiri {fermo:.1}, il rombo {rombo:.1} dBFS di picco");
+        assert!((-40.0..-8.0).contains(&casco), "la ventola e il fiato a {casco:.1}");
+        assert!(fermo < -90.0, "dopo gli ultimi respiri si sente ancora qualcosa: {fermo:.1}");
+        assert!((-30.0..-4.0).contains(&rombo), "il rombo a {rombo:.1}");
+        // chi salta alla chiusa sente ancora il brano, dal suo pezzo, e non la ventola
+        d.da = 95.0;
+        let p = partitura(&d);
+        assert_eq!(quando(&p, &|c| *c == Cue::MusicaDa(C5_DA, 2.0)), vec![127.7]);
+        assert!(!p.iter().any(|(_, c)| matches!(c, Cue::Ventola(_) | Cue::Respiro | Cue::MusicaRipresa)));
     }
 
     #[test]

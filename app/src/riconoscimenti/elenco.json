@@ -434,6 +434,27 @@
    "licenza": "dell’autore"
   },
   {
+   "file": " (424 fotogrammi ciascuno), fredda.webp e fredda-scafo.webp",
+   "che_cosa": "la taglierina al plasma che incide le due lettere di William nella parete della nave e nello scafo, e le lettere che si raffreddano, nel finale «Due lettere»",
+   "da_dove": "resa in Blender (Cycles) da strumenti/finali/due_lettere.py e taglierina.py; il guanto è quello di mano_plancia3d.py; la taglierina è costruita dallo strumento, a occhio, sul modello dell’immagine zoom_s07_materiale_bosendo.png del *Mistero della Santa Maria*, **generata con uno strumento di IA**: da lì solo la forma; nessuna parte dell’immagine è nel gioco",
+   "autore": "Simone Pizzi",
+   "licenza": "dell’autore"
+  },
+  {
+   "file": "lettere-nave.webp, lettere-faro.webp, le loro copie -scafo e lettere-sole.webp",
+   "che_cosa": "le due lettere incise, da vicino: con la luce che resta, con il faro di chi passerà, e da sole nel nero, nel finale «Due lettere»",
+   "da_dove": "rese in Blender (Cycles) da strumenti/finali/due_lettere.py; **nessuna immagine generata da strumenti di IA**",
+   "autore": "Simone Pizzi",
+   "licenza": "dell’autore"
+  },
+  {
+   "file": " (24 fotogrammi) e placca.webp",
+   "che_cosa": "quello che William vede dal casco, lui seduto contro la parete o sullo scafo con il boccaporto della Santa Maria, la luce del risuonatore, il groviglio che si avvicina e la placca della serra, nel finale «Due lettere»",
+   "da_dove": "rese in Blender (Cycles) da strumenti/finali/due_lettere_luoghi.py; la Santa Maria è quella di strumenti/nave/modello.py, la tuta e il casco quelli dell’airlock dell’autore (che non si risalva), messi seduti dallo strumento; **nessuna immagine generata da strumenti di IA**",
+   "autore": "Simone Pizzi",
+   "licenza": "dell’autore"
+  },
+  {
    "file": "relitto-1024.png",
    "che_cosa": "il logo dell’eseguibile: il fuso nero che mangia le stelle, con il seme al centro (il master; da qui `tauri icon` ricava le icone dell’app in `app/src-tauri/icons/`)",
    "da_dove": "disegnato in codice da strumenti/logo/disegna_logo.py (progettazione/24-copertina-e-logo.md, §3, strada A), su indicazione dell’autore",

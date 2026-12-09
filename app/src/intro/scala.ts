@@ -30,7 +30,7 @@ export type { StatoPlancia3DFinale, TempiPlancia3D };
 
 // I tre ultimi sono delle scene dei finali (documento 43; app/src/finali): il muso della nave da sotto la prua, la
 // nave sola dove c'era il fuso, la partenza verso il Sole.
-export type Quadro = "scala" | "margine" | "oblo" | "faro" | "plancia" | "passaggio" | "sensori" | "cerca" | "muso" | "sola" | "partenza";
+export type Quadro = "scala" | "margine" | "oblo" | "faro" | "plancia" | "passaggio" | "sensori" | "cerca" | "muso" | "sola" | "partenza" | "fuga";
 type V3 = [number, number, number];
 /** il sole della nave, e la sua mappa d'ombra: uno per ripresa */
 type Sole = "poppa" | "prua" | "passaggio" | "muso" | "sola" | "partenza";
@@ -355,6 +355,11 @@ export const PARTENZA = {
   /** la luce del cielo sulla poppa in controluce (tante volte il solito): «TSC-1972 · SANTA MARIA» si legge */
   riempie: 2.4,
 };
+/** La fuga di «Due lettere» (43, §27): la camera è quella della fine della scala, ferma a diciotto chilometri; la Santa Maria
+ *  resta dov'è, con la sua luce, e il fuso nero se ne va, scoprendo le stelle. Va verso il Sole (`SOLE`): nel Sistema Solare
+ *  si viaggia verso il Sole o lontano da lui, e qui lontano dal Sole vorrebbe dire verso il nucleo della Via Lattea, che è nel
+ *  quadro. Di quanti metri si è mosso lo dice la scena (`OpzioniQuadro.fuso`). */
+export const FUGA = { scala: 23, verso: SOLE, fino: 10000 };
 export interface TempiPartenza {
   accende: number;
   parte: number;
@@ -457,6 +462,7 @@ export function inquadratura(q: Quadro, t: number, faro = 0, faroGradi = 0, temp
   if (q === "plancia") return oblo(t, faro, faroGradi);
   if (q === "muso" || q === "sola" || q === "partenza") return delFinale(q, t, tempi);
   if (q === "passaggio") return passaggio(t);
+  if (q === "fuga") return { ...camera(FUGA.scala), sprite: "poppa" };
   if (q === "sensori" || q === "cerca") return dettaglio(q, t);
   if (q === "margine") {
     // Il margine (diario di William): deriva orbitale dall'alto in leggero avvicinamento, lieve inclinazione a
@@ -489,7 +495,7 @@ export function inquadratura(q: Quadro, t: number, faro = 0, faroGradi = 0, temp
 /** La direzione di riferimento del cielo: centrata sul mezzo del movimento di ogni quadro così le piccole
  *  panoramiche e i rollii restano dentro il forno cotto una volta sola, a zero costo GPU. */
 const direzioneCielo = (q: Quadro): V3 => {
-  if (q === "scala") return DIREZIONE;
+  if (q === "scala" || q === "fuga") return DIREZIONE;
   if (q === "margine") return MARGINE.avanti;
   if (q === "sensori") return inquadratura(q, SENSORI.t0 + SENSORI.dura * 0.5).avanti;
   if (q === "cerca") return inquadratura(q, CERCA.t0 + CERCA.dura * 0.5).avanti;
@@ -500,7 +506,7 @@ const direzioneCielo = (q: Quadro): V3 => {
  *  viste dalla loro parte. Il passaggio quelle del margine, i dettagli quelle della scala (lo stesso cielo del
  *  quadro largo che li circonda). */
 // Le scene dei finali guardano il cielo della scala: lo stesso cielo, senza più il fuso davanti.
-const CIELO_DI: Partial<Record<Quadro, Quadro>> = { passaggio: "margine", sensori: "scala", cerca: "scala", muso: "scala", sola: "scala", partenza: "scala" };
+const CIELO_DI: Partial<Record<Quadro, Quadro>> = { passaggio: "margine", sensori: "scala", cerca: "scala", muso: "scala", sola: "scala", partenza: "scala", fuga: "scala" };
 
 // ---- i pezzi che si muovono: matrici 4×4 per colonne, come le vuole WebGL -----------------------------
 type M4 = number[];
@@ -1185,6 +1191,8 @@ export interface OpzioniQuadro {
   senzaFuso?: boolean;
   /** la partenza: quando le braci cominciano a scaldarsi e quando la nave comincia ad andare (secondi del quadro) */
   tempi?: TempiPartenza;
+  /** la fuga: di quanti metri il fuso si è allontanato */
+  fuso?: number;
 }
 
 export class Scala {
@@ -2054,7 +2062,8 @@ export class Scala {
     // 3. il fuso: copre tutto quello che sta dietro
     if (cam.fuso && !opz.senzaFuso) {
       const asse: V3 = [0, Math.sin(FUSO.inclinazione), Math.cos(FUSO.inclinazione)];
-      const A = somma(FUSO.centro, per(asse, -FUSO.semiLunghezza)), Bp = somma(FUSO.centro, per(asse, FUSO.semiLunghezza));
+      const centro = q === "fuga" ? somma(FUSO.centro, per(FUGA.verso, opz.fuso ?? 0)) : FUSO.centro;
+      const A = somma(centro, per(asse, -FUSO.semiLunghezza)), Bp = somma(centro, per(asse, FUSO.semiLunghezza));
       gl.blendFunc(gl.ZERO, gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(P.fuso.p);
       vista(P.fuso);

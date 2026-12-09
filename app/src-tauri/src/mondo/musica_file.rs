@@ -310,7 +310,7 @@ pub enum Pezzo {
 /// Le frasi delle scene dei finali e i loro file (`audio/musica-ia/FP/`): la sigla è quella di
 /// `app/src/finali/frasi.ts` (R il risveglio comune, V «Vivi», N «La prima nota», M «Mani vuote», S «La stiva
 /// piena», D «Doppio fondo»), ed è quella che manda la pagina.
-pub const VOCI_FP: [(&str, &str); 57] = [
+pub const VOCI_FP: [(&str, &str); 71] = [
     ("R1", "FP-R1.mp3"),
     ("R2", "FP-R2.mp3"),
     ("R3", "FP-R3.mp3"),
@@ -368,6 +368,20 @@ pub const VOCI_FP: [(&str, &str); 57] = [
     ("D7", "FP-D7.mp3"),
     ("D8", "FP-D8.mp3"),
     ("D9", "FP-D9.mp3"),
+    ("L1", "FP-L1.mp3"),
+    ("L2", "FP-L2.mp3"),
+    ("L3", "FP-L3.mp3"),
+    ("L4", "FP-L4.mp3"),
+    ("L5", "FP-L5.mp3"),
+    ("L6", "FP-L6.mp3"),
+    ("L7", "FP-L7.mp3"),
+    ("L8", "FP-L8.mp3"),
+    ("L9", "FP-L9.mp3"),
+    ("L10", "FP-L10.mp3"),
+    ("L11", "FP-L11.mp3"),
+    ("L12", "FP-L12.mp3"),
+    ("L13", "FP-L13.mp3"),
+    ("L14", "FP-L14.mp3"),
 ];
 
 /// Eventuali righe dei finali dette dal computer di bordo anziché da William. Vuoto dal 7 dicembre 2026:

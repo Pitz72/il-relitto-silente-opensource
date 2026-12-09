@@ -1,6 +1,6 @@
 // ============================================================================
-//  Le battute dei finali (43-le-scene-dei-finali.md, §4, §5, §19 e §24–§26): il risveglio comune, «Vivi», «La prima nota»,
-//  «Mani vuote», «La stiva piena» e «Doppio fondo», divisi nelle frasi a cui si aggancia ogni immagine. Le parole sono quelle di
+//  Le battute dei finali (43-le-scene-dei-finali.md, §4, §5, §19 e §24–§27): il risveglio comune, «Vivi», «La prima nota»,
+//  «Mani vuote», «La stiva piena», «Doppio fondo» e «Due lettere», divisi nelle frasi a cui si aggancia ogni immagine. Le parole sono quelle di
 //  `relitto-silente/finali.fav`, lettera per lettera: una prova le confronta con il file del gioco.
 //
 //  La scena non ha un testo suo: legge quello che il motore ha stampato per quella partita (le varianti
@@ -10,12 +10,13 @@
 // ============================================================================
 
 /** I finali che hanno la loro scena, con il nome che dà loro il gioco. */
-export const CON_LA_SCENA = ["vivi", "prima-nota", "mani-vuote", "stiva-piena", "doppio-fondo"] as const;
+export const CON_LA_SCENA = ["vivi", "prima-nota", "mani-vuote", "stiva-piena", "doppio-fondo", "due-lettere"] as const;
 export type FinaleInScena = (typeof CON_LA_SCENA)[number];
 export const haLaScena = (finale: string): finale is FinaleInScena => (CON_LA_SCENA as readonly string[]).includes(finale);
 
 export interface Frase {
-  /** la sigla: R il risveglio, V «Vivi», N «La prima nota», M «Mani vuote», S «La stiva piena», D «Doppio fondo»; è anche
+  /** la sigla: R il risveglio, V «Vivi», N «La prima nota», M «Mani vuote», S «La stiva piena», D «Doppio fondo», L «Due
+   *  lettere»; è anche
    *  il nome del file della voce (`FP-R1.mp3`; la riga del registro no, `DEL_COMPUTER`) */
   id: string;
   testo: string;
@@ -23,12 +24,16 @@ export interface Frase {
   se?: string;
   /** c'è quando non c'è quella con questa sigla (l'altra metà di un «altrimenti» del testo) */
   invece?: string;
-  /** c'è solo in questi finali (se non è detto, in tutti: è il risveglio comune) */
+  /** c'è quando c'è una di queste (il seguito di una frase che ha due varianti) */
+  con?: readonly string[];
+  /** c'è solo in questi finali (se non è detto, in tutti quelli con il risveglio: «Due lettere» non ce l'ha) */
   solo?: readonly FinaleInScena[];
 }
 
 /** i due finali con il seme nel pugno: «La prima nota» comincia come «Vivi» */
 const COL_SEME = ["vivi", "prima-nota"] as const;
+/** il finale senza il risveglio: William resta dove l'aria è finita */
+const DUE = ["due-lettere"] as const;
 
 /** Il risveglio comune (finali.fav, il demone prima dei «vinci»), «Vivi», «La prima nota», «Mani vuote», «La stiva
  *  piena» e «Doppio fondo», nell'ordine in cui si dicono. */
@@ -92,6 +97,23 @@ export const FRASI: readonly Frase[] = [
   { id: "D7", testo: "poi in una teca, e a nessuno dico che esiste.", solo: ["doppio-fondo"] },
   { id: "D8", testo: "Ogni tanto, quando sono solo, nella teca batte un poco di luce verde.", solo: ["doppio-fondo"] },
   { id: "D9", testo: "Registro di bordo, TSC-1972. Operatore W. T. Eriksonn. Carico: un manufatto. Nient'altro da dichiarare.", solo: ["doppio-fondo"] },
+  // «Due lettere»: l'aria a zero. Niente risveglio e niente registro: la scena comincia dalla cifra del visore, e finisce
+  // con la nave che se ne va o con chi passerà di qui fra centocinquant'anni. Le frasi divise come le prese del copione
+  // (FI-007a…k), tranne la taglierina, che qui è in quattro perché la voce aspetti la mano che incide
+  { id: "L1", testo: "La cifra sul visore è a zero, e il visore non ha più niente da dirmi.", solo: DUE },
+  { id: "L2", testo: "Nella mano il brusio continua: le voci hanno bevuto anche l'ultima aria, e vanno avanti senza di me.", se: "ho il risuonatore", solo: DUE },
+  { id: "L3", testo: "Mi siedo sullo scafo nero, e i magneti degli stivali mi tengono giù. A pochi metri il boccaporto della Santa Maria fa la sua luce gialla.", se: "sono sullo scafo", solo: DUE },
+  { id: "L4", testo: "Mi siedo. La schiena trova una parete, le gambe si allungano da sole.", invece: "L3", solo: DUE },
+  { id: "L5", testo: "Intorno, nel buio, il groviglio si avvicina piano al poco calore che mi resta.", se: "sono nella sala delle teche", solo: DUE },
+  { id: "L6", testo: "Regolo la taglierina al minimo, l'ultima volta, e la porto allo scafo, accanto alla mano.", se: "ho la taglierina, sullo scafo", solo: DUE },
+  { id: "L7", testo: "Regolo la taglierina al minimo, l'ultima volta, e la porto alla parete accanto alla spalla.", se: "ho la taglierina, non sullo scafo", solo: DUE },
+  { id: "L8", testo: "Incido una lettera, piano.", con: ["L6", "L7"], solo: DUE },
+  { id: "L9", testo: "Poi la seconda.", con: ["L6", "L7"], solo: DUE },
+  { id: "L10", testo: "Il nome intero, a chi lo direi?", con: ["L6", "L7"], solo: DUE },
+  { id: "L11", testo: "Non ho niente con cui incidere. Resto con le mani in grembo, e va bene anche così.", invece: "L8", solo: DUE },
+  { id: "L12", testo: "Nella serra, su una placca, le mie due lettere ci sono già, accanto alle sue.", se: "il segno è la firma", solo: DUE },
+  { id: "L13", testo: "Sotto di me la nave trema, e poi, dopo tanto tempo, si muove. Mi porta con sé.", se: "la fuga è iniziata", solo: DUE },
+  { id: "L14", testo: "Fra centocinquant'anni, forse, qualcuno passerà di qui con un faro acceso, e si chinerà a leggere.", invece: "L13", solo: DUE },
 ];
 
 /** Le frasi dette dal computer di bordo invece che da William. Nessuna per «Vivi»: per decisione dell'autore
@@ -110,6 +132,10 @@ export const piano = (testo: string) => testo.replace(/[’‘]/g, "'").replace(
 
 /** Dove comincia la scena nel testo dell'ultimo turno: la prima frase del risveglio. */
 const INIZIO = FRASI[0].testo;
+/** «Due lettere» comincia dalla cifra del visore, e finisce con la sua ultima frase (dopo, il motore dice che la partita è
+ *  finita, e come ripartire). */
+const INIZIO_DUE = FRASI.find((f) => f.id === "L1")!.testo;
+const FINE_DUE = FRASI.filter((f) => f.id === "L13" || f.id === "L14").map((f) => f.testo);
 /** Dove finisce: la riga che William firma, che nel testo è una riga a sé. */
 const RIGA = /^Registro di bordo, /;
 
@@ -121,13 +147,29 @@ export const testoDelTurno = (eventi: readonly { testo: string }[]) => eventi.ma
  *  `null` se il testo non è quello di un finale con il risveglio: allora la scena non si fa, e il finale resta
  *  com'era, nel diario. */
 export function battuteDelTesto(testo: string): Battuta[] | null {
+  const intero = piano(testo);
+  const due = intero.indexOf(INIZIO_DUE);
+  if (due >= 0 && intero.indexOf(INIZIO) < 0) {
+    let fine = -1;
+    for (const f of FINE_DUE) {
+      const i = intero.indexOf(f, due);
+      if (i >= 0) fine = Math.max(fine, i + f.length);
+    }
+    return fine < 0 ? null : riconosci(intero.slice(due, fine));
+  }
   const righe = testo.split("\n");
   const ultima = righe.findIndex((r) => RIGA.test(r.trim()));
   if (ultima < 0) return null;
   const tutto = piano(righe.slice(0, ultima + 1).join("\n"));
   const da = tutto.indexOf(INIZIO);
   if (da < 0) return null;
-  let resto = tutto.slice(da).trim();
+  return riconosci(tutto.slice(da));
+}
+
+/** Le battute di un pezzo di testo che comincia con una frase nota: le frasi della tabella, in fila, e quello che la
+ *  tabella non conosce fra l'una e l'altra. */
+function riconosci(testo: string): Battuta[] {
+  let resto = testo.trim();
   const fuori: Battuta[] = [];
   while (resto.length) {
     const nota = FRASI.find((f) => resto.startsWith(f.testo));
@@ -155,12 +197,15 @@ export const parole = (testo: string) => testo.split(/\s+/).filter(Boolean);
 export const tipografico = (testo: string) => testo.replace(/'/g, "’");
 
 /** Le frasi che un finale può dire, varianti comprese. */
-export const frasiDi = (finale: FinaleInScena) => FRASI.filter((f) => !f.solo || f.solo.includes(finale));
+export const frasiDi = (finale: FinaleInScena) => FRASI.filter((f) => (f.solo ? f.solo.includes(finale) : finale !== "due-lettere"));
 
 /** Le battute di una partita scelta a mano (per la revisione e per il filmato): quali varianti ci sono, e di quale
  *  finale. */
 export function battuteDi(varianti: readonly string[], finale: FinaleInScena = "vivi"): Battuta[] {
+  // in ordine: una frase con `invece` o `con` guarda quelle che la precedono
+  const ci = new Set<string>();
+  for (const f of frasiDi(finale)) if (f.con ? f.con.some((x) => ci.has(x)) : f.invece ? !ci.has(f.invece) : !f.se || varianti.includes(f.id)) ci.add(f.id);
   return frasiDi(finale)
-    .filter((f) => (f.invece ? !varianti.includes(f.invece) : !f.se || varianti.includes(f.id)))
+    .filter((f) => ci.has(f.id))
     .map((f) => ({ id: f.id, testo: f.testo }));
 }

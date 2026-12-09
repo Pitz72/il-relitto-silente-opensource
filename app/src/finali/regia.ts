@@ -44,6 +44,15 @@ export type Ripresa =
   | "affare" // «Doppio fondo»: il quadrante del margine, più in fretta
   | "cassetto" // «Doppio fondo»: il cassetto della plancia, da sopra e poi da dentro, accanto al seme, mentre si chiude
   | "teca" // «Doppio fondo»: la teca di notte, e ogni tanto un poco di luce verde
+  | "zero" // «Due lettere»: con i suoi occhi, dentro il casco: la cifra dell'aria a zero, e il visore che si spegne
+  | "siede" // «Due lettere»: lui seduto contro la parete della nave, o sullo scafo con il boccaporto giallo
+  | "groviglio" // «Due lettere»: nella sala delle teche, i filamenti che si avvicinano
+  | "incide" // «Due lettere»: la taglierina che incide le due lettere, da vicino
+  | "grembo" // «Due lettere»: senza taglierina, le mani in grembo
+  | "placca" // «Due lettere»: la placca nella serra, con le sue lettere accanto a quelle di L.V.
+  | "fuga" // «Due lettere»: fuori, da lontano, il fuso nero che se ne va e la Santa Maria che resta
+  | "faro" // «Due lettere»: le lettere nel buio, e la luce di un faro che arriva
+  | "lettere" // «Due lettere»: senza parole, la camera che si avvicina alle due lettere finché riempiono lo schermo
   | "registro"; // la pagina del registro di bordo
 
 /** A quale inquadratura appartiene ogni frase. */
@@ -56,6 +65,8 @@ const DI: Record<string, Ripresa> = {
   M1: "mani", M2: "mani", M3: "scanner", M4: "radar", M5: "visore", M6: "palmo", M7: "palmo", M8: "radio", M9: "finestra", M10: "finestra", M11: "registro",
   S1: "vuota", S2: "arnese", S3: "radio", S4: "radio", S5: "radio", S6: "margine", S7: "notte", S8: "assente", S9: "registro",
   D1: "pugno", D2: "pugno", D3: "pugno", D4: "vendute", D5: "affare", D6: "cassetto", D7: "teca", D8: "teca", D9: "registro",
+  L1: "zero", L2: "zero", L3: "siede", L4: "siede", L5: "groviglio", L6: "incide", L7: "incide", L8: "incide", L9: "incide", L10: "incide",
+  L11: "grembo", L12: "placca", L13: "fuga", L14: "faro",
 };
 
 /** I tempi di un'inquadratura, in secondi: in quanto sale dal nero; quanto passa dallo stacco alla prima parola;
@@ -105,6 +116,17 @@ const PASSI: Record<Ripresa, Passo> = {
   // il nero, dopo, lo fa il cassetto
   cassetto: { entra: 0, prima: 1.5, dopo: 1.2, esce: 0, nero: 0 },
   teca: { entra: 2.8, prima: 2.8, dopo: 4.0, esce: 2.4, nero: 0.6 },
+  // «Due lettere»: tutto più lento. Dal nero alla cifra a zero; poi lui seduto; l'incisione aspetta la mano (`LETTERE`)
+  zero: { entra: 2.4, prima: 2.8, dopo: 2.2, esce: 1.4, nero: 0.5 },
+  siede: { entra: 1.8, prima: 1.8, dopo: 2.2, esce: 0, nero: 0 },
+  groviglio: { entra: 0, prima: 1.4, dopo: 2.8, esce: 0, nero: 0 },
+  incide: { entra: 0, prima: 1.4, dopo: 0.6, esce: 1.8, nero: 0.5 },
+  grembo: { entra: 0, prima: 1.4, dopo: 3.2, esce: 1.8, nero: 0.5 },
+  placca: { entra: 1.6, prima: 1.6, dopo: 2.6, esce: 1.6, nero: 0.5 },
+  fuga: { entra: 2.0, prima: 1.8, dopo: 7.5, esce: 2.4, nero: 0.8 },
+  // nel buio la luce del faro arriva sulla frase; poi, senza stacco, le lettere
+  faro: { entra: 2.6, prima: 2.4, dopo: 0.4, esce: 0, nero: 0 },
+  lettere: { entra: 0, prima: 0, dopo: 0, esce: 3.2, nero: 1.6 },
 };
 
 /** Come si apre la scena: nel nero (lo storyboard, §4), o con la stiva della Santa Maria fuori fuoco, vista con gli
@@ -183,6 +205,23 @@ export const CASSETTO = { fotogrammi: 78, dura: 3.25, fermo: 0.9, buio: 1.3 };
 /** La luce nella teca: due battiti su «batte», poi niente per `ogni` secondi, poi uno. Ogni battito sale in `sale` e se ne va in
  *  `cala`; un poco di luce (`colmo`), non tutta. */
 export const TECA = { periodo: 2.6, ogni: 6.4, sale: 0.75, cala: 1.8, colmo: 0.82, dopo: 1.6 };
+/** «Due lettere» (43, §27). Il film della taglierina (`due_lettere.py`): 424 fotogrammi a 24 al secondo; la mano entra fino al
+ *  fotogramma `incido` (che cade sulla parola «Incido»), la seconda lettera comincia a `seconda` (e lì comincia «Poi la
+ *  seconda.»), la mano è uscita a `uscita` (e «Il nome intero» aspetta `respiro` secondi in più). Poi le lettere si
+ *  raffreddano: in `fredda` secondi si passa all'immagine ferma. La cifra del visore va a zero `zero` secondi prima della
+ *  voce; il visore si spegne in `spegne` dalla parola «niente». La chiusa senza parole: dal nero (`entra`, dopo la fuga),
+ *  la camera si avvicina a passo costante per `avvicina` secondi finché le lettere riempiono lo schermo; dalla parte `sole`
+ *  del suo cammino tutto sfuma, in `sfuma` secondi, e restano le lettere da sole; poi `restano` secondi, e vanno nel nero
+ *  (`PASSI.lettere`). Con il faro la luce arriva in `arriva` secondi, e finisce sulle parole «faro acceso». */
+export const LETTERE = {
+  fotogrammi: 424, incido: 60, seconda: 258, uscita: 390, respiro: 0.6, fredda: 5.0,
+  zero: 1.0, spegne: 1.6,
+  entra: 2.4, avvicina: 15.0, sole: 0.62, sfuma: 3.6, restano: 2.2, arriva: 3.4,
+  fuso: { dopo: 0.8, dura: 13.0 },
+};
+/** I fotogrammi del film della taglierina, in secondi. */
+const al = (f: number) => f / 24;
+
 /** La radio che chiama: la sua luce sale e scende una volta ogni tanti secondi; con la linea aperta resta accesa a `aperta`. */
 export const RADIO = { periodo: 2.6, aperta: 0.8, apre: 0.6 };
 
@@ -329,6 +368,26 @@ export interface Momenti {
   /** l'apertura con la stiva: l'immagine sale dal nero; «Il pavimento si avvicina» (il quadro si inclina e scende,
    *  da quando a quando); «Dormo» (si spegne, da quando a quando) */
   stiva: { sale: [number, number]; cade: [number, number] | null; buio: [number, number] | null } | null;
+  /** «Due lettere»: sullo scafo o dentro la nave; la cifra che va a zero, il visore che si spegne e la ventola con lui; da
+   *  quando si sente il brusio (se ha il risuonatore) e quando tace; il fotogramma zero del film della taglierina, e il
+   *  passaggio alle lettere fredde; la nave che trema e si muove, il fuso che se ne va; la luce del faro che arriva; e la
+   *  chiusa: la camera che si avvicina, tutto che sfuma nelle lettere sole, le lettere che vanno nel nero. `incise`: ci sono le
+   *  lettere da guardare (senza taglierina no) */
+  due: {
+    scafo: boolean;
+    incise: boolean;
+    zero: number;
+    spegne: [number, number];
+    voci: [number, number] | null;
+    film: number | null;
+    fredda: [number, number] | null;
+    trema: number | null;
+    muove: number | null;
+    fuso: [number, number] | null;
+    faro: [number, number] | null;
+    avvicina: [number, number] | null;
+    sole: [number, number] | null;
+  } | null;
 }
 
 export interface Regia {
@@ -384,6 +443,8 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
 
   let t = 0;
   let apre: number | null = null;
+  /** «Due lettere»: quando comincia il film della taglierina (il fotogramma zero) */
+  let film: number | null = null;
   for (let i = 0; i < battute.length; ) {
     const rip = riprese[i];
     let j = i;
@@ -412,12 +473,16 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
       dette.push(d);
       if (b.id === "V2") apre = d.parole[d.parole.length - 1];
       if (b.id === "D1") apre = r2(d.fine + FONDO.apre);
+      if (b.id === "L8") film = r2(d.inizio - al(LETTERE.incido));
       t += dura;
       if (!ultima) {
         t += pausa;
         // dopo «Lo apro.» la frase che segue aspetta la mano
         if (b.id === "V2" && apre !== null) t = Math.max(t, apre + ATTESA_DELLA_MANO);
         if (b.id === "D1" && apre !== null) t = Math.max(t, apre + FONDO.attesa);
+        // «Poi la seconda.» comincia con la seconda lettera; «Il nome intero» quando la mano se n'è andata
+        if (film !== null && b.id === "L8") t = Math.max(t, film + al(LETTERE.seconda));
+        if (film !== null && b.id === "L9") t = Math.max(t, film + al(LETTERE.uscita) + LETTERE.respiro);
       }
     }
     const ultimaVoce = t;
@@ -430,6 +495,13 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     // «Doppio fondo»: il cassetto ha il tempo di chiudersi, e la luce nella teca di tornare
     if (rip === "cassetto") t = Math.max(t, cassettoDi(dette[dette.length - 1])[2] + CASSETTO.buio);
     if (rip === "teca") t = Math.max(t, battitiDi(dette[dette.length - 1])[2] + TECA.sale + TECA.cala + TECA.dopo);
+    // «Due lettere»: la mano finisce di uscire, e le lettere si raffreddano
+    if (rip === "incide" && film !== null) t = Math.max(t, film + al(LETTERE.fotogrammi) + LETTERE.fredda + 1.2);
+    // la fuga: il fuso ha il tempo di andarsene
+    if (rip === "fuga") {
+      const muove = parolaDi(dette[dette.length - 1], "muove");
+      t = Math.max(t, muove + LETTERE.fuso.dopo + LETTERE.fuso.dura * 0.85 - P.esce);
+    }
     // la chiusa sulle stelle: la partenza dura finché la camera non ha quasi finito di voltarsi; il computer di
     // bordo comincia poco prima che sia ferma
     if (rip === "partenza" && chiusa === "stelle") {
@@ -440,6 +512,21 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     t += P.esce + P.nero;
     tratti.push({ ripresa: rip, inizio: r2(inizio), fine: r2(t), entra: P.entra, esce: P.esce, nero: P.nero, voce: [r2(prima), r2(ultimaVoce)] });
     i = j;
+  }
+  // «Due lettere»: la chiusa senza parole, sulle lettere incise (dopo la fuga sale dal nero; dopo il faro continua senza stacco)
+  const ultimoTratto = tratti[tratti.length - 1];
+  const incise = battute.some((b) => b.id === "L8");
+  if (incise && ultimoTratto && (ultimoTratto.ripresa === "fuga" || ultimoTratto.ripresa === "faro")) {
+    const P = passi.lettere, entra = ultimoTratto.ripresa === "fuga" ? LETTERE.entra : 0;
+    const inizio = t;
+    t += entra * 0.5 + LETTERE.avvicina * LETTERE.sole + LETTERE.sfuma + LETTERE.restano + P.esce + P.nero;
+    tratti.push({ ripresa: "lettere", inizio: r2(inizio), fine: r2(t), entra, esce: P.esce, nero: P.nero, voce: [r2(inizio), r2(inizio)] });
+  }
+  // senza lettere da guardare, il faro resta sopra di lui ancora un poco, e va nel nero
+  if (!incise && ultimoTratto?.ripresa === "faro") {
+    const P = passi.lettere;
+    t += 3.6 + P.esce + P.nero;
+    Object.assign(ultimoTratto, { fine: r2(t), esce: P.esce, nero: P.nero });
   }
   const durata = r2(t);
 
@@ -518,6 +605,31 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
   const verdeInFretta = quando("D5", "verde"), vendo = quando("D4", "vendo");
   const fondo: Momenti["fondo"] =
     D3 && D4 && D6 && D8 && teca && vendo !== null ? { spegne: [r2(vendo + 0.1), r2(vendo + 0.1 + FONDO.spegne)], cassetto: cassettoDi(D6), battiti: battitiDi(D8), tace } : null;
+  // «Due lettere»
+  const L1 = frase("L1"), zero = tratto("zero"), fuga = tratto("fuga"), faro = tratto("faro"), lettere = tratto("lettere");
+  let due: Momenti["due"] = null;
+  if (L1 && zero) {
+    const niente = quando("L1", "niente")!;
+    const chiusa = fuga ?? faro;
+    const muove = quando("L13", "muove");
+    const avvicina: [number, number] | null = lettere ? [r2(lettere.inizio + lettere.entra * 0.5), r2(lettere.inizio + lettere.entra * 0.5 + LETTERE.avvicina)] : null;
+    const daSole = avvicina ? r2(avvicina[0] + LETTERE.avvicina * LETTERE.sole) : null;
+    due = {
+      scafo: dette.some((d) => d.id === "L3"),
+      incise,
+      zero: r2(L1.inizio - LETTERE.zero),
+      spegne: [niente, r2(niente + LETTERE.spegne)],
+      voci: frase("L2") ? [frase("L2")!.inizio, r2(chiusa ? chiusa.inizio : durata)] : null,
+      film,
+      fredda: film !== null ? [r2(film + al(LETTERE.fotogrammi) - 0.4), r2(film + al(LETTERE.fotogrammi) - 0.4 + LETTERE.fredda)] : null,
+      trema: quando("L13", "trema"),
+      muove,
+      fuso: muove !== null ? [r2(muove + LETTERE.fuso.dopo), r2(muove + LETTERE.fuso.dopo + LETTERE.fuso.dura)] : null,
+      faro: faro && frase("L14") ? [r2(quando("L14", "acceso")! - LETTERE.arriva), quando("L14", "acceso")!] : null,
+      avvicina,
+      sole: daSole !== null ? [daSole, r2(daSole + LETTERE.sfuma)] : null,
+    };
+  }
   const spinta = quando("V14", "do"), comandi = tratto("comandi");
   const spengono: number[] = [];
   if (luci && N3) for (let i = 0; i < SPEGNE.quante; i++) spengono.push(r2(N3.inizio + 0.2 + ((N3.fine - N3.inizio) * i) / (SPEGNE.quante - 1) - (i === SPEGNE.quante - 1 ? 0.4 : 0)));
@@ -530,7 +642,8 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     radar: oblo ? [oblo.inizio, oblo.fine] : null,
     // in «La stiva piena» con «La nave non c'è più»: il coro è pieno su «tutte insieme»
     // in «Doppio fondo» con «Le voci le vendo.»: prima, nel silenzio della plancia, si sente il brusio
-    musica: fondo ? r2(D4!.inizio - 0.6) : pugno ? pugno.inizio : voci ? r2(S2!.inizio - 0.6) : null,
+    // in «Due lettere» solo l'ultimo pezzo del suo brano, che finisce con la scena
+    musica: fondo ? r2(D4!.inizio - 0.6) : pugno ? pugno.inizio : voci ? r2(S2!.inizio - 0.6) : due ? musicaDue(tratti, durata) : null,
     apre: apre === null ? null : [apre, r2(apre + APERTURA)],
     accende: quando("V4", "accende"),
     spegne: quando("V4", "spegne"),
@@ -585,6 +698,7 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
       apertura === "stiva" && tratto("nero")
         ? { sale: [STIVA.da, STIVA.a], cade: R4 && dormo !== null ? [R4.inizio, dormo] : null, buio: dormo === null ? null : [dormo, r2(dormo + STIVA.buio)] }
         : null,
+    due,
   };
 
   // i sottotitoli dei suoni (43, §2): per chi non sente
@@ -594,7 +708,7 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     s.push({ inizio: r2(inizio), fine: r2(fine), testo });
   };
   const risveglio = tratto("risveglio"), muso = tratto("muso"), sola = tratto("sola"), registro = tratto("registro");
-  dice(momenti.portello - 0.2, momenti.portello + 2.4, "il portello si chiude");
+  if (tratto("nero")) dice(momenti.portello - 0.2, momenti.portello + 2.4, "il portello si chiude");
   if (momenti.fermi.length) dice(momenti.fermi[0] - 0.1, momenti.casco ?? momenti.fermi[0] + 2.2, "i fermi del casco");
   if (momenti.casco !== null) dice(momenti.casco, momenti.aria ? momenti.aria[0] : momenti.casco + 3, "un colpo d'aria");
   if (momenti.aria) dice(momenti.aria[0], momenti.aria[0] + 3.5, "l'aria della stiva");
@@ -635,9 +749,36 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
     dice(fondo.cassetto[1], fondo.cassetto[2] + 1.2, "il cassetto scorre, e si chiude");
     if (registro) dice(registro.inizio + 0.4, registro.inizio + 4.4, "la ventilazione della plancia");
     if (daCarta) dice(daCarta[1], daCarta[1] + 3, "silenzio");
+  } else if (due) {
+    dice(0.4, due.spegne[1] + 0.6, "la ventola della tuta, e il respiro, corto");
+    dice(due.spegne[0], due.spegne[1] + 4, "la ventola rallenta e si ferma");
+    if (due.voci) dice(due.voci[0], due.voci[0] + 4.5, "nella mano il brusio: tante voci, nessuna intera");
+    const siede = tratto("siede");
+    if (siede) dice(siede.inizio + 0.4, siede.inizio + 4.4, due.voci ? "il respiro, sempre più lento; il brusio" : "il respiro, sempre più lento");
+    const incide = tratto("incide");
+    if (incide && due.film !== null) dice(due.film + al(LETTERE.incido) - 0.2, due.film + al(LETTERE.incido) + 3.5, "la taglierina non fa rumore");
+    if (due.trema !== null) dice(due.trema, due.trema + 4.5, "la nave trema: un rombo basso");
+    if (fuga) dice(r2((due.muove ?? fuga.inizio) + 3), fuga.fine - 0.6, "fuori, nessun suono");
+    if (faro) dice(faro.inizio + 0.4, faro.inizio + 4.4, "silenzio");
+    if (momenti.musica !== null) dice(momenti.musica + 0.4, momenti.musica + 4.6, "entra la musica");
   } else if (registro) dice(registro.inizio + 0.4, registro.inizio + 4.4, "la musica, piano");
 
   return { apertura, chiusa, durata, tratti, dette, momenti, sottotitoli: s };
+}
+
+/** Quando comincia, nella frase, la parola che comincia così (l'inizio della frase, se non c'è). */
+function parolaDi(d: Detta, inizioParola: string): number {
+  const i = parole(d.testo).findIndex((p) => liscia(p).startsWith(inizioParola));
+  return i < 0 ? d.inizio : d.parole[i];
+}
+
+/** «Due lettere»: il suo brano (`C5`) suona solo il suo ultimo pezzo, da `MUSICA_DUE.da` secondi alla fine del file, e la
+ *  fine del file cade sulla fine della scena; ma non entra prima della chiusa (la fuga, il faro). */
+export const MUSICA_DUE = { da: 31.0, dura: 21.8, coda: 0.4 };
+function musicaDue(tratti: readonly Tratto[], durata: number): number {
+  const chiusa = tratti.find((x) => x.ripresa === "fuga" || x.ripresa === "faro");
+  const t = durata - MUSICA_DUE.dura - MUSICA_DUE.coda;
+  return r2(Math.max(chiusa ? chiusa.inizio + 1 : 0, t));
 }
 
 /** «Doppio fondo»: quando si passa dentro il cassetto (su «prima»), quando comincia a scorrere, quando è chiuso. */
@@ -806,10 +947,10 @@ export function battito(m: Momenti, t: number): number {
 }
 
 /** Le inquadrature da fuori: nel vuoto non c'è suono (43, §2), si sentono solo la musica e la voce. */
-const FUORI: readonly Ripresa[] = ["muso", "sola", "partenza", "assente"];
+const FUORI: readonly Ripresa[] = ["muso", "sola", "partenza", "assente", "fuga"];
 /** «La stiva piena» e «Doppio fondo»: quanto è forte il brusio in ogni posto, in dB, e quanto è sordo (0 accanto a lui, 1 da dietro le casse
  *  e due paratie). */
-const BRUSIO = { nasce: [-16, 0.15], pieno: [-9.5, 0], notte: [-10.5, 0.75], registro: [-20, 1], plancia: [-12, 0.85] } as const;
+const BRUSIO = { nasce: [-16, 0.15], pieno: [-9.5, 0], notte: [-10.5, 0.75], registro: [-20, 1], plancia: [-12, 0.85], mano: [-13, 0.1], lontano: [-16, 0.2] } as const;
 
 /** Quello che serve al motore audio (mondo/finale.rs) per suonare la scena con il suo orologio: le voci con i
  *  loro tempi, la musica, i pochi suoni della nave. */
@@ -859,6 +1000,14 @@ export function datiPerIlSuono(r: Regia) {
       aria.push({ da: r2(registro.inizio + 0.2), a: m.voci.chiude, entra: 2.5, esce: 3 });
     }
   }
+  // «Due lettere»: il brusio nella mano, vicino; quando lo si vede da lontano un poco più giù; tace con la chiusa
+  const due = m.due;
+  if (due?.voci) {
+    va(due.voci[0] - 0.4, BRUSIO.mano, 2.5);
+    const siede = tratto("siede");
+    if (siede) va(siede.inizio, BRUSIO.lontano, 2.0);
+    via(due.voci[1], 2.6);
+  }
   return {
     durata: r.durata,
     // le frasi che una voce dice davvero: quelle di William, e la riga del registro del computer di bordo
@@ -872,7 +1021,7 @@ export function datiPerIlSuono(r: Regia) {
     musica: m.musica,
     // «La prima nota»: la sua musica, con il re tenuto che cade quando le due luci vanno a tempo, e se ne va prima
     // della fine; la nota del reattore, dalla linea che si alza alla carta che diventa spazio
-    brano: m.reattore ? "C2" : m.voci ? "C3" : m.fondo ? "C4" : "C1",
+    brano: m.reattore ? "C2" : m.voci ? "C3" : m.fondo ? "C4" : due ? "C5" : "C1",
     accordo: m.reattore ? m.reattore.accorda[1] : null,
     congeda: m.congeda,
     canto: m.reattore ? [...m.reattore.alza, ...m.reattore.tace] : null,
@@ -888,6 +1037,9 @@ export function datiPerIlSuono(r: Regia) {
     sale: m.sola !== null && registro ? [r2(m.sola + 0.6), r2(registro.inizio - 0.4)] : null,
     rele: [m.sblocco, m.rimetto].filter((x): x is number => x !== null),
     spinta: m.spinta,
+    // «Due lettere»: niente portello; la ventola della tuta e gli ultimi respiri dall'inizio, la ventola si ferma con il visore;
+    // la nave che trema e poi si muove
+    ...(due ? { portello: null, ventola: due.spegne[0], respiro: 0.2, trema: due.trema, muove: due.muove } : {}),
   };
 }
 
