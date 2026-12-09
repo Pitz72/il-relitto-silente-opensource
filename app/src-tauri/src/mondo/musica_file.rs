@@ -309,7 +309,7 @@ pub enum Pezzo {
 
 /// Le frasi delle scene dei finali e i loro file (`audio/musica-ia/FP/`): la sigla è quella di
 /// `app/src/finali/frasi.ts` (R il risveglio comune, V «Vivi», N «La prima nota», M «Mani vuote», S «La stiva
-/// piena», D «Doppio fondo»), ed è quella che manda la pagina.
+/// piena», D «Doppio fondo», L «Due lettere»), ed è quella che manda la pagina.
 pub const VOCI_FP: [(&str, &str); 71] = [
     ("R1", "FP-R1.mp3"),
     ("R2", "FP-R2.mp3"),

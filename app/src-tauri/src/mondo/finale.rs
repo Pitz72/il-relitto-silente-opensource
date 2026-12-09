@@ -43,8 +43,8 @@ use super::fondi::{Ventilazione, Ventola};
 use super::musica_file::{Biblioteca, Dopo, Lettore, Pezzo, Richiesta, REGISTRI_FP, VOCI_FP};
 use super::re::Re;
 
-/// Una frase della voce: la sua sigla (`FP-<sigla>.mp3`; la riga del registro è la presa della voce di servizio,
-/// `REGISTRI_FP`) e il secondo della scena in cui comincia.
+/// Una frase della voce: la sua sigla (`FP-<sigla>.mp3`; anche la riga del registro, che dal 7 dicembre 2026 è di
+/// William: `REGISTRI_FP` è vuota) e il secondo della scena in cui comincia.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct VoceDetta {
     pub sigla: String,

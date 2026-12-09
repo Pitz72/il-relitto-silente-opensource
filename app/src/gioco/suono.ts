@@ -93,7 +93,8 @@ export const mandaFinale = (valore: unknown) => manda({ tipo: "finale", valore }
 
 /** I file di queste frasi di una scena di finale ci sono tutti? (`finale_voci`, lib.rs.) Finché la voce di William
  *  per i finali è una sintesi di prova non sta nell'installatore: allora la scena mostra le sue frasi, con i tempi
- *  della lettura. La riga del registro è una presa della voce di servizio, che c'è sempre. Fuori da Tauri no. */
+ *  della lettura. Anche la riga del registro è di William (l'autore, 6 dicembre 2026), e sta fra le sue frasi.
+ *  Fuori da Tauri no. */
 export async function vociDelFinale(sigle: readonly string[]): Promise<boolean> {
   if (!dentroTauri()) return false;
   try {

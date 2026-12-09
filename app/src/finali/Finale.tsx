@@ -1,6 +1,6 @@
 // ============================================================================
 //  La scena di un finale (43-le-scene-dei-finali.md): «Vivi», «La prima nota», «Mani vuote», «La stiva piena»
-//  e «Doppio fondo», con il risveglio comune.
+//  e «Doppio fondo», con il risveglio comune; e «Due lettere», che non ce l'ha.
 //  È fatta come l'intro (intro/Intro.tsx): un palco 16:9, il formato 2,39:1 con le bande, la pellicola; ogni
 //  fotogramma si disegna dal tempo, fuori da React. Che cosa si vede a ogni secondo lo dice la regia (regia.ts),
 //  che lo ricava dalle frasi che il motore ha stampato per quella partita e dai tempi della voce.
@@ -24,13 +24,16 @@
 //                    contro la parete della nave, o sullo scafo; il groviglio; la taglierina che incide le due lettere (un film
 //                    reso in Blender, strumenti/finali/due_lettere.py), o le mani in grembo; la placca; e la chiusa: il fuso che se
 //                    ne va con lui, o il faro di chi passerà fra centocinquant'anni; poi la camera si avvicina alle lettere
-//    il registro     la riga che William firma, scritta a mano mentre il computer di bordo la dice (registro.ts)
+//    il registro     la riga che William firma, scritta a mano mentre lui la dice (registro.ts; l'autore, 6 dicembre
+//                    2026: la scrive e la dice sempre William). «Due lettere» non ce l'ha
 //  Si salta con Esc, Spazio o un clic: dalla scena alla riga del registro; ancora una volta, ai titoli di coda.
 //  Con il movimento ridotto ogni inquadratura ha la sua versione ferma (§2 dello storyboard).
-//  Due proposte dopo le note dell'autore sul filmato (§14), dietro due opzioni che di base sono spente:
+//  Due proposte dopo le note dell'autore sul filmato (§14), dietro due opzioni: di base sono spente, e la partita le
+//  accende tutte e due (Relitto.tsx: apertura «stiva», chiusa «carta-stelle»):
 //    apertura «stiva»   al posto dei primi secondi neri, la stiva della Santa Maria fuori fuoco, con gli occhi di lui
 //    chiusa «stelle»    la nave è lontana verso il Sole, la camera si volta verso le stelle; la riga del registro si
 //                       scrive sul cielo, e su quel cielo salgono i titoli di coda (riconoscimenti/Titoli.tsx), qui dentro
+//    chiusa «carta-stelle»  la riga si scrive sulla pagina di carta, poi la carta diventa quel cielo (§17)
 //  La voce, la musica e i suoni della nave li suona il motore audio (mondo/finale.rs), con i momenti di questa regia.
 // ============================================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -1114,6 +1117,8 @@ export default function Finale({
   // terrebbe 750 MB, e allungherebbe il nero prima della scena), e lasciati dopo
   const pronti = useRef(new Map<number, ImageBitmap>());
   const inArrivo = useRef(new Set<number>());
+  /** i fotogrammi che non si sono lasciati decodificare: non si chiedono più, si disegnano dall'immagine */
+  const guasti = useRef(new WeakSet<HTMLImageElement>());
   const finestra = useRef<[number, number]>([1, 0]);
   const tieni = useCallback((da: number, a: number, film?: HTMLImageElement[]) => {
     finestra.current = [da, a];
@@ -1124,16 +1129,26 @@ export default function Finale({
       }
     }
     if (!film || typeof createImageBitmap !== "function") return;
+    // uno nuovo per fotogramma dello schermo, il più vicino per primo: chiesti tutti insieme quando la finestra si
+    // apre (37 per il pugno) fermavano l'immagine per quasi due decimi di secondo, una volta per scena (misurato
+    // nell'eseguibile: documento 43, §28). La finestra si apre con secondi di anticipo, e il film più svelto (il
+    // pugno, 30 fotogrammi al secondo) ne chiede uno ogni due fotogrammi dello schermo: uno alla volta basta
     for (let i = da; i <= a; i++) {
-      if (pronti.current.has(i) || inArrivo.current.has(i) || !film[i]) continue;
+      const quadro = film[i];
+      if (pronti.current.has(i) || inArrivo.current.has(i) || !quadro || guasti.current.has(quadro)) continue;
       inArrivo.current.add(i);
-      createImageBitmap(film[i])
+      createImageBitmap(quadro)
         .then((b) => {
           inArrivo.current.delete(i);
           if (i >= finestra.current[0] && i <= finestra.current[1] && !pronti.current.has(i)) pronti.current.set(i, b);
           else b.close();
         })
-        .catch(() => void inArrivo.current.delete(i));
+        .catch(() => {
+          // uno che non riesce non deve fermare la fila dietro di sé
+          inArrivo.current.delete(i);
+          guasti.current.add(quadro);
+        });
+      break;
     }
   }, []);
 

@@ -138,8 +138,18 @@
 }
 .menu-problema button:hover { border-color: var(--accento-2); }
 
-/* il registro dei finali: una pagina del registro di bordo */
-.pannello.registro-finali { width: min(860px, 72cqw); max-width: none; }
+/* il registro dei finali: una pagina del registro di bordo. Con i sei finali scritti la pagina è alta: il pannello
+   prende un poco più di finestra degli altri, e se ancora non basta scorrono le righe, non tutta la pagina, così
+   «chiudi» resta in vista (a 1280 × 720 e a 1366 × 768 finiva sotto il bordo; verifica del 9 dicembre 2026,
+   documento 43, §28) */
+.pannello.registro-finali { width: min(860px, 72cqw); max-width: none; max-height: 92cqh; display: flex; flex-direction: column; }
+.pannello.registro-finali > * { flex: none; }
+.pannello.registro-finali > .registro-righe { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+.pannello.registro-finali > .chiudi { align-self: flex-start; }
+/* nelle finestre basse (720 e 768 righe) i margini di sopra e di sotto si stringono, e le sei righe ci stanno intere */
+@media (max-height: 800px) {
+  .pannello.registro-finali { max-height: 95cqh; padding-block: 1.7cqw; }
+}
 .registro-targa {
   margin: -.6cqw 0 1.4cqw;
   font-family: var(--stencil);

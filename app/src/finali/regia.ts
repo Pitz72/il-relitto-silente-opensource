@@ -136,7 +136,8 @@ export type Apertura = "nero" | "stiva";
 /** Come si chiude: sulla pagina di carta del registro (lo storyboard, §6), o sulle stelle (l'idea dell'autore, 5
  *  dicembre 2026: «la camera si volti dall'altra parte, verso lo spazio stellato e i titoli di coda partano lì»).
  *  Sulle stelle la partenza non va nel nero: quando la nave è lontana la camera si volta, la riga del registro si
- *  scrive sul cielo mentre il computer di bordo la dice, e i titoli salgono su quel cielo. */
+ *  scrive sul cielo mentre William la dice, e i titoli salgono su quel cielo. Con «carta-stelle» (quella della
+ *  partita) la riga si scrive prima sulla pagina di carta, e la carta diventa quel cielo. */
 export type Chiusa = "carta" | "stelle" | "carta-stelle";
 
 /** La camera che si volta, nella chiusa sulle stelle: comincia `dopo` secondi da quando la nave si è mossa (è già
