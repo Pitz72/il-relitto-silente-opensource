@@ -381,7 +381,9 @@ def scafo():
     r.location, r.rotation_euler = qui, Euler((0, 0, math.radians(-78)), "XYZ")
     luce(sc, "Uscita", "POINT", (MN.LUCE_USCITA["x"], 6.75, MN.LUCE_USCITA["z"] - 0.1), 210, (1.0, 0.76, 0.34), 0.10)
     luce(sc, "Stelle", "SUN", (0, 0, 50), 0.075, (0.70, 0.84, 1.0), 0.3, (34, 44, 0))
-    tuta = luce(sc, "Tuta", "POINT", qui + Vector((-0.95, 0.75, 0.80)), 2.2, (0.88, 0.95, 1.0), 0.06)
+    # la luce della sua tuta: a 2,2 watt di lui restava una sagoma nera sul nero (la luce media intorno alla figura 5 su 255);
+    # a 10 si distingue, e la scena resta buia (documento 43, §28)
+    tuta = luce(sc, "Tuta", "POINT", qui + Vector((-0.95, 0.75, 0.80)), 10.0, (0.88, 0.95, 1.0), 0.06)
     # il cavo di sicurezza, dal portello alla cintura
     cu = bpy.data.curves.new("Cavo", "CURVE")
     cu.dimensions, cu.bevel_depth = "3D", 0.012

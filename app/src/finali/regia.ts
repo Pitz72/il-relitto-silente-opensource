@@ -229,6 +229,10 @@ export const RADIO = { periodo: 2.6, aperta: 0.8, apre: 0.6 };
 /** I testi sullo schermo (quando la voce non si sente, o con i sottotitoli): entrano poco prima della prima
  *  parola, in nove decimi; escono in sette, prima che entri la frase dopo. */
 const TESTO = { anticipo: 0.25, entra: 0.9, esce: 0.7, stacco: 0.3, coda: 1.8 };
+/** La riga del registro in basso, una frase per volta (43, §28): la frase nuova comincia a entrare `anticipo` secondi
+ *  prima che la penna la cominci, in `entra` secondi; quella di prima se n'è andata in `esce`. Fra le due non c'è
+ *  sovrapposizione: due testi nello stesso posto non si leggono. */
+const A_PEZZI = { anticipo: 0.15, entra: 0.45, esce: 0.3 };
 
 /** Il battito del seme: da quando «torna», un colpo morbido ogni tanti secondi (mai più di uno al secondo:
  *  43, §2), che sale in fretta e cala piano, e non si spegne mai del tutto. */
@@ -273,6 +277,18 @@ export interface Detta {
   /** quando comincia ogni parola, in secondi della scena */
   parole: number[];
   /** il testo sullo schermo: comincia a entrare, è pieno, comincia a uscire, è uscito */
+  entra: number;
+  pieno: number;
+  esce: number;
+  via: number;
+  /** la frase che in basso non compare tutta insieme: la riga del registro, una frase per volta con la penna (43, §28).
+   *  La voce, il suo file e i suoi tempi restano quelli della frase intera */
+  pezzi?: Pezzo[];
+}
+
+/** Un pezzo di una frase mostrata a pezzi: il suo testo e i suoi quattro tempi sullo schermo, come quelli di una frase. */
+export interface Pezzo {
+  testo: string;
   entra: number;
   pieno: number;
   esce: number;
@@ -569,6 +585,17 @@ export function regia(battute: readonly Battuta[], opzioni: { voce?: boolean; co
       const a = i + 1 < rr.length ? firma.parole[rr[i + 1].prima] - 0.35 : firma.fine + 0.3;
       righe.push({ testo: x.testo, da: r2(da), a: r2(Math.max(da + 0.8, a)) });
     });
+    // in basso, una frase per volta: quella che la penna sta scrivendo. Tutta insieme, l'ultima («Carico: nessuno.») si
+    // leggeva una decina di secondi prima che la penna ci arrivasse
+    if (righe.length > 1) {
+      const cambio = (k: number) => r2(righe[k].da - A_PEZZI.anticipo);
+      firma.pezzi = righe.map((x, i) => {
+        const ultimo = i + 1 === righe.length;
+        const entra = i ? cambio(i) : firma.entra, via = ultimo ? firma.via : cambio(i + 1), lungo = via - entra;
+        const sale = i ? A_PEZZI.entra : firma.pieno - firma.entra, cala = ultimo ? firma.via - firma.esce : A_PEZZI.esce;
+        return { testo: x.testo, entra, pieno: r2(entra + Math.min(sale, lungo * 0.45)), esce: r2(via - Math.min(cala, lungo * 0.35)), via };
+      });
+    }
   }
   // «La prima nota»: la luce del reattore comincia contro quella del seme, e il seme la raggiunge
   const N2 = frase("N2"), N3 = frase("N3"), N4 = frase("N4"), accordo = tratto("accordo"), luci = tratto("luci"), carta = tratto("registro");
@@ -895,9 +922,23 @@ export function luceDelTratto(x: Tratto, t: number): number {
 }
 
 /** Quanto si vede il testo di una frase all'istante t (0–1). */
-export function opacitaDetta(d: Detta, t: number): number {
+export function opacitaDetta(d: Pick<Detta, "entra" | "pieno" | "esce" | "via">, t: number): number {
   if (t < d.entra || t >= d.via) return 0;
   return t < d.pieno ? morbido(fra(t, d.entra, d.pieno)) : t > d.esce ? 1 - morbido(fra(t, d.esce, d.via)) : 1;
+}
+
+/** Una scritta della banda in basso: una frase intera, o un pezzo della riga del registro. `sale`: entra salendo
+ *  appena, come ogni frase; i pezzi dopo il primo si danno solo il cambio, senza muoversi. */
+export interface Scritta extends Pezzo {
+  detta: Detta;
+  sale: boolean;
+}
+
+/** Le scritte della banda in basso, in ordine: una per frase, e per la riga del registro una per pezzo. */
+export function scritteInBasso(r: Regia): Scritta[] {
+  return r.dette.flatMap((d) =>
+    d.pezzi ? d.pezzi.map((x, i) => ({ ...x, detta: d, sale: i === 0 })) : [{ testo: d.testo, entra: d.entra, pieno: d.pieno, esce: d.esce, via: d.via, detta: d, sale: true }],
+  );
 }
 
 export function fra(t: number, a: number, b: number): number {

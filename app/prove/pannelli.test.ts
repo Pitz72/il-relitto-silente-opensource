@@ -118,7 +118,8 @@ test("i loghi e l'intro: un clic li salta, ma non nel primo secondo; i loghi seg
   assert.match(i, /if \(revisione \|\| !pronta \|\| inAttesa\.current\) return;\s+if \(tempo\.current < GUARDIA_DEL_CLIC/);
   // il clic vale da tutta la finestra (le fasce nere di uno schermo 16:10), e lo schermo lo dice
   assert.match(i, /onClick=\{saltaColClic\}/);
-  assert.match(i, /clic o Esc · salta/);
+  // l'invito è in tre pezzi, perché dove non ha posto su una riga va su due (documento 43, §28)
+  assert.match(i, /<span>clic o Esc<\/span>\s*<span className="punto">\{" · "\}<\/span>\s*<span>salta<\/span>/);
 });
 
 test("i bersagli piccoli: «diario», «menu» e «continua ↓» sono alti almeno 36 px", () => {

@@ -1058,7 +1058,9 @@ export default function Intro({
         {S.blocchi.filter((b) => b.voce !== "titolo" && b.voce !== "apparecchio").map(blocco)}
         <div className="suono" ref={suono} aria-hidden="true" />
         <div className="salta" ref={salta} aria-hidden="true">
-          clic o Esc · salta
+          <span>clic o Esc</span>
+          <span className="punto">{" · "}</span>
+          <span>salta</span>
         </div>
         <div className="solo-lettori" ref={annuncio} aria-live="polite" />
         {!pronta && <div className={`preparazione${errore ? " errore" : ""}`}>{errore ?? "Preparazione…"}</div>}

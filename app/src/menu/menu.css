@@ -150,11 +150,17 @@
 @media (max-height: 800px) {
   .pannello.registro-finali { max-height: 95cqh; padding-block: 1.7cqw; }
 }
+/* «Testo: grande»: crescono anche la targa, le date, i titoli e le righe del registro, un quinto come il resto del
+   gioco (prima cresceva solo il titolo del pannello: documento 43, §28). Perché le sei righe restino in vista senza
+   scorrere, la pagina si allarga di un quinto anche lei (le righe vanno a capo negli stessi punti), prende un poco
+   più di finestra, e i margini fra una riga e l'altra si stringono */
+.relitto-app[data-testo="grande"] .pannello.registro-finali { --grande: 1.2; width: min(1032px, 86cqw); max-height: 96cqh; padding-block: 1.7cqw; }
+.relitto-app[data-testo="grande"] .registro-finali .registro-righe li { min-height: 2.6em; padding: .5em 0 .4em; }
 .registro-targa {
   margin: -.6cqw 0 1.4cqw;
   font-family: var(--stencil);
   font-weight: 700;
-  font-size: max(12px, .78cqw);
+  font-size: calc(max(12px, .78cqw) * var(--grande, 1));
   letter-spacing: .3em;
   text-transform: uppercase;
   color: var(--targa);
@@ -170,13 +176,13 @@
   border-bottom: 1px solid color-mix(in srgb, var(--bordo) 90%, var(--tenue));
 }
 .registro-righe li.vuota { border-bottom-style: dashed; border-bottom-color: color-mix(in srgb, var(--bordo) 80%, transparent); }
-.registro-data { font-family: var(--mono); font-size: max(12px, .72cqw); letter-spacing: .06em; color: var(--tenue); }
-.registro-titolo { font-family: var(--serif); font-style: italic; font-size: max(18px, 1.3cqw); color: var(--testo); }
+.registro-data { font-family: var(--mono); font-size: calc(max(12px, .72cqw) * var(--grande, 1)); letter-spacing: .06em; color: var(--tenue); }
+.registro-titolo { font-family: var(--serif); font-style: italic; font-size: calc(max(18px, 1.3cqw) * var(--grande, 1)); color: var(--testo); }
 .registro-riga {
   grid-column: 2;
   margin-top: .25em;
   font-family: var(--mono);
-  font-size: max(12px, .78cqw);
+  font-size: calc(max(12px, .78cqw) * var(--grande, 1));
   line-height: 1.5;
   letter-spacing: .02em;
   color: color-mix(in srgb, var(--testo) 88%, var(--tenue));

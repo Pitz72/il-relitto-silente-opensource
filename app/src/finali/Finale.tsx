@@ -43,7 +43,7 @@ import { BANDA, otticaOblo } from "../intro/plancia";
 import { FUGA, MUSO, PARTENZA, Scala, SOLA, SOLE_NAVE } from "../intro/scala";
 import { tipografico, type Battuta } from "./frasi";
 import { PlanciaDelFinale, PIENO, posa, type Interno, type Stato } from "./plancia";
-import { APERTURA, battito, CASSETTO, datiPerIlSuono, formatoTempo, fra, giroA, lancettaA, LETTERE, luceDelTratto, metamorfosiA, morbido, nomi, ondaA, opacitaDetta, radioA, regia, respiro, scrittaA, SPEGNE, tecaA, trattoA, VOLTA, type Apertura, type Chiusa, type Momenti, type Regia, type Ripresa } from "./regia";
+import { APERTURA, battito, CASSETTO, datiPerIlSuono, formatoTempo, fra, giroA, lancettaA, LETTERE, luceDelTratto, metamorfosiA, morbido, nomi, ondaA, opacitaDetta, radioA, regia, respiro, scrittaA, scritteInBasso, SPEGNE, tecaA, trattoA, VOLTA, type Apertura, type Chiusa, type Momenti, type Regia, type Scritta, type Ripresa } from "./regia";
 import { disegnaRegistro, disegnaRegistroVersoCielo, scriviSulCielo, type Area } from "./registro";
 import Titoli, { type TitoliVivi } from "../riconoscimenti/Titoli";
 import "../stile/caratteri.css";
@@ -149,6 +149,10 @@ type QuadNorm = readonly [readonly [number, number], readonly [number, number], 
 const RADAR_MANO: QuadNorm = [[0.5227, 0.0086], [0.6472, 0.0076], [0.6610, 0.2632], [0.5384, 0.2898]];
 const RADAR_MANI: QuadNorm = [[0.5768, -0.0918], [0.6991, -0.1075], [0.7140, 0.1830], [0.5962, 0.2362]];
 const RADAR_RIPIANO: QuadNorm = [[0.3402, -0.5930], [0.7428, -0.4887], [0.7837, 0.2375], [0.3836, 0.2846]];
+/** Dove il seme è acceso (la mano che si apre, il ripiano), lo schermo verde del radar che gli sta dietro resta a metà
+ *  luce: a luce piena era acceso quanto il seme, e di verde acceso deve restare il seme (documento 43, §28). Dove il
+ *  seme non c'è (le mani vuote, il palmo di «Mani vuote») lo schermo resta pieno. */
+const RADAR_DIETRO_AL_SEME = 0.5;
 
 /** Disegna dal vivo lo schermo verde del radar vuoto dentro la cornice del monitor sfocato in `ripiano` e `pugno`,
  *  così la spazzata del radar continua a girare allo stesso passo della plancia 3D (3 s/giro) senza mai fermarsi! */
@@ -161,6 +165,7 @@ function disegnaRadarSuFoto(
   quad: QuadNorm,
   sfocaPx: number,
   fermo: boolean,
+  luce = 1,
 ): void {
   // Mappa un punto normalizzato (nx, ny) dell'immagine sorgente nel rettangolo visibile `q` dopo il crop di `posa2`
   const sx0 = c.x * (1 - 1 / vicino);
@@ -283,6 +288,12 @@ function disegnaRadarSuFoto(
   rimShadow.addColorStop(1, "rgba(180,220,210,0.06)");
   g.fillStyle = rimShadow;
   g.fillRect(q.x, q.y, q.w, q.h);
+
+  // 6. Lo schermo più basso (`luce` sotto 1): un velo nero su tutto il vetro, dentro lo stesso ritaglio
+  if (luce < 1) {
+    g.fillStyle = `rgba(0,0,0,${(1 - luce).toFixed(3)})`;
+    g.fillRect(q.x, q.y, q.w, q.h);
+  }
   g.restore();
 }
 /** «Mani vuote»: dove sta sulla visiera del casco la cifra dell'aria (i vertici in 0–1 dell'immagine, come qui sopra: la
@@ -1093,6 +1104,10 @@ export default function Finale({
   const R = useMemo(() => regia(battute, { voce: opzioni.voce, computer: opzioni.computer, apertura, chiusa }), [battute, opzioni.voce, opzioni.computer, apertura, chiusa]);
   const reg = useRef<Regia>(R);
   reg.current = R;
+  // le scritte della banda in basso: una per frase; la riga del registro, una per pezzo (una frase per volta, con la penna)
+  const inBasso = useMemo(() => scritteInBasso(R), [R]);
+  const basso = useRef<Scritta[]>(inBasso);
+  basso.current = inBasso;
   // oltre la fine della scena, con la chiusa sulle stelle (o carta-stelle): nel gioco i titoli di coda vanno con il
   // loro orologio, finché non finiscono; nella revisione sono tanti secondi in più sulla barra
   const titoliSulCielo = chiusa === "stelle" || chiusa === "carta-stelle";
@@ -1545,20 +1560,20 @@ export default function Finale({
               posa2(I.seme.manoSpenta, 2400, 1004, vicino, SEME_MANO, ferma);
             }
             if (I.seme.luci) posa2(I.seme.luci.manoAccesa, 2400, 1004, vicino, SEME_MANO, verde);
-            disegnaRadarSuFoto(g, q, vicino, SEME_MANO, t, RADAR_MANO, 4.6, fermo);
+            disegnaRadarSuFoto(g, q, vicino, SEME_MANO, t, RADAR_MANO, 4.6, fermo, RADAR_DIETRO_AL_SEME);
           } else if (I.seme?.luci && rip === "ripiano") {
             // la camera si accosta pianissimo, a velocità costante, dal primo all'ultimo fotogramma
             const vicino = fermo ? 1 : 1 + (VICINO_RIPIANO - 1) * fra(t, tr.inizio, tr.fine);
             posa2(I.seme.luci.ripianoSpento, 2400, 1004, vicino, SEME_RIPIANO);
             posa2(I.seme.luci.ripianoAcceso, 2400, 1004, vicino, SEME_RIPIANO, battito(mo, t));
-            disegnaRadarSuFoto(g, q, vicino, SEME_RIPIANO, t, RADAR_RIPIANO, 3.0, fermo);
+            disegnaRadarSuFoto(g, q, vicino, SEME_RIPIANO, t, RADAR_RIPIANO, 3.0, fermo, RADAR_DIETRO_AL_SEME);
           } else if (I.seme?.luci && rip === "accordo") {
             // «La prima nota»: la stessa inquadratura, più in penombra; il verde del seme e l'ambra del reattore, che
             // arriva da destra, battono ognuno per conto suo, e poi insieme
             const vicino = fermo ? VICINO_RIPIANO : VICINO_RIPIANO + (VICINO_ACCORDO - VICINO_RIPIANO) * fra(t, tr.inizio, tr.fine);
             posa2(I.seme.luci.ripianoSpento, 2400, 1004, vicino, SEME_RIPIANO);
             posa2(I.seme.luci.ripianoAcceso, 2400, 1004, vicino, SEME_RIPIANO, battito(mo, t));
-            disegnaRadarSuFoto(g, q, vicino, SEME_RIPIANO, t, RADAR_RIPIANO, 3.0, fermo);
+            disegnaRadarSuFoto(g, q, vicino, SEME_RIPIANO, t, RADAR_RIPIANO, 3.0, fermo, RADAR_DIETRO_AL_SEME);
             g.fillStyle = `rgba(0,0,0,${PENOMBRA})`;
             g.fillRect(q.x, q.y, q.w, q.h);
             if (I.ripianoAmbra) {
@@ -1758,10 +1773,10 @@ export default function Finale({
       // 4. le frasi: solo se la voce non si sente, o se chi gioca le vuole anche scritte; e una frase che la voce
       // non ha (un testo cambiato dopo le registrazioni) si legge comunque
       let parla = "";
-      R.dette.forEach((d, i) => {
+      basso.current.forEach((d, i) => {
         const el = testi.current[i];
         if (!el) return;
-        const op = d.sentita && !o.scritte ? 0 : opacitaDetta(d, t);
+        const op = d.detta.sentita && !o.scritte ? 0 : opacitaDetta(d, t);
         if (op <= 0) {
           if (el.style.visibility !== "hidden") {
             el.style.opacity = "0";
@@ -1771,10 +1786,11 @@ export default function Finale({
         }
         const entra = morbido(fra(t, d.entra, d.pieno));
         const esce = t > d.esce ? morbido(fra(t, d.esce, d.via)) : 0;
-        const sfocaTesto = fermo ? 0 : (1 - entra) * 5 + esce * 2.5;
+        // un pezzo della riga del registro che dà il cambio a quello di prima non sale e si sfoca meno: resta una riga sola
+        const sfocaTesto = fermo ? 0 : (1 - entra) * (d.sale ? 5 : 2.5) + esce * 2.5;
         el.style.opacity = String(op);
         el.style.filter = sfocaTesto > 0.05 ? `blur(${((sfocaTesto * H) / 1080).toFixed(2)}px)` : "";
-        el.style.transform = fermo ? "" : `translateY(${((1 - entra) * 0.45).toFixed(3)}cqw)`;
+        el.style.transform = fermo || !d.sale ? "" : `translateY(${((1 - entra) * 0.45).toFixed(3)}cqw)`;
         el.style.visibility = "visible";
         if (op > 0.5) parla = d.testo;
       });
@@ -1965,7 +1981,7 @@ export default function Finale({
   }, []);
 
   const adesso = R.tratti.length ? trattoA(R, mostrato) : null;
-  const frase = (d: Regia["dette"][number], i: number) => (
+  const frase = (d: Scritta, i: number) => (
     <div key={i} ref={(el) => void (testi.current[i] = el)} className="detta" aria-hidden="true">
       <span>{tipografico(d.testo)}</span>
     </div>
@@ -1989,10 +2005,12 @@ export default function Finale({
         <div className="banda su" />
         <div className="banda giu" />
         {/* le frasi scritte, come sottotitoli: sotto il quadro, sopra la banda nera */}
-        {R.dette.map(frase)}
+        {inBasso.map(frase)}
         <div className="suono" ref={suono} aria-hidden="true" />
         <div className="salta" ref={salta} aria-hidden="true">
-          clic o Esc · salta
+          <span>clic o Esc</span>
+          <span className="punto">{" · "}</span>
+          <span>salta</span>
         </div>
         <div className="solo-lettori" ref={annuncio} aria-live="polite" />
         {/* la chiusa sulle stelle (o carta-stelle): i titoli di coda salgono sul cielo della scena */}

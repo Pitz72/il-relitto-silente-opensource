@@ -72,6 +72,16 @@
 /* le didascalie dei suoni nella banda di sopra: sotto ci sono le frasi */
 .finale .suono { left: 10cqw; right: 10cqw; top: 5%; text-align: center; font-family: var(--serif); font-style: italic; font-size: max(13px, 1.15cqw); color: var(--didascalia); opacity: 0; }
 .finale .salta { right: 2.4cqw; bottom: 4.2%; font-family: var(--mono); font-size: max(12px, .78cqw); letter-spacing: .14em; color: var(--tenue); opacity: 0; }
+/* L'invito a saltare. Con «Testo: grande» cresce di un quinto, come il resto (restava a 12 punti). Dove su una riga
+   non ha posto va su due, «clic o Esc» sopra e «salta» sotto, a destra: con il testo grande, e nelle finestre sotto i
+   1538 punti, dove il minimo di 12 punti lo fa più largo del previsto. Su una riga arrivava sopra la fine delle frasi
+   più lunghe: nove punti a 1280 × 720 già prima, fino a quarantuno con il testo grande (documento 43, §28) */
+.finale[data-testo="grande"] .salta { font-size: max(14.5px, .94cqw); display: flex; flex-direction: column; align-items: flex-end; line-height: 1.35; }
+.finale[data-testo="grande"] .salta .punto { display: none; }
+@container (max-width: 1537px) {
+  .finale .salta { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.35; }
+  .finale .salta .punto { display: none; }
+}
 .finale .preparazione { inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--tenue); }
 .finale .preparazione.errore { color: #ff8a80; white-space: pre-wrap; text-transform: none; letter-spacing: 0; padding: 24px; }
 .finale .solo-lettori { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
