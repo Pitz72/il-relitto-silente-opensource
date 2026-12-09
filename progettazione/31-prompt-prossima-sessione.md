@@ -143,8 +143,12 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
     dell’eco, il groviglio tagliato nella fuga, la firma sulla placca, `VI-077`.
   - *Un’immagine con la nave di prima:* l’ovale in alto a destra sullo scafo (`app/public/viste/scafo.webp`, da
     `strumenti/viste/scafo.py`, che usa ancora `prua.webp`). Va rifatta con il modello, come il poster e la copertina.
-  - *Tecnica:* **Tauri 2.13.0 è uscita il 28 novembre** (con `rust-version` 1.92): si può fare l’aggiornamento che aspettava
-    l’avviso di GitHub su `glib` (poi controllare la versione Linux). L’avviso «aria-hidden» su «Carica». Linux mai provato su
+  - *Tecnica:* ~~Tauri 2.13.0~~ **fatto** la notte stessa (l’autore: «aggiorna librerie»; commit `8005b25`, CHANGELOG,
+    «Sicurezza»): Tauri 2.13.0, `glib` 0.22.11, `ws` 8.23.2, React, Vite e le altre compatibili; Pyodide e IBM Plex Mono restano
+    com’erano, di proposito. Provato: 207 prove, `cargo test`, i sei finali e i salvataggi nell’eseguibile, «Vivi» e «Due
+    lettere» per intero, nessun errore né avviso. ~~L’avviso «aria-hidden» su «Carica»~~ **corretto** nello stesso commit: era
+    il fuoco che restava sul menu quando il primo posto è vuoto. Chiusi anche i 24 `pip list --outdated` appesi dal 26–27
+    novembre (li lanciava UniGetUI, non il progetto). Linux mai provato su
     una macchina vera; la firma per Windows (SmartScreen) è una sua decisione di spesa. Le prove a mano mai fatte (documento 36):
     le cuffie collegate a metà partita, morire e annullare, chiudere con la X e riprendere, la modalità scritta con NVDA.
   - *La prova che manca:* l’ultima beta pubblica è la 17 (25 novembre); da allora 57 commit (i sei finali, l’intro in 3D, le
