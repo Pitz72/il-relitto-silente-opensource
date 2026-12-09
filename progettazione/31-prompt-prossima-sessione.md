@@ -18,7 +18,8 @@
 
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
-Aggiornato il 9 dicembre 2026, la sera: **la nave affiancata è nel gioco** (documento 43, §28). L’autore ha chiesto il mio consiglio sulla prova del boccaporto e poi ha detto «Sì, mettila»: nella scena di «Due lettere» sullo scafo la Santa Maria ora sta sopra William, come nel progetto della nave. Gli ho mandato il filmato e i confronti. **Il cavo di sicurezza resta tranciato, come dice il testo**: alla mia domanda ha chiesto «come dovrebbe essere?», e alla risposta ha detto «Sì, lascialo così» (in «Dove siamo», la prima voce). Di questa sessione non resta nessuna domanda aperta. Nessuna beta.
+Aggiornato il 9 dicembre 2026, a notte: **la verifica generale** chiesta dall’autore dopo i sei finali («il gioco, dal punto di vista della costruzione, è completo. Mancano solo i doppiaggi e il sound design. Dammi un riscontro»). La risposta: la costruzione è completa e tutte le prove passano; oltre a voce e suono restano poche cose, elencate in «Dove siamo», la prima voce. Niente cambiato nel gioco. Nessuna beta.
+Prima, la sera: **la nave affiancata è nel gioco** (documento 43, §28). L’autore ha chiesto il mio consiglio sulla prova del boccaporto e poi ha detto «Sì, mettila»: nella scena di «Due lettere» sullo scafo la Santa Maria ora sta sopra William, come nel progetto della nave. Gli ho mandato il filmato e i confronti. **Il cavo di sicurezza resta tranciato, come dice il testo**: alla mia domanda ha chiesto «come dovrebbe essere?», e alla risposta ha detto «Sì, lascialo così» (in «Dove siamo», la prima voce). Di questa sessione non resta nessuna domanda aperta. Nessuna beta.
 Prima, lo stesso giorno, a mezzogiorno: **la verifica d’insieme dei sei finali** (documento 43, §28), chiesta dall’autore dopo la chiusura della mattina («verifica la corretta integrazione dei sei finali e controlla se l’aspetto estetico può essere migliorato»). Sei su sei nell’eseguibile vero, come installato e con la voce provvisoria; due piccoli difetti corretti (il «Registro dei finali» che non si chiudeva nelle finestre piccole, uno scatto prima che la mano si apra). **Quattro proposte sull’aspetto aspettano il suo sì o il suo no** (in «Dove siamo», con le immagini). Nessuna beta.
 Prima, il 9 dicembre 2026, in mattinata, quando l’autore ha chiuso la sessione: «salva tutto, allinea tutto e per ora ci fermiamo qui». **Tutti e sei i finali hanno la loro scena e sono approvati** («Approvo questi tristi finali»; documento 43, §19–27); la consegna di Leonardo del 9 dicembre è nel gioco (294 su 616, tre da rifare per «schermi»), copione e rapporto sono già da lui. Sulla saga (tre storie, in tutte William porta via solo il seme e lo tiene segreto): «Vivi» è la storia vera, gli altri finali sono quello che sarebbe potuto succedere e non hanno conseguenze nei seguiti; le conseguenze delle altre scelte le penserà lui «a suo tempo» (detto «d’accordo» alla mia proposta). Tutto su GitHub, prove verdi, niente di rilasciato. Alla prossima: quello che sceglie lui. Da proporgli: le frasi nuove dei finali nel copione di Leonardo (oggi le dice la voce provvisoria), e una beta con i sei finali quando lo dice lui.
 Prima, il 7 dicembre 2026 (chiusura dell’intervento di Antigravity, versione `0.2.5-beta.18`): **il rifacimento 3D completo del finale «Vivi»** (airlock 3D con una tuta, casco e caduta POV, plancia 3D dal vivo con poster, console satinata, radio `CH-04`, 4 monitor di destra animati in sequenza, nuovo guanto EVA, seme bioluminescente con radar vivo, deriva orbitale di `sola`, nuova frase `R2`, voce di William su `V16` e chiusa `carta-stelle` con titoli sul cielo) **è approvato dall’autore, attivato in `Relitto.tsx` e integrato in `main`** (`0.2.5-beta.18`, nessun tag creato, `origin/main` allineato e prove verdi; vedi nota in cima e documento 43, §17).
@@ -28,7 +29,7 @@ Prima, il 6 dicembre 2026: **la nuova versione di «Vivi» costruita e filmata**
 Prima, il 5 dicembre 2026, a notte fonda: **le sue quattro note sul filmato di «Vivi»** (documento 43, §14). Le due sul testo sono fatte; le due sull’immagine (il nero dell’apertura, la chiusa sulle stelle) aspettano il suo sì, con un bozzetto consegnato. Alla prossima: le sue risposte (documento 43, §9), poi il filmato rifatto; poi gli altri cinque finali, uno alla volta.
 Prima, la stessa notte: **la scena del finale «Vivi» costruita per intero**, con la voce provvisoria, dentro la partita, e il suo filmato consegnato (documento 43, §13).
 Prima, lo stesso giorno: lo storyboard delle scene dei finali (documento 43) con le sue risposte e l’anteprima della luce.
-Prima, il 2 dicembre 2026: undici prese nuove di Leonardo (VI-053…063, la serra e il vivaio) verificate, ascoltate dall'autore nei tre punti dubbi («gli audio sono corretti»), integrate; 257 prese su 616 (41,7 %), 359 da registrare, niente da rifare. Copione e rapporto del 2 dicembre in Download; copia di sicurezza in F:\Backup. Nessuna beta.
+Prima, il 2 dicembre 2026: undici prese nuove di Leonardo (VI-053…063, la serra e il vivaio) verificate, ascoltate dall’autore nei tre punti dubbi («gli audio sono corretti»), integrate; 257 prese su 616 (41,7 %), 359 da registrare, niente da rifare. Copione e rapporto del 2 dicembre in Download; copia di sicurezza in F:\Backup. Nessuna beta.
 Aggiornato l’ultima volta il 26 novembre 2026, a notte: trenta prese di Leonardo, le voci della nave alzate, l’avviso di GitHub studiato; chiusura su sua richiesta («quando le prove sono finite per ora allinea e salva tutto e poi nelle prossime sessioni ci occuperemo di eventuali problemi residui. Per ora, da me è tutto»). Tutto su GitHub, prove verdi, niente di rilasciato. Alla prossima: i **problemi residui** (in «Dove siamo», la prima voce).
 Prima, il 25 novembre 2026, in mattinata (con Opus 5.5: Fable l’ha lasciato lui, per la quota): le sue cinque risposte fatte, il nuovo logo di Runtime Multimedia, la cartella del gioco vecchio fuori dal ramo principale, e **la beta 17 pubblicata** su suo ordine (in «Dove siamo», le prime voci). Alla prossima: le sue note sulle beta 16 e 17, poi quello che sceglie dal resoconto che gli ho dato (la sessione dei brani e dei suoni, le quattro frasi della storia, la revisione estetica…).
 Prima, lo stesso giorno, più tardi: le sue cinque risposte e quello che ne è seguito; la sessione sospesa a metà su sua richiesta, per passare a un altro modello.
@@ -125,7 +126,36 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 
 ## Dove siamo (9 dicembre 2026)
 
-- **«Due lettere» sullo scafo con la nave affiancata: fatta, e il cavo di sicurezza resta tranciato (da qui si riparte).** La
+- **La verifica generale, a costruzione finita (da qui si riparte).** L’autore, la notte del 9 dicembre: «Con la chiusura dei
+  sei finali il gioco, dal punto di vista della costruzione, è completo. Mancano solo i doppiaggi e il sound design. Dammi un
+  riscontro». Il riscontro: **sì, la costruzione è completa**, con le poche cose qui sotto che non sono né voce né suono.
+  - *Le prove, sul computer, da `46437ed`:* tutte passate. Il collaudo dei finali (6 dichiarati, 6 raggiunti), i 20 percorsi,
+    i 20 a pulsanti, i soli menu (6 finali su 6), 715 salvataggi, 87 eventi del suono, il diario, i comandi scritti («Tutto
+    uguale»), la tipografia sulle 1202 stringhe dei `.fav`, le 206 prove dell’app, le versioni, i riconoscimenti; il bilancio
+    dell’aria sulle tre partite da principiante e sulle partite verosimili (fuga a metà e piena), in linea con il documento
+    33, §12. Su GitHub l’ultimo flusso è verde nelle due parti. Il pomeriggio, sei finali su sei nell’eseguibile vero.
+  - *Cinque risposte dei `.fav` ancora sbagliate*, note da novembre, da studiare e proporgli una per una (toccano i `.fav`):
+    con il seme in mano «esamina la teca» dice ancora «sopra, il seme fluttua libero» (`VI-036`; **riprovato stasera**:
+    succede); «prendi il seme» scritto davanti alla teca chiusa risponde «Non vedo ‘il seme’ qui.» (`VI-044`, solo nei comandi
+    scritti; **riprovato**); «ricarica la tuta» e «togli la tuta» fuori posto; la voce dei nomi riascoltata nella fuga (serve
+    una frase sua); le tre regole che non scattano mai, una con la presa di Leonardo che non suona (revisione 37, L35–L36, e il
+    commento di `aria.fav`, L38). Mai giocati da un percorso: il nodo «prezzo», il sonaglio mostrato all’Anziano, il ritorno
+    dell’eco, il groviglio tagliato nella fuga, la firma sulla placca, `VI-077`.
+  - *Un’immagine con la nave di prima:* l’ovale in alto a destra sullo scafo (`app/public/viste/scafo.webp`, da
+    `strumenti/viste/scafo.py`, che usa ancora `prua.webp`). Va rifatta con il modello, come il poster e la copertina.
+  - *Tecnica:* **Tauri 2.13.0 è uscita il 28 novembre** (con `rust-version` 1.92): si può fare l’aggiornamento che aspettava
+    l’avviso di GitHub su `glib` (poi controllare la versione Linux). L’avviso «aria-hidden» su «Carica». Linux mai provato su
+    una macchina vera; la firma per Windows (SmartScreen) è una sua decisione di spesa. Le prove a mano mai fatte (documento 36):
+    le cuffie collegate a metà partita, morire e annullare, chiudere con la X e riprendere, la modalità scritta con NVDA.
+  - *La prova che manca:* l’ultima beta pubblica è la 17 (25 novembre); da allora 57 commit (i sei finali, l’intro in 3D, le
+    prese di Leonardo) e nessuno ha giocato la partita intera di oggi. Le beta 16 e 17 lui non le ha giocate. Raccomandato:
+    una beta con i sei finali, da giocare lui dall’inizio alla fine, prima di voce e suono. Il numero 18 è già in
+    `versione.json` senza essere stato pubblicato.
+  - Dentro «voce e suono» stanno anche: il capitolo dei finali da registrare (il copione da rifare una volta prima, e la riga
+    del registro nel ripiego di `ponte.py`), le tre «schermi» da rifare; gli effetti e gli ambienti con ElevenLabs, un posto
+    per «Hull of the Ancient», le due «Havela», i silenzi delle riprese da fuori nei finali, il respiro nel casco.
+
+- **«Due lettere» sullo scafo con la nave affiancata: fatta, e il cavo di sicurezza resta tranciato.** La
   sera del 9 dicembre ha detto **«Sì, mettila»**, e la scena sullo scafo con la nave affiancata è nel gioco (documento 43, §28,
   «La nave affiancata, nel gioco»): William seduto in basso a sinistra sullo scafo nero, il fianco della Santa Maria sopra di
   lui, il boccaporto dritto con la lampada in cima e la pedana sotto; dal casco, il boccaporto visto da sotto. Portandola nel
