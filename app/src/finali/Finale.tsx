@@ -335,9 +335,10 @@ function disegnaCifra(g: CanvasRenderingContext2D, q: Area, vicino: number, c: {
   g.restore();
 }
 /** «Due lettere»: dove guarda la camera che si accosta, e di quanto. Lui seduto (dentro e sullo scafo), le sue mani in
- *  grembo, la placca; le lettere riempiono lo schermo (i solchi sono larghi poco meno di metà del quadro) */
-const CENTRO_DUE = { dentro: { x: 0.4, y: 0.66 }, scafo: { x: 0.26, y: 0.74 } };
-const MANI_DUE = { dentro: { x: 0.385, y: 0.8 }, scafo: { x: 0.27, y: 0.86 } };
+ *  grembo, la placca; le lettere riempiono lo schermo (i solchi sono larghi poco meno di metà del quadro). Sullo scafo i due
+ *  punti sono il petto e le mani come li stampa `due_lettere_luoghi.py scafo` («nel quadro»): se la scena cambia, cambiano. */
+const CENTRO_DUE = { dentro: { x: 0.4, y: 0.66 }, scafo: { x: 0.36, y: 0.76 } };
+const MANI_DUE = { dentro: { x: 0.385, y: 0.8 }, scafo: { x: 0.41, y: 0.84 } };
 const CENTRO_PLACCA = { x: 0.42, y: 0.62 };
 const CENTRO_LETTERE = { x: 0.5, y: 0.5 };
 const VICINO_DUE = 1.08;

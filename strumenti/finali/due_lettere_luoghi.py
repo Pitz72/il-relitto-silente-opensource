@@ -4,7 +4,8 @@
 
   dentro     William seduto contro una parete della nave, piccolo; e la stessa sala vista dal suo casco, in piedi
   groviglio  la stessa inquadratura nella sala delle teche: i filamenti che arrivano (`PASSI_GROVIGLIO` fotogrammi)
-  scafo      William seduto sullo scafo nero, e il portello della Santa Maria con la sua luce gialla; e la stessa vista dal casco
+  scafo      William seduto sullo scafo nero, con la Santa Maria affiancata che gli sta sopra e il boccaporto con la sua luce
+             gialla; e il boccaporto visto dal suo casco, in piedi, da sotto
   placca     la placca di L.V., con le due lettere di William accanto alle sue
 La nave è quella di `strumenti/nave/modello.py`, il casco quello dell'airlock (`Downloads/TEST 3D`, che non si risalva), il
 colore delle voci quello di «La stiva piena». In metri.
@@ -18,7 +19,8 @@ from pathlib import Path
 
 import bpy
 import numpy as np
-from mathutils import Euler, Vector, noise
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Matrix, Vector, noise
 
 QUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(QUI))
@@ -354,6 +356,41 @@ def stelle(sc, forza=1.0):
     l.new(conto("ADD", tot, 0.0016), bg.inputs[1])
 
 
+#: La Santa Maria è AFFIANCATA al relitto (documento 38, N5): tutto il fianco destro di fronte allo scafo nero, che dal boccaporto
+#: sta «a pochi metri». Il fianco è a y = 6,5 e il bordo della pedana a 7,9: lo scafo nero, sotto il boccaporto, a 10,3. Per chi
+#: sta sul relitto il «giù» è lo scafo nero (+y della nave) e il «su» è la nave (-y): la nave gli sta sopra, coricata sul fianco.
+#: Fino al 9 dicembre 2026 lo scafo nero faceva da pavimento sotto la pedana, contro il progetto: una libertà non detta.
+SCAFO_NERO = 10.3
+#: da una scena con la z in alto a questa: (x, y, z) → (x, -z, y)
+SU = Matrix.Rotation(math.radians(90), 4, "X")
+
+
+def terra(x, z):
+    """Lo scafo nero: quanto vale y in quel punto. Appena convesso, e il punto più vicino alla nave è sotto il boccaporto."""
+    return SCAFO_NERO + ((x - 73.0) ** 2 + (z - 2.0) ** 2) / 900.0 - 0.10 * noise.noise(Vector((x, z, 0.0)) * 0.11)
+
+
+def sopra(x, z, h=0.0):
+    """Il punto a `h` metri sopra lo scafo nero, verso la nave."""
+    return Vector((x, terra(x, z) - h, z))
+
+
+def cavo(sc, nome, punti, mat):
+    """Un cavo che non pesa: una curva di Bézier, per ogni punto (dove, la maniglia prima, la maniglia dopo)."""
+    cu = bpy.data.curves.new(nome, "CURVE")
+    cu.dimensions, cu.bevel_depth, cu.use_fill_caps = "3D", 0.012, True
+    sp = cu.splines.new("BEZIER")
+    sp.bezier_points.add(len(punti) - 1)
+    sp.resolution_u = 48
+    for q, (dove, prima, dopo) in zip(sp.bezier_points, punti):
+        q.handle_left_type = q.handle_right_type = "FREE"
+        q.co, q.handle_left, q.handle_right = dove, prima, dopo
+    cu.materials.append(mat)
+    o = bpy.data.objects.new(nome, cu)
+    sc.collection.objects.link(o)
+    return o
+
+
 def scafo():
     sys.path.insert(0, str(QUI.parent / "nave"))
     import misure as MN
@@ -361,44 +398,90 @@ def scafo():
     sc = T.scena_vuota(W, H, CAMPIONI)
     N.costruisci()
     stelle(sc)
-    # lo scafo nero: appena convesso, sotto la pedana
+    # lo scafo nero, di fronte al fianco destro della nave
     nx = 260
     vs = []
     for j in range(nx):
         for i in range(nx):
-            dx, dy = -95 + 190 * i / (nx - 1), -95 + 190 * j / (nx - 1)
-            p = Vector((73 + dx, 12 + dy, 0))
-            p.z = -0.55 - (dx * dx + dy * dy) / 900.0 + 0.10 * noise.noise(p * 0.11)
-            vs.append(p)
+            x, z = 73 - 95 + 190 * i / (nx - 1), 2 - 95 + 190 * j / (nx - 1)
+            vs.append(sopra(x, z))
     fs = [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(nx - 1) for i in range(nx - 1)]
     me = bpy.data.meshes.new("Scafo_Nero")
     me.from_pydata(vs, [], fs)
     me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
     me.materials.append(D.mat_parete(False, 0.06))
     sc.collection.objects.link(bpy.data.objects.new("Scafo_Nero", me))
+    # William: seduto sullo scafo nero, la testa verso la nave, a poco più di quattro metri dalla lampada del boccaporto
     r, c = william(sc, 6.0)
-    qui = Vector((79.2, 12.4, -0.60))
-    r.location, r.rotation_euler = qui, Euler((0, 0, math.radians(-78)), "XYZ")
+    qui = sopra(75.45, 4.1)
+    r.matrix_world = Matrix.Translation(qui) @ SU @ Matrix.Rotation(math.radians(-78), 4, "Z")
+    bpy.context.view_layer.update()
+
+    def di_lui(v):
+        """Un punto nelle misure di lui (x di lato, -y davanti, z in alto), nella scena."""
+        return r.matrix_world @ Vector(v)
+
     luce(sc, "Uscita", "POINT", (MN.LUCE_USCITA["x"], 6.75, MN.LUCE_USCITA["z"] - 0.1), 210, (1.0, 0.76, 0.34), 0.10)
-    luce(sc, "Stelle", "SUN", (0, 0, 50), 0.075, (0.70, 0.84, 1.0), 0.3, (34, 44, 0))
+    luce(sc, "Stelle", "SUN", (0, 0, 0), 0.075, (0.70, 0.84, 1.0), 0.3, (-0.45, 0.30, -0.84))
     # la luce della sua tuta: a 2,2 watt di lui restava una sagoma nera sul nero (la luce media intorno alla figura 5 su 255);
     # a 10 si distingue, e la scena resta buia (documento 43, §28)
-    tuta = luce(sc, "Tuta", "POINT", qui + Vector((-0.95, 0.75, 0.80)), 10.0, (0.88, 0.95, 1.0), 0.06)
-    # il cavo di sicurezza, dal portello alla cintura
-    cu = bpy.data.curves.new("Cavo", "CURVE")
-    cu.dimensions, cu.bevel_depth = "3D", 0.012
-    sp = cu.splines.new("BEZIER")
-    sp.bezier_points.add(2)
-    for q, p in zip(sp.bezier_points, ((72.5, 6.2, 0.35), (75.4, 9.4, -0.55), qui + Vector((0.0, -0.14, 0.16)))):
-        q.co, q.handle_left_type, q.handle_right_type = p, "AUTO", "AUTO"
-    cu.materials.append(T.mat_piatto("Mat_Cavo", (0.30, 0.31, 0.30), 0.6))
-    sc.collection.objects.link(bpy.data.objects.new("Cavo", cu))
-    sc.camera = T.camera(sc, (77.7, 17.6, 0.22), (77.3, 8.0, 0.98), 29.0, None, (0, 0, 0))
+    tuta = luce(sc, "Tuta", "POINT", qui + SU.to_3x3() @ Vector((-0.95, 0.75, 0.80)), 10.0, (0.88, 0.95, 1.0), 0.06)
+    # Il cavo di sicurezza, come lo dice il testo (ingresso.fav, fuga.fav): entrando, il relitto l'ha tranciato. Il resto si
+    # srotola ancora dal boccaporto, passa sopra la pedana e sotto il corrimano, e scende nel varco che lui ha tagliato («dal
+    # bordo pende ancora il resto del mio cavo»); a lui ne resta un metro, alla cintura. Fuori non pesano: non si posano.
+    grigio = T.mat_piatto("Mat_Cavo", (0.30, 0.31, 0.30), 0.6)
+    capo, varco = Vector((72.5, 6.2, 0.35)), sopra(74.3, 2.2)
+    fondo = varco + Vector((0.06, 0.45, -0.10))
+    cavo(sc, "Cavo", [(capo, capo, capo + Vector((0.25, 2.9, 0.75))), (fondo, varco + Vector((-0.35, -1.5, -0.25)), fondo)], grigio)
+    # il moncone: dalla cintura lungo la coscia, lento, con il capo tranciato che si alza appena sopra gli stinchi
+    forma = (((-0.19, -0.07, 0.17), None, (-0.23, -0.22, 0.24)), ((-0.25, -0.46, 0.25), (-0.25, -0.36, 0.28), (-0.25, -0.56, 0.22)), ((-0.23, -0.78, 0.36), (-0.25, -0.68, 0.24), None))
+    moncone = cavo(sc, "Moncone", [(di_lui(q), di_lui(prima or q), di_lui(dopo or q)) for q, prima, dopo in forma], grigio)
+    # il varco: un taglio buio, a mandorla, largo quanto le sue spalle; a tre passi da dove siede
+    buio = bpy.data.materials.new("Mat_Varco")
+    n, _ = M.nodi(buio)
+    b = n["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (0, 0, 0, 1)
+    b.inputs["Specular IOR Level"].default_value, b.inputs["Roughness"].default_value = 0.0, 1.0
+    orlo = [varco + Vector((0, -0.004, 0))]
+    for k in range(40):
+        f = math.tau * k / 40
+        q = 1.0 / (abs(math.cos(f) / 0.44) ** 1.6 + abs(math.sin(f) / 0.27) ** 1.6) ** (1 / 1.6)
+        orlo.append(sopra(varco.x + q * math.cos(f + 0.5), varco.z + q * math.sin(f + 0.5), 0.004))
+    mv = bpy.data.meshes.new("Varco")
+    mv.from_pydata(orlo, [], [(0, 1 + k, 1 + (k + 1) % 40) for k in range(40)])
+    mv.materials.append(buio)
+    sc.collection.objects.link(bpy.data.objects.new("Varco", mv))
+
+    def nel_quadro(nome, cam, lui=True):
+        """Dove cadono nel quadro lui e il boccaporto, da sinistra e dall'alto. Il petto e le mani servono a `Finale.tsx`: sono
+        i due punti dove la camera si accosta (CENTRO_DUE.scafo, MANI_DUE.scafo)."""
+        def q(p):
+            v = world_to_camera_view(sc, cam, Vector(p))
+            return round(v.x, 3), round(1 - v.y, 3)
+        guanti = [v for o in c.objects if "Guanto" in o.name and o.type == "MESH" for v in (o.matrix_world @ w.co for w in o.data.vertices)]
+        di_lui_nel_quadro = ("il petto", q(di_lui((0, -0.05, 0.55))), "le mani", q(sum(guanti, Vector()) / len(guanti))) if lui else ()
+        print(f"[luoghi] {nome}, nel quadro:", *di_lui_nel_quadro, "il boccaporto", q((73.0, 6.5, 1.0)), "la lampada", q((73.0, 6.62, 2.6)),
+              "la pedana", q((73.0, 7.2, 0.0)), "il varco", q(varco), flush=True)
+
+    # La macchina da presa: bassa sullo scafo nero, quasi in asse con il boccaporto, guarda attraverso la nave (dal dorso verso
+    # il ventre) e non si inclina: il quadro sale con lo spostamento della lente. Così lui resta dritto, e la porta sta dritta
+    # nel quadro, con la lampada in cima e la pedana ai piedi: da sotto si schiaccia, ma si legge come una porta.
+    mm, basso, asse = 14.0, -0.165, 0.62    # la lente; la tangente sotto l'orizzonte al bordo basso; dove cade l'asse, da sinistra
+    cam = T.camera(sc, (0, 0, 0), (0, 0, -1), mm, None, (0, 0, 0))
+    cam.matrix_world = Matrix.Translation(sopra(73.4, 7.1, 0.30)) @ Matrix.Rotation(math.pi, 4, "Z")
+    cam.data.shift_x, cam.data.shift_y = 0.5 - asse, (basso + 18.0 * (H / W) / mm) * mm / 36.0
+    sc.camera = cam
+    nel_quadro("scafo", cam)
     rendi(sc, "scafo")
-    voci(sc, "scafo-voci", qui + Vector((-0.46, 0.06, 0.42)), 7.0)
-    for o in [*c.objects, tuta]:
+    voci(sc, "scafo-voci", qui + SU.to_3x3() @ Vector((-0.46, 0.06, 0.42)), 7.0)
+    # Dal suo casco, in piedi sullo scafo nero, prima di sedersi: il boccaporto è sopra di lui, a pochi metri, e lui lo guarda
+    # da sotto. Si mette dalla parte della lampada, e allora la porta gli sta dritta davanti.
+    for o in [*c.objects, tuta, moncone]:
         o.hide_render = True
-    sc.camera = T.camera(sc, (76.4, 15.2, 1.05), (75.6, 6.0, 1.95), 21.0, None, (0, 0, 0))
+    cam = T.camera(sc, (0, 0, 0), (0, 0, -1), 17.0, None, (0, 0, 0))
+    cam.matrix_world = Matrix.Translation(sopra(73.8, 4.8, 1.62)) @ Matrix.Rotation(math.radians(8), 4, "Y") @ Matrix.Rotation(math.pi, 4, "Z") @ Matrix.Rotation(math.radians(28), 4, "X")
+    sc.camera = cam
+    nel_quadro("visore-scafo", cam, lui=False)
     rendi(sc, "visore-scafo")
 
 

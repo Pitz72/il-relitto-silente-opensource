@@ -1225,11 +1225,51 @@ viste una per volta, e dice di quanto ognuna arriva rispetto alla penna.
   ventre, con una lente da 14 millimetri che non si inclina (il quadro sale con lo spostamento della lente): così William resta
   dritto e il boccaporto, visto da sotto, si schiaccia di meno. Il cavo di sicurezza, senza peso, non si posa: va dal portello
   all’anello sul petto restando sospeso.
-- È una prova fuori dal gioco: lo script (`prova_affiancata.py`) e le rese sono in `consegne/Revisione dei finali
-  2026-12-09/prova del boccaporto/`. Se l’autore dice sì entra in `scafo()`, e con lei vanno rifatte la luce delle voci
-  (`scafo-voci`), la vista dal casco (`visore-scafo`) e i due punti dove la camera si accosta (`CENTRO_DUE.scafo` e
-  `MANI_DUE.scafo` in `Finale.tsx`); il film delle lettere sullo scafo va riguardato per la luce gialla. **Aspetta la sua
-  risposta.**
+- La prova è nata fuori dal gioco: lo script (`prova_affiancata.py`) e le rese sono in `consegne/Revisione dei finali
+  2026-12-09/prova del boccaporto/`.
+
+**La nave affiancata, nel gioco** (l’autore, la sera del 9 dicembre 2026: «il tuo consiglio?»; e alla risposta, che era sì, ma
+con la pedana da lavorare: «Sì, mettila»). `scafo()` in `strumenti/finali/due_lettere_luoghi.py` è riscritta con la messa in
+scena della prova, e le tre immagini sono rese di nuovo: `scafo`, `scafo-voci` e `visore-scafo`. Rispetto alla prova che ha
+visto cambiano tre cose.
+
+- *La pedana.* Nella prova, vista di sbieco, era un pannello chiaro appeso al fianco. La macchina da presa ora è quasi in asse
+  con il boccaporto (1,8 metri più a prua; l’asse della lente cade al 62 % del quadro, da sinistra): la porta sta dritta, con
+  la lampada in cima e la pedana ai piedi, e il corrimano davanti. William è a poco più di quattro metri dalla lampada (nella
+  prova quasi cinque, nell’immagine di prima più di otto). **Il limite, detto all’autore:** dal lato che tiene dritta la porta,
+  della pedana si vede la faccia di sopra, in piena luce, e non lo spessore né i puntoni; resta un riquadro chiaro, che si
+  capisce dalla porta che ha sopra e dal corrimano. Il modello della nave non è toccato. Se non basta, la strada è proporgli
+  delle costole antiscivolo sulla pedana, nel modello (documento 40): non farle senza chiedere.
+- *Il cavo di sicurezza.* Nell’immagine approvata la mattina, e nella prova, andava intero dal boccaporto a William: un errore
+  di chi ha costruito la scena, contro il testo, trovato rileggendo i `.fav` prima di ridisegnare. Entrando nel relitto «il
+  lembo si richiude» e il cavo, «tranciato di netto», gli pende dalla cintura (`ingresso.fav`): ne resta «un metro», e «il
+  resto è rimasto fuori». Quando la parete si riapre per la fuga, «dal bordo pende ancora il resto del mio cavo» (`fuga.fav`).
+  E sullo scafo si arriva a zero soltanto nella fuga: il risuonatore è nel vestibolo, e dal relitto non si esce prima. Ora è
+  così: il resto del cavo si srotola dal boccaporto, passa sopra la pedana e sotto il corrimano, e scende nel varco, un taglio
+  buio a mandorla nello scafo nero, a poco più di due metri da lui; alla cintura gli resta il suo metro, lungo la coscia. Le
+  funi degli arpioni, che il testo nomina, partono dalla prua e restano fuori dal quadro. Detto all’autore la sera stessa, con
+  il confronto (`8 - Il cavo di sicurezza - come dice il testo e intero.jpg` e `8b`, da vicino): **aspetta la sua risposta**,
+  come dice il testo o intero com’era. La variante intera si rende con `prova_cavo.py` (`--cavo intero`), nella cartella della
+  prova.
+- *Dal casco.* William è in piedi sullo scafo nero, dalla parte della lampada, e guarda in su di 28 gradi: il boccaporto gli
+  sta sopra, dritto, con la lampada in cima e la pedana sotto, e il resto del cavo che gli scende accanto. In basso a sinistra,
+  dove il visore scrive la cifra dell’aria, c’è il cielo.
+
+Le misure. Lo scafo nero è a 3,8 metri dal fianco (`SCAFO_NERO`), appena convesso; la lente è da 14 millimetri e non si
+inclina. I due punti dove la camera si accosta sono il petto e le mani di lui come li stampa lo strumento («nel quadro»):
+`CENTRO_DUE.scafo` 0,36 · 0,76 e `MANI_DUE.scafo` 0,41 · 0,84, in `Finale.tsx`. La luce media, su 255: tutta l’immagine 13
+(prima 16), intorno alla figura 13 (prima 9), sul grembo 24 (prima 12); dal casco 27 (prima 10), e 1 dove sta la cifra
+dell’aria. Il film delle lettere sullo scafo non è rifatto: lo illumina la lampada della tuta, e anche nell’immagine nuova sul
+grembo di William la luce è soprattutto quella, quasi senza colore (il rosso sta al blu come 1,2 a 1; prima 1,1).
+
+**Provata.** Nella pagina di sviluppo, a tempo fermo: dal casco, seduto, il passaggio alla taglierina; e nella partita senza
+taglierina le mani in grembo, dove la camera si accosta al punto nuovo. Le prove sono 206. Nell’eseguibile vero ricostruito,
+con la voce provvisoria (la sera del 9 dicembre): «Due lettere» sullo scafo dall’ultima mossa ai titoli e al ritorno, 110,3
+secondi e 8 frasi come nel pomeriggio, senza errori della pagina; 59 fotogrammi al secondo, uno solo oltre i 50 millesimi (83,
+nell’inquadratura dal casco; nel pomeriggio il più lungo era di 67). Il filmato per l’autore: `consegne/Finale Due lettere
+2026-12-09/Il Relitto Silente - finale Due lettere, sullo scafo, con la nave affiancata (voce provvisoria).mp4`, 2 minuti e 47
+con i primi 44 secondi dei titoli, e la copia per il telefono; i confronti (`6`, `7`, `8`, `8b`) sono in `consegne/Revisione
+dei finali 2026-12-09/`. Le tre immagini di prima restano in git, al commit `4548797`.
 
 **Guardato, e da lasciare com’è**: la teca, il relitto nero contro il cielo, l’airlock, le mani e il cassetto, la taglierina, il
 groviglio, le strisce sull’oblò di «Mani vuote», il muso della nave, il cielo senza il fuso, i titoli di coda, la grandezza e il posto
