@@ -319,6 +319,18 @@ def mat_metallo_polso(nome, base=(0.44, 0.46, 0.49, 1.0), rug=0.34, met=0.92):
     return mat
 
 
+def forma_del_seme(mesh):
+    """Da una sfera di raggio 1 al seme scelto dall'autore, a mandorla: è lo stesso in tutti i finali («ovunque»)."""
+    for v in mesh.vertices:
+        y = v.co.y
+        k = 1.0 - 0.34 * y * y
+        # Leggere scanalature organiche longitudinali + profilo a mandorla affusolata
+        ang = math.atan2(v.co.z, v.co.x)
+        flute = 1.0 + 0.035 * math.cos(ang * 7.0 + y * 2.2) * (1.0 - y * y)
+        v.co.x *= k * flute
+        v.co.z *= k * (1.0 - 0.08 * y) * flute
+
+
 def mat_seme_bioluminescente(acceso=True):
     """Seme organico scuro con vera bioluminescenza EMESSA da dentro (venature interne + cuore caldo + SSS):
     in Cycles è la mesh stessa del seme che illumina davvero il palmo e le dita, senza faretti finti esterni."""
@@ -807,14 +819,7 @@ def costruisci_gruppo_mano(coll):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=128, ring_count=96)
     seme = bpy.context.active_object
     seme.name = "Seme_Bioluminescente"
-    for v in seme.data.vertices:
-        y = v.co.y
-        k = 1.0 - 0.34 * y * y
-        # Leggere scanalature organiche longitudinali + profilo a mandorla affusolata
-        ang = math.atan2(v.co.z, v.co.x)
-        flute = 1.0 + 0.035 * math.cos(ang * 7.0 + y * 2.2) * (1.0 - y * y)
-        v.co.x *= k * flute
-        v.co.z *= k * (1.0 - 0.08 * y) * flute
+    forma_del_seme(seme.data)
     seme.scale = SEME_RAGGI
     seme.location = SEME_LOC
     seme.rotation_euler = (math.radians(-4), math.radians(7), math.radians(20))

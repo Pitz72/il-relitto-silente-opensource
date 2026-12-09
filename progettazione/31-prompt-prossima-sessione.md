@@ -123,8 +123,8 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 ## Dove siamo (9 dicembre 2026)
 
 - **Il quinto finale, «Doppio fondo», è costruito e sta nella partita** (documento 43, §26). La teca è costruita in Blender sull’immagine
-  dell’autore («ci tengo alla teca»). Il filmato è in `consegne/Finale Doppio fondo 2026-12-09/` e **aspetta le sue note**; gli va chiesto
-  se vuole lo stesso seme nella mano e nella teca. Resta un finale, «Due lettere», quasi tutto nuovo: quando lo dice lui.
+  dell’autore («ci tengo alla teca»). Il filmato è in `consegne/Finale Doppio fondo 2026-12-09/` e **aspetta le sue note**. Il seme è
+  quello di «Vivi» anche nella teca: «ovunque. Quello è il seme originale che avevo scelto». Resta un finale, «Due lettere», quasi tutto nuovo: quando lo dice lui.
 
 - **Il quarto finale, «La stiva piena», è costruito, approvato e sta nella partita** (documento 43, §25). Le casse sono ermetiche, non di
   legno, e posano tutte (la sua nota: «siamo nello spazio, in un futuro lontano»; vale per ogni scena). Il filmato è in

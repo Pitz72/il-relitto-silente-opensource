@@ -995,8 +995,9 @@ Gli stacchi dell’affare sono netti e senza attese: è un commercio. L’unico 
 misure vengono dall’immagine: da ventisette punti si ricava la macchina da presa, e da lì ogni contorno si riporta nello spazio. Il
 rilievo delle crepe e le tinte del campo azzurro (`teca_azzurro.py`) sono ricavati dall’immagine, che è generata con uno strumento di
 IA: lo dice `grafica/LICENZE.md`. Si rende con la luce dell’immagine (`--luce giorno`, per il confronto) e di notte, con il seme spento
-e acceso. **Il seme** nella teca è ovale e bruno, come nell’immagine; nella mano e nel cassetto è quello di «Vivi», verde scuro e
-a punta. **Da chiedere all’autore** se li vuole uguali.
+e acceso. **Il seme** è quello di «Vivi», verde scuro e a punta, con le vene quando si accende (`forma_del_seme` in
+`mano_plancia3d.py`), e non quello ovale e bruno dell’immagine. L’autore, visti i due semi a confronto: «io voglio il seme di vivi e
+basta, ovunque. Quello è il seme originale che avevo scelto». Vale per ogni scena.
 
 **Il cassetto.** `strumenti/finali/cassetto.py`, sotto la console della plancia 3D dell’autore, che non si risalva. Di lamiera, con un
 rotolo di nastro, un cavo, una penna e qualche fusibile. Il film da dentro è di 78 fotogrammi; si rende solo quello che da lì si vede.

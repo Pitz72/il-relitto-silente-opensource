@@ -4,7 +4,7 @@
     blender --background --factory-startup --python strumenti/finali/teca.py -- [--prova] [--luce giorno|notte] [--campioni N]
 
 La teca è quella del seguito (`zoom_s01_teca` del *Mistero della Santa Maria*), rifatta in tre dimensioni come l'ha
-chiesta l'autore: «identica». Le misure vengono dall'immagine: con ventisette punti presi sulle staffe, sul telaio e
+chiesta l'autore: «identica», con il seme di «Vivi». Le misure vengono dall'immagine: con ventisette punti presi sulle staffe, sul telaio e
 sugli spigoli si è ricavata la macchina da presa (`F`, `GIRO`, `DOVE`), e da lì ogni contorno si riporta nello spazio
 (`su`). L'unità `u` è la larghezza della teca: nove centimetri, perché il seme sia quello già approvato.
 
@@ -721,49 +721,24 @@ SEME_SCALA = 0.79
 
 
 def seme(coll):
-    """Il seme, sospeso, con la forma tonda e il bruno dell'immagine; quando batte, la luce è quella del seme approvato."""
+    """Il seme, sospeso: quello di «Vivi», non quello ovale e bruno dell'immagine (l'autore: «io voglio il seme di vivi e basta,
+    ovunque»). Quando batte ha le stesse vene."""
     bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=128, ring_count=96)
     o = bpy.context.active_object
     o.name = "seme"
-    for v in o.data.vertices:
-        y = v.co.y
-        k = 1.0 - 0.10 * y * y + 0.07 * y
-        v.co.x *= k * 1.02
-        v.co.z *= k
-    o.scale = [M.SEME_RAGGI[0] * SEME_SCALA, M.SEME_RAGGI[1] * SEME_SCALA * 0.97, M.SEME_RAGGI[2] * SEME_SCALA]
+    M.forma_del_seme(o.data)
+    o.scale = [r * SEME_SCALA for r in M.SEME_RAGGI]
     o.location = Vector(SEME) * U
     lungo = Vector(R[:, 0]) * 0.655 + Vector(R[:, 1]) * 0.756 + Vector(R[:, 2]) * 0.10
     o.rotation_euler = __import__("mathutils").Matrix((lungo.cross(Vector(R[:, 2])).normalized(), lungo.normalized(), lungo.cross(Vector(R[:, 2])).cross(lungo).normalized())).transposed().to_euler()
-    mat = M.mat_seme_bioluminescente(acceso=True)
-    n, l = mat.node_tree.nodes, mat.node_tree.links
-    b = n["Principled BSDF"]
-    co = n.new("ShaderNodeTexCoord").outputs["Object"]
-    t = nodo(n, "TexNoise", Scale=3.4, Detail=9.0, Roughness=0.66, Distortion=0.5)
-    l.new(co, t.inputs["Vector"])
-    l.new(rampa(n, l, t.outputs["Fac"], (0.30, (0.070, 0.035, 0.018)), (0.50, (0.190, 0.100, 0.056)), (0.70, (0.40, 0.245, 0.150))), b.inputs["Base Color"])
-    # la punta in alto è chiara, quasi d'avorio, e l'altra prende l'azzurro
-    punta = n.new("ShaderNodeSeparateXYZ")
-    l.new(co, punta.inputs[0])
-    for verso, colore in ((1.0, (0.50, 0.56, 0.46)), (-1.0, (0.10, 0.19, 0.17))):
-        f = n.new("ShaderNodeMapRange")
-        f.interpolation_type = "SMOOTHSTEP"
-        f.inputs["From Min"].default_value, f.inputs["From Max"].default_value = 0.42, 1.10
-        l.new(conta(n, l, "MULTIPLY", punta.outputs["Y"], verso), f.inputs["Value"])
-        l.new(mescola(n, l, f.outputs[0], b.inputs["Base Color"].links[0].from_socket, colore), b.inputs["Base Color"])
-    next(x for x in n if x.type == "BUMP").inputs["Strength"].default_value = 0.03
-    b.inputs["Roughness"].default_value = 0.34
-    o.data.materials.append(mat)
+    o.data.materials.append(M.mat_seme_bioluminescente(acceso=True))
     M.link(o, coll)
     M.set_smooth(o)
-    # una luce chiara che vede soltanto lui: senza, il bruno della buccia sparirebbe nell'azzurro
+    # una luce chiara che vede soltanto lui: senza, i riflessi della buccia sparirebbero nell'azzurro
     solo = bpy.data.collections.new("solo-seme")
     solo.objects.link(o)
     chiara = luce("chiara-seme", (2.6, 2.4, 3.2), SEME, (1.0, 0.95, 0.88), 0.34, 1.1)
     chiara.light_linking.receiver_collection = solo
-    # quando batte è il seme intero che fa luce, dal cuore: niente rete di vene, che nell'azzurro pare un ricamo
-    for x in n:
-        if x.type == "MATH" and x.operation == "MULTIPLY_ADD" and abs(x.inputs[1].default_value - 1.35) < 1e-4:
-            x.inputs[1].default_value = 0.0
     return dict(seme=o, chiara=chiara)
 
 
