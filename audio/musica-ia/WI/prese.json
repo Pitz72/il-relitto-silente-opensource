@@ -1623,6 +1623,78 @@
    1.42
   ]
  },
+ "TE-001": {
+  "sorgente": "9fa7783e4d002eb4561f5e9235e6931f9113cefcf55f8048e3b7960b81ec317f",
+  "secondi": 31.1,
+  "tolti": [
+   1.12,
+   1.27
+  ]
+ },
+ "TE-002": {
+  "sorgente": "b82af3c8c335421eef0f4a2d2d0bde6381e2000f8a320ba173e3706667961293",
+  "secondi": 14.64,
+  "tolti": [
+   0.9,
+   1.29
+  ]
+ },
+ "TE-003": {
+  "sorgente": "824b1e7036effd523df57503ce336f25e74b9cb3506317fe7236dcfa19640278",
+  "secondi": 9.2,
+  "tolti": [
+   0.9,
+   1.09
+  ]
+ },
+ "TE-004": {
+  "sorgente": "ec33613fd714a7a9b474cb3edd1266ddad8d41380cf0362716377950bc69de4e",
+  "secondi": 23.78,
+  "tolti": [
+   1.02,
+   1.61
+  ]
+ },
+ "TE-005": {
+  "sorgente": "24f8357f174d49da4575a9ebac0edffeb207c2c3fd2611381b9066afbc739e2c",
+  "secondi": 16.62,
+  "tolti": [
+   0.94,
+   1.36
+  ]
+ },
+ "TE-006": {
+  "sorgente": "df5db2887537ce289303a4a5f6c4196edfc281c856d08d88e646ed758707488c",
+  "secondi": 16.86,
+  "tolti": [
+   0.9,
+   1.18
+  ]
+ },
+ "TE-007": {
+  "sorgente": "f0e3654a351d7d65fe04b00b8f8b06271ba9ab6524da635fb3cf8a762e075ba2",
+  "secondi": 11.86,
+  "tolti": [
+   0.88,
+   1.12
+  ]
+ },
+ "TE-008": {
+  "sorgente": "a0c1c93c09aba5cc3c297626dbaf38ebda728d217a472677f11b9b1d56a36fcb",
+  "secondi": 7.5,
+  "tolti": [
+   0.88,
+   1.26
+  ]
+ },
+ "TE-009": {
+  "sorgente": "917f912eb436a8473848842c073c96ed63ef53bf095be5371fe84fc6e03251fb",
+  "secondi": 14.3,
+  "tolti": [
+   1.08,
+   1.29
+  ]
+ },
  "VI-001": {
   "sorgente": "bc7ec060c0f0b1dc8a165a9d79b96a068c87145b3d98d492afa665a4449556cd",
   "secondi": 41.28,
@@ -1945,6 +2017,14 @@
    1.31
   ]
  },
+ "VI-043": {
+  "sorgente": "7d86c8f41f7d6eced8bd0ef1aed892782530632552dd60835ca9d14de8ecd82e",
+  "secondi": 8.1,
+  "tolti": [
+   0.94,
+   1.25
+  ]
+ },
  "VI-044": {
   "sorgente": "32e8e47d30be2608a104ec0c62cc504dfc6029f9e4a6332fa07a198cc9ddba60",
   "secondi": 3.88,
@@ -2107,11 +2187,11 @@
   ]
  },
  "VI-064": {
-  "sorgente": "ec3dfe1e6bb2071119e1426d2755040661de65918d4d57e5977b3de9a49b2c52",
-  "secondi": 9.56,
+  "sorgente": "489a57a8cdc994f1fa15bf2b3f6db827833530a97d544393d3721e8b0f33b6fd",
+  "secondi": 9.38,
   "tolti": [
    0.94,
-   1.12
+   1.19
   ]
  },
  "VI-065": {

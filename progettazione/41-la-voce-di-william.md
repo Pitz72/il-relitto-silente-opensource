@@ -115,6 +115,31 @@ scheda Audio delle opzioni, **«Voce di William»: recitata o nessuna** (di base
 
 ## 5. Le prese, a oggi
 
+**Duecentonovantaquattro, dal 9 dicembre 2026.** La consegna del 9 dicembre (`TransferNow-20261209KsyWRkkF.zip`, 11
+file, 48 kHz, 24 bit, mono; picchi fra −5,9 e −1,7 dBFS, nessun campione pieno; parole fra −26,7 e −22,0 dBFS; fondo
+sotto −82 dBFS; in testa 1,0–1,3 s, in coda 1,4–1,8 s): `TE-001`…`TE-009`, il laboratorio dell’energia (la stanza
+spenta e accesa, il banco, gli appunti con i nomi, il generatore spento e acceso, il Sintonizzatore, il cristallo
+opaco e quello che sveglia i macchinari), e `VI-043` e `VI-064` **rifatte, giuste**: «della grandezza di una
+mandorla» e «non ci si avvicinano» (tre modelli di Whisper, ogni parola con probabilità 1,00). Le due di prima
+restano nelle consegne: `vi-043.wav` in `2026-12-07-sostituite/`, `vi-064.wav` in `2026-12-09-sostituite/`. L’autore
+aveva messo la consegna in una cartella a parte perché cinque file avevano lo stesso nome di file già in
+`Downloads/DOPPIAGGIO LEO`; quattro copie (`TE-006`, `TE-008`, `TE-009`, `VI-043`) stanno anche lì, identiche.
+Nessuna delle frasi nuove dei finali (`R`, `V`, `N`, `M`, `S`, `D`, `L1`…`L14`) è in questa consegna. Controllo in
+`doppiaggio/william/consegne/controllo-2026-12-09.json`.
+
+Il testo è quello del copione, tranne una parola: in `TE-001`, `TE-003` e `TE-004` Whisper sente «schermi» dove il
+testo dice «schemi» (i disegni sul banco, e nel gioco il banco si chiama anche «schemi»), con tre modelli diversi e
+probabilità 1,00. L’autore le ha ascoltate (`consegne/Ascolto dubbi Whisper 2026-12-09/ascolta.html`, un pulsante per
+frase): **«schermi tutti e tre»**. Sono da rifare (`DA_RIFARE` ed `ERRORI` in `copione_pdf.py`) e restano nel gioco
+finché non arrivano quelle nuove. Ora sono 294 su 616; senza le tre 291, il 47,2 %. Il copione ha le 325 ancora da
+registrare (68 pagine), con le tre in evidenza a pagina 2; il rapporto è quello del 9 dicembre. Giocate dal ponte,
+partono tutte e undici al loro comando (`guarda` nel laboratorio prima e dopo l’energia, `esamina il banco`,
+`analizza il banco`, `esamina il generatore` prima e dopo, `esamina il sintonizzatore`, `usa il cristallo sul
+generatore` opaco e attivo, `esamina il seme` scuro, `esamina le teche chiuse`). Negli MP3 del gioco i picchi stanno
+fra −5,9 e −0,7 dBFS (`WI-VI-043`: è la compressione MP3; nel gioco il motore tiene comunque i picchi della voce di
+William sotto −4,5, `TETTO_WILLIAM`). La voce di servizio dopo
+`TE-003`, `TE-006` e `TE-007` viene dopo William, non in mezzo: nessun taglio.
+
 **Duecentoquarantasei, dal 1° dicembre 2026.** La consegna del 30 novembre (`TransferNow-20261130iWxP6J6V.zip`, 33
 file, 48 kHz, 24 bit, mono; picchi fra −7,8 e −0,9 dBFS, nessun campione pieno): `VI-021`…`VI-052` (la placca, la
 scatola nera, la teca e il seme, l’arca), `CO-010c` e `CO-010d` rimaste indietro, e `VI-010`…`VI-012` **rifatte col

@@ -93,3 +93,9 @@ Il PDF ha le 333 ancora da registrare; il rapporto è quello del 7 dicembre.
 L’8 dicembre l’autore ha messo «Ho rifatto la strada di un altro…» anche nel finale «La prima nota»: `FI-002` è diventata
 `FI-002a`, `FI-002b` e `FI-002c`, e `FI-003a` e `FI-003b` sono uguali alle prime due. Nessuna era registrata e i totali non
 cambiano (284 su 616, 333 da registrare). Da mandare a Leonardo: il PDF dell’8 dicembre e il rapporto del 7.
+
+Il 9 dicembre sono entrate 11 prese (`TE-001`…`TE-009`, il laboratorio dell’energia, e `VI-043` e `VI-064` rifatte,
+giuste; documento 41, §5): ora sono 294 su 616. Tre sono da rifare (`TE-001`, `TE-003`, `TE-004`: Leonardo dice
+«schermi» al posto di «schemi»; l’autore, che le ha ascoltate: «schermi tutti e tre»). Restano nel gioco finché non
+arrivano quelle nuove; senza di loro sono 291, il 47,2 %. Il PDF ha le 325 ancora da registrare, con le tre in evidenza;
+il rapporto è quello del 9 dicembre. Sono questi da mandare a Leonardo.

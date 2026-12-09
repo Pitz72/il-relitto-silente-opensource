@@ -41,21 +41,23 @@ FATTE = set(json.load(open(os.path.join(RADICE, "audio", "musica-ia", "WI", "pre
 # IN-013 (l'autore, 20 novembre 2026: «se deve essere dalla, deve essere dalla») è arrivata rifatta il 21 novembre.
 # CO-004 e IN-083 (26 novembre) sono arrivate rifatte il 29; VI-010, VI-011 e VI-012 (la placca, testo cambiato dall'autore
 # il 29 novembre) il 30. Da rifare, adesso, niente.
-# VI-043 (l'autore, 7 dicembre 2026: «Ok per la Mandorla»): il seme del finale è piccolo, e il testo è cambiato. La presa
-# di prima è fuori dal gioco.
-_MANDORLA = "il testo è cambiato: il seme è piccolo, «della grandezza di una mandorla». La presa di prima era giusta."
-# VI-064 (ascoltata dall'autore il 7 dicembre 2026: «sbagliato. Dice non si avvicinano»): resta nel gioco finché non
-# arriva quella nuova.
-_CI = "manca «ci»: «non ci si avvicinano»."
-DA_RIFARE = {"VI-043": _MANDORLA, "VI-064": _CI}
+# VI-043 (il seme «di una mandorla», testo cambiato dall'autore il 7 dicembre 2026) e VI-064 (mancava «ci») sono
+# arrivate rifatte, giuste, il 9 dicembre.
+# TE-001, TE-003 e TE-004 (ascoltate dall'autore il 9 dicembre 2026: «schermi tutti e tre»): Leonardo dice «schermi» al
+# posto di «schemi», i disegni sul banco (nel gioco il banco si chiama anche «schemi»). Restano nel gioco finché non
+# arrivano quelle nuove.
+_SCHEMI = "dice «schermi»: è «schemi», senza la erre, i disegni sul banco."
+DA_RIFARE = {"TE-001": _SCHEMI, "TE-003": _SCHEMI, "TE-004": _SCHEMI}
 # Dove sta l'errore, perché si veda a colpo d'occhio (l'autore, 26 novembre 2026: «evidenziagli dove ha sbagliato, nel
 # nuovo copione. Che gli sia chiaro»). Per ogni presa da rifare: quello che si sente e quello che va detto, con la
 # parola in questione fra [ ]. «giusto» è un tratto del testo della presa, parola per parola: lì si evidenzia. «come»,
 # se c'è, spiega nel riquadro come dirlo.
 # Per una presa da rifare si può dare anche «titolo» (al posto di «HAI DETTO»), «nota» e «come» (come dirla).
-ERRORI = {"VI-043": {"titolo": "IL TESTO DI PRIMA", "detto": "della grandezza di [un pugno chiuso]",
-                     "giusto": "della grandezza di [una mandorla]", "nota": "l’avevi detta bene, abbiamo cambiato noi"},
-          "VI-064": {"detto": "non [si] avvicinano", "giusto": "non [ci si] avvicinano"}}
+_COME_SCHEMI = "«schemi», senza la erre: sono i disegni e i progetti sparsi sul banco, non i monitor."
+ERRORI = {"TE-001": {"detto": "ingombro di [schermi]", "giusto": "ingombro di [schemi]", "come": _COME_SCHEMI},
+          "TE-003": {"detto": "ingombro di [schermi]", "giusto": "ingombro di [schemi]", "come": _COME_SCHEMI},
+          "TE-004": {"detto": "accanto a [schermi] di cristalli", "giusto": "accanto a [schemi] di cristalli",
+                     "come": _COME_SCHEMI}}
 FATTE -= set(DA_RIFARE)
 
 FONT = r"C:\Windows\Fonts"

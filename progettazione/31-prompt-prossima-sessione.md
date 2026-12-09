@@ -122,6 +122,14 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 
 ## Dove siamo (9 dicembre 2026)
 
+- **La consegna di Leonardo del 9 dicembre** (in una sessione a parte, aperta da quella dei finali; documento 41, §5). Undici prese:
+  `TE-001`…`TE-009`, il laboratorio dell’energia, e le due da rifare, `VI-043` (il seme «di una mandorla») e `VI-064` («non ci si
+  avvicinano»), **giuste**. Controllate con Whisper, partono tutte al loro comando: **294 su 616** nel gioco. L’autore ha ascoltato
+  le tre frasi dubbie: **«schermi tutti e tre»**, cioè `TE-001`, `TE-003` e `TE-004` dicono «schermi» al posto di «schemi» e sono
+  da rifare (restano nel gioco; il banco si chiama anche «schemi»). Senza di loro 291, il 47,2 %. Il copione (325 prese, le tre in
+  evidenza) e il rapporto del 9 dicembre sono in Download, le copie vecchie nel Cestino. Copia di sicurezza in
+  `F:/Backup/Il Relitto - voci e musica fuori da GitHub - 2026-12-09`. Le frasi nuove dei finali non c’erano. Nessuna beta.
+
 - **Il sesto e ultimo finale, «Due lettere», è costruito, approvato e sta nella partita** (documento 43, §27): **tutti e sei i finali hanno la loro
   scena**. La taglierina viene dalle immagini di pre-produzione del *Mistero della Santa Maria* («Dovresti trovare anche la
   taglierina»), modellata a occhio in Blender. Tre scelte mie dette all’autore: la taglierina non fa rumore, nella fuga i cavi lasciano
