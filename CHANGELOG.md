@@ -26,6 +26,7 @@ documenti di `progettazione/`.
 - **La voce dei nomi, nella fuga, non si ripete più**: ascoltata una seconda volta, William non rifà tutto il racconto e non perde altra aria. Dice soltanto che l’elenco è finito o, se la voce si è interrotta, che non riprende.
 - **Nella fuga si scende anche «entrando nella gola»**: dal santuario, oltre a «Giù», ora funzionano anche «entra nella gola» e «entra nell’apertura», e l’apertura accanto al sostegno compare fra le cose che si possono guardare.
 - **Il piccolo, raccontato a tutti**: «Perché la nave si è fermata?» compare anche a chi non ha risposto all’eco del piccolo, e l’Anziano gli racconta per intero chi era, con la sua voce.
+- **Sullo scafo, la Santa Maria vera**: quando William è fuori, l’ovale in alto a destra mostra la nave nuova, la stessa del poster e dell’intro, accostata al relitto con le funi degli arpioni tese dalla prua.
 
 ### Aggiunto
 
@@ -40,6 +41,7 @@ documenti di `progettazione/`.
 
 ### Cambiato
 
+- **L’immagine dello scafo** (`app/public/viste/scafo.webp`, la lente del visore quando William è sullo scafo; l’autore, 10 dicembre 2026: «Sì, rifalla», e dopo il confronto «Sì, mettila»): mostrava la Santa Maria di prima del modello (`prua.webp`, con la sigla TSC-1972), di prua verso la massa. Ora la rende in Blender `strumenti/viste/scafo_nave.py`, con il modello della nave e lo scafo nero della scena di «Due lettere»: la nave AFFIANCATA al relitto con il fianco destro (documento 38, N5), vista di tre quarti dal fianco sinistro, le funi degli arpioni che escono dai tubi sotto la prua e corrono tese fino allo scafo nero (`ingresso.fav`); il relitto è nero e opaco, e si vede perché mangia le stelle (documento 06, §8). Il boccaporto, il cavo di sicurezza e William stanno sull’altro fianco, fra la nave e il nero: da qui non si vedono, così l’immagine è vera prima del taglio, dopo e nella fuga. `strumenti/viste/scafo.py` tolto (è nella storia di git); riconoscimenti, `grafica/LICENZE.md` e il commento di `Visore.tsx` aggiornati. Il confronto mostrato all’autore: `consegne/Scafo con la nave nuova 2026-12-10/` (fuori da git).
 - **La grandezza del seme scuro** (`relitto-silente/vita.fav`; decisione dell’autore, 7 dicembre 2026): «della grandezza di una mandorla» al posto di «di un pugno chiuso». Nessuna sigla del copione si è spostata; `VI-043` diceva il testo di prima, esce dal gioco ed è da rifare.
 - Le righe «Per chi gioca» della 0.2.5-beta.18, non ancora pubblicata, dicono che cosa c’è di nuovo e non come è fatto (`sviluppo/VERSIONI.md`, §7), e non raccontano il finale. Non promettono più che William legga la riga del registro: la sua voce provvisoria non è nell’installazione.
 - **Lo schermo del reattore anche in «Vivi»** (documento 43, §21; l’autore, 8 dicembre 2026: «Sì, anche lì»): al posto della spia «motore guasto» delle automobili c’è la linea ambra, che si alza in un’onda mentre William dà la spinta (`SPINTA` e `ondaA` in `regia.ts`). Durata e suono della scena non cambiano.

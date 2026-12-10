@@ -144,8 +144,8 @@ La stiva verso poppa: il boccaporto esterno e le tute
   Simone Pizzi · dell’autore · s_10 del sequel, ridotta a 1280 px (non s_04, che ha pallet e casse: la stiva del Relitto è vuota da sei settimane, 06 §17)
 La sala macchine, nella telecamera di bordo
   Simone Pizzi · dell’autore · s_05 del sequel, ridotta a 1280 px
-La telecamera esterna: la Santa Maria davanti alla massa nera, legata dalle funi degli arpioni
-  Simone Pizzi · dell’autore · composta in codice da strumenti/viste/scafo.py con il cielo e la massa di strumenti/copertina/componi.py e app/public/intro/prua.webp; **nessuna immagine generata da strumenti di IA**
+La telecamera esterna: la Santa Maria affiancata al relitto, con le funi degli arpioni tese dalla prua
+  Simone Pizzi · dell’autore · resa in Blender da strumenti/viste/scafo_nave.py con il modello della nave (strumenti/nave/modello.py) e lo scafo nero della scena di «Due lettere»; **nessuna immagine generata da strumenti di IA**
 L’airlock 3D della Santa Maria (con una sola tuta rimasta nella nicchia) e la sequenza POV della caduta sul pavimento in 60 fotogrammi, nell’apertura del finale «Vivi»
   Simone Pizzi · dell’autore · resi in Blender (Cycles) da strumenti/finali/airlock.py sul modello dedicato airlock_finale_una_tuta.blend (copia separata dall’originale); **nessuna immagine generata da strumenti di IA**
 Il pugno nel guanto EVA della tuta che si apre sul seme, seduto nella plancia 3D della Santa Maria (121 fotogrammi, quattro secondi)

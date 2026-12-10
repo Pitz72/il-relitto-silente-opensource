@@ -7,7 +7,7 @@
 //  prima del tempo. Le forme si muovono, le cifre no; ogni stato è anche scritto.
 //  Le viste delle stanze (revisione 25, E1): sulla Santa Maria la telecamera di
 //  bordo, con le scene canoniche del sequel (lo scafo, la telecamera esterna,
-//  composto in codice: strumenti/viste/scafo.py); nel relitto le scansioni del
+//  resa in Blender: strumenti/viste/scafo_nave.py); nel relitto le scansioni del
 //  multiscanner, disegnate in codice stanza per stanza (scansioni/).
 // ============================================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";

@@ -152,8 +152,9 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
     ~~Il commento di `aria.fav` (L38)~~ **corretto** il 10 dicembre (solo un commento; il resto di L38 era già a posto).
     **Resta, lavoro mio:** la parte «Mai giocati da un percorso», qui sotto. Mai giocati da un percorso: il nodo «prezzo», il sonaglio mostrato all’Anziano, il ritorno
     dell’eco, il groviglio tagliato nella fuga, la firma sulla placca, `VI-077`.
-  - *Un’immagine con la nave di prima:* l’ovale in alto a destra sullo scafo (`app/public/viste/scafo.webp`, da
-    `strumenti/viste/scafo.py`, che usa ancora `prua.webp`). Va rifatta con il modello, come il poster e la copertina.
+  - ~~*Un’immagine con la nave di prima:* l’ovale in alto a destra sullo scafo~~ **rifatta** il 10 dicembre (l’autore:
+    «Sì, rifalla», e dopo il confronto «Sì, mettila»): `strumenti/viste/scafo_nave.py` la rende in Blender con il modello,
+    affiancata al relitto (N5), le funi dalla prua; il confronto è in `consegne/Scafo con la nave nuova 2026-12-10/`.
   - *Tecnica:* ~~Tauri 2.13.0~~ **fatto** la notte stessa (l’autore: «aggiorna librerie»; commit `8005b25`, CHANGELOG,
     «Sicurezza»): Tauri 2.13.0, `glib` 0.22.11, `ws` 8.23.2, React, Vite e le altre compatibili; Pyodide e IBM Plex Mono restano
     com’erano, di proposito. Provato: 207 prove, `cargo test`, i sei finali e i salvataggi nell’eseguibile, «Vivi» e «Due
@@ -189,7 +190,7 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
   - Trovato guardando le altre immagini con la nave e il relitto insieme, e non toccato: l’ovale in alto a destra, quando
     William è sullo scafo (`app/public/viste/scafo.webp`, fatta da `strumenti/viste/scafo.py`), mostra ancora la nave di prima
     del modello (`prua.webp`), di prua verso la massa nera con le funi tese, e non affiancata. Va insieme al poster e alla
-    copertina da rifare con la nave nuova (documento 40, «Che cosa non va ancora»). Detto all’autore, senza una domanda.
+    copertina da rifare con la nave nuova (documento 40, «Che cosa non va ancora»). Detto all’autore, senza una domanda. *Rifatta il 10 dicembre* (qui sopra).
 - **Le quattro modifiche sull’aspetto dei finali sono fatte e su GitHub** (documento 43, §28; l’autore, 9 dicembre: «Sì, applica
   tutte quante le modifiche che tu hai suggerito»): la riga del registro in basso compare una frase per volta, con la penna;
   William seduto sullo scafo si distingue (la lampada della tuta a 10 watt); lo schermo verde è a metà luce dove il seme è acceso

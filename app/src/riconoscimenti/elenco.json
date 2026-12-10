@@ -330,8 +330,8 @@
   },
   {
    "file": "scafo.webp",
-   "che_cosa": "la telecamera esterna: la Santa Maria davanti alla massa nera, legata dalle funi degli arpioni",
-   "da_dove": "composta in codice da strumenti/viste/scafo.py con il cielo e la massa di strumenti/copertina/componi.py e app/public/intro/prua.webp; **nessuna immagine generata da strumenti di IA**",
+   "che_cosa": "la telecamera esterna: la Santa Maria affiancata al relitto, con le funi degli arpioni tese dalla prua",
+   "da_dove": "resa in Blender da strumenti/viste/scafo_nave.py con il modello della nave (strumenti/nave/modello.py) e lo scafo nero della scena di «Due lettere»; **nessuna immagine generata da strumenti di IA**",
    "autore": "Simone Pizzi",
    "licenza": "dell’autore"
   },
