@@ -18,7 +18,8 @@
 
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
-Aggiornato il 9 dicembre 2026, a notte: **la verifica generale** chiesta dall’autore dopo i sei finali («il gioco, dal punto di vista della costruzione, è completo. Mancano solo i doppiaggi e il sound design. Dammi un riscontro»). La risposta: la costruzione è completa e tutte le prove passano; oltre a voce e suono restano poche cose, elencate in «Dove siamo», la prima voce. Niente cambiato nel gioco. Nessuna beta.
+Aggiornato il 10 dicembre 2026, a metà mattina, quando l’autore ha chiuso la sessione per aprirne una sui doppiaggi nuovi di Leonardo: **quello che resta da verificare è in «Da verificare (10 dicembre 2026)», qui sotto: da lì si riparte.** Quel giorno, con il suo sì una per una, sei correzioni dei `.fav` e l’immagine dello scafo con la nave nuova; tutte le prove verdi, sul computer e su GitHub. Nessuna beta.
+Prima, il 9 dicembre 2026, a notte: **la verifica generale** chiesta dall’autore dopo i sei finali («il gioco, dal punto di vista della costruzione, è completo. Mancano solo i doppiaggi e il sound design. Dammi un riscontro»). La risposta: la costruzione è completa e tutte le prove passano; oltre a voce e suono restano poche cose, elencate in «Dove siamo», la prima voce. Niente cambiato nel gioco. Nessuna beta.
 Prima, la sera: **la nave affiancata è nel gioco** (documento 43, §28). L’autore ha chiesto il mio consiglio sulla prova del boccaporto e poi ha detto «Sì, mettila»: nella scena di «Due lettere» sullo scafo la Santa Maria ora sta sopra William, come nel progetto della nave. Gli ho mandato il filmato e i confronti. **Il cavo di sicurezza resta tranciato, come dice il testo**: alla mia domanda ha chiesto «come dovrebbe essere?», e alla risposta ha detto «Sì, lascialo così» (in «Dove siamo», la prima voce). Di questa sessione non resta nessuna domanda aperta. Nessuna beta.
 Prima, lo stesso giorno, a mezzogiorno: **la verifica d’insieme dei sei finali** (documento 43, §28), chiesta dall’autore dopo la chiusura della mattina («verifica la corretta integrazione dei sei finali e controlla se l’aspetto estetico può essere migliorato»). Sei su sei nell’eseguibile vero, come installato e con la voce provvisoria; due piccoli difetti corretti (il «Registro dei finali» che non si chiudeva nelle finestre piccole, uno scatto prima che la mano si apra). **Quattro proposte sull’aspetto aspettano il suo sì o il suo no** (in «Dove siamo», con le immagini). Nessuna beta.
 Prima, il 9 dicembre 2026, in mattinata, quando l’autore ha chiuso la sessione: «salva tutto, allinea tutto e per ora ci fermiamo qui». **Tutti e sei i finali hanno la loro scena e sono approvati** («Approvo questi tristi finali»; documento 43, §19–27); la consegna di Leonardo del 9 dicembre è nel gioco (294 su 616, tre da rifare per «schermi»), copione e rapporto sono già da lui. Sulla saga (tre storie, in tutte William porta via solo il seme e lo tiene segreto): «Vivi» è la storia vera, gli altri finali sono quello che sarebbe potuto succedere e non hanno conseguenze nei seguiti; le conseguenze delle altre scelte le penserà lui «a suo tempo» (detto «d’accordo» alla mia proposta). Tutto su GitHub, prove verdi, niente di rilasciato. Alla prossima: quello che sceglie lui. Da proporgli: le frasi nuove dei finali nel copione di Leonardo (oggi le dice la voce provvisoria), e una beta con i sei finali quando lo dice lui.
@@ -124,6 +125,47 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
   più verosimile il fatto che ce la possano fare»; e «se così vincono sempre tutti, dove sta la sfida?»):
   `collaudo/verosimili.py`, con la fuga giocata da principianti veri.
 
+## Da verificare (10 dicembre 2026) — da qui si riparte
+
+L’autore, il 10 dicembre a metà mattina, alla domanda se andare avanti con le prove dei pezzi mai giocati: «No, documenta in
+un file le cose ancora da verificare e fermati qui. Devo aprire nuova sessione per i nuovi doppiaggi di Leo. Poi
+riprenderemo il cammino».
+
+**Fatto quel giorno**, ogni cosa con il suo sì (i dettagli in «Dove siamo», qui sotto, e nel CHANGELOG, «Non rilasciato»):
+la teca con il seme in mano (`VI-036`), il seme nella teca chiusa (`VI-044`), la tuta, la voce dei nomi riascoltata nella
+fuga, l’apertura nella fuga, il piccolo raccontato a tutti, il commento di `aria.fav`; la frase del reattore (`SM-061`)
+resta com’è («Sì, lasciala»); l’immagine dello scafo rifatta con la nave nuova, affiancata al relitto («Sì, mettila»).
+Le prove tutte verdi sul computer e su GitHub (ultimo commit provato `c23a0ec`, «Prove» verde nelle due parti). Chiuso anche
+l’avviso di GitHub su `glib`: gli avvisi di Dependabot sono tutti risolti, nessuno aperto. Nessuna beta.
+
+**Da verificare, in ordine:**
+
+1. **Per la sessione dei doppiaggi di Leonardo** (aperta a parte dall’autore). Tre frasi nuove, da registrare, in fondo a
+   `fuga.fav` (così le sigle di prima non si spostano); le prese sono 619:
+   - `FU-035` «L’elenco è finito. Dopo l’ultimo nome, nella cuffia resta solo il brusio.» (la voce dei nomi riascoltata);
+   - `FU-036` «La voce non riprende: si è fermata a metà di un nome.» (la voce dei nomi interrotta);
+   - `FU-037` «Accanto al sostegno il pavimento si è aperto su una gola che scende, ripida e nera.» (l’apertura).
+
+   Il prossimo copione per lui deve averle tutte e tre. `VI-036`, `VI-044` e `VI-077` sono già registrate (adesso le prime
+   due suonano davvero). Restano da rifare le tre «schermi» (`TE-001`, `TE-003`, `TE-004`). Le prese che arrivano vanno nel
+   gioco subito (`copione_william.py`, poi `voce_william.py`).
+2. **I pezzi che nessun percorso attraversa** (lavoro mio; revisione 37, M26): il nodo «prezzo» del colloquio con
+   l’Anziano; il sonaglio mostrato all’Anziano; il ritorno dell’eco; il groviglio tagliato nella fuga; la firma sulla
+   placca; `VI-077` («Non qui.», a «segui le teche chiuse» fuori dalla sala delle teche, `vita.fav:276`). La voce dei nomi
+   riascoltata ora la prova `frasi_di_stato()` in `collaudo/eventi.py`. Per ognuno una prova lì, o un percorso nuovo, con il
+   testo e la voce attesi. Se un pezzo non si raggiunge giocando, è un difetto dei `.fav`: una domanda breve all’autore, con
+   il mio consiglio, prima di toccarli.
+3. **L’immagine nuova dello scafo, nel gioco avviato.** Finora vista solo nell’ovale ricostruito con la tinta della lente
+   (`consegne/Scafo con la nave nuova 2026-12-10/`). Da guardare nell’eseguibile quando William è sullo scafo, anche con la
+   lente rettangolare (la forma «acciaio» del visore).
+4. **Le correzioni del 10 dicembre nell’eseguibile vero**, con la voce provvisoria sulle tre frasi nuove
+   (`voce_provvisoria_gioco.py`): il collaudo le prova, a mano non sono state giocate.
+5. **Le prove a mano mai fatte** (documento 36): le cuffie collegate a metà partita, morire e annullare, chiudere con la X
+   e riprendere, la modalità scritta con NVDA.
+6. **Decisioni sue**, una alla volta e in breve, quando vorrà: Linux su una macchina vera; la firma per Windows
+   (SmartScreen, una spesa); una beta con i sei finali da giocare lui dall’inizio alla fine (il numero 18 è in
+   `versione.json`, mai pubblicato; prima di pubblicarla, le prove dentro l’eseguibile).
+
 ## Dove siamo (9 dicembre 2026)
 
 - **La verifica generale, a costruzione finita (da qui si riparte).** L’autore, la notte del 9 dicembre: «Con la chiusura dei
@@ -150,7 +192,7 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
     nella fuga, `FU-037` **da registrare**; le prese sono 619). ~~La battuta di base del nodo «piccolo»~~ **corretta** il 10
     dicembre («Sì, falla»: le due scelte del nodo «salto» non vogliono più «la risposta non è nessuna», e suona `AN-18`).
     ~~Il commento di `aria.fav` (L38)~~ **corretto** il 10 dicembre (solo un commento; il resto di L38 era già a posto).
-    **Resta, lavoro mio:** la parte «Mai giocati da un percorso», qui sotto. Mai giocati da un percorso: il nodo «prezzo», il sonaglio mostrato all’Anziano, il ritorno
+    **Resta, lavoro mio:** la parte «Mai giocati da un percorso», ora al punto 2 di «Da verificare (10 dicembre 2026)». Mai giocati da un percorso: il nodo «prezzo», il sonaglio mostrato all’Anziano, il ritorno
     dell’eco, il groviglio tagliato nella fuga, la firma sulla placca, `VI-077`.
   - ~~*Un’immagine con la nave di prima:* l’ovale in alto a destra sullo scafo~~ **rifatta** il 10 dicembre (l’autore:
     «Sì, rifalla», e dopo il confronto «Sì, mettila»): `strumenti/viste/scafo_nave.py` la rende in Blender con il modello,
