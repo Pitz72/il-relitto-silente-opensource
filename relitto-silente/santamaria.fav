@@ -343,7 +343,7 @@ Invece di indossa la tuta se il giocatore non ha la tuta: dire "Prima devo stacc
 Invece di indossa la tuta se la tuta è vestita: dire "Ce l'ho addosso.".
 Invece di indossa la tuta: dire "Strato su strato, come sempre: chiusure, guarnizioni, il casco. Ogni cosa la verifico due volte, perché dall'altra parte del boccaporto non c'è nessuno a verificarla per me. Il visore si accende e mi mette davanti la prima cifra, quella dell'aria. Sul casco si accende il faro." e adesso la tuta è vestita e adesso il visore è in inventario e adesso il faro del casco è in inventario.
 Invece di usa la tuta se la tuta è svestita e il giocatore ha la tuta: dire "Strato su strato, come sempre: chiusure, guarnizioni, il casco. Ogni cosa la verifico due volte, perché dall'altra parte del boccaporto non c'è nessuno a verificarla per me. Il visore si accende e mi mette davanti la prima cifra, quella dell'aria. Sul casco si accende il faro." e adesso la tuta è vestita e adesso il visore è in inventario e adesso il faro del casco è in inventario.
-Invece di togli la tuta: dire "Adesso no. Mi serve addosso.".
+Invece di togli la tuta se la tuta è vestita: dire "Adesso no. Mi serve addosso.".
 Invece di lascia la tuta se la tuta è vestita: dire "Ce l'ho addosso.".
 
 # --- Il faro del casco -------------------------------------------------------

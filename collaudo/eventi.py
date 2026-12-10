@@ -348,6 +348,25 @@ def frasi_di_stato():
             problemi.append("«prendi il seme» davanti alla teca chiusa non dice più che il seme è dentro la teca (VI-044)")
         if "seme" in ponte._mondo.inventario:
             problemi.append("«prendi il seme» davanti alla teca chiusa mette il seme in mano")
+
+    # la tuta (verifica generale, 9 dicembre 2026; l'autore, il 10: «Ti confermo che puoi correggere»): «togli la tuta»
+    # diceva «Mi serve addosso» anche con la tuta ancora sulla rastrelliera, e «ricarica la tuta» diceva «Il generatore
+    # è morto» ovunque, anche sulla Santa Maria; ora il generatore lo nomina solo nel laboratorio, a energia spenta
+    if fino_a("vivi.txt", "prendi la tuta", compreso=False):
+        _, togli = dice("togli la tuta")
+        _, ricarica = dice("ricarica la tuta")
+        if "Mi serve addosso" in togli:
+            problemi.append("«togli la tuta» con la tuta sulla rastrelliera dice ancora «Mi serve addosso»")
+        if "Servirebbe una presa, e corrente." not in ricarica or "generatore" in ricarica:
+            problemi.append("«ricarica la tuta» sulla Santa Maria non dice più che servirebbe una presa, o nomina il generatore")
+    if fino_a("vivi.txt", "indossa la tuta"):
+        _, togli = dice("togli la tuta")
+        if "Adesso no. Mi serve addosso." not in togli:
+            problemi.append("«togli la tuta» con la tuta addosso non dice più «Adesso no. Mi serve addosso.»")
+    if fino_a("vivi.txt", "usa il cristallo sul generatore", compreso=False):
+        _, ricarica = dice("ricarica la tuta")
+        if "Il generatore è morto." not in ricarica:
+            problemi.append("«ricarica la tuta» nel laboratorio a energia spenta non dice più che il generatore è morto")
     ponte.rel_avvia(1)
     return problemi
 
@@ -630,7 +649,7 @@ def main():
         print(f"     {p}")
 
     stato = frasi_di_stato()
-    print(f"[{'NO' if stato else 'OK'}] le frasi che seguono lo stato: il bassorilievo inciso, la voce del piccolo, il sostegno, il Sintonizzatore, la cella nella fuga, la teca aperta e chiusa")
+    print(f"[{'NO' if stato else 'OK'}] le frasi che seguono lo stato: il bassorilievo inciso, la voce del piccolo, il sostegno, il Sintonizzatore, la cella nella fuga, la teca aperta e chiusa, la tuta")
     for p in stato:
         print(f"     {p}")
 

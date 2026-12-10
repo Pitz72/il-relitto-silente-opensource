@@ -1,5 +1,5 @@
 {
- "impronta_fav": "a48b2fe47ee8eb9ee0817686f5afa68593eec2f987af5c376f3123b199ba93b3",
+ "impronta_fav": "e36fc8725b7ea62d93d64557e9157c001eaac0354a329a99c671b584e86694c7",
  "totali": {
   "prese": 616,
   "uguali": 136,
@@ -2265,7 +2265,7 @@
        "id": "SM-092",
        "tipo": "risposta",
        "soggetto": "togli la tuta",
-       "condizione": null,
+       "condizione": "la tuta è vestita",
        "riga": "santamaria.fav:346",
        "pezzi": [
         {
@@ -8012,7 +8012,7 @@
        "id": "TE-010",
        "tipo": "risposta",
        "soggetto": "ricarica",
-       "condizione": "l'energia è assente",
+       "condizione": "l'energia è assente e sono nel laboratorio di risonanza",
        "riga": "tecnica.fav:49",
        "pezzi": [
         {
@@ -8127,7 +8127,7 @@
        "id": "TE-015",
        "tipo": "risposta",
        "soggetto": "ricarica la tuta",
-       "condizione": "l'energia è assente",
+       "condizione": "l'energia è assente e sono nel laboratorio di risonanza",
        "riga": "tecnica.fav:54",
        "pezzi": [
         {

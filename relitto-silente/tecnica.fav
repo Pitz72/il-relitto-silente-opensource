@@ -46,12 +46,12 @@ Invece di usa il cristallo sul generatore se il cristallo è opaco: dire "Il cri
 Invece di usa il cristallo sul generatore se il cristallo è attivo: dire "Inserisco il cristallo pulsante nel vano del generatore. Con un rombo che sale, i macchinari si svegliano: l'elettricità corre fra le bobine, i monitor si accendono su flussi stabili, diretti al Ponte e all'Archivio." e adesso l'energia è ripristinata e adesso il cristallo è nel nulla.
 
 # --- La ricarica: una volta sola ---------------------------------------------
-Invece di ricarica se l'energia è assente: dire "Il generatore è morto. Non c'è niente da cui ricaricare.".
+Invece di ricarica se l'energia è assente e il giocatore è nel laboratorio di risonanza: dire "Il generatore è morto. Non c'è niente da cui ricaricare.".
 Invece di ricarica se il giocatore non è nel laboratorio di risonanza: dire "Ricaricare la tuta? Servirebbe una presa, e corrente.".
 Invece di ricarica se la ricarica è usata: dire "Il generatore non ha più niente da darmi: ogni filo di corrente va al Ponte.".
 Invece di ricarica se l'aria è più di 75: dire "La tuta è piena per tre quarti. La ricarica la tengo per quando servirà.".
 Invece di ricarica: dire "Stacco il cavo di servizio dal fianco della tuta e lo innesto nella presa del generatore. Un ronzio, la cifra sul visore che risale. La nave mi dà un po' della sua corrente, e io la trasformo in aria." e adesso aumenta l'aria di 25 e adesso la ricarica è usata.
-Invece di ricarica la tuta se l'energia è assente: dire "Il generatore è morto. Non c'è niente da cui ricaricare.".
+Invece di ricarica la tuta se l'energia è assente e il giocatore è nel laboratorio di risonanza: dire "Il generatore è morto. Non c'è niente da cui ricaricare.".
 Invece di ricarica la tuta se il giocatore non è nel laboratorio di risonanza: dire "Ricaricare la tuta? Servirebbe una presa, e corrente.".
 Invece di ricarica la tuta se la ricarica è usata: dire "Il generatore non ha più niente da darmi: ogni filo di corrente va al Ponte.".
 Invece di ricarica la tuta se l'aria è più di 75: dire "La tuta è piena per tre quarti. La ricarica la tengo per quando servirà.".
