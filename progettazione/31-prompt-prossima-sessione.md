@@ -156,9 +156,11 @@ l’avviso di GitHub su `glib`: gli avvisi di Dependabot sono tutti risolti, nes
    tagliato nella fuga (`FU-017`), la firma sulla placca (`VI-021`, poi `VI-011`). **Non si raggiunge** `VI-077` («Non
    qui.», `vita.fav:276`): fuori dalla sala le teche chiuse non sono in vista, e il motore risponde prima «Non vedo 'le
    teche chiuse' qui.». L’autore, al mio consiglio, «Si»: tolta il 10 dicembre, con la sigla ritirata (`RITIRATE` in `copione_william.py`), così le altre non scalano. **Le iniziali, chiarito:** sulla placca William incide «W ed E» (`vita.fav:108`), nel registro firma «W. T.»: il nome intero è William T. Eriksonn (l’autore, 10 dicembre 2026; la grafia «Eriksonn» del gioco è quella giusta), quindi nome e cognome sulla pietra, i due nomi nel registro. Resta com’è.
-3. **L’immagine nuova dello scafo, nel gioco avviato.** Finora vista solo nell’ovale ricostruito con la tinta della lente
-   (`consegne/Scafo con la nave nuova 2026-12-10/`). Da guardare nell’eseguibile quando William è sullo scafo, anche con la
-   lente rettangolare (la forma «acciaio» del visore).
+3. ~~**L’immagine nuova dello scafo, nel gioco avviato.**~~ **Fatto il 10 dicembre, sera**: nell’eseguibile vero,
+   guidato da dietro senza prendere lo schermo (WebView2 con la porta di debug, i pulsanti cliccati nel DOM, i salvataggi
+   in una cartella temporanea). Nella prima uscita (Atto II) la lente rettangolare, nella fuga di «Vivi» (Atto V) quella
+   ovale: la nave intera, le funi dalla prua, il relitto nero a destra, nessun taglio. Le immagini in
+   `consegne/Scafo nel gioco vero 2026-12-10/`.
 4. **Le correzioni del 10 dicembre nell’eseguibile vero**, con la voce provvisoria sulle tre frasi nuove
    (`voce_provvisoria_gioco.py`): il collaudo le prova, a mano non sono state giocate.
 5. **Le prove a mano mai fatte** (documento 36): le cuffie collegate a metà partita, morire e annullare, chiudere con la X
