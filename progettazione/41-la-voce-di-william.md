@@ -161,7 +161,7 @@ Giocando scattano tutte tranne due, e sono i `.fav`: `VI-044` («prendi il seme�
 non scatta, era già segnata) e `VI-036` («esamina la teca» dopo aver preso il seme risponde ancora «sopra, il seme
 fluttua libero»: la condizione «il seme è nella serra morente» resta vera con il seme in mano). Da studiare prima di
 proporle. *10 dicembre 2026:* `VI-036` ora scatta (l’autore: «ok correggi»; `vita.fav:145` vuole anche «il giocatore non
-ha il seme»). Resta `VI-044`. Ascolti: `consegne/Ascolto prese 2026-12-01/` («teca», «Della teca», «distinguo»: detti giusti).
+ha il seme»). Lo stesso giorno anche `VI-044` («correggi»: il seme è nella serra fin dall’inizio, `vita.fav:154`). Ascolti: `consegne/Ascolto prese 2026-12-01/` («teca», «Della teca», «distinguo»: detti giusti).
 
 **Duecentosedici, dal 29 novembre 2026.** La consegna del 29 novembre (`TransferNow-202611290bdGUS2M.zip`, 32 file,
 48 kHz, 24 bit, mono; picchi fra −9 e −2,4 dBFS, nessun campione pieno, quello che lo strumento toglie ai capi sta

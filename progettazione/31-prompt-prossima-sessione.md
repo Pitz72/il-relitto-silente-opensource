@@ -138,8 +138,8 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
     10 dicembre: «sistemiamo le cose da sistemare, chiedimi una per volta», e poi, perso nel testo lungo: «sinteticamente»:
     **le domande brevi**). ~~Con il seme in mano «esamina la teca» dice ancora «sopra, il seme fluttua libero»~~ **corretta**
     il 10 dicembre («ok correggi»): cambia solo la condizione di `vita.fav:145`, e con il seme in mano suona `VI-036`, che
-    c’era già (CHANGELOG, «Corretto»; la prova in `frasi_di_stato()`). **La prossima da proporgli:** «prendi il seme» scritto davanti alla teca chiusa risponde «Non vedo ‘il seme’ qui.» (`VI-044`, solo nei comandi
-    scritti; **riprovato**); «ricarica la tuta» e «togli la tuta» fuori posto; la voce dei nomi riascoltata nella fuga (serve
+    c’era già (CHANGELOG, «Corretto»; la prova in `frasi_di_stato()`). ~~«Prendi il seme» scritto davanti alla teca chiusa risponde «Non vedo ‘il seme’ qui.»~~ **corretta** il 10 dicembre
+    («correggi»): il seme è nella serra fin dall’inizio (`vita.fav:154`) e suona `VI-044`. **La prossima da proporgli:** «ricarica la tuta» e «togli la tuta» fuori posto; la voce dei nomi riascoltata nella fuga (serve
     una frase sua); le tre regole che non scattano mai, una con la presa di Leonardo che non suona (revisione 37, L35–L36, e il
     commento di `aria.fav`, L38). Mai giocati da un percorso: il nodo «prezzo», il sonaglio mostrato all’Anziano, il ritorno
     dell’eco, il groviglio tagliato nella fuga, la firma sulla placca, `VI-077`.

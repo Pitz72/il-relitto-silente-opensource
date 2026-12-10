@@ -337,6 +337,17 @@ def frasi_di_stato():
             problemi.append("la teca appena aperta non dice più che il seme fluttua libero sopra il piedistallo")
         if "Della teca restano il piedistallo e un velo di pulviscolo spento." not in dopo or "fluttua libero" in dopo:
             problemi.append("con il seme in mano la teca dice ancora che il seme fluttua libero")
+
+    # il seme dentro la teca chiusa (verifica generale, 9 dicembre 2026; l'autore, il 10: «correggi»): «prendi il seme»
+    # rispondeva «Non vedo 'il seme' qui.», perché il seme entrava nella serra solo all'apertura; ora c'è dall'inizio,
+    # e William dice la presa VI-044, finché la teca non si apre
+    if fino_a("vivi.txt", "usa la tavoletta sulla teca", compreso=False):
+        t, chiusa = dice("prendi il seme")
+        prese = [s for e in t["suono"]["eventi"] if e["evento"] == "racconto" for s in e["prese"]]
+        if "È dentro la teca, sospeso nel suo campo di stasi." not in chiusa or "VI-044" not in prese:
+            problemi.append("«prendi il seme» davanti alla teca chiusa non dice più che il seme è dentro la teca (VI-044)")
+        if "seme" in ponte._mondo.inventario:
+            problemi.append("«prendi il seme» davanti alla teca chiusa mette il seme in mano")
     ponte.rel_avvia(1)
     return problemi
 
@@ -619,7 +630,7 @@ def main():
         print(f"     {p}")
 
     stato = frasi_di_stato()
-    print(f"[{'NO' if stato else 'OK'}] le frasi che seguono lo stato: il bassorilievo inciso, la voce del piccolo, il sostegno, il Sintonizzatore, la cella nella fuga, la teca aperta")
+    print(f"[{'NO' if stato else 'OK'}] le frasi che seguono lo stato: il bassorilievo inciso, la voce del piccolo, il sostegno, il Sintonizzatore, la cella nella fuga, la teca aperta e chiusa")
     for p in stato:
         print(f"     {p}")
 

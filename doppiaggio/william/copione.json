@@ -1,5 +1,5 @@
 {
- "impronta_fav": "059f1087f58753c02b8e3c7f3179457b1c30126d0153a217ee47ec9dd59c70c3",
+ "impronta_fav": "a48b2fe47ee8eb9ee0817686f5afa68593eec2f987af5c376f3123b199ba93b3",
  "totali": {
   "prese": 616,
   "uguali": 136,
@@ -6383,7 +6383,7 @@
        "tipo": "descrizione",
        "soggetto": "seme",
        "condizione": null,
-       "riga": "vita.fav:157",
+       "riga": "vita.fav:158",
        "pezzi": [
         {
          "condizione": null,
@@ -6404,7 +6404,7 @@
        "tipo": "descrizione",
        "soggetto": "seme",
        "condizione": "il seme è scuro",
-       "riga": "vita.fav:158",
+       "riga": "vita.fav:159",
        "pezzi": [
         {
          "condizione": null,
@@ -6425,7 +6425,7 @@
        "tipo": "risposta",
        "soggetto": "prendi il seme",
        "condizione": "la teca è sigillata",
-       "riga": "vita.fav:159",
+       "riga": "vita.fav:160",
        "pezzi": [
         {
          "condizione": null,
@@ -6446,7 +6446,7 @@
        "tipo": "risposta",
        "soggetto": "prendi il seme",
        "condizione": "il seme è nella serra morente",
-       "riga": "vita.fav:160",
+       "riga": "vita.fav:161",
        "pezzi": [
         {
          "condizione": null,
@@ -6476,7 +6476,7 @@
        "tipo": "descrizione",
        "soggetto": "l'arca biologica",
        "condizione": null,
-       "riga": "vita.fav:166",
+       "riga": "vita.fav:167",
        "pezzi": [
         {
          "condizione": null,
@@ -6497,7 +6497,7 @@
        "tipo": "descrizione",
        "soggetto": "le capsule",
        "condizione": null,
-       "riga": "vita.fav:175",
+       "riga": "vita.fav:176",
        "pezzi": [
         {
          "condizione": null,
@@ -6523,7 +6523,7 @@
        "tipo": "descrizione",
        "soggetto": "le capsule",
        "condizione": "le capsule è segnata",
-       "riga": "vita.fav:176",
+       "riga": "vita.fav:177",
        "pezzi": [
         {
          "condizione": null,
@@ -6544,7 +6544,7 @@
        "tipo": "risposta",
        "soggetto": "analizza le capsule",
        "condizione": null,
-       "riga": "vita.fav:177",
+       "riga": "vita.fav:178",
        "pezzi": [
         {
          "condizione": null,
@@ -6595,7 +6595,7 @@
        "tipo": "risposta",
        "soggetto": "incidi le capsule",
        "condizione": "non ho la taglierina",
-       "riga": "vita.fav:178",
+       "riga": "vita.fav:179",
        "pezzi": [
         {
          "condizione": null,
@@ -6617,7 +6617,7 @@
        "tipo": "risposta",
        "soggetto": "incidi le capsule",
        "condizione": "le capsule è segnata",
-       "riga": "vita.fav:179",
+       "riga": "vita.fav:180",
        "pezzi": [
         {
          "condizione": null,
@@ -6638,7 +6638,7 @@
        "tipo": "risposta",
        "soggetto": "incidi le capsule",
        "condizione": null,
-       "riga": "vita.fav:180",
+       "riga": "vita.fav:181",
        "pezzi": [
         {
          "condizione": null,
@@ -6668,7 +6668,7 @@
        "tipo": "descrizione",
        "soggetto": "dispositivo medico",
        "condizione": null,
-       "riga": "vita.fav:188",
+       "riga": "vita.fav:189",
        "pezzi": [
         {
          "condizione": null,
@@ -6689,7 +6689,7 @@
        "tipo": "descrizione",
        "soggetto": "cristallo",
        "condizione": null,
-       "riga": "vita.fav:195",
+       "riga": "vita.fav:196",
        "pezzi": [
         {
          "condizione": null,
@@ -6710,7 +6710,7 @@
        "tipo": "descrizione",
        "soggetto": "cristallo",
        "condizione": "il cristallo è attivo",
-       "riga": "vita.fav:196",
+       "riga": "vita.fav:197",
        "pezzi": [
         {
          "condizione": null,
@@ -6731,7 +6731,7 @@
        "tipo": "risposta",
        "soggetto": "usa il dispositivo medico sul cristallo",
        "condizione": "il cristallo è opaco",
-       "riga": "vita.fav:197",
+       "riga": "vita.fav:198",
        "pezzi": [
         {
          "condizione": null,
@@ -6761,7 +6761,7 @@
        "tipo": "descrizione",
        "soggetto": "la sala delle teche",
        "condizione": null,
-       "riga": "vita.fav:203",
+       "riga": "vita.fav:204",
        "pezzi": [
         {
          "condizione": null,
@@ -6782,7 +6782,7 @@
        "tipo": "descrizione",
        "soggetto": "la sala delle teche",
        "condizione": "il bengala è acceso e la fuga è lontana",
-       "riga": "vita.fav:204",
+       "riga": "vita.fav:205",
        "pezzi": [
         {
          "condizione": null,
@@ -6803,7 +6803,7 @@
        "tipo": "descrizione",
        "soggetto": "la sala delle teche",
        "condizione": "l'energia è ripristinata e la fuga è lontana",
-       "riga": "vita.fav:205",
+       "riga": "vita.fav:206",
        "pezzi": [
         {
          "condizione": null,
@@ -6824,7 +6824,7 @@
        "tipo": "descrizione",
        "soggetto": "la sala delle teche",
        "condizione": "la sponda è lontana e il faro del casco è basso e la fuga è lontana",
-       "riga": "vita.fav:206",
+       "riga": "vita.fav:207",
        "pezzi": [
         {
          "condizione": null,
@@ -6845,7 +6845,7 @@
        "tipo": "descrizione",
        "soggetto": "la sala delle teche",
        "condizione": "la sponda è lontana e la fuga è lontana",
-       "riga": "vita.fav:207",
+       "riga": "vita.fav:208",
        "pezzi": [
         {
          "condizione": null,
@@ -6866,7 +6866,7 @@
        "tipo": "descrizione",
        "soggetto": "la sala delle teche",
        "condizione": "il faro del casco è basso e la fuga è lontana",
-       "riga": "vita.fav:208",
+       "riga": "vita.fav:209",
        "pezzi": [
         {
          "condizione": null,
@@ -6896,7 +6896,7 @@
        "tipo": "descrizione",
        "soggetto": "le teche aperte",
        "condizione": null,
-       "riga": "vita.fav:215",
+       "riga": "vita.fav:216",
        "pezzi": [
         {
          "condizione": null,
@@ -6917,7 +6917,7 @@
        "tipo": "descrizione",
        "soggetto": "le teche chiuse",
        "condizione": null,
-       "riga": "vita.fav:224",
+       "riga": "vita.fav:225",
        "pezzi": [
         {
          "condizione": null,
@@ -6938,7 +6938,7 @@
        "tipo": "descrizione",
        "soggetto": "groviglio",
        "condizione": null,
-       "riga": "vita.fav:234",
+       "riga": "vita.fav:235",
        "pezzi": [
         {
          "condizione": null,
@@ -6959,7 +6959,7 @@
        "tipo": "risposta",
        "soggetto": "analizza il groviglio",
        "condizione": null,
-       "riga": "vita.fav:235",
+       "riga": "vita.fav:236",
        "pezzi": [
         {
          "condizione": null,
@@ -6980,7 +6980,7 @@
        "tipo": "risposta",
        "soggetto": "tocca il groviglio",
        "condizione": null,
-       "riga": "vita.fav:236",
+       "riga": "vita.fav:237",
        "pezzi": [
         {
          "condizione": null,
@@ -7001,7 +7001,7 @@
        "tipo": "descrizione",
        "soggetto": "nodo di fibre",
        "condizione": null,
-       "riga": "vita.fav:243",
+       "riga": "vita.fav:244",
        "pezzi": [
         {
          "condizione": null,
@@ -7022,7 +7022,7 @@
        "tipo": "descrizione",
        "soggetto": "cavo spezzato",
        "condizione": null,
-       "riga": "vita.fav:252",
+       "riga": "vita.fav:253",
        "pezzi": [
         {
          "condizione": null,
@@ -7043,7 +7043,7 @@
        "tipo": "risposta",
        "soggetto": "esamina il cavo spezzato",
        "condizione": "il ritrovamento è atteso",
-       "riga": "vita.fav:253",
+       "riga": "vita.fav:254",
        "pezzi": [
         {
          "condizione": null,
@@ -7064,7 +7064,7 @@
        "tipo": "risposta",
        "soggetto": "analizza il cavo spezzato",
        "condizione": null,
-       "riga": "vita.fav:254",
+       "riga": "vita.fav:255",
        "pezzi": [
         {
          "condizione": null,
@@ -7097,7 +7097,7 @@
        "tipo": "demone",
        "soggetto": "ogni turno",
        "condizione": "sono nella sala delle teche e la fuga è lontana e il faro del casco è pieno e l'energia è assente e il bengala è spento e la minaccia è vicina",
-       "riga": "vita.fav:259",
+       "riga": "vita.fav:260",
        "pezzi": [
         {
          "condizione": null,
@@ -7118,7 +7118,7 @@
        "tipo": "demone",
        "soggetto": "ogni turno",
        "condizione": "sono nella sala delle teche e la fuga è lontana e il faro del casco è pieno e l'energia è assente e il bengala è spento e la minaccia è lontana",
-       "riga": "vita.fav:260",
+       "riga": "vita.fav:261",
        "pezzi": [
         {
          "condizione": null,
@@ -7148,7 +7148,7 @@
        "tipo": "risposta",
        "soggetto": "vai est",
        "condizione": "sono nella sala delle teche e la fuga è lontana",
-       "riga": "vita.fav:269",
+       "riga": "vita.fav:270",
        "pezzi": [
         {
          "condizione": null,
@@ -7178,7 +7178,7 @@
        "tipo": "risposta",
        "soggetto": "vai ovest",
        "condizione": "sono nella sala delle teche e la fuga è lontana e la sponda è vicina e l'energia è assente e il bengala è spento e l'appoggio è libero",
-       "riga": "vita.fav:272",
+       "riga": "vita.fav:273",
        "pezzi": [
         {
          "condizione": "se il faro del casco è pieno",
@@ -7211,7 +7211,7 @@
        "tipo": "risposta",
        "soggetto": "vai su",
        "condizione": "sono nella sala delle teche e la fuga è lontana e la sponda è lontana e l'energia è assente e il bengala è spento e l'appoggio è libero",
-       "riga": "vita.fav:273",
+       "riga": "vita.fav:274",
        "pezzi": [
         {
          "condizione": "se il faro del casco è pieno",
@@ -7246,7 +7246,7 @@
        "tipo": "risposta",
        "soggetto": "segui le teche chiuse",
        "condizione": "non sono nella sala delle teche",
-       "riga": "vita.fav:275",
+       "riga": "vita.fav:276",
        "pezzi": [
         {
          "condizione": null,
@@ -7267,7 +7267,7 @@
        "tipo": "risposta",
        "soggetto": "segui le teche chiuse",
        "condizione": "il faro del casco è pieno",
-       "riga": "vita.fav:276",
+       "riga": "vita.fav:277",
        "pezzi": [
         {
          "condizione": null,
@@ -7288,7 +7288,7 @@
        "tipo": "risposta",
        "soggetto": "segui le teche chiuse",
        "condizione": null,
-       "riga": "vita.fav:277",
+       "riga": "vita.fav:278",
        "pezzi": [
         {
          "condizione": "intera: se la sponda è lontana",
@@ -7321,7 +7321,7 @@
        "tipo": "risposta",
        "soggetto": "tocca le teche chiuse",
        "condizione": "il faro del casco è pieno",
-       "riga": "vita.fav:278",
+       "riga": "vita.fav:279",
        "pezzi": [
         {
          "condizione": null,
@@ -7343,7 +7343,7 @@
        "tipo": "risposta",
        "soggetto": "tocca le teche chiuse",
        "condizione": null,
-       "riga": "vita.fav:279",
+       "riga": "vita.fav:280",
        "pezzi": [
         {
          "condizione": "intera: se la sponda è lontana",
@@ -7378,7 +7378,7 @@
        "tipo": "risposta",
        "soggetto": "costeggia",
        "condizione": "non sono nella sala delle teche",
-       "riga": "vita.fav:280",
+       "riga": "vita.fav:281",
        "pezzi": [
         {
          "condizione": null,
@@ -7399,7 +7399,7 @@
        "tipo": "risposta",
        "soggetto": "costeggia",
        "condizione": "il faro del casco è pieno",
-       "riga": "vita.fav:281",
+       "riga": "vita.fav:282",
        "pezzi": [
         {
          "condizione": null,
@@ -7421,7 +7421,7 @@
        "tipo": "risposta",
        "soggetto": "costeggia",
        "condizione": null,
-       "riga": "vita.fav:282",
+       "riga": "vita.fav:283",
        "pezzi": [
         {
          "condizione": "intera: se la sponda è lontana",
@@ -7465,7 +7465,7 @@
        "tipo": "risposta",
        "soggetto": "accendi il bengala",
        "condizione": "sono nella sala delle teche",
-       "riga": "vita.fav:286",
+       "riga": "vita.fav:287",
        "pezzi": [
         {
          "condizione": null,
@@ -7486,7 +7486,7 @@
        "tipo": "risposta",
        "soggetto": "lancia il bengala",
        "condizione": "sono nella sala delle teche",
-       "riga": "vita.fav:287",
+       "riga": "vita.fav:288",
        "pezzi": [
         {
          "condizione": null,
@@ -7508,7 +7508,7 @@
        "tipo": "risposta",
        "soggetto": "usa il bengala",
        "condizione": "sono nella sala delle teche",
-       "riga": "vita.fav:288",
+       "riga": "vita.fav:289",
        "pezzi": [
         {
          "condizione": null,
@@ -7530,7 +7530,7 @@
        "tipo": "risposta",
        "soggetto": "lancia il bengala",
        "condizione": null,
-       "riga": "vita.fav:289",
+       "riga": "vita.fav:290",
        "pezzi": [
         {
          "condizione": null,
@@ -7552,7 +7552,7 @@
        "tipo": "risposta",
        "soggetto": "prendi il bengala",
        "condizione": "il bengala è acceso",
-       "riga": "vita.fav:290",
+       "riga": "vita.fav:291",
        "pezzi": [
         {
          "condizione": null,
@@ -7573,7 +7573,7 @@
        "tipo": "dopo",
        "soggetto": "Tre turni",
        "condizione": "il bengala è acceso",
-       "riga": "vita.fav:291",
+       "riga": "vita.fav:292",
        "pezzi": [
         {
          "condizione": "se sono nella sala delle teche",
@@ -7615,7 +7615,7 @@
        "tipo": "descrizione",
        "soggetto": "vivaio",
        "condizione": null,
-       "riga": "vita.fav:297",
+       "riga": "vita.fav:298",
        "pezzi": [
         {
          "condizione": null,
@@ -7636,7 +7636,7 @@
        "tipo": "descrizione",
        "soggetto": "germinatoio",
        "condizione": null,
-       "riga": "vita.fav:304",
+       "riga": "vita.fav:305",
        "pezzi": [
         {
          "condizione": null,
@@ -7657,7 +7657,7 @@
        "tipo": "risposta",
        "soggetto": "tocca il germinatoio",
        "condizione": null,
-       "riga": "vita.fav:305",
+       "riga": "vita.fav:306",
        "pezzi": [
         {
          "condizione": null,
@@ -7678,7 +7678,7 @@
        "tipo": "descrizione",
        "soggetto": "banchi",
        "condizione": null,
-       "riga": "vita.fav:312",
+       "riga": "vita.fav:313",
        "pezzi": [
         {
          "condizione": null,
@@ -7699,7 +7699,7 @@
        "tipo": "descrizione",
        "soggetto": "le tabelle di semina",
        "condizione": null,
-       "riga": "vita.fav:319",
+       "riga": "vita.fav:320",
        "pezzi": [
         {
          "condizione": null,
@@ -7725,7 +7725,7 @@
        "tipo": "descrizione",
        "soggetto": "la tavoletta",
        "condizione": null,
-       "riga": "vita.fav:326",
+       "riga": "vita.fav:327",
        "pezzi": [
         {
          "condizione": null,
