@@ -227,7 +227,7 @@ def il_ponte_e_il_motore():
 
 
 def frasi_di_stato():
-    """Sei risposte che seguono lo stato della partita (revisione 37, L35; applicate il 25 novembre 2026 con il sì
+    """Le risposte che seguono lo stato della partita (revisione 37, L35; applicate il 25 novembre 2026 con il sì
     dell'autore). Nessun percorso ci passa da solo: qui si gioca un percorso fino al punto giusto e si prova la
     frase, prima e dopo. Dove serve una cosa che il percorso non ha addosso (il risuonatore davanti alla culla, il
     Sintonizzatore lasciato indietro) la si mette o la si toglie dall'inventario del motore, per la sola prova."""
@@ -326,6 +326,17 @@ def frasi_di_stato():
         problemi.append("«stiva-al-limite» non ha più un turno della fuga con l'aria sotto il 30 e la cella da usare")
     elif "La cifra torna sopra il rosso" not in cella or "mi restituisce il faro" in cella:
         problemi.append("la cella usata nella fuga restituisce un faro che nessuno aveva tolto, o non dice la cifra")
+
+    # la teca aperta, prima e dopo aver preso il seme (verifica generale, 9 dicembre 2026; l'autore: «ok correggi»):
+    # con il seme in mano il seme non fluttua più sopra il piedistallo, e William dice la presa VI-036
+    if fino_a("vivi.txt", "usa la tavoletta sulla teca"):
+        _, prima = dice("esamina la teca")
+        dice("prendi il seme")
+        _, dopo = dice("esamina la teca")
+        if "sopra, il seme fluttua libero" not in prima:
+            problemi.append("la teca appena aperta non dice più che il seme fluttua libero sopra il piedistallo")
+        if "Della teca restano il piedistallo e un velo di pulviscolo spento." not in dopo or "fluttua libero" in dopo:
+            problemi.append("con il seme in mano la teca dice ancora che il seme fluttua libero")
     ponte.rel_avvia(1)
     return problemi
 
@@ -608,7 +619,7 @@ def main():
         print(f"     {p}")
 
     stato = frasi_di_stato()
-    print(f"[{'NO' if stato else 'OK'}] le frasi che seguono lo stato: il bassorilievo inciso, la voce del piccolo, il sostegno, il Sintonizzatore, la cella nella fuga")
+    print(f"[{'NO' if stato else 'OK'}] le frasi che seguono lo stato: il bassorilievo inciso, la voce del piccolo, il sostegno, il Sintonizzatore, la cella nella fuga, la teca aperta")
     for p in stato:
         print(f"     {p}")
 

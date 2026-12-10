@@ -134,9 +134,11 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
     uguale»), la tipografia sulle 1202 stringhe dei `.fav`, le 206 prove dell’app, le versioni, i riconoscimenti; il bilancio
     dell’aria sulle tre partite da principiante e sulle partite verosimili (fuga a metà e piena), in linea con il documento
     33, §12. Su GitHub l’ultimo flusso è verde nelle due parti. Il pomeriggio, sei finali su sei nell’eseguibile vero.
-  - *Cinque risposte dei `.fav` ancora sbagliate*, note da novembre, da studiare e proporgli una per una (toccano i `.fav`):
-    con il seme in mano «esamina la teca» dice ancora «sopra, il seme fluttua libero» (`VI-036`; **riprovato stasera**:
-    succede); «prendi il seme» scritto davanti alla teca chiusa risponde «Non vedo ‘il seme’ qui.» (`VI-044`, solo nei comandi
+  - *Cinque risposte dei `.fav` ancora sbagliate*, note da novembre, da proporgli una per una (toccano i `.fav`; l’autore,
+    10 dicembre: «sistemiamo le cose da sistemare, chiedimi una per volta», e poi, perso nel testo lungo: «sinteticamente»:
+    **le domande brevi**). ~~Con il seme in mano «esamina la teca» dice ancora «sopra, il seme fluttua libero»~~ **corretta**
+    il 10 dicembre («ok correggi»): cambia solo la condizione di `vita.fav:145`, e con il seme in mano suona `VI-036`, che
+    c’era già (CHANGELOG, «Corretto»; la prova in `frasi_di_stato()`). **La prossima da proporgli:** «prendi il seme» scritto davanti alla teca chiusa risponde «Non vedo ‘il seme’ qui.» (`VI-044`, solo nei comandi
     scritti; **riprovato**); «ricarica la tuta» e «togli la tuta» fuori posto; la voce dei nomi riascoltata nella fuga (serve
     una frase sua); le tre regole che non scattano mai, una con la presa di Leonardo che non suona (revisione 37, L35–L36, e il
     commento di `aria.fav`, L38). Mai giocati da un percorso: il nodo «prezzo», il sonaglio mostrato all’Anziano, il ritorno

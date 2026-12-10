@@ -1,5 +1,5 @@
 {
- "impronta_fav": "3dc90a3dbd4246c786cd4c85b0c52635825688405dd0339b2459a0d68deb20fe",
+ "impronta_fav": "059f1087f58753c02b8e3c7f3179457b1c30126d0153a217ee47ec9dd59c70c3",
  "totali": {
   "prese": 616,
   "uguali": 136,
@@ -6235,7 +6235,7 @@
        "id": "VI-035",
        "tipo": "descrizione",
        "soggetto": "la teca",
-       "condizione": "la teca è svuotata e il seme è nella serra morente",
+       "condizione": "la teca è svuotata e il seme è nella serra morente e non ho il seme",
        "riga": "vita.fav:145",
        "pezzi": [
         {

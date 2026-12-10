@@ -142,7 +142,7 @@ La teca è una cosa.
 La teca è nella serra morente.
 La teca è sigillata.
 La descrizione della teca è "Una teca di contenimento alta un metro, sigillata. Dentro, sospeso in un campo di stasi, un seme pulsa di una luce verde gentile: l'unica cosa viva, qui. Alla base, un pannello con tre simboli botanici e un incavo rettangolare, vuoto. La chiave che ci andava, qualcuno l'ha tenuta da un'altra parte.".
-La descrizione della teca se la teca è svuotata e il seme è nella serra morente è "Della teca resta una polvere fine sparsa sul piedistallo; sopra, il seme fluttua libero.".
+La descrizione della teca se la teca è svuotata e il seme è nella serra morente e il giocatore non ha il seme è "Della teca resta una polvere fine sparsa sul piedistallo; sopra, il seme fluttua libero.".
 La descrizione della teca se la teca è svuotata è "Della teca restano il piedistallo e un velo di pulviscolo spento.".
 Invece di analizza la teca: dire "Campo di stasi attivo, alimentazione autonoma, quasi esaurita. Il seme, dentro, è vivo. L'incavo alla base è una serratura: forma rettangolare, tre simboli botanici. Chiave non presente.".
 Invece di apri la teca se la teca è sigillata: dire "Niente maniglie: solo l'incavo alla base, rettangolare, dove va la sua chiave.".
