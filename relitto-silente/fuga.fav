@@ -31,12 +31,12 @@ La chiamata di Yusuf è attesa.
 # andare.]» (ponte.fav), perché succeda nell'istante in cui la figura se ne va,
 # anche per chi chiude la conversazione subito dopo; l'ultima voce (U1) è
 # l'ultimo nodo del dialogo. Qui, al primo turno, la nave comincia a tremare.
-Quando la fuga è iniziata diventa vera: dire "La nave trema. Sotto i miei piedi le linee del pavimento si spengono una dopo l'altra, e accanto al sostegno il pavimento si è aperto su una gola che scende. Sul visore, la cifra dell'aria ha cominciato a scendere da sola." e adesso la camera di compensazione collega su a lo scafo e adesso la sala delle teche collega est a la gola del ritorno e adesso il vestibolo delle gole non collega più ovest.
+Quando la fuga è iniziata diventa vera: dire "La nave trema. Sotto i miei piedi le linee del pavimento si spengono una dopo l'altra, e accanto al sostegno il pavimento si è aperto su una gola che scende. Sul visore, la cifra dell'aria ha cominciato a scendere da sola." e adesso la camera di compensazione collega su a lo scafo e adesso la sala delle teche collega est a la gola del ritorno e adesso il vestibolo delle gole non collega più ovest e adesso l'apertura è nel santuario centrale.
 
 # Dal santuario si scende con uno spostamento diretto: l'apertura nel pavimento
 # c'è dal primo istante della fuga, e non compare fra le uscite prima.
 Invece di vai giù se il giocatore è nel santuario centrale e la fuga è iniziata: dire "Mi calo nell'apertura accanto al sostegno, e la gola mi prende. [se le alcove è svelata]Davanti a me, una dopo l'altra, le venature delle pareti si accendono: una luce fredda, azzurra, senza calore, che corre giù e mi aspetta. Aveva tenuto le luci accese, il Navarca, perché qualcuno trovasse la strada.[altrimenti]È ripida, nera, e trema: il faro mi apre davanti un metro alla volta, e dalle pareti cade una polvere fine.[fine] In fondo, a ovest, sento un fruscio che conosco: il groviglio." e adesso il giocatore è nella gola del ritorno.
-Invece di entra il buio se il giocatore è nel santuario centrale e la fuga è iniziata: dire "Mi calo nell'apertura accanto al sostegno, e la gola mi prende. [se le alcove è svelata]Davanti a me, una dopo l'altra, le venature delle pareti si accendono: una luce fredda, azzurra, senza calore, che corre giù e mi aspetta. Aveva tenuto le luci accese, il Navarca, perché qualcuno trovasse la strada.[altrimenti]È ripida, nera, e trema: il faro mi apre davanti un metro alla volta, e dalle pareti cade una polvere fine.[fine] In fondo, a ovest, sento un fruscio che conosco: il groviglio." e adesso il giocatore è nella gola del ritorno.
+Invece di entra l'apertura se il giocatore è nel santuario centrale e la fuga è iniziata: dire "Mi calo nell'apertura accanto al sostegno, e la gola mi prende. [se le alcove è svelata]Davanti a me, una dopo l'altra, le venature delle pareti si accendono: una luce fredda, azzurra, senza calore, che corre giù e mi aspetta. Aveva tenuto le luci accese, il Navarca, perché qualcuno trovasse la strada.[altrimenti]È ripida, nera, e trema: il faro mi apre davanti un metro alla volta, e dalle pareti cade una polvere fine.[fine] In fondo, a ovest, sento un fruscio che conosco: il groviglio." e adesso il giocatore è nella gola del ritorno.
 
 # (Il calo di 4 a turno è in aria.fav, prima delle soglie.)
 Ogni turno se la fuga è iniziata e l'aria è più di 15 e il giocatore non è nella stiva e càpita (1 su 4): dire "Da qualche parte dietro di me qualcosa crolla, con un rumore che non arriva: lo sento nelle suole.".
@@ -114,3 +114,13 @@ La descrizione della stiva se la fuga è iniziata è "La stiva della Santa Maria
 # Stanno qui in fondo, e non accanto a quella della gola di mezzo, perché le sigle del copione non si spostino.
 Invece di ascolta le venature verdi se la fuga è iniziata e la voce dei nomi è ascoltata: dire "L'elenco è finito. Dopo l'ultimo nome, nella cuffia resta solo il brusio.".
 Invece di ascolta le venature verdi se la fuga è iniziata e la voce dei nomi è taciuta: dire "La voce non riprende: si è fermata a metà di un nome.".
+
+# L'apertura accanto al sostegno, nella fuga (verifica generale, 9 dicembre 2026; l'autore, il 10: «Sì, falla»).
+# La regola di «entra» qui sopra voleva «il buio», che sta nell'anticamera, e non scattava mai: «entra nella gola»
+# rispondeva «Non vedo 'gola' qui.». L'apertura compare nel santuario all'inizio della fuga (la regola della
+# fuga, qui sopra); la sua descrizione sta in fondo, perché le sigle del copione non si spostino.
+L'apertura è una cosa.
+L'apertura è di scena.
+L'apertura si chiama anche "gola".
+L'apertura si chiama anche "apertura nel pavimento".
+La descrizione dell'apertura è "Accanto al sostegno il pavimento si è aperto su una gola che scende, ripida e nera.".

@@ -395,6 +395,28 @@ def frasi_di_stato():
         _, tace = dice("ascolta la voce")
         if "La voce non riprende: si è fermata a metà di un nome." not in tace or "Mi fermo." in tace:
             problemi.append("la voce dei nomi, ascoltata dopo che ha taciuto, ripete il racconto")
+
+    # l'apertura accanto al sostegno, nella fuga (verifica generale, 9 dicembre 2026; l'autore, il 10: «Sì, falla»):
+    # «entra nella gola» rispondeva «Non vedo 'gola' qui.», perché la regola voleva «il buio» dell'anticamera; ora
+    # l'apertura compare all'inizio della fuga, porta giù come «giù», e «esamina la gola» dice FU-037
+    def all_inizio_della_fuga():
+        ponte.rel_avvia(1)
+        for c in comandi("vivi.txt"):
+            _, testo = dice(c)
+            if "La nave trema. Sotto i miei piedi" in testo:
+                return True
+        problemi.append("«vivi» non arriva più all'inizio della fuga: la prova dell'apertura non parte")
+        return False
+
+    for comando in ("entra nella gola", "entra nell'apertura", "scendi nella gola"):
+        if all_inizio_della_fuga():
+            _, scende = dice(comando)
+            if "Mi calo nell'apertura accanto al sostegno" not in scende or ponte._mondo.posizione_giocatore != "gola del ritorno":
+                problemi.append(f"«{comando}» all'inizio della fuga non porta più giù dal santuario")
+    if all_inizio_della_fuga():
+        _, guarda = dice("esamina la gola")      # FU-037 non è ancora registrata: si guarda il testo
+        if "Accanto al sostegno il pavimento si è aperto su una gola che scende, ripida e nera." not in guarda:
+            problemi.append("«esamina la gola» all'inizio della fuga non dice più la sua frase (FU-037)")
     ponte.rel_avvia(1)
     return problemi
 
@@ -677,7 +699,7 @@ def main():
         print(f"     {p}")
 
     stato = frasi_di_stato()
-    print(f"[{'NO' if stato else 'OK'}] le frasi che seguono lo stato: il bassorilievo inciso, la voce del piccolo, il sostegno, il Sintonizzatore, la cella nella fuga, la teca aperta e chiusa, la tuta, la voce dei nomi")
+    print(f"[{'NO' if stato else 'OK'}] le frasi che seguono lo stato: il bassorilievo inciso, la voce del piccolo, il sostegno, il Sintonizzatore, la cella nella fuga, la teca aperta e chiusa, la tuta, la voce dei nomi, l'apertura nella fuga")
     for p in stato:
         print(f"     {p}")
 

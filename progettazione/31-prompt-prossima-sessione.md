@@ -143,8 +143,12 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
     («Ti confermo che puoi correggere»: solo condizioni, `tecnica.fav:49`/`:54`, `santamaria.fav:346`). **La prossima da
     proporgli:** ~~la voce dei nomi riascoltata nella fuga~~ **corretta** il 10 dicembre
     («Vai», sulle due frasi proposte: `FU-035` e `FU-036`, in fondo a `fuga.fav`, **da registrare per Leonardo**; le prese
-    sono 618). **La prossima da proporgli:** le tre regole che non scattano mai, una con la presa di Leonardo che non suona (revisione 37, L35–L36, e il
-    commento di `aria.fav`, L38). Mai giocati da un percorso: il nodo «prezzo», il sonaglio mostrato all’Anziano, il ritorno
+    sono 618). Le tre regole che non scattano mai (revisione 37, L36): **la prima resta com’è**, l’autore il 10 dicembre: «Sì,
+    lasciala» (`santamaria.fav:222`, «ascolta il reattore» dopo il sonaglio, `SM-061` registrata: dopo il sonaglio la parete
+    sopra la camera di compensazione è chiusa fino alla fuga, e nella fuga la stiva è già il finale; «La prima nota» dice già
+    il re del reattore). ~~La seconda (`fuga.fav:39`, «entra il buio» nel santuario)~~ **corretta** il 10 dicembre («Sì, falla»: l’apertura
+    nella fuga, `FU-037` **da registrare**; le prese sono 619). **La prossima da proporgli:** la battuta di base del nodo
+    «piccolo», poi il commento di `aria.fav` (L38). Mai giocati da un percorso: il nodo «prezzo», il sonaglio mostrato all’Anziano, il ritorno
     dell’eco, il groviglio tagliato nella fuga, la firma sulla placca, `VI-077`.
   - *Un’immagine con la nave di prima:* l’ovale in alto a destra sullo scafo (`app/public/viste/scafo.webp`, da
     `strumenti/viste/scafo.py`, che usa ancora `prua.webp`). Va rifatta con il modello, come il poster e la copertina.

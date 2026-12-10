@@ -1,12 +1,12 @@
 {
- "impronta_fav": "5b71e9747ae1782821be326e2288ce8364688c2647885ff4a3010dfae4ed791b",
+ "impronta_fav": "7e1fa39b2b76d91be0327c53320dc5216aacf6b1aa34635d76abd86776222055",
  "totali": {
-  "prese": 618,
+  "prese": 619,
   "uguali": 136,
-  "parole": 16051,
+  "parole": 16067,
   "parlato": 23,
   "citazione": 252,
-  "william": 595
+  "william": 596
  },
  "capitoli": [
   {
@@ -12825,7 +12825,7 @@
       {
        "id": "FU-003",
        "tipo": "risposta",
-       "soggetto": "entra il buio",
+       "soggetto": "entra l'apertura",
        "condizione": "sono nel santuario centrale e la fuga è iniziata",
        "riga": "fuga.fav:39",
        "pezzi": [
@@ -13805,6 +13805,27 @@
          ],
          "william": "La voce non riprende: si è fermata a metà di un nome.",
          "id": "FU-036"
+        }
+       ]
+      },
+      {
+       "id": "FU-037",
+       "tipo": "descrizione",
+       "soggetto": "l'apertura",
+       "condizione": null,
+       "riga": "fuga.fav:126",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Accanto al sostegno il pavimento si è aperto su una gola che scende, ripida e nera.",
+           ""
+          ]
+         ],
+         "william": "Accanto al sostegno il pavimento si è aperto su una gola che scende, ripida e nera.",
+         "id": "FU-037"
         }
        ]
       }
