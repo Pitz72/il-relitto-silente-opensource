@@ -1,5 +1,5 @@
 {
- "impronta_fav": "38c4ce50aff1931fb6bc8735f034994dd81c510ff04a2bf3ad641e4070710e79",
+ "impronta_fav": "925d723abf0a6d2a7b9b51a0c7411b7d49f39f845bb0954e64a58c7112e8f239",
  "totali": {
   "prese": 619,
   "uguali": 136,
@@ -8405,7 +8405,7 @@
        "id": "EQ-004",
        "tipo": "descrizione",
        "soggetto": "navarca",
-       "condizione": "il cilindro mnemonico non è nell'alloggio dell'equipaggio",
+       "condizione": "il cilindro mnemonico è sfilato",
        "riga": "equipaggio.fav:42",
        "pezzi": [
         {
@@ -8448,7 +8448,7 @@
        "tipo": "descrizione",
        "soggetto": "cilindro mnemonico",
        "condizione": null,
-       "riga": "equipaggio.fav:49",
+       "riga": "equipaggio.fav:53",
        "pezzi": [
         {
          "condizione": null,
@@ -8483,7 +8483,7 @@
        "tipo": "descrizione",
        "soggetto": "nido",
        "condizione": null,
-       "riga": "equipaggio.fav:55",
+       "riga": "equipaggio.fav:59",
        "pezzi": [
         {
          "condizione": null,
@@ -8528,7 +8528,7 @@
        "tipo": "descrizione",
        "soggetto": "disegni",
        "condizione": null,
-       "riga": "equipaggio.fav:63",
+       "riga": "equipaggio.fav:67",
        "pezzi": [
         {
          "condizione": null,
@@ -8561,7 +8561,7 @@
        "tipo": "descrizione",
        "soggetto": "la culla",
        "condizione": null,
-       "riga": "equipaggio.fav:71",
+       "riga": "equipaggio.fav:75",
        "pezzi": [
         {
          "condizione": null,
@@ -8582,7 +8582,7 @@
        "tipo": "descrizione",
        "soggetto": "sonaglio",
        "condizione": null,
-       "riga": "equipaggio.fav:78",
+       "riga": "equipaggio.fav:82",
        "pezzi": [
         {
          "condizione": null,
@@ -8612,7 +8612,7 @@
        "tipo": "risposta",
        "soggetto": "suona il sonaglio",
        "condizione": "la nota è reattore",
-       "riga": "equipaggio.fav:81",
+       "riga": "equipaggio.fav:85",
        "pezzi": [
         {
          "condizione": null,
@@ -8633,7 +8633,7 @@
        "tipo": "risposta",
        "soggetto": "suona il sonaglio",
        "condizione": "la nota è ignota",
-       "riga": "equipaggio.fav:82",
+       "riga": "equipaggio.fav:86",
        "pezzi": [
         {
          "condizione": null,
@@ -8654,7 +8654,7 @@
        "tipo": "risposta",
        "soggetto": "suona il sonaglio",
        "condizione": null,
-       "riga": "equipaggio.fav:83",
+       "riga": "equipaggio.fav:87",
        "pezzi": [
         {
          "condizione": null,
@@ -8675,7 +8675,7 @@
        "tipo": "risposta",
        "soggetto": "usa il sonaglio",
        "condizione": null,
-       "riga": "equipaggio.fav:84",
+       "riga": "equipaggio.fav:88",
        "pezzi": [
         {
          "condizione": null,
@@ -8710,7 +8710,7 @@
        "tipo": "descrizione",
        "soggetto": "l'eco",
        "condizione": null,
-       "riga": "equipaggio.fav:92",
+       "riga": "equipaggio.fav:96",
        "pezzi": [
         {
          "condizione": null,
@@ -8755,7 +8755,7 @@
        "tipo": "battuta",
        "soggetto": "L'eco · domanda",
        "condizione": null,
-       "riga": "equipaggio.fav:96",
+       "riga": "equipaggio.fav:100",
        "pezzi": [
         {
          "condizione": null,
@@ -8781,7 +8781,7 @@
        "tipo": "battuta",
        "soggetto": "L'eco · domanda",
        "condizione": "l'aria è sotto 30 e la fuga è lontana",
-       "riga": "equipaggio.fav:97",
+       "riga": "equipaggio.fav:101",
        "pezzi": [
         {
          "condizione": null,
@@ -8822,7 +8822,7 @@
        "tipo": "battuta",
        "soggetto": "L'eco · domanda",
        "condizione": "la risposta è vera",
-       "riga": "equipaggio.fav:98",
+       "riga": "equipaggio.fav:102",
        "pezzi": [
         {
          "condizione": null,
@@ -8843,7 +8843,7 @@
        "tipo": "battuta",
        "soggetto": "L'eco · domanda",
        "condizione": "la risposta è incerta",
-       "riga": "equipaggio.fav:99",
+       "riga": "equipaggio.fav:103",
        "pezzi": [
         {
          "condizione": null,
@@ -8869,7 +8869,7 @@
        "tipo": "battuta",
        "soggetto": "L'eco · domanda",
        "condizione": "la risposta è taciuta",
-       "riga": "equipaggio.fav:100",
+       "riga": "equipaggio.fav:104",
        "pezzi": [
         {
          "condizione": null,
@@ -8890,7 +8890,7 @@
        "tipo": "opzione",
        "soggetto": "nodo domanda",
        "condizione": "la proiezione è attiva e la risposta è nessuna e l'aria è almeno 30 e non ho il risuonatore",
-       "riga": "equipaggio.fav:101",
+       "riga": "equipaggio.fav:105",
        "pezzi": [
         {
          "condizione": null,
@@ -8911,7 +8911,7 @@
        "tipo": "opzione",
        "soggetto": "nodo domanda",
        "condizione": "la risposta è nessuna e l'aria è almeno 30 e non ho il risuonatore",
-       "riga": "equipaggio.fav:102",
+       "riga": "equipaggio.fav:106",
        "pezzi": [
         {
          "condizione": null,
@@ -8932,7 +8932,7 @@
        "tipo": "battuta",
        "soggetto": "L'eco · arrivati",
        "condizione": null,
-       "riga": "equipaggio.fav:106",
+       "riga": "equipaggio.fav:110",
        "pezzi": [
         {
          "condizione": null,
@@ -8963,7 +8963,7 @@
        "tipo": "battuta",
        "soggetto": "L'eco · nonso",
        "condizione": null,
-       "riga": "equipaggio.fav:109",
+       "riga": "equipaggio.fav:113",
        "pezzi": [
         {
          "condizione": null,
@@ -8994,7 +8994,7 @@
        "tipo": "battuta",
        "soggetto": "L'eco · taciuto",
        "condizione": null,
-       "riga": "equipaggio.fav:112",
+       "riga": "equipaggio.fav:116",
        "pezzi": [
         {
          "condizione": null,
@@ -9048,7 +9048,7 @@
        "tipo": "battuta",
        "soggetto": "L'eco · domanda",
        "condizione": "ho il risuonatore",
-       "riga": "equipaggio.fav:117",
+       "riga": "equipaggio.fav:121",
        "pezzi": [
         {
          "condizione": null,

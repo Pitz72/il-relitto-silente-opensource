@@ -39,13 +39,17 @@ Il navarca si chiama anche "creatura".
 Il navarca si chiama anche "forma".
 Il navarca si chiama anche "alieno".
 La descrizione del navarca è "Il corpo è conservato fino all'ultimo dettaglio: una creatura alta e sottile, gli arti a doppia articolazione, la pelle traslucida tesa su ossa delicate. Nessun segno di violenza: la posa è serena, quasi di attesa. Una mano a tre dita stringe un piccolo cilindro di metallo.".
-La descrizione del navarca se il cilindro mnemonico non è nell'alloggio dell'equipaggio è "Il corpo è conservato fino all'ultimo dettaglio: una creatura alta e sottile, gli arti a doppia articolazione, la pelle traslucida tesa su ossa delicate. La posa è serena, quasi di attesa. La mano a tre dita, aperta, adesso non stringe più niente.".
+La descrizione del navarca se il cilindro mnemonico è sfilato è "Il corpo è conservato fino all'ultimo dettaglio: una creatura alta e sottile, gli arti a doppia articolazione, la pelle traslucida tesa su ossa delicate. La posa è serena, quasi di attesa. La mano a tre dita, aperta, adesso non stringe più niente.".
 Invece di tocca il navarca: dire "No. Disturbare una posa così serena, durata così a lungo, ha qualcosa di sbagliato. Lascio il suo riposo com'è.".
 
+Stretto e sfilato sono opposte.
 Il cilindro mnemonico è una cosa.
 Il cilindro mnemonico è prendibile.
 Il cilindro mnemonico è nell'alloggio dell'equipaggio.
 Il cilindro mnemonico si chiama anche "cilindro".
+Il cilindro mnemonico è stretto.
+# Appena lo prendo, la mano del Navarca resta vuota, anche se il cilindro lo riporto qui (l'autore, 10 dicembre 2026).
+Quando il giocatore ha il cilindro mnemonico diventa vera: adesso il cilindro mnemonico è sfilato.
 La descrizione del cilindro mnemonico è "Un piccolo cilindro di metallo, freddo e liscio: un registratore personale. Lo scanner saprebbe leggerlo. (ANALIZZALO.)".
 
 # ============================================================================

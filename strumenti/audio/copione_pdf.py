@@ -43,21 +43,17 @@ FATTE = set(json.load(open(os.path.join(RADICE, "audio", "musica-ia", "WI", "pre
 # il 29 novembre) il 30. Da rifare, adesso, niente.
 # VI-043 (il seme «di una mandorla», testo cambiato dall'autore il 7 dicembre 2026) e VI-064 (mancava «ci») sono
 # arrivate rifatte, giuste, il 9 dicembre.
-# TE-001, TE-003 e TE-004 (ascoltate dall'autore il 9 dicembre 2026: «schermi tutti e tre»): Leonardo dice «schermi» al
-# posto di «schemi», i disegni sul banco (nel gioco il banco si chiama anche «schemi»). Restano nel gioco finché non
-# arrivano quelle nuove.
-_SCHEMI = "dice «schermi»: è «schemi», senza la erre, i disegni sul banco."
-DA_RIFARE = {"TE-001": _SCHEMI, "TE-003": _SCHEMI, "TE-004": _SCHEMI}
+# TE-001, TE-003 e TE-004 («schermi» al posto di «schemi») sono arrivate rifatte, giuste, il 10 dicembre 2026.
+# TE-014 (ascoltata dall'autore il 10 dicembre 2026: «dice innesco, quindi è da rifare»): Leonardo dice «innesco» al
+# posto di «innesto», il cavo che William infila nella presa. Resta nel gioco finché non arriva quella nuova.
+DA_RIFARE = {"TE-014": "dice «innesco»: è «innesto», con la t, il cavo che infilo nella presa."}
 # Dove sta l'errore, perché si veda a colpo d'occhio (l'autore, 26 novembre 2026: «evidenziagli dove ha sbagliato, nel
 # nuovo copione. Che gli sia chiaro»). Per ogni presa da rifare: quello che si sente e quello che va detto, con la
 # parola in questione fra [ ]. «giusto» è un tratto del testo della presa, parola per parola: lì si evidenzia. «come»,
 # se c'è, spiega nel riquadro come dirlo.
 # Per una presa da rifare si può dare anche «titolo» (al posto di «HAI DETTO»), «nota» e «come» (come dirla).
-_COME_SCHEMI = "«schemi», senza la erre: sono i disegni e i progetti sparsi sul banco, non i monitor."
-ERRORI = {"TE-001": {"detto": "ingombro di [schermi]", "giusto": "ingombro di [schemi]", "come": _COME_SCHEMI},
-          "TE-003": {"detto": "ingombro di [schermi]", "giusto": "ingombro di [schemi]", "come": _COME_SCHEMI},
-          "TE-004": {"detto": "accanto a [schermi] di cristalli", "giusto": "accanto a [schemi] di cristalli",
-                     "come": _COME_SCHEMI}}
+ERRORI = {"TE-014": {"detto": "e lo [innesco] nella presa", "giusto": "e lo [innesto] nella presa",
+                     "come": "«innesto», con la t: innestare, infilare il cavo nella presa. Non «innesco»."}}
 FATTE -= set(DA_RIFARE)
 
 FONT = r"C:\Windows\Fonts"

@@ -147,7 +147,7 @@ l’avviso di GitHub su `glib`: gli avvisi di Dependabot sono tutti risolti, nes
    - `FU-037` «Accanto al sostegno il pavimento si è aperto su una gola che scende, ripida e nera.» (l’apertura).
 
    Il prossimo copione per lui deve averle tutte e tre. `VI-036`, `VI-044` e `VI-077` sono già registrate (adesso le prime
-   due suonano davvero). Restano da rifare le tre «schermi» (`TE-001`, `TE-003`, `TE-004`). Le prese che arrivano vanno nel
+   due suonano davvero). Le tre «schermi» sono arrivate rifatte, giuste, il 10 dicembre pomeriggio, con l’alloggio dell’equipaggio e la ricarica (316 su 619 nel gioco); resta da rifare `TE-014` («innesco» per «innesto»). Copione e rapporto del 10 dicembre, con le tre frasi nuove, sono in Download, da mandare a Leonardo. Le prese che arrivano vanno nel
    gioco subito (`copione_william.py`, poi `voce_william.py`).
 2. **I pezzi che nessun percorso attraversa** (lavoro mio; revisione 37, M26): il nodo «prezzo» del colloquio con
    l’Anziano; il sonaglio mostrato all’Anziano; il ritorno dell’eco; il groviglio tagliato nella fuga; la firma sulla

@@ -28,7 +28,7 @@ USCITA = os.path.join(cp.CARTELLA, "resoconti", f"Il Relitto Silente - A che pun
 # passata alla voce della tuta, e le frasi di William che la contenevano sono state riscritte senza.
 CAMBIATE = "le frasi che contenevano la cifra dell’aria"
 # Le note sulle consegne dell'ultima volta: che cosa abbiamo sistemato noi, perché Leonardo lo sappia.
-NOTE = {"TE-001 … TE-009, VI-043, VI-064": "Undici prese, tutte arrivate: il laboratorio dell’energia, e le due da rifare, giuste. Tre sono da rifare: TE-001, TE-003 e TE-004 dicono «schermi» al posto di «schemi», i disegni sul banco. Grazie."}
+NOTE = {"EQ-001 … EQ-014, TE-010 … TE-014, TE-001, TE-003, TE-004": "Venticinque prese, tutte arrivate: l’alloggio dell’equipaggio, il nido, la ricarica della tuta, e le tre «schemi», giuste. Una è da rifare: TE-014 dice «innesco» al posto di «innesto» (il cavo infilato nella presa). Nel copione ci sono anche tre prese nuove, in fondo alla fuga: FU-035, FU-036 e FU-037. Grazie."}
 
 
 def numero(x, decimali=1):
