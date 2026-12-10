@@ -367,6 +367,34 @@ def frasi_di_stato():
         _, ricarica = dice("ricarica la tuta")
         if "Il generatore è morto." not in ricarica:
             problemi.append("«ricarica la tuta» nel laboratorio a energia spenta non dice più che il generatore è morto")
+
+    # la voce dei nomi ascoltata di nuovo nella fuga (verifica generale, 9 dicembre 2026; l'autore, il 10: «Vai»):
+    # ripeteva tutto il racconto e toglieva 6 d'aria ogni volta; ora, dopo che ha finito (FU-035) o dopo che ha
+    # taciuto (FU-036), una riga breve, e l'aria scende solo del turno
+    def nella_gola_in_fuga():
+        ponte.rel_avvia(1)
+        for c in comandi("vivi.txt"):
+            _, testo = dice(c)
+            if "Nella cuffia torna la voce dei nomi" in testo or "Nella cuffia entra una voce bassa" in testo:
+                return True
+        problemi.append("«vivi» non passa più dalla gola di mezzo nella fuga: la prova della voce dei nomi non parte")
+        return False
+
+    aria = lambda: ponte._suono_stati()["aria"]
+    if nella_gola_in_fuga():
+        _, prima = dice("ascolta la voce")
+        a = aria()
+        _, ancora = dice("ascolta la voce")
+        if "Mi fermo. Lascio che la voce vada avanti" not in prima:
+            problemi.append("la voce dei nomi, ascoltata la prima volta nella fuga, non dice più il racconto intero")
+        if "L'elenco è finito." not in ancora or "Mi fermo." in ancora or a - aria() >= 6:
+            problemi.append("la voce dei nomi, ascoltata una seconda volta, ripete il racconto o toglie ancora aria")
+    if nella_gola_in_fuga():
+        dice("su")
+        dice("giù")
+        _, tace = dice("ascolta la voce")
+        if "La voce non riprende: si è fermata a metà di un nome." not in tace or "Mi fermo." in tace:
+            problemi.append("la voce dei nomi, ascoltata dopo che ha taciuto, ripete il racconto")
     ponte.rel_avvia(1)
     return problemi
 
@@ -649,7 +677,7 @@ def main():
         print(f"     {p}")
 
     stato = frasi_di_stato()
-    print(f"[{'NO' if stato else 'OK'}] le frasi che seguono lo stato: il bassorilievo inciso, la voce del piccolo, il sostegno, il Sintonizzatore, la cella nella fuga, la teca aperta e chiusa, la tuta")
+    print(f"[{'NO' if stato else 'OK'}] le frasi che seguono lo stato: il bassorilievo inciso, la voce del piccolo, il sostegno, il Sintonizzatore, la cella nella fuga, la teca aperta e chiusa, la tuta, la voce dei nomi")
     for p in stato:
         print(f"     {p}")
 

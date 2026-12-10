@@ -141,8 +141,9 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
     c’era già (CHANGELOG, «Corretto»; la prova in `frasi_di_stato()`). ~~«Prendi il seme» scritto davanti alla teca chiusa risponde «Non vedo ‘il seme’ qui.»~~ **corretta** il 10 dicembre
     («correggi»): il seme è nella serra fin dall’inizio (`vita.fav:154`) e suona `VI-044`. ~~«Ricarica la tuta» e «togli la tuta» fuori posto~~ **corrette** il 10 dicembre
     («Ti confermo che puoi correggere»: solo condizioni, `tecnica.fav:49`/`:54`, `santamaria.fav:346`). **La prossima da
-    proporgli:** la voce dei nomi riascoltata nella fuga (serve
-    una frase sua); le tre regole che non scattano mai, una con la presa di Leonardo che non suona (revisione 37, L35–L36, e il
+    proporgli:** ~~la voce dei nomi riascoltata nella fuga~~ **corretta** il 10 dicembre
+    («Vai», sulle due frasi proposte: `FU-035` e `FU-036`, in fondo a `fuga.fav`, **da registrare per Leonardo**; le prese
+    sono 618). **La prossima da proporgli:** le tre regole che non scattano mai, una con la presa di Leonardo che non suona (revisione 37, L35–L36, e il
     commento di `aria.fav`, L38). Mai giocati da un percorso: il nodo «prezzo», il sonaglio mostrato all’Anziano, il ritorno
     dell’eco, il groviglio tagliato nella fuga, la firma sulla placca, `VI-077`.
   - *Un’immagine con la nave di prima:* l’ovale in alto a destra sullo scafo (`app/public/viste/scafo.webp`, da

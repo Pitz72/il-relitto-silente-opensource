@@ -1,12 +1,12 @@
 {
- "impronta_fav": "e36fc8725b7ea62d93d64557e9157c001eaac0354a329a99c671b584e86694c7",
+ "impronta_fav": "5b71e9747ae1782821be326e2288ce8364688c2647885ff4a3010dfae4ed791b",
  "totali": {
-  "prese": 616,
+  "prese": 618,
   "uguali": 136,
-  "parole": 16025,
+  "parole": 16051,
   "parlato": 23,
   "citazione": 252,
-  "william": 593
+  "william": 595
  },
  "capitoli": [
   {
@@ -13406,7 +13406,7 @@
        "id": "FU-024",
        "tipo": "risposta",
        "soggetto": "ascolta le venature verdi",
-       "condizione": "la fuga è iniziata",
+       "condizione": "la fuga è iniziata e la voce dei nomi è udita",
        "riga": "fuga.fav:90",
        "pezzi": [
         {
@@ -13763,6 +13763,48 @@
          ],
          "william": "La stiva della Santa Maria, vuota, con la sua luce gialla di servizio.",
          "id": "FU-034"
+        }
+       ]
+      },
+      {
+       "id": "FU-035",
+       "tipo": "risposta",
+       "soggetto": "ascolta le venature verdi",
+       "condizione": "la fuga è iniziata e la voce dei nomi è ascoltata",
+       "riga": "fuga.fav:115",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "L'elenco è finito. Dopo l'ultimo nome, nella cuffia resta solo il brusio.",
+           ""
+          ]
+         ],
+         "william": "L'elenco è finito. Dopo l'ultimo nome, nella cuffia resta solo il brusio.",
+         "id": "FU-035"
+        }
+       ]
+      },
+      {
+       "id": "FU-036",
+       "tipo": "risposta",
+       "soggetto": "ascolta le venature verdi",
+       "condizione": "la fuga è iniziata e la voce dei nomi è taciuta",
+       "riga": "fuga.fav:116",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La voce non riprende: si è fermata a metà di un nome.",
+           ""
+          ]
+         ],
+         "william": "La voce non riprende: si è fermata a metà di un nome.",
+         "id": "FU-036"
         }
        ]
       }

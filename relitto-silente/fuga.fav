@@ -87,7 +87,7 @@ Quando il giocatore è nel vestibolo delle gole e la fuga è iniziata e la voce 
 Le venature verdi si chiama anche "voce".
 Le venature verdi si chiama anche "nomi".
 Le venature verdi si chiama anche "voce dei nomi".
-Invece di ascolta le venature verdi se la fuga è iniziata: dire "Mi fermo. Lascio che la voce vada avanti, e la cifra dell'aria scende con lei. Dice i nomi uno per uno, e io li ascolto anche se non ne capisco nessuno. Poi l'elenco finisce, e la voce, dopo una pausa, ne dice uno in più, più piano degli altri. Il traduttore scrive la sua riga di sempre, nome proprio, intraducibile. Ma io lo so, di chi è. È il suo." e adesso diminuisci l'aria di 6 e adesso la voce dei nomi è ascoltata.
+Invece di ascolta le venature verdi se la fuga è iniziata e la voce dei nomi è udita: dire "Mi fermo. Lascio che la voce vada avanti, e la cifra dell'aria scende con lei. Dice i nomi uno per uno, e io li ascolto anche se non ne capisco nessuno. Poi l'elenco finisce, e la voce, dopo una pausa, ne dice uno in più, più piano degli altri. Il traduttore scrive la sua riga di sempre, nome proprio, intraducibile. Ma io lo so, di chi è. È il suo." e adesso diminuisci l'aria di 6 e adesso la voce dei nomi è ascoltata.
 Invece di ascolta le venature verdi: dire "Il brusio, e sotto il brusio un ritmo lento, con la cadenza di un elenco.".
 
 # ============================================================================
@@ -108,3 +108,9 @@ La descrizione dello scafo se la fuga è iniziata è "Sono fuori. Lo scafo nero 
 Quando il giocatore è sullo scafo e la fuga è iniziata e la chiamata di Yusuf è attesa: dire "Nella cuffia entra il canale della Santa Maria: il boccaporto è a pochi metri, e la tuta lo aggancia da sola. Yusuf.[se la promessa è carico] «William. Ce l'hai, il mio pezzo?» Aspetta. «William?»[altrimenti] «William.» Una pausa, e dietro di lui il magazzino. «Niente. Volevo sapere se c'eri.»[fine] Non rispondo. Il fiato mi serve per arrivarci." e adesso la chiamata di Yusuf è fatta.
 
 La descrizione della stiva se la fuga è iniziata è "La stiva della Santa Maria, vuota, con la sua luce gialla di servizio.".
+
+# La voce dei nomi ascoltata di nuovo, dopo che ha finito o dopo che ha taciuto (verifica generale,
+# 9 dicembre 2026; l'autore, il 10: «Vai»). Prima ripeteva tutto il racconto e toglieva aria ogni volta.
+# Stanno qui in fondo, e non accanto a quella della gola di mezzo, perché le sigle del copione non si spostino.
+Invece di ascolta le venature verdi se la fuga è iniziata e la voce dei nomi è ascoltata: dire "L'elenco è finito. Dopo l'ultimo nome, nella cuffia resta solo il brusio.".
+Invece di ascolta le venature verdi se la fuga è iniziata e la voce dei nomi è taciuta: dire "La voce non riprende: si è fermata a metà di un nome.".
