@@ -18,7 +18,8 @@
 # traduci.fav, perché una regola su un oggetto vince sempre su quella generale),
 # tiene il faro al minimo (santamaria.fav) e non cede corrente alle venature
 # del vestibolo (ingresso.fav). Il risuonatore invece beve sempre.
-# Si muore solo nella fuga o portando il risuonatore (finali.fav).
+# Prima della fuga si muore solo per il risuonatore: portandolo, o insistendo decine
+# di volte a staccarlo (finali.fav); nella fuga, finita l'aria.
 # Il preavviso: al 40, una volta sola, la tuta annuncia la protezione vitale
 # (revisione narrativa, RN-F1).
 # Valori tarati nello strato 5 con i percorsi di collaudo (collaudo/): vedi

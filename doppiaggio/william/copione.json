@@ -1,5 +1,5 @@
 {
- "impronta_fav": "35780f642751912a3b81bdea1b55fcea83af90486c7a45ea4d177d5b8818a16d",
+ "impronta_fav": "38c4ce50aff1931fb6bc8735f034994dd81c510ff04a2bf3ad641e4070710e79",
  "totali": {
   "prese": 619,
   "uguali": 136,
@@ -17823,7 +17823,7 @@
        "tipo": "descrizione",
        "soggetto": "visore",
        "condizione": null,
-       "riga": "aria.fav:46",
+       "riga": "aria.fav:47",
        "pezzi": [
         {
          "condizione": null,
@@ -17849,7 +17849,7 @@
        "tipo": "descrizione",
        "soggetto": "visore",
        "condizione": "l'aria è sotto 30",
-       "riga": "aria.fav:47",
+       "riga": "aria.fav:48",
        "pezzi": [
         {
          "condizione": null,
@@ -17885,7 +17885,7 @@
        "tipo": "descrizione",
        "soggetto": "visore",
        "condizione": "l'aria è al massimo 60",
-       "riga": "aria.fav:48",
+       "riga": "aria.fav:49",
        "pezzi": [
         {
          "condizione": null,
@@ -17911,7 +17911,7 @@
        "tipo": "risposta",
        "soggetto": "lascia il visore",
        "condizione": null,
-       "riga": "aria.fav:49",
+       "riga": "aria.fav:50",
        "pezzi": [
         {
          "condizione": null,
@@ -17942,7 +17942,7 @@
        "tipo": "evento",
        "soggetto": "",
        "condizione": "l'aria è al massimo 60",
-       "riga": "aria.fav:61",
+       "riga": "aria.fav:62",
        "pezzi": [
         {
          "condizione": null,
@@ -17968,7 +17968,7 @@
        "tipo": "evento",
        "soggetto": "",
        "condizione": "l'aria è al massimo 40 e la fuga è lontana e il preavviso è nuovo",
-       "riga": "aria.fav:63",
+       "riga": "aria.fav:64",
        "pezzi": [
         {
          "condizione": null,
@@ -18004,7 +18004,7 @@
        "tipo": "evento",
        "soggetto": "",
        "condizione": "l'aria è sotto 30 e la fuga è lontana",
-       "riga": "aria.fav:67",
+       "riga": "aria.fav:68",
        "pezzi": [
         {
          "condizione": null,
@@ -18040,7 +18040,7 @@
        "tipo": "evento",
        "soggetto": "",
        "condizione": "l'aria è sotto 30 e la fuga è iniziata",
-       "riga": "aria.fav:68",
+       "riga": "aria.fav:69",
        "pezzi": [
         {
          "condizione": null,
@@ -18066,7 +18066,7 @@
        "tipo": "evento",
        "soggetto": "",
        "condizione": "l'aria è almeno 30",
-       "riga": "aria.fav:69",
+       "riga": "aria.fav:70",
        "pezzi": [
         {
          "condizione": null,
@@ -18104,7 +18104,7 @@
        "tipo": "evento",
        "soggetto": "",
        "condizione": "l'aria è al massimo 15",
-       "riga": "aria.fav:70",
+       "riga": "aria.fav:71",
        "pezzi": [
         {
          "condizione": null,

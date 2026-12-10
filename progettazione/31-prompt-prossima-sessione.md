@@ -149,8 +149,8 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
     il re del reattore). ~~La seconda (`fuga.fav:39`, «entra il buio» nel santuario)~~ **corretta** il 10 dicembre («Sì, falla»: l’apertura
     nella fuga, `FU-037` **da registrare**; le prese sono 619). ~~La battuta di base del nodo «piccolo»~~ **corretta** il 10
     dicembre («Sì, falla»: le due scelte del nodo «salto» non vogliono più «la risposta non è nessuna», e suona `AN-18`).
-    **La prossima:** il commento di `aria.fav` e le due frasi non più vere nei documenti (L38: lavoro mio, nessun `.fav` di
-    gioco); poi la parte «Mai giocati da un percorso». Mai giocati da un percorso: il nodo «prezzo», il sonaglio mostrato all’Anziano, il ritorno
+    ~~Il commento di `aria.fav` (L38)~~ **corretto** il 10 dicembre (solo un commento; il resto di L38 era già a posto).
+    **Resta, lavoro mio:** la parte «Mai giocati da un percorso», qui sotto. Mai giocati da un percorso: il nodo «prezzo», il sonaglio mostrato all’Anziano, il ritorno
     dell’eco, il groviglio tagliato nella fuga, la firma sulla placca, `VI-077`.
   - *Un’immagine con la nave di prima:* l’ovale in alto a destra sullo scafo (`app/public/viste/scafo.webp`, da
     `strumenti/viste/scafo.py`, che usa ancora `prua.webp`). Va rifatta con il modello, come il poster e la copertina.
