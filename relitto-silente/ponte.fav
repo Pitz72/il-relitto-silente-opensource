@@ -172,8 +172,8 @@ L'anziano al nodo "salto" dice "«Vivevamo sotto tre soli, e i tre soli si spegn
 L'anziano al nodo "salto" dice "«La Stele dice che non piangemmo il nostro mondo.» (Una pausa.) «Piangemmo.»" se la stele è decifrato.
 Al nodo "salto" l'opzione "E io che c'entro?" conduce al nodo "sangue".
 Al nodo "salto" l'opzione "Cosa è rimasto di voi?" conduce al nodo "memoria".
-Al nodo "salto" l'opzione "[Mostra il sonaglio.]" se la risposta non è nessuna e il giocatore ha il sonaglio conduce al nodo "piccolo" e adesso il gesto del sonaglio è fatto.
-Al nodo "salto" l'opzione "Perché la nave si è fermata?" se la risposta non è nessuna e il giocatore non ha il sonaglio conduce al nodo "piccolo".
+Al nodo "salto" l'opzione "[Mostra il sonaglio.]" se il giocatore ha il sonaglio conduce al nodo "piccolo" e adesso il gesto del sonaglio è fatto.
+Al nodo "salto" l'opzione "Perché la nave si è fermata?" se il giocatore non ha il sonaglio conduce al nodo "piccolo".
 
 L'anziano al nodo "memoria" dice "«Quasi niente. Gli archivi sono polvere, i corpi sono nelle capsule, i nomi si sono persi.[se gli echi è almeno 8] Le voci, almeno, le hai sentite tu, una per una.[fine]»".
 L'anziano al nodo "memoria" dice "«Quasi niente. La nostra memoria me l'hai portata tu, ma l'hai presa con il fuoco, e il fuoco ne ha bruciata una parte: dove cerco, a tratti, non trovo niente. Avevi fretta. I vivi ne hanno sempre.[se gli echi è almeno 8] Le voci, almeno, le hai sentite tu, una per una.[fine]»" se l'archivio è forzato.

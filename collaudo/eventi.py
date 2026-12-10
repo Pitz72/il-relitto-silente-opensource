@@ -417,6 +417,19 @@ def frasi_di_stato():
         _, guarda = dice("esamina la gola")      # FU-037 non è ancora registrata: si guarda il testo
         if "Accanto al sostegno il pavimento si è aperto su una gola che scende, ripida e nera." not in guarda:
             problemi.append("«esamina la gola» all'inizio della fuga non dice più la sua frase (FU-037)")
+
+    # la domanda sul piccolo anche a chi non ha risposto all'eco (verifica generale, 9 dicembre 2026; l'autore, il
+    # 10: «Sì, falla»): le due scelte del nodo «salto» volevano «la risposta non è nessuna», e la battuta di base
+    # del nodo «piccolo», con la sua voce registrata (AN-18), non si sentiva mai; «vivi» non risponde all'eco
+    if fino_a("vivi.txt", "Chi eravate?"):
+        t = json.loads(ponte.rel_comando("guarda"))
+        if "Perché la nave si è fermata?" not in scelte(t):
+            problemi.append("al nodo «salto», chi non ha risposto all'eco non può più chiedere perché la nave si è fermata")
+        else:
+            t, piccolo = dice("Perché la nave si è fermata?")
+            voci = [e.get("voce") for e in t["suono"]["eventi"] if e.get("evento") == "nodo"]
+            if "arrivare voleva dire fermarsi" not in piccolo or "piccolo" not in voci:
+                problemi.append("la battuta di base del nodo «piccolo» non si sente più, o senza la voce dell'Anziano (AN-18)")
     ponte.rel_avvia(1)
     return problemi
 
@@ -699,7 +712,7 @@ def main():
         print(f"     {p}")
 
     stato = frasi_di_stato()
-    print(f"[{'NO' if stato else 'OK'}] le frasi che seguono lo stato: il bassorilievo inciso, la voce del piccolo, il sostegno, il Sintonizzatore, la cella nella fuga, la teca aperta e chiusa, la tuta, la voce dei nomi, l'apertura nella fuga")
+    print(f"[{'NO' if stato else 'OK'}] le frasi che seguono lo stato: il bassorilievo inciso, la voce del piccolo, il sostegno, il Sintonizzatore, la cella nella fuga, la teca aperta e chiusa, la tuta, la voce dei nomi, l'apertura nella fuga, il piccolo per tutti")
     for p in stato:
         print(f"     {p}")
 

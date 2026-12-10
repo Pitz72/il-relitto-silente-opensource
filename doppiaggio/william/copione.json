@@ -1,5 +1,5 @@
 {
- "impronta_fav": "7e1fa39b2b76d91be0327c53320dc5216aacf6b1aa34635d76abd86776222055",
+ "impronta_fav": "35780f642751912a3b81bdea1b55fcea83af90486c7a45ea4d177d5b8818a16d",
  "totali": {
   "prese": 619,
   "uguali": 136,
@@ -11905,7 +11905,7 @@
        "id": "PO-057",
        "tipo": "opzione",
        "soggetto": "nodo salto",
-       "condizione": "la risposta non è nessuna e non ho il sonaglio",
+       "condizione": "non ho il sonaglio",
        "riga": "ponte.fav:176",
        "pezzi": [
         {
