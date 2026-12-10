@@ -149,12 +149,14 @@ l’avviso di GitHub su `glib`: gli avvisi di Dependabot sono tutti risolti, nes
    Il prossimo copione per lui deve averle tutte e tre. `VI-036`, `VI-044` e `VI-077` sono già registrate (adesso le prime
    due suonano davvero). Le tre «schermi» sono arrivate rifatte, giuste, il 10 dicembre pomeriggio, con l’alloggio dell’equipaggio e la ricarica (316 su 619 nel gioco); resta da rifare `TE-014` («innesco» per «innesto»). Copione e rapporto del 10 dicembre, con le tre frasi nuove, sono in Download, da mandare a Leonardo. Le prese che arrivano vanno nel
    gioco subito (`copione_william.py`, poi `voce_william.py`).
-2. **I pezzi che nessun percorso attraversa** (lavoro mio; revisione 37, M26): il nodo «prezzo» del colloquio con
-   l’Anziano; il sonaglio mostrato all’Anziano; il ritorno dell’eco; il groviglio tagliato nella fuga; la firma sulla
-   placca; `VI-077` («Non qui.», a «segui le teche chiuse» fuori dalla sala delle teche, `vita.fav:276`). La voce dei nomi
-   riascoltata ora la prova `frasi_di_stato()` in `collaudo/eventi.py`. Per ognuno una prova lì, o un percorso nuovo, con il
-   testo e la voce attesi. Se un pezzo non si raggiunge giocando, è un difetto dei `.fav`: una domanda breve all’autore, con
-   il mio consiglio, prima di toccarli.
+2. **I pezzi che nessun percorso attraversa** (revisione 37, M26). Il 10 dicembre pomeriggio: cinque su sei si
+   raggiungono giocando e hanno ora la loro prova in `frasi_di_stato()` (`collaudo/eventi.py`), con il testo, la voce
+   dell’Anziano e la presa di William dove c’è: il nodo «prezzo» (le due risposte, e «Non più.» che toglie la promessa),
+   il sonaglio mostrato (`PO-070`), il ritorno dell’eco dello xeno-botanico (`EC-012`, voce `NV-05b`), il groviglio
+   tagliato nella fuga (`FU-017`), la firma sulla placca (`VI-021`, poi `VI-011`). **Non si raggiunge** `VI-077` («Non
+   qui.», `vita.fav:276`): fuori dalla sala le teche chiuse non sono in vista, e il motore risponde prima «Non vedo 'le
+   teche chiuse' qui.». Domanda fatta all’autore. **Un dubbio da chiedergli dopo:** sulla placca William incide «W ed
+   E» (`vita.fav:108`, già registrata), nel registro firma «W. T.»: forse voluto (nome e cognome), da confermare.
 3. **L’immagine nuova dello scafo, nel gioco avviato.** Finora vista solo nell’ovale ricostruito con la tinta della lente
    (`consegne/Scafo con la nave nuova 2026-12-10/`). Da guardare nell’eseguibile quando William è sullo scafo, anche con la
    lente rettangolare (la forma «acciaio» del visore).

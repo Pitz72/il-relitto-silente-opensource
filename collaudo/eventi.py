@@ -430,6 +430,92 @@ def frasi_di_stato():
             voci = [e.get("voce") for e in t["suono"]["eventi"] if e.get("evento") == "nodo"]
             if "arrivare voleva dire fermarsi" not in piccolo or "piccolo" not in voci:
                 problemi.append("la battuta di base del nodo «piccolo» non si sente più, o senza la voce dell'Anziano (AN-18)")
+
+    # I pezzi che nessun percorso attraversava (revisione 37, M26; prompt 31, «Da verificare», punto 2; provati il 10
+    # dicembre 2026). Ognuno con il suo testo, la voce dell'Anziano dove parla lui e, se William è registrato, la sua
+    # presa.
+    def voci_anziano(t):
+        return [e.get("voce") for e in t["suono"]["eventi"] if e.get("evento") == "nodo"]
+
+    def prese_di(t):
+        return [s for e in t["suono"]["eventi"] if e.get("evento") == "racconto" for s in e["prese"]]
+
+    # il nodo «prezzo»: chi ha promesso il carico a Yusuf dice all'Anziano che è venuto a vendere (PO-043), e tutte e
+    # due le risposte (PO-068, PO-069) portano al nodo «sangue»; «Non più.» toglie la promessa
+    for risposta, promessa in (("Mi serve per vivere.", "carico"), ("Non più.", "nessuna")):
+        if fino_a("tutto.txt", "parla con l'anziano"):
+            t, prezzo = dice("Sono venuto per vendervi.")
+            if "«Lo so.»" not in prezzo or "prezzo" not in voci_anziano(t) or risposta not in scelte(t):
+                problemi.append(f"«Sono venuto per vendervi.» non porta più al nodo «prezzo» (scelte: {scelte(t)})")
+                break
+            t, sangue = dice(risposta)
+            if "Abbiamo seminato in un mondo scelto" not in sangue or "sangue" not in voci_anziano(t):
+                problemi.append(f"al nodo «prezzo» «{risposta}» non porta più al nodo «sangue»")
+            if ponte._mondo.variabili.get("promessa") != promessa:
+                problemi.append(f"dopo «{risposta}» la promessa a Yusuf è {ponte._mondo.variabili.get('promessa')}, non {promessa}")
+
+    # il sonaglio mostrato all'Anziano (PO-070): «tutto» non lo porta fin lì, lo si mette in mano per la sola prova
+    if fino_a("tutto.txt", "parla con l'anziano", compreso=False):
+        addosso("sonaglio", True)
+        dice("parla con l'anziano")
+        t, _ = dice("Chi eravate?")
+        if "[Mostra il sonaglio.]" not in scelte(t):
+            problemi.append(f"con il sonaglio in mano, al nodo «salto» non si può più mostrarlo (scelte: {scelte(t)})")
+        else:
+            t, piccolo = dice("[Mostra il sonaglio.]")
+            if "(Gli mostro il sonaglio." not in piccolo or not any(v.startswith("piccolo") for v in voci_anziano(t)):
+                problemi.append("mostrato il sonaglio, l'Anziano non dice più il piccolo con il gesto davanti (PO-070)")
+
+    # il ritorno dell'eco dello xeno-botanico: dopo la teca aperta il Sintonizzatore scende a un secondo strato
+    # (EC-012, con la voce NV-05b), e la terza volta resta il residuo
+    if fino_a("tutto.txt", "usa la tavoletta sulla teca", compreso=False):
+        addosso("sintonizzatore", True)
+        dice("sintonizza le piante")
+        dice("usa la tavoletta sulla teca")
+        t, ritorno = dice("sintonizza le piante")
+        voci = [b for e in t["suono"]["eventi"] if e.get("evento") == "voci" for b in e["battute"]]
+        if "torna sull'eco già nota" not in ritorno or not any(v.startswith("NV-05b") for v in voci):
+            problemi.append(f"dopo la teca aperta l'eco delle piante non torna più al secondo strato (EC-012; voci {voci})")
+        _, residuo = dice("sintonizza le piante")
+        if "questa eco l'ho già sentita fino in fondo" not in residuo:
+            problemi.append("la terza volta l'eco delle piante non dice più che è stata sentita fino in fondo")
+
+    # il groviglio tagliato nella fuga (FU-017): con la taglierina si passa, e si è nella gola di mezzo
+    ponte.rel_avvia(1)
+    nella_sala = False
+    for c in comandi("vivi.txt"):
+        ponte.rel_comando(c)
+        m = ponte._mondo
+        if m.posizione_giocatore == "sala delle teche" and m.variabili.get("fuga") == "iniziata":
+            nella_sala = "taglierina" in m.inventario
+            break
+    if not nella_sala:
+        problemi.append("«vivi» non passa più dalla sala delle teche nella fuga con la taglierina: il groviglio tagliato non è provato")
+    else:
+        _, taglio = dice("taglia il groviglio")
+        if "Accendo la taglierina e taglio la fibra" not in taglio or ponte._mondo.posizione_giocatore != "gola di mezzo":
+            problemi.append("nella fuga «taglia il groviglio» non fa più passare nella gola di mezzo (FU-017)")
+
+    # la firma sulla placca (VI-021), e dopo la placca con le due lettere di William (VI-011)
+    ponte.rel_avvia(1)
+    pronto = False
+    for c in comandi("tutto.txt"):
+        ponte.rel_comando(c)
+        if ponte._mondo.posizione_giocatore == "serra morente" and "taglierina" in ponte._mondo.inventario:
+            pronto = ponte._mondo.variabili.get("segno") == "assente"
+            break
+    if not pronto:
+        problemi.append("«tutto» non arriva più alla serra con la taglierina e la placca ancora senza segno")
+    else:
+        t, firma = dice("firma la placca")
+        if "incido le mie, W ed E" not in firma or "VI-021" not in prese_di(t):
+            problemi.append("«firma la placca» non dice più la firma di William (VI-021)")
+        t, placca = dice("esamina la placca")
+        if "E accanto, storte, le mie due lettere." not in placca or "VI-011" not in prese_di(t):
+            problemi.append("la placca firmata non dice più le due lettere di William (VI-011)")
+        _, ancora = dice("firma la placca")
+        if "C'era spazio per un segno solo, e l'ho fatto." not in ancora:
+            problemi.append("la placca si lascia firmare due volte")
     ponte.rel_avvia(1)
     return problemi
 
@@ -712,7 +798,7 @@ def main():
         print(f"     {p}")
 
     stato = frasi_di_stato()
-    print(f"[{'NO' if stato else 'OK'}] le frasi che seguono lo stato: il bassorilievo inciso, la voce del piccolo, il sostegno, il Sintonizzatore, la cella nella fuga, la teca aperta e chiusa, la tuta, la voce dei nomi, l'apertura nella fuga, il piccolo per tutti")
+    print(f"[{'NO' if stato else 'OK'}] le frasi che seguono lo stato: il bassorilievo inciso, la voce del piccolo, il sostegno, il Sintonizzatore, la cella nella fuga, la teca aperta e chiusa, la tuta, la voce dei nomi, l'apertura nella fuga, il piccolo per tutti, il nodo «prezzo», il sonaglio mostrato, il ritorno dell'eco, il groviglio tagliato, la firma sulla placca")
     for p in stato:
         print(f"     {p}")
 
