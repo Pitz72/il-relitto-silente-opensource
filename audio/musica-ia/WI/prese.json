@@ -215,6 +215,142 @@
    1.52
   ]
  },
+ "EQ-001": {
+  "sorgente": "75b3279324a3f2e9c76715bed0f12544d13574602202c1c8eda7cf66f8f86bb3",
+  "secondi": 27.0,
+  "tolti": [
+   0.9,
+   1.27
+  ]
+ },
+ "EQ-002": {
+  "sorgente": "f40f854019f804868452974dc462a923e3194a613bb6aece44b68fb9f3c81801",
+  "secondi": 8.5,
+  "tolti": [
+   0.88,
+   1.05
+  ]
+ },
+ "EQ-003": {
+  "sorgente": "7b44e7a472e4794629f1d3ab3b7cfa715edea509bae20f6627676623fef51e91",
+  "secondi": 21.42,
+  "tolti": [
+   0.88,
+   0.97
+  ]
+ },
+ "EQ-004": {
+  "sorgente": "5da4d6c0ce00d57214851de427f00fa0f253cb36ec8c290e0505aaa922891a3f",
+  "secondi": 19.16,
+  "tolti": [
+   0.88,
+   1.24
+  ]
+ },
+ "EQ-005": {
+  "sorgente": "2fb0a74bccda5fef2248b58a1c260d3f4ba3bf20fb96b5be538aa58285d52e9d",
+  "secondi": 8.06,
+  "tolti": [
+   0.88,
+   1.47
+  ]
+ },
+ "EQ-006": {
+  "sorgente": "fc3d97bf6503f5e0b05098957866f9df35061c342629a6e133328ec94c865007",
+  "secondi": 8.28,
+  "tolti": [
+   0.88,
+   1.51
+  ]
+ },
+ "EQ-007a": {
+  "sorgente": "77554d45545e385097d93d39d4e26f203ee922aff74674458eb509e27944baa9",
+  "secondi": 12.64,
+  "tolti": [
+   0.88,
+   1.54
+  ]
+ },
+ "EQ-007b": {
+  "sorgente": "42efffb4213e95527cb7e6c1c4df6647cbca420112f3a5daa18badbefe11ceb5",
+  "secondi": 1.28,
+  "tolti": [
+   0.88,
+   1.06
+  ]
+ },
+ "EQ-007c": {
+  "sorgente": "742347d042d113b7d58c3cc6a1c5114d78eba5e0e4a92b2cfd87480e128aae9a",
+  "secondi": 7.0,
+  "tolti": [
+   0.88,
+   1.26
+  ]
+ },
+ "EQ-008a": {
+  "sorgente": "f01d5d8c6deacedc4bfd27862bf271ff83d268f9659d61e4f8b14d09fc7b54d4",
+  "secondi": 8.46,
+  "tolti": [
+   0.88,
+   1.22
+  ]
+ },
+ "EQ-008b": {
+  "sorgente": "25ff012caa8952f7c687aa8dc92bafb9bce939998344d3af074d5505d06ccce5",
+  "secondi": 13.0,
+  "tolti": [
+   0.88,
+   1.35
+  ]
+ },
+ "EQ-009": {
+  "sorgente": "2a2644b676deb0a5a9481c9468f28b7fc6901c294b1b788ca9f31ee719fdd08f",
+  "secondi": 7.82,
+  "tolti": [
+   0.88,
+   1.32
+  ]
+ },
+ "EQ-010": {
+  "sorgente": "f909762f6f78bfaabe0354e2ecfb27530c416ffe4b2959781a17396f570d5bd6",
+  "secondi": 7.16,
+  "tolti": [
+   0.88,
+   1.26
+  ]
+ },
+ "EQ-011": {
+  "sorgente": "e805bc9cc2cc974ba108bb894a16215acb5573522d8e2a9fd330803ffa014015",
+  "secondi": 16.16,
+  "tolti": [
+   0.88,
+   0.84
+  ]
+ },
+ "EQ-012": {
+  "sorgente": "8d5ab82f2ba3704427397e7e1cf3bc15b342ef582806a1c9674be9892d575d2a",
+  "secondi": 7.18,
+  "tolti": [
+   0.88,
+   1.11
+  ]
+ },
+ "EQ-013": {
+  "sorgente": "767e07e7e742440a28bd39b820dfa6a0245e73f9627a6fc908bb90d8170771a1",
+  "secondi": 4.02,
+  "tolti": [
+   0.88,
+   1.2
+  ]
+ },
+ "EQ-014": {
+  "sorgente": "95253664317ec5bb7130cb5ca768c2593ea1df10d7ada2486ba4b784547cc2e6",
+  "secondi": 4.76,
+  "tolti": [
+   0.88,
+   1.22
+  ]
+ },
  "IN-001": {
   "sorgente": "4e3addec7f22b66aea3f6eb854f7e377ac4ae8f76bf01e815ea23dc387536fe9",
   "secondi": 39.36,
@@ -1624,11 +1760,11 @@
   ]
  },
  "TE-001": {
-  "sorgente": "9fa7783e4d002eb4561f5e9235e6931f9113cefcf55f8048e3b7960b81ec317f",
-  "secondi": 31.1,
+  "sorgente": "479b6658597dca5a42562f467c13ee05854de663fe75b4709365ac63fa94fe9e",
+  "secondi": 30.32,
   "tolti": [
    1.12,
-   1.27
+   1.28
   ]
  },
  "TE-002": {
@@ -1640,19 +1776,19 @@
   ]
  },
  "TE-003": {
-  "sorgente": "824b1e7036effd523df57503ce336f25e74b9cb3506317fe7236dcfa19640278",
-  "secondi": 9.2,
+  "sorgente": "07cec4fbeaf895956b4f6166585e5f6e4bb44faa07be052cce318cfe3b0ce21e",
+  "secondi": 9.86,
   "tolti": [
    0.9,
-   1.09
+   1.1
   ]
  },
  "TE-004": {
-  "sorgente": "ec33613fd714a7a9b474cb3edd1266ddad8d41380cf0362716377950bc69de4e",
+  "sorgente": "7902c84bbfd41573b25e35361b335328dbefd86303b2fbc62eee0f3d7b0cf8c9",
   "secondi": 23.78,
   "tolti": [
-   1.02,
-   1.61
+   0.9,
+   0.64
   ]
  },
  "TE-005": {
@@ -1693,6 +1829,46 @@
   "tolti": [
    1.08,
    1.29
+  ]
+ },
+ "TE-010": {
+  "sorgente": "73c2a43f3751c00fc81936e799b5731847c62c25e3bca81dd7b10a85d666fbe9",
+  "secondi": 4.64,
+  "tolti": [
+   0.88,
+   1.2
+  ]
+ },
+ "TE-011": {
+  "sorgente": "cf7400099bab4b67afe1a025fd29ef247df790df608ab467981c4b11f5146592",
+  "secondi": 4.2,
+  "tolti": [
+   0.88,
+   1.18
+  ]
+ },
+ "TE-012": {
+  "sorgente": "beca48c7c658ccd32936ebf6fe281b905fb2571aaff5feeec2e451f1c59d5bbe",
+  "secondi": 5.46,
+  "tolti": [
+   0.88,
+   1.11
+  ]
+ },
+ "TE-013": {
+  "sorgente": "679212d08a10feb1d6320bd504fa4209e4d01610f128a9046914a3f624dc4ead",
+  "secondi": 5.16,
+  "tolti": [
+   0.88,
+   1.22
+  ]
+ },
+ "TE-014": {
+  "sorgente": "c094e170c52fa82a55cfbafbd101a3d869e45e197d68c8cfd874bb347112f2ce",
+  "secondi": 14.32,
+  "tolti": [
+   0.94,
+   1.12
   ]
  },
  "VI-001": {

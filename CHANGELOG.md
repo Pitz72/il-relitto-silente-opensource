@@ -10,6 +10,8 @@ documenti di `progettazione/`.
 
 ### Per chi gioca
 
+- **William racconta l’alloggio dell’equipaggio e il nido** (Leonardo Tomassetti), con diciassette battute nuove: le alcove, il Navarca, il cilindro, i cento soli disegnati, il sonaglio. E anche la ricarica della tuta al generatore.
+- **Il banco del laboratorio è ingombro di «schemi»**, come dice il testo: le tre battute dove William diceva «schermi» sono rifatte.
 - **William racconta la sala delle teche e il vivaio** (Leonardo Tomassetti), con altre 28 battute: il groviglio che cerca la luce, il cavo spezzato, il bengala acceso, i germogli, la tavoletta.
 - **Il seme è piccolo come una mandorla** anche nel testo, come si vede nel finale.
 - **William racconta anche il laboratorio dell’energia** (Leonardo Tomassetti), con nove battute nuove: il banco con i nomi, i macchinari che si svegliano. E adesso dice anche il seme scuro, piccolo come una mandorla.
@@ -38,6 +40,7 @@ documenti di `progettazione/`.
 - **La scena del finale «La prima nota»** (documento 43, §19 e §20; l’autore, 8 dicembre 2026: «Sì, costruiscila»): quattro quinti sono di «Vivi», con le stesse frasi e le stesse immagini; di suo ha tre inquadrature. Lo schermo del reattore, una linea ambra che si alza in un’onda; il seme e la luce del reattore, che battono l’uno contro l’altra e poi insieme; la plancia che si spegne una luce alla volta. Le frasi di un finale solo hanno `solo` in `frasi.ts`, e `haLaScena` dice a `Relitto.tsx` quali finali hanno la scena. Le inquadrature `reattore` e `luci`, lo schermo con l’onda e il seme in 3D sono in `app/src/intro/plancia3d.ts`; la luce ambra sul ripiano è resa in Blender (`strumenti/finali/ripiano_ambra.py`). Il suono è in `mondo/finale.rs`: la musica `C2` contata all’indietro sul momento in cui le due luci vanno a tempo, e la nota del reattore che resta sola; nessun suono nuovo. Tre prove in `app/prove/finali.test.ts`, due in Rust.
 - La consegna di Leonardo del 7 dicembre 2026: `VI-064`…`VI-096` (28 prese; le altre sigle sono uguali a una che c’è già), controllate con Whisper e preparate da `strumenti/audio/voce_william.py`. Le prese nel gioco sono 284 su 616; `VI-064` è da rifare (manca «ci»). Il copione per Leonardo (333 prese da registrare) e il rapporto sono rifatti.
 - La consegna di Leonardo del 9 dicembre 2026: `TE-001`…`TE-009` (il laboratorio dell’energia) e `VI-043` e `VI-064` rifatte, giuste; controllate con Whisper e preparate da `strumenti/audio/voce_william.py` (documento 41, §5). Le prese nel gioco sono 294 su 616. `TE-001`, `TE-003` e `TE-004` sono da rifare: Leonardo dice «schermi» al posto di «schemi» (l’autore, che le ha ascoltate: «schermi tutti e tre»), e restano nel gioco finché non arrivano quelle nuove. Il copione per Leonardo (325 prese da registrare) e il rapporto (291 su 616, il 47,2 %) sono rifatti.
+- La consegna di Leonardo del 10 dicembre 2026: `EQ-001`…`EQ-014` (l’alloggio dell’equipaggio e il nido), `TE-010`…`TE-014` (la ricarica della tuta) e `TE-001`, `TE-003`, `TE-004` rifatte con «schemi»; controllate con Whisper e preparate da `strumenti/audio/voce_william.py`, tutte provate al loro comando. Le prese nel gioco sono 316 su 619; le tre vecchie con «schermi» sono in `consegne/2026-12-10-sostituite/` (fuori da git). Due parole sono da far ascoltare all’autore (`TE-014` «innesto», `EQ-013` «sonaglio»).
 
 ### Cambiato
 
