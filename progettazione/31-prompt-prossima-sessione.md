@@ -155,7 +155,7 @@ l’avviso di GitHub su `glib`: gli avvisi di Dependabot sono tutti risolti, nes
    il sonaglio mostrato (`PO-070`), il ritorno dell’eco dello xeno-botanico (`EC-012`, voce `NV-05b`), il groviglio
    tagliato nella fuga (`FU-017`), la firma sulla placca (`VI-021`, poi `VI-011`). **Non si raggiunge** `VI-077` («Non
    qui.», `vita.fav:276`): fuori dalla sala le teche chiuse non sono in vista, e il motore risponde prima «Non vedo 'le
-   teche chiuse' qui.». Domanda fatta all’autore. **Un dubbio da chiedergli dopo:** sulla placca William incide «W ed
+   teche chiuse' qui.». L’autore, al mio consiglio, «Si»: tolta il 10 dicembre, con la sigla ritirata (`RITIRATE` in `copione_william.py`), così le altre non scalano. **Un dubbio da chiedergli dopo:** sulla placca William incide «W ed
    E» (`vita.fav:108`, già registrata), nel registro firma «W. T.»: forse voluto (nome e cognome), da confermare.
 3. **L’immagine nuova dello scafo, nel gioco avviato.** Finora vista solo nell’ovale ricostruito con la tinta della lente
    (`consegne/Scafo con la nave nuova 2026-12-10/`). Da guardare nell’eseguibile quando William è sullo scafo, anche con la

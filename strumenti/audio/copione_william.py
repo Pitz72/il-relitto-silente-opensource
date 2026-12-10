@@ -372,6 +372,13 @@ def classifica(r):
     return None
 
 
+# Le sigle ritirate: frasi tolte dai .fav dopo che il copione era già da Leonardo. Il loro numero resta vuoto, così le
+# sigle che vengono dopo non si spostano e le prese già registrate combaciano ancora.
+#   VI-077 «Non qui.» (a «segui le teche chiuse» fuori dalla sala delle teche): nessun giocatore poteva sentirla, il
+#   motore rispondeva prima «Non vedo 'le teche chiuse' qui.»; tolta il 10 dicembre 2026 (l'autore: «Si»).
+RITIRATE = {"VI-077"}
+
+
 def main():
     ponte, frammenti = carica_ponte()
     viste = {}
@@ -404,6 +411,8 @@ def main():
                             "sotto": sotto, "note": note, "prese": []}
                 blocchi.append(corrente)
             n += 1
+            while f"{sigla}-{n:03d}" in RITIRATE:
+                n += 1
             presa = {"id": f"{sigla}-{n:03d}", "tipo": tipo, "soggetto": soggetto, "condizione": umana(cond),
                      "riga": f"{nome}:{riga}", "pezzi": []}
             lettere = "abcdefghijklmnopqrstuvwxyz"
