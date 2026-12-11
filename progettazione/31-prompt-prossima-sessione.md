@@ -259,7 +259,7 @@ l’avviso di GitHub su `glib`: gli avvisi di Dependabot sono tutti risolti, nes
   le tre frasi dubbie: **«schermi tutti e tre»**, cioè `TE-001`, `TE-003` e `TE-004` dicono «schermi» al posto di «schemi» e sono
   da rifare (restano nel gioco; il banco si chiama anche «schemi»). Senza di loro 291, il 47,2 %. Il copione (325 prese, le tre in
   evidenza) e il rapporto del 9 dicembre sono in Download, le copie vecchie nel Cestino; **l’autore li ha già mandati a Leonardo**. Copia di sicurezza in
-  `F:/Backup/Il Relitto - voci e musica fuori da GitHub - 2026-12-09`. Le frasi nuove dei finali non c’erano. Nessuna beta.
+  `F:/Backup/01-VIDEOGIOCHI/Il Relitto Silente/voci-e-musica/2026-12-09`. Le frasi nuove dei finali non c’erano. Nessuna beta.
 
 - **Il sesto e ultimo finale, «Due lettere», è costruito, approvato e sta nella partita** (documento 43, §27): **tutti e sei i finali hanno la loro
   scena**. La taglierina viene dalle immagini di pre-produzione del *Mistero della Santa Maria* («Dovresti trovare anche la
@@ -311,7 +311,7 @@ l’avviso di GitHub su `glib`: gli avvisi di Dependabot sono tutti risolti, nes
   le righe «Per chi gioca» della beta 18. Mancano le prove dentro l’eseguibile, da fare prima di pubblicare. La beta 18
   non è pubblicata: il lavoro di oggi sta in «Non rilasciato» e prende il numero dopo, la beta 19.
   I progetti Blender di `Downloads/TEST 3D` sono copiati (non spostati) in `F:/Backup/Il Relitto - progetti Blender -
-  2026-12-07`; le prese in `F:/Backup/Il Relitto - voci e musica fuori da GitHub - 2026-12-07`.
+  2026-12-07`; le prese in `F:/Backup/01-VIDEOGIOCHI/Il Relitto Silente/voci-e-musica/2026-12-07`.
 
 - **Il finale «Vivi» 3D completo — approvato, attivato nel gioco e integrato in `main` (`0.2.5-beta.18`)** (7 dicembre —
   vedi la nota in cima per Claude Fable 5.2 e il **documento 43, §17**). Realizzati e approvati dal vivo sul filmato
@@ -400,7 +400,7 @@ l’avviso di GitHub su `glib`: gli avvisi di Dependabot sono tutti risolti, nes
   la placca rifatta; ora **246 su 616 (39,9 %)**, niente da rifare. La scatola nera di L.V. è divisa nei suoi buchi,
   perché William parli in mezzo, ed è più forte (approvata: «Va bene»). Copione (370 prese) e rapporto del 1° dicembre
   in `Downloads`, **da mandare a Leonardo**. Copia delle prese in `F:\Backup\…voci e musica fuori da GitHub -
-  2026-12-01`. La cartella `DOPPIAGGIO LEO` sta in `F:\Backup\Il Relitto - da Download\`. Documento 41, §5.
+  2026-12-01`. La cartella `DOPPIAGGIO LEO` sta in `F:\Backup\01-VIDEOGIOCHI\Il Relitto Silente\2026-11-27_da-download\`. Documento 41, §5.
 - **I residui, al 1° dicembre:** una beta quando la chiede (111 prese nuove dal 25, la voce in mezzo a William, le voci
   della nave e L.V. più alte; **le beta 16 e 17 non le ha ancora giocate**); i due difetti dei `.fav` qui sotto
   (`VI-036`, `VI-044`); l’avviso di GitHub su `glib` (aspettare Tauri 2.13.0, documento di memoria del 26); il resto
@@ -410,8 +410,8 @@ l’avviso di GitHub su `glib`: gli avvisi di Dependabot sono tutti risolti, nes
 
 - **Trenta prese nuove di Leonardo nel gioco** (29 novembre): `CO-011`…`CO-018` e `VI-001`…`VI-018`, più `CO-004` e
   `IN-083` rifatte giuste; ora 213 su 616 (34,6 %) nel gioco: le tre della placca sono uscite perché lo stesso giorno l’autore ne ha cambiato il testo (`vita.fav`, con il suo sì). La cartella `DOPPIAGGIO LEO` non è
-  più in `Downloads`: sta in `F:\Backup\Il Relitto - da Download\` (dal 27). La copia delle prese e delle sorgenti è
-  in `F:\Backup\Il Relitto - voci e musica fuori da GitHub - 2026-11-29`. Documento 41, §5.
+  più in `Downloads`: sta in `F:\Backup\01-VIDEOGIOCHI\Il Relitto Silente\2026-11-27_da-download\` (dal 27). La copia delle prese e delle sorgenti è
+  in `F:\Backup\01-VIDEOGIOCHI\Il Relitto Silente\voci-e-musica\2026-11-29`. Documento 41, §5.
 - I residui al 29 (superati qui sopra):
   1. Mandare a Leonardo il copione e il rapporto del 29 (in `Downloads`): da rifare `VI-010`, `VI-011`, `VI-012`
      (testo nuovo: alla scritta «non siamo…» e fermarsi; la esse la nomina la frase dopo); mancano nella serie `CO-010c` e `CO-010d`.

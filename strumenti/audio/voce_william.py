@@ -79,6 +79,10 @@ TAGLI = {
     "VI-007": [8.81],
     "VI-032": [19.24, 26.75, 39.76],
     "VI-049": [7.68, 14.87],
+    "EQ-017": [6.02],
+    "EQ-023": [4.59],
+    "EQ-024": [4.25],
+    "EQ-025a": [11.55],
 }
 # le voci degli altri che nel testo stanno fra due pezzi di William (gli spazi e le etichette non sono voci)
 NON_VOCI = ("spazio", "etichetta")

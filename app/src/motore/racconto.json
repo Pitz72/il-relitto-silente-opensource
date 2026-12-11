@@ -3011,6 +3011,138 @@
 ]
 },
 {
+"id": "EQ-015a",
+"file": "EQ-015a",
+"tipo": "descrizione",
+"parti": [
+"soltanto una voce giovane impressa nella culla che il sintonizzatore tiene agganciata"
+]
+},
+{
+"id": "EQ-015b",
+"file": "EQ-015b",
+"tipo": "descrizione",
+"parti": [
+"la domanda non ricomincia più"
+]
+},
+{
+"id": "EQ-015c",
+"file": "EQ-015c",
+"tipo": "descrizione",
+"parti": [
+"fa sempre la stessa domanda"
+]
+},
+{
+"id": "EQ-016",
+"file": "EQ-016",
+"tipo": "battuta",
+"parti": [
+"la domanda gira e ricomincia uguale con una pausa breve fra un giro e l altro"
+]
+},
+{
+"id": "EQ-017",
+"file": "EQ-017",
+"tipo": "battuta",
+"parti": [
+"la voce c è ma la tuta tiene chiusi i canali secondari",
+"non mi lascia ascoltare"
+],
+"file_parti": [
+"EQ-017-p1",
+"EQ-017-p2"
+]
+},
+{
+"id": "EQ-018",
+"file": "EQ-018",
+"tipo": "battuta",
+"parti": [
+"la registrazione è ferma la domanda non ricomincia più"
+]
+},
+{
+"id": "EQ-019",
+"file": "EQ-019",
+"tipo": "battuta",
+"parti": [
+"ricomincia uguale le ho già detto che non lo so"
+]
+},
+{
+"id": "EQ-020",
+"file": "EQ-020",
+"tipo": "battuta",
+"parti": [
+"il resto della registrazione l ho già sentito dormi domani te lo dico"
+]
+},
+{
+"id": "EQ-021",
+"file": "EQ-021",
+"tipo": "opzione",
+"parti": [
+"perché siete arrivati"
+]
+},
+{
+"id": "EQ-022",
+"file": "EQ-022",
+"tipo": "opzione",
+"parti": [
+"non lo so"
+]
+},
+{
+"id": "EQ-023",
+"file": "EQ-023",
+"tipo": "battuta",
+"parti": [
+"la domanda gira ancora una volta",
+"poi per la prima volta non ricomincia nella cuffia resta il fruscio della registrazione che va avanti a vuoto non so se mi ha sentito non so nemmeno se una registrazione può sentire"
+],
+"file_parti": [
+"EQ-023-p1",
+"EQ-023-p2"
+]
+},
+{
+"id": "EQ-024",
+"file": "EQ-024",
+"tipo": "battuta",
+"parti": [
+"la domanda ricomincia uguale",
+"non era una risposta che potesse fermarla"
+],
+"file_parti": [
+"EQ-024-p1",
+"EQ-024-p2"
+]
+},
+{
+"id": "EQ-025a",
+"file": "EQ-025a",
+"tipo": "battuta",
+"parti": [
+"sto zitto e ascolto la registrazione fino in fondo dopo l ultima domanda c è un altra voce più vecchia stanca vicinissima",
+"poi più niente"
+],
+"file_parti": [
+"EQ-025a-p1",
+"EQ-025a-p2"
+]
+},
+{
+"id": "EQ-025b",
+"file": "EQ-025b",
+"tipo": "battuta",
+"parti": [
+"è la voce del navarca"
+]
+},
+{
 "id": "EQ-026",
 "file": "IN-078",
 "tipo": "battuta",
@@ -3019,11 +3151,99 @@
 ]
 },
 {
+"id": "ME-001",
+"file": "ME-001",
+"tipo": "descrizione",
+"parti": [
+"una sala circolare il soffitto così alto che il faro non lo trova una luce bianca e fredda sale dai disegni geometrici del pavimento le pareti sono coperte di bassorilievi da terra fino al buio creature alte e sottili sotto un cielo a tre soli semi di luce piantati su un mondo fertile navi immense in partenza al centro un blocco cilindrico di pietra nera a sud si torna al corridoio a ovest si apre un altro passaggio"
+]
+},
+{
+"id": "ME-002",
+"file": "ME-002",
+"tipo": "descrizione",
+"parti": [
+"la sala dei bassorilievi a tre soli sotto la sua luce bianca nel fianco del blocco di pietra nera si è aperto uno scomparto a sud il corridoio a ovest l altro passaggio"
+]
+},
+{
+"id": "ME-003a",
+"file": "ME-003a",
+"tipo": "descrizione",
+"parti": [
+"scene incise con una precisione che fa male agli occhi la prima la più consumata tre soli a triangolo sopra un orizzonte il più grande in alto e sotto una folla che guarda in su poi semi di luce piantati su un mondo fertile navi immense in partenza l ultima le creature entrano nelle navi e nessuna si volta indietro la storia di un esodo con i suoi glifi accanto a ogni scena"
+]
+},
+{
+"id": "ME-003b",
+"file": "ME-003b",
+"tipo": "descrizione",
+"parti": [
+"in basso al margine sotto una riga più piccola delle altre c è la mia storta accanto alla loro precisione"
+]
+},
+{
+"id": "ME-003c",
+"file": "ME-003c",
+"tipo": "descrizione",
+"parti": [
+"in basso al margine sotto una riga più piccola delle altre resta un palmo di pietra nuda"
+]
+},
+{
+"id": "ME-004",
+"file": "ME-004",
+"tipo": "risposta",
+"parti": [
+"le dita seguono i solchi creature che guardano tre soli semi che germogliano fra le stelle navi che partono un epitaffio inciso per durare più di chi l ha inciso"
+]
+},
+{
 "id": "ME-005",
 "file": "CO-008",
 "tipo": "risposta",
 "parti": [
 "mi servirebbe qualcosa con cui incidere"
+]
+},
+{
+"id": "ME-006",
+"file": "ME-006",
+"tipo": "risposta",
+"parti": [
+"la mia riga è già lì in basso dove il fregio lasciava un palmo di pietra nuda"
+]
+},
+{
+"id": "ME-007",
+"file": "ME-007",
+"tipo": "risposta",
+"parti": [
+"cerco un angolo libero in basso dove il fregio lascia un palmo di pietra nuda con la taglierina incido una riga mia storta accanto alla loro precisione una grafia umana fra simboli piegati fino all ultima molecola dice soltanto nella mia lingua che sono passato di qui e che ho capito sotto le loro navi sembra ancora più storta"
+]
+},
+{
+"id": "ME-008",
+"file": "ME-008",
+"tipo": "descrizione",
+"parti": [
+"un blocco cilindrico di pietra nera che assorbe la luce la faccia superiore è liscia tranne un incavo tondo profondo pochi centimetri con una tacca sul bordo in cima come se qualcosa una volta messo lì dovesse puntare proprio verso quella tacca"
+]
+},
+{
+"id": "ME-009",
+"file": "ME-009",
+"tipo": "descrizione",
+"parti": [
+"una sezione dell altare si è ritirata uno scomparto aperto"
+]
+},
+{
+"id": "ME-010",
+"file": "ME-010",
+"tipo": "descrizione",
+"parti": [
+"una lastra densa di informazioni leggera e tiepida lo scanner potrebbe assorbirne l archivio"
 ]
 },
 {
@@ -3317,9 +3537,6 @@
 "ce l ho già"
 ],
 [
-"cerco un angolo libero in basso dove il fregio lascia un palmo di pietra nuda con la taglierina incido una riga mia storta accanto alla loro precisione una grafia umana fra simboli piegati fino all ultima molecola dice soltanto nella mia lingua che sono passato di qui e che ho capito sotto le loro navi sembra ancora più storta"
-],
-[
 "chiudo gli occhi quando li riapro appena la figura si sta raccogliendo i bordi rientrano la luce si stringe in un punto e il punto scende piano sul sostegno al centro della stanza lì adesso c è il seme che avevo dato alla porta la luce ci entra dentro e si spegne"
 ],
 [
@@ -3360,9 +3577,6 @@
 ],
 [
 "do un calcio all indietro con lo stivale strappo la fibra che mi tiene e mi butto verso la gola di mezzo a spinte senza voltarmi mi segue un ultima frustata che trova solo la suola"
-],
-[
-"fa sempre la stessa domanda"
 ],
 [
 "fra centocinquant anni forse qualcuno passerà di qui con un faro acceso e si chinerà a leggere"
@@ -3478,9 +3692,6 @@
 "il raschio e il punto in cui si ferma non c è altro"
 ],
 [
-"il resto della registrazione l ho già sentito dormi domani te lo dico"
-],
-[
 "il risuonatore l ho posato ai piedi del sostegno e le voci sono rimaste a casa loro"
 ],
 [
@@ -3533,12 +3744,6 @@
 ],
 [
 "imposto la taglierina al massimo e per una frazione di secondo dirigo il getto sul pannello di bypass il terminale sfrigola un odore acre di metallo fuso lo schermo si accende su un unica parola aliena e uno scomparto si apre alla base accanto l ultimo pilastro fa una scintilla ambrata più forte delle altre e si spegne"
-],
-[
-"in basso al margine sotto una riga più piccola delle altre c è la mia storta accanto alla loro precisione"
-],
-[
-"in basso al margine sotto una riga più piccola delle altre resta un palmo di pietra nuda"
 ],
 [
 "in fondo a ovest sento un fruscio che conosco il groviglio"
@@ -3612,20 +3817,6 @@
 "la console è già sveglia la mappa stellare brilla sopra di me"
 ],
 [
-"la domanda gira ancora una volta",
-"poi per la prima volta non ricomincia nella cuffia resta il fruscio della registrazione che va avanti a vuoto non so se mi ha sentito non so nemmeno se una registrazione può sentire"
-],
-[
-"la domanda gira e ricomincia uguale con una pausa breve fra un giro e l altro"
-],
-[
-"la domanda non ricomincia più"
-],
-[
-"la domanda ricomincia uguale",
-"non era una risposta che potesse fermarla"
-],
-[
 "la figura non muove le labbra ma le parole mi si aprono dentro la testa limpide e intere"
 ],
 [
@@ -3653,9 +3844,6 @@
 "la matrice è già più avanti di questa lastra ma il frammento lo legge lo stesso"
 ],
 [
-"la mia riga è già lì in basso dove il fregio lasciava un palmo di pietra nuda"
-],
-[
 "la nave trema sotto i miei piedi le linee del pavimento si spengono una dopo l altra e accanto al sostegno il pavimento si è aperto su una gola che scende sul visore la cifra dell aria ha cominciato a scendere da sola"
 ],
 [
@@ -3671,13 +3859,7 @@
 "la postazione del comandante più grande delle altre una superficie scura con un unica depressione a forma di mano al centro fatta per essere toccata"
 ],
 [
-"la registrazione è ferma la domanda non ricomincia più"
-],
-[
 "la rotta la conosco un sistema trino tre soli la loro culla"
-],
-[
-"la sala dei bassorilievi a tre soli sotto la sua luce bianca nel fianco del blocco di pietra nera si è aperto uno scomparto a sud il corridoio a ovest l altro passaggio"
 ],
 [
 "la sala delle teche sveglia il campo è caduto del tutto il groviglio si muove dappertutto a frustate molli e cieche e cerca il caldo lungo le pareti le teche chiuse bianche di brina su in fondo alla sala l imbocco della gola di mezzo a ovest il vivaio a est la gola da cui sono arrivato"
@@ -3701,10 +3883,6 @@
 "la tuta tiene spento il traduttore ogni canale che non mi serve per respirare resta chiuso mi serve una ricarica"
 ],
 [
-"la voce c è ma la tuta tiene chiusi i canali secondari",
-"non mi lascia ascoltare"
-],
-[
 "la voce del cilindro più chiara e più personale"
 ],
 [
@@ -3720,9 +3898,6 @@
 [
 "le annotazioni si aprono lungo la rotta segnavia un conto alla rovescia di cicli che nessuno avrebbe visto finire le coordinate della partenza presso i tre soli e accanto al mio sole finalmente la parola ripetuta",
 "giardino qui se da qualche parte"
-],
-[
-"le dita seguono i solchi creature che guardano tre soli semi che germogliano fra le stelle navi che partono un epitaffio inciso per durare più di chi l ha inciso"
 ],
 [
 "le linee del pavimento sono spente al centro c è ancora il sostegno su cui galleggiava la figura accanto il pavimento si è aperto su una gola che scende la stanza trema"
@@ -3952,16 +4127,10 @@
 "restano sei settimane di stiva vuota e yusuf da chiamare l aria della plancia è buona per oggi basta quella"
 ],
 [
-"ricomincia uguale le ho già detto che non lo so"
-],
-[
 "ripenso alla culla della rotta i tre soli e appoggio la mano sul pannello premo tre punte un clic armonioso e la porta tonda si apre con un movimento senza attrito su un buio pieno"
 ],
 [
 "sblocco i comandi rimetto in asse i giroscopi do mezza spinta di prua il reattore ricomincia a cantare il suo re sotto il pavimento e la santa maria si allontana"
-],
-[
-"scene incise con una precisione che fa male agli occhi la prima la più consumata tre soli a triangolo sopra un orizzonte il più grande in alto e sotto una folla che guarda in su poi semi di luce piantati su un mondo fertile navi immense in partenza l ultima le creature entrano nelle navi e nessuna si volta indietro la storia di un esodo con i suoi glifi accanto a ogni scena"
 ],
 [
 "seguo la rotta all indietro partendo da casa attraversa un altra galassia fino a un ammasso denso e luminoso il punto d origine non lascia dubbi un sistema trino tre soli che girano l uno intorno all altro spenti la culla della loro civiltà il mio sole non l hanno scelto a caso accanto c è un annotazione che la matrice rende così proto fertile candidato primario classe giardino"
@@ -3983,9 +4152,6 @@
 ],
 [
 "soltanto un residuo statico queste voci le ho già sentite"
-],
-[
-"soltanto una voce giovane impressa nella culla che il sintonizzatore tiene agganciata"
 ],
 [
 "sono fuori lo scafo nero trema sotto i magneti degli stivali e le funi degli arpioni vibrano come corde tese il boccaporto della santa maria è lì con la sua luce gialla dentro"
@@ -4019,10 +4185,6 @@
 "sotto questa voce c è un secondo strato ma resta fuori fuoco qualcosa qui non è ancora compiuto"
 ],
 [
-"sto zitto e ascolto la registrazione fino in fondo dopo l ultima domanda c è un altra voce più vecchia stanca vicinissima",
-"poi più niente"
-],
-[
 "su una placca laggiù accanto a due lettere ce ne sono altre due"
 ],
 [
@@ -4047,9 +4209,6 @@
 ],
 [
 "teche il groviglio sveglio le pareti fredde su"
-],
-[
-"un blocco cilindrico di pietra nera che assorbe la luce la faccia superiore è liscia tranne un incavo tondo profondo pochi centimetri con una tacca sul bordo in cima come se qualcosa una volta messo lì dovesse puntare proprio verso quella tacca"
 ],
 [
 "un cristallo a molte facce che pulsa di luce ambrata dentro c è un ultima voce e lo scanner saprebbe estrarla"
@@ -4085,9 +4244,6 @@
 "una gola che scende ripida nera e trema il faro mi apre davanti un metro alla volta e dalle pareti cade una polvere fine in fondo a ovest sento un fruscio che conosco il groviglio"
 ],
 [
-"una lastra densa di informazioni leggera e tiepida lo scanner potrebbe assorbirne l archivio"
-],
-[
 "una pausa e dietro di lui il magazzino"
 ],
 [
@@ -4116,9 +4272,6 @@
 "per chi raccoglie"
 ],
 [
-"una sala circolare il soffitto così alto che il faro non lo trova una luce bianca e fredda sale dai disegni geometrici del pavimento le pareti sono coperte di bassorilievi da terra fino al buio creature alte e sottili sotto un cielo a tre soli semi di luce piantati su un mondo fertile navi immense in partenza al centro un blocco cilindrico di pietra nera a sud si torna al corridoio a ovest si apre un altro passaggio"
-],
-[
 "una sala vasta e tonda al buio e muta il soffitto è una cupola di cristallo nero al centro una struttura a forma di stella galleggia immobile spenta intorno postazioni di controllo silenziose dietro la più grande nella parete il profilo sottile di una porta tonda a est si torna al corridoio"
 ],
 [
@@ -4126,9 +4279,6 @@
 ],
 [
 "una seconda fascia si accende sopra la prima sul visore la cifra scende di due punti"
-],
-[
-"una sezione dell altare si è ritirata uno scomparto aperto"
 ],
 [
 "una stanza più piccola di quanto mi aspettassi le pareti che convergono nel buio in alto il pavimento è uno schema di linee luminose la stessa geometria stellare del ponte ridotta a qualcosa di intimo il silenzio non è quello del vuoto né quello delle capsule è il silenzio di qualcosa che aspetta da molto tempo di essere ascoltato al centro sopra un sostegno sottile galleggia la figura luminosa dell anziano i bordi che si sfanno appena come una fotografia esposta troppe volte mi sta guardando"
@@ -4150,9 +4300,6 @@
 ],
 [
 "è la stessa che nella gola di mezzo non si lasciava spegnere"
-],
-[
-"è la voce del navarca"
 ],
 [
 "è ripida nera e trema il faro mi apre davanti un metro alla volta e dalle pareti cade una polvere fine"
