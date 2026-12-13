@@ -18,7 +18,8 @@
 
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
-Aggiornato il 13 dicembre 2026, a mezzogiorno, dopo la seconda digressione: **la prova in TEATRO3D è fatta e aspetta le note dell’autore** (vedi «La seconda digressione, in TEATRO3D», qui sotto). Il cammino del Relitto resta fermo dov’era, a «Da verificare (10 dicembre 2026)».
+Aggiornato il 13 dicembre 2026, nel tardo pomeriggio, dopo la terza prova, l’ultima delle digressioni: un personaggio in tre dimensioni, con un corpo e animazioni gratuite, nell’ufficio di notte di «Le due e quattordici». L’autore: «Poi ci fermiamo e torneremo al normale sviluppo di Relitto». **Le digressioni sono chiuse: la prossima sessione riprende il Relitto da «Da verificare (10 dicembre 2026)».** Le tre prove sono in «Le digressioni del 13 dicembre», qui sotto, per memoria.
+Prima, lo stesso giorno, a mezzogiorno, dopo la seconda digressione: la prova in TEATRO3D era fatta e aspettava le note dell’autore.
 Prima, lo stesso giorno, in mattinata, quando l’autore ha chiuso la prima digressione dal progetto (la nave camminabile, un prototipo concettuale, ora in pausa) e ha deciso la seconda: portare due o tre stanze della nave in TEATRO3D.
 Prima, il 10 dicembre 2026, a metà mattina, quando l’autore ha chiuso la sessione per aprirne una sui doppiaggi nuovi di Leonardo: **quello che resta da verificare è in «Da verificare (10 dicembre 2026)», qui sotto: da lì si riparte.** Quel giorno, con il suo sì una per una, sei correzioni dei `.fav` e l’immagine dello scafo con la nave nuova; tutte le prove verdi, sul computer e su GitHub. Nessuna beta.
 Prima, il 9 dicembre 2026, a notte: **la verifica generale** chiesta dall’autore dopo i sei finali («il gioco, dal punto di vista della costruzione, è completo. Mancano solo i doppiaggi e il sound design. Dammi un riscontro»). La risposta: la costruzione è completa e tutte le prove passano; oltre a voce e suono restano poche cose, elencate in «Dove siamo», la prima voce. Niente cambiato nel gioco. Nessuna beta.
@@ -73,9 +74,9 @@ sessione si aggiorna qui, e non con note aggiunte in fondo ad altri documenti.
 
 ## Il prompt
 
-**La seconda digressione, in TEATRO3D, è fatta (13 dicembre 2026) e aspetta le note dell’autore: vedi la sezione
-«La seconda digressione, in TEATRO3D», qui sotto.** Se l’autore non ne dà, si riprende il Relitto da «Da verificare
-(10 dicembre 2026)». Quello che segue vale per quando si riprende il Relitto.
+**Le digressioni del 13 dicembre 2026 sono chiuse: si riprende il Relitto da «Da verificare (10 dicembre 2026)».**
+Le tre prove (la nave camminabile, le stanze della nave in TEATRO3D, il personaggio 3D nell’ufficio) sono descritte in
+«Le digressioni del 13 dicembre», qui sotto, solo per memoria: non si riprendono se non lo chiede l’autore.
 
 Riprendiamo «Il Relitto Silente». Carica la memoria del progetto, poi leggi questo documento e il documento 33
 (`progettazione/33-revisione-narrativa.md`, la roadmap della revisione narrativa). Gli altri si aprono quando il
@@ -131,7 +132,24 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
   più verosimile il fatto che ce la possano fare»; e «se così vincono sempre tutti, dove sta la sfida?»):
   `collaudo/verosimili.py`, con la fuga giocata da principianti veri.
 
-## La seconda digressione, in TEATRO3D (13 dicembre 2026): fatta, aspetta le note dell’autore
+## Le digressioni del 13 dicembre 2026: chiuse, per memoria
+
+**La terza prova, il personaggio 3D.** Dopo la mia risposta sui programmi per avventure a scorrimento laterale in Unity
+e Unreal, l’autore ha scritto: «Sì, prova, ma in una stanza sola. Magari la stanza originale dell’ufficio di notte. Usa
+un modello 3d gratuito e animazioni gratuite. Poi ci fermiamo e torneremo al normale sviluppo di Relitto. Ma dopo
+questa prova segna in teatro3d di tenere in considerazione questa evoluzione.» La prova sta in
+`C:\Users\Utente\Downloads\TEST 3D\teatro3d_attore_3d` (non è un deposito git) e si apre con `AVVIA_PROVA.bat`:
+una copia di «Le due e quattordici» con un uomo in tre dimensioni al posto della figura piatta. Il corpo e gli occhi
+vengono da MakeHuman, le animazioni dalla raccolta gratuita di Quaternius, tutto con licenza CC0; i vestiti sono cuciti
+sul corpo, perché il pacchetto dei vestiti veri di MakeHuman scendeva troppo piano. Il personaggio va fino agli oggetti
+e li tocca con la mano, si siede alla scrivania, si inginocchia, apre la porta sul temporale e la richiude. Il filmato
+(`filmato\Notte in ufficio - prova attore 3D.mp4`, 65 secondi) e la pagina degli scatti (`galleria.html`, col confronto
+con la figura piatta) sono già da lui; il resto è nel `LEGGIMI.md` della prova. La nota chiesta per TEATRO3D sta in
+`TEATRO3D\IDEE.md`, con una riga nel README: non committata, perché nel patto di TEATRO3D commit e push li chiede lui.
+Il motore e il gioco vero non sono stati toccati.
+
+**La seconda prova, le stanze della nave in TEATRO3D.** Le sue note, se vorrà darle, restano da prendere.
+
 
 Le parole dell’autore, il 13 dicembre 2026: «portare due o tre set, location, in teatro3d con omino che si muove in
 queste location e fa azioni che puoi inventarti, tanto sono puramente sperimentali. Le location sono ovviamente 3d e
