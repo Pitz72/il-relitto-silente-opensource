@@ -146,7 +146,7 @@ piano, resta accanto, con la sua galleria e il suo filmato). Il personaggio va f
 e li tocca con la mano, si siede alla scrivania, si inginocchia, apre la porta sul temporale e la richiude. Il filmato
 (`filmato\Notte in ufficio - prova attore 3D.mp4`, 65 secondi) e la pagina degli scatti (`galleria.html`, col confronto
 con la figura piatta) sono già da lui; il resto è nel `LEGGIMI.md` della prova. La nota chiesta per TEATRO3D sta in
-`TEATRO3D\IDEE.md`, con una riga nel README: non committata, perché nel patto di TEATRO3D commit e push li chiede lui.
+`TEATRO3D\IDEE.md`, con una riga nel README: alla sua richiesta è committata e su GitHub (e4650bf).
 Il motore e il gioco vero non sono stati toccati.
 
 **La seconda prova, le stanze della nave in TEATRO3D.** Le sue note, se vorrà darle, restano da prendere.
