@@ -138,7 +138,8 @@ queste location e fa azioni che puoi inventarti, tanto sono puramente sperimenta
 vanno ripensate in 2.5d perché chiaramente è un gioco a scorrimento laterale, ma va fatto in modo credibile e di
 qualità», lavorando «sempre in una cartella specifica» dentro `TEST 3D`.
 
-**Fatto.** La prova sta in `C:\Users\Utente\Downloads\TEST 3D\santa_maria_teatro3d` (non è un deposito git) e si apre
+**Fatto.** La prova sta in `C:\Users\Utente\Downloads\TEST 3D\santa_maria_teatro3d` (non è un deposito git; la copia di
+sicurezza, chiesta dall’autore, è in `F:\Backup\01-VIDEOGIOCHI\Il Relitto Silente\2026-12-13_teatro3d-prova-25d`) e si apre
 con `AVVIA_PROVA.bat`. Tre stanze della Santa Maria diventate luoghi di TEATRO3D, con la luce calcolata da Cycles: la
 cuccetta di William e la plancia, viste dalla porta come nei loro render, e il corridoio, visto di lato, che scorre.
 William (per ora l’uomo col berretto dell’archivio di TEATRO) cammina, si siede sulla branda e alla poltrona, preme il
