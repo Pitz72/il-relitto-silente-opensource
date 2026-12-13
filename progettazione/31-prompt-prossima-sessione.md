@@ -18,7 +18,8 @@
 
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
-Aggiornato il 10 dicembre 2026, a metà mattina, quando l’autore ha chiuso la sessione per aprirne una sui doppiaggi nuovi di Leonardo: **quello che resta da verificare è in «Da verificare (10 dicembre 2026)», qui sotto: da lì si riparte.** Quel giorno, con il suo sì una per una, sei correzioni dei `.fav` e l’immagine dello scafo con la nave nuova; tutte le prove verdi, sul computer e su GitHub. Nessuna beta.
+Aggiornato il 13 dicembre 2026, quando l’autore ha chiuso la prima digressione dal progetto (la nave camminabile, un prototipo concettuale, ora in pausa) e ha deciso la seconda: **la prossima sessione non riprende il Relitto, porta due o tre stanze della nave in TEATRO3D: vedi «La prossima sessione», qui sotto.** Il cammino del Relitto resta fermo dov’era, a «Da verificare (10 dicembre 2026)».
+Prima, il 10 dicembre 2026, a metà mattina, quando l’autore ha chiuso la sessione per aprirne una sui doppiaggi nuovi di Leonardo: **quello che resta da verificare è in «Da verificare (10 dicembre 2026)», qui sotto: da lì si riparte.** Quel giorno, con il suo sì una per una, sei correzioni dei `.fav` e l’immagine dello scafo con la nave nuova; tutte le prove verdi, sul computer e su GitHub. Nessuna beta.
 Prima, il 9 dicembre 2026, a notte: **la verifica generale** chiesta dall’autore dopo i sei finali («il gioco, dal punto di vista della costruzione, è completo. Mancano solo i doppiaggi e il sound design. Dammi un riscontro»). La risposta: la costruzione è completa e tutte le prove passano; oltre a voce e suono restano poche cose, elencate in «Dove siamo», la prima voce. Niente cambiato nel gioco. Nessuna beta.
 Prima, la sera: **la nave affiancata è nel gioco** (documento 43, §28). L’autore ha chiesto il mio consiglio sulla prova del boccaporto e poi ha detto «Sì, mettila»: nella scena di «Due lettere» sullo scafo la Santa Maria ora sta sopra William, come nel progetto della nave. Gli ho mandato il filmato e i confronti. **Il cavo di sicurezza resta tranciato, come dice il testo**: alla mia domanda ha chiesto «come dovrebbe essere?», e alla risposta ha detto «Sì, lascialo così» (in «Dove siamo», la prima voce). Di questa sessione non resta nessuna domanda aperta. Nessuna beta.
 Prima, lo stesso giorno, a mezzogiorno: **la verifica d’insieme dei sei finali** (documento 43, §28), chiesta dall’autore dopo la chiusura della mattina («verifica la corretta integrazione dei sei finali e controlla se l’aspetto estetico può essere migliorato»). Sei su sei nell’eseguibile vero, come installato e con la voce provvisoria; due piccoli difetti corretti (il «Registro dei finali» che non si chiudeva nelle finestre piccole, uno scatto prima che la mano si apra). **Quattro proposte sull’aspetto aspettano il suo sì o il suo no** (in «Dove siamo», con le immagini). Nessuna beta.
@@ -70,6 +71,10 @@ Questo documento è **il punto di partenza unico**: dove siamo e che cosa viene 
 sessione si aggiorna qui, e non con note aggiunte in fondo ad altri documenti.
 
 ## Il prompt
+
+**La prossima sessione (decisa il 13 dicembre 2026) è la seconda digressione, in TEATRO3D: si comincia dalla sezione
+«La prossima sessione», qui sotto, e non dall’ordine del lavoro del Relitto.** Quello che segue vale per quando si
+riprende il Relitto.
 
 Riprendiamo «Il Relitto Silente». Carica la memoria del progetto, poi leggi questo documento e il documento 33
 (`progettazione/33-revisione-narrativa.md`, la roadmap della revisione narrativa). Gli altri si aprono quando il
@@ -125,7 +130,62 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
   più verosimile il fatto che ce la possano fare»; e «se così vincono sempre tutti, dove sta la sfida?»):
   `collaudo/verosimili.py`, con la fuga giocata da principianti veri.
 
-## Da verificare (10 dicembre 2026) — da qui si riparte
+## La prossima sessione (decisa il 13 dicembre 2026): la seconda digressione, in TEATRO3D
+
+Le parole dell’autore, il 13 dicembre 2026: «nella prossima sessione faremo una seconda digressione al progetto
+reale, ossia portare due o tre location, con omino e qualche azione fittizia, in TEATRO3D per vedere in che modo
+potremo lavorare in futuro queste storie e queste location in una avventura 2.5D a scorrimento laterale».
+
+**Che cosa si fa.** Una prova, non un gioco: due o tre stanze della Santa Maria dentro TEATRO3D, con una figura che
+ci cammina e qualche azione finta. Serve a capire come si potranno lavorare, in futuro, le storie della Santa Maria
+e le sue stanze in un’avventura in due dimensioni e mezza, a scorrimento laterale. Il Relitto non si tocca.
+
+**Dove sono le cose.**
+
+- **TEATRO3D**, il motore dell’autore: `C:\Users\Utente\Documents\GitHub\TEATRO3D` (versione 0.6.4, Godot 4.7.2;
+  su GitHub, `Pitz72/TEATRO3D`). Ambienti in tre dimensioni fatti in Blender con script Python, e dentro le figure
+  piatte di TEATRO che camminano, agiscono e parlano. **La prima cosa da leggere è il suo `PATTO.md`**, poi
+  `GUIDA.md` (come si fa un gioco: un gioco nuovo, un luogo, le azioni, i personaggi) e `ARCHITETTURA.md`.
+- Un gioco vero fatto sul motore, da guardare come esempio: `C:\Users\Utente\Documents\GitHub\Le2e14in3D`.
+- **Le stanze della nave in Blender**: `C:\Users\Utente\Downloads\TEST 3D\*.blend` (dieci stanze, più le
+  varianti della plancia), con la copia su `F:\Backup\01-VIDEOGIOCHI\Il Relitto Silente\2026-12-13_nave-camminabile`.
+- Godot: `C:\Users\Utente\Documents\GitHub\Godot\Godot_v4.7.2-stable_win64.exe`.
+  Blender: `C:\Users\Utente\AppData\Local\Programs\Blender\5.2.4\blender.exe`.
+
+**Le regole di quella casa, diverse da queste.** In TEATRO3D e nei suoi giochi vale il patto di quel progetto: non si
+fa niente che l’autore non abbia chiesto; **commit e push solo quando li chiede lui** (qui, nel Relitto, dopo ogni
+commit si fa push: là no); per un luogo, un’azione o un personaggio **il motore non si tocca**: il contenuto sta in
+una cartella sua, accanto a `TEATRO3D`, con il motore installato da `tools/installa.js`. Nel motore si cammina su
+una linea, con la camera di fianco: è già fatto per lo scorrimento laterale.
+
+**Da chiedere all’autore in apertura**, una cosa per volta, con la mia raccomandazione:
+
+1. quali due o tre stanze (la plancia col manifesto è la più pronta; il corridoio è lungo e si presta a scorrere);
+2. chi è l’omino: una figura dell’archivio di TEATRO vestita da William, o una figura nuova;
+3. quali azioni finte bastano alla prova (per esempio: sedersi alla poltrona, premere un tasto della console, aprire
+   un portello e passare nella stanza accanto);
+4. dove vive la prova: la mia proposta è una cartella sua accanto a `TEATRO3D`, come vuole la guida, fuori dal Relitto.
+
+**Che cosa ci portiamo dalla prima digressione** (la nave camminabile, in pausa; tutto è in
+`C:\Users\Utente\Downloads\TEST 3D\santa_maria_godot\STATO-E-LAVORO-FUTURO.md`):
+
+- le stanze di Blender sono **set per una sola inquadratura**, quasi sempre di fronte, lungo l’asse della nave: dietro
+  la macchina da presa mancano pezzi. Per una vista di fianco va tolta una parete e guardato che cosa c’è e che cosa
+  manca, stanza per stanza, **prima** di promettere qualcosa;
+- la luce bella viene da Cycles, cotta una volta: lo strumento c’è già (`TEST 3D\scripts\camminata\`). Da
+  verificare se un luogo di TEATRO3D può riceverla, o se il motore ha la sua strada (i suoi scenari sono fatti con
+  `blender/teatro3d_blender.py`): si legge la guida, poi si propone;
+- le trappole di Godot già incontrate (la luce cotta che sparisce girandosi, le immagini importate senza
+  compressione, le facce girate al contrario) sono scritte in quel foglio, §8;
+- ogni prova di Godot si fa **fuori dallo schermo**, senza fuoco, senza mouse e senza suono: la prima volta la
+  finestra gli è comparsa davanti e ha scritto «godot è aperto ma non sembra succedere nulla».
+
+**La prima digressione, per memoria** (13 dicembre 2026): la nave percorribile in prima persona, in Godot, costruita
+dall’agente di Google e in parte rifatta quel giorno (la plancia col manifesto e la luce di Cycles, il menu della
+qualità, l’elenco delle stanze). L’autore l’ha chiusa così: «Ci fermiamo qui per ora. […] Per ora mi serviva come
+prototipo concettuale». Non ha dato un giudizio sul campione. Non si riprende se non lo chiede lui.
+
+## Da verificare (10 dicembre 2026) — da qui si riparte, quando si riprende il Relitto
 
 L’autore, il 10 dicembre a metà mattina, alla domanda se andare avanti con le prove dei pezzi mai giocati: «No, documenta in
 un file le cose ancora da verificare e fermati qui. Devo aprire nuova sessione per i nuovi doppiaggi di Leo. Poi
