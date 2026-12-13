@@ -140,8 +140,9 @@ un modello 3d gratuito e animazioni gratuite. Poi ci fermiamo e torneremo al nor
 questa prova segna in teatro3d di tenere in considerazione questa evoluzione.» La prova sta in
 `C:\Users\Utente\Downloads\TEST 3D\teatro3d_attore_3d` (non è un deposito git) e si apre con `AVVIA_PROVA.bat`:
 una copia di «Le due e quattordici» con un uomo in tre dimensioni al posto della figura piatta. Il corpo e gli occhi
-vengono da MakeHuman, le animazioni dalla raccolta gratuita di Quaternius, tutto con licenza CC0; i vestiti sono cuciti
-sul corpo, perché il pacchetto dei vestiti veri di MakeHuman scendeva troppo piano. Il personaggio va fino agli oggetti
+vengono da MakeHuman, le animazioni dalla raccolta gratuita di Quaternius, tutto con licenza CC0; anche i vestiti, i
+capelli e la pelle sono di MakeHuman (la prima versione, coi vestiti cuciti sul corpo mentre il loro pacchetto scendeva
+piano, resta accanto, con la sua galleria e il suo filmato). Il personaggio va fino agli oggetti
 e li tocca con la mano, si siede alla scrivania, si inginocchia, apre la porta sul temporale e la richiude. Il filmato
 (`filmato\Notte in ufficio - prova attore 3D.mp4`, 65 secondi) e la pagina degli scatti (`galleria.html`, col confronto
 con la figura piatta) sono già da lui; il resto è nel `LEGGIMI.md` della prova. La nota chiesta per TEATRO3D sta in
