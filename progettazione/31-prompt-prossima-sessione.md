@@ -277,6 +277,16 @@ Nel gioco 74 prese nuove, **413 su 617** (documento 41, §5). Da fare, in ordine
      (Garry Francis lo ha usato per le 69 del Commodore 64). La versione inglese ha 41 stanze, 3 personaggi e circa 10.000
      parole, con aggiunte sue (© 2025 Garry Francis): per usare quelle serve anche il suo permesso.
    - *Scartate*: l’emulatore (JSSpeccy è GPL 3, il gioco è MIT; grafica e comandi dell’87) e il file inglese così com’è.
+   - *Quello che vuole l’autore* (18 dicembre: «io voglio proprio farlo»): il permesso lo chiede lui, che Bonaventura lo conosce;
+     l’avventura in italiano e in inglese; la riscrittura in Favella1 la fa Claude; una voce che la legge, «mix tra sintetica e umana»,
+     con ElevenLabs, «per una questione di coerenza e accessibilità».
+   - *I consigli dati, da confermare con lui*: l’inglese lo traduciamo noi dalla nostra versione italiana, perché quella di Garry Francis
+     è un altro gioco, ampliato, con i diritti suoi (avvisarlo è cortesia); esce con la 1.1, insieme all’inglese del Relitto (documento
+     20), e non ritarda la 1.0; la voce è quella del lettore, diversa da William e da Kira, e si genera a testi chiusi (il testo
+     inglese è di circa 52.500 caratteri, quindi sui 110.000 crediti per due lingue senza rifacimenti).
+   - *Da decidere*: nel libro («Frequenza di Servizio», l’epilogo) William un gioco così «non ne aveva mai aperto uno in vita sua»: con
+     l’avventura giocabile non torna. E l’epilogo si intitola «Castello di Ghiaccio»: la nota, con i tre punti da correggere, è nel
+     `_STATO.md` del libro (`PROGETTI EDITORIALI/01-LIBRI/Dal Registro della Santa Maria`).
 
 ## Dove siamo (9 dicembre 2026)
 
