@@ -246,7 +246,11 @@ Nel gioco 74 prese nuove, **413 su 617** (documento 41, §5). Da fare, in ordine
 1. ~~Le risposte dell’autore alla pagina d’ascolto~~ **Date il 18 dicembre**: `PO-030` da rifare («dice schermo»), gli altri quattro
    punti vanno bene, di `EQ-021` ed `EQ-022` si tengono le seconde (nel gioco).
 2. ~~Il copione e il rapporto~~ **Fatti**, del 18 dicembre, in Download: 205 prese da registrare; 412 su 617, il **66,8 %** (il
-   69,3 % delle parole). Da rifare `PO-030`, `ME-029`, `SM-077` e `ME-039a`, `b`, `c`; manca `ME-011`. **Da mandare a Leonardo.** Nel copione dell’11
+   69,3 % delle parole). Da rifare `PO-030`, `ME-029`, `SM-077` e `ME-039a`, `b`, `c`; manca `ME-011`. **Non si rimandano** (l’autore, 18 dicembre,
+   nel pomeriggio: «non gli rimando i file a Leo. Queste correzioni memorizzale per quando manderà la prossima mandata di
+   doppiaggi»): `SM-077`, cambiata dopo, Leonardo non ce l’ha fra quelle da rifare. Alla prossima consegna il copione e il
+   rapporto nuovi gliela dicono da sé (`DA_RIFARE` ed `ERRORI` in `copione_pdf.py`); se intanto manda `ME-029` con il testo di
+   prima, non è un suo errore. Nel copione dell’11
    dicembre, che ha lui, `PO-037b`, `PO-038b` e `PO-058` sono ancora fra le sue: sono dell’Anziano, non vanno registrate (il
    rapporto glielo dice).
 3. ~~`ME-029`, l’ultimo «tu» del racconto~~ **cambiata** il 18 dicembre («Sì, cambiala»): «Il proiettore non si ripara»; la presa è
@@ -261,6 +265,18 @@ Nel gioco 74 prese nuove, **413 su 617** (documento 41, §5). Da fare, in ordine
    Sconosciuta» di Bonaventura Di Bello. «Castello di Ghiaccio» non risulta fra le sue avventure (CHANGELOG, «Cambiato»). `SM-077` è da rifare.
    L’autore ha chiesto del codice sorgente: la versione inglese del BDB Project, rifatta in Inform 6, lo ha pubblico
    (github.com/bdb-project/unknown-dimension, `unknown-dimension.inf`; nessuna licenza dichiarata). L’originale del 1987 era fatto con The Quill.
+5. **Un’idea dell’autore, da non cominciare senza il permesso di Bonaventura Di Bello** (18 dicembre: «Il mio obiettivo, ammesso che
+   ne avremo mai il permesso, è quella mettere l’easter egg dentro il gioco, e renderlo giocabile […] una sorta di schermata a
+   se a forma di book reader»): «Dimensione Sconosciuta» giocabile sul lettore di ebook della stiva. Si può fare:
+   - *Strada consigliata*: riscriverla in italiano in Favella1, dai testi originali di Bonaventura, e giocarla con lo stesso motore
+     in una schermata a forma di lettore, con i pulsanti come il resto. Il motore regge due storie insieme: provato il 18 dicembre
+     con il Relitto e una demo, comandi alternati, e l’impronta del Relitto resta identica a ogni passo. Da fare: il ponte ha una
+     partita sola (`_mondo`), ne serve una seconda, con il suo salvataggio; la schermata; la storia.
+   - *I testi*: una versione italiana moderna non si trova. L’originale italiano per ZX Spectrum si gioca online (OldGamesItalia) e il
+     nastro è archiviato (Spectrum Computing, 26446); UnQuill tira fuori dalle avventure fatte con The Quill i testi e le tabelle
+     (Garry Francis lo ha usato per le 69 del Commodore 64). La versione inglese ha 41 stanze, 3 personaggi e circa 10.000
+     parole, con aggiunte sue (© 2025 Garry Francis): per usare quelle serve anche il suo permesso.
+   - *Scartate*: l’emulatore (JSSpeccy è GPL 3, il gioco è MIT; grafica e comandi dell’87) e il file inglese così com’è.
 
 ## Dove siamo (9 dicembre 2026)
 

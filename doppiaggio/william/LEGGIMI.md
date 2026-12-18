@@ -109,4 +109,5 @@ corretto in tre punti, senza spostare nessuna sigla: `PO-037b`, `PO-038b` e `PO-
 Da rifare `PO-030` («schermo» al posto di «schema»; resta nel gioco) e `ME-029` (l’autore ha cambiato il testo, «non si
 ripara»: la presa di prima è fuori dal gioco). Lo stesso vale per `SM-077`: l’autore ha cambiato il titolo sul lettore di
 ebook, «…sione Sconosciuta». Nel gioco sono 413; senza `PO-030` **412, il 66,8 %**. Manca `ME-011`. Il PDF
-ha le 205 ancora da registrare; il rapporto è quello del 18 dicembre. Sono questi da mandare a Leonardo.
+ha le 205 ancora da registrare; il rapporto è quello del 18 dicembre. L’autore non li rimanda (18 dicembre, nel pomeriggio):
+`SM-077` si dice a Leonardo con il copione e il rapporto della prossima consegna.
