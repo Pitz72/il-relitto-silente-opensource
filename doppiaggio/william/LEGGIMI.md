@@ -105,5 +105,7 @@ Il 10, l’11, il 17 e il 18 dicembre sono entrate le prese dell’alloggio, del
 corretto in tre punti, senza spostare nessuna sigla: `PO-037b`, `PO-038b` e `PO-058` erano frasi dell’Anziano (ritirate);
 `ME-039`, la frase con il numero delle fasce accese, è diventata tre prese intere (`ME-039a` «una», `ME-039b` «due»,
 `ME-039c` «tre»), e i file `FASCE-0`…`FASCE-3` non si registrano più; l’indizio «(Se vuoi passare lo stesso, ripeti.)» non
-è più di William. Da rifare anche `PO-030` («schermo» al posto di «schema»; resta nel gioco): senza di lei 414, il 67,1 %.
-Manca `ME-011`. Il PDF ha le 203 ancora da registrare; il rapporto è quello del 18 dicembre. Sono questi da mandare a Leonardo.
+è più di William.
+Da rifare `PO-030` («schermo» al posto di «schema»; resta nel gioco) e `ME-029` (l’autore ha cambiato il testo, «non si
+ripara»: la presa di prima è fuori dal gioco). Nel gioco sono 414; senza `PO-030` **413, il 66,9 %**. Manca `ME-011`. Il PDF
+ha le 204 ancora da registrare; il rapporto è quello del 18 dicembre. Sono questi da mandare a Leonardo.

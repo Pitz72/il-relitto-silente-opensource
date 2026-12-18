@@ -53,6 +53,8 @@ DA_RIFARE = dict.fromkeys(("ME-039a", "ME-039b", "ME-039c"),
                           "«tre su quattro».")
 # PO-030 (ascoltata dall'autore il 18 dicembre 2026: «dice schermo»): resta nel gioco finché non arriva quella nuova.
 DA_RIFARE["PO-030"] = "dice «schermo»: è «schema», il disegno di linee sul pavimento."
+# ME-029 (l'autore, 18 dicembre 2026, sul «tu» rimasto nel racconto: «Sì, cambiala»): la presa di prima è fuori dal gioco.
+DA_RIFARE["ME-029"] = "abbiamo cambiato il testo: «non si ripara» al posto di «non lo ripari». Non è un tuo errore."
 # Dove sta l'errore, perché si veda a colpo d'occhio (l'autore, 26 novembre 2026: «evidenziagli dove ha sbagliato, nel
 # nuovo copione. Che gli sia chiaro»). Per ogni presa da rifare: quello che si sente e quello che va detto, con la
 # parola in questione fra [ ]. «giusto» è un tratto del testo della presa, parola per parola: lì si evidenzia. «come»,
@@ -66,6 +68,9 @@ ERRORI = {f"ME-039{x}": {"detto": "una fascia alla volta: [silenzio] su quattro,
                          "come": _COME_FASCE} for x, n in (("a", "una"), ("b", "due"), ("c", "tre"))}
 ERRORI["PO-030"] = {"detto": "Il pavimento è uno [schermo] di linee luminose", "giusto": "Il pavimento è uno [schema] di linee luminose",
                     "come": "«schema», senza la erre: il disegno delle linee sul pavimento. Non «schermo»."}
+ERRORI["ME-029"] = {"titolo": "IL TESTO DI PRIMA", "detto": "Il proiettore non [lo ripari], ma il disco",
+                    "giusto": "Il proiettore non [si ripara], ma il disco",
+                    "come": "Non è un tuo errore: abbiamo cambiato il testo. Il racconto di William non dà mai del «tu»."}
 FATTE -= set(DA_RIFARE)
 
 FONT = r"C:\Windows\Fonts"

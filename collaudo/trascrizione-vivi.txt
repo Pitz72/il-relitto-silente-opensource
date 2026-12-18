@@ -148,7 +148,7 @@ Uscite: Est (Il vestibolo delle gole), Nord, Sud, Giù, Nordest, Ovest.
 
 --- La serra morente ---
 Una serra a cupola, vasta, con l'aria secca come carta. Felci scheletriche e funghi contorti pendono dalle pareti nella posa in cui sono morti, sotto uno strato di polvere che sembra neve grigia. Una vibrazione bassa attraversa la stanza, più nelle ossa che nell'aria. Al centro, sotto la cupola, pulsa piano una luce verde. Contro la base di una delle colonne spente che reggono la cupola, a mezzo metro da quella luce, è seduto un uomo in tuta. A nord si torna al corridoio; dietro i funghi, a ovest, si apre un passaggio più scuro.
-Puoi vedere qui: una teca.
+Puoi vedere qui: una teca, un seme.
 Uscite: Nord (Il corridoio principale), Ovest.
 Il faro ci passa sopra e va oltre, poi torna indietro da solo, come la mano di chi ha visto qualcosa prima di saperlo. Contro la colonna c'è un uomo.
 Una tuta di un secolo e mezzo fa, di un modello che ho visto soltanto nei cataloghi dei pezzi fuori produzione. Ma umana: due braccia, due gambe, un casco fatto per una testa come la mia. È seduto, la schiena contro la base della colonna, le gambe allungate, il casco calato sul petto. Si è lasciato andare giù piano, si capisce, quando non c'era più nessun posto dove andare.
@@ -227,7 +227,7 @@ Puoi vedere qui: un disco.
 Uscite: Est (Il santuario del silenzio), Nord.
 
 > prendi il disco
-Libero il disco di pietra incastrato nel meccanismo del proiettore. Il proiettore non lo ripari, ma il disco, coperto di incisioni come quelle dell'altare, adesso ce l'ho io.
+Libero il disco di pietra incastrato nel meccanismo del proiettore. Il proiettore non si ripara, ma il disco, coperto di incisioni come quelle dell'altare, adesso ce l'ho io.
 
 > nord
 
@@ -338,6 +338,7 @@ L'anziano: (La figura non muove le labbra, ma le parole mi si aprono dentro la t
 L'anziano: «Vivevamo sotto tre soli, e i tre soli si spegnevano. Mettemmo quello che eravamo in un canto e in un seme, e facemmo il Grande Salto. Il viaggio durò una vita sola. Poi arrivammo, e la nave si fermò.»
   1. E io che c'entro?
   2. Cosa è rimasto di voi?
+  3. Perché la nave si è fermata?
 
 > E io che c'entro?
 

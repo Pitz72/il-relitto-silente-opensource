@@ -109,7 +109,7 @@ La descrizione del disco è "Un disco di pietra nera, spesso una decina di centi
 La descrizione del disco se la rotazione è almeno 2 è "Un disco di pietra nera, spesso una decina di centimetri. Sulla faccia superiore, tre soli incisi a triangolo; il più grande adesso è in alto.".
 La descrizione del disco se la rotazione è almeno 1 è "Un disco di pietra nera, spesso una decina di centimetri. Sulla faccia superiore, tre soli incisi a triangolo; il più grande adesso è a sinistra.".
 Invece di prendi il disco se il giocatore ha il disco: dire "Ce l'ho già.".
-Invece di prendi il disco se il disco è incastrato: dire "Libero il disco di pietra incastrato nel meccanismo del proiettore. Il proiettore non lo ripari, ma il disco, coperto di incisioni come quelle dell'altare, adesso ce l'ho io." e adesso il disco è staccato e adesso il disco è in inventario.
+Invece di prendi il disco se il disco è incastrato: dire "Libero il disco di pietra incastrato nel meccanismo del proiettore. Il proiettore non si ripara, ma il disco, coperto di incisioni come quelle dell'altare, adesso ce l'ho io." e adesso il disco è staccato e adesso il disco è in inventario.
 Invece di gira il disco se il giocatore non ha il disco: dire "Prima devo prenderlo.".
 Invece di gira il disco se la rotazione è almeno 2: dire "Giro il disco di un terzo: il sole più grande adesso è in basso." e adesso la rotazione diventa 0.
 Invece di gira il disco se la rotazione è almeno 1: dire "Giro il disco di un terzo: il sole più grande adesso è in alto." e adesso la rotazione diventa 2.
