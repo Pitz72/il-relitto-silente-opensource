@@ -19,7 +19,7 @@
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
 Aggiornato il 18 dicembre 2026, in mattinata: **le due consegne di Leonardo del 17 e del 18 dicembre sono nel gioco**, 75 prese
-nuove (`ME-012`…`ME-056`, `PO-001`…`PO-035c`): ora 414 su 617, con il copione e il rapporto rifatti. Le domande aperte per l’autore sono in «Le consegne del 17 e
+nuove (`ME-012`…`ME-056`, `PO-001`…`PO-035c`): ora 413 su 617, con il copione e il rapporto rifatti. Le domande aperte per l’autore sono in «Le consegne del 17 e
 18 dicembre», subito sotto «Da verificare». Nessuna beta.
 Prima, il 13 dicembre 2026, nel tardo pomeriggio, dopo la terza prova, l’ultima delle digressioni: un personaggio in tre dimensioni, con un corpo e animazioni gratuite, nell’ufficio di notte di «Le due e quattordici». L’autore: «Poi ci fermiamo e torneremo al normale sviluppo di Relitto». **Le digressioni sono chiuse: la prossima sessione riprende il Relitto da «Da verificare (10 dicembre 2026)».** Le tre prove sono in «Le digressioni del 13 dicembre», qui sotto, per memoria.
 Prima, lo stesso giorno, a mezzogiorno, dopo la seconda digressione: la prova in TEATRO3D era fatta e aspettava le note dell’autore.
@@ -241,12 +241,12 @@ l’avviso di GitHub su `glib`: gli avvisi di Dependabot sono tutti risolti, nes
 
 ### Le consegne del 17 e 18 dicembre 2026
 
-Nel gioco 74 prese nuove, **414 su 617** (documento 41, §5). Da fare, in ordine:
+Nel gioco 74 prese nuove, **413 su 617** (documento 41, §5). Da fare, in ordine:
 
 1. ~~Le risposte dell’autore alla pagina d’ascolto~~ **Date il 18 dicembre**: `PO-030` da rifare («dice schermo»), gli altri quattro
    punti vanno bene, di `EQ-021` ed `EQ-022` si tengono le seconde (nel gioco).
-2. ~~Il copione e il rapporto~~ **Fatti**, del 18 dicembre, in Download: 204 prese da registrare; 413 su 617, il **66,9 %** (il
-   69,5 % delle parole). Da rifare `PO-030`, `ME-029` e `ME-039a`, `b`, `c`; manca `ME-011`. **Da mandare a Leonardo.** Nel copione dell’11
+2. ~~Il copione e il rapporto~~ **Fatti**, del 18 dicembre, in Download: 205 prese da registrare; 412 su 617, il **66,8 %** (il
+   69,3 % delle parole). Da rifare `PO-030`, `ME-029`, `SM-077` e `ME-039a`, `b`, `c`; manca `ME-011`. **Da mandare a Leonardo.** Nel copione dell’11
    dicembre, che ha lui, `PO-037b`, `PO-038b` e `PO-058` sono ancora fra le sue: sono dell’Anziano, non vanno registrate (il
    rapporto glielo dice).
 3. ~~`ME-029`, l’ultimo «tu» del racconto~~ **cambiata** il 18 dicembre («Sì, cambiala»): «Il proiettore non si ripara»; la presa è
@@ -257,6 +257,10 @@ Nel gioco 74 prese nuove, **414 su 617** (documento 41, §5). Da fare, in ordine
      rivelerebbe la stele e il nucleo fra le cose della stanza prima del tempo.
    - «(Se vuoi passare lo stesso, ripeti.)» è un indizio: lo direbbe la voce di servizio, che non ce l’ha. Da aggiungere alla
      prossima generazione di Kira; fino ad allora resta scritto.
+4. ~~Il titolo sul lettore di ebook~~ **cambiato** il 18 dicembre («Si metti quella»): «…sione Sconosciuta», da «Dimensione
+   Sconosciuta» di Bonaventura Di Bello. «Castello di Ghiaccio» non risulta fra le sue avventure (CHANGELOG, «Cambiato»). `SM-077` è da rifare.
+   L’autore ha chiesto del codice sorgente: la versione inglese del BDB Project, rifatta in Inform 6, lo ha pubblico
+   (github.com/bdb-project/unknown-dimension, `unknown-dimension.inf`; nessuna licenza dichiarata). L’originale del 1987 era fatto con The Quill.
 
 ## Dove siamo (9 dicembre 2026)
 

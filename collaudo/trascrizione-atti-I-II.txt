@@ -159,7 +159,7 @@ Puoi vedere qui: una tuta, un kit, una cella di riserva.
 Uscite: Est (La plancia), Giù, Fuori.
 
 > esamina il lettore
-Un vecchio lettore di ebook, lo schermo incrinato ma ancora acceso. Mostra il titolo di un'avventura testuale italiana: «…nello di Ghiaccio». Qualcuno ci ha giocato, su questa nave, prima di me.
+Un vecchio lettore di ebook, lo schermo incrinato ma ancora acceso. Mostra il titolo di un'avventura testuale italiana: «…sione Sconosciuta». Qualcuno ci ha giocato, su questa nave, prima di me.
 
 > esamina i ganci
 Otto file di ganci da carico, vuoti. L'ultima volta reggevano filtri per una colonia di Callisto: pagavano poco, ma pagavano.

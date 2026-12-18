@@ -115,10 +115,11 @@ scheda Audio delle opzioni, **«Voce di William»: recitata o nessuna** (di base
 
 ## 5. Le prese, a oggi
 
-**Quattrocentoquattordici, dal 18 dicembre 2026.** Le consegne del 17 e del 18 dicembre (`TransferNow-20261217iAExRzrB.zip`,
+**Quattrocentotredici, dal 18 dicembre 2026.** Le consegne del 17 e del 18 dicembre (`TransferNow-20261217iAExRzrB.zip`,
 42 file, e `TransferNow-202612184mrYAhey.zip`, 36 file): `ME-012`…`ME-056` e `PO-001`…`PO-035c`. Tutte a 24 bit, 48 kHz,
 mono; fondo intorno a −85 dBFS. Settantaquattro nel gioco: `ME-029` è uscita lo stesso giorno, perché
-l’autore ne ha cambiato il testo («Il proiettore non si ripara», al posto dell’ultimo «tu» del racconto). L’autore ha ascoltato i sette punti
+l’autore ne ha cambiato il testo («Il proiettore non si ripara», al posto dell’ultimo «tu» del racconto). È uscita anche `SM-077`, del 18 novembre: il titolo sul lettore di ebook adesso è
+«…sione Sconosciuta», un’avventura vera di Bonaventura Di Bello (CHANGELOG, «Cambiato»). L’autore ha ascoltato i sette punti
 dubbi: **`PO-030` «dice schermo»**, al posto di «schema», ed è da rifare; «soglia» in `PO-029` «ha un piccolo difetto di
 pronuncia sulla “glia” ma va bene così»; `ME-034`, `ME-053` e `ME-018` vanno bene. Manca `ME-011` («L’altare è già aperto.»),
 rimasta indietro. Tre file avevano una storia loro:

@@ -55,6 +55,9 @@ DA_RIFARE = dict.fromkeys(("ME-039a", "ME-039b", "ME-039c"),
 DA_RIFARE["PO-030"] = "dice «schermo»: è «schema», il disegno di linee sul pavimento."
 # ME-029 (l'autore, 18 dicembre 2026, sul «tu» rimasto nel racconto: «Sì, cambiala»): la presa di prima è fuori dal gioco.
 DA_RIFARE["ME-029"] = "abbiamo cambiato il testo: «non si ripara» al posto di «non lo ripari». Non è un tuo errore."
+# SM-077 (l'autore, 18 dicembre 2026, sul titolo del vecchio gioco: «Si metti quella»): «…nello di Ghiaccio» era un titolo
+# che non risulta; la presa di prima è fuori dal gioco.
+DA_RIFARE["SM-077"] = "abbiamo cambiato il titolo: «…sione Sconosciuta» al posto di «…nello di Ghiaccio». Non è un tuo errore."
 # Dove sta l'errore, perché si veda a colpo d'occhio (l'autore, 26 novembre 2026: «evidenziagli dove ha sbagliato, nel
 # nuovo copione. Che gli sia chiaro»). Per ogni presa da rifare: quello che si sente e quello che va detto, con la
 # parola in questione fra [ ]. «giusto» è un tratto del testo della presa, parola per parola: lì si evidenzia. «come»,
@@ -71,6 +74,10 @@ ERRORI["PO-030"] = {"detto": "Il pavimento è uno [schermo] di linee luminose", 
 ERRORI["ME-029"] = {"titolo": "IL TESTO DI PRIMA", "detto": "Il proiettore non [lo ripari], ma il disco",
                     "giusto": "Il proiettore non [si ripara], ma il disco",
                     "come": "Non è un tuo errore: abbiamo cambiato il testo. Il racconto di William non dà mai del «tu»."}
+ERRORI["SM-077"] = {"titolo": "IL TESTO DI PRIMA", "detto": "un'avventura testuale italiana: «…[nello di Ghiaccio]»",
+                    "giusto": "un'avventura testuale italiana: «…[sione Sconosciuta]»",
+                    "come": "Non è un tuo errore: abbiamo cambiato il titolo. È «Dimensione Sconosciuta», la prima avventura di "
+                            "Bonaventura Di Bello, ma lo schermo è rotto e se ne legge solo la fine: comincia tagliato, «…sione»."}
 FATTE -= set(DA_RIFARE)
 
 FONT = r"C:\Windows\Fonts"
@@ -492,8 +499,8 @@ def pagine_davanti(tot):
                                              "diventa parola.", "VI: la placca"],
         ["OLI", "«o-li»: le lettere che completano «soli», scritte da un’altra mano.", "VI: la placca"],
         ["AURORA-7", "«Aurora sette»: la missione di L.V.", "VI: la placca"],
-        ["«…nello di Ghiaccio»", "Il titolo di un vecchio gioco sullo schermo rotto di un lettore: comincia "
-                                 "tagliato, «…nello».", "SM: la stiva"],
+        ["«…sione Sconosciuta»", "Il titolo di un vecchio gioco, «Dimensione Sconosciuta», sullo schermo rotto di un "
+                                 "lettore: comincia tagliato, «…sione».", "SM: la stiva"],
         ["Ganimede, Callisto", "Ganimède, Callìsto: due lune di Giove.", "SM e i finali"],
         ["multiscanner", "multiscànner.", "dappertutto"],
         ["Navarca", "Navàrca: il capo dell’equipaggio della nave.", "EQ, EC, FU"],

@@ -107,5 +107,6 @@ corretto in tre punti, senza spostare nessuna sigla: `PO-037b`, `PO-038b` e `PO-
 `ME-039c` «tre»), e i file `FASCE-0`…`FASCE-3` non si registrano più; l’indizio «(Se vuoi passare lo stesso, ripeti.)» non
 è più di William.
 Da rifare `PO-030` («schermo» al posto di «schema»; resta nel gioco) e `ME-029` (l’autore ha cambiato il testo, «non si
-ripara»: la presa di prima è fuori dal gioco). Nel gioco sono 414; senza `PO-030` **413, il 66,9 %**. Manca `ME-011`. Il PDF
-ha le 204 ancora da registrare; il rapporto è quello del 18 dicembre. Sono questi da mandare a Leonardo.
+ripara»: la presa di prima è fuori dal gioco). Lo stesso vale per `SM-077`: l’autore ha cambiato il titolo sul lettore di
+ebook, «…sione Sconosciuta». Nel gioco sono 413; senza `PO-030` **412, il 66,8 %**. Manca `ME-011`. Il PDF
+ha le 205 ancora da registrare; il rapporto è quello del 18 dicembre. Sono questi da mandare a Leonardo.

@@ -1,11 +1,11 @@
 {
- "impronta_fav": "3f06ecc2480accc82f9a00ef3f0b5c6b8b9b2c35cfca864c8410cf068db4f955",
+ "impronta_fav": "e191e9465db456ae33e27031c67833fb21f8e5252752fcd82b14232a21c56f59",
  "totali": {
   "prese": 617,
   "uguali": 135,
-  "parole": 16071,
+  "parole": 16070,
   "parlato": 23,
-  "citazione": 252,
+  "citazione": 251,
   "william": 594
  },
  "capitoli": [
@@ -1913,7 +1913,7 @@
           ],
           [
            "citazione",
-           "«…nello di Ghiaccio»",
+           "«…sione Sconosciuta»",
            ""
           ],
           [
@@ -1922,7 +1922,7 @@
            ""
           ]
          ],
-         "william": "Un vecchio lettore di ebook, lo schermo incrinato ma ancora acceso. Mostra il titolo di un'avventura testuale italiana: «…nello di Ghiaccio». Qualcuno ci ha giocato, su questa nave, prima di me.",
+         "william": "Un vecchio lettore di ebook, lo schermo incrinato ma ancora acceso. Mostra il titolo di un'avventura testuale italiana: «…sione Sconosciuta». Qualcuno ci ha giocato, su questa nave, prima di me.",
          "id": "SM-077"
         }
        ]

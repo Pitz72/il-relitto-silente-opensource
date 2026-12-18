@@ -316,7 +316,7 @@ Funzione: il primo tratto della fuga. Il premio dell’ascolto si vede qui.
 | Stanza | Cosa cambia |
 |---|---|
 | Plancia | Radio con Yusuf, comandi di manovra, lanciarpioni, faro di prua, quadrante del margine. Nuova uscita a nord. Il seme del finale «Vivi» finisce sul ripiano. |
-| Stiva | Vuota da sei settimane. Le casse di minerale per Europa diventano i ganci vuoti. Restano la tuta, il kit, il lettore con *Castello di Ghiaccio*. Arrivano la cella d’aria e il faro del casco. Nuova uscita in giù. È il traguardo della fuga. |
+| Stiva | Vuota da sei settimane. Le casse di minerale per Europa diventano i ganci vuoti. Restano la tuta, il kit, il lettore con *Dimensione Sconosciuta* (fino al 18 dicembre 2026, *Castello di Ghiaccio*). Arrivano la cella d’aria e il faro del casco. Nuova uscita in giù. È il traguardo della fuga. |
 | Scafo | `analizza la giuntura` rivela un taglio vecchio, risaldato dalla nave: qualcuno è entrato di qui (traccia T1). Nella fuga il varco si riapre. |
 | Camera di compensazione | La soglia porta al Vestibolo e non più al corridoio. Nella fuga la porta fusa nella parete si riapre. |
 | Corridoio principale | La parete est non è più cieca: dà sul Vestibolo. Le tre tacche diventano di L.V. (T2). |
@@ -1043,7 +1043,7 @@ IV finché gli strati 3 e 4 non li riscrivono, un’ala alla volta.
 | D1 | Il protagonista ha un nome? | Seconda persona presente. La voce narrante non dice mai «William»: lo dicono Yusuf, il registro di bordo e la riga di registro che chiude ogni finale. |
 | D2 | L.V. a centocinquant’anni invece di ottocento? | L.V. come nel libro, in tutto (età, tuta, placca, punta del carotatore, scatola nera, Matthew). Di conseguenza muore nella Serra, a mezzo metro dal seme vivo, e il gioco si apre con un frammento della sua voce. |
 | D3 | Stiva vuota invece del minerale per Europa? | Sì: è il movente. |
-| D4 | Il logo Weyland Corp? | Tolto: il kit porta la sigla TSC della nave. Il lettore con *Castello di Ghiaccio* resta come omaggio. |
+| D4 | Il logo Weyland Corp? | Tolto: il kit porta la sigla TSC della nave. Il lettore con *Castello di Ghiaccio* resta come omaggio (dal 18 dicembre 2026 il titolo è *Dimensione Sconosciuta*, di Bonaventura Di Bello: l’altro non risulta fra le sue avventure). |
 | D5 | L’Anziano è certo o spera che l’umanità sia il loro seme? | Spera. |
 | D6 | Quanto è severa l’aria? | Si muore solo nella fuga o portando il risuonatore; prima, la protezione vitale ferma gli ascolti al 30% e abbassa il faro, così il groviglio non afferra (revisione, C2). |
 | D7 | La «matrice» del racconto diventa «risuonatore»? | Sì. |

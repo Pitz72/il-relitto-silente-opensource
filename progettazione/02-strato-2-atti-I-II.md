@@ -65,7 +65,7 @@ omaggio a *Undici Chili*). Sfondo: reattore.
 **Stiva**. Uscite: est → Plancia, giù → Sala macchine, fuori → Scafo (servono tuta indossata e
 aggancio fatto).
 Essenziali: tuta, kit (taglierina, batteria), cella di riserva. Sfondo: ganci, rastrelliera,
-lettore con *Castello di Ghiaccio*, boccaporto.
+lettore con *Dimensione Sconosciuta*, boccaporto.
 `indossa la tuta` dà il visore e il faro del casco. La cella (+25) si rifiuta sopra il 75%.
 
 ### Atto II — Il brusio
