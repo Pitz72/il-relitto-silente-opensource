@@ -284,9 +284,9 @@ Nel gioco 74 prese nuove, **413 su 617** (documento 41, §5). Da fare, in ordine
      è un altro gioco, ampliato, con i diritti suoi (avvisarlo è cortesia); esce con la 1.1, insieme all’inglese del Relitto (documento
      20), e non ritarda la 1.0; la voce è quella del lettore, diversa da William e da Kira, e si genera a testi chiusi (il testo
      inglese è di circa 52.500 caratteri, quindi sui 110.000 crediti per due lingue senza rifacimenti).
-   - *Da decidere*: nel libro («Frequenza di Servizio», l’epilogo) William un gioco così «non ne aveva mai aperto uno in vita sua»: con
-     l’avventura giocabile non torna. E l’epilogo si intitola «Castello di Ghiaccio»: la nota, con i tre punti da correggere, è nel
-     `_STATO.md` del libro (`PROGETTI EDITORIALI/01-LIBRI/Dal Registro della Santa Maria`).
+   - *Il libro*: l’epilogo di «Frequenza di Servizio» si intitolava «Castello di Ghiaccio»; corretto il 18 dicembre («Correggi il
+     titolo») in «Dimensione Sconosciuta», con interno ed ebook rifatti (`_STATO.md` del libro, in `PROGETTI EDITORIALI`). Lì William un
+     gioco così «non ne aveva mai aperto uno in vita sua»: resta, la discrepanza per l’autore «non è che sia così determinante».
 
 ## Dove siamo (9 dicembre 2026)
 
