@@ -48,9 +48,11 @@ FATTE = set(json.load(open(os.path.join(RADICE, "audio", "musica-ia", "WI", "pre
 # ME-039 (17 dicembre 2026): Leonardo ha lasciato un vuoto al posto del numero, perché il copione lo chiedeva a parte,
 # sospeso, in appendice. Adesso sono tre prese intere, una per numero (`CIFRE` in copione_william.py), e l'appendice
 # delle cifre non c'è più.
-_FASCE = "è ME-039, che adesso sono tre prese intere, una per ogni numero: "
-DA_RIFARE = {"ME-039a": _FASCE + "qui «una su quattro».", "ME-039b": _FASCE + "qui «due su quattro».",
-             "ME-039c": _FASCE + "qui «tre su quattro»."}
+DA_RIFARE = dict.fromkeys(("ME-039a", "ME-039b", "ME-039c"),
+                          "era ME-039: manca il numero. Adesso sono tre prese intere: «una su quattro», «due su quattro», "
+                          "«tre su quattro».")
+# PO-030 (ascoltata dall'autore il 18 dicembre 2026: «dice schermo»): resta nel gioco finché non arriva quella nuova.
+DA_RIFARE["PO-030"] = "dice «schermo»: è «schema», il disegno di linee sul pavimento."
 # Dove sta l'errore, perché si veda a colpo d'occhio (l'autore, 26 novembre 2026: «evidenziagli dove ha sbagliato, nel
 # nuovo copione. Che gli sia chiaro»). Per ogni presa da rifare: quello che si sente e quello che va detto, con la
 # parola in questione fra [ ]. «giusto» è un tratto del testo della presa, parola per parola: lì si evidenzia. «come»,
@@ -62,6 +64,8 @@ _COME_FASCE = ("È ME-039, che adesso sono tre prese intere, una per ogni numero
 ERRORI = {f"ME-039{x}": {"detto": "una fascia alla volta: [silenzio] su quattro, per ora",
                          "giusto": f"una fascia alla volta: [{n}] su quattro, per ora", "nota": "manca il numero",
                          "come": _COME_FASCE} for x, n in (("a", "una"), ("b", "due"), ("c", "tre"))}
+ERRORI["PO-030"] = {"detto": "Il pavimento è uno [schermo] di linee luminose", "giusto": "Il pavimento è uno [schema] di linee luminose",
+                    "come": "«schema», senza la erre: il disegno delle linee sul pavimento. Non «schermo»."}
 FATTE -= set(DA_RIFARE)
 
 FONT = r"C:\Windows\Fonts"
@@ -230,15 +234,21 @@ def pagina_da_rifare(blocchi):
           p("Queste le avevi già consegnate. Vanno registrate di nuovo, <b>intere</b>, con la stessa sigla. Nel "
             "copione sono al loro posto, segnate in rosso.")]
     # come dirle, una volta sola per le prese che hanno la stessa spiegazione (nel blocco la spiegazione è sulla presa)
-    for come in dict.fromkeys(e["come"].split(" Poi ")[0] for e in ERRORI.values() if e.get("come")):
-        st.append(p(f"<b>Come dirle.</b> {x(come)}"))
+    gruppi = {}
+    for sigla, e in ERRORI.items():
+        if e.get("come"):
+            gruppi.setdefault(e["come"].split(" Poi ")[0], []).append(sigla)
+    for come, sigle in gruppi.items():
+        st.append(p(f"<b>Come dir{'la' if len(sigle) == 1 else 'le'}"
+                    + (f" ({', '.join(sigle)})" if len(gruppi) > 1 else "") + f".</b> {x(come)}"))
     st.append(Spacer(1, 6))
     for sigla in DA_RIFARE:
         b = next((b for b in blocchi if any(z.get("id") == sigla for q in b["prese"] for z in q["pezzi"])), None)
         if b is None:
             sys.exit(f"{sigla}: è da rifare ma non è nel copione")
         dove = f" · <a href='#{b['id']}' color='#1F5C73'><u>vai al blocco {b['id']}</u></a>"
-        st += [riquadro_errore(sigla, 16.4 * cm, f"{sigla}<font name='Segno' size='11'>{dove}</font>", come=False), Spacer(1, 16)]
+        st += [KeepTogether([riquadro_errore(sigla, 16.4 * cm, f"{sigla}<font name='Segno' size='11'>{dove}</font>",
+                                             come=False)]), Spacer(1, 16)]
     st.append(PageBreak())
     return st
 
@@ -342,6 +352,8 @@ def copertina(tot):
 def durata(minuti):
     m = int(round(minuti / 5) * 5)
     ore, resto = divmod(m, 60)
+    if not ore:
+        return f"{resto} minuti"
     o = "un’ora" if ore == 1 else f"{ore} ore"
     return o + (f" e {resto} minuti" if resto else "")
 
@@ -366,8 +378,11 @@ def pagine_davanti(tot):
              "altre non sono cambiate. Le cifre dell’aria non sono più da registrare: le legge la voce della tuta "
              "(vedi «Le decisioni», in fondo).")]
     if DA_RIFARE:
+        note = {}                              # le prese con la stessa nota, insieme
+        for k, v in DA_RIFARE.items():
+            note.setdefault(v, []).append(k)
         st += [p("<b>Da rifare</b> (sono di nuovo nel copione, al loro posto, con la nota sopra il testo): "
-                 + "; ".join(f"<font name='Segno-B' color='#1F5C73'>{k}</font>, {escape(v.rstrip('.'))}" for k, v in DA_RIFARE.items())
+                 + "; ".join(f"<font name='Segno-B' color='#1F5C73'>{', '.join(k)}</font>, {escape(v.rstrip('.'))}" for v, k in note.items())
                      + ".")]
     st.append(tabella([
         ["In numeri", ""],

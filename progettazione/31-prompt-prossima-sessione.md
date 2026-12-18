@@ -19,7 +19,7 @@
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
 Aggiornato il 18 dicembre 2026, in mattinata: **le due consegne di Leonardo del 17 e del 18 dicembre sono nel gioco**, 75 prese
-nuove (`ME-012`…`ME-056`, `PO-001`…`PO-035c`): ora 415 su 617. Le domande aperte per l’autore sono in «Le consegne del 17 e
+nuove (`ME-012`…`ME-056`, `PO-001`…`PO-035c`): ora 415 su 617, con il copione e il rapporto rifatti. Le domande aperte per l’autore sono in «Le consegne del 17 e
 18 dicembre», subito sotto «Da verificare». Nessuna beta.
 Prima, il 13 dicembre 2026, nel tardo pomeriggio, dopo la terza prova, l’ultima delle digressioni: un personaggio in tre dimensioni, con un corpo e animazioni gratuite, nell’ufficio di notte di «Le due e quattordici». L’autore: «Poi ci fermiamo e torneremo al normale sviluppo di Relitto». **Le digressioni sono chiuse: la prossima sessione riprende il Relitto da «Da verificare (10 dicembre 2026)».** Le tre prove sono in «Le digressioni del 13 dicembre», qui sotto, per memoria.
 Prima, lo stesso giorno, a mezzogiorno, dopo la seconda digressione: la prova in TEATRO3D era fatta e aspettava le note dell’autore.
@@ -243,14 +243,12 @@ l’avviso di GitHub su `glib`: gli avvisi di Dependabot sono tutti risolti, nes
 
 Nel gioco 75 prese nuove, **415 su 617** (documento 41, §5). Da fare, in ordine:
 
-1. **Le risposte dell’autore alla pagina d’ascolto** (`consegne/Ascolto dubbi 2026-12-18/ascolta.html`): `PO-030` («schema» o
-   «schermo»: tre modelli su tre sentono «schermo»), `PO-029` («soglia», sentono «soia»), `ME-034` («d’una luce», sentono «ad
-   una luce»), `ME-053` (manca la «e» di «e il resto»), `ME-018` («Ce l’ho già»), e quale tenere fra la prima e la seconda
-   presa di `EQ-021` e di `EQ-022` (le seconde in `consegne/2026-12-17-doppie/`; nel gioco ci sono le prime).
-2. **Poi il copione e il rapporto** per Leonardo, con la data, in Download: `DA_RIFARE` ed `ERRORI` hanno già `ME-039a`, `b`, `c`
-   (le tre prese intere delle fasce del pilastro); si aggiungono quelle che l’autore boccia, e si scrive `NOTE` nel rapporto. Nel
-   copione dell’11 dicembre, che Leonardo ha, `PO-037b`, `PO-038b` e `PO-058` sono ancora fra le sue: **sono dell’Anziano, non
-   vanno registrate**.
+1. ~~Le risposte dell’autore alla pagina d’ascolto~~ **Date il 18 dicembre**: `PO-030` da rifare («dice schermo»), gli altri quattro
+   punti vanno bene, di `EQ-021` ed `EQ-022` si tengono le seconde (nel gioco).
+2. ~~Il copione e il rapporto~~ **Fatti**, del 18 dicembre, in Download: 203 prese da registrare; 414 su 617, il **67,1 %** (il
+   69,7 % delle parole). Da rifare `PO-030` e `ME-039a`, `b`, `c`; manca `ME-011`. **Da mandare a Leonardo.** Nel copione dell’11
+   dicembre, che ha lui, `PO-037b`, `PO-038b` e `PO-058` sono ancora fra le sue: sono dell’Anziano, non vanno registrate (il
+   rapporto glielo dice).
 3. **Tre decisioni piccole sul testo**, una alla volta e in breve:
    - `ME-029`, già registrata, ha l’ultimo «tu» rimasto nel racconto («Il proiettore non lo **ripari**»), contro la sua regola
      del 25 novembre; la prova non lo vede, perché cerca i pronomi. Proposta: «Il proiettore non si ripara», e la presa da rifare.

@@ -28,7 +28,9 @@ USCITA = os.path.join(cp.CARTELLA, "resoconti", f"Il Relitto Silente - A che pun
 # passata alla voce della tuta, e le frasi di William che la contenevano sono state riscritte senza.
 CAMBIATE = "le frasi che contenevano la cifra dell’aria"
 # Le note sulle consegne dell'ultima volta: che cosa abbiamo sistemato noi, perché Leonardo lo sappia.
-NOTE = {"EQ-015a … EQ-025b, ME-001 … ME-010, TE-014": "Ventisei prese, tutte arrivate e tutte giuste: la voce del piccolo, la sala dei bassorilievi e TE-014 con «innesto». Le pause lasciate dove parla un’altra voce sono servite: lì le prese si dividono, e l’altra voce entra in mezzo. Niente da rifare. Grazie."}
+NOTE = {"ME-012 … ME-056, PO-001 … PO-035c": "Settantacinque prese nuove nel gioco, e le seconde di EQ-021 e EQ-022, più vicine al bambino. In PO-026d la parentesi non era tua: bene averla saltata.",
+        "PO-037b, PO-038b, PO-058": "Non registrarle: sono frasi dell’Anziano, nel copione dell’11 dicembre per un errore nostro.",
+        "FASCE-0 … FASCE-3": "Non servono più: al loro posto ci sono ME-039a, b e c."}
 
 
 def numero(x, decimali=1):
@@ -97,6 +99,7 @@ def main():
         tabella.append([titolo, str(f), str(n), f"{round(100 * f / n)} %" if n else ""])
     tabella.append(["<b>In tutto</b>", f"<b>{buone}</b>", f"<b>{tot}</b>", f"<b>{numero(100 * buone / tot)} %</b>"])
     t = cp.tabella(tabella, [11.0 * cm, 1.8 * cm, 1.8 * cm, 1.9 * cm], prima="piccolo")
+    t.setStyle(TableStyle([("TOPPADDING", (0, 0), (-1, -1), 2), ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5)]))   # una pagina sola
     st += [t, Spacer(1, 5), cp.p("Simone")]
 
     os.makedirs(os.path.dirname(USCITA), exist_ok=True)

@@ -423,19 +423,19 @@
   ]
  },
  "EQ-021": {
-  "sorgente": "35859463927d37c67eca7f5ae24eb749067083906c720566a40504ef0a3399a7",
+  "sorgente": "6babf3f1a8d6a0c550542664e9fc88b58cab5b8db5d16be9af1286af4075da60",
   "secondi": 1.5,
   "tolti": [
-   1.2,
-   1.48
+   1.08,
+   0.94
   ]
  },
  "EQ-022": {
-  "sorgente": "e852672308665fde3864fcdb96d7eb1103252903aa43062738117a4bc36a1b72",
-  "secondi": 0.92,
+  "sorgente": "d88056601bf44897e75dd43e1ccb1666657852f305552b4b231839f186f60895",
+  "secondi": 0.82,
   "tolti": [
-   0.92,
-   1.38
+   1.14,
+   1.69
   ]
  },
  "EQ-023": {

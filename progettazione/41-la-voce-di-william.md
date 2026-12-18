@@ -117,14 +117,19 @@ scheda Audio delle opzioni, **«Voce di William»: recitata o nessuna** (di base
 
 **Quattrocentoquindici, dal 18 dicembre 2026.** Le consegne del 17 e del 18 dicembre (`TransferNow-20261217iAExRzrB.zip`,
 42 file, e `TransferNow-202612184mrYAhey.zip`, 36 file): `ME-012`…`ME-056` e `PO-001`…`PO-035c`. Tutte a 24 bit, 48 kHz,
-mono; fondo intorno a −85 dBFS. Settantacinque nel gioco. Restano fuori tre file:
+mono; fondo intorno a −85 dBFS. Settantacinque nel gioco. L’autore ha ascoltato i sette punti
+dubbi: **`PO-030` «dice schermo»**, al posto di «schema», ed è da rifare; «soglia» in `PO-029` «ha un piccolo difetto di
+pronuncia sulla “glia” ma va bene così»; `ME-034`, `ME-053` e `ME-018` vanno bene. Manca `ME-011` («L’altare è già aperto.»),
+rimasta indietro. Tre file avevano una storia loro:
 
 - `ME-039`, la frase delle fasce del pilastro: Leonardo ha lasciato nove decimi di silenzio al posto del numero, perché il
   copione chiedeva i numeri a parte, sospesi. Invece di incollarli in mezzo a una frase, adesso sono tre prese intere, una
   per numero (`CIFRE` in `copione_william.py`; lo zero non si vede mai, la prima fascia si accende entrando). Da registrare.
   La presa arrivata è in `consegne/ritirate/`.
 - `EQ-021` ed `EQ-022`, che c’erano già dall’11: le ha rimandate senza che gliele chiedessimo. La `EQ-021` nuova tocca il
-  massimo per 15 millesimi di secondo a 2,06 s, la vecchia no. Sono in `consegne/2026-12-17-doppie/`; decide l’autore.
+  massimo per 15 millesimi di secondo a 2,06 s, la vecchia no. L’autore, ascoltate tutte e quattro: «tieni la seconda, la
+  prima è più esclamativa, la seconda è più empatica». Nel gioco ci sono le seconde; le prime in
+  `consegne/2026-12-18-sostituite/`.
 
 `PO-026a` ha in mezzo la tuta che dice l’aria: divisa a 6,26 s (`TAGLI`), verificata con tre modelli di Whisper. **Provate
 al loro comando** rigiocando i percorsi e dando ogni comando in ogni stato delle stanze: 73 su 75 suonano. `ME-017` e
