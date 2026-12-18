@@ -6,10 +6,11 @@
 #   - quello che dice ad alta voce: le opzioni dei dialoghi (non i gesti fra parentesi quadre, né «Chiudi la
 #     comunicazione.» e «Lascia stare.», che sono azioni);
 #   - le parole fra «» che nessun’altra voce dice: le incisioni lette con la matrice, le scritte, le citazioni;
-#   - le fasce accese del pilastro ([risveglio]).
+#   - le fasce accese del pilastro ([risveglio]): una presa intera per ogni numero che il gioco mostra.
 # La cifra dell’aria sul visore («ARIA [aria]%») non è sua: la legge la tuta, con la voce di servizio (l’autore,
 # 19 novembre 2026).
-# Non è di William: il prologo e la scatola nera (L.V.), l’Anziano, Yusuf, le voci della nave (le loro battute e le
+# Non è di William: il prologo e la scatola nera (L.V.), l’Anziano (anche i rami «[se …]» che cadono in mezzo alle
+# sue virgolette), Yusuf, le voci della nave (le loro battute e le
 # varianti brevi delle registrazioni), la voce di servizio (la tuta, lo scanner, la matrice, i suggerimenti), il
 # nome di chi parla davanti alle voci della nave («IL NAVARCA:»), la riga del registro di bordo che chiude i
 # finali (la dice il computer di bordo, con la voce di servizio: William il suo nome non lo dice mai), i messaggi
@@ -83,6 +84,10 @@ REGISTRO = re.compile(r"Registro di bordo, TSC-1972\..*$", re.S)
 MATRICE = re.compile(r"\((?:Matrice di traduzione|MATRICE DI TRADUZIONE): \[traduzione\]%(?: — DECODIFICA COMPLETATA)?\)?")
 # Un blocco più lungo di così si divide, cosa per cosa (o nodo per nodo, nei dialoghi).
 MAX_PRESE = 12
+# Gli indizi per chi gioca senza un comando in maiuscolo: fra parentesi come gli altri suggerimenti, quindi della voce
+# di servizio, non di William (18 dicembre 2026: in `PO-026d` Leonardo l'ha saltato, e aveva ragione). La voce di
+# servizio non ce l'ha ancora: resta scritto e muto.
+INDIZI = ("(Se vuoi passare lo stesso, ripeti.)",)
 # La cifra dell'aria sul visore, com'è nei .fav: la dice la voce di servizio, con il numero del momento.
 ARIA = re.compile(r"ARIA \[aria\]%")
 # Il titolo dei blocchi che nei .fav non hanno una sezione sopra.
@@ -189,10 +194,28 @@ def spezza(testo):
     return out
 
 
-def segmenti(testo, parlante, ponte, frammenti):
+def dentro_le_virgolette(testo, pezzi):
+    """Per ogni pezzo di `spezza`, se comincia dentro virgolette rimaste aperte: un ramo «[se]» in mezzo a una
+    battuta («…Benvenuto.[se gli echi è almeno 8] Hai ascoltato molte delle nostre voci.[fine] So cosa cerchi…»)
+    non ha segni suoi, e la dice chi sta parlando. (Il 18 dicembre 2026 tre rami dell'Anziano erano finiti fra le
+    prese di William: `PO-037b`, `PO-038b`, `PO-058`.)"""
+    if not any(tipo == "scelta" for tipo, _ in struttura(testo)):
+        return [False] * len(pezzi)
+    out, aperta = [], False
+    for c, t in pezzi:
+        out.append(aperta)
+        segni = re.findall(r"[«»]", t)
+        if c is None and segni:
+            aperta = segni[-1] == "«"
+    return out
+
+
+def segmenti(testo, parlante, ponte, frammenti, aperta=False):
     """Il testo diviso in segmenti: (tipo, testo, chi). I tipi: william, citazione (William legge o dice fra «»),
     voce (un’altra voce, già registrata), breve (variante breve di una registrazione), servizio, etichetta,
-    registro."""
+    registro. `aperta`: il pezzo comincia dentro le virgolette di chi parla."""
+    if aperta and parlante and not re.search(r"[«»]", testo):
+        return [("voce", testo, PARLANTI.get(parlante, parlante))]
     t = testo.replace("’", "'")
     tipo = ["william"] * len(t)
     chi = [""] * len(t)
@@ -236,6 +259,9 @@ def segmenti(testo, parlante, ponte, frammenti):
         segna(m.start(), m.end(), "servizio", "la matrice")
     for m in ARIA.finditer(t):
         segna(m.start(), m.end(), "servizio", "la cifra dell'aria")
+    for indizio in INDIZI:
+        if indizio in t:
+            segna(t.index(indizio), t.index(indizio) + len(indizio), "servizio", "un indizio per chi gioca")
     m = REGISTRO.search(t)
     if m:
         segna(m.start(), m.end(), "registro")
@@ -376,7 +402,33 @@ def classifica(r):
 # sigle che vengono dopo non si spostano e le prese già registrate combaciano ancora.
 #   VI-077 «Non qui.» (a «segui le teche chiuse» fuori dalla sala delle teche): nessun giocatore poteva sentirla, il
 #   motore rispondeva prima «Non vedo 'le teche chiuse' qui.»; tolta il 10 dicembre 2026 (l'autore: «Si»).
-RITIRATE = {"VI-077"}
+#   PO-037b, PO-038b, PO-058 (e PO-059, uguale): le dice l'Anziano, dentro le sue virgolette, e la sua voce le ha già
+#   («benvenuto-echi», «benvenuto-risuonatore-echi», «memoria-echi»): nel copione di William erano un errore dello
+#   strumento, corretto il 18 dicembre 2026 prima che Leonardo le registrasse. PO-037a e PO-038a tengono la lettera.
+RITIRATE = {"VI-077", "PO-037b", "PO-038b", "PO-058", "PO-059"}
+
+# Le fasce del pilastro: il gioco scrive il numero in cifre («1 su quattro»), William dice «una su quattro». Una
+# presa intera per numero, invece dei numeri registrati sospesi e incollati in mezzo alla frase (18 dicembre 2026:
+# `ME-039` era arrivata con un vuoto al posto del numero). Lo zero non si vede mai: la prima fascia si accende entrando.
+CIFRE = {"risveglio": [("1", "una"), ("2", "due"), ("3", "tre")]}
+
+
+def con_le_cifre(pezzi):
+    """Ogni pezzo con un numero del gioco diventa un pezzo per numero: quello che si legge, e accanto quello che si
+    vede a schermo («schermo»), che serve al ponte per ritrovarlo."""
+    out = []
+    for p in pezzi:
+        nome = next((n for n in CIFRE if f"[{n}]" in p["william"]), None)
+        if nome is None:
+            out.append(p)
+            continue
+        for cifra, detta in CIFRE[nome]:
+            def con(t, v, n=nome):
+                return t.replace(f"[{n}]", v)
+            out.append({"condizione": f"{p['condizione'] + ', ' if p['condizione'] else ''}quando {nome} è {cifra}",
+                        "segmenti": [(a, con(t, detta), b) for a, t, b in p["segmenti"]],
+                        "william": con(p["william"], detta), "schermo": con(p["william"], cifra)})
+    return out
 
 
 def main():
@@ -395,15 +447,17 @@ def main():
                 continue
             testo = testo.replace("\\n", "\n").replace('\\"', '"')
             pezzi = []
-            for cp, t in spezza(testo):
+            spezzati = spezza(testo)
+            for (cp, t), aperta in zip(spezzati, dentro_le_virgolette(testo, spezzati)):
                 if tipo == "opzione":
                     segs = [("parlato", t, "")]
                 else:
-                    segs = segmenti(t, parlante, ponte, frammenti)
+                    segs = segmenti(t, parlante, ponte, frammenti, aperta)
                 w = di_william([(("william" if s[0] == "parlato" else s[0]), s[1], s[2]) for s in segs])
                 pezzi.append({"condizione": umana(cp), "segmenti": segs, "william": w})
             if not any(p["william"] for p in pezzi):
                 continue
+            pezzi = con_le_cifre(pezzi)
             sezione = sezione or SEZIONI.get(nome, "")
             titolo_blocco = sezione + (f" · {sotto}" if sotto else "")
             if corrente is None or corrente["titolo"] != titolo_blocco:
@@ -417,9 +471,11 @@ def main():
                      "riga": f"{nome}:{riga}", "pezzi": []}
             lettere = "abcdefghijklmnopqrstuvwxyz"
             utili = [p for p in pezzi if p["william"]]
+            # la lettera resta anche se l'altro pezzo è stato ritirato: la sigla è il nome del file di Leonardo
+            con_lettera = len(utili) > 1 or any(presa["id"] + x in RITIRATE for x in lettere)
             for j, p in enumerate(pezzi):
                 if p["william"]:
-                    pid = presa["id"] + (lettere[len([q for q in pezzi[:j] if q["william"]])] if len(utili) > 1 else "")
+                    pid = presa["id"] + (lettere[len([q for q in pezzi[:j] if q["william"]])] if con_lettera else "")
                     k = chiave(p["william"])
                     if k in viste:
                         p["uguale"] = viste[k]

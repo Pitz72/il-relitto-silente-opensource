@@ -1,12 +1,12 @@
 {
  "impronta_fav": "0f5582dad1cd47cf0b6e8b118020075fb515cbb3bd3fae8d030c1c51749296f4",
  "totali": {
-  "prese": 618,
-  "uguali": 136,
-  "parole": 16065,
+  "prese": 617,
+  "uguali": 135,
+  "parole": 16071,
   "parlato": 23,
   "citazione": 252,
-  "william": 595
+  "william": 594
  },
  "capitoli": [
   {
@@ -9970,16 +9970,43 @@
        "riga": "memoria.fav:133",
        "pezzi": [
         {
-         "condizione": null,
+         "condizione": "quando risveglio è 1",
          "segmenti": [
           [
            "william",
-           "L'ultimo pilastro si sveglia dal basso, una fascia alla volta: [risveglio] su quattro, per ora. Il resto della corrente lo prende dalla mia tuta.",
+           "L'ultimo pilastro si sveglia dal basso, una fascia alla volta: una su quattro, per ora. Il resto della corrente lo prende dalla mia tuta.",
            ""
           ]
          ],
-         "william": "L'ultimo pilastro si sveglia dal basso, una fascia alla volta: [risveglio] su quattro, per ora. Il resto della corrente lo prende dalla mia tuta.",
-         "id": "ME-039"
+         "william": "L'ultimo pilastro si sveglia dal basso, una fascia alla volta: una su quattro, per ora. Il resto della corrente lo prende dalla mia tuta.",
+         "schermo": "L'ultimo pilastro si sveglia dal basso, una fascia alla volta: 1 su quattro, per ora. Il resto della corrente lo prende dalla mia tuta.",
+         "id": "ME-039a"
+        },
+        {
+         "condizione": "quando risveglio è 2",
+         "segmenti": [
+          [
+           "william",
+           "L'ultimo pilastro si sveglia dal basso, una fascia alla volta: due su quattro, per ora. Il resto della corrente lo prende dalla mia tuta.",
+           ""
+          ]
+         ],
+         "william": "L'ultimo pilastro si sveglia dal basso, una fascia alla volta: due su quattro, per ora. Il resto della corrente lo prende dalla mia tuta.",
+         "schermo": "L'ultimo pilastro si sveglia dal basso, una fascia alla volta: 2 su quattro, per ora. Il resto della corrente lo prende dalla mia tuta.",
+         "id": "ME-039b"
+        },
+        {
+         "condizione": "quando risveglio è 3",
+         "segmenti": [
+          [
+           "william",
+           "L'ultimo pilastro si sveglia dal basso, una fascia alla volta: tre su quattro, per ora. Il resto della corrente lo prende dalla mia tuta.",
+           ""
+          ]
+         ],
+         "william": "L'ultimo pilastro si sveglia dal basso, una fascia alla volta: tre su quattro, per ora. Il resto della corrente lo prende dalla mia tuta.",
+         "schermo": "L'ultimo pilastro si sveglia dal basso, una fascia alla volta: 3 su quattro, per ora. Il resto della corrente lo prende dalla mia tuta.",
+         "id": "ME-039c"
         }
        ]
       },
@@ -11046,11 +11073,16 @@
          "segmenti": [
           [
            "william",
-           " Di là, chissà. (Se vuoi passare lo stesso, ripeti.)",
+           " Di là, chissà. ",
            ""
+          ],
+          [
+           "servizio",
+           "(Se vuoi passare lo stesso, ripeti.)",
+           "un indizio per chi gioca"
           ]
          ],
-         "william": "Di là, chissà. (Se vuoi passare lo stesso, ripeti.)",
+         "william": "Di là, chissà.",
          "id": "PO-026d"
         }
        ]
@@ -11368,13 +11400,12 @@
          "condizione": "se gli echi è almeno 8",
          "segmenti": [
           [
-           "william",
+           "voce",
            " Hai ascoltato molte delle nostre voci. Ognuna ti è costata un po' del tuo fiato, e hai continuato.",
-           ""
+           "l’Anziano"
           ]
          ],
-         "william": "Hai ascoltato molte delle nostre voci. Ognuna ti è costata un po' del tuo fiato, e hai continuato.",
-         "id": "PO-037b"
+         "william": ""
         },
         {
          "condizione": null,
@@ -11427,13 +11458,12 @@
          "condizione": "se gli echi è almeno 8",
          "segmenti": [
           [
-           "william",
+           "voce",
            " Prima di prenderle, molte le hai ascoltate una per una.",
-           ""
+           "l’Anziano"
           ]
          ],
-         "william": "Prima di prenderle, molte le hai ascoltate una per una.",
-         "id": "PO-038b"
+         "william": ""
         },
         {
          "condizione": null,
@@ -11911,93 +11941,6 @@
      "sotto": "",
      "note": [],
      "prese": [
-      {
-       "id": "PO-058",
-       "tipo": "battuta",
-       "soggetto": "L'anziano · memoria",
-       "condizione": null,
-       "riga": "ponte.fav:178",
-       "pezzi": [
-        {
-         "condizione": null,
-         "segmenti": [
-          [
-           "voce",
-           "«Quasi niente. Gli archivi sono polvere, i corpi sono nelle capsule, i nomi si sono persi.",
-           "l’Anziano"
-          ]
-         ],
-         "william": ""
-        },
-        {
-         "condizione": "se gli echi è almeno 8",
-         "segmenti": [
-          [
-           "william",
-           " Le voci, almeno, le hai sentite tu, una per una.",
-           ""
-          ]
-         ],
-         "william": "Le voci, almeno, le hai sentite tu, una per una.",
-         "id": "PO-058"
-        },
-        {
-         "condizione": null,
-         "segmenti": [
-          [
-           "voce",
-           "»",
-           "l’Anziano"
-          ]
-         ],
-         "william": ""
-        }
-       ]
-      },
-      {
-       "id": "PO-059",
-       "tipo": "battuta",
-       "soggetto": "L'anziano · memoria",
-       "condizione": "l'archivio è forzato",
-       "riga": "ponte.fav:179",
-       "pezzi": [
-        {
-         "condizione": null,
-         "segmenti": [
-          [
-           "voce",
-           "«Quasi niente. La nostra memoria me l'hai portata tu, ma l'hai presa con il fuoco, e il fuoco ne ha bruciata una parte: dove cerco, a tratti, non trovo niente. Avevi fretta. I vivi ne hanno sempre.",
-           "l’Anziano"
-          ]
-         ],
-         "william": ""
-        },
-        {
-         "condizione": "se gli echi è almeno 8",
-         "segmenti": [
-          [
-           "william",
-           " Le voci, almeno, le hai sentite tu, una per una.",
-           ""
-          ]
-         ],
-         "william": "Le voci, almeno, le hai sentite tu, una per una.",
-         "uguale": "PO-058",
-         "id": "PO-059"
-        },
-        {
-         "condizione": null,
-         "segmenti": [
-          [
-           "voce",
-           "»",
-           "l’Anziano"
-          ]
-         ],
-         "william": ""
-        }
-       ]
-      },
       {
        "id": "PO-060",
        "tipo": "opzione",

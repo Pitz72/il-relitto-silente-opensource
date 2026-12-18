@@ -5,7 +5,7 @@ sono già registrate: qui c’è soltanto quello che dice William.
 
 | File | Che cos’è |
 |---|---|
-| `Il Relitto Silente - Il copione di William.pdf` | il copione per Leonardo: la guida (chi è William, come parla, come si legge il copione, le pronunce, come registrare), i blocchi di contesto con le prese, le appendici (le cifre dell’aria, le voci che non sono sue, i punti aperti) |
+| `Il Relitto Silente - Il copione di William.pdf` | il copione per Leonardo: la guida (chi è William, come parla, come si legge il copione, le pronunce, come registrare), i blocchi di contesto con le prese, l’appendice (le voci che non sono sue) e le decisioni |
 | `copione.json` | i dati: capitoli, blocchi, prese, pezzi, segmenti (di William e degli altri), le prese uguali; lo scrive lo strumento |
 | `contesti.json` | le due righe di contesto e il titolo di ogni blocco, scritte a mano (7 novembre 2026) |
 
@@ -99,3 +99,10 @@ giuste; documento 41, §5): ora sono 294 su 616. Tre sono da rifare (`TE-001`, `
 «schermi» al posto di «schemi»; l’autore, che le ha ascoltate: «schermi tutti e tre»). Restano nel gioco finché non
 arrivano quelle nuove; senza di loro sono 291, il 47,2 %. Il PDF ha le 325 ancora da registrare, con le tre in evidenza;
 il rapporto è quello del 9 dicembre. Sono questi da mandare a Leonardo.
+
+Il 10, l’11, il 17 e il 18 dicembre sono entrate le prese dell’alloggio, del nido, della ricarica, dei bassorilievi
+(340 su 618), poi `ME-012`…`ME-056` e `PO-001`…`PO-035c`: ora sono **415 su 617**. Il 18 dicembre lo strumento è stato
+corretto in tre punti, senza spostare nessuna sigla: `PO-037b`, `PO-038b` e `PO-058` erano frasi dell’Anziano (ritirate);
+`ME-039`, la frase con il numero delle fasce accese, è diventata tre prese intere (`ME-039a` «una», `ME-039b` «due»,
+`ME-039c` «tre»), e i file `FASCE-0`…`FASCE-3` non si registrano più; l’indizio «(Se vuoi passare lo stesso, ripeti.)» non
+è più di William. Il PDF ha le 202 ancora da registrare.

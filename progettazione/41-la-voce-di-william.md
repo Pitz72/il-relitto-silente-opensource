@@ -115,6 +115,21 @@ scheda Audio delle opzioni, **«Voce di William»: recitata o nessuna** (di base
 
 ## 5. Le prese, a oggi
 
+**Quattrocentoquindici, dal 18 dicembre 2026.** Le consegne del 17 e del 18 dicembre (`TransferNow-20261217iAExRzrB.zip`,
+42 file, e `TransferNow-202612184mrYAhey.zip`, 36 file): `ME-012`…`ME-056` e `PO-001`…`PO-035c`. Tutte a 24 bit, 48 kHz,
+mono; fondo intorno a −85 dBFS. Settantacinque nel gioco. Restano fuori tre file:
+
+- `ME-039`, la frase delle fasce del pilastro: Leonardo ha lasciato nove decimi di silenzio al posto del numero, perché il
+  copione chiedeva i numeri a parte, sospesi. Invece di incollarli in mezzo a una frase, adesso sono tre prese intere, una
+  per numero (`CIFRE` in `copione_william.py`; lo zero non si vede mai, la prima fascia si accende entrando). Da registrare.
+  La presa arrivata è in `consegne/ritirate/`.
+- `EQ-021` ed `EQ-022`, che c’erano già dall’11: le ha rimandate senza che gliele chiedessimo. La `EQ-021` nuova tocca il
+  massimo per 15 millesimi di secondo a 2,06 s, la vecchia no. Sono in `consegne/2026-12-17-doppie/`; decide l’autore.
+
+`PO-026a` ha in mezzo la tuta che dice l’aria: divisa a 6,26 s (`TAGLI`), verificata con tre modelli di Whisper. **Provate
+al loro comando** rigiocando i percorsi e dando ogni comando in ogni stato delle stanze: 73 su 75 suonano. `ME-017` e
+`ME-054` no, e non per colpa delle prese: nessun giocatore può leggerle (documento 31, «Da verificare»).
+
 **Duecentonovantaquattro, dal 9 dicembre 2026.** La consegna del 9 dicembre (`TransferNow-20261209KsyWRkkF.zip`, 11
 file, 48 kHz, 24 bit, mono; picchi fra −5,9 e −1,7 dBFS, nessun campione pieno; parole fra −26,7 e −22,0 dBFS; fondo
 sotto −82 dBFS; in testa 1,0–1,3 s, in coda 1,4–1,8 s): `TE-001`…`TE-009`, il laboratorio dell’energia (la stanza

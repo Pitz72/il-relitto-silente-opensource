@@ -69,6 +69,7 @@ TESTA, CODA = 0.06, 0.12
 #   VI-007  «…emette un tono lento.» | «Un uomo, su una nave…» (verificato sulle due parti)
 #   VI-032  nelle tre pause lunghe, dove parla la scatola nera di L.V. (verificato sulle quattro parti)
 #   VI-049  nelle due pause lunghe, dove parla la tuta (verificato sulle tre parti)
+#   PO-026a «…un conto che non le ho chiesto:» 4,92 | 7,60 «Oltre quella porta…» (la tuta dice l'aria)
 # Una presa con un'altra voce in mezzo e senza tagli suona intera, come prima (`SM-048`, con Yusuf: approvata così
 # dall'autore il 17 novembre 2026).
 TAGLI = {
@@ -83,6 +84,7 @@ TAGLI = {
     "EQ-023": [4.59],
     "EQ-024": [4.25],
     "EQ-025a": [11.55],
+    "PO-026a": [6.26],
 }
 # le voci degli altri che nel testo stanno fra due pezzi di William (gli spazi e le etichette non sono voci)
 NON_VOCI = ("spazio", "etichetta")
@@ -211,6 +213,8 @@ def main():
                     if "uguale" not in z:
                         sigle.append(z["id"])
                     parti = [parole(s[1]) for s in z["segmenti"] if s[0] in DI_WILLIAM and parole(s[1])]
+                    if "schermo" in z:      # un numero: William dice «due», a schermo c'è «2»
+                        parti = [parole(z["schermo"])]
                     if parti:
                         pezzi.append({"id": z["id"], "file": z.get("uguale", z["id"]), "tipo": p["tipo"], "parti": parti,
                                       "gruppi": gruppi(z["segmenti"])})

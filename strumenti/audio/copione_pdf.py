@@ -45,13 +45,23 @@ FATTE = set(json.load(open(os.path.join(RADICE, "audio", "musica-ia", "WI", "pre
 # arrivate rifatte, giuste, il 9 dicembre.
 # TE-001, TE-003 e TE-004 («schermi» al posto di «schemi») sono arrivate rifatte, giuste, il 10 dicembre 2026.
 # TE-014 («innesco» al posto di «innesto») è arrivata rifatta, giusta, l'11 dicembre 2026.
-DA_RIFARE = {}
+# ME-039 (17 dicembre 2026): Leonardo ha lasciato un vuoto al posto del numero, perché il copione lo chiedeva a parte,
+# sospeso, in appendice. Adesso sono tre prese intere, una per numero (`CIFRE` in copione_william.py), e l'appendice
+# delle cifre non c'è più.
+_FASCE = "è ME-039, che adesso sono tre prese intere, una per ogni numero: "
+DA_RIFARE = {"ME-039a": _FASCE + "qui «una su quattro».", "ME-039b": _FASCE + "qui «due su quattro».",
+             "ME-039c": _FASCE + "qui «tre su quattro»."}
 # Dove sta l'errore, perché si veda a colpo d'occhio (l'autore, 26 novembre 2026: «evidenziagli dove ha sbagliato, nel
 # nuovo copione. Che gli sia chiaro»). Per ogni presa da rifare: quello che si sente e quello che va detto, con la
 # parola in questione fra [ ]. «giusto» è un tratto del testo della presa, parola per parola: lì si evidenzia. «come»,
 # se c'è, spiega nel riquadro come dirlo.
 # Per una presa da rifare si può dare anche «titolo» (al posto di «HAI DETTO»), «nota» e «come» (come dirla).
-ERRORI = {}
+_COME_FASCE = ("È ME-039, che adesso sono tre prese intere, una per ogni numero che il gioco può mostrare. La frase è la "
+               "stessa e cambia soltanto il numero: «una», «due», «tre» (sono fasce: «una», non «uno»). Va detto dentro "
+               "la frase, senza pause intorno.")
+ERRORI = {f"ME-039{x}": {"detto": "una fascia alla volta: [silenzio] su quattro, per ora",
+                         "giusto": f"una fascia alla volta: [{n}] su quattro, per ora", "nota": "manca il numero",
+                         "come": _COME_FASCE} for x, n in (("a", "una"), ("b", "due"), ("c", "tre"))}
 FATTE -= set(DA_RIFARE)
 
 FONT = r"C:\Windows\Fonts"
@@ -69,7 +79,7 @@ FILO = colors.HexColor("#C9C2B4")
 CARTA = colors.HexColor("#F3EFE6")
 ACCENTO = colors.HexColor("#1F5C73")     # il colore delle sigle e delle intestazioni
 VOCE = colors.HexColor("#A0522D")        # «detto ad alta voce»
-EVIDENZA = "#FFE9A8"                     # il segnaposto della cifra
+EVIDENZA = "#FFE9A8"                     # la parola giusta in una presa da rifare
 
 S = {
     "titolo": ParagraphStyle("titolo", fontName="Segno-B", fontSize=34, leading=40, textColor=INCHIOSTRO, alignment=TA_CENTER),
@@ -106,11 +116,10 @@ TIPI = {"descrizione": "Descrizione", "risposta": "Quando chi gioca scrive", "ev
 #  Il testo delle battute
 # ---------------------------------------------------------------------------------------------------------------
 def x(t):
-    """Il testo per Paragraph: l'apostrofo tipografico, gli a capo, il segnaposto della cifra in evidenza."""
+    """Il testo per Paragraph: l'apostrofo tipografico, gli a capo."""
     t = escape(t.replace("'", "’"))
     # la cifra dell'aria la dice la voce della tuta: nella sua riga grigia resta un segno, non un segnaposto da leggere
     t = t.replace("ARIA [aria]%", "ARIA …%")
-    t = re.sub(r"\[(risveglio)\]", lambda m: f'<font backColor="{EVIDENZA}" name="Segno-B">[{m.group(1)}]</font>', t)
     return t.replace("\n", "<br/>")
 
 
@@ -367,8 +376,7 @@ def pagine_davanti(tot):
         ["Parole da registrare", f"circa {tot['parole_da_registrare']:,}".replace(",", ".")],
         ["Frasi dette ad alta voce", f"{tot['parlato']} (le risposte nei dialoghi)"],
         ["Parole lette fra «»", f"circa {tot['citazione']} (incisioni tradotte, scritte, la firma sul registro)"],
-        ["Durata stimata", f"circa {durata(tot['minuti'])} di parlato finito, più le fasce del pilastro "
-                           "(appendice A)"],
+        ["Durata stimata", f"circa {durata(tot['minuti'])} di parlato finito"],
     ], [5 * cm, 11.5 * cm]))
 
     st.append(PageBreak())
@@ -487,8 +495,8 @@ def pagine_davanti(tot):
         "<b>Un secondo di silenzio</b> prima e dopo ogni presa. I respiri restano: non tagliarli.",
         "<b>Gli a capo</b> dentro una presa sono un cambio di paragrafo: una pausa naturale, intorno a un secondo.",
         "<b>Le prese «uguale a»</b> non si registrano.",
-        "<b>La consegna</b>: una cartella per capitolo (SM, IN, CO, VI, TE, EQ, ME, PO, FU, FI, EC, TR, AR, RE, "
-        "FASCE) e un foglio con le note di sessione (le prese da rifare, i dubbi).",
+        "<b>La consegna</b>: una cartella per capitolo (SM, IN, CO, VI, TE, EQ, ME, PO, FU, FI, EC, TR, AR, RE) "
+        "e un foglio con le note di sessione (le prese da rifare, i dubbi).",
     ])
     st += [p("Il gioco in sala", "h2"),
            p("Le voci degli altri si possono ascoltare nel gioco (la beta, nel canale di prova) o nei file che Simone "
@@ -579,19 +587,11 @@ def presa(q):
 
 
 # ---------------------------------------------------------------------------------------------------------------
-#  Le appendici
+#  L'appendice
 # ---------------------------------------------------------------------------------------------------------------
-def appendici(prese_cifra):
+def appendici():
     st = [PageBreak()]
-    st += h1("Appendice A · Le fasce del pilastro", "cifre")
-    st += [
-           p("Una sola presa, nell’arca della memoria, dice quante fasce del pilastro sono accese: «…una fascia alla "
-             f"volta: <font name='Segno-B' backColor='{EVIDENZA}'>[risveglio]</font> su quattro, per ora.» "
-             f"({', '.join(prese_cifra['risveglio'])}). Nella presa dici «due»; qui registri, sospese, «zero», «una», "
-             "«due» e «tre» (sono fasce: «una», non «uno»): <font name='Segno-B'>FASCE-0.wav</font> … "
-             "<font name='Segno-B'>FASCE-3.wav</font>.")]
-    st += [PageBreak()]
-    st += h1("Appendice B · Le voci che non sono tue", "altre")
+    st += h1("Appendice · Le voci che non sono tue", "altre")
     st += [p("Già registrate, compaiono nel copione in grigio. Non sono da leggere."),
            tabella([
                ["Chi", "Che cosa dice", "La voce"],
@@ -619,8 +619,9 @@ def appendici(prese_cifra):
         "William legge «doppia vu, ti», e il suo nome resta non detto.",
         "<b>La riga del registro di bordo</b> che chiude i finali la legge il computer di bordo, con la voce di "
         "servizio: non è di William.",
-        "<b>Le fasce del pilastro</b>: la frase è stata corretta nel gioco («…una fascia alla volta: [risveglio] su "
-        "quattro, per ora.»), e va bene con qualunque numero.",
+        "<b>Le fasce del pilastro</b> (<font name='Segno-B'>ME-039a</font>, <font name='Segno-B'>b</font>, "
+        "<font name='Segno-B'>c</font>): tre prese intere, una per numero. Non ci sono più numeri da registrare "
+        "sospesi (18 dicembre 2026).",
     ])
     st += [p("Prese da Simone il 18 e il 19 novembre 2026:")]
     st += punti([
@@ -652,16 +653,12 @@ def main():
     if mancano:
         print("Blocchi senza contesto:", ", ".join(mancano))
     da_registrare, parole = 0, 0
-    cifra = {"aria": [], "risveglio": []}
     for b in blocchi:
         for q in b["prese"]:
             for z in q["pezzi"]:
                 if z["william"] and not z.get("uguale"):
                     da_registrare += 1
                     parole += len(re.findall(r"\w+", z["william"]))
-                    for k in cifra:
-                        if f"[{k}]" in z["william"]:
-                            cifra[k].append(z["id"])
     tot = dict(dati["totali"], blocchi=len(blocchi), da_registrare=da_registrare, parole_da_registrare=parole,
                minuti=round(parole / 145), consegnate=len(FATTE))
     doc = Copione(USCITA)
@@ -675,7 +672,7 @@ def main():
         for b in c["blocchi"]:
             storia += blocco(b, contesti)
         storia.append(PageBreak())
-    storia += appendici(cifra)
+    storia += appendici()
     doc.multiBuild(storia)
     print(f"{os.path.relpath(USCITA, RADICE)}: {doc.page} pagine, {len(blocchi)} blocchi, {da_registrare} prese da "
           f"registrare, {parole} parole")

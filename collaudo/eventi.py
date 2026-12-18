@@ -142,6 +142,14 @@ def racconto():
                         "poi python strumenti/audio/voce_william.py")
     if tabella.get("impronta_fav") != copione["impronta_fav"]:
         problemi.append("le prese di William non sono del copione di adesso: python strumenti/audio/voce_william.py")
+    # nessuna presa di William è una frase che l'Anziano dice già con la sua voce (18 dicembre 2026: tre rami «[se …]»
+    # in mezzo alle sue virgolette erano finiti nel copione: PO-037b, PO-038b, PO-058)
+    sue = [" " + " ".join(p) + " " for p in ponte._VOCI_ANZIANO_PAROLE.values()]
+    for z in (z for cap in copione["capitoli"] for b in cap["blocchi"] for p in b["prese"] for z in p["pezzi"]
+              if p["tipo"] == "battuta" and z.get("william")):
+        w = ponte._parole(z["william"])
+        if len(w) > 3 and any(" " + " ".join(w) + " " in voce for voce in sue):
+            problemi.append(f"{z['id']} è una frase dell'Anziano, non di William: «{z['william']}»")
     cartella = os.path.join(RADICE, "audio", "musica-ia", "WI")
     # una presa divisa (la voce di servizio in mezzo) suona con le sue parti: sono quelle a dover avere il file
     senza = sorted({f for z in tabella["pezzi"] for f in z.get("file_parti", [z["file"]])

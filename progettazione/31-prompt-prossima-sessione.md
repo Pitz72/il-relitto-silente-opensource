@@ -18,7 +18,10 @@
 
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
-Aggiornato il 13 dicembre 2026, nel tardo pomeriggio, dopo la terza prova, l’ultima delle digressioni: un personaggio in tre dimensioni, con un corpo e animazioni gratuite, nell’ufficio di notte di «Le due e quattordici». L’autore: «Poi ci fermiamo e torneremo al normale sviluppo di Relitto». **Le digressioni sono chiuse: la prossima sessione riprende il Relitto da «Da verificare (10 dicembre 2026)».** Le tre prove sono in «Le digressioni del 13 dicembre», qui sotto, per memoria.
+Aggiornato il 18 dicembre 2026, in mattinata: **le due consegne di Leonardo del 17 e del 18 dicembre sono nel gioco**, 75 prese
+nuove (`ME-012`…`ME-056`, `PO-001`…`PO-035c`): ora 415 su 617. Le domande aperte per l’autore sono in «Le consegne del 17 e
+18 dicembre», subito sotto «Da verificare». Nessuna beta.
+Prima, il 13 dicembre 2026, nel tardo pomeriggio, dopo la terza prova, l’ultima delle digressioni: un personaggio in tre dimensioni, con un corpo e animazioni gratuite, nell’ufficio di notte di «Le due e quattordici». L’autore: «Poi ci fermiamo e torneremo al normale sviluppo di Relitto». **Le digressioni sono chiuse: la prossima sessione riprende il Relitto da «Da verificare (10 dicembre 2026)».** Le tre prove sono in «Le digressioni del 13 dicembre», qui sotto, per memoria.
 Prima, lo stesso giorno, a mezzogiorno, dopo la seconda digressione: la prova in TEATRO3D era fatta e aspettava le note dell’autore.
 Prima, lo stesso giorno, in mattinata, quando l’autore ha chiuso la prima digressione dal progetto (la nave camminabile, un prototipo concettuale, ora in pausa) e ha deciso la seconda: portare due o tre stanze della nave in TEATRO3D.
 Prima, il 10 dicembre 2026, a metà mattina, quando l’autore ha chiuso la sessione per aprirne una sui doppiaggi nuovi di Leonardo: **quello che resta da verificare è in «Da verificare (10 dicembre 2026)», qui sotto: da lì si riparte.** Quel giorno, con il suo sì una per una, sei correzioni dei `.fav` e l’immagine dello scafo con la nave nuova; tutte le prove verdi, sul computer e su GitHub. Nessuna beta.
@@ -214,7 +217,7 @@ l’avviso di GitHub su `glib`: gli avvisi di Dependabot sono tutti risolti, nes
    - `FU-037` «Accanto al sostegno il pavimento si è aperto su una gola che scende, ripida e nera.» (l’apertura).
 
    Il prossimo copione per lui deve averle tutte e tre. `VI-036`, `VI-044` e `VI-077` sono già registrate (adesso le prime
-   due suonano davvero). Le tre «schermi» sono arrivate rifatte, giuste, il 10 dicembre pomeriggio, con l’alloggio dell’equipaggio e la ricarica (316 su 619 nel gioco); resta da rifare `TE-014` («innesco» per «innesto»). Copione e rapporto del 10 dicembre, con le tre frasi nuove, sono in Download, da mandare a Leonardo. Le prese che arrivano vanno nel
+   due suonano davvero). Le tre «schermi» sono arrivate rifatte, giuste, il 10 dicembre pomeriggio, con l’alloggio dell’equipaggio e la ricarica (316 su 619 nel gioco); `TE-014` è arrivata rifatta l’11. Le tre frasi nuove sono nel copione dell’11 dicembre, che l’autore ha in Download. Le prese che arrivano vanno nel
    gioco subito (`copione_william.py`, poi `voce_william.py`).
 2. **I pezzi che nessun percorso attraversa** (revisione 37, M26). Il 10 dicembre pomeriggio: cinque su sei si
    raggiungono giocando e hanno ora la loro prova in `frasi_di_stato()` (`collaudo/eventi.py`), con il testo, la voce
@@ -235,6 +238,28 @@ l’avviso di GitHub su `glib`: gli avvisi di Dependabot sono tutti risolti, nes
 6. **Decisioni sue**, una alla volta e in breve, quando vorrà: Linux su una macchina vera; la firma per Windows
    (SmartScreen, una spesa); una beta con i sei finali da giocare lui dall’inizio alla fine (il numero 18 è in
    `versione.json`, mai pubblicato; prima di pubblicarla, le prove dentro l’eseguibile).
+
+### Le consegne del 17 e 18 dicembre 2026
+
+Nel gioco 75 prese nuove, **415 su 617** (documento 41, §5). Da fare, in ordine:
+
+1. **Le risposte dell’autore alla pagina d’ascolto** (`consegne/Ascolto dubbi 2026-12-18/ascolta.html`): `PO-030` («schema» o
+   «schermo»: tre modelli su tre sentono «schermo»), `PO-029` («soglia», sentono «soia»), `ME-034` («d’una luce», sentono «ad
+   una luce»), `ME-053` (manca la «e» di «e il resto»), `ME-018` («Ce l’ho già»), e quale tenere fra la prima e la seconda
+   presa di `EQ-021` e di `EQ-022` (le seconde in `consegne/2026-12-17-doppie/`; nel gioco ci sono le prime).
+2. **Poi il copione e il rapporto** per Leonardo, con la data, in Download: `DA_RIFARE` ed `ERRORI` hanno già `ME-039a`, `b`, `c`
+   (le tre prese intere delle fasce del pilastro); si aggiungono quelle che l’autore boccia, e si scrive `NOTE` nel rapporto. Nel
+   copione dell’11 dicembre, che Leonardo ha, `PO-037b`, `PO-038b` e `PO-058` sono ancora fra le sue: **sono dell’Anziano, non
+   vanno registrate**.
+3. **Tre decisioni piccole sul testo**, una alla volta e in breve:
+   - `ME-029`, già registrata, ha l’ultimo «tu» rimasto nel racconto («Il proiettore non lo **ripari**»), contro la sua regola
+     del 25 novembre; la prova non lo vede, perché cerca i pronomi. Proposta: «Il proiettore non si ripara», e la presa da rifare.
+   - `ME-017` («Non vedo nessuna stele: l’altare è ancora chiuso.») e `ME-054` («È chiuso dentro il terminale.»), già registrate,
+     non può leggerle nessuno: la stele e il nucleo non sono in vista finché non si apre il loro posto, e il motore risponde
+     prima «Non vedo 'la stele' qui.» (lo stesso caso di `VI-077`). Consiglio: lasciarle, non fanno danno; metterle in vista
+     rivelerebbe la stele e il nucleo fra le cose della stanza prima del tempo.
+   - «(Se vuoi passare lo stesso, ripeti.)» è un indizio: lo direbbe la voce di servizio, che non ce l’ha. Da aggiungere alla
+     prossima generazione di Kira; fino ad allora resta scritto.
 
 ## Dove siamo (9 dicembre 2026)
 
