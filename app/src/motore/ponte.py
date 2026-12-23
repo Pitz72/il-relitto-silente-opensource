@@ -1089,16 +1089,20 @@ def _carica_racconto():
 _RACCONTO = _carica_racconto()
 
 
-def _racconto_dove(testo):
+def _racconto_dove(testo, dialogo=False):
     """I pezzi di William che un testo ha a schermo: (punto del testo, file), in ordine. Le parti di un pezzo devono
     esserci tutte, in fila (fra una e l'altra possono stare le voci degli altri), e due pezzi non si sovrappongono.
-    Una presa divisa dà una voce per parte, ognuna dove comincia il suo testo."""
+    Una presa divisa dà una voce per parte, ognuna dove comincia il suo testo. In una battuta di `dialogo` quello che
+    sta fra «» lo dice il personaggio, e William non ci ha niente di suo: il suo «No.» (VI-009, davanti al cadavere)
+    stava anche dentro «No. Potevamo solo ascoltarlo…» dell'Anziano e in due battute di Yusuf, e glielo faceva dire
+    sopra di loro (23 dicembre 2026)."""
     if not _RACCONTO:
         return []
     testo = testo.replace("’", "'")
     parole = [(m.start(), m.group().lower()) for m in re.finditer(r"\w+", testo)]
     w = [x for _, x in parole]
-    presi = [False] * len(w)
+    altrui = [m.span() for m in re.finditer(r"«[^»]*»", testo)] if dialogo else []
+    presi = [any(a <= i < b for a, b in altrui) for i, _ in parole]
     out = []
     for i, x in enumerate(w):
         if presi[i]:
@@ -1146,35 +1150,38 @@ def _racconto(eventi, anziano=False):
     quella, e la voce che segue aspetta lei (le battute di Yusuf con il racconto in mezzo, documento 41, §5). E
     quante battute della nave e di servizio: il computer di bordo, la tuta e le voci della nave parlano in mezzo al
     racconto, dove sta il loro testo (la scansione lunga; l'autore, 24 novembre 2026: «va sistemato»; il coro delle
-    gole, 26 novembre)."""
-    prima, poi, dopo_voci, dopo_nave, altri, asciutte, nave = [], [], [], [], False, 0, 0
+    gole, 26 novembre). E, se la battuta dell'Anziano ha la sua voce (`anziano`), quante sue frasi fra «»: la sua
+    registrazione si ferma dopo quella, e riprende quando William ha finito (23 dicembre)."""
+    prima, poi, dopo, altri, conto = [], [], {"dopo_voci": [], "dopo_nave": [], "dopo_anziano": []}, False, [0, 0, 0]
     for e in eventi:
         if e.get("tipo") == "errore" or not isinstance(e.get("testo"), str):
             continue
+        dialogo = e.get("tipo") == "dialogo"
         voci = [(d, "voce", nome) for d, nome in _voci_nave_dove(e["testo"])]
-        if anziano and e.get("tipo") == "dialogo":
-            voci += [(d, "voce", None) for d, _ in _frammenti_dove(e["testo"])[:1]]
-        for _, chi, nome in sorted(voci + [(d, "william", f) for d, f in _racconto_dove(e["testo"])],
-                                   key=lambda x: (x[0], x[1] != "voce")):
-            if chi == "voce":
+        if anziano and dialogo:
+            voci += [(d, "anziano", None) for d, _ in _frammenti_dove(e["testo"])]
+        for _, chi, nome in sorted(voci + [(d, "william", f) for d, f in _racconto_dove(e["testo"], dialogo)],
+                                   key=lambda x: (x[0], x[1] == "william")):
+            if chi != "william":
                 altri = True
-                asciutte += _asciutta(nome)
-                nave += _in_fila_con_la_nave(nome)
+                conto[0] += _asciutta(nome)
+                conto[1] += _in_fila_con_la_nave(nome)
+                conto[2] += chi == "anziano"
             elif altri:
                 poi.append(nome)
-                dopo_voci.append(asciutte)
-                dopo_nave.append(nave)
+                for chiave, n in zip(dopo, conto):
+                    dopo[chiave].append(n)
             else:
                 prima.append(nome)
-    return prima, poi, dopo_voci, dopo_nave
+    return prima, poi, dopo
 
 
 def _evento_racconto(eventi, anziano=False):
     """L'evento «racconto» del turno, o niente se William non ha prese sue."""
-    prima, poi, dopo_voci, dopo_nave = _racconto(eventi, anziano)
+    prima, poi, dopo = _racconto(eventi, anziano)
     if not (prima or poi):
         return []
-    return [{"evento": "racconto", "prese": prima, "poi": poi, "dopo_voci": dopo_voci, "dopo_nave": dopo_nave}]
+    return [{"evento": "racconto", "prese": prima, "poi": poi, **dopo}]
 
 
 def _parole_dette(testo):

@@ -25,7 +25,7 @@
 #      giocato dal motore da solo arriva alla stessa impronta;
 #   8. la voce di William (documento 41): il copione è quello del gioco di adesso, le prese
 #      che il ponte conosce hanno il loro file, e all'inizio della partita William racconta
-#      la plancia;
+#      la plancia; nel colloquio la registrazione dell'Anziano si ferma dove racconta lui;
 #   7. il congedo dell'Anziano non si disfa (revisione 37, G3): per il gioco la
 #      fuga comincia al gesto «[Chiudi gli occhi e lascia andare.]», per lo
 #      schermo e per il suono quando il colloquio finisce; a occhi chiusi non
@@ -38,7 +38,9 @@ import collections
 import glob
 import hashlib
 import json
+import itertools
 import os
+import re
 import sys
 
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -187,6 +189,53 @@ def racconto():
         if {k: w.get(k) for k in atteso} != atteso or [b[:6] for b in voci] != ["NV-12c", "NV-03b"]:
             problemi.append(f"il coro delle gole: William e le voci non sono nell'ordine del testo ({w}, {voci})")
         ponte.rel_avvia(1)
+    return problemi
+
+
+def colloquio():
+    """Il colloquio con l'Anziano (documento 41, §5; 23 dicembre 2026). La sua registrazione si ferma dove William
+    racconta in mezzo: i punti stanno nel motore (`TAGLI_AN` in musica_file.rs), e devono essere tanti quanti ne ha il
+    testo, battuta per battuta. La tuta che legge l'aria viene sempre prima di lui (il motore conta su questo).
+    William non dice mai parole che nel dialogo sono di un altro."""
+    problemi = []
+    rs = open(os.path.join(RADICE, "app", "src-tauri", "src", "mondo", "musica_file.rs"), encoding="utf-8").read()
+    nomi = dict(re.findall(r'\(Pezzo::(\w+), "AN-\d\d-([\w-]+)\.mp3"\)', rs))
+    tagli = {nomi.get(p): len(t.split(",")) for p, t in re.findall(r"\(Pezzo::(\w+), &\[([\d., ]+)\]\)", rs)}
+    viste = set()
+    for nodo in ponte._base.dialogo_nodi.values():
+        for battuta in [nodo.battuta] + [t for _, t in nodo.battute_condizionali]:
+            pezzi = re.split(r"(\[se [^\]]*\].*?\[fine\])", battuta, flags=re.S)
+            for scelta in itertools.product((False, True), repeat=sum(x.startswith("[se ") for x in pezzi)):
+                si = iter(scelta)
+                testo = "".join((re.sub(r"^\[se [^\]]*\]|\[fine\]$", "", x) if next(si) else "") if x.startswith("[se ") else x
+                                for x in pezzi).replace("[aria]", "34")
+                virgolette = [m.span() for m in re.finditer(r"«[^»]*»", testo)]
+                sopra = [f for d, f in ponte._racconto_dove(testo, True) if any(a <= d < b for a, b in virgolette)]
+                if sopra:
+                    problemi.append(f"William dice {', '.join(sopra)} con le parole di un altro: «{testo[:60]}…»")
+                dette = ponte._parole(ponte._parole_dette(testo))
+                voce = next((n for n, p in ponte._VOCI_ANZIANO_PAROLE.items() if p == dette), None)
+                if voce is None:
+                    continue
+                viste.add(voce)
+                if len(virgolette) - 1 != tagli.get(voce, 0):
+                    problemi.append(f"«{voce}»: l'Anziano lascia il posto a William {len(virgolette) - 1} volte nel testo, "
+                                    f"{tagli.get(voce, 0)} nel motore (TAGLI_AN)")
+                if any(d > virgolette[0][0] for d, _ in ponte._voci_nave_dove(testo)):
+                    problemi.append(f"«{voce}»: la voce di servizio parla dopo l'Anziano, e il motore non lo sa fare")
+    if set(tagli) - viste:
+        problemi.append(f"tagli di battute che il gioco non ha: {', '.join(map(str, set(tagli) - viste))}")
+    # il congedo giocato: William, la tuta, William, l'Anziano, William, l'Anziano, William, l'Anziano
+    ponte.rel_avvia(1)
+    for c in json.loads(ponte.rel_percorso(os.path.join(QUI, "anziano-in-ascolto.txt")))["comandi"]:
+        eventi = json.loads(ponte.rel_comando(c))["suono"]["eventi"]
+        if any(e["evento"] == "nodo" and e.get("nodo") == "congedo" for e in eventi):
+            break
+    w = next((e for e in eventi if e["evento"] == "racconto"), {})
+    atteso = {"prese": ["PO-079-p1"], "poi": ["PO-079-p2", "PO-079-p3", "PO-079-p4"], "dopo_nave": [1, 1, 1], "dopo_anziano": [0, 1, 2]}
+    if {k: w.get(k) for k in atteso} != atteso or "congedo-ascolto" not in [e.get("voce") for e in eventi]:
+        problemi.append(f"il congedo: William, la tuta e l'Anziano non sono nell'ordine del testo ({w})")
+    ponte.rel_avvia(1)
     return problemi
 
 
@@ -795,6 +844,11 @@ def main():
     for p in william:
         print(f"     {p}")
 
+    insieme = colloquio()
+    print(f"[{'NO' if insieme else 'OK'}] il colloquio con l'Anziano: chi parla e quando, come nel testo")
+    for p in insieme:
+        print(f"     {p}")
+
     addio = congedo()
     print(f"[{'NO' if addio else 'OK'}] il congedo dell'Anziano non si disfa (a occhi chiusi, chiudendo, parlandogli nella fuga)")
     for p in addio:
@@ -820,7 +874,7 @@ def main():
         print()
         for nome, n in sorted(conta.items()):
             print(f"  {n:5}  {nome}")
-    sbagli = falliti + bool(frasi) + bool(rami) + bool(mai or ignoti) + bool(persi) + bool(perse) + bool(servizio) + bool(william) + bool(addio) + bool(motore) + bool(stato) + bool(divergenze)
+    sbagli = falliti + bool(frasi) + bool(rami) + bool(mai or ignoti) + bool(persi) + bool(perse) + bool(servizio) + bool(william) + bool(insieme) + bool(addio) + bool(motore) + bool(stato) + bool(divergenze)
     print(f"\nPercorsi: {len(percorsi)}; falliti: {falliti}. Eventi diversi: {len(conta)}; "
           f"eventi in tutto: {sum(conta.values())}.")
     return 1 if sbagli else 0

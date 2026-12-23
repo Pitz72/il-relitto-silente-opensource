@@ -11,7 +11,8 @@
 //! chiusura fino in fondo (la musica di un finale dura più di un minuto).
 //! Con «--file» suonano anche i file di `audio/musica-ia/` (la musica, le voci della nave, Yusuf, la voce di servizio,
 //! William): senza, il motore suona soltanto quello che sintetizza. Con «--aspetta-william» un turno dura
-//! anche finché William ha finito di dirlo (documento 41): per ascoltare le sue prese intere.
+//! anche finché William, e chi parla con lui (l’Anziano, Yusuf, la nave, la tuta), ha finito di dirlo (documento 41):
+//! per ascoltare le sue prese intere. Con «--solo-parlato» si sentono soltanto le voci, ai livelli del gioco: per misurarle.
 
 mod comune;
 
@@ -20,7 +21,7 @@ use std::path::PathBuf;
 
 use comune::{durata_del_turno, leggi_traccia, orario, scrivi_wav, SR};
 use kira::Frame;
-use relitto_lib::mondo::{Comando, Mondo};
+use relitto_lib::mondo::{Comando, Mix, Mondo};
 
 fn main() -> Result<(), String> {
     let argomenti: Vec<String> = std::env::args().skip(1).collect();
@@ -32,11 +33,15 @@ fn main() -> Result<(), String> {
     let coda = cerca("--coda").unwrap_or(28) as f32;
     let a = cerca("--a").unwrap_or(t.turni.len().saturating_sub(1)).min(t.turni.len().saturating_sub(1));
 
-    let (mut mondo, tx, stato) = Mondo::nuovo(SR, 11);
+    let (mut mondo, tx, _stato) = Mondo::nuovo(SR, 11);
     let con_file = argomenti.iter().any(|a| a == "--file");
     let aspetta_william = argomenti.iter().any(|a| a == "--aspetta-william");
     if con_file {
         mondo.cartella_musica(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../audio/musica-ia"));
+    }
+    if argomenti.iter().any(|a| a == "--solo-parlato") {
+        let solo = Mix { ambienti: 0.0, effetti: 0.0, voci: 0.0, musica: 0.0, interfaccia: 0.0, ..Mix::default() };
+        tx.send(Comando::Mix(solo)).map_err(|e| e.to_string())?;
     }
     let dt = 1.0 / SR as f64;
     let blocco = 128;
@@ -90,9 +95,9 @@ fn main() -> Result<(), String> {
                 pcm.push((f.right.clamp(-1.0, 1.0) * 32767.0).round() as i16);
             }
             i += q;
-            // William parla ancora: il turno aspetta che finisca, e poi un respiro (al più un minuto in più)
+            // qualcuno parla ancora: il turno aspetta che finisca, e poi un respiro (al più un minuto in più)
             if aspetta_william && k < a {
-                if stato.istantanea().racconto {
+                if mondo.parla_qualcuno() {
                     zitto_da = i;
                 }
                 if i >= n && zitto_da > 0 && i < zitto_da + (1.5 * SR) as usize && i < n + (60.0 * SR) as usize {

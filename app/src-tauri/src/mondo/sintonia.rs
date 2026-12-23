@@ -695,6 +695,28 @@ mod prove {
     }
 
     #[test]
+    fn le_risposte_al_piccolo_si_sentono_anche_mentre_la_domanda_gira() {
+        // una risposta sotto il mouse non parla mai sopra gli altri, ma la domanda del Piccolo gira finché non le si
+        // risponde: se contasse, le risposte di William non si sentirebbero mai
+        let (mut m, tx) = mondo_in("nido", "");
+        m.voci_nave.con_biblioteca(biblioteca(&[(Pezzo::Nv08, 3.26), (Pezzo::Nv08b, 1.4), (Pezzo::Nv07c, 2.62)]));
+        let risposta = Pezzo::della_presa("EQ-021").unwrap();
+        m.racconto.con_biblioteca(biblioteca(&[(risposta, 1.0)]));
+        nodo_del_piccolo(&tx, "domanda", "dialogo", r#""NV-08-piccolo""#);
+        for _ in 0..4000 {
+            if m.voci_nave.parla() {
+                break;
+            }
+            suona(&mut m, 128.0 / SR);
+        }
+        suona(&mut m, 0.3);
+        assert!(m.voci_nave.parla() && !m.voci_nave.fila_in_corso(), "la domanda deve girare (la prova che lo scenario è quello vero)");
+        tx.send(Comando::Racconto(super::super::AzioneRacconto::Anteprima("EQ-021".into()))).unwrap();
+        suona(&mut m, 0.3);
+        assert!(m.racconto.dice(), "la risposta non si sente mentre la domanda gira");
+    }
+
+    #[test]
     fn yusuf_parla_dalla_radio_dopo_lo_schiocco_e_se_ne_va_con_la_linea() {
         let (mut m, tx) = mondo_in("plancia", "");
         m.voci_radio.con_biblioteca(biblioteca(&[(Pezzo::Yu06, 3.0), (Pezzo::Yu04b, 4.0)]));
@@ -789,6 +811,114 @@ mod prove {
         // le frasi finte non hanno silenzio ai capi: la seconda attacca dove finisce la prima
         assert_eq!(radio.len(), 1, "Yusuf: {radio:?}");
         assert!((radio[0].1 - radio[0].0 - 3.0).abs() < 0.05, "le due frasi durano {:.2} s", radio[0].1 - radio[0].0);
+    }
+
+    /// Il colloquio con l’Anziano (documento 41, §5): chi parla e quando, in ordine: («W» William, «A» l’Anziano, «S» la
+    /// voce di servizio, inizio, fine). Se due parlano insieme si ferma lì.
+    fn colloquio(m: &mut Mondo, secondi: f32) -> Vec<(char, f32, f32)> {
+        let mut out: Vec<(char, f32, f32)> = Vec::new();
+        let mut da: [Option<f32>; 3] = [None; 3];
+        let blocco = 128usize;
+        for i in 0..(secondi * SR / blocco as f32) as usize {
+            let mut buf = vec![kira::Frame::ZERO; blocco];
+            m.rendi(&mut buf, 1.0 / SR as f64);
+            let t = i as f32 * blocco as f32 / SR;
+            // William: quello che si sente, non la fila che aspetta
+            let voci = [m.racconto.dice(), m.musica.voce_viva(), m.voci_nave.parla()];
+            assert!(voci.iter().filter(|v| **v).count() <= 1, "a {t:.2} s parlano in due: William, l’Anziano, la tuta: {voci:?}; prima {out:?}");
+            for k in 0..3 {
+                match (voci[k], da[k]) {
+                    (true, None) => da[k] = Some(t),
+                    (false, Some(a)) => {
+                        out.push((['W', 'A', 'S'][k], a, t));
+                        da[k] = None;
+                    }
+                    _ => {}
+                }
+            }
+        }
+        out
+    }
+
+    #[test]
+    fn nel_colloquio_l_anziano_e_william_parlano_nell_ordine_del_testo() {
+        use super::super::racconto::PAUSA;
+        use super::super::voce_anziano::PAUSA_PRIMA;
+        const SANTUARIO: &str = "santuario centrale";
+        let prepara = |anziano: &[(Pezzo, f32)], william: &[(&str, f32)], servizio: &[(Pezzo, f32)]| {
+            let (mut m, tx) = mondo_in(SANTUARIO, "");
+            m.musica.lettore_voce().biblioteca = Some(biblioteca(anziano));
+            m.voci_nave.con_biblioteca_servizio(biblioteca(servizio));
+            let prese: Vec<(Pezzo, f32)> = william.iter().map(|(s, d)| (Pezzo::della_presa(s).expect("la presa non è nella tabella"), *d)).collect();
+            m.racconto.con_biblioteca(biblioteca(&prese));
+            (m, tx)
+        };
+        let nodo = |evento: &str, nome: &str, voce: &str, altri: &str| {
+            turno(&format!(
+                r#"{{"stati": {}, "eventi": [{{"evento": "{evento}", "con": "anziano", "nodo": "{nome}", "voce": "{voce}"}}, {altri}]}}"#,
+                stati(SANTUARIO, "", &format!(r#", "dialogo": "anziano", "nodo": "{nome}""#))
+            ))
+        };
+        let congedo = |m: &mut Mondo, tx: &std::sync::mpsc::Sender<Comando>, secondi: f32| {
+            tx.send(nodo("nodo", "congedo", "congedo-ascolto", r#"{"evento": "racconto", "prese": ["PO-079-p1"], "poi": ["PO-079-p2", "PO-079-p3", "PO-079-p4"],
+                "dopo_voci": [0, 0, 0], "dopo_nave": [1, 1, 1], "dopo_anziano": [0, 1, 2]}, {"evento": "voci", "battute": ["SV-80-aria-trentaquattro-per-cento"]}"#)).unwrap();
+            colloquio(m, secondi)
+        };
+        let apri = |tx: &std::sync::mpsc::Sender<Comando>| tx.send(nodo("dialogo", "benvenuto", "un nome che non c’è", r#"{"evento": "chiave", "valore": 1}"#)).unwrap();
+        let prese = [("PO-079-p1", 1.0), ("PO-079-p2", 1.5), ("PO-079-p3", 0.8), ("PO-079-p4", 0.9)];
+
+        // il congedo: «(Abbasso gli occhi sul visore:» «ARIA 34%.» «Quando li rialzo…)» «Allora è ora.…» «(Una pausa.)»
+        // «Vivi.» «(E poi, più piano:)» «Grazie di essere rimasto.»
+        let (mut m, tx) = prepara(&[(Pezzo::AN3, 11.5)], &prese, &[(Pezzo::Sv80, 1.6)]);
+        apri(&tx);
+        suona(&mut m, 0.5);
+        let t = congedo(&mut m, &tx, 28.0);
+        assert_eq!(t.iter().map(|x| x.0).collect::<String>(), "WSWAWAWA", "l’ordine del testo: {t:?}");
+        let pause: Vec<f32> = t.windows(2).map(|c| c[1].1 - c[0].2).collect();
+        let attese = [PAUSA_FRA_VOCI, PAUSA, PAUSA_PRIMA, PAUSA, PAUSA, PAUSA, PAUSA];
+        for (k, (p, a)) in pause.iter().zip(attese).enumerate() {
+            assert!((p - a).abs() < 0.06, "dopo il tratto {k} {p:.2} s di pausa, attesi {a:.2}: {t:?}");
+        }
+        let sue: f32 = t.iter().filter(|x| x.0 == 'A').map(|x| x.2 - x.1).sum();
+        assert!((sue - 11.5).abs() < 0.1, "la registrazione dell’Anziano si sente tutta: {sue:.2} s");
+
+        // senza la voce di William: prima la tuta, poi la battuta dell’Anziano, intera
+        suona(&mut m, 1.0);
+        m.racconto.accesa = false;
+        let t = congedo(&mut m, &tx, 20.0);
+        assert_eq!(t.iter().map(|x| x.0).collect::<String>(), "SA", "{t:?}");
+        assert!((t[1].2 - t[1].1 - 11.5).abs() < 0.05, "senza William la battuta non si ferma: {t:?}");
+
+        // un tasto zittisce William mentre racconta: l’Anziano va avanti con il resto
+        m.racconto.accesa = true;
+        tx.send(nodo("nodo", "congedo", "congedo-ascolto", r#"{"evento": "racconto", "prese": [], "poi": ["PO-079-p3"], "dopo_anziano": [1]}"#)).unwrap();
+        suona(&mut m, 8.4);
+        assert!(m.racconto.dice(), "qui William racconta (la prova che lo scenario è quello vero)");
+        tx.send(Comando::Racconto(super::super::AzioneRacconto::Zitto)).unwrap();
+        let t = colloquio(&mut m, 8.0);
+        assert_eq!(t.last().map(|x| x.0), Some('A'), "{t:?}");
+        assert!((t.last().unwrap().2 - t.last().unwrap().1 - (11.5 - 7.18)).abs() < 0.1, "{t:?}");
+
+        // senza il file dell’Anziano William dice le sue prese in fila, e non resta muto
+        let (mut m, tx) = prepara(&[], &prese, &[(Pezzo::Sv80, 1.6)]);
+        apri(&tx);
+        suona(&mut m, 0.5);
+        let t = congedo(&mut m, &tx, 14.0);
+        assert_eq!(t.iter().map(|x| x.0).collect::<String>(), "WSWWW", "{t:?}");
+
+        // il primo incontro: le parole compaiono quando la figura si è formata, e William comincia lì. Mentre
+        // l’Anziano parla, una risposta sotto il mouse non fa parlare William sopra di lui
+        let (mut m, tx) = prepara(&[(Pezzo::AN1, 6.0)], &[("PO-037a", 2.0), ("PO-040", 1.0)], &[]);
+        tx.send(nodo("dialogo", "benvenuto", "benvenuto", r#"{"evento": "racconto", "prese": ["PO-037a"], "poi": []}"#)).unwrap();
+        let t = colloquio(&mut m, 7.0);
+        assert_eq!(t.len(), 1, "{t:?}");
+        assert!(t[0].0 == 'W' && (t[0].1 - 2.0).abs() < 0.06, "William comincia con le parole: {t:?}");
+        assert!(m.musica.voce_viva());
+        tx.send(Comando::Racconto(super::super::AzioneRacconto::Anteprima("PO-040".into()))).unwrap();
+        let t = colloquio(&mut m, 6.0);
+        assert_eq!(t.iter().map(|x| x.0).collect::<String>(), "A", "{t:?}");
+        tx.send(Comando::Racconto(super::super::AzioneRacconto::Anteprima("PO-040".into()))).unwrap();
+        assert_eq!(colloquio(&mut m, 2.0).len(), 1, "finito l’Anziano, la risposta si sente");
     }
 
     /// La voce di servizio e William in un turno: (i tratti della voce di servizio, i tratti di William), in secondi.

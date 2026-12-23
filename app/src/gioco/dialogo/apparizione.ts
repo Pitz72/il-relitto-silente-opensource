@@ -17,9 +17,9 @@ export type Momento = "primo" | "ritorno" | "dissolvenza";
 
 /**
  * Quanto dura, in secondi. Al primo incontro finisce tutta (la figura chiusa, l'alone posato, l'onda sul
- * pavimento spenta) quando, nel suono, il canto del primo contatto lascia il posto alla voce dell'Anziano
- * (`CANTO_VOCE` in mondo/musica.rs): le parole compaiono mentre comincia a parlare. La prova
- * prove/apparizione.test.ts tiene uguali i due numeri. Le altre volte, due secondi. La dissolvenza non ha una
+ * pavimento spenta) quando, nel suono, il canto del primo contatto lascia il posto alle voci: William («La figura
+ * non muove le labbra…»), e poi l'Anziano (`CANTO_VOCE` in mondo/musica.rs). Le parole compaiono mentre si comincia a
+ * parlare. Le altre volte, due secondi (`RITORNO`, là). La prova prove/apparizione.test.ts tiene uguali i numeri. La dissolvenza non ha una
  * voce da aspettare (a occhi chiusi parla soltanto il racconto): dura quanto il gesto, poco meno di sette secondi.
  */
 export const DURATA = { primo: 4.6, ritorno: 2, dissolvenza: 6.8 } as const;

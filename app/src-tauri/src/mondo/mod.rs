@@ -34,6 +34,7 @@ pub mod riverbero;
 pub mod stanze;
 pub mod stato;
 pub mod voce;
+pub mod voce_anziano;
 pub mod voci_nave;
 
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
@@ -535,6 +536,8 @@ pub struct Mondo {
     tetto_william: Inseguitore,
     /// e quello della voce di servizio (vedi LIV_SERVIZIO)
     tetto_servizio: Inseguitore,
+    /// e quello dell’Anziano (voce_anziano.rs, LIVELLO)
+    tetto_anziano: Inseguitore,
     fermo: bool,
     /// fermo e muto, ha lasciato i pezzi decodificati (revisione 37, M15)
     sgombro: bool,
@@ -683,6 +686,7 @@ impl Mondo {
             limitatore: Inseguitore::nuovo(0.0008, 0.12, sr),
             tetto_william: Inseguitore::nuovo(0.0008, 0.12, sr),
             tetto_servizio: Inseguitore::nuovo(0.0008, 0.12, sr),
+            tetto_anziano: Inseguitore::nuovo(0.0008, 0.12, sr),
             fermo: false,
             sgombro: false,
             cammina: false,
@@ -707,6 +711,12 @@ impl Mondo {
     /// Il mondo è fermo, ha finito di sfumare e ha lasciato i suoi pezzi: si può togliere.
     pub fn finito(&self) -> bool {
         self.fermo && self.volume.v < 1e-4 && self.sgombro
+    }
+
+    /// Per gli ascolti (examples/rendi_partita.rs): qualcuno parla, o ha ancora qualcosa da dire in questo turno:
+    /// William, l’Anziano, Yusuf e L.V., la nave e la voce di servizio.
+    pub fn parla_qualcuno(&self) -> bool {
+        self.racconto.parla() || self.musica.voce_attiva() || self.voci_radio.occupate() || self.voci_nave.occupate()
     }
 
     /// Fermo e muto, il mondo lascia quello che aveva decodificato: i brani, le voci, le prese, il tema
@@ -825,12 +835,21 @@ impl Mondo {
             }
             Comando::Musica(b) => self.musica.avvia(b),
             Comando::Sfuma(s) => self.musica.sfuma(s),
-            Comando::Inno(si) => self.musica.inno(si),
+            Comando::Inno(si) => {
+                // chi chiede il canto vuole sentire quello: le voci del colloquio tacciono
+                if self.musica.inno(si) {
+                    self.racconto.zitto();
+                }
+            }
             Comando::Racconto(a) => match a {
                 AzioneRacconto::Ridici => self.racconto.ridici(),
                 AzioneRacconto::Zitto => self.racconto.zitto(),
                 AzioneRacconto::Anteprima(sigla) => {
-                    if let Some(p) = Pezzo::della_presa(&sigla) {
+                    // mai sopra chi sta parlando, come nel Viaggiatore: nemmeno sopra gli altri, o prima che comincino
+                    // (l’Anziano parla anche per mezzo minuto, con le risposte già sotto il mouse). La domanda del
+                    // Piccolo no: gira finché non le si risponde
+                    let altri = self.musica.voce_attiva() || self.voci_radio.occupate() || self.voci_nave.fila_in_corso();
+                    if !altri && let Some(p) = Pezzo::della_presa(&sigla) {
                         self.racconto.anteprima(p);
                     }
                 }
@@ -1256,11 +1275,20 @@ impl Mondo {
                 let kf = LIV_MUSICA * vp * gmus * s_musica * lv.musica;
                 l += fl * kf;
                 r += fr * kf;
-                // la voce dell’Anziano (32): asciutta, sul cursore del parlato
+                // la voce dell’Anziano (32): asciutta, sul cursore del parlato; i suoi picchi li tiene un tetto suo,
+                // come per William
                 let (al, ar) = self.musica.campione_voce();
                 let kv = vp * gp;
-                l += al * kv;
-                r += ar * kv;
+                let (mut al, mut ar) = (al * kv, ar * kv);
+                let pa = al.abs().max(ar.abs());
+                let ea = self.tetto_anziano.segui(pa).max(pa);
+                if ea > TETTO_WILLIAM {
+                    let g = TETTO_WILLIAM / ea;
+                    al *= g;
+                    ar *= g;
+                }
+                l += al;
+                r += ar;
             }
             // Yusuf e la scatola nera di L.V.: la radio e il nastro ce li hanno già nel file; asciutti, sul cursore
             // del parlato, come l’Anziano

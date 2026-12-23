@@ -143,7 +143,7 @@ impl Mondo {
         if carica {
             self.racconto.dimentica();
         }
-        let (mut prima_w, mut poi_w) = ([Pezzo::Wi(0); 16], [(Pezzo::Wi(0), 0u8, 0u8); 16]);
+        let (mut prima_w, mut poi_w) = ([Pezzo::Wi(0); 16], [racconto::Poi { presa: Pezzo::Wi(0), asciutte: 0, nave: 0, anziano: 0 }; 16]);
         let (mut n_prima, mut n_poi) = (0, 0);
         for e in t.eventi.iter().filter(|e| e.evento == "racconto") {
             for p in e.prese.iter().filter_map(|s| Pezzo::della_presa(s)) {
@@ -152,13 +152,14 @@ impl Mondo {
                     n_prima += 1;
                 }
             }
-            // ogni presa «poi» con quante voci asciutte, e quante battute della nave e di servizio, stanno prima di
-            // lei (documento 41, §5)
+            // ogni presa «poi» con quante voci asciutte, quante battute della nave e di servizio e quante frasi
+            // dell’Anziano stanno prima di lei (documento 41, §5)
             for (i, s) in e.poi.iter().enumerate() {
                 if let Some(p) = Pezzo::della_presa(s)
                     && n_poi < poi_w.len()
                 {
-                    poi_w[n_poi] = (p, e.dopo_voci.get(i).copied().unwrap_or(0), e.dopo_nave.get(i).copied().unwrap_or(0));
+                    let quante = |v: &[u8]| v.get(i).copied().unwrap_or(0);
+                    poi_w[n_poi] = racconto::Poi { presa: p, asciutte: quante(&e.dopo_voci), nave: quante(&e.dopo_nave), anziano: quante(&e.dopo_anziano) };
                     n_poi += 1;
                 }
             }
@@ -374,15 +375,20 @@ impl Mondo {
         // per primo (documento 41): le altre aspettano lui; le sue prese che nel testo vengono dopo una voce
         // aspettano lei
         let william = self.racconto.occupato();
+        let anziano = self.musica.voce_viva();
         let nave = self.voci_nave.viva();
         // la presa di William che nel testo sta fra due frasi di Yusuf: finita la prima, la radio cede a lui
-        self.voci_radio.passo_con(dt, nave || william, self.racconto.soglia(), None);
+        self.voci_radio.passo_con(dt, nave || william || anziano, self.racconto.soglia(), None);
         let radio = self.voci_radio.viva();
         // e quella che sta fra due battute della nave o di servizio (il computer di bordo nella scansione lunga, le
         // voci nel coro delle gole): finita quella che la precede, la fila cede a lui
-        self.voci_nave.passo_con(dt, radio || william, None, self.racconto.soglia_nave());
+        self.voci_nave.passo_con(dt, radio || william || anziano, None, self.racconto.soglia_nave());
+        // l’Anziano parla per ultimo fra chi, nel suo turno, viene prima di lui nel testo: William, e la tuta che legge
+        // l’aria al congedo (il collaudo controlla che le voci di servizio, nelle sue battute, stiano sempre prima di
+        // lui). Dove William racconta in mezzo alla sua battuta, si ferma e gli lascia il posto
+        self.musica.passo_voce(dt, william || radio || self.voci_nave.occupate(), self.racconto.soglia_anziano());
         let altri = self.voci_nave.viva() || self.voci_radio.viva() || self.musica.voce_viva();
-        self.racconto.passo(dt, altri, self.voci_radio.finite(), self.voci_nave.finite_turno());
+        self.racconto.passo(dt, altri, self.voci_radio.finite(), self.voci_nave.finite_turno(), self.musica.voce_dette());
         if self.voci_nave.nave_occupate() || self.anello.is_some() {
             return;
         }
@@ -1481,7 +1487,10 @@ impl Mondo {
                     if let Some(primo) = e.primo {
                         self.musica.primo_contatto(primo);
                     }
-                    self.musica.anziano_entra(e.nodo.as_deref().unwrap_or("benvenuto"), voce, true);
+                    let parole = self.musica.anziano_entra(e.nodo.as_deref().unwrap_or("benvenuto"), voce, true);
+                    // William, che nel testo racconta prima di lui, comincia quando le parole compaiono: al primo
+                    // incontro dopo il canto, le altre volte quando la figura si è riformata
+                    self.racconto.rimanda(parole);
                 }
                 _ => {}
             },

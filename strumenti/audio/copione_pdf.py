@@ -45,14 +45,9 @@ FATTE = set(json.load(open(os.path.join(RADICE, "audio", "musica-ia", "WI", "pre
 # arrivate rifatte, giuste, il 9 dicembre.
 # TE-001, TE-003 e TE-004 («schermi» al posto di «schemi») sono arrivate rifatte, giuste, il 10 dicembre 2026.
 # TE-014 («innesco» al posto di «innesto») è arrivata rifatta, giusta, l'11 dicembre 2026.
-# ME-039 (17 dicembre 2026): Leonardo ha lasciato un vuoto al posto del numero, perché il copione lo chiedeva a parte,
-# sospeso, in appendice. Adesso sono tre prese intere, una per numero (`CIFRE` in copione_william.py), e l'appendice
-# delle cifre non c'è più.
-DA_RIFARE = dict.fromkeys(("ME-039a", "ME-039b", "ME-039c"),
-                          "era ME-039: manca il numero. Adesso sono tre prese intere: «una su quattro», «due su quattro», "
-                          "«tre su quattro».")
-# PO-030 (ascoltata dall'autore il 18 dicembre 2026: «dice schermo»): resta nel gioco finché non arriva quella nuova.
-DA_RIFARE["PO-030"] = "dice «schermo»: è «schema», il disegno di linee sul pavimento."
+# ME-039a, b e c (il numero delle fasce, tre prese intere al posto di una) e PO-030 («schermo» al posto di «schema»)
+# sono arrivate giuste il 23 dicembre 2026.
+DA_RIFARE = {}
 # ME-029 (l'autore, 18 dicembre 2026, sul «tu» rimasto nel racconto: «Sì, cambiala»): la presa di prima è fuori dal gioco.
 DA_RIFARE["ME-029"] = "abbiamo cambiato il testo: «non si ripara» al posto di «non lo ripari». Non è un tuo errore."
 # SM-077 (l'autore, 18 dicembre 2026, sul titolo del vecchio gioco: «Si metti quella»): «…nello di Ghiaccio» era un titolo
@@ -63,14 +58,7 @@ DA_RIFARE["SM-077"] = "abbiamo cambiato il titolo: «…sione Sconosciuta» al p
 # parola in questione fra [ ]. «giusto» è un tratto del testo della presa, parola per parola: lì si evidenzia. «come»,
 # se c'è, spiega nel riquadro come dirlo.
 # Per una presa da rifare si può dare anche «titolo» (al posto di «HAI DETTO»), «nota» e «come» (come dirla).
-_COME_FASCE = ("È ME-039, che adesso sono tre prese intere, una per ogni numero che il gioco può mostrare. La frase è la "
-               "stessa e cambia soltanto il numero: «una», «due», «tre» (sono fasce: «una», non «uno»). Va detto dentro "
-               "la frase, senza pause intorno.")
-ERRORI = {f"ME-039{x}": {"detto": "una fascia alla volta: [silenzio] su quattro, per ora",
-                         "giusto": f"una fascia alla volta: [{n}] su quattro, per ora", "nota": "manca il numero",
-                         "come": _COME_FASCE} for x, n in (("a", "una"), ("b", "due"), ("c", "tre"))}
-ERRORI["PO-030"] = {"detto": "Il pavimento è uno [schermo] di linee luminose", "giusto": "Il pavimento è uno [schema] di linee luminose",
-                    "come": "«schema», senza la erre: il disegno delle linee sul pavimento. Non «schermo»."}
+ERRORI = {}
 ERRORI["ME-029"] = {"titolo": "IL TESTO DI PRIMA", "detto": "Il proiettore non [lo ripari], ma il disco",
                     "giusto": "Il proiettore non [si ripara], ma il disco",
                     "come": "Non è un tuo errore: abbiamo cambiato il testo. Il racconto di William non dà mai del «tu»."}

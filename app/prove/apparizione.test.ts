@@ -10,11 +10,13 @@ test("al primo incontro la figura è finita quando comincia la voce (lo stesso n
   const rust = readFileSync(new URL("../src-tauri/src/mondo/musica.rs", import.meta.url), "utf8");
   const voce = /const CANTO_VOCE: f32 = ([0-9.]+);/.exec(rust);
   assert.ok(voce, "mondo/musica.rs dice ancora quando entra la voce dopo il canto (CANTO_VOCE)");
-  assert.equal(DURATA.primo, Number(voce[1]), "le parole compaiono quando l'Anziano comincia a parlare");
+  assert.equal(DURATA.primo, Number(voce[1]), "le parole compaiono quando si comincia a parlare: William, e poi l'Anziano");
 });
 
-test("le volte dopo l'apparizione è breve", () => {
+test("le volte dopo l'apparizione è breve, e la voce comincia con le parole (lo stesso numero del motore audio)", () => {
   assert.ok(DURATA.ritorno > 0 && DURATA.ritorno <= DURATA.primo / 2);
+  const rust = readFileSync(new URL("../src-tauri/src/mondo/musica.rs", import.meta.url), "utf8");
+  assert.equal(DURATA.ritorno, Number(/const RITORNO: f32 = ([0-9.]+);/.exec(rust)?.[1]), "mondo/musica.rs dice ancora quando si comincia a parlare (RITORNO)");
 });
 
 test("la dissolvenza è un gesto lento, ma non tiene ferme le parole più di sette secondi", () => {

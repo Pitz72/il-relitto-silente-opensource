@@ -111,3 +111,8 @@ ripara»: la presa di prima è fuori dal gioco). Lo stesso vale per `SM-077`: l�
 ebook, «…sione Sconosciuta». Nel gioco sono 413; senza `PO-030` **412, il 66,8 %**. Manca `ME-011`. Il PDF
 ha le 205 ancora da registrare; il rapporto è quello del 18 dicembre. L’autore non li rimanda (18 dicembre, nel pomeriggio):
 `SM-077` si dice a Leonardo con il copione e il rapporto della prossima consegna.
+
+Il 23 dicembre sono entrate `PO-036`…`PO-080` (il colloquio con l’Anziano), `ME-011` e le quattro rifatte, giuste
+(`ME-039a`, `b`, `c` e `PO-030`): ora sono **444 su 617, il 72,0 %**, e l’atto IV è completo. Restano 173 prese, con
+`ME-029` e `SM-077` nel testo nuovo. Il copione e il rapporto si rifanno dopo le risposte dell’autore su due parole
+(`PO-036` «tuta», `PO-064` «Gli ho lasciato»).

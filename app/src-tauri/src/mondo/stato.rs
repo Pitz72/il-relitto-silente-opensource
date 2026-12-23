@@ -99,6 +99,9 @@ pub struct EventoGioco {
     /// per ogni presa «poi», quante battute della nave e di servizio stanno prima di lei nel testo: il computer di
     /// bordo, la tuta e le voci della nave parlano in mezzo al racconto (documento 41, §5)
     pub dopo_nave: Vec<u8>,
+    /// per ogni presa «poi», quante frasi dell’Anziano (i tratti fra «») stanno prima di lei nel testo: nel colloquio
+    /// William racconta in mezzo a lui (documento 41, §5)
+    pub dopo_anziano: Vec<u8>,
 }
 
 impl EventoGioco {

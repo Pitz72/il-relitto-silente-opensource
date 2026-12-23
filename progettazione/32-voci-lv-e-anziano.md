@@ -480,6 +480,10 @@ subito, con quello che c’è). Che cosa c’è nel gioco:
 - **I registri**: la voce in `audio/LICENZE.md` (AN), il canto in `audio/musica-ia/REGISTRO.md`; nei titoli di
   coda, nel file dei riconoscimenti, e nella dichiarazione d’apertura, che ora dice anche ElevenLabs.
 
+**Dal 23 dicembre 2026**, con le prese di Leonardo, l’Anziano e William si alternano (documento 41, §5): la registrazione
+si ferma nel silenzio dove William racconta, e la voce sale di 5 dB (da +4 a +9 sul livello del lettore), perché accanto a
+lui restava bassa. I file sono gli stessi.
+
 Restano senza voce le altre 28 battute dell’Anziano (circa 780 parole: intorno ai 4.700 crediti per una presa):
 quando ci sono i crediti, si generano con la stessa voce e si aggiungono a `VOCI_ANZIANO` e ai pezzi `AN`.
 

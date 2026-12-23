@@ -451,6 +451,24 @@ pub const VOCI_AN: [(Pezzo, &str); 26] = [
     (Pezzo::An26, "AN-26-congedo.mp3"),
 ];
 
+/// Dove William racconta in mezzo a una battuta dell’Anziano (documento 41, §5): i secondi del suo file, uno per ogni
+/// punto del testo in cui il racconto sta fra due sue frasi (il collaudo, `eventi.py`, conta che siano quelli). Il file
+/// resta intero: lì la voce si ferma, e riprende quando William ha finito (voce_anziano.rs). Sono a metà dei silenzi
+/// veri fra le due frasi (sotto −57 dBFS, da 0,9 a 1,9 secondi), trovati sui file e controllati con Whisper.
+pub const TAGLI_AN: [(Pezzo, &[f32]); 11] = [
+    (Pezzo::AN2, &[14.44]),       // «…il coraggio di rispondergli.» | «Glielo hai detto tu.…»
+    (Pezzo::AN3, &[7.18, 9.08]),  // «…a te resta del fiato.» | «Vivi.» | «Grazie di essere rimasto.»
+    (Pezzo::An05, &[6.21]),       // «…tutte insieme, nella tua mano.» | «Benvenuto lo stesso.…»
+    (Pezzo::An06, &[6.06]),
+    (Pezzo::An09, &[3.89]),       // «…non piangemmo il nostro mondo.» | «Piangemmo.»
+    (Pezzo::An15, &[18.56]),      // «…a mezzo metro dal seme.» | «Non potevamo rispondergli.…»
+    (Pezzo::An17, &[1.52]),       // «Lo so.» | «Tu sei ancora qui.»
+    (Pezzo::An19, &[11.17]),      // «…chiese perché.» | «Gli hai detto che non lo sapevi.…»
+    (Pezzo::An20, &[10.95]),      // «…chiese perché.» | «Hai ascoltato senza rispondere…»
+    (Pezzo::An21, &[11.55]),      // «…nemmeno adesso, che sei qui.» | «Ma tu sei qui.»
+    (Pezzo::An26, &[7.15]),       // «…a te resta del fiato.» | «Vivi.»
+];
+
 /// Le battute di Yusuf e i loro file: il nome senza «.mp3» è quello che manda il ponte (`VOCI_YUSUF`, e per le battute
 /// divise `PARTI_YUSUF`).
 pub const VOCI_YU: [(Pezzo, &str); 16] = [
@@ -992,6 +1010,12 @@ impl Pezzo {
             // le voci: le trovano le loro tabelle, qui sopra
             _ => ("", ""),
         }
+    }
+
+    /// I secondi del file in cui la battuta dell’Anziano lascia il posto a William (niente, se William non ci racconta
+    /// in mezzo).
+    pub fn tagli(self) -> &'static [f32] {
+        TAGLI_AN.iter().find(|(p, _)| *p == self).map_or(&[], |(_, t)| t)
     }
 
     /// La battuta dell’Anziano con la voce, dal nome che le dà il ponte (`VOCI_ANZIANO` in

@@ -70,6 +70,11 @@ TESTA, CODA = 0.06, 0.12
 #   VI-032  nelle tre pause lunghe, dove parla la scatola nera di L.V. (verificato sulle quattro parti)
 #   VI-049  nelle due pause lunghe, dove parla la tuta (verificato sulle tre parti)
 #   PO-026a «…un conto che non le ho chiesto:» 4,92 | 7,60 «Oltre quella porta…» (la tuta dice l'aria)
+#   PO-038a «…nella mente.» 5,52 | 8,50 «Non c'è rimprovero.» (in mezzo l'Anziano, «Porti con te le nostre voci…»)
+#   PO-078  «…sul visore:» 2,72 | 4,14 «Quando li rialzo…» (la tuta dice l'aria);  «…la stessa cifra.» 7,12 | 10,98
+#           «Una pausa.» (l'Anziano)
+#   PO-079  «…sul visore:» 2,64 | 4,34 «Quando li rialzo…» (la tuta);  «…la stessa cifra.» 7,20 | 9,92 «Una pausa.»
+#           (l'Anziano);  10,60 | 12,54 «E poi, più piano:» (l'Anziano, «Vivi.»)
 # Una presa con un'altra voce in mezzo e senza tagli suona intera, come prima (`SM-048`, con Yusuf: approvata così
 # dall'autore il 17 novembre 2026).
 TAGLI = {
@@ -85,6 +90,9 @@ TAGLI = {
     "EQ-024": [4.25],
     "EQ-025a": [11.55],
     "PO-026a": [6.26],
+    "PO-038a": [7.17],
+    "PO-078": [3.50, 9.13],
+    "PO-079": [3.57, 8.64, 11.65],
 }
 # le voci degli altri che nel testo stanno fra due pezzi di William (gli spazi e le etichette non sono voci)
 NON_VOCI = ("spazio", "etichetta")

@@ -21,6 +21,7 @@ use super::dsp::{campioni, db, pan, Caso, Lento, Scorrevole};
 use super::musica_file::{Dopo, Lettore, Pezzo, Richiesta};
 use super::re::{Re, RE};
 use super::voce::Voce;
+use super::voce_anziano::VoceAnziano;
 
 /// Il sol♯₃ del relitto, a un tritono dal re (§1.3).
 pub const SOL_DIESIS: f32 = 207.652_35;
@@ -54,14 +55,14 @@ const LIVELLO_ANZIANO: f32 = -2.0;
 /// I letti dell’Anziano da file, sotto il livello a cui il lettore porta ogni file: fissi, anche
 /// quando lui parla (l’autore, 2 novembre 2026: «abbassa un po’ la musica e togli il ducking»).
 const LIVELLO_LETTI: f32 = -5.0;
-/// La voce dell’Anziano sopra il livello del lettore: il parlato a circa −22 dBFS di valore
-/// efficace, come nell’ascolto approvato (32, §3.7) e come la voce di L.V. nell’intro.
-const LIVELLO_VOCE: f32 = 4.0;
 /// Il canto del primo contatto, sopra il livello del lettore (nell’ascolto: −24 dBFS).
 const LIVELLO_CANTO: f32 = 1.0;
 /// Al primo contatto: quando entra il primo letto (il canto sfuma sotto di lui) e quando la voce.
 const CANTO_LETTO: f32 = 4.0;
 const CANTO_VOCE: f32 = 4.6;
+/// Il colloquio che si riapre: la figura si riforma in due secondi, e le parole compaiono allora (`DURATA.ritorno` in
+/// app/src/gioco/dialogo/apparizione.ts; la prova prove/apparizione.test.ts tiene uguali i numeri).
+const RITORNO: f32 = 2.0;
 /// Una battuta comincia poco dopo il suo testo.
 const VOCE_DOPO: f32 = 0.4;
 /// «Havela», l'inno degli alieni (32, §3.11), che si ascolta dal nodo «musica» del colloquio con l'Anziano
@@ -205,8 +206,6 @@ enum Az {
     Scena(usize),
     /// il letto dell’Anziano da file: il pezzo entra incrociandosi con quello che c’era
     Letto(Pezzo),
-    /// una battuta dell’Anziano con la voce (un file intero, sul cursore del parlato)
-    Voce(Pezzo),
     /// il brano è finito: la musica si ferma
     Fine,
 }
@@ -561,7 +560,7 @@ pub struct Musica {
     /// il brano in corso suona dai file
     in_file: bool,
     /// le battute dell’Anziano con la voce (32): un lettore loro, perché vanno sul cursore del parlato
-    voce: Lettore,
+    voce: VoceAnziano,
     /// il canto del primo contatto si sente una volta sola
     canto_sentito: bool,
     /// l'inno degli alieni suona (il letto dell'Anziano è sfumato, e tornerà quando l'inno finisce o lo si interrompe)
@@ -591,7 +590,7 @@ impl Musica {
             muta_da: 1e9,
             file: Lettore::nuovo(sr),
             in_file: false,
-            voce: Lettore::nuovo(sr),
+            voce: VoceAnziano::nuova(sr),
             canto_sentito: false,
             inno: false,
         }
@@ -600,13 +599,13 @@ impl Musica {
     /// Dove stanno i file della musica. Senza, suona soltanto la musica sintetizzata.
     pub fn con_cartella(&mut self, cartella: std::path::PathBuf) {
         self.file.biblioteca = Some(super::musica_file::Biblioteca::nuova(cartella.clone()));
-        self.voce.biblioteca = Some(super::musica_file::Biblioteca::nuova(cartella));
+        self.voce.con_cartella(cartella);
     }
 
     /// Per le prove: il lettore delle voci.
     #[cfg(test)]
     pub fn lettore_voce(&mut self) -> &mut Lettore {
-        &mut self.voce
+        self.voce.lettore()
     }
 
     /// Per le prove: la biblioteca con pezzi già in memoria.
@@ -627,13 +626,29 @@ impl Musica {
 
     /// La voce dell’Anziano sta parlando: le prese di William che vengono dopo di lui aspettano.
     pub fn voce_viva(&self) -> bool {
-        self.voce.vivo()
+        self.voce.viva()
+    }
+
+    /// L’Anziano parla, o ha ancora qualcosa da dire.
+    pub fn voce_attiva(&self) -> bool {
+        self.voce.attiva()
+    }
+
+    /// Quante frasi della sua battuta l’Anziano ha detto: la presa di William che nel testo sta dopo la frase n entra
+    /// quando ne ha dette n (documento 41, §5).
+    pub fn voce_dette(&self) -> u8 {
+        self.voce.dette()
+    }
+
+    /// Il tempo della voce dell’Anziano, una volta per blocco (voce_anziano.rs, `VoceAnziano::passo`).
+    pub fn passo_voce(&mut self, dt: f32, altri: bool, william: Option<u8>) {
+        self.voce.passo(dt, altri, william);
     }
 
     /// Serve ancora il suo calcolo? Finché un brano suona sì, e dopo che è finito finché
     /// ne resta la coda del riverbero.
     pub fn attiva(&self) -> bool {
-        self.brano != Brano::Silenzio || self.muta_da < 16.0 || self.file.attivo() || self.voce.attivo()
+        self.brano != Brano::Silenzio || self.muta_da < 16.0 || self.file.attivo() || self.voce.attiva()
     }
 
     // ---- il programma
@@ -678,6 +693,7 @@ impl Musica {
     pub fn avvia(&mut self, brano: Brano) {
         self.inno = false;
         self.azzera_programma();
+        self.voce.annulla();
         self.brano = brano;
         self.visitati = 0;
         if !matches!(brano, Brano::Silenzio | Brano::Anziano) && self.avvia_da_file(brano) {
@@ -969,13 +985,16 @@ impl Musica {
     /// battuta con la voce, se a schermo ci sono proprio quelle parole (lo dice il ponte);
     /// `canto`: il dialogo si apre (non un caricamento nel mezzo), e al primo contatto, una volta
     /// sola, prima delle parole si sente il canto, la sua lingua (32, §3.3 e §3.7).
-    pub fn anziano_entra(&mut self, nodo: &str, voce: Option<Pezzo>, canto: bool) {
+    /// Dice fra quanti secondi si aprono le parole: chi le dice (lui, o William che racconta prima) parte allora.
+    pub fn anziano_entra(&mut self, nodo: &str, voce: Option<Pezzo>, canto: bool) -> f32 {
         self.inno = false;
         self.azzera_programma();
         self.brano = Brano::Anziano;
         self.visitati = 0;
         self.t = 0.0;
         self.voce.tace(0.3);
+        // il colloquio che si apre ha la sua apparizione; un caricamento nel mezzo no
+        let si_apre = if canto { RITORNO } else { VOCE_DOPO };
         if self.file.disponibile(&LETTI) {
             self.esegui(Az::Tace(2.0));
             self.file.tieni(&[Pezzo::A1, Pezzo::A2, Pezzo::A3, Pezzo::A4, Pezzo::CA]);
@@ -996,24 +1015,18 @@ impl Musica {
             if canta {
                 // il primo letto entra mentre il canto sfuma; poi le parole
                 self.p(CANTO_LETTO, letto);
-                self.dice(voce, CANTO_VOCE);
             } else {
                 self.esegui(letto);
-                self.dice(voce, VOCE_DOPO);
             }
-            return;
+            let parole = if canta { CANTO_VOCE } else { si_apre };
+            self.voce.dice(voce, parole);
+            return parole;
         }
         self.in_file = false;
         self.esegui(Az::Master(LIVELLO_ANZIANO, 3.0));
         self.anziano_nodo(nodo, voce);
-    }
-
-    /// La battuta con la voce, `dopo` secondi da adesso.
-    fn dice(&mut self, voce: Option<Pezzo>, dopo: f32) {
-        if let Some(p) = voce {
-            self.voce.precarica(p);
-            self.p(dopo, Az::Voce(p));
-        }
+        self.voce.dice(voce, si_apre);
+        si_apre
     }
 
     /// Un altro nodo: le note passano alla scena nuova; la battuta di prima, se lui stava ancora
@@ -1027,7 +1040,7 @@ impl Musica {
         if self.in_file {
             self.prepara_inno(nodo);
             self.letto_del_nodo(nodo);
-            self.dice(voce, VOCE_DOPO);
+            self.voce.dice(voce, VOCE_DOPO);
             return;
         }
         let Some(i) = SCENE.iter().position(|s| s.nodo == nodo) else { return };
@@ -1044,7 +1057,7 @@ impl Musica {
             self.esegui(Az::Master(LIVELLO_ANZIANO, 1.0));
             self.esegui(Az::Scena(i));
         }
-        self.dice(voce, VOCE_DOPO);
+        self.voce.dice(voce, VOCE_DOPO);
     }
 
     /// L’Anziano da file: il nodo sceglie il letto (22, §5.3), e il letto entra incrociandosi con
@@ -1069,22 +1082,27 @@ impl Musica {
 
     /// «Ascolta il canto» (`si`) o l'interruzione di chi ascolta (`!si`). Il letto dell'Anziano non si toglie: sfuma
     /// mentre l'inno suona (i letti stanno sul re, l'inno ha il suo bordone su sol♯ e re♯: insieme batterebbero),
-    /// e torna quando l'inno finisce o lo si ferma. Funziona solo dentro il colloquio, con i file.
-    pub fn inno(&mut self, si: bool) {
+    /// e torna quando l'inno finisce o lo si ferma. Funziona solo dentro il colloquio, con i file. Chi chiede il canto
+    /// vuole sentire quello: l'Anziano tace. Dice se l'inno è cominciato (e allora tace anche William).
+    pub fn inno(&mut self, si: bool) -> bool {
         if si {
             if self.brano != Brano::Anziano || !self.in_file || self.inno || !self.file.disponibile(&[Pezzo::HV]) {
-                return;
+                return false;
             }
             self.azzera_programma();
+            self.voce.tace(0.5);
             self.esegui(Az::Tace(INNO_ENTRA));
             let r = Richiesta { pezzo: Pezzo::HV, da: 0.0, a: None, entra: INNO_ENTRA, dopo: Dopo::Niente, incrocio: 0.0, esce: INNO_FINE * 3.0, livello: LIVELLO_INNO };
             self.file.avvia(r);
             self.inno = true;
-        } else if self.inno {
+            return true;
+        }
+        if self.inno {
             self.inno = false;
             self.file.tace(INNO_FINE);
             self.esegui(Az::Letto(letto_del_nodo("musica").unwrap_or(Pezzo::A3)));
         }
+        false
     }
 
     /// Quanti nodi diversi si sono sentiti, da 0 a 1: la conversazione va dal sol♯ al re.
@@ -1183,11 +1201,6 @@ impl Musica {
                 let r = Richiesta { pezzo: p, da: 0.0, a: None, entra: 4.0, dopo: Dopo::Ripeti, incrocio: 6.0, esce: 0.0, livello: LIVELLO_LETTI };
                 self.file.letto(r, 4.0);
             }
-            Az::Voce(p) => {
-                // la presa intera, com’è: le sue dissolvenze ce le ha già
-                let r = Richiesta { pezzo: p, da: 0.0, a: None, entra: 0.02, dopo: Dopo::Niente, incrocio: 0.0, esce: 0.0, livello: LIVELLO_VOCE };
-                self.voce.avvia(r);
-            }
             Az::Master(liv, s) => self.master.verso(lin(liv), s, sr),
             Az::Scena(i) => self.scena(i),
             Az::Fine => {
@@ -1209,7 +1222,6 @@ impl Musica {
     /// Fa andare il tempo della musica di `dt` secondi (a ogni blocco).
     pub fn passo(&mut self, dt: f32) {
         self.file.passo(dt);
-        self.voce.passo(dt);
         if self.file.prendi_fallita() && self.in_file && !matches!(self.brano, Brano::Anziano | Brano::Silenzio) {
             // un file che serviva non c’è: suona il brano sintetizzato
             let b = self.brano;
@@ -2005,6 +2017,7 @@ mod prove_file {
         let (mut f, mut v) = (Vec::new(), Vec::new());
         for _ in 0..(secondi * SR / blocco as f32) as usize {
             m.passo(blocco as f32 / SR);
+            m.passo_voce(blocco as f32 / SR, false, None);
             for _ in 0..blocco {
                 let (l, r) = m.campione_file();
                 f.push((l + r) * 0.5);

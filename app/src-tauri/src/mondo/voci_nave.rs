@@ -112,6 +112,11 @@ impl VociNave {
         self.parla() || !self.fila.is_empty()
     }
 
+    /// Una battuta della fila parla, o aspetta il suo turno: il giro dell’anello del Piccolo (`subito`) non conta.
+    pub fn fila_in_corso(&self) -> bool {
+        (self.parla() && self.dalla_fila) || !self.fila.is_empty()
+    }
+
     /// In questo istante una voce suona (non conta la fila).
     pub fn parla(&self) -> bool {
         self.lettore.attivo() || self.servizio.attivo()

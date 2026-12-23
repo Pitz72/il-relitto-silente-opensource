@@ -18,7 +18,10 @@
 
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
-Aggiornato il 18 dicembre 2026, in mattinata: **le due consegne di Leonardo del 17 e del 18 dicembre sono nel gioco**, 75 prese
+Aggiornato il 23 dicembre 2026: **la consegna di Leonardo del 23 dicembre è nel gioco**, 32 prese (il colloquio con l’Anziano,
+`ME-011`, le quattro rifatte): 444 su 617, il 72,0 %, e l’atto IV è completo. William e l’Anziano adesso si alternano, nell’ordine
+del testo. Quello che manca è in «La consegna del 23 dicembre 2026», subito sotto «Da verificare». Nessuna beta.
+Prima, il 18 dicembre 2026, in mattinata: **le due consegne di Leonardo del 17 e del 18 dicembre sono nel gioco**, 75 prese
 nuove (`ME-012`…`ME-056`, `PO-001`…`PO-035c`): ora 413 su 617, con il copione e il rapporto rifatti. Le domande aperte per l’autore sono in «Le consegne del 17 e
 18 dicembre», subito sotto «Da verificare». Nessuna beta.
 Prima, il 13 dicembre 2026, nel tardo pomeriggio, dopo la terza prova, l’ultima delle digressioni: un personaggio in tre dimensioni, con un corpo e animazioni gratuite, nell’ufficio di notte di «Le due e quattordici». L’autore: «Poi ci fermiamo e torneremo al normale sviluppo di Relitto». **Le digressioni sono chiuse: la prossima sessione riprende il Relitto da «Da verificare (10 dicembre 2026)».** Le tre prove sono in «Le digressioni del 13 dicembre», qui sotto, per memoria.
@@ -238,6 +241,19 @@ l’avviso di GitHub su `glib`: gli avvisi di Dependabot sono tutti risolti, nes
 6. **Decisioni sue**, una alla volta e in breve, quando vorrà: Linux su una macchina vera; la firma per Windows
    (SmartScreen, una spesa); una beta con i sei finali da giocare lui dall’inizio alla fine (il numero 18 è in
    `versione.json`, mai pubblicato; prima di pubblicarla, le prove dentro l’eseguibile).
+
+### La consegna del 23 dicembre 2026
+
+Nel gioco 31 prese nuove e `PO-030` rifatta, **444 su 617** (documento 41, §5). Da fare, in ordine:
+
+1. **Le risposte dell’autore alla pagina d’ascolto** (`consegne/Ascolto Anziano e William 2026-12-23/ascolta.html`): due parole
+   (`PO-036` «tuta», che Whisper sente «tota»; `PO-064` «Gli ho lasciato un segno», che sente «Io ho lasciato») e quattro scene
+   del colloquio, per l’ordine, le pause e la voce dell’Anziano, alzata di 5 dB.
+2. **Il copione e il rapporto per Leonardo**, dopo quelle risposte: 173 prese da registrare. `ME-029` e `SM-077`, con il testo
+   cambiato, sono già in `DA_RIFARE` ed `ERRORI` di `copione_pdf.py`; se l’autore boccia una delle due parole, si aggiunge lì.
+   Le `NOTE` di `rapporto_william_pdf.py` sono ancora quelle del 18 dicembre: vanno riscritte per questa consegna.
+3. **`ME-011`** («L’altare è già aperto.») è registrata e nessuno può sentirla, come `ME-017` e `ME-054` (qui sotto, punto 3):
+   aperto l’altare il disco non c’è più. Consiglio: lasciarla, non fa danno.
 
 ### Le consegne del 17 e 18 dicembre 2026
 

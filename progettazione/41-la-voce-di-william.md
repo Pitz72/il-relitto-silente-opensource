@@ -115,6 +115,46 @@ scheda Audio delle opzioni, **«Voce di William»: recitata o nessuna** (di base
 
 ## 5. Le prese, a oggi
 
+**Quattrocentoquarantaquattro, dal 23 dicembre 2026.** La consegna del 23 dicembre
+(`TransferNow-20261223IcrrsaEC.zip`, 32 file, 48 kHz, 24 bit, mono; picchi fra −11,7 e −1,1 dBFS, nessun campione
+pieno; fondo sotto −82 dBFS): `PO-036`…`PO-080`, il colloquio con l’Anziano (le risposte di William, il racconto intorno
+alle parole dell’Anziano e in mezzo, il congedo, la dissolvenza), `ME-011` che mancava, e le quattro da rifare, **giuste**:
+`ME-039a`, `b` e `c` con il loro numero, `PO-030` con «schema» (quattro modelli di Whisper; quella di prima in
+`consegne/2026-12-23-sostituite/`). **L’atto IV è completo** (63 su 63). 444 su 617, il 72,0 % (il 72,7 % delle parole);
+nel gioco le prese durano 82 minuti. Ne restano 173: `ME-029` e `SM-077` nel testo nuovo, la fuga, i finali, le echi, la
+matrice, l’aria. Il testo è quello del copione (`consegne/controllo-2026-12-23.json`); due parole sono per l’orecchio
+dell’autore, perché quattro modelli su quattro le sentono diverse: `PO-036`, «sul petto della **tuta**» sentito «tota», e
+`PO-064`, «**Gli** ho lasciato un segno» sentito «Io ho lasciato». `PO-071b` («Una pausa lunga.») comincia dopo dieci
+secondi di silenzio, tolti con i capi. Provate al loro comando in tutto l’albero del colloquio, in ogni stato: partono
+tutte tranne `ME-011` («L’altare è già aperto.»), che nessuno può sentire: aperto l’altare il disco non c’è più, e il
+motore risponde prima «Non vedo 'il disco' qui.» (lo stesso caso di `ME-017` e `ME-054`).
+
+**William in mezzo all’Anziano** (23 dicembre 2026). Era l’ultima voce a cui William non sapeva alternarsi (qui sotto,
+«Per le prese che verranno»). La battuta dell’Anziano è una registrazione intera, e partiva 0,4 secondi dopo il suo nodo
+senza sapere di William: si sarebbero parlati sopra. A leggere il codice di prima succedeva già dal 17 novembre, con «Una
+pausa.» (`SM-038`) in cinque battute.
+
+- **I file dell’Anziano non si toccano.** Dove nel testo William racconta in mezzo, la registrazione si ferma a metà del
+  silenzio vero fra le due frasi (da 0,9 a 1,9 secondi, sotto −57 dBFS) e riprende da lì quando lui ha finito: dodici
+  punti in undici battute (`TAGLI_AN` in `musica_file.rs`, la fila in `voce_anziano.rs`). Se William lì non parla (la voce
+  spenta, un tasto che lo zittisce) non si ferma.
+- **Chi viene prima nel testo parla prima**: William («La figura non muove le labbra…»), e al congedo la tuta che legge
+  l’aria. L’evento «racconto» porta `dopo_anziano`, quante frasi dell’Anziano stanno prima di ogni presa «poi».
+- **Le pause** fra una voce e l’altra: da 1,1 a 1,5 secondi, misurate sulle scene rese; 1,8 fra William e la tuta.
+- **Quando si comincia**: al primo incontro a 4,6 secondi, dove il canto sfuma e le parole compaiono (prima lì entrava
+  l’Anziano); quando il colloquio si riapre a 2 secondi, con le parole.
+- **Il livello**: l’Anziano stava 7 LUFS sotto William (−20 contro −13). Alzato di 5 dB, sta 2 LUFS sotto, come Yusuf.
+- **Le risposte sotto il mouse**: William non le dice più sopra chi sta parlando, nemmeno sopra Yusuf o la nave (§1, «mai
+  sopra chi sta parlando»: prima si guardava solo lui). La domanda del Piccolo non conta, perché gira finché non le si
+  risponde (`VociNave::fila_in_corso`). «Ascolta il canto» fa tacere William e l’Anziano.
+- **Un «No.» di troppo**: `VI-009` si ritrovava dentro le parole dell’Anziano e di Yusuf (CHANGELOG, «Corretto»).
+- **Le prove**: quattro in `voce_anziano.rs`, `nel_colloquio_l_anziano_e_william_parlano_nell_ordine_del_testo` in
+  `sintonia.rs` (il congedo intero, senza William, con un tasto che lo zittisce, senza il file dell’Anziano, il primo
+  incontro, le risposte), `colloquio()` in `collaudo/eventi.py`, che confronta battuta per battuta i punti del motore con
+  il testo del gioco.
+- **L’ascolto**, reso dal motore: `consegne/Ascolto Anziano e William 2026-12-23/ascolta.html` (due parole e quattro
+  scene). In attesa dell’autore.
+
 **Quattrocentotredici, dal 18 dicembre 2026.** Le consegne del 17 e del 18 dicembre (`TransferNow-20261217iAExRzrB.zip`,
 42 file, e `TransferNow-202612184mrYAhey.zip`, 36 file): `ME-012`…`ME-056` e `PO-001`…`PO-035c`. Tutte a 24 bit, 48 kHz,
 mono; fondo intorno a −85 dBFS. Settantaquattro nel gioco: `ME-029` è uscita lo stesso giorno, perché
@@ -392,7 +432,7 @@ pause che lui stesso ha lasciato dove parla il computer, e il computer parla in 
   «l’audio è giusto come ordine. Ottimo». Non ancora in una beta.
 
 **Per le prese che verranno** (scritto il 24 novembre; dal 26 le voci della nave hanno già il loro posto, come la
-voce di servizio: restano l’Anziano, Yusuf e L.V.). Nel copione le prese con un’altra voce in mezzo sono 31 (tre arrivate: `SM-030`,
+voce di servizio, dal 1° dicembre L.V. e dal 23 l’Anziano: qui sopra. Resta solo Yusuf dentro `SM-048`, approvata intera). Nel copione le prese con un’altra voce in mezzo sono 31 (tre arrivate: `SM-030`,
 `SM-048`, `IN-010`). Dove in mezzo c’è la voce di servizio (`IN-084`, `VI-007`, `VI-049`, `EQ-017`, `PO-026a`,
 `AR-002`, `AR-006`, `AR-007`, `AR-009`) basta aggiungere i tagli alla tabella quando la presa arriva: a Leonardo
 conviene dire di lasciare, come ha fatto, un secondo e mezzo di pausa dove parla l’altra voce. Dove in mezzo ci

@@ -3237,6 +3237,14 @@
 ]
 },
 {
+"id": "ME-011",
+"file": "ME-011",
+"tipo": "risposta",
+"parti": [
+"l altare è già aperto"
+]
+},
+{
 "id": "ME-012",
 "file": "ME-012",
 "tipo": "risposta",
@@ -3250,6 +3258,14 @@
 "tipo": "risposta",
 "parti": [
 "appoggio il disco nell incavo con il sole più grande verso la tacca questa volta scende fino in fondo per un istante non succede niente poi dall interno della pietra arriva un colpo profondo e una sezione dell altare si ritira senza rumore nello scomparto sollevata di un dito dal fondo senza niente che la regga c è la stele del ricordo"
+]
+},
+{
+"id": "ME-014",
+"file": "ME-011",
+"tipo": "risposta",
+"parti": [
+"l altare è già aperto"
 ]
 },
 {
@@ -3434,6 +3450,30 @@
 "tipo": "descrizione",
 "parti": [
 "archivi di dati cristallini di una capacità che non so immaginare quasi tutti incrinati e lungo le crepe il cristallo si è fatto bianco l ultimo pulsa ancora appena con un filo di corrente lo scanner mi direbbe quanto ne resta"
+]
+},
+{
+"id": "ME-039a",
+"file": "ME-039a",
+"tipo": "descrizione",
+"parti": [
+"l ultimo pilastro si sveglia dal basso una fascia alla volta 1 su quattro per ora il resto della corrente lo prende dalla mia tuta"
+]
+},
+{
+"id": "ME-039b",
+"file": "ME-039b",
+"tipo": "descrizione",
+"parti": [
+"l ultimo pilastro si sveglia dal basso una fascia alla volta 2 su quattro per ora il resto della corrente lo prende dalla mia tuta"
+]
+},
+{
+"id": "ME-039c",
+"file": "ME-039c",
+"tipo": "descrizione",
+"parti": [
+"l ultimo pilastro si sveglia dal basso una fascia alla volta 3 su quattro per ora il resto della corrente lo prende dalla mia tuta"
 ]
 },
 {
@@ -3900,11 +3940,152 @@
 ]
 },
 {
+"id": "PO-036",
+"file": "PO-036",
+"tipo": "risposta",
+"parti": [
+"il sostegno lo lascia andare appena lo tocco me lo infilo nella tasca sul petto della tuta dove lo sento premere a ogni respiro"
+]
+},
+{
+"id": "PO-037a",
+"file": "PO-037a",
+"tipo": "battuta",
+"parti": [
+"la figura non muove le labbra ma le parole mi si aprono dentro la testa limpide e intere"
+]
+},
+{
+"id": "PO-038a",
+"file": "PO-038a",
+"tipo": "battuta",
+"parti": [
+"la figura non muove le labbra ma le parole mi si aprono nella mente",
+"non c è rimprovero"
+],
+"file_parti": [
+"PO-038a-p1",
+"PO-038a-p2"
+]
+},
+{
 "id": "PO-039",
 "file": "PO-034",
 "tipo": "battuta",
 "parti": [
 "non c è più la sua luce è dentro il seme"
+]
+},
+{
+"id": "PO-040",
+"file": "PO-040",
+"tipo": "opzione",
+"parti": [
+"chi eravate"
+]
+},
+{
+"id": "PO-041",
+"file": "PO-041",
+"tipo": "opzione",
+"parti": [
+"cosa ne è stato di voi"
+]
+},
+{
+"id": "PO-042",
+"file": "PO-042",
+"tipo": "opzione",
+"parti": [
+"c era un uomo prima di me"
+]
+},
+{
+"id": "PO-043",
+"file": "PO-043",
+"tipo": "opzione",
+"parti": [
+"sono venuto per vendervi"
+]
+},
+{
+"id": "PO-044",
+"file": "PO-044",
+"tipo": "opzione",
+"parti": [
+"resto ad ascoltare"
+]
+},
+{
+"id": "PO-045",
+"file": "PO-045",
+"tipo": "battuta",
+"parti": [
+"apro la mano e appoggio il risuonatore ai piedi del sostegno il brusio non resta nell arnese si alza si allarga entra nelle pareti e per la prima volta le voci non si coprono le sento una per una una che chiede qualcosa in fretta una che conta una che ride piano poi rientrano nella nave e l arnese resta lì spento un pezzo di pavimento come un altro sul bordo del visore la cifra dell aria smette di scendere la figura non dice niente"
+]
+},
+{
+"id": "PO-046",
+"file": "PO-040",
+"tipo": "opzione",
+"parti": [
+"chi eravate"
+]
+},
+{
+"id": "PO-047",
+"file": "PO-041",
+"tipo": "opzione",
+"parti": [
+"cosa ne è stato di voi"
+]
+},
+{
+"id": "PO-048",
+"file": "PO-042",
+"tipo": "opzione",
+"parti": [
+"c era un uomo prima di me"
+]
+},
+{
+"id": "PO-049",
+"file": "PO-043",
+"tipo": "opzione",
+"parti": [
+"sono venuto per vendervi"
+]
+},
+{
+"id": "PO-050",
+"file": "PO-044",
+"tipo": "opzione",
+"parti": [
+"resto ad ascoltare"
+]
+},
+{
+"id": "PO-051",
+"file": "PO-051",
+"tipo": "battuta",
+"parti": [
+"la figura tace per un tempo che non so misurare sento soltanto la nave un ronzio lontano il mio fiato nel casco qualcosa che si assesta poi la voce riprende come se non avesse mai smesso"
+]
+},
+{
+"id": "PO-052",
+"file": "PO-040",
+"tipo": "opzione",
+"parti": [
+"chi eravate"
+]
+},
+{
+"id": "PO-053",
+"file": "PO-041",
+"tipo": "opzione",
+"parti": [
+"cosa ne è stato di voi"
 ]
 },
 {
@@ -3916,11 +4097,139 @@
 ]
 },
 {
+"id": "PO-055",
+"file": "PO-055",
+"tipo": "opzione",
+"parti": [
+"e io che c entro"
+]
+},
+{
+"id": "PO-056",
+"file": "PO-056",
+"tipo": "opzione",
+"parti": [
+"cosa è rimasto di voi"
+]
+},
+{
+"id": "PO-057",
+"file": "PO-057",
+"tipo": "opzione",
+"parti": [
+"perché la nave si è fermata"
+]
+},
+{
+"id": "PO-060",
+"file": "PO-060",
+"tipo": "opzione",
+"parti": [
+"e allora perché tutto questo"
+]
+},
+{
+"id": "PO-061",
+"file": "PO-061",
+"tipo": "opzione",
+"parti": [
+"torno ad ascoltare"
+]
+},
+{
 "id": "PO-062",
 "file": "SM-038",
 "tipo": "battuta",
 "parti": [
 "una pausa"
+]
+},
+{
+"id": "PO-063",
+"file": "PO-063",
+"tipo": "opzione",
+"parti": [
+"avreste potuto aiutarlo"
+]
+},
+{
+"id": "PO-064",
+"file": "PO-064",
+"tipo": "opzione",
+"parti": [
+"gli ho lasciato un segno"
+]
+},
+{
+"id": "PO-065",
+"file": "PO-055",
+"tipo": "opzione",
+"parti": [
+"e io che c entro"
+]
+},
+{
+"id": "PO-066",
+"file": "PO-064",
+"tipo": "opzione",
+"parti": [
+"gli ho lasciato un segno"
+]
+},
+{
+"id": "PO-067",
+"file": "PO-067",
+"tipo": "battuta",
+"parti": [
+"nella voce non c è rimprovero"
+]
+},
+{
+"id": "PO-068",
+"file": "PO-068",
+"tipo": "opzione",
+"parti": [
+"mi serve per vivere"
+]
+},
+{
+"id": "PO-069",
+"file": "PO-069",
+"tipo": "opzione",
+"parti": [
+"non più"
+]
+},
+{
+"id": "PO-070",
+"file": "PO-070",
+"tipo": "battuta",
+"parti": [
+"gli mostro il sonaglio la figura lo guarda a lungo e quando riprende la voce è più bassa"
+]
+},
+{
+"id": "PO-071a",
+"file": "PO-070",
+"tipo": "battuta",
+"parti": [
+"gli mostro il sonaglio la figura lo guarda a lungo e quando riprende la voce è più bassa"
+]
+},
+{
+"id": "PO-071b",
+"file": "PO-071b",
+"tipo": "battuta",
+"parti": [
+"una pausa lunga"
+]
+},
+{
+"id": "PO-072a",
+"file": "PO-070",
+"tipo": "battuta",
+"parti": [
+"gli mostro il sonaglio la figura lo guarda a lungo e quando riprende la voce è più bassa"
 ]
 },
 {
@@ -3932,6 +4241,14 @@
 ]
 },
 {
+"id": "PO-073a",
+"file": "PO-070",
+"tipo": "battuta",
+"parti": [
+"gli mostro il sonaglio la figura lo guarda a lungo e quando riprende la voce è più bassa"
+]
+},
+{
 "id": "PO-073b",
 "file": "SM-038",
 "tipo": "battuta",
@@ -3940,11 +4257,75 @@
 ]
 },
 {
+"id": "PO-074",
+"file": "PO-055",
+"tipo": "opzione",
+"parti": [
+"e io che c entro"
+]
+},
+{
 "id": "PO-075",
 "file": "SM-038",
 "tipo": "battuta",
 "parti": [
 "una pausa"
+]
+},
+{
+"id": "PO-076",
+"file": "PO-076",
+"tipo": "opzione",
+"parti": [
+"ho lasciato dei segni là dietro"
+]
+},
+{
+"id": "PO-077",
+"file": "PO-077",
+"tipo": "battuta",
+"parti": [
+"accendo il sintonizzatore non aggancia parole aggancia quello che c è sotto la sua voce il canto del primo momento basso che non si era mai fermato"
+]
+},
+{
+"id": "PO-078",
+"file": "PO-078",
+"tipo": "battuta",
+"parti": [
+"abbasso gli occhi sul visore",
+"quando li rialzo la figura guarda la stessa cifra",
+"una pausa"
+],
+"file_parti": [
+"PO-078-p1",
+"PO-078-p2",
+"PO-078-p3"
+]
+},
+{
+"id": "PO-079",
+"file": "PO-079",
+"tipo": "battuta",
+"parti": [
+"abbasso gli occhi sul visore",
+"quando li rialzo la figura guarda la stessa cifra",
+"una pausa",
+"e poi più piano"
+],
+"file_parti": [
+"PO-079-p1",
+"PO-079-p2",
+"PO-079-p3",
+"PO-079-p4"
+]
+},
+{
+"id": "PO-080",
+"file": "PO-080",
+"tipo": "battuta",
+"parti": [
+"chiudo gli occhi quando li riapro appena la figura si sta raccogliendo i bordi rientrano la luce si stringe in un punto e il punto scende piano sul sostegno al centro della stanza lì adesso c è il seme che avevo dato alla porta la luce ci entra dentro e si spegne"
 ]
 },
 {
@@ -4126,25 +4507,11 @@
 ],
 "muti": [
 [
-"abbasso gli occhi sul visore",
-"quando li rialzo la figura guarda la stessa cifra",
-"una pausa"
-],
-[
-"abbasso gli occhi sul visore",
-"quando li rialzo la figura guarda la stessa cifra",
-"una pausa",
-"e poi più piano"
-],
-[
 "accanto al sostegno il pavimento si è aperto su una gola che scende ripida e nera"
 ],
 [
 "accanto alla nicchia vuota le voci si sentono una per una e una ripete",
 "piano"
-],
-[
-"accendo il sintonizzatore non aggancia parole aggancia quello che c è sotto la sua voce il canto del primo momento basso che non si era mai fermato"
 ],
 [
 "accendo la taglierina e taglio la fibra che mi tiene le altre sentono il calore del getto e arrivano tutte insieme mi butto verso la gola di mezzo prima che mi trovino"
@@ -4154,9 +4521,6 @@
 "io io che ho inciso",
 "l ultima",
 "non è la lingua impersonale degli archivi qui qualcuno parla in prima persona"
-],
-[
-"apro la mano e appoggio il risuonatore ai piedi del sostegno il brusio non resta nell arnese si alza si allarga entra nelle pareti e per la prima volta le voci non si coprono le sento una per una una che chiede qualcosa in fretta una che conta una che ride piano poi rientrano nella nave e l arnese resta lì spento un pezzo di pavimento come un altro sul bordo del visore la cifra dell aria smette di scendere la figura non dice niente"
 ],
 [
 "ascolto il brusio della nave che non smette e il mio fiato nel casco"
@@ -4169,9 +4533,6 @@
 ],
 [
 "camera sopra la luce gialla su"
-],
-[
-"chiudo gli occhi quando li riapro appena la figura si sta raccogliendo i bordi rientrano la luce si stringe in un punto e il punto scende piano sul sostegno al centro della stanza lì adesso c è il seme che avevo dato alla porta la luce ci entra dentro e si spegne"
 ],
 [
 "colonne di simboli e di numeri la matrice riconosce che sono numeri e si ferma lì"
@@ -4212,9 +4573,6 @@
 [
 "gli archivi si leggono interi un globo in disparte contiene un messaggio solo lasciato aperto per chi sarebbe venuto",
 "non leggerci tutti non potresti e non devi leggine uno e portalo via con te ne basta uno perché non sia stato invano"
-],
-[
-"gli mostro il sonaglio la figura lo guarda a lungo e quando riprende la voce è più bassa"
 ],
 [
 "gola buio il fruscio in fondo ovest"
@@ -4323,9 +4681,6 @@
 "il sintonizzatore torna sull eco già nota ma non si ferma la frequenza scende sotto la soglia di prima e dal fondo viene su un secondo strato più nudo lo xeno botanico con un filo di voce più fermo"
 ],
 [
-"il sostegno lo lascia andare appena lo tocco me lo infilo nella tasca sul petto della tuta dove lo sento premere a ogni respiro"
-],
-[
 "il vestibolo trema a ovest la gola larga è crollata dove c era il passaggio per il corridoio c è un tappo di materia schiacciata a est la porta interna è aperta sulla camera sotto la gola di mezzo"
 ],
 [
@@ -4346,22 +4701,10 @@
 "intorno nel buio il groviglio si avvicina piano al poco calore che mi resta"
 ],
 [
-"l altare è già aperto"
-],
-[
 "l elenco è finito dopo l ultimo nome nella cuffia resta solo il brusio"
 ],
 [
 "l ultima eco di questo cristallo l ho già estratta non c è altro"
-],
-[
-"l ultimo pilastro si sveglia dal basso una fascia alla volta 1 su quattro per ora il resto della corrente lo prende dalla mia tuta"
-],
-[
-"l ultimo pilastro si sveglia dal basso una fascia alla volta 2 su quattro per ora il resto della corrente lo prende dalla mia tuta"
-],
-[
-"l ultimo pilastro si sveglia dal basso una fascia alla volta 3 su quattro per ora il resto della corrente lo prende dalla mia tuta"
 ],
 [
 "la camera trema sopra di me la parete si è riaperta il varco e in fondo al varco la luce gialla del boccaporto dal bordo pende ancora il resto del mio cavo di sicurezza"
@@ -4378,16 +4721,6 @@
 [
 "la cifra è rossa la tuta fa da sola quello che le hanno insegnato stacca i canali secondari e sul visore compare la scritta che speravo di non leggere",
 "niente ascolto niente traduzione finché non le do altra aria anche il faro scende al minimo da solo"
-],
-[
-"la figura non muove le labbra ma le parole mi si aprono dentro la testa limpide e intere"
-],
-[
-"la figura non muove le labbra ma le parole mi si aprono nella mente",
-"non c è rimprovero"
-],
-[
-"la figura tace per un tempo che non so misurare sento soltanto la nave un ronzio lontano il mio fiato nel casco qualcosa che si assesta poi la voce riprende come se non avesse mai smesso"
 ],
 [
 "la firma si apre poche righe scritte come si parla",
@@ -4532,9 +4865,6 @@
 ],
 [
 "nella serra su una placca le mie due lettere ci sono già accanto alle sue"
-],
-[
-"nella voce non c è rimprovero"
 ],
 [
 "non c è nessuna mappa proiettata da tradurre il ponte è ancora inerte"
@@ -4710,9 +5040,6 @@
 ],
 [
 "una pausa e dietro di lui il magazzino"
-],
-[
-"una pausa lunga"
 ],
 [
 "una rete fine sotto la superficie accesa di una luce fredda che va avanti a me"
