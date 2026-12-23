@@ -257,8 +257,8 @@ Nel gioco 31 prese nuove e `PO-030` rifatta, **444 su 617** (documento 41, §5).
 3. **Quando arrivano i finali** (`FI-R1.wav`, `FI-V16.wav`…, o un blocco intero, `FI-V.wav`, da dividere nei silenzi):
    `voce_william.py` non li conosce e li elenca fra i file senza sigla. Vanno in `audio/musica-ia/FP/FP-R1.mp3` al posto della voce
    provvisoria, con i tempi delle parole in `app/src/finali/voci.ts` (la testa di `strumenti/finali/voce_provvisoria.py`): lo
-   strumento che lo fa è da scrivere allora. «W. T. Eriksonn» si legge «doppia vu, ti, Èriksonn», come la firma: scelta mia, da
-   confermare con l’autore se la sente diversa.
+   strumento che lo fa è da scrivere allora. Nella riga del registro «W. T. Eriksonn» si dice «William ti Èriksonn» (l’autore, 23
+   dicembre: «anche se è scritto W. T. preferirei che lui dicesse William Ti»), come fa già la voce provvisoria.
 4. **`ME-011`** («L’altare è già aperto.») è registrata e nessuno può sentirla, come `ME-017` e `ME-054` (qui sotto, punto 3):
    aperto l’altare il disco non c’è più. Consiglio: lasciarla, non fa danno.
 

@@ -484,7 +484,8 @@ def pagine_davanti(tot):
         ["14 marzo 2105", "«quattordici marzo duemilacentocinque».", "SM: il registro di bordo"],
         ["W. T.", "«doppia vu, ti»: la firma di William, le sue iniziali, in fondo alla sua ultima riga del registro "
                   "(«Settimana sei. Stiva vuota. Nessun contatto. W. T.»).", "SM: il registro di bordo"],
-        ["Operatore W. T. Eriksonn", "«operatore doppia vu, ti, Èriksonn», con l’accento sulla E.", "FI: la riga del registro"],
+        ["Operatore W. T. Eriksonn", "«operatore William ti Èriksonn», con l’accento sulla E. Sullo schermo resta scritto "
+                                     "W. T., ma il nome si dice.", "FI: la riga del registro"],
         ["L.V.", "«elle vu», lettera per lettera: le iniziali dell’uomo nella serra.", "VI: la placca"],
         ["QUI PRIMA. IL SEME. NON SIAMO S—", "Graffiato sulla placca. La «S—» si interrompe: una esse che non "
                                              "diventa parola.", "VI: la placca"],
@@ -637,7 +638,7 @@ def appendici():
     ])
     st += [p("Prese da Simone il 18 e il 19 novembre 2026:")]
     st += punti([
-        "<b>La firma W. T.</b> si legge «doppia vu, ti».",
+        "<b>La firma W. T.</b>, da sola in fondo alla pagina del registro, si legge «doppia vu, ti».",
         "<b>La cifra dell’aria</b> sul visore («ARIA 28%») la legge la voce della tuta, non William: nelle frasi "
         "dove c’era la cifra adesso c’è la scritta del visore, in grigio, e le frasi sono state ritoccate perché "
         "stiano in piedi senza. Le cifre da zero a cento non sono più da registrare.",
@@ -646,7 +647,7 @@ def appendici():
     st += [p("Prese da Simone nel dicembre 2026, con le scene dei finali:")]
     st += punti([
         "<b>La riga del registro di bordo</b> che chiude i finali la scrive e la legge William, come un capitano il suo "
-        "diario. Prima era del computer di bordo.",
+        "diario. Prima era del computer di bordo. «W. T. Eriksonn» lì si dice «William ti Èriksonn».",
         "<b>I finali</b> si registrano frase per frase: ogni finale ha la sua scena, e ogni frase la sua immagine.",
     ])
     return st
@@ -659,7 +660,8 @@ def nota_dei_finali():
             p("Leggile in fila, come un discorso solo, con lo stesso fiato da cima a fondo. Un file per frase. Se ti viene più "
               "naturale, registra <b>tutto un blocco in un file solo</b>, con due secondi di silenzio fra una frase e l’altra, e "
               "dagli il nome del blocco (<font name='Segno-B'>FI-V.wav</font>): lo dividiamo noi, nei silenzi."),
-            p("L’ultima frase dei finali è la riga del <b>registro di bordo</b>. Adesso è tua: William la scrive e la legge."),
+            p("L’ultima frase dei finali è la riga del <b>registro di bordo</b>. Adesso è tua: William la scrive e la legge. "
+              "«Operatore W. T. Eriksonn» si dice «operatore <b>William ti</b> Èriksonn»."),
             Spacer(1, 6)]
 
 
