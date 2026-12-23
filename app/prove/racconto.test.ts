@@ -5,6 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { parole, presaDellaRisposta, risposteDa, SOSTA } from "../src/gioco/racconto.ts";
+import { FRASI } from "../src/finali/frasi.ts";
 
 const tabella = JSON.parse(readFileSync(new URL("../src/motore/racconto.json", import.meta.url), "utf8")) as {
   impronta_fav: string;
@@ -37,6 +38,18 @@ test("ogni presa della tabella ha il suo file, e la tabella viene dal copione di
   assert.deepEqual(tabella.pezzi.find((p) => p.id === "SM-030")?.file_parti, ["SM-030-p1", "SM-030-p2", "SM-030-p3"]);
   // il coro delle gole: tre parti, e le due voci della nave in mezzo
   assert.deepEqual(tabella.pezzi.find((p) => p.id === "IN-079")?.file_parti, ["IN-079-p1", "IN-079-p2", "IN-079-p3"]);
+});
+
+test("i finali nel copione di Leonardo sono le frasi delle scene, una per presa, parola per parola", () => {
+  const copione = JSON.parse(readFileSync(new URL("../../doppiaggio/william/copione.json", import.meta.url), "utf8")) as {
+    finali: { blocchi: { id: string; prese: { id: string; pezzi: { william: string }[] }[] }[] };
+  };
+  const contesti = JSON.parse(readFileSync(new URL("../../doppiaggio/william/contesti.json", import.meta.url), "utf8")) as Record<string, { vede?: Record<string, string> }>;
+  const prese = copione.finali.blocchi.flatMap((b) => b.prese.map((q) => [q.id.replace("FI-", ""), q.pezzi[0].william]));
+  const perSigla = (a: string[], b: string[]) => a[0].localeCompare(b[0]);
+  assert.deepEqual(prese.sort(perSigla), FRASI.map((f) => [f.id, f.testo]).sort(perSigla), "rifare il copione: python strumenti/audio/copione_william.py");
+  // e di ogni frase il copione dice che cosa si vede
+  for (const b of copione.finali.blocchi) for (const q of b.prese) assert.ok(contesti[b.id]?.vede?.[q.id.replace("FI-", "")], `${q.id}: manca quello che si vede (contesti.json)`);
 });
 
 test("le risposte dei dialoghi: la presa giusta per la risposta a schermo, niente per quelle non registrate", () => {

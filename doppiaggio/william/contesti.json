@@ -388,33 +388,118 @@
   "titolo": "Vestibolo, camera, scafo, stiva",
   "contesto": "L’ultima corsa verso casa: il vestibolo che trema, la gola larga crollata, la camera con la luce gialla del boccaporto sopra, lo scafo, la stiva. Con poca aria: «Camera. Sopra, la luce gialla. Su.»"
  },
- "FI-01": {
+ "FI-R": {
   "titolo": "Il ritorno a bordo e il risveglio",
-  "contesto": "Il portello si chiude, il casco via, l’aria fredda della stiva nei polmoni: aria di casa. William crolla, dorme, si sveglia in plancia: fuori non c’è niente. Forse la massa non è mai esistita. Comune a tutti i finali in vita."
+  "contesto": "Il portello si chiude, il casco via, l’aria fredda della stiva nei polmoni: aria di casa. William crolla, dorme, si sveglia in plancia: fuori non c’è niente. Forse la massa non è mai esistita. Vale per cinque finali su sei, e si registra una volta sola.",
+  "vede": {
+   "R1": "la camera di compensazione, da dentro il casco",
+   "R2": "il casco che si sfila",
+   "R3": "la stiva, sfocata",
+   "R4": "la caduta, fino al nero",
+   "R5": "la plancia che sale dal nero",
+   "R6": "l’oblò con le sole stelle, il radar che gira a vuoto",
+   "R7": "da fuori, il muso della nave e il lanciarpioni chiuso",
+   "R8": "da fuori, la nave piccola e sola nel cielo"
+  }
  },
- "FI-02": {
-  "titolo": "Finale: La prima nota",
-  "contesto": "William ha il seme e non il risuonatore, ha ascoltato a fondo la nave e ha riconosciuto la nota. Nel pugno il seme si accende di verde e batte a tempo con il re del reattore. Due cose che tengono la stessa nota: «Basta così.»"
- },
- "FI-03": {
+ "FI-V": {
   "titolo": "Finale: Vivi",
-  "contesto": "Il seme nel pugno, che batte di luce verde. William lo posa sul ripiano davanti alla poltrona e riparte. Le righe che cambiano ricordano quello che ha fatto laggiù. «Il silenzio della plancia, per la prima volta, non mi basta.»"
+  "contesto": "Il seme nel pugno, che batte di luce verde. William lo posa sul ripiano davanti alla poltrona e riparte. Le frasi che cambiano (FI-V5…FI-V9, FI-V13) ricordano quello che ha fatto laggiù. «Il silenzio della plancia, per la prima volta, non mi basta.»",
+  "vede": {
+   "V1": "il guanto chiuso, fermo",
+   "V2": "il pugno che si apre, piano",
+   "V3": "il seme spento nel palmo",
+   "V4": "il seme che si accende, si spegne, torna",
+   "V5": "il seme nel palmo, che batte",
+   "V6": "il seme nel palmo, che batte",
+   "V7": "il seme nel palmo, che batte",
+   "V8": "il seme nel palmo, che batte",
+   "V9": "il seme nel palmo, che batte",
+   "V10": "la plancia intera, e nel guanto un punto verde",
+   "V11": "il seme sul ripiano, davanti alla poltrona",
+   "V12": "il seme sul ripiano, che batte",
+   "V13": "la spia della radio che chiama",
+   "V14": "gli schermi che si risvegliano, uno per ogni gesto",
+   "V15": "da fuori, i motori che si accendono e la nave che parte",
+   "V16": "la riga che si scrive sul registro di bordo"
+  }
  },
- "FI-04": {
+ "FI-N": {
+  "titolo": "Finale: La prima nota",
+  "contesto": "Comincia come «Vivi», con le stesse prese, e finisce con queste quattro. William ha ascoltato a fondo la nave e ha riconosciuto la nota: il seme batte a tempo con il re del reattore. Due cose che tengono la stessa nota: «Basta così.»",
+  "vede": {
+   "N1": "lo schermo del reattore, una linea che si alza in un’onda",
+   "N2": "il seme sul ripiano, che batte con la luce del reattore",
+   "N3": "la plancia che si spegne: restano il seme e l’onda",
+   "N4": "le due luci, ferme"
+  }
+ },
+ "FI-S": {
   "titolo": "Finale: La stiva piena",
-  "contesto": "Ha portato via il risuonatore, non il seme. Yusuf trova un compratore su Ganimede, il margine torna verde. Ma la notte, in stiva, il risuonatore continua a dire nomi. Il successo che pesa."
+  "contesto": "Ha portato via il risuonatore, non il seme. Yusuf trova un compratore su Ganimede, il margine torna verde. Ma la notte, in stiva, il risuonatore continua a dire nomi. Il successo che pesa.",
+  "vede": {
+   "S1": "la stiva vuota, il risuonatore sopra una cassa",
+   "S2": "il risuonatore da vicino, le vene che si accendono",
+   "S3": "la radio: chiama Yusuf",
+   "S4": "la radio: chiama William",
+   "S5": "la radio, accesa",
+   "S6": "la lancetta del margine che sale al verde",
+   "S7": "la stiva di notte, piena di casse",
+   "S8": "dall’oblò, soltanto stelle",
+   "S9": "la riga che si scrive sul registro di bordo"
+  }
  },
- "FI-05": {
+ "FI-D": {
   "titolo": "Finale: Doppio fondo",
-  "contesto": "Il seme e il risuonatore, tutti e due. Le voci le vende; il seme lo tiene nascosto, in una teca, e a nessuno dice che esiste. Una vita doppia, detta senza giudicarsi."
+  "contesto": "Il seme e il risuonatore, tutti e due. Le voci le vende; il seme lo tiene nascosto, in una teca, e a nessuno dice che esiste. Una vita doppia, detta senza giudicarsi.",
+  "vede": {
+   "D1": "il pugno chiuso",
+   "D2": "il pugno aperto, il seme spento",
+   "D3": "la mano ferma, il seme spento",
+   "D4": "il risuonatore, che su «vendo» si spegne",
+   "D5": "la lancetta del margine che sale al verde",
+   "D6": "il cassetto che si chiude sul seme. Resta sospesa: la frase continua sull’immagine dopo",
+   "D7": "la teca, di notte",
+   "D8": "la teca, e una luce verde che batte e si spegne",
+   "D9": "la riga che si scrive sul registro di bordo"
+  }
  },
- "FI-06": {
+ "FI-M": {
   "titolo": "Finale: Mani vuote",
-  "contesto": "Né il seme né il risuonatore: lo scanner non ha registrazioni, il visore ha solo la cifra dell’aria consumata. Restano sei settimane di stiva vuota. «Per oggi, basta quella.» Rassegnazione quieta."
+  "contesto": "Né il seme né il risuonatore: lo scanner non ha registrazioni, il visore ha solo la cifra dell’aria consumata. Restano sei settimane di stiva vuota. «Per oggi, basta quella.» Rassegnazione quieta.",
+  "vede": {
+   "M1": "i due guanti sopra la console",
+   "M2": "i guanti che si aprono, vuoti",
+   "M3": "lo schermo dello scanner. Resta sospesa: la frase continua sull’immagine dopo",
+   "M4": "il radar, vuoto. Resta sospesa",
+   "M5": "il casco posato, e sulla visiera la cifra dell’aria",
+   "M6": "la mano aperta, senza il seme",
+   "M7": "la mano aperta, senza il seme",
+   "M8": "la radio, spenta",
+   "M9": "la griglia dell’aria, in alto sulla paratia",
+   "M10": "lo sguardo che scende sull’oblò, alle stelle",
+   "M11": "la riga che si scrive sul registro di bordo"
+  }
  },
- "FI-07": {
+ "FI-L": {
   "titolo": "Finale: Due lettere (l’aria finisce)",
-  "contesto": "La cifra va a zero. William si siede, contro una parete o sullo scafo, e se ha la taglierina incide due lettere, il nome intero no. L’ultimo respiro, calmo. È l’unico finale in cui muore."
+  "contesto": "La cifra va a zero. William si siede, contro una parete o sullo scafo, e se ha la taglierina incide due lettere, il nome intero no. L’ultimo respiro, calmo. È l’unico finale in cui muore.",
+  "vede": {
+   "L1": "da dentro il casco, la cifra a zero e il visore che si spegne",
+   "L2": "il visore spento",
+   "L3": "lui seduto sullo scafo, la nave a pochi metri",
+   "L4": "lui seduto contro una parete del relitto",
+   "L5": "il groviglio che entra dai bordi",
+   "L6": "la mano che porta la taglierina allo scafo",
+   "L7": "la mano che porta la taglierina alla parete",
+   "L8": "la punta che incide la prima lettera. Staccata: la voce aspetta la mano",
+   "L9": "la punta che incide la seconda. Staccata",
+   "L10": "le due lettere, ancora calde. Staccata",
+   "L11": "i guanti in grembo, fermi",
+   "L12": "la placca della serra, con le due firme",
+   "L13": "da fuori, il relitto che se ne va verso il Sole",
+   "L14": "le lettere nel buio, e un faro che le tocca"
+  }
  },
  "EC-01": {
   "titolo": "Il Sintonizzatore; le pareti del corridoio",

@@ -113,6 +113,8 @@ ha le 205 ancora da registrare; il rapporto è quello del 18 dicembre. L’autor
 `SM-077` si dice a Leonardo con il copione e il rapporto della prossima consegna.
 
 Il 23 dicembre sono entrate `PO-036`…`PO-080` (il colloquio con l’Anziano), `ME-011` e le quattro rifatte, giuste
-(`ME-039a`, `b`, `c` e `PO-030`): ora sono **444 su 617, il 72,0 %**, e l’atto IV è completo. Restano 173 prese, con
-`ME-029` e `SM-077` nel testo nuovo. Il copione e il rapporto si rifanno dopo le risposte dell’autore su due parole
-(`PO-036` «tuta», `PO-064` «Gli ho lasciato»).
+(`ME-039a`, `b`, `c` e `PO-030`): 444 prese nel gioco, l’atto IV è completo. L’autore ha ascoltato i punti dubbi: niente da
+rifare. Lo stesso giorno il capitolo dei finali è diventato **una presa per ogni frase delle scene** (`FI-R1`…`FI-L14`, 71 frasi
+dalla tabella del gioco, con la riga del registro di bordo): le prese in tutto sono 655, e siamo a **444 su 655, il 67,8 %, il
+74,0 % delle parole**. Il PDF ha le 211 da registrare, con `ME-029` e `SM-077` nel testo nuovo; il rapporto è quello del 23
+dicembre. Sono questi da mandare a Leonardo.

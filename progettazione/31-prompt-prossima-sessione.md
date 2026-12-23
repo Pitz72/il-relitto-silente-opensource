@@ -20,7 +20,9 @@ Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
 Aggiornato il 23 dicembre 2026: **la consegna di Leonardo del 23 dicembre è nel gioco**, 32 prese (il colloquio con l’Anziano,
 `ME-011`, le quattro rifatte): 444 su 617, il 72,0 %, e l’atto IV è completo. William e l’Anziano adesso si alternano, nell’ordine
-del testo. Quello che manca è in «La consegna del 23 dicembre 2026», subito sotto «Da verificare». Nessuna beta.
+del testo; l’autore ha ascoltato tutto («ok», punto per punto). Il copione (211 prese, con i finali divisi frase per frase) e il
+rapporto del 23 dicembre sono in Download, da mandare a Leonardo. I dettagli sono in «La consegna del 23 dicembre 2026», subito
+sotto «Da verificare». Nessuna beta.
 Prima, il 18 dicembre 2026, in mattinata: **le due consegne di Leonardo del 17 e del 18 dicembre sono nel gioco**, 75 prese
 nuove (`ME-012`…`ME-056`, `PO-001`…`PO-035c`): ora 413 su 617, con il copione e il rapporto rifatti. Le domande aperte per l’autore sono in «Le consegne del 17 e
 18 dicembre», subito sotto «Da verificare». Nessuna beta.
@@ -246,13 +248,18 @@ l’avviso di GitHub su `glib`: gli avvisi di Dependabot sono tutti risolti, nes
 
 Nel gioco 31 prese nuove e `PO-030` rifatta, **444 su 617** (documento 41, §5). Da fare, in ordine:
 
-1. **Le risposte dell’autore alla pagina d’ascolto** (`consegne/Ascolto Anziano e William 2026-12-23/ascolta.html`): due parole
-   (`PO-036` «tuta», che Whisper sente «tota»; `PO-064` «Gli ho lasciato un segno», che sente «Io ho lasciato») e quattro scene
-   del colloquio, per l’ordine, le pause e la voce dell’Anziano, alzata di 5 dB.
-2. **Il copione e il rapporto per Leonardo**, dopo quelle risposte: 173 prese da registrare. `ME-029` e `SM-077`, con il testo
-   cambiato, sono già in `DA_RIFARE` ed `ERRORI` di `copione_pdf.py`; se l’autore boccia una delle due parole, si aggiunge lì.
-   Le `NOTE` di `rapporto_william_pdf.py` sono ancora quelle del 18 dicembre: vanno riscritte per questa consegna.
-3. **`ME-011`** («L’altare è già aperto.») è registrata e nessuno può sentirla, come `ME-017` e `ME-054` (qui sotto, punto 3):
+1. ~~Le risposte dell’autore alla pagina d’ascolto~~ **Date lo stesso giorno, tutte «ok»**: le due parole (`PO-036` «tuta», `PO-064`
+   «Gli») e le quattro scene, con l’Anziano alzato di 5 dB. Niente da rifare.
+2. ~~Il copione e il rapporto~~ **Fatti**, del 23 dicembre, in Download: 211 prese da registrare, 4.099 parole. 444 su 655, il 67,8 %
+   delle prese e il **74,0 % delle parole**: il conto delle prese è cambiato perché **i finali adesso sono le 71 frasi delle scene**
+   (documento 43), con la riga del registro di bordo letta da William, al posto delle 33 prese lunghe di prima (934 parole invece
+   di 1.216). Da rifare `ME-029` e `SM-077`, con il testo cambiato: il copione e il rapporto lo dicono a Leonardo.
+3. **Quando arrivano i finali** (`FI-R1.wav`, `FI-V16.wav`…, o un blocco intero, `FI-V.wav`, da dividere nei silenzi):
+   `voce_william.py` non li conosce e li elenca fra i file senza sigla. Vanno in `audio/musica-ia/FP/FP-R1.mp3` al posto della voce
+   provvisoria, con i tempi delle parole in `app/src/finali/voci.ts` (la testa di `strumenti/finali/voce_provvisoria.py`): lo
+   strumento che lo fa è da scrivere allora. «W. T. Eriksonn» si legge «doppia vu, ti, Èriksonn», come la firma: scelta mia, da
+   confermare con l’autore se la sente diversa.
+4. **`ME-011`** («L’altare è già aperto.») è registrata e nessuno può sentirla, come `ME-017` e `ME-054` (qui sotto, punto 3):
    aperto l’altare il disco non c’è più. Consiglio: lasciarla, non fa danno.
 
 ### Le consegne del 17 e 18 dicembre 2026

@@ -12,9 +12,13 @@
 # Non è di William: il prologo e la scatola nera (L.V.), l’Anziano (anche i rami «[se …]» che cadono in mezzo alle
 # sue virgolette), Yusuf, le voci della nave (le loro battute e le
 # varianti brevi delle registrazioni), la voce di servizio (la tuta, lo scanner, la matrice, i suggerimenti), il
-# nome di chi parla davanti alle voci della nave («IL NAVARCA:»), la riga del registro di bordo che chiude i
-# finali (la dice il computer di bordo, con la voce di servizio: William il suo nome non lo dice mai), i messaggi
-# del motore.
+# nome di chi parla davanti alle voci della nave («IL NAVARCA:»), i messaggi del motore.
+#
+# I finali li racconta la loro scena, una frase per immagine (documento 43): le prese di Leonardo sono quelle frasi,
+# dalla stessa tabella che usa il gioco (app/src/finali/frasi.ts), con la riga del registro di bordo, che è sempre di
+# William (l’autore, 6 dicembre 2026). Stanno in copione.json sotto «finali», con le sigle della scena (FI-R1, FI-V16…).
+# Il capitolo che viene da finali.fav (FI-001…) resta fra gli altri con il segno «alle_scene»: serve al ponte, che deve
+# sapere quali parole sono di William, e non si registra.
 #
 # Le frasi che cambiano con la partita («[se …]…[altrimenti]…[fine]») si dividono in pezzi: ogni pezzo è una presa,
 # e il gioco li monta. Le prese uguali si registrano una volta sola.
@@ -25,6 +29,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -431,6 +436,42 @@ def con_le_cifre(pezzi):
     return out
 
 
+# I finali come li dicono le loro scene: un blocco per finale, con la lettera delle sue frasi.
+SCENE = [("R", "Il ritorno a bordo e il risveglio"), ("V", "Vivi"), ("N", "La prima nota"), ("S", "La stiva piena"),
+         ("D", "Doppio fondo"), ("M", "Mani vuote"), ("L", "Due lettere")]
+
+
+def finali_delle_scene():
+    """Il capitolo dei finali per Leonardo: una presa per ogni frase della scena, dalla tabella che usa il gioco
+    (app/src/finali/frasi.ts). Una prova in node (racconto.test.ts) controlla che dicano le stesse parole."""
+    js = "import { FRASI } from './app/src/finali/frasi.ts'; console.log(JSON.stringify(FRASI));"
+    r = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "--input-type=module", "-e", js],
+                       cwd=RADICE, capture_output=True, text=True, encoding="utf-8", check=True)
+    frasi, blocchi = json.loads(r.stdout), []
+    for lettera, titolo in SCENE:
+        prese = []
+        for f in (f for f in frasi if re.fullmatch(lettera + r"\d+", f["id"])):
+            quando = []
+            if f.get("se"):
+                quando.append(f"solo se {f['se']}")
+            if f.get("invece"):
+                quando.append(f"al posto di FI-{f['invece']}")
+            if f.get("con"):
+                quando.append("dopo " + " o ".join(f"FI-{x}" for x in f["con"]))
+            if lettera == "V" and "prima-nota" in f.get("solo", ()):
+                quando.append("anche in «La prima nota»")
+            sigla, testo = f"FI-{f['id']}", f["testo"]
+            prese.append({"id": sigla, "tipo": "scena", "soggetto": "", "condizione": ", ".join(quando) or None,
+                          "riga": "frasi.ts", "pezzi": [{"condizione": None, "segmenti": [("william", testo, "")],
+                                                         "william": testo, "id": sigla}]})
+        blocchi.append({"id": f"FI-{lettera}", "titolo": f"I FINALI · {titolo}", "sezione": "I FINALI", "sotto": titolo,
+                        "note": [], "prese": prese})
+    quante = sum(len(b["prese"]) for b in blocchi)
+    if quante != len(frasi):
+        sys.exit(f"le frasi delle scene sono {len(frasi)}, e nei blocchi ne entrano {quante}: manca una lettera in SCENE")
+    return {"sigla": "FI", "titolo": "I finali", "file": "app/src/finali/frasi.ts", "blocchi": blocchi}
+
+
 def main():
     ponte, frammenti = carica_ponte()
     viste = {}
@@ -493,10 +534,12 @@ def main():
         for k, b in enumerate(divisi):
             b["id"] = f"{sigla}-{k + 1:02d}"
         capitoli.append({"sigla": sigla, "titolo": titolo, "file": nome, "blocchi": divisi})
+        if nome == "finali.fav":
+            capitoli[-1]["alle_scene"] = True      # non si registra così: le prese sono le frasi delle scene
     os.makedirs(USCITA, exist_ok=True)
     impronta = hashlib.sha256("".join(open(os.path.join(STORIA, f), encoding="utf-8").read()
                                       for f, _, _ in CAPITOLI).encode()).hexdigest()
-    dati = {"impronta_fav": impronta, "totali": tot, "capitoli": capitoli}
+    dati = {"impronta_fav": impronta, "totali": tot, "capitoli": capitoli, "finali": finali_delle_scene()}
     if "--stato" in sys.argv:
         for c in capitoli:
             print(f"{c['sigla']}  {len(c['blocchi']):3} blocchi  {sum(len(b['prese']) for b in c['blocchi']):4} prese  {c['titolo']}")

@@ -111,7 +111,7 @@ S = {
 }
 
 CHI = {"servizio": "voce di servizio", "registro": "computer di bordo", "etichetta": "", "breve": "registrazione"}
-TIPI = {"descrizione": "Descrizione", "risposta": "Quando chi gioca scrive", "evento": "Quando succede",
+TIPI = {"scena": "Si vede:", "descrizione": "Descrizione", "risposta": "Quando chi gioca scrive", "evento": "Quando succede",
         "demone": "Ogni tanto, da sé", "dopo": "Più tardi", "battuta": "Nel dialogo", "opzione": "Risposta nel dialogo",
         "finale": "Finale"}
 
@@ -159,6 +159,8 @@ def battuta(pezzo):
 def descrivi_presa(p):
     tipo = TIPI.get(p["tipo"], p["tipo"])
     cosa = p["soggetto"] or ""
+    if p["tipo"] == "scena":               # una frase di un finale: l'immagine su cui sta, e in quali partite c'è
+        return f"{tipo} {cosa}" + (f" · {p['condizione'].replace(chr(39), '’')}" if p.get("condizione") else "")
     if p["tipo"] == "battuta":
         nome = cosa.split(" · ")[0].replace("'", "’")
         nome = {"L’anziano": "l’Anziano", "L’eco": "l’eco del Piccolo"}.get(nome, nome)
@@ -389,8 +391,8 @@ def pagine_davanti(tot):
         ["Blocchi di contesto", str(tot["blocchi"])],
         ["Prese da registrare", f"{tot['da_registrare']} (più {tot['uguali']} uguali ad altre, che non si registrano)"],
         ["Parole da registrare", f"circa {tot['parole_da_registrare']:,}".replace(",", ".")],
-        ["Frasi dette ad alta voce", f"{tot['parlato']} (le risposte nei dialoghi)"],
-        ["Parole lette fra «»", f"circa {tot['citazione']} (incisioni tradotte, scritte, la firma sul registro)"],
+        *([["Frasi dette ad alta voce", f"{tot['parlato']} (le risposte nei dialoghi)"]] if tot["parlato"] else []),
+        ["Parole lette fra «»", f"circa {tot['citazione']} (le incisioni tradotte, le scritte)"],
         ["Durata stimata", f"circa {durata(tot['minuti'])} di parlato finito"],
     ], [5 * cm, 11.5 * cm]))
 
@@ -418,8 +420,8 @@ def pagine_davanti(tot):
         "teatro.",
         "<b>I momenti forti</b> (l’uomo nella serra, il nido del Piccolo, l’Anziano, i finali) si dicono piano. "
         "L’emozione resta sotto, come nella vita di uno che vive solo da anni.",
-        "<b>Il suo nome non lo dice mai.</b> Lo dice Yusuf, e lo legge il computer di bordo nella riga del "
-        "registro che chiude ogni finale. Sulle sue pagine del registro William firma con le iniziali, W. T.",
+        "<b>Il suo nome</b> lo dice soltanto quando legge il registro di bordo: nell’apertura, che hai già "
+        "registrato, e nella riga che chiude i finali. Nel resto del gioco non lo dice mai.",
         "<b>Detto ad alta voce.</b> Le risposte nei dialoghi sono le sole frasi che William pronuncia davvero. A "
         "Yusuf parla alla radio, al microfono, come a uno che conosce da vent’anni e a cui deve dei soldi. "
         "All’Anziano parla dentro il casco, a una voce che gli si apre nella testa. Al Piccolo risponde come a un "
@@ -460,14 +462,14 @@ def pagine_davanti(tot):
            p("Molti testi del gioco hanno parti che ci sono soltanto in certe partite. Il copione le divide in due "
              "modi:"),
            *punti(["<b>A pezzi</b>, quando le parti che cambiano sono frasi intere. Ogni pezzo è una presa a sé, con "
-                   "la stessa sigla e una lettera (<font name='Segno-B' color='#1F5C73'>FI-002a</font>, "
-                   "<font name='Segno-B' color='#1F5C73'>FI-002b</font>…): il gioco li monta uno dopo l’altro. "
+                   "la stessa sigla e una lettera (<font name='Segno-B' color='#1F5C73'>FU-002a</font>, "
+                   "<font name='Segno-B' color='#1F5C73'>FU-002b</font>…): il gioco li monta uno dopo l’altro. "
                    "Sopra ogni pezzo c’è scritto se c’è sempre o soltanto in certi casi. Leggili come parti di un "
                    "unico discorso: lo stesso tono, lo stesso fiato, e un piccolo respiro fra l’uno e l’altro.",
                    "<b>Intere</b>, quando la parte che cambia sta dentro una frase. Allora la frase c’è due o più "
                    "volte, ogni volta completa, una per caso: sopra c’è scritto «intera» e la condizione."]),
-           p("Le pagine dei finali sono le più lunghe e hanno molti pezzi: lì vale la pena leggere prima il blocco "
-             "intero, poi registrarlo un pezzo alla volta.")]
+           p("I finali sono divisi frase per frase, perché ogni frase sta su un’immagine: come registrarli è scritto "
+             "all’inizio del loro capitolo.")]
 
     st.append(PageBreak())
     st += h1("Le pronunce", "pronunce")
@@ -482,6 +484,7 @@ def pagine_davanti(tot):
         ["14 marzo 2105", "«quattordici marzo duemilacentocinque».", "SM: il registro di bordo"],
         ["W. T.", "«doppia vu, ti»: la firma di William, le sue iniziali, in fondo alla sua ultima riga del registro "
                   "(«Settimana sei. Stiva vuota. Nessun contatto. W. T.»).", "SM: il registro di bordo"],
+        ["Operatore W. T. Eriksonn", "«operatore doppia vu, ti, Èriksonn», con l’accento sulla E.", "FI: la riga del registro"],
         ["L.V.", "«elle vu», lettera per lettera: le iniziali dell’uomo nella serra.", "VI: la placca"],
         ["QUI PRIMA. IL SEME. NON SIAMO S—", "Graffiato sulla placca. La «S—» si interrompe: una esse che non "
                                              "diventa parola.", "VI: la placca"],
@@ -505,7 +508,7 @@ def pagine_davanti(tot):
         "<b>Livello</b>: i picchi intorno a −6 dBFS, mai sopra −3. Non normalizzare.",
         "<b>Il silenzio della stanza</b>: all’inizio di ogni sessione, dieci secondi di silenzio, a microfono aperto.",
         "<b>Un file per presa</b>, con il nome della sigla: <font name='Segno-B'>SM-027.wav</font>, "
-        "<font name='Segno-B'>FI-002b.wav</font>. Se rifai una presa, <font name='Segno-B'>SM-027_2.wav</font>: "
+        "<font name='Segno-B'>FI-V3.wav</font>. Se rifai una presa, <font name='Segno-B'>SM-027_2.wav</font>: "
         "teniamo l’ultima, salvo una tua nota.",
         "<b>Un secondo di silenzio</b> prima e dopo ogni presa. I respiri restano: non tagliarli.",
         "<b>Gli a capo</b> dentro una presa sono un cambio di paragrafo: una pausa naturale, intorno a un secondo.",
@@ -619,10 +622,6 @@ def appendici():
                ["La voce di servizio", "La tuta e il gioco: PROTEZIONE VITALE, le scritte del visore, la cifra dell’aria, le letture dello "
                                        "scanner, la matrice di traduzione, i suggerimenti fra parentesi", "Google, la voce "
                                                                                                          "«Kira»"],
-               ["Il computer di bordo", "La riga del registro che chiude ogni finale («Registro di bordo, TSC-1972. "
-                                        "Operatore W. T. Eriksonn…»), quando chi gioca ci arriva", "la voce di servizio, "
-                                                                                                  "come altoparlante "
-                                                                                                  "della plancia"],
                ["I messaggi del gioco", "Le risposte automatiche ai comandi che il gioco non capisce", "nessuna, per ora"],
            ], [3.4 * cm, 8.4 * cm, 4.7 * cm])]
     st += [PageBreak()]
@@ -631,9 +630,7 @@ def appendici():
     st += punti([
         "<b>La sigla TSC-1972</b> si legge «ti esse ci, millenovecentosettantadue».",
         "<b>La firma sul registro</b> sono le iniziali: «Settimana sei. Stiva vuota. Nessun contatto. W. T.» "
-        "William legge «doppia vu, ti», e il suo nome resta non detto.",
-        "<b>La riga del registro di bordo</b> che chiude i finali la legge il computer di bordo, con la voce di "
-        "servizio: non è di William.",
+        "William legge «doppia vu, ti».",
         "<b>Le fasce del pilastro</b> (<font name='Segno-B'>ME-039a</font>, <font name='Segno-B'>b</font>, "
         "<font name='Segno-B'>c</font>): tre prese intere, una per numero. Non ci sono più numeri da registrare "
         "sospesi (18 dicembre 2026).",
@@ -646,12 +643,38 @@ def appendici():
         "stiano in piedi senza. Le cifre da zero a cento non sono più da registrare.",
         "<b>Le prese già consegnate</b> non sono più in questo copione.",
     ])
+    st += [p("Prese da Simone nel dicembre 2026, con le scene dei finali:")]
+    st += punti([
+        "<b>La riga del registro di bordo</b> che chiude i finali la scrive e la legge William, come un capitano il suo "
+        "diario. Prima era del computer di bordo.",
+        "<b>I finali</b> si registrano frase per frase: ogni finale ha la sua scena, e ogni frase la sua immagine.",
+    ])
     return st
+
+
+def nota_dei_finali():
+    """In testa al capitolo dei finali: come si registrano le frasi delle scene."""
+    return [p("Ogni finale ha una scena, come un piccolo film, e <b>ogni frase sta su un’immagine</b>: per questo qui le frasi "
+              "sono una per presa. Sopra ognuna c’è quello che si vede mentre la dici. Le pause le fa la scena."),
+            p("Leggile in fila, come un discorso solo, con lo stesso fiato da cima a fondo. Un file per frase. Se ti viene più "
+              "naturale, registra <b>tutto un blocco in un file solo</b>, con due secondi di silenzio fra una frase e l’altra, e "
+              "dagli il nome del blocco (<font name='Segno-B'>FI-V.wav</font>): lo dividiamo noi, nei silenzi."),
+            p("L’ultima frase dei finali è la riga del <b>registro di bordo</b>. Adesso è tua: William la scrive e la legge."),
+            Spacer(1, 6)]
+
+
+def capitoli_da_registrare(dati):
+    """I capitoli per Leonardo: al posto di quello che viene da finali.fav, i finali come li dicono le loro scene."""
+    return [dati["finali"] if c.get("alle_scene") else c for c in dati["capitoli"]]
 
 
 def main():
     dati = json.load(open(os.path.join(CARTELLA, "copione.json"), encoding="utf-8"))
     contesti = json.load(open(os.path.join(CARTELLA, "contesti.json"), encoding="utf-8"))
+    dati["capitoli"] = capitoli_da_registrare(dati)
+    for b in dati["finali"]["blocchi"]:
+        for q in b["prese"]:
+            q["soggetto"] = contesti[b["id"]]["vede"][q["id"].split("-")[1]]
     # via i pezzi già consegnati, e quelli uguali a un pezzo consegnato; poi le prese, i blocchi e i capitoli vuoti
     consegnate = 0
     for c in dati["capitoli"]:
@@ -667,15 +690,19 @@ def main():
     mancano = [b["id"] for b in blocchi if b["id"] not in contesti]
     if mancano:
         print("Blocchi senza contesto:", ", ".join(mancano))
-    da_registrare, parole = 0, 0
-    for b in blocchi:
-        for q in b["prese"]:
-            for z in q["pezzi"]:
-                if z["william"] and not z.get("uguale"):
-                    da_registrare += 1
-                    parole += len(re.findall(r"\w+", z["william"]))
-    tot = dict(dati["totali"], blocchi=len(blocchi), da_registrare=da_registrare, parole_da_registrare=parole,
-               minuti=round(parole / 145), consegnate=len(FATTE))
+    # i numeri di quello che resta: le prese, le uguali, le parole, quelle dette ad alta voce e quelle lette fra «»
+    conto = dict.fromkeys(("da_registrare", "uguali", "parole_da_registrare", "parlato", "citazione"), 0)
+    for q in (q for b in blocchi for q in b["prese"]):
+        for z in (z for z in q["pezzi"] if z["william"]):
+            if z.get("uguale"):
+                conto["uguali"] += 1
+                continue
+            conto["da_registrare"] += 1
+            conto["parole_da_registrare"] += len(re.findall(r"\w+", z["william"]))
+            conto["parlato"] += q["tipo"] == "opzione"
+            conto["citazione"] += sum(len(re.findall(r"\w+", s[1])) for s in z["segmenti"] if s[0] == "citazione")
+    da_registrare, parole = conto["da_registrare"], conto["parole_da_registrare"]
+    tot = dict(conto, blocchi=len(blocchi), minuti=round(parole / 145), consegnate=len(FATTE))
     doc = Copione(USCITA)
     toc = TableOfContents(levelStyles=[S["toc0"], S["toc1"]], dotsMinLevel=0)
     storia = copertina(tot)
@@ -684,6 +711,8 @@ def main():
     storia += pagine_davanti(tot)
     for c in dati["capitoli"]:
         storia += h1(c["titolo"], c["sigla"])
+        if c is dati["finali"]:
+            storia += nota_dei_finali()
         for b in c["blocchi"]:
             storia += blocco(b, contesti)
         storia.append(PageBreak())

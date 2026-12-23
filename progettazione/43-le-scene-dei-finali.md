@@ -544,6 +544,8 @@ riga si sente anche nel gioco installato, dove le frasi di William per ora si le
 
 **Da rifare prima che Leonardo registri i finali:** il PDF del copione, perché due frasi del capitolo sono cambiate
 (e forse una terza, la misura del seme: §9, punto 1).
+*Fatto il 23 dicembre 2026:* nel copione il capitolo dei finali è una presa per ogni frase delle scene (`FI-R1`, `FI-V16`…), con
+la riga del registro letta da William e, sopra ogni frase, quello che si vede (documento 41, §5).
 
 ## 15. La nuova versione, da vedere (6 dicembre 2026)
 

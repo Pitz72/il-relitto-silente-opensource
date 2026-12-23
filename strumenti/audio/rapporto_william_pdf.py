@@ -28,9 +28,10 @@ USCITA = os.path.join(cp.CARTELLA, "resoconti", f"Il Relitto Silente - A che pun
 # passata alla voce della tuta, e le frasi di William che la contenevano sono state riscritte senza.
 CAMBIATE = "le frasi che contenevano la cifra dell’aria"
 # Le note sulle consegne dell'ultima volta: che cosa abbiamo sistemato noi, perché Leonardo lo sappia.
-NOTE = {"ME-012 … ME-056, PO-001 … PO-035c": "Settantacinque prese nuove, e teniamo le seconde di EQ-021 e EQ-022, più vicine al bambino. In PO-026d la parentesi non era tua: bene averla saltata.",
-        "PO-037b, PO-038b, PO-058": "Non registrarle: sono frasi dell’Anziano, nel copione dell’11 dicembre per un errore nostro.",
-        "FASCE-0 … FASCE-3": "Non servono più: al loro posto ci sono ME-039a, b e c."}
+NOTE = {"PO-036 … PO-080, ME-011": "Tutte giuste, e il colloquio con l’Anziano è completo: nel gioco adesso tu e lui vi alternate. Con queste l’Atto IV è finito.",
+        "ME-039a, b, c e PO-030": "Rifatte, e giuste.",
+        "PO-038a, PO-078, PO-079": "Il silenzio che hai lasciato dove parla un altro va benissimo: il gioco si divide lì. Continua così.",
+        "I finali": "Il capitolo è nuovo: una presa per ogni frase, perché ogni frase sta su un’immagine. Sono di più ma più corte, un quarto di parole in meno. La riga del registro di bordo adesso la leggi tu. Come registrarli è scritto all’inizio del capitolo."}
 
 
 def numero(x, decimali=1):
@@ -42,7 +43,7 @@ def main():
     fatte = cp.FATTE                       # già senza quelle da rifare
     righe, tot, buone, parole_tot, parole_buone = [], 0, 0, 0, 0
     mancano_serie = []                     # le sigle senza file prima dell'ultima consegnata, capitolo per capitolo
-    for c in dati["capitoli"]:
+    for c in cp.capitoli_da_registrare(dati):
         sigle, n, f = [], 0, 0
         for b in c["blocchi"]:
             for q in b["prese"]:
@@ -66,13 +67,13 @@ def main():
     st = [Paragraph("Il Relitto Silente", cp.S["h1"]),
           Paragraph(f"Il doppiaggio di William · a che punto siamo · {DATA}", cp.S["h2"]),
           Spacer(1, 6),
-          cp.p(f"Ciao Leonardo, ecco il punto sulle prese. Nel gioco ce ne sono <b>{buone} su {tot}</b>, il "
-               f"<b>{numero(100 * buone / tot)} %</b> del copione (contando le parole, il "
-               f"{numero(100 * parole_buone / parole_tot)} %)"
+          cp.p(f"Ciao Leonardo, ecco il punto. Sei al <b>{numero(100 * parole_buone / parole_tot)} % delle parole</b> del "
+               f"copione. Nel gioco ci sono <b>{buone} prese su {tot}</b>, il {numero(100 * buone / tot)} %"
                + (", senza contare quelle da rifare" if cp.DA_RIFARE else "")
                + (". Tutte quelle che hai mandato sono nel gioco, tranne quelle da rifare qui sotto, e il formato va "
                   "benissimo." if cp.DA_RIFARE else ". Tutte quelle che hai mandato sono già nel gioco, e il formato va benissimo.")),
-          cp.p("Il copione allegato ha soltanto quello che resta da registrare, con le stesse sigle di prima.")]
+          cp.p("Il copione allegato ha soltanto quello che resta da registrare, con le stesse sigle di prima, tranne i "
+               "finali.")]
 
     if NOTE:
         st += [Paragraph("Dall’ultima consegna", cp.S["h2"])]

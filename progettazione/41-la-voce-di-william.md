@@ -153,15 +153,24 @@ pausa.» (`SM-038`) in cinque battute.
   incontro, le risposte), `colloquio()` in `collaudo/eventi.py`, che confronta battuta per battuta i punti del motore con
   il testo del gioco.
 - **L’ascolto**, reso dal motore: `consegne/Ascolto Anziano e William 2026-12-23/ascolta.html` (due parole e quattro
-  scene). In attesa dell’autore.
+  scene). **Ascoltato dall’autore lo stesso giorno, tutto approvato**: le due parole e le quattro scene, «ok» una per una.
+  Niente da rifare.
+
+**I finali nel copione** (23 dicembre 2026). Il capitolo che andava a Leonardo veniva da `finali.fav`: 33 prese lunghe, quattro
+delle quali quasi uguali, senza la riga del registro di bordo, che dal 6 dicembre è di William (documento 43, §16). Le scene
+invece hanno una frase per immagine. Adesso il capitolo è fatto delle loro 71 frasi, dalla stessa tabella del gioco
+(`finali_delle_scene` in `copione_william.py`, da `app/src/finali/frasi.ts`; una prova in `racconto.test.ts` le tiene uguali), con
+sopra ognuna quello che si vede (`vede` in `contesti.json`). Il capitolo vecchio resta in `copione.json` con il segno
+`alle_scene`: serve al ponte e non si stampa. Le prese in tutto passano da 617 a **655**, le parole diminuiscono: 444 su 655, il
+67,8 % delle prese e il 74,0 % delle parole. Nel gioco non è cambiato niente.
 
 **Quattrocentotredici, dal 18 dicembre 2026.** Le consegne del 17 e del 18 dicembre (`TransferNow-20261217iAExRzrB.zip`,
 42 file, e `TransferNow-202612184mrYAhey.zip`, 36 file): `ME-012`…`ME-056` e `PO-001`…`PO-035c`. Tutte a 24 bit, 48 kHz,
 mono; fondo intorno a −85 dBFS. Settantaquattro nel gioco: `ME-029` è uscita lo stesso giorno, perché
 l’autore ne ha cambiato il testo («Il proiettore non si ripara», al posto dell’ultimo «tu» del racconto). È uscita anche `SM-077`, del 18 novembre: il titolo sul lettore di ebook adesso è
 «…sione Sconosciuta», un’avventura vera di Bonaventura Di Bello (CHANGELOG, «Cambiato»). L’autore ha ascoltato i sette punti
-dubbi: **`PO-030` «dice schermo»**, al posto di «schema», ed è da rifare; «soglia» in `PO-029` «ha un piccolo difetto di
-pronuncia sulla “glia” ma va bene così»; `ME-034`, `ME-053` e `ME-018` vanno bene. Manca `ME-011` («L’altare è già aperto.»),
+dubbi: **`PO-030` «dice schermo»**, al posto di «schema», ed è da rifare; «soglia» in `PO-029`, `ME-034`,
+`ME-053` e `ME-018` vanno bene. Manca `ME-011` («L’altare è già aperto.»),
 rimasta indietro. Tre file avevano una storia loro:
 
 - `ME-039`, la frase delle fasce del pilastro: Leonardo ha lasciato nove decimi di silenzio al posto del numero, perché il
