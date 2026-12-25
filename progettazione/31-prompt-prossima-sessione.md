@@ -18,13 +18,13 @@
 
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
-Aggiornato il 25 dicembre 2026: **la revisione totale chiesta dall’autore è cominciata** (documento 44: sicurezza, codice e
-meccaniche di gioco; «ogni problema deve essere prima analizzato ed esposto e poi proposto il piano di fix»). Lette sei aree
-su diciotto: nessuna gravissima, **tre gravi, corrette lo stesso giorno** («Prima i tre gravi»): i costi d’aria falsi sui
-pulsanti, «Usa con…» nei due versi (nove regole in fondo a tre `.fav`, nessuna parola nuova, nessuna sigla spostata), la
-domanda dell’aggiornamento che con molte novità restava senza pulsanti. **Alla prossima: finire la revisione** (le dodici aree
-che mancano e il secondo controllo dei rilievi medi e lievi, che stanno in `consegne/Revisione totale 2026-12-25/`, fuori da
-git), poi esporre i problemi all’autore in parole semplici, con il piano, e correggere quello che sceglie. Nessuna beta.
+Aggiornato il 26 dicembre 2026: **la revisione totale è finita** (documento 44: diciotto parti lette, nessun problema
+gravissimo). I tre gravi del 25 dicembre sono corretti e pubblicati su `main`; restano 103 problemi aperti, due gravi (il doppio
+clic che vale due mosse e può sovrascrivere un salvataggio; le voci della nave e di William una sull’altra già nel primo
+minuto), 64 medi e 37 lievi. **Il piano è in sette blocchi (documento 44, §4)**: prima di ogni blocco si leggono all’autore i
+suoi problemi e si aspetta il sì; prima di toccare qualunque frase dei `.fav` va fatta la guardia sulle prese registrate (oggi
+una frase corretta terrebbe la voce vecchia, senza avviso). Consegne, strumenti e i quattro problemi riservati stanno in
+`consegne/Revisione totale 2026-12-25/` (fuori da git). Nessuna beta senza ordine.
 Prima, il 23 dicembre 2026: **la consegna di Leonardo del 23 dicembre è nel gioco**, 32 prese (il colloquio con l’Anziano,
 `ME-011`, le quattro rifatte): 444 su 617, il 72,0 %, e l’atto IV è completo. William e l’Anziano adesso si alternano, nell’ordine
 del testo; l’autore ha ascoltato tutto («ok», punto per punto). Il copione (211 prese, con i finali divisi frase per frase) e il
@@ -1248,7 +1248,7 @@ Nel gioco 74 prese nuove, **413 su 617** (documento 41, §5). Da fare, in ordine
 | `progettazione/43-le-scene-dei-finali.md`, `strumenti/finali/` | le scene dei sei finali: lo storyboard, le risposte dell’autore, «Vivi» costruito (§13: il codice, la scaletta, le prove, gli strumenti, il filmato), le sue note sul filmato (§14) e la nuova versione da vedere (§15: la stiva fuori fuoco, la chiusa sulle stelle) |
 | `progettazione/36-punto-della-situazione.md` | il punto della situazione dell’11 novembre 2026: che cosa è fatto, che cosa resta, che cosa aspetta l’autore |
 | `progettazione/37-revisione-globale.md` | la revisione globale dell’11 novembre 2026: 3 gravi, 26 medie, 40 lievi; il §8 è l’ordine consigliato, il §9 il registro delle correzioni |
-| `progettazione/44-revisione-totale.md` | la revisione totale cominciata il 25 dicembre 2026: a che punto è, che cosa è già misurato, le tre gravi corrette |
+| `progettazione/44-revisione-totale.md` | la revisione totale del 25 e 26 dicembre 2026: che cosa va bene, le tre gravi corrette, i 103 problemi aperti, il piano in sette blocchi |
 | `progettazione/38-la-santa-maria.md`, `38-la-santa-maria-schizzo.png` | il progetto della nave, primo passo: la scheda unica dai due giochi, le otto decisioni (13 novembre 2026), lo schizzo (`strumenti/nave/schizzo.py`) |
 | `progettazione/41-la-voce-di-william.md` | la voce di William nel gioco, come nel Viaggiatore (16 novembre 2026): le prese di Leonardo, il ponte, il motore audio, la pagina; `strumenti/audio/voce_william.py` |
 | `progettazione/40-il-modello-della-santa-maria.md`, `40-modello/` | il terzo passo: il modello in Blender (14 novembre 2026), la forma e una prima superficie; i due fogli; che cosa è inventato lì e che cosa non va ancora; `strumenti/nave/modello.py`, `superficie.py`, `pelle.py`, `foglio.py` |
