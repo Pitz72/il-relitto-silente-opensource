@@ -157,6 +157,22 @@ function secondiDi(v: VerboPulsante, primo: { id: string; testo: string }): Bers
     .map((s) => ({ id: s.id ?? s.testo, etichetta: s.etichetta, comando: `${v.verbo} ${primo.testo} ${s.testo}` }));
 }
 
+/** «Usa con…» di un attrezzo che è anche una cosa che porti. Usare il Sintonizzatore su una cosa vuol dire sintonizzarla,
+ *  e usare la taglierina dove l'autore ha previsto un segno vuol dire inciderla: il pulsante manda quel comando. Prima
+ *  mandava «usa il sintonizzatore con le piante», e il gioco rispondeva che non ha alcun effetto (revisione 44). Le altre
+ *  coppie della taglierina (la giuntura, il terminale…) hanno la loro regola per «usa», e restano come sono. */
+const USO_DEGLI_ATTREZZI: Readonly<Record<string, { verbo: string; dove: (c: Cosa) => boolean }>> = {
+  sintonizzatore: { verbo: "sintonizza", dove: () => true },
+  taglierina: { verbo: "incidi", dove: (c) => c.regole.includes("incidi") },
+};
+
+function comeSiUsa(attrezzo: Cosa, s: Bersaglio, verbi: Map<string, VerboPulsante>, cose: readonly Cosa[]): Bersaglio {
+  const uso = USO_DEGLI_ATTREZZI[attrezzo.id];
+  const cosa = uso && cose.find((c) => c.id === s.id);
+  const primo = cosa && uso.dove(cosa) ? primoDi(verbi.get(uso.verbo), s.id) : undefined;
+  return primo ? { ...s, comando: `${uso.verbo} ${primo.testo}` } : s;
+}
+
 /** I verbi che restano sempre: si riesamina, si riprende ciò che si è posato. */
 const SEMPRE = new Set(["esamina", "prendi", "lascia"]);
 
@@ -168,7 +184,7 @@ function giaFatto(c: Cosa, verbo: string): boolean {
   return !SEMPRE.has(verbo) && !!effetti?.length && effetti.every((r) => c.radici.includes(r));
 }
 
-function menuDi(c: Cosa, verbi: Map<string, VerboPulsante>, attrezzi: Set<string>): MenuCosa {
+function menuDi(c: Cosa, verbi: Map<string, VerboPulsante>, attrezzi: Set<string>, cose: readonly Cosa[]): MenuCosa {
   const voci: Voce[] = [];
   const ha = (verbo: string) => c.regole.includes(verbo);
   const inCoppia = (verbo: string) => c.regole_in_coppia.includes(verbo);
@@ -179,7 +195,8 @@ function menuDi(c: Cosa, verbi: Map<string, VerboPulsante>, attrezzi: Set<string
     if (!v || !primo) return;
     if (modo !== "con" && giaFatto(c, verbo)) return;
     const comando = modo !== "con" && v.secondo !== "obbligatorio" ? `${verbo} ${primo.testo}` : null;
-    const secondi = modo !== "solo" && v.secondo !== "no" ? secondiDi(v, primo) : [];
+    const tutti = modo !== "solo" && v.secondo !== "no" ? secondiDi(v, primo) : [];
+    const secondi = verbo === "usa" ? tutti.map((s) => comeSiUsa(c, s, verbi, cose)) : tutti;
     if (comando === null && !secondi.length) return;
     voci.push({ verbo, etichetta: etichetta ?? v.etichetta, gruppo, comando, secondi });
   };
@@ -227,7 +244,7 @@ export function costruisciModello(t: Turno): ModelloAzione {
   const p = t.pulsanti;
   const verbi = new Map(p.verbi.map((v) => [v.verbo, v] as const));
   const disponibili = new Set(ATTREZZI.filter((a) => a.disponibile(t)).map((a) => a.id));
-  const menu = t.cose.map((c) => menuDi(c, verbi, disponibili));
+  const menu = t.cose.map((c) => menuDi(c, verbi, disponibili, t.cose));
   const motore = comandiDelMotore(p);
 
   const uscite: UscitaModello[] = p.uscite.map((u) => ({

@@ -106,6 +106,29 @@ test("Apri o Chiudi secondo lo stato della cosa", () => {
   assert.ok(aperto.includes("Chiudi") && !aperto.includes("Apri"));
 });
 
+test("«Usa con…» di un attrezzo manda il verbo dell'attrezzo (revisione 44)", () => {
+  const t = turno([
+    cosa({ id: "piante", regole: ["sintonizza", "tocca"] }),
+    cosa({ id: "teca" }),
+    cosa({ id: "placca", regole: ["incidi", "firma"] }),
+    cosa({ id: "sintonizzatore", con_te: true }),
+    cosa({ id: "taglierina", con_te: true, regole_in_coppia: ["usa"] }),
+    cosa({ id: "cristallo", con_te: true }),
+  ]);
+  const usaCon = (id: string) => {
+    const voce = [...costruisciModello(t).conTe].find((c) => c.id === id)!.voci.find((v) => v.etichetta === "Usa con…")!;
+    return Object.fromEntries(voce.secondi.map((s) => [s.id, s.comando]));
+  };
+  // usare il Sintonizzatore su una cosa è sintonizzarla, che abbia una voce o no: lo dice il gioco, non il pulsante
+  assert.equal(usaCon("sintonizzatore").piante, "sintonizza il piante");
+  assert.equal(usaCon("sintonizzatore").teca, "sintonizza il teca");
+  // la taglierina incide dove l'autore ha previsto un segno; altrove resta «usa», con le sue regole
+  assert.equal(usaCon("taglierina").placca, "incidi il placca");
+  assert.equal(usaCon("taglierina").teca, "usa il taglierina con il teca");
+  // le altre cose non cambiano
+  assert.equal(usaCon("cristallo").placca, "usa il cristallo con il placca");
+});
+
 test("un verbo che non cambierebbe niente non compare", () => {
   const faro = { id: "faro", con_te: true, regole: ["alza", "abbassa"], effetti: { alza: ["pien"], abbassa: ["bass"] } };
   assert.deepEqual(verbiDi(turno([cosa({ ...faro, radici: ["pien"] })]), "faro").filter((v) => /Alza|Abbassa/.test(v)), ["Abbassa"]);

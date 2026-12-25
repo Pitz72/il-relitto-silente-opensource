@@ -1,8 +1,8 @@
 {
- "impronta_fav": "e191e9465db456ae33e27031c67833fb21f8e5252752fcd82b14232a21c56f59",
+ "impronta_fav": "3ba033fd9cece9c01193275d3c43c95a5636772759c1a630aaede6f5cedb14ed",
  "totali": {
   "prese": 617,
-  "uguali": 135,
+  "uguali": 143,
   "parole": 16070,
   "parlato": 23,
   "citazione": 251,
@@ -2766,6 +2766,141 @@
          ],
          "william": "Apro il portello interno e mi fermo sulla soglia. Fra me e la massa nera c'è troppo vuoto, e nessuna fune a cui agganciare il cavo di sicurezza. Prima gli arpioni, dalla plancia.",
          "id": "SM-112"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SM-19",
+     "titolo": "STIVA · La cella e la tuta, dette nell'altro verso",
+     "sezione": "STIVA",
+     "sotto": "La cella e la tuta, dette nell'altro verso",
+     "note": [
+      "«Usa la tuta con la cella» rispondeva che non ha alcun effetto (revisione 44): le stesse parole di «usa la cella con la",
+      "tuta». Chi ha la tuta in mano e non addosso la indossa, come con «usa la tuta». Stanno in fondo al file perché le",
+      "sigle del copione di William non si spostino."
+     ],
+     "prese": [
+      {
+       "id": "SM-113",
+       "tipo": "risposta",
+       "soggetto": "usa la tuta sulla cella di riserva",
+       "condizione": "la tuta è svestita e non ho la tuta",
+       "riga": "santamaria.fav:380",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Prima devo avere la tuta addosso.",
+           ""
+          ]
+         ],
+         "william": "Prima devo avere la tuta addosso.",
+         "uguale": "SM-105",
+         "id": "SM-113"
+        }
+       ]
+      },
+      {
+       "id": "SM-114",
+       "tipo": "risposta",
+       "soggetto": "usa la tuta sulla cella di riserva",
+       "condizione": "la tuta è vestita e l'aria è sopra 75",
+       "riga": "santamaria.fav:381",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La tuta è ancora piena per tre quarti: sprecherei la cella. La tengo per quando servirà.",
+           ""
+          ]
+         ],
+         "william": "La tuta è ancora piena per tre quarti: sprecherei la cella. La tengo per quando servirà.",
+         "uguale": "SM-106",
+         "id": "SM-114"
+        }
+       ]
+      },
+      {
+       "id": "SM-115",
+       "tipo": "risposta",
+       "soggetto": "usa la tuta sulla cella di riserva",
+       "condizione": "la tuta è vestita",
+       "riga": "santamaria.fav:382",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Sgancio la cella esausta dal fianco della tuta e innesto quella di riserva. La valvola sibila, e la cifra sul visore risale.",
+           ""
+          ]
+         ],
+         "william": "Sgancio la cella esausta dal fianco della tuta e innesto quella di riserva. La valvola sibila, e la cifra sul visore risale.",
+         "uguale": "SM-107",
+         "id": "SM-115"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SM-20",
+     "titolo": "STIVA · La chiavetta nella sua cassetta",
+     "sezione": "STIVA",
+     "sotto": "La chiavetta nella sua cassetta",
+     "note": [
+      "«Usa la chiavetta con la cassetta» rispondeva che non ha alcun effetto: è «apri la cassetta», con le stesse parole",
+      "(revisione 44)."
+     ],
+     "prese": [
+      {
+       "id": "SM-116",
+       "tipo": "risposta",
+       "soggetto": "usa la chiavetta sulla cassetta di ferraglia",
+       "condizione": "la cassetta di ferraglia è aperta",
+       "riga": "santamaria.fav:387",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "È già aperta.",
+           ""
+          ]
+         ],
+         "william": "È già aperta.",
+         "uguale": "SM-066",
+         "id": "SM-116"
+        }
+       ]
+      },
+      {
+       "id": "SM-117",
+       "tipo": "risposta",
+       "soggetto": "usa la chiavetta sulla cassetta di ferraglia",
+       "condizione": "ho la chiavetta",
+       "riga": "santamaria.fav:388",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Giro la chiavetta, e il coperchio si alza con il suo cigolio di sempre. Fusibili, un rotolo di nastro, un amplificatore di firma che non uso da anni, e un bengala di soccorso ancora sigillato.",
+           ""
+          ]
+         ],
+         "william": "Giro la chiavetta, e il coperchio si alza con il suo cigolio di sempre. Fusibili, un rotolo di nastro, un amplificatore di firma che non uso da anni, e un bengala di soccorso ancora sigillato.",
+         "uguale": "SM-068",
+         "id": "SM-117"
         }
        ]
       }
@@ -7717,6 +7852,63 @@
          ],
          "william": "Una tavoletta rettangolare di pietra scura, con tre simboli botanici e una sequenza di linee. Gli stessi tre simboli sono sotto la teca della serra.",
          "id": "VI-096"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "VI-16",
+     "titolo": "VIVAIO · Il cristallo e la scatola nera, detti nell'altro verso",
+     "sezione": "VIVAIO",
+     "sotto": "Il cristallo e la scatola nera, detti nell'altro verso",
+     "note": [
+      "«Usa il cristallo con il dispositivo medico» rispondeva che non ha alcun effetto, ed è un passo obbligato di quasi",
+      "tutti i finali; lo stesso «usa la tuta con la scatola nera» (revisione 44). Le parole sono quelle dell'altro verso.",
+      "In fondo al file perché le sigle del copione di William non si spostino."
+     ],
+     "prese": [
+      {
+       "id": "VI-097",
+       "tipo": "risposta",
+       "soggetto": "usa il cristallo sul dispositivo medico",
+       "condizione": "il cristallo è opaco",
+       "riga": "vita.fav:332",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Accendo il dispositivo medico: la punta di cristallo emette un ronzio appena udibile e una luce ambrata. La avvicino al cristallo opaco. Appena si toccano, la superficie lattiginosa diventa trasparente, e dentro una trama di filamenti luminosi comincia a pulsare. Adesso è tiepido, e vibra: sembra fatto per essere inserito in qualcosa.",
+           ""
+          ]
+         ],
+         "william": "Accendo il dispositivo medico: la punta di cristallo emette un ronzio appena udibile e una luce ambrata. La avvicino al cristallo opaco. Appena si toccano, la superficie lattiginosa diventa trasparente, e dentro una trama di filamenti luminosi comincia a pulsare. Adesso è tiepido, e vibra: sembra fatto per essere inserito in qualcosa.",
+         "uguale": "VI-056",
+         "id": "VI-097"
+        }
+       ]
+      },
+      {
+       "id": "VI-098",
+       "tipo": "risposta",
+       "soggetto": "usa la tuta sulla scatola nera",
+       "condizione": "il diario è ascoltato",
+       "riga": "vita.fav:333",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La spia è di nuovo spenta. Quello che aveva da dire l'ha detto.",
+           ""
+          ]
+         ],
+         "william": "La spia è di nuovo spenta. Quello che aveva da dire l'ha detto.",
+         "uguale": "VI-030",
+         "id": "VI-098"
         }
        ]
       }
@@ -13751,7 +13943,40 @@
         }
        ]
       }
-     ]
+     ],
+     "cosa": "vestibolo delle gole, ovest, camera di compensazione, scafo, evento, stiva, venature verdi, apertura"
+    },
+    {
+     "id": "FU-06",
+     "titolo": "VESTIBOLO, CAMERA, SCAFO, STIVA nella fuga",
+     "sezione": "VESTIBOLO, CAMERA, SCAFO, STIVA nella fuga",
+     "sotto": "",
+     "note": [],
+     "prese": [
+      {
+       "id": "FU-038",
+       "tipo": "risposta",
+       "soggetto": "usa la taglierina sul groviglio",
+       "condizione": "sono nella sala delle teche e la fuga è iniziata e ho la taglierina",
+       "riga": "fuga.fav:130",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Accendo la taglierina e taglio la fibra che mi tiene. Le altre sentono il calore del getto e arrivano tutte insieme: mi butto verso la gola di mezzo prima che mi trovino.",
+           ""
+          ]
+         ],
+         "william": "Accendo la taglierina e taglio la fibra che mi tiene. Le altre sentono il calore del getto e arrivano tutte insieme: mi butto verso la gola di mezzo prima che mi trovino.",
+         "uguale": "FU-017",
+         "id": "FU-038"
+        }
+       ]
+      }
+     ],
+     "cosa": "taglierina"
     }
    ]
   },

@@ -72,6 +72,14 @@
   "titolo": "Il boccaporto: uscire",
   "contesto": "Sulla soglia del vuoto. Senza tuta o senza le funi degli arpioni, William si ferma: il boccaporto, così, è l’ultima porta che si apre. Fermezza, nessun dramma."
  },
+ "SM-19": {
+  "titolo": "La cella e la tuta, dette al contrario",
+  "contesto": "Le stesse parole di quando William innesta la cella di riserva nella tuta, per chi dice «usa la tuta con la cella» invece di «usa la cella con la tuta». Non si registra di nuovo."
+ },
+ "SM-20": {
+  "titolo": "La chiavetta nella sua cassetta",
+  "contesto": "La stessa frase di quando William apre la cassetta di ferraglia, per chi dice «usa la chiavetta con la cassetta». Non si registra di nuovo."
+ },
  "IN-01": {
   "titolo": "Sullo scafo",
   "contesto": "Fuori, nel vuoto, appeso al cavo di sicurezza, con i magneti degli stivali sullo scafo nero. Prima volta sulla massa: il respiro nel casco e lo spazio intorno. Dopo il taglio, l’apertura buia ai suoi piedi."
@@ -211,6 +219,10 @@
  "VI-15": {
   "titolo": "Il vivaio",
   "contesto": "Il primo posto tiepido della nave: banchi di semina ordinati, un vassoio di germogli che respira piano, le tabelle di semina, e la tavoletta che apre la teca. Calma, quasi tenerezza per chi lavorava qui."
+ },
+ "VI-16": {
+  "titolo": "Il cristallo e la scatola nera, detti al contrario",
+  "contesto": "Le stesse parole di quando il dispositivo medico sveglia il cristallo, e di quando la scatola nera ha già parlato, per chi nomina le due cose nell’ordine opposto. Non si registra di nuovo."
  },
  "TE-01": {
   "titolo": "Il laboratorio di risonanza",
@@ -387,6 +399,10 @@
  "FU-05": {
   "titolo": "Vestibolo, camera, scafo, stiva",
   "contesto": "L’ultima corsa verso casa: il vestibolo che trema, la gola larga crollata, la camera con la luce gialla del boccaporto sopra, lo scafo, la stiva. Con poca aria: «Camera. Sopra, la luce gialla. Su.»"
+ },
+ "FU-06": {
+  "titolo": "La taglierina sul groviglio",
+  "contesto": "La stessa frase di quando William, nella fuga, taglia il groviglio, per chi dice «usa la taglierina con il groviglio». Non si registra di nuovo."
  },
  "FI-R": {
   "titolo": "Il ritorno a bordo e il risveglio",

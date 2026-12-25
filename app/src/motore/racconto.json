@@ -1,6 +1,6 @@
 {
 "nota": "Scritto da strumenti/audio/voce_william.py: non si corregge a mano.",
-"impronta_fav": "e191e9465db456ae33e27031c67833fb21f8e5252752fcd82b14232a21c56f59",
+"impronta_fav": "3ba033fd9cece9c01193275d3c43c95a5636772759c1a630aaede6f5cedb14ed",
 "pezzi": [
 {
 "id": "SM-001",
@@ -918,6 +918,46 @@
 "tipo": "risposta",
 "parti": [
 "apro il portello interno e mi fermo sulla soglia fra me e la massa nera c è troppo vuoto e nessuna fune a cui agganciare il cavo di sicurezza prima gli arpioni dalla plancia"
+]
+},
+{
+"id": "SM-113",
+"file": "SM-105",
+"tipo": "risposta",
+"parti": [
+"prima devo avere la tuta addosso"
+]
+},
+{
+"id": "SM-114",
+"file": "SM-106",
+"tipo": "risposta",
+"parti": [
+"la tuta è ancora piena per tre quarti sprecherei la cella la tengo per quando servirà"
+]
+},
+{
+"id": "SM-115",
+"file": "SM-107",
+"tipo": "risposta",
+"parti": [
+"sgancio la cella esausta dal fianco della tuta e innesto quella di riserva la valvola sibila e la cifra sul visore risale"
+]
+},
+{
+"id": "SM-116",
+"file": "SM-066",
+"tipo": "risposta",
+"parti": [
+"è già aperta"
+]
+},
+{
+"id": "SM-117",
+"file": "SM-068",
+"tipo": "risposta",
+"parti": [
+"giro la chiavetta e il coperchio si alza con il suo cigolio di sempre fusibili un rotolo di nastro un amplificatore di firma che non uso da anni e un bengala di soccorso ancora sigillato"
 ]
 },
 {
@@ -2678,6 +2718,22 @@
 "tipo": "descrizione",
 "parti": [
 "una tavoletta rettangolare di pietra scura con tre simboli botanici e una sequenza di linee gli stessi tre simboli sono sotto la teca della serra"
+]
+},
+{
+"id": "VI-097",
+"file": "VI-056",
+"tipo": "risposta",
+"parti": [
+"accendo il dispositivo medico la punta di cristallo emette un ronzio appena udibile e una luce ambrata la avvicino al cristallo opaco appena si toccano la superficie lattiginosa diventa trasparente e dentro una trama di filamenti luminosi comincia a pulsare adesso è tiepido e vibra sembra fatto per essere inserito in qualcosa"
+]
+},
+{
+"id": "VI-098",
+"file": "VI-030",
+"tipo": "risposta",
+"parti": [
+"la spia è di nuovo spenta quello che aveva da dire l ha detto"
 ]
 },
 {

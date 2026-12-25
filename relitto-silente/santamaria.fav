@@ -372,3 +372,17 @@ Invece di usa la cella di riserva sulla tuta: dire "Sgancio la cella esausta dal
 # --- Il boccaporto: per uscire servono la tuta e gli arpioni -----------------
 Invece di vai fuori se il giocatore è nella stiva e la tuta non è vestita: dire "Il boccaporto dà sul vuoto. Senza tuta, è l'ultima porta che apro.".
 Invece di vai fuori se il giocatore è nella stiva e l'aggancio non è fatto: dire "Apro il portello interno e mi fermo sulla soglia. Fra me e la massa nera c'è troppo vuoto, e nessuna fune a cui agganciare il cavo di sicurezza. Prima gli arpioni, dalla plancia.".
+
+# --- La cella e la tuta, dette nell'altro verso -------------------------------
+# «Usa la tuta con la cella» rispondeva che non ha alcun effetto (revisione 44): le stesse parole di «usa la cella con la
+# tuta». Chi ha la tuta in mano e non addosso la indossa, come con «usa la tuta». Stanno in fondo al file perché le
+# sigle del copione di William non si spostino.
+Invece di usa la tuta sulla cella di riserva se la tuta è svestita e il giocatore non ha la tuta: dire "Prima devo avere la tuta addosso.".
+Invece di usa la tuta sulla cella di riserva se la tuta è vestita e l'aria è più di 75: dire "La tuta è ancora piena per tre quarti: sprecherei la cella. La tengo per quando servirà.".
+Invece di usa la tuta sulla cella di riserva se la tuta è vestita: dire "Sgancio la cella esausta dal fianco della tuta e innesto quella di riserva. La valvola sibila, e la cifra sul visore risale." e adesso aumenta l'aria di 25 e adesso la cella di riserva è nel nulla.
+
+# --- La chiavetta nella sua cassetta ------------------------------------------
+# «Usa la chiavetta con la cassetta» rispondeva che non ha alcun effetto: è «apri la cassetta», con le stesse parole
+# (revisione 44).
+Invece di usa la chiavetta sulla cassetta di ferraglia se la cassetta di ferraglia è aperta: dire "È già aperta.".
+Invece di usa la chiavetta sulla cassetta di ferraglia se il giocatore ha la chiavetta: dire "Giro la chiavetta, e il coperchio si alza con il suo cigolio di sempre. Fusibili, un rotolo di nastro, un amplificatore di firma che non uso da anni, e un bengala di soccorso ancora sigillato." e adesso la cassetta di ferraglia è aperta.
