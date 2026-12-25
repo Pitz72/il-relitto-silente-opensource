@@ -12,6 +12,7 @@ import RigheNovita from "../../menu/RigheNovita";
 import "./pannelli.css";
 import { DEMO } from "../../demo";
 import { durataAvviso } from "./avviso";
+import { useFoglio } from "./foglio";
 
 /** Dove si ferma il Tab dentro un pannello: i pulsanti, i cursori, e quello che ha `tabindex="0"`. */
 export const TAPPE_DEL_TAB = "button:not(:disabled):not([tabindex='-1']), input:not(:disabled):not([tabindex='-1']), [tabindex='0']";
@@ -101,10 +102,18 @@ export function Conferma({ domanda, forma, chiudi }: { domanda: Domanda; forma: 
     addEventListener("keydown", tasto, true);
     return () => removeEventListener("keydown", tasto, true);
   }, [domanda, chiudi]);
+  // con un elenco scorre l'elenco, e i due pulsanti restano sempre in vista: prima scorreva il pannello intero, e con
+  // molte novità la domanda dell'aggiornamento era un muro di testo senza un'uscita (revisione 44)
+  const elenco = domanda.righe?.length ? domanda.righe : null;
+  const foglio = useFoglio(domanda.righe);
   return (
-    <Pannello forma={forma} classe="conferma" etichetta={domanda.testo} daSolo={domanda.daSolo}>
+    <Pannello forma={forma} classe={elenco ? "conferma con-elenco" : "conferma"} etichetta={domanda.testo} daSolo={domanda.daSolo}>
       <p className="domanda">{domanda.testo}</p>
-      {domanda.righe && domanda.righe.length > 0 && <RigheNovita righe={domanda.righe} />}
+      {elenco && (
+        <div className={`novita-foglio${foglio.sotto ? " altro-sotto" : ""}`} ref={foglio.ref} onScroll={foglio.misura} tabIndex={0} role="group" aria-label="Le novità">
+          <RigheNovita righe={elenco} />
+        </div>
+      )}
       {domanda.sotto && <p className="sotto">{domanda.sotto}</p>}
       <div className="scelte-conferma">
         {/* una domanda che arriva da sola (l'aggiornamento all'avvio) ha il fuoco sul «no»: un Invio dato al menu
@@ -133,6 +142,11 @@ export function Conferma({ domanda, forma, chiudi }: { domanda: Domanda; forma: 
         >
           {domanda.no} <span className="tasto">N</span>
         </button>
+        {foglio.sotto && (
+          <button type="button" className="continua-opzioni" tabIndex={-1} aria-hidden="true" onClick={foglio.avanti}>
+            continua ↓
+          </button>
+        )}
       </div>
     </Pannello>
   );

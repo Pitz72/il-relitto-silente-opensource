@@ -91,8 +91,8 @@ function finto(): Esito {
   return {
     tipo: "nuova",
     versione: "9.9.9-finta",
-    // le righe della prossima versione, come le porterebbe il corpo della release
-    note: ["Per chi gioca:", "", ...__NOVITA__.prossima.map((r) => `- ${r}`)].join("\n"),
+    // il corpo della release della prossima versione; con &intere tutte le righe, per vedere un elenco che scorre
+    note: new URLSearchParams(location.search).has("intere") ? __NOVITA__.prossima.map((r) => `- ${r}`).join("\n") : __NOVITA__.corpo,
     installa: async (avanza, segnale = { annullato: false }) => {
       const totale = 44 * 1024 * 1024;
       avanza?.({ fase: "scarica", scaricati: 0, totale });

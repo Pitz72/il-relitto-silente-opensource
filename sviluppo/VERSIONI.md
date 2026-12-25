@@ -249,7 +249,11 @@ lo bloccherebbe.
   versione di prima, che non ricordava niente, vede le novità di questa: lo dicono i salvataggi, il registro dei finali o le
   opzioni); chi torna a una versione più vecchia nemmeno, e si ricorda la più nuova. Prima, il flusso di rilascio scrive le stesse
   righe nel **corpo della release** (`node strumenti/versione.mjs corpo`), che tauri-action copia nel `latest.json` («notes»): la
-  domanda «È uscita la versione…» le mostra prima di scaricare. La domanda e la finestra, quando si aprono da sole, non cerchiano il
+  domanda «È uscita la versione…» le mostra prima di scaricare. La domanda la mostra la versione **già installata**, con il codice
+  di allora: per questo l’elenco che il gioco legge è corto (tre righe intere, oppure al più sette titoli, cioè il grassetto con cui
+  ogni riga comincia, e «E altre N novità»), e le righe per intero stanno sotto, con un pallino che il gioco non prende per una voce
+  (`perLaDomanda` e `corpoRelease` in `strumenti/changelog.mjs`; revisione 44). Quindi ogni riga «Per chi gioca» comincia con un
+  grassetto che si capisce da solo, e le più importanti vanno in cima. Nello sviluppo, `&intere` mostra l’elenco intero che scorre. La domanda e la finestra, quando si aprono da sole, non cerchiano il
   primo pulsante. Nello sviluppo: `?novita` (la finestra con le righe di «Non rilasciato») e `?aggiornamento-finto` (la domanda).
 - **Le build locali** (le consegne di ascolto) non sono firmate per l'aggiornamento: `createUpdaterArtifacts` sta solo in
   `app/src-tauri/tauri.rilascio.conf.json`, che usa il flusso di rilascio.

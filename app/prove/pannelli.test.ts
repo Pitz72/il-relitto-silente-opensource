@@ -231,3 +231,21 @@ test("l'intro: il tempo dell'orologio, i sottotitoli, la qualità della scheda G
   assert.match(css, /\.intro\[data-testo="grande"\] .blocco.detta/);
   assert.match(css, /\.intro\[data-carattere="atkinson"\] .blocco.detta[^{]*\{ font-family: "Atkinson Hyperlegible Next"/);
 });
+
+test("una conferma con un elenco: scorre l'elenco, e i due pulsanti restano fermi (revisione 44)", () => {
+  const p = leggi("gioco/pannelli/Pannelli.tsx");
+  const css = senzaCommenti(leggi("gioco/pannelli/pannelli.css"));
+  // le barre di scorrimento nell'app sono nascoste: un pannello che scorre tutto intero porta i pulsanti sotto il bordo
+  // senza dirlo. La domanda dell'aggiornamento, con molte novità, era un muro di testo senza un'uscita
+  assert.match(p, /classe=\{elenco \? "conferma con-elenco" : "conferma"\}/);
+  assert.match(css, /\.pannello\.con-elenco \{[^}]*flex-direction: column;[^}]*overflow: hidden;/);
+  assert.match(css, /\.con-elenco > \* \{ flex: none; \}/, "la domanda e i pulsanti non si stringono");
+  assert.match(css, /\.con-elenco > \.novita-foglio \{ flex: 0 1 auto; min-height: 0; \}/, "l'elenco sì, e scorre");
+  assert.match(senzaCommenti(leggi("menu/menu.css")), /\.novita-foglio \{[^}]*overflow-y: auto;/);
+  // l'elenco è fuori dalla riga dei pulsanti, e si raggiunge con Tab
+  assert.ok(p.indexOf("<RigheNovita righe={elenco} />") < p.indexOf('className="scelte-conferma"'));
+  assert.match(p, /novita-foglio[^\n]*tabIndex=\{0\}/);
+  // nella finestra delle novità la data sta fuori dal foglio: dentro, il suo margine la portava oltre il bordo, tagliata
+  const n = leggi("menu/FinestraNovita.tsx");
+  assert.ok(n.indexOf('className="novita-data">{quando(una.data)}') < n.indexOf("novita-foglio${"), "la data sotto il titolo");
+});

@@ -5,8 +5,8 @@
 //  tante scorre solo il foglio, come nelle Opzioni (revisione 25, M2): «chiudi»
 //  resta sempre in vista. Si chiude con «chiudi» o Esc.
 // ============================================================================
-import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { Pannello } from "../gioco/pannelli/Pannelli";
+import { useFoglio } from "../gioco/pannelli/foglio";
 import { giorno } from "./registro";
 import RigheNovita from "./RigheNovita";
 import type { Novita } from "./novita";
@@ -15,29 +15,14 @@ const quando = (data: string) => giorno(`${data}T12:00:00`);
 
 export default function FinestraNovita({ versioni, chiudi }: { versioni: readonly Novita[]; chiudi: () => void }) {
   const una = versioni.length === 1 ? versioni[0] : null;
-  const foglioRef = useRef<HTMLDivElement>(null);
-  const [sotto, setSotto] = useState(false);
-  const misura = useCallback(() => {
-    const f = foglioRef.current;
-    if (f) setSotto(f.scrollHeight - f.scrollTop - f.clientHeight > 4);
-  }, []);
-  useLayoutEffect(() => {
-    const f = foglioRef.current;
-    if (!f) return;
-    misura();
-    const o = new ResizeObserver(misura);
-    o.observe(f);
-    return () => o.disconnect();
-  }, [misura]);
-
+  const foglio = useFoglio(versioni);
   return (
     <Pannello forma="membrana" titolo={una ? `Novità della versione ${una.versione}` : "Novità"} classe="novita" daSolo>
-      <div className={`novita-foglio${sotto ? " altro-sotto" : ""}`} ref={foglioRef} onScroll={misura}>
+      {/* la data sta sotto il titolo, fuori dal foglio che scorre: dentro, il suo margine la portava oltre il bordo, tagliata a metà */}
+      {una?.data && <p className="novita-data">{quando(una.data)}</p>}
+      <div className={`novita-foglio${foglio.sotto ? " altro-sotto" : ""}`} ref={foglio.ref} onScroll={foglio.misura}>
         {una ? (
-          <>
-            {una.data && <p className="novita-data">{quando(una.data)}</p>}
-            <RigheNovita righe={una.righe} />
-          </>
+          <RigheNovita righe={una.righe} />
         ) : (
           versioni.map((v) => (
             <section key={v.versione} className="novita-versione" aria-label={`Versione ${v.versione}`}>
@@ -54,8 +39,8 @@ export default function FinestraNovita({ versioni, chiudi }: { versioni: readonl
         <button type="button" className="chiudi" onClick={chiudi}>
           chiudi <span className="tasto">Esc</span>
         </button>
-        {sotto && (
-          <button type="button" className="continua-opzioni" tabIndex={-1} aria-hidden="true" onClick={() => foglioRef.current?.scrollBy({ top: foglioRef.current.clientHeight * 0.8, behavior: "smooth" })}>
+        {foglio.sotto && (
+          <button type="button" className="continua-opzioni" tabIndex={-1} aria-hidden="true" onClick={foglio.avanti}>
             continua ↓
           </button>
         )}

@@ -57,6 +57,15 @@
 .conferma .domanda { margin: 0 0 .6cqw; font-size: max(22px, 1.8cqw); line-height: 1.35; }
 .conferma .sotto { margin: 0 0 1.2cqw; color: var(--tenue); }
 .scelte-conferma { display: flex; gap: 1.2cqw; justify-content: center; margin-top: 1.6cqw; }
+/* con un elenco (le novità di una versione da scaricare) scorre l'elenco, e la domanda e i due pulsanti restano fermi: il
+   pannello non scorre mai intero, perché le barre sono nascoste e i pulsanti finirebbero sotto il bordo senza dirlo
+   (revisione 44; nelle Opzioni era la M2 della 25). «continua ↓» sta a destra, come nelle Opzioni */
+.pannello.con-elenco { display: flex; flex-direction: column; overflow: hidden; }
+.con-elenco > * { flex: none; }
+.con-elenco > .novita-foglio { flex: 0 1 auto; min-height: 0; }
+.conferma.con-elenco .sotto { margin-top: 1cqw; }
+.con-elenco .scelte-conferma { position: relative; }
+.con-elenco .continua-opzioni { position: absolute; right: 0; bottom: 0; }
 
 /* la pausa */
 .voci-pausa { display: flex; flex-direction: column; gap: .7cqw; align-items: stretch; min-width: min(360px, 40cqw); }

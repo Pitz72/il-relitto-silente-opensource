@@ -80,15 +80,43 @@ export function novita(testo) {
   return out;
 }
 
-/** Il corpo della release di una versione: le righe per chi gioca (il gioco le mostra nella
- *  domanda «È uscita la versione…», aggiornamenti.ts), poi dove stanno le note intere. */
+/** Quante novità stanno nella domanda «È uscita la versione…». La mostra la versione che chi gioca ha già installata, e lì
+ *  il codice è quello di allora: fino alla beta 17 il riquadro scorreva tutto intero, senza dirlo, e con molte righe
+ *  «Aggiorna» e «Più tardi» finivano sotto il bordo (revisione 44). Misurato il 25 dicembre 2026 nella pagina, da
+ *  1093 × 614 a 2560 × 1080, con i due caratteri e con il testo grande: ci stanno tre righe intere (600 caratteri), o
+ *  sette titoli (430 caratteri in tutto). */
+export const DOMANDA = { righe: 3, caratteri: 600, titoli: 7, titolo: 95, titoliInTutto: 430 };
+
+/** Il titolo di una novità: il suo grassetto, se comincia così; altrimenti la riga, accorciata alla parola. */
+export function titoloDellaNovita(riga) {
+  const testo = (/^\*\*(.+?)\*\*/.exec(riga)?.[1] ?? riga.replaceAll("**", "")).replace(/[\s.:;,]+$/, "");
+  if (testo.length <= DOMANDA.titolo) return testo;
+  return `${testo.slice(0, DOMANDA.titolo).replace(/\s+\S*$/, "").replace(/[\s.:;,]+$/, "")}…`;
+}
+
+/** Le voci per la domanda: le righe intere se sono poche; altrimenti i titoli, e quante novità restano. */
+export function perLaDomanda(righe) {
+  if (righe.length <= DOMANDA.righe && righe.join("").replaceAll("**", "").length <= DOMANDA.caratteri) return [...righe];
+  const titoli = righe.map(titoloDellaNovita);
+  const resto = (n) => (n === 1 ? "E un’altra novità: il gioco la racconta dopo l’aggiornamento." : `E altre ${n} novità: il gioco le racconta tutte dopo l’aggiornamento.`);
+  for (let n = titoli.length; ; n--) {
+    const voci = n === titoli.length ? titoli : [...titoli.slice(0, n), resto(titoli.length - n)];
+    if (n <= 1 || (voci.length <= DOMANDA.titoli && voci.join("").length <= DOMANDA.titoliInTutto)) return voci;
+  }
+}
+
+/** Il corpo della release di una versione: le novità per la domanda «È uscita la versione…» (il gioco legge le voci
+ *  dell'elenco: menu/novita.ts, righeDalleNote), poi, se lì erano accorciate, tutte per intero per chi legge la pagina
+ *  della release (con il pallino, che il gioco non prende per una voce), e dove stanno le note. */
 export function corpoRelease(versione, righe) {
-  const elenco = righe.map((r) => `- ${r}`).join("\n");
+  const voci = perLaDomanda(righe);
+  const intere = voci.length === righe.length && voci.every((v, i) => v === righe[i]);
   return [
     "Per chi gioca:",
     "",
-    elenco,
+    ...voci.map((v) => `- ${v}`),
     "",
+    ...(intere ? [] : ["Le novità per intero:", "", ...righe.flatMap((r) => [`• ${r}`, ""])]),
     `Il remake de «Il Relitto Silente», un programma a sé. Tutte le note della versione ${versione} sono nel CHANGELOG.`,
   ].join("\n");
 }

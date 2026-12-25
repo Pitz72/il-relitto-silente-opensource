@@ -178,6 +178,37 @@ test("le righe «Per chi gioca» del CHANGELOG: le voci, senza collegamenti né 
   ]);
 });
 
+test("la domanda «È uscita la versione…»: poche righe intere, o i titoli, e i pulsanti restano in vista (revisione 44)", () => {
+  // tre righe corte: intere, come sono
+  const poche = ["**Una**: detta tutta.", "Due.", "**Tre**, con il suo perché."];
+  assert.deepEqual(righeDalleNote(changelog.corpoRelease("0.2.6", poche)), poche);
+  // tre righe lunghe, o più di tre: i titoli
+  const lunga = `**Un titolo**: ${"parola ".repeat(60)}`.trim();
+  assert.deepEqual(changelog.perLaDomanda([lunga, lunga]), ["Un titolo", "Un titolo"]);
+  assert.deepEqual(changelog.perLaDomanda([...poche, "**Quattro.** Con il punto dentro."]), ["Una", "Due", "Tre", "Quattro"]);
+  // tante: i primi sei titoli e quante ne restano; una riga senza grassetto si accorcia alla parola
+  const tante = Array.from({ length: 27 }, (_, i) => `**Novità numero ${i + 1}**: ${"testo ".repeat(40)}`);
+  const voci = righeDalleNote(changelog.corpoRelease("0.2.6", tante));
+  assert.equal(voci.length, 7);
+  assert.equal(voci[5], "Novità numero 6");
+  assert.equal(voci[6], "E altre 21 novità: il gioco le racconta tutte dopo l’aggiornamento.");
+  assert.deepEqual(changelog.perLaDomanda(tante.slice(0, 7)).at(-1), "Novità numero 7", "sette ci stanno: niente «e altre»");
+  const lunghi = changelog.perLaDomanda(Array.from({ length: 5 }, (_, i) => `**${"Titolo lungo ".repeat(7)}${i}**: e il resto.`));
+  assert.equal(lunghi.at(-1), "E un’altra novità: il gioco la racconta dopo l’aggiornamento.", "titoli lunghi: ne entrano meno");
+  assert.ok(lunghi.join("").length <= changelog.DOMANDA.titoliInTutto);
+  const senza = changelog.titoloDellaNovita("Una riga senza grassetto che va avanti per molto più di novantacinque caratteri, e quindi si accorcia prima della fine.");
+  assert.ok(senza.length <= changelog.DOMANDA.titolo + 1 && senza.endsWith("…") && !/\s…$/.test(senza), senza);
+  // chi legge la pagina della release le trova tutte, per intero; il gioco non le prende per voci della domanda
+  const corpo = changelog.corpoRelease("0.2.6", tante);
+  assert.ok(tante.every((r) => corpo.includes(`• ${r}`)));
+  // e la prossima versione vera: al più sette voci, corte
+  const testo = readFileSync(new URL("../../CHANGELOG.md", import.meta.url), "utf8");
+  for (const righe of [changelog.perChiGioca(changelog.sezione(testo, changelog.titoloNonRilasciato())!.corpo), ...changelog.novita(testo).map((n) => n.righe)]) {
+    const domanda = changelog.perLaDomanda(righe);
+    assert.ok(domanda.length <= changelog.DOMANDA.titoli && domanda.join("").length <= changelog.DOMANDA.caratteri + 40, `${domanda.length} voci, ${domanda.join("").length} caratteri`);
+  }
+});
+
 // (che una versione da rilasciare abbia le sue righe lo controlla `versione.mjs verifica --rilascio`)
 test("il CHANGELOG vero: le versioni si leggono, in ordine, la più recente prima", () => {
   const testo = readFileSync(new URL("../../CHANGELOG.md", import.meta.url), "utf8");

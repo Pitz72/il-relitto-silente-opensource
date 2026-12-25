@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { confronta, novita, perChiGioca, sezione, titoloNonRilasciato } from "../strumenti/changelog.mjs";
+import { confronta, corpoRelease, novita, perChiGioca, sezione, titoloNonRilasciato } from "../strumenti/changelog.mjs";
 
 // ============================================================================
 //  «Il Relitto Silente» — l'app.
@@ -45,11 +45,14 @@ const VERSIONE = {
 
 // Le novità per chi gioca (nota dell'autore del 19 ottobre 2026; src/menu/novita.ts): le righe
 // «Per chi gioca» del CHANGELOG, delle versioni fino a questa. Nello sviluppo anche quelle della
-// prossima, «Non rilasciato», per vedere la finestra con ?novita e la domanda con ?aggiornamento-finto.
+// prossima, «Non rilasciato», per vedere la finestra con ?novita e la domanda con ?aggiornamento-finto
+// (che le legge dal corpo della release, come farà il gioco installato).
 const changelog = fs.readFileSync(path.join(progetto, "CHANGELOG.md"), "utf8");
+const prossima = perChiGioca(sezione(changelog, titoloNonRilasciato())?.corpo ?? "");
 const NOVITA = {
   elenco: novita(changelog).filter((n) => n.righe.length > 0 && confronta(n.versione, VERSIONE.gioco) <= 0),
-  prossima: perChiGioca(sezione(changelog, titoloNonRilasciato())?.corpo ?? ""),
+  prossima,
+  corpo: corpoRelease("9.9.9-finta", prossima),
 };
 
 // La console di regia (src/console, Ctrl+Maiusc+M) è uno strumento di chi fa il gioco, non di chi
@@ -74,7 +77,7 @@ export default defineConfig(({ command }) => ({
   base: "./",
   define: {
     __VERSIONE__: JSON.stringify(VERSIONE),
-    __NOVITA__: JSON.stringify({ ...NOVITA, prossima: command === "serve" ? NOVITA.prossima : [] }),
+    __NOVITA__: JSON.stringify(command === "serve" ? NOVITA : { ...NOVITA, prossima: [], corpo: "" }),
     __REGIA__: JSON.stringify(command === "serve" || process.env.RELITTO_REGIA === "1"),
   },
   plugins: [react(), raccontoProvvisorio],
