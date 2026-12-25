@@ -64,6 +64,7 @@ FUNZIONI = {
     "rel_carica": ponte.rel_carica,
     "rel_indice": ponte.rel_indice,
     "rel_impronta": ponte.rel_impronta,
+    "rel_costo": ponte.rel_costo,
     "controlla": controlla_attese,
 }
 

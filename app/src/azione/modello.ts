@@ -46,6 +46,8 @@ export interface MenuCosa {
   etichetta: string;
   conTe: boolean;
   personaggio: boolean;
+  /** com'è adesso: le sue proprietà. Serve a sapere se è cambiata (gioco/ramo/costi.ts) */
+  stato: string;
   voci: Voce[];
 }
 
@@ -208,7 +210,7 @@ function menuDi(c: Cosa, verbi: Map<string, VerboPulsante>, attrezzi: Set<string
     if (VERBI_DI_BASE.has(v.verbo) || VERBI_DEGLI_ATTREZZI.has(v.verbo) || VERBI_DI_SITUAZIONE.has(v.verbo)) continue;
     if (ha(v.verbo) || inCoppia(v.verbo)) aggiungi(v.verbo, "autore");
   }
-  return { id: c.id, etichetta: c.etichetta, conTe: c.con_te, personaggio: c.personaggio, voci };
+  return { id: c.id, etichetta: c.etichetta, conTe: c.con_te, personaggio: c.personaggio, stato: c.radici.join(" "), voci };
 }
 
 /** I comandi che il motore accetta adesso, come li mandano i suoi pulsanti. */

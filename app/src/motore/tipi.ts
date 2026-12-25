@@ -183,6 +183,11 @@ export interface ComandoAnalizzato {
   gruppo: "scelta" | "uscita" | "verbo" | "servizio" | "scritto" | null;
   /** per una scelta (dialogo, conferma): le sue parole */
   etichetta?: string;
+  /** l'aria che il comando ha tolto (negativa) o dato da sé, senza quella che beve il turno che passa: il groviglio, il
+   *  risuonatore in mano, la fuga (D16) */
+  aria?: number;
+  /** rifarlo adesso costerebbe la stessa aria */
+  ancora?: boolean;
 }
 
 /** Le cinque tracce di L.V. (ponte.py, TRACCE_LV), nell'ordine della sua strada. */

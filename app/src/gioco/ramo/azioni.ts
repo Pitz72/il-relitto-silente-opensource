@@ -14,6 +14,7 @@
 // ============================================================================
 import type { Cosa } from "../../motore/tipi.ts";
 import type { Attrezzo, IdAttrezzo, MenuCosa, ModelloAzione, Voce } from "../../azione/modello.ts";
+import { notaDelCosto, type Costi } from "./costi.ts";
 
 /** Che cosa fa un pulsante del ramo o del fiore. */
 export type Azione =
@@ -196,14 +197,13 @@ const NOME_ATTREZZO: Readonly<Record<string, string>> = {
   taglia: "taglierina",
 };
 
-/** I petali del fiore di una cosa. `costi`: verbo → l'aria che è costato
- *  l'ultima volta (D16: la stima compare dopo che quel tipo di azione è stato
- *  provato una volta). */
-export function petaliDi(menu: MenuCosa, m: ModelloAzione, costi: ReadonlyMap<string, number>): VocePetalo[] {
+/** I petali del fiore di una cosa. `costi`: quello che si è imparato giocando sull'aria che un'azione costa (D16: la nota
+ *  compare dopo averla provata una volta; costi.ts). */
+export function petaliDi(menu: MenuCosa, m: ModelloAzione, costi: Costi): VocePetalo[] {
   const out: VocePetalo[] = [];
   const nota = (v: Voce) => {
-    const c = costi.get(v.verbo);
-    if (c) return c > 0 ? `+${c}` : `−${Math.abs(c)}`;
+    const aria = notaDelCosto(costi, v.verbo, menu);
+    if (aria) return aria;
     // l'attrezzo, solo se c'è davvero (senza la tuta, Analizza è lo scanner di bordo)
     return v.gruppo === "attrezzo" && attrezzoDelVerbo(m.attrezzi, v.verbo) ? (NOME_ATTREZZO[v.verbo] ?? null) : null;
   };

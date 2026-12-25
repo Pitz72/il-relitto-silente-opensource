@@ -135,7 +135,9 @@ I menu sono quelli del modello d’azione (`app/src/azione/`), mai ricostruiti.
   comando, l’azione, l’attrezzo.
 - **Deciso (D16): la stima dell’aria è per verbo**, imparata la prima volta che quel verbo ha
   consumato aria, e compare come nota del petalo («Ascolta −10»). È una stima: lo stesso verbo può
-  costare diverso su cose diverse.
+  costare diverso su cose diverse. *Dal 25 dicembre 2026 (documento 44):* conta solo l’aria che il
+  comando toglie da sé, e vale per la cosa su cui si è provato, finché resta com’era; la stima per verbo resta per
+  `sintonizza` e `traduci`, che bevono per natura, e lo dice («forse −4»).
 - **Deciso: Tab resta al fuoco**, come vuole l’accessibilità; il diario, che il 06 metteva su Tab,
   andrà su D. Le frecce, che sono le uscite, dentro un fiore aperto passano da un petalo all’altro; le
   uscite valgono solo quando non è aperto niente.

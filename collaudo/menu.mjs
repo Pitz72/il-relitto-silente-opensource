@@ -16,6 +16,11 @@
 // controllano le attese del percorso.
 // In più: ogni suggerimento in maiuscolo del gioco deve accendere un pulsante
 // dei menu (o, se non nomina una cosa, almeno l'attrezzo del suo verbo).
+// E le note dell'aria sui petali (D16, app/src/gioco/ramo/costi.ts): la pagina le
+// impara giocando, qui si imparano allo stesso modo, e ognuna si confronta con
+// l'aria che quel comando toglierebbe davvero (rel_costo): «−2» deve essere giusta
+// (revisione 44: si leggeva «Esamina −8» su tutta la nave). «forse −4» è una stima,
+// e può stare soltanto sui verbi che bevono per natura.
 // Giocati tutti i percorsi, scrive collaudo/finali-menu.json: per i sei finali
 // le voci dei menu giocate, una per passo, e l'impronta dello stato alla fine.
 // È il riferimento della prova dei finali nell'eseguibile (RELITTO_PROVA=finali),
@@ -25,6 +30,8 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { comandiDelModello, costruisciModello } from "../app/src/azione/modello.ts";
+import { petaliDi } from "../app/src/gioco/ramo/azioni.ts";
+import { imparaCosto, PER_NATURA } from "../app/src/gioco/ramo/costi.ts";
 import { Ponte, RADICE, STORIA } from "./ponte.mjs";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
@@ -36,6 +43,25 @@ function conAttese(file) {
   return /^\s*#\s*atteso:/m.test(readFileSync(file, "utf8"));
 }
 
+/** Le note dell'aria che la pagina scriverebbe adesso sui petali, confrontate con il gioco. */
+async function noteDellAria(ponte, modello, costi, conto) {
+  for (const menu of [...modello.qui, ...modello.conTe]) {
+    for (const p of petaliDi(menu, modello, costi)) {
+      const m = /^(forse )?([−+]\d+)$/.exec(p.nota ?? "");
+      if (!m) continue;
+      const dove = `«${p.etichetta} ${p.nota}» su «${menu.etichetta}»`;
+      if (m[1]) {
+        conto.stime += 1;
+        if (!PER_NATURA.has(p.verbo) || m[2].startsWith("+")) conto.false.push(`${dove}: qui una stima non ci va`);
+        continue;
+      }
+      conto.certe += 1;
+      const { aria } = await ponte.chiama("rel_costo", p.comando);
+      if (Number(m[2].replace("−", "-")) !== aria) conto.false.push(`${dove}: costa ${aria}`);
+    }
+  }
+}
+
 async function gioca(ponte, percorso, verboso) {
   const dati = await ponte.chiama("rel_percorso", percorso);
   let turno = await ponte.chiama("rel_avvia", 1);
@@ -43,6 +69,8 @@ async function gioca(ponte, percorso, verboso) {
   const problemi = [];
   const suggerimenti = { tutti: 0, senza: [] };
   const misure = { cose: 0, voci: 0, massimo: 0, grezze: 0 };
+  const costi = new Map();
+  const note = { certe: 0, stime: 0, false: [] };
   let giocati = 0;
   const scelte = [];
   let finale = null;
@@ -90,6 +118,8 @@ async function gioca(ponte, percorso, verboso) {
     scelte.push(scelto);
     finale = turno.suono.eventi.find((e) => e.evento === "finale")?.finale ?? finale;
     const dopo = costruisciModello(turno);
+    imparaCosto(costi, turno.comando, dopo, turno.stato.protezione || turno.suono.stati.risuonatore_con_te);
+    if (dopo.fase === "gioco" && turno.esito === "in_corso") await noteDellAria(ponte, dopo, costi, note);
     const disponibili = new Set(comandiDelModello(dopo).map(norm));
     for (const s of dopo.suggerimenti) {
       suggerimenti.tutti += 1;
@@ -101,7 +131,8 @@ async function gioca(ponte, percorso, verboso) {
   for (const [attesa, motivo] of await ponte.chiama("controlla", dati.attese)) problemi.push([attesa, motivo]);
   const { impronta } = await ponte.chiama("rel_impronta");
   const riferimento = { scelte, impronta, esito: turno.esito, finale };
-  return { problemi, giocati, modi, suggerimenti, misure, riferimento };
+  for (const n of [...new Set(note.false)]) problemi.push(["la nota dell'aria su un petalo dice il vero", n]);
+  return { problemi, giocati, modi, suggerimenti, misure, note, riferimento };
 }
 
 async function main() {
@@ -125,6 +156,7 @@ async function main() {
   let falliti = 0;
   const totale = { comandi: 0, uguale: 0, equivalente: 0, stesso: 0, fermi: 0, suggerimenti: 0, spenti: 0 };
   const misure = { cose: 0, voci: 0, massimo: 0, grezze: 0 };
+  const note = { certe: 0, stime: 0, false: 0 };
   const finali = new Set();
   const riferimenti = {};
   for (const percorso of percorsi) {
@@ -137,6 +169,9 @@ async function main() {
     totale.fermi += r.modi["nessun effetto"].length;
     totale.suggerimenti += r.suggerimenti.tutti;
     totale.spenti += r.suggerimenti.senza.length;
+    note.certe += r.note.certe;
+    note.stime += r.note.stime;
+    note.false += r.note.false.length;
     for (const k of Object.keys(misure)) misure[k] = k === "massimo" ? Math.max(misure[k], r.misure[k]) : misure[k] + r.misure[k];
     const nome = relative(RADICE, percorso).replaceAll("\\", "/");
     const dettaglio =
@@ -179,6 +214,9 @@ async function main() {
     `Finali giocati con i soli menu: ${finali.size} su ${FINALI.length}. Suggerimenti in maiuscolo: ` +
       `${totale.suggerimenti}, senza pulsante: ${totale.spenti}. Voci per cosa: ${media} in media, ` +
       `${misure.massimo} al massimo (i pulsanti grezzi del motore: ${grezza}).`,
+  );
+  console.log(
+    `Note dell'aria sui petali: ${note.certe} su cose già provate, ${note.stime} stime («forse»); false: ${note.false}.`,
   );
   return falliti ? 1 : 0;
 }

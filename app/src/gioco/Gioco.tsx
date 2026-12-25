@@ -24,6 +24,7 @@ import { gestoDelClic } from "./tocco";
 import { blocchiDelTurno, segnaNomi, type Blocco } from "./lamina/grammatica";
 import Lamina, { type VoceDiario } from "./lamina/Lamina";
 import Ramo from "./ramo/Ramo";
+import { dimenticaLeCose, imparaCosto, type Costi } from "./ramo/costi";
 import { accesiDa, attrezzoDelVerbo, bersagli, COMANDO_TITOLI, NESSUNA, type Azione, type Selezione } from "./ramo/azioni";
 import type { Suggerimento } from "../azione/suggerimenti";
 import type { Filo } from "./ramo/geometria";
@@ -50,9 +51,10 @@ import "./gioco.css";
 
 const VERSIONE = __VERSIONE__;
 
-/** Quanto costa in aria un tipo di azione, imparato giocando (D16): resta per
- *  tutta la sessione, anche tornando dal menu; una partita nuova lo azzera. */
-const costi = new Map<string, number>();
+/** Quanto costa in aria un'azione, imparato giocando (D16; ramo/costi.ts): resta
+ *  per tutta la sessione, anche tornando dal menu; una partita nuova lo azzera, e
+ *  una caricata tiene soltanto le stime. */
+const costi: Costi = new Map();
 
 /** Come comincia la partita: la sceglie il menu principale (06, §4.6). */
 export type Inizio = { tipo: "nuova"; seme?: number } | { tipo: "carica"; posto: IdPosto } | { tipo: "riprendi" };
@@ -325,6 +327,7 @@ export default function Gioco({ prova, inizio = { tipo: "nuova" }, alMenu, alFin
           mostraAvviso(r.messaggio, true);
           return r.messaggio;
         }
+        dimenticaLeCose(costi);
         mostra(r.turno, r.diario);
         if (r.esito === "identica") mostraAvviso(posto === "automatico" ? "Partita ripresa dall’ultima stanza." : `Partita caricata dal posto ${posto}.`);
         // la partita ricostruita su una storia cambiata, o diversa da com'era: è l'unico segno che può non essere
@@ -405,8 +408,8 @@ export default function Gioco({ prova, inizio = { tipo: "nuova" }, alMenu, alFin
       contattoRef.current = t.stato.contatto;
       const mod = costruisciModello(t);
       const differenza = differenzaAria(t);
-      // D16: quanto costa un tipo di azione lo si sa dopo averla provata
-      if (differenza && t.comando?.verbo) costi.set(t.comando.verbo, differenza);
+      // D16: quanto costa un'azione lo si sa dopo averla provata. Conta l'aria del comando, non quella del turno
+      imparaCosto(costi, t.comando, mod, t.stato.protezione || t.suono.stati.risuonatore_con_te);
       setTurno(t);
       if (momentiAccesi && t.suono.eventi.some((e) => e.evento === "postazione")) setMomento("mappa");
       else if (momentiAccesi && t.suono.eventi.some((e) => e.evento === "energia")) setMomento("risveglio");

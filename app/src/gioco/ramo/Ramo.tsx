@@ -15,6 +15,7 @@ import type { Cosa } from "../../motore/tipi";
 import type { ModelloAzione } from "../../azione/modello";
 import { disponiFilo, disponiFiore, gambo, MISURE, origineIngrandimento, percorsoDelFilo, quantiStanno, scalaMinimaPer, type Disposizione, type Filo, type PostoPetalo } from "./geometria";
 import { baccelliDi, bersagli, CANALI_SECONDARI, GLIFO_TASTO, MOTIVO_CANALI, petaliDi, type Azione, type Baccello, type Fili, type Selezione, type VocePetalo } from "./azioni";
+import type { Costi } from "./costi";
 import "./ramo.css";
 
 interface Props {
@@ -24,8 +25,8 @@ interface Props {
   selezione: Selezione;
   /** le chiavi accese dai suggerimenti */
   accesi: ReadonlySet<string>;
-  /** verbo → l'aria che è costato l'ultima volta (D16) */
-  costi: ReadonlyMap<string, number>;
+  /** l'aria che costano le azioni già provate (D16; costi.ts) */
+  costi: Costi;
   /** la larghezza e l'altezza del palco, in pixel */
   palco: { W: number; H: number };
   azione: (a: Azione) => void;

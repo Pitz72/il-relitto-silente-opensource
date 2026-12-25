@@ -20,7 +20,8 @@
 #              atto, stanze viste con le uscite note, inventario
 #    suono     gli stati che servono al suono e gli eventi del turno, trovati
 #              per differenza fra prima e dopo (bibbia sonora, §1.6 e §2.4)
-#    comando   il comando del turno, scomposto in verbo e cose
+#    comando   il comando del turno, scomposto in verbo e cose, con l'aria che
+#              è costata a lui (non al turno che passa)
 #    cronaca   il diario: la voce nuova del turno, e quante ce ne sono
 #  In più: i salvataggi a riprese (rel_salva, rel_carica), il diario intero
 #  (rel_diario) e la ricerca del pulsante che gioca un comando di un percorso
@@ -37,6 +38,7 @@ import re
 import sys
 import time
 
+import gioco as _motore
 from compilatore import compila_mondo
 from favella_utils import radice_proprieta, raccogli_uscita
 from gioco import (_esegui_comando, _ripristina_ramo, _salva_ramo, carica_da_dati, dati_salvataggio, elabora_comando,
@@ -196,6 +198,51 @@ def _elabora_analizzando(m, comando, analisi):
         analisi["verbo"] = _verbo_scritto(m, parole[0]) or analisi.get("verbo")
 
 
+# Quanto costa un comando, da sé (06, D16; revisione 44). L'aria di un turno la toglie il comando (ascoltare, tradurre,
+# allungare la mano sul risuonatore), e la toglie il turno che passa: il groviglio, il risuonatore in mano, il pilastro
+# che si sveglia, la fuga. La nota sui pulsanti deve dire soltanto la prima: prima prendeva la differenza del turno
+# intero, e chi esaminava qualcosa mentre il groviglio lo afferrava si ritrovava «Esamina −8» su ogni cosa della nave.
+# Il motore esegue il comando e poi fa passare il turno con questa funzione: l'aria si legge lì in mezzo. Se il motore la
+# rinominasse, l'app non partirebbe, e la prova dei costi in collaudo/eventi.py controlla che la chiami ancora.
+_PASSA_IL_TURNO = _motore.avanza_turno_e_processa
+
+
+@contextlib.contextmanager
+def _aria_a_comando_fatto(m):
+    """Una lista con l'aria di `m` nell'istante in cui il comando è fatto e il turno non è ancora passato; resta vuota se
+    il comando non fa passare il turno."""
+    letta = []
+
+    def spia(mondo):
+        if mondo is m and not letta:
+            letta.append(_intero(mondo.variabili.get("aria")))
+        return _PASSA_IL_TURNO(mondo)
+
+    _motore.avanza_turno_e_processa = spia
+    try:
+        yield letta
+    finally:
+        _motore.avanza_turno_e_processa = _PASSA_IL_TURNO
+
+
+def _costo_adesso(comando):
+    """L'aria che `comando` toglierebbe (con il meno) o darebbe da sé, adesso: provato su un ramo della partita, poi
+    disfatto. 0 se non fa passare il turno."""
+    prima = _intero(_mondo.variabili.get("aria"))
+    try:
+        with _aria_a_comando_fatto(_mondo) as letta:
+            prova(_mondo, comando)
+    except Exception:                                       # noqa: BLE001
+        return 0
+    return letta[0] - prima if letta and letta[0] is not None and prima is not None else 0
+
+
+def rel_costo(comando):
+    """Per il collaudo (collaudo/menu.mjs): quanto costerebbe `comando`, da sé. La pagina non lo chiede: direbbe a chi
+    gioca quali cose hanno una voce prima che le ascolti."""
+    return _json({"aria": _costo_adesso(comando)})
+
+
 def rel_comando(comando):
     global _ultimi, _voci_prima
     t0 = time.perf_counter()
@@ -209,7 +256,7 @@ def rel_comando(comando):
         prima_diario = _diario_stati(_mondo)
         analisi = _analizza(comando)
         n0 = len(_mondo._registro_comandi)
-        with raccogli_uscita(_mondo) as uscita:
+        with raccogli_uscita(_mondo) as uscita, _aria_a_comando_fatto(_mondo) as letta:
             _elabora_analizzando(_mondo, comando, analisi)
         t1 = time.perf_counter()
         # la sequenza del motore si è accorciata: un ANNULLA. Per il suono la partita riprende da
@@ -219,6 +266,12 @@ def rel_comando(comando):
         nuova = _aggiorna_cronaca(_mondo, comando, analisi, prima_diario, uscita.eventi)
         # le voci della cronaca che c'erano prima di questo comando (per chi chiede che cosa era già successo)
         _voci_prima = len(_cronaca) - (1 if nuova else 0)
+        # l'aria che è costata al comando, e se rifarlo adesso costerebbe lo stesso (un'eco già sentita, la scatola nera
+        # che ha già parlato: no). La prova su un ramo si fa solo per i pochi comandi che bevono aria
+        a0, a1 = prima["aria"], letta[0] if letta else None
+        costo = a1 - a0 if a0 is not None and a1 is not None else 0
+        analisi["aria"] = costo
+        analisi["ancora"] = costo < 0 and _mondo.stato_partita == "in_corso" and _costo_adesso(comando) == costo
         return _turno(uscita.eventi, t0, t1, prima=prima, comando=analisi, ripresa=ripresa,
                       extra={"cronaca": {"lunghezza": len(_cronaca), "nuova": nuova}})
     except Exception as e:                                  # noqa: BLE001

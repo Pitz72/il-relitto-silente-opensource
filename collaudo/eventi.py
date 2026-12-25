@@ -243,7 +243,7 @@ def il_ponte_e_il_motore():
     """Le tre cose che il ponte legge dal motore con un valore di ripiego (revisione 37, L40): se Favella1 cambiasse
     loro il nome, l'atto, la mappa e gli appunti si guasterebbero in silenzio. E le due correzioni del suono: la
     presa del groviglio soltanto quando il gioco la racconta, le note d'allarme anche se la fuga comincia con
-    l'aria già sotto il 30."""
+    l'aria già sotto il 30. E l'aria che costa un comando, che il ponte legge nel mezzo di un turno del motore."""
     problemi = []
     ponte.rel_avvia(1)
     m = ponte._mondo
@@ -280,6 +280,21 @@ def il_ponte_e_il_motore():
             break
     if aperture != [True, False]:
         problemi.append(f"il primo colloquio con l'Anziano e il secondo dovrebbero dire primo = sì e no, e dicono {aperture}")
+    # l'aria del comando, senza quella del turno che passa (D16; revisione 44): se il motore cambiasse nome o strada alla
+    # funzione dove il ponte la legge, le note sui pulsanti tornerebbero a mentire. Al terzo strattone il risuonatore si
+    # stacca: due d'aria li toglie il comando, uno il risuonatore, che da quel momento è in mano
+    ponte.rel_avvia(1)
+    strattoni, aria = [], ponte._mondo.variabili["aria"]
+    for c in json.loads(ponte.rel_percorso(os.path.join(QUI, "prova-atti-I-II.txt")))["comandi"]:
+        comando = json.loads(ponte.rel_comando(c))["comando"]
+        ora = ponte._mondo.variabili["aria"]
+        if c == "stacca il risuonatore":
+            strattoni.append((comando["aria"], ora - aria, comando["ancora"]))
+        elif strattoni:
+            break
+        aria = ora
+    if strattoni != [(-2, -2, True), (-2, -2, True), (-2, -3, False)]:
+        problemi.append(f"i tre strattoni al risuonatore: l'aria del comando, quella del turno e «costa ancora» sono {strattoni}")
     return problemi
 
 
@@ -855,7 +870,7 @@ def main():
         print(f"     {p}")
 
     motore = il_ponte_e_il_motore()
-    print(f"[{'NO' if motore else 'OK'}] il ponte e il motore: i tre nomi letti, la presa del groviglio, le note d'allarme della fuga")
+    print(f"[{'NO' if motore else 'OK'}] il ponte e il motore: i tre nomi letti, la presa del groviglio, le note d'allarme della fuga, l'aria del comando")
     for p in motore:
         print(f"     {p}")
 

@@ -1,6 +1,7 @@
 // Le prove della geometria del ramo e del fiore (src/gioco/ramo/geometria.ts).
 //   node --test prove/ramo.test.ts        (da app/)
 import { test } from "node:test";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { disponiFilo, disponiFiore, INGRANDITO, MISURE, origineIngrandimento, quotaDelFilo, scalaMinimaPer, type Gruppo } from "../src/gioco/ramo/geometria.ts";
 
@@ -140,13 +141,14 @@ test("un fiore senza attrezzi sta su un anello solo", () => {
 //  Dal modello ai baccelli e ai petali (src/gioco/ramo/azioni.ts)
 // ---------------------------------------------------------------------------
 import { accesiDa, baccelliDi, bersagli, nomeDi, petaliDi } from "../src/gioco/ramo/azioni.ts";
+import { dimenticaLeCose, imparaCosto, notaDelCosto, type Costi } from "../src/gioco/ramo/costi.ts";
 import type { ModelloAzione, MenuCosa } from "../src/azione/modello.ts";
 import type { Cosa } from "../src/motore/tipi.ts";
 
 const voce = (verbo: string, gruppo: "base" | "attrezzo" | "autore" | "dialogo", comando: string | null, secondi: { id: string; etichetta: string; comando: string }[] = []) => ({
   verbo, etichetta: verbo[0].toUpperCase() + verbo.slice(1) + (comando === null ? " con…" : ""), gruppo, comando, secondi,
 });
-const menu = (id: string, conTe: boolean, voci: MenuCosa["voci"]): MenuCosa => ({ id, etichetta: id, conTe, personaggio: false, voci });
+const menu = (id: string, conTe: boolean, voci: MenuCosa["voci"], stato = ""): MenuCosa => ({ id, etichetta: id, conTe, personaggio: false, stato, voci });
 const cosaFinta = (id: string, nome: string, conTe = false): Cosa => ({ id, etichetta: id, con_te: conTe, nome, nomi: [], prendibile: true, personaggio: false, radici: [], regole: [], regole_in_coppia: [], effetti: {} });
 
 const modelloFinto: ModelloAzione = {
@@ -179,13 +181,81 @@ test("i baccelli: le uscite, le cose, le azioni; sotto gli attrezzi della tuta e
 });
 
 test("i petali: la base vicino, gli attrezzi fuori; Usa con…; l'attrezzo in mano; i costi imparati", () => {
-  const p = petaliDi(modelloFinto.qui[0], modelloFinto, new Map([["esamina", 0]]));
+  const p = petaliDi(modelloFinto.qui[0], modelloFinto, new Map([["esamina nicchia", { aria: 0, stato: "" }]]));
   assert.deepEqual(p.map((x) => [x.etichetta, x.anello, x.nota]), [["Esamina", 1, null], ["Analizza", 2, "multiscanner"]]);
-  const b = petaliDi(modelloFinto.conTe[0], modelloFinto, new Map([["esamina", -1]]));
+  const b = petaliDi(modelloFinto.conTe[0], modelloFinto, new Map([["esamina batteria", { aria: -1, stato: "" }]]));
   assert.equal(b[0].nota, "−1", "la stima del costo dopo la prima volta (D16)");
   assert.equal(b[1].azione.tipo, "usaCon");
   const t = petaliDi(modelloFinto.conTe[1], modelloFinto, new Map());
   assert.deepEqual(t.filter((x) => x.azione.tipo === "inMano").map((x) => x.etichetta), ["Incidi…", "Taglia…"]);
+});
+
+test("i costi imparati: soltanto l'aria del comando, e sulla cosa giusta (D16; revisione 44)", () => {
+  const costi: Costi = new Map();
+  // com'è ogni cosa adesso: le sue proprietà, come le danno i menu
+  const stati: Record<string, string> = { risuonatore: "incastrat" };
+  const cosa = (id: string) => menu(id, false, [], stati[id] ?? "");
+  const gioca = (verbo: string, id: string | null, aria: number, ancora = false, altro: { secondo?: string; ostacolo?: boolean } = {}) =>
+    imparaCosto(costi, { testo: "", verbo, cosa: id, secondo: altro.secondo ?? null, gruppo: "verbo", aria, ancora }, { qui: id ? [cosa(id)] : [], conTe: [] }, altro.ostacolo);
+  const nota = (verbo: string, id: string) => notaDelCosto(costi, verbo, cosa(id));
+
+  // il groviglio afferra William mentre esamina, e l'aria scende di 8: al comando non è costato niente (aria: 0). Prima
+  // ogni «Esamina» della nave diceva «−8»
+  gioca("esamina", "groviglio", 0);
+  assert.equal(nota("esamina", "lastra dati"), null);
+  assert.equal(nota("esamina", "groviglio"), null);
+
+  // allungare la mano sul risuonatore costa, prendere la tavoletta no
+  gioca("prendi", "risuonatore", -2, true);
+  assert.equal(nota("prendi", "risuonatore"), "−2");
+  assert.equal(nota("prendi", "tavoletta"), null);
+  // staccato dalla nicchia e posato, riprenderlo non costa: quello che si sapeva valeva finché era saldato
+  stati.risuonatore = "staccat";
+  assert.equal(nota("prendi", "risuonatore"), null);
+  stati.risuonatore = "incastrat";
+  gioca("prendi", "risuonatore", 0);
+  assert.equal(nota("prendi", "risuonatore"), null, "quando non costa più, la nota se ne va");
+
+  // la cella dà aria, e la corrente al pannello la toglie: né l'una né l'altra dicono niente degli altri «Usa»
+  gioca("usa", "cella di riserva", 25);
+  gioca("usa", "tuta", -10, false, { secondo: "pannello" });
+  for (const cosa of ["cella di riserva", "tuta", "postazione"]) assert.equal(nota("usa", cosa), null, cosa);
+
+  // la scatola nera parla una volta sola: rifarlo non costerebbe lo stesso
+  gioca("ascolta", "scatola nera", -10, false);
+  assert.equal(nota("ascolta", "scatola nera"), null);
+  assert.equal(nota("ascolta", "reattore"), null);
+
+  // ascoltare con il Sintonizzatore e tradurre bevono per natura: la stima vale anche dove non si è provato
+  gioca("sintonizza", "muro", 0);
+  assert.equal(nota("sintonizza", "piante"), null, "finché non è costato mai, non si dice niente");
+  gioca("sintonizza", "capsule", -4, false);
+  assert.equal(nota("sintonizza", "piante"), "forse −4");
+  assert.equal(nota("sintonizza", "capsule"), null, "un'eco già sentita");
+  gioca("sintonizza", "alcove", -6, false);
+  assert.equal(nota("sintonizza", "piante"), "forse −4", "su una cosa nuova si comincia dallo strato che costa meno");
+  gioca("sintonizza", "teca", 0);
+  assert.equal(nota("sintonizza", "teca"), null, "lì non c'è nessuna voce");
+  gioca("sintonizza", "culla", 0, false, { ostacolo: true });
+  assert.equal(nota("sintonizza", "culla"), "forse −4", "il coro copriva la voce, o la tuta teneva chiusi i canali: non si è imparato niente");
+  gioca("traduci", "bassorilievo", -1, true);
+  assert.equal(nota("traduci", "bassorilievo"), "−1");
+
+  // un comando senza cosa, o senza verbo, non insegna niente; e un salvataggio di prima non porta l'aria del comando
+  gioca("costeggia", null, -3);
+  imparaCosto(costi, null, { qui: [], conTe: [] });
+  imparaCosto(costi, { testo: "", verbo: "tocca", cosa: "nicchia", secondo: null, gruppo: "verbo" }, { qui: [cosa("nicchia")], conTe: [] });
+  assert.equal(nota("tocca", "nicchia"), null);
+  assert.ok([...costi.values()].every((x) => x.aria <= 0), "un guadagno non è mai un costo");
+  // caricata un'altra partita, delle cose non si sa più niente (là quell'eco può essere già finita): restano le stime
+  gioca("sintonizza", "generatore", -4, true);
+  gioca("prendi", "risuonatore", -2, true);
+  assert.deepEqual([nota("sintonizza", "generatore"), nota("prendi", "risuonatore")], ["−4", "−2"]);
+  dimenticaLeCose(costi);
+  assert.equal(nota("prendi", "risuonatore"), null);
+  assert.equal(nota("sintonizza", "generatore"), nota("sintonizza", "mai provata"));
+  assert.match(nota("sintonizza", "generatore") ?? "", /^forse −\d+$/);
+  assert.match(readFileSync(new URL("../src/gioco/Gioco.tsx", import.meta.url), "utf8"), /dimenticaLeCose\(costi\);\s*mostra\(r\.turno, r\.diario\);/, "chi carica la chiama");
 });
 
 test("i bersagli: in «Usa con…» le seconde cose; un attrezzo in mano solo dove il menu lo mostra", () => {
