@@ -158,6 +158,29 @@ def racconto():
                     if not os.path.isfile(os.path.join(cartella, f"WI-{f}.mp3"))})
     if senza:
         problemi.append(f"prese senza file: {', '.join(senza)}")
+    # una presa dice le parole che si leggono (revisione 44, VOC-1): se una frase già registrata cambia, la sua presa esce
+    # dal gioco. Senza questa riga bastava rifare copione e tabella, e William avrebbe detto la frase vecchia
+    import parole_delle_prese as parole_prese
+    ricordi, adesso = parole_prese.leggi(), parole_prese.testi(copione, anche_uguali=True)
+    prese = json.load(open(os.path.join(cartella, "prese.json"), encoding="utf-8"))
+    smemorate = sorted(s for s, p in prese.items() if ricordi.get(s, {}).get("sorgente") != p["sorgente"])
+    if smemorate:
+        problemi.append(f"prese senza le loro parole (parole.json): {', '.join(smemorate)}")
+    for z in tabella["pezzi"]:
+        ricordo = ricordi.get(z["file"])
+        if ricordo and parole_prese.parole(ricordo["testo"]) != parole_prese.parole(adesso.get(z["id"], "")):
+            dice, si_legge = parole_prese.dove_cambia(ricordo["testo"], adesso.get(z["id"], ""))
+            problemi.append(f"{z['file']} dice «{dice}», e in {z['id']} si legge «{si_legge}»: "
+                            "python strumenti/audio/voce_william.py")
+    # e lo strumento lo sa fare: una frase cambiata esce, una virgola no, un file nuovo porta le parole di oggi, una sigla
+    # sparita e tornata con altre parole non si riprende la presa di prima
+    vecchi = {"A": {"sorgente": "a", "testo": "Prima bisogna aprirla."}, "B": {"sorgente": "b", "testo": "Ho trovato una cosa."},
+              "C": {"sorgente": "c", "testo": "La voce di prima."}, "D": {"sorgente": "d", "testo": "Una frase tolta."}}
+    oggi = {"A": "Prima la porta va aperta.", "B": "Ho trovato, una cosa!", "C": "La voce nuova."}
+    nuovi, cambiate = parole_prese.confronta({"A": "a", "B": "b", "C": "c2"}, vecchi, oggi, {"d"})
+    poi, tornate = parole_prese.confronta({"A": "a", "D": "d"}, nuovi, {"A": "Prima bisogna aprirla.", "D": "Un'altra frase."})
+    if (set(cambiate), nuovi.get("C", {}).get("testo"), nuovi.get("D"), set(tornate)) != ({"A"}, "La voce nuova.", vecchi["D"], {"D"}):
+        problemi.append(f"la guardia sulle prese non riconosce una frase cambiata ({cambiate}, {nuovi}, {tornate})")
     ponte.rel_avvia(1)
     primo = json.loads(ponte.rel_avvia(1))
     dette = [s for e in primo["suono"]["eventi"] if e["evento"] == "racconto" for s in e["prese"]]

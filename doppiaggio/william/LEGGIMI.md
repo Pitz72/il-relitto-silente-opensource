@@ -18,6 +18,12 @@ Lo strumento le prepara per il gioco (`audio/musica-ia/WI/`), scrive le tabelle 
 le mette fra le risorse dell'app; poi si costruisce il gioco. Se i `.fav` cambiano, prima si rifà il copione (qui sotto):
 il collaudo (`collaudo/eventi.py`) se ne accorge.
 
+**Se cambia una frase già registrata** (dal 26 dicembre 2026): accanto alle prese sta scritto che cosa dicono
+(`audio/musica-ia/WI/parole.json`, una voce per file consegnato). Se il copione ne vuole altre, `voce_william.py` toglie la
+presa dal gioco e lo dice; il PDF la rimette fra quelle da registrare, con il testo di prima e quello nuovo; il collaudo non
+lascia passare una presa che dice altro da quello che si legge. Una virgola spostata non conta, e se la frase torna com’era
+torna anche la presa. Vale anche per le sigle che si spostano: lo strumento dice con che nome copiare il file.
+
 Il registro di bordo dell’intro (`consegne/intro.wav`) non passa da qui: lo prepara `strumenti/intro/voci_spazio.py`,
 dalla sua copia in `audio/sorgenti/voce/william-registro-intro-leonardo-2026-11-15.wav`. Leonardo ne aveva mandato
 anche una seconda versione (`intro2.wav`): l’autore, 16 novembre 2026, «Archivialo come materiale storico»; sta in

@@ -12,6 +12,7 @@
 #                                          prima parola resta), le parole a −23 dBFS, i picchi sotto −1,5; mono,
 #                                          44,1 kHz, 96 kbit/s. Una presa già fatta dalla stessa sorgente non si rifà
 #   audio/musica-ia/WI/IMPRONTE.sha256     un'impronta per file, e accanto quella della sorgente (prese.json)
+#   audio/musica-ia/WI/parole.json         che cosa dice ogni file consegnato (parole_delle_prese.py)
 #   app/src/motore/racconto.json           per il ponte e per la pagina: ogni pezzo del copione che ha la sua presa, con
 #                                          le parole che William dice (il racconto, le scritte che legge, le risposte);
 #                                          e le parole dei pezzi che non ce l'hanno ancora («muti», per il ponte)
@@ -20,6 +21,9 @@
 #
 # Una presa uguale a un'altra («uguale» nel copione) non ha un file suo: suona quella. Una presa che non c'è resta
 # muta: il testo c'è, la voce no, come nel Viaggiatore.
+#
+# Una frase già registrata che cambia nei .fav porta la sua presa fuori dal gioco (revisione 44, VOC-1): lo strumento lo
+# dice, e la presa torna nel copione da registrare. Se la frase torna com'era, torna anche la presa.
 #
 # Le prese con un'altra voce in mezzo (documento 41, §5; l'autore, 24 novembre 2026: «la questione […] voce
 # William e Computer, va sistemato»). Nel testo William si ferma, parla il computer di bordo, la tuta o (dal 26
@@ -37,6 +41,9 @@ import subprocess
 import sys
 
 import numpy as np
+
+import parole_delle_prese
+from parole_delle_prese import parole
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 RADICE = os.path.normpath(os.path.join(QUI, "..", ".."))
@@ -96,10 +103,6 @@ TAGLI = {
 }
 # le voci degli altri che nel testo stanno fra due pezzi di William (gli spazi e le etichette non sono voci)
 NON_VOCI = ("spazio", "etichetta")
-
-
-def parole(testo):
-    return " ".join(re.findall(r"\w+", testo.replace("’", "'").lower()))
 
 
 def leggi(f):
@@ -208,6 +211,7 @@ def gruppi(segmenti):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
     if len(sys.argv) > 2 and sys.argv[1] == "--pause":
         return pause(sys.argv[2])
     copione = json.load(open(COPIONE, encoding="utf-8"))
@@ -244,10 +248,17 @@ def main():
     registro = json.load(open(registro_f, encoding="utf-8")) if os.path.isfile(registro_f) else {}
     # quante parti ha ogni presa nel testo (le voci degli altri in mezzo): i tagli devono essere uno di meno
     parti_nel_testo = {z["id"]: z["gruppi"][-1] for z in pezzi}
+    # una presa resta nel gioco finché il gioco dice le parole che lei dice (parole_delle_prese.py)
+    adesso = parole_delle_prese.testi(copione)
+    impronte = {sigla: impronta(sorgente) for sigla, sorgente in arrivate.items()}
+    ricordi, cambiate = parole_delle_prese.confronta(impronte, parole_delle_prese.leggi(), adesso,
+                                                     {impronta(os.path.join(CONSEGNE, n)) for n in estranee})
     fatte, rifatte = {}, 0
     for sigla, sorgente in arrivate.items():
+        if sigla in cambiate:
+            continue
         f = os.path.join(USCITA, f"WI-{sigla}.mp3")
-        hs = impronta(sorgente)
+        hs = impronte[sigla]
         tagli = TAGLI.get(sigla, [])
         if tagli and len(tagli) + 1 != parti_nel_testo.get(sigla, 1):
             sys.exit(f"{sigla}: {len(tagli)} tagli, ma nel testo le parti sono {parti_nel_testo.get(sigla, 1)}")
@@ -283,6 +294,7 @@ def main():
             os.remove(os.path.join(USCITA, n))
             print("tolta", n)
     json.dump(dict(sorted(fatte.items())), open(registro_f, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
+    parole_delle_prese.scrivi(ricordi)
     with open(os.path.join(USCITA, "IMPRONTE.sha256"), "w", encoding="utf-8", newline="\n") as o:
         for n in sorted(os.listdir(USCITA)):
             if n.endswith(".mp3"):
@@ -335,6 +347,11 @@ def main():
     print(f"prese arrivate {len(arrivate)} (rifatte {rifatte}); pezzi con la voce {len(con_voce)} su {len(pezzi)}; sigle {len(sigle)}")
     if estranee:
         print("nella cartella, senza una sigla del copione:", ", ".join(estranee))
+    for sigla, (dice, si_legge) in cambiate.items():
+        print(f"testo cambiato: {sigla} è fuori dal gioco, e torna da registrare.\n  la presa dice: «{dice}»\n  il gioco dice: «{si_legge}»")
+        altra = parole_delle_prese.chi_le_dice(dice, adesso)
+        if altra and altra not in fatte:
+            print(f"  le sue parole adesso sono di {altra}: basta copiare {os.path.basename(arrivate[sigla])} con quel nome")
 
 
 if __name__ == "__main__":

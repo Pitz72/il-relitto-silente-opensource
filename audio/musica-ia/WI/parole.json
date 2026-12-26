@@ -1,0 +1,1778 @@
+{
+ "CO-001a": {
+  "sorgente": "33af3a9d962e029ee60fcecf1a49290ffd11f037f61ab0e1360b71d3cd4d09a0",
+  "testo": "Il cuore del relitto: un corridoio immenso, le pareti curve che salgono fino a perdersi nel buio. Nessuna lampada, eppure le pareti stesse fanno una luce fredda, azzurrina. L'aria non si muove. A nord e a sud si aprono due passaggi; a ovest il corridoio finisce contro una parete più scura delle altre, segnata da un diagramma di stelle. Un montacarichi scende giù, verso il settore tecnico, e a nordest una porta socchiusa dà su un silenzio più raccolto."
+ },
+ "CO-001b": {
+  "sorgente": "d32f08a29d8383eb4d4f1dc2cac5b25d4b9ff98339536935f3a776e2d3d59b3b",
+  "testo": "A est c'è la gola larga da cui sono salito; accanto all'imbocco, alla base della parete, le quattro tacche."
+ },
+ "CO-001c": {
+  "sorgente": "d6c62aa206ad49236a012618c174e7ca8b49b30be47f7afa4111a6cc18794380",
+  "testo": "A est c'è la gola larga da cui sono salito; accanto all'imbocco, alla base della parete, qualcuno ha inciso tre tacche orizzontali."
+ },
+ "CO-002a": {
+  "sorgente": "c7b178e576b2d80c17bde48ec4c2bf6dc91a9f3c2d6c6ee29bb32d44a419831b",
+  "testo": "Il cuore del relitto, sotto la sua luce fredda. A ovest, dove c'era la Grande Porta, adesso si apre il passaggio verso il Ponte. A nord e a sud gli altri passaggi, giù il montacarichi, a nordest gli alloggi, a est la gola larga verso il vestibolo. Accanto all'imbocco, alla base della parete, le quattro tacche."
+ },
+ "CO-002b": {
+  "sorgente": "9e7d9250283e9c00e864e229ced1a6152b384cacf4e6ee54ff694f6dc2993410",
+  "testo": "Il cuore del relitto, sotto la sua luce fredda. A ovest, dove c'era la Grande Porta, adesso si apre il passaggio verso il Ponte. A nord e a sud gli altri passaggi, giù il montacarichi, a nordest gli alloggi, a est la gola larga verso il vestibolo. Accanto all'imbocco, alla base della parete, le tre tacche."
+ },
+ "CO-003": {
+  "sorgente": "5f6cf58d9d0af88e01bc969ab182e4f9b8bf7ea250e9c3ddf7987ed393debf5e",
+  "testo": "Sembrano cresciute, con una trama fine come d'osso o di madreperla, senza una saldatura. È da lì dentro che viene la luce azzurrina."
+ },
+ "CO-004": {
+  "sorgente": "023a8c58c9a44d8b3a4c1122638acb65de5222cf098bffd4c953cf9bd0c0fef5",
+  "testo": "Tre tacche orizzontali, parallele, alla base della parete accanto all'imbocco. Troppo regolari per essere usura: qualcuno le ha fatte apposta, forse per segnare un posto già visto e non perdersi."
+ },
+ "CO-005": {
+  "sorgente": "26b763fb69ff15d6d6c9e52086ae0a6b0796c0eccf3c11011702fb800939dea7",
+  "testo": "Quattro tacche, adesso. Tre di chi è passato prima di me, e una mia."
+ },
+ "CO-006": {
+  "sorgente": "7c16d0a0eca0a9751d85848e9aaefe6b1f00cb46141ab02885e671c6ab26b503",
+  "testo": "Il multiscanner misura i solchi. La punta che li ha fatti era una punta da carotatore, attrezzatura terrestre di serie, un modello di un secolo e mezzo fa. Chi ha inciso qui veniva da dove vengo io."
+ },
+ "CO-007": {
+  "sorgente": "8a79f329420d1cc979fad2511c337fc9f3a629cc0e9e383783e413d8fd587e66",
+  "testo": "Una punta da carotatore, terrestre, di un secolo e mezzo fa."
+ },
+ "CO-008": {
+  "sorgente": "b6826a6f4ea2041a810b124b3fcbc2f7ded12cb6887c7c8b87c92a2da331f131",
+  "testo": "Mi servirebbe qualcosa con cui incidere."
+ },
+ "CO-009": {
+  "sorgente": "ef3daf16410eb41db4ff06a1f586120db43e3444f12b4db69e77f1f6ba0fd5fc",
+  "testo": "Il mio segno è già lì: quattro tacche, adesso."
+ },
+ "CO-010a": {
+  "sorgente": "f444fff7013f030e57593ee797bf565087ba922d40c122a0b2d759e4703a5ae2",
+  "testo": "Regolo la taglierina al minimo e, con un gesto lento, incido una quarta linea accanto alle tre. Il materiale resiste, poi cede in un solco netto e sottile. Quattro tacche."
+ },
+ "CO-010b": {
+  "sorgente": "d78695855a07dcfee98861381e27ad65a8dc72041467133c9728a03a487a5354",
+  "testo": "Chi ha fatto le prime tre veniva da dove vengo io, e non so altro."
+ },
+ "CO-010c": {
+  "sorgente": "c5fbdca78bcabf061f6cf090c1a2c2a24a16496522211982068bdf9dcd2a842c",
+  "testo": "Non so chi abbia fatto le prime tre, né quanto tempo fa."
+ },
+ "CO-010d": {
+  "sorgente": "615dcbbf809025e1e36e72f933075cb5a02dba921ec3748efb4169803e291281",
+  "testo": "Ho voluto rispondergli lo stesso, nell'unico modo possibile: anch'io sono passato di qui."
+ },
+ "CO-011": {
+  "sorgente": "4bf7019057a9a101362a79ec771fb95f938d5dad7d222febbbd83fa7681e21f5",
+  "testo": "Una lastra sottile e levigata, fredda, che somiglia all'onice. Se la muovo nella luce, sotto la superficie scorrono deboli circuiti perlescenti. Lo scanner saprebbe leggerla."
+ },
+ "CO-012a": {
+  "sorgente": "77a4ac0534db473c628be390f1cdc6489161a3b9d3d2ad44c646b13322bd8f10",
+  "testo": "Massiccia, con un diagramma stellare a più punte inciso al centro. Alla base, tre incavi scuri di forma diversa: uno ovoidale, uno rettangolare e piatto, uno cristallino a molte facce."
+ },
+ "CO-012b": {
+  "sorgente": "55dfd5e439cb64de8f52aeb584f1dc720f9908b9c17f64cb385bb106ace0049a",
+  "testo": "Per aprirla servono tre chiavi."
+ },
+ "CO-012c": {
+  "sorgente": "ea216581d10efb27e18a6d5b4d920380124aa30a042aa09056834ebddc7f08bb",
+  "testo": "Uno è pieno."
+ },
+ "CO-012d": {
+  "sorgente": "95859fcb75f6dc8ed69a563f5fb851b48762e08751561210320fdc6d42e7780c",
+  "testo": "Due sono pieni."
+ },
+ "CO-013": {
+  "sorgente": "6afceaed9410445bea3e07d3a63639cffab026a6c994337136307b554628645f",
+  "testo": "Dove c'era la Grande Porta adesso c'è un varco netto, senza stipiti: il passaggio a ovest dà sul Ponte."
+ },
+ "CO-014": {
+  "sorgente": "62ca1cc0e28907fb000d153d6b27421ccbb23bb58a14ff0e6b9d37c039dc8369",
+  "testo": "Avvicino il seme all'incavo ovoidale: viene attratto e si incastra con un clic delicato. La sua luce verde corre lungo il bordo della porta e ci resta. In mano, del seme, non ho più niente."
+ },
+ "CO-015": {
+  "sorgente": "e293dc755de22f13a6ce8ecdd5c4866ae315a77484ab7762489e857afb9882f3",
+  "testo": "Inserisco la Stele del Ricordo nell'incavo rettangolare. Si adatta. Una linea di luce bianca corre lungo il bordo della porta e ci resta."
+ },
+ "CO-016": {
+  "sorgente": "c378d6ad63e98847df8fb03b880f6669fe2c250e9a80fc918f84f2b0b449efc5",
+  "testo": "Posiziono il Nucleo di Memoria nell'incavo a molte facce: una linea di luce ambrata corre lungo il bordo della porta e ci resta."
+ },
+ "CO-017": {
+  "sorgente": "bdee0e8fb4d80754fd62a479823f5af4cf22f47aff5984af4216f930ceca73c1",
+  "testo": "Non ha maniglie né serrature. Si apre soltanto con quello che va nei tre incavi."
+ },
+ "CO-018": {
+  "sorgente": "3acbd6144e6941565d348c8e66c0ce787a6e29b93abe1f742858ecdf00b700fc",
+  "testo": "La Grande Porta è sigillata. Finché nei tre incavi alla sua base mancano le chiavi, di qui non passo."
+ },
+ "EQ-001": {
+  "sorgente": "75b3279324a3f2e9c76715bed0f12544d13574602202c1c8eda7cf66f8f86bb3",
+  "testo": "Una stanza tonda, più piccola del Ponte, con un silenzio da chiesa vuota. Le pareti sono divise in alcove a nido d'ape su più livelli: non letti, nicchie lisce che fanno la stessa luce azzurrina del resto della nave. In una delle alcove più basse riposa una forma immobile, alta e sottile. A sudovest si torna al corridoio; a nord c'è una porta più piccola delle altre."
+ },
+ "EQ-002": {
+  "sorgente": "f40f854019f804868452974dc462a923e3194a613bb6aece44b68fb9f3c81801",
+  "testo": "Celle di riposo, o di meditazione, lisce e senza un oggetto personale. Più bozzoli che letti."
+ },
+ "EQ-003": {
+  "sorgente": "7b44e7a472e4794629f1d3ab3b7cfa715edea509bae20f6627676623fef51e91",
+  "testo": "Il corpo è conservato fino all'ultimo dettaglio: una creatura alta e sottile, gli arti a doppia articolazione, la pelle traslucida tesa su ossa delicate. Nessun segno di violenza: la posa è serena, quasi di attesa. Una mano a tre dita stringe un piccolo cilindro di metallo."
+ },
+ "EQ-004": {
+  "sorgente": "5da4d6c0ce00d57214851de427f00fa0f253cb36ec8c290e0505aaa922891a3f",
+  "testo": "Il corpo è conservato fino all'ultimo dettaglio: una creatura alta e sottile, gli arti a doppia articolazione, la pelle traslucida tesa su ossa delicate. La posa è serena, quasi di attesa. La mano a tre dita, aperta, adesso non stringe più niente."
+ },
+ "EQ-005": {
+  "sorgente": "2fb0a74bccda5fef2248b58a1c260d3f4ba3bf20fb96b5be538aa58285d52e9d",
+  "testo": "No. Disturbare una posa così serena, durata così a lungo, ha qualcosa di sbagliato. Lascio il suo riposo com'è."
+ },
+ "EQ-006": {
+  "sorgente": "fc3d97bf6503f5e0b05098957866f9df35061c342629a6e133328ec94c865007",
+  "testo": "Un piccolo cilindro di metallo, freddo e liscio: un registratore personale. Lo scanner saprebbe leggerlo."
+ },
+ "EQ-007a": {
+  "sorgente": "77554d45545e385097d93d39d4e26f203ee922aff74674458eb509e27944baa9",
+  "testo": "Una cella a misura di qualcuno più piccolo. Le pareti sono coperte dallo stesso disegno, ripetuto cento volte: un sole solo, giallo, piccolo."
+ },
+ "EQ-007b": {
+  "sorgente": "42efffb4213e95527cb7e6c1c4df6647cbca420112f3a5daa18badbefe11ceb5",
+  "testo": "È il mio."
+ },
+ "EQ-007c": {
+  "sorgente": "742347d042d113b7d58c3cc6a1c5114d78eba5e0e4a92b2cfd87480e128aae9a",
+  "testo": "In un angolo, un bozzolo di riposo grande la metà degli altri. A sud si torna all'alloggio."
+ },
+ "EQ-008a": {
+  "sorgente": "f01d5d8c6deacedc4bfd27862bf271ff83d268f9659d61e4f8b14d09fc7b54d4",
+  "testo": "Un sole solo, giallo, piccolo, tracciato con qualcosa di morbido. Cento volte. Mai tre."
+ },
+ "EQ-008b": {
+  "sorgente": "25ff012caa8952f7c687aa8dc92bafb9bce939998344d3af074d5505d06ccce5",
+  "testo": "Lo riconosco: è l'ultimo punto della rotta sulla mappa del Ponte. Il mio sole. Chi ha disegnato qui non aveva mai visto i tre soli: disegnava quello verso cui andava."
+ },
+ "EQ-009": {
+  "sorgente": "2a2644b676deb0a5a9481c9468f28b7fc6901c294b1b788ca9f31ee719fdd08f",
+  "testo": "Un bozzolo di riposo grande la metà degli altri, liscio dentro, consumato da qualcuno che ci si girava spesso."
+ },
+ "EQ-010": {
+  "sorgente": "f909762f6f78bfaabe0354e2ecfb27530c416ffe4b2959781a17396f570d5bd6",
+  "testo": "Un piccolo strumento di metallo leggero, a forma di conchiglia, con tre fori. Se lo scuoto, suona."
+ },
+ "EQ-011": {
+  "sorgente": "e805bc9cc2cc974ba108bb894a16215acb5573522d8e2a9fd330803ffa014015",
+  "testo": "Lo scuoto piano. Una nota sola, chiara, che resta nell'aria più del dovuto: un re. Lo stesso re che il reattore della Santa Maria tiene da sempre, sotto il pavimento della mia plancia. Resto fermo finché non si spegne."
+ },
+ "EQ-012": {
+  "sorgente": "8d5ab82f2ba3704427397e7e1cf3bc15b342ef582806a1c9674be9892d575d2a",
+  "testo": "Lo scuoto piano. Una nota sola, chiara, che resta nell'aria più del dovuto. Un re."
+ },
+ "EQ-013": {
+  "sorgente": "767e07e7e742440a28bd39b820dfa6a0245e73f9627a6fc908bb90d8170771a1",
+  "testo": "Il re del sonaglio, chiaro, che resta nell'aria."
+ },
+ "EQ-014": {
+  "sorgente": "95253664317ec5bb7130cb5ca768c2593ea1df10d7ada2486ba4b784547cc2e6",
+  "testo": "Lo scuoto piano. Il suo re resta nell'aria più del dovuto."
+ },
+ "EQ-015a": {
+  "sorgente": "9a188ed52f54173b98e063d4908991c5933fcc34a0d5fbe1a35c09ea7490337b",
+  "testo": "Soltanto una voce giovane, impressa nella culla, che il Sintonizzatore tiene agganciata."
+ },
+ "EQ-015b": {
+  "sorgente": "deca35f28f60ea97d302d0831008a0399294ecd9d35396b2ec4fd04e8e8e41bd",
+  "testo": "La domanda non ricomincia più."
+ },
+ "EQ-015c": {
+  "sorgente": "7050d4db1234a75e1ae1a749db6725ee07be9e901572603fee9d2e8835f9170e",
+  "testo": "Fa sempre la stessa domanda."
+ },
+ "EQ-016": {
+  "sorgente": "1a2f8e8340fa99e31ccbc1e184aa842aea3db12340a64d00c5a42cf17b1b482c",
+  "testo": "La domanda gira e ricomincia, uguale, con una pausa breve fra un giro e l'altro."
+ },
+ "EQ-017": {
+  "sorgente": "9732712e9b8e14964d7c1c5df21dbe00327e6464bbc5c5d6c24af51e3a9122b4",
+  "testo": "La voce c'è, ma la tuta tiene chiusi i canali secondari: Non mi lascia ascoltare."
+ },
+ "EQ-018": {
+  "sorgente": "4a4599b3f675f40e45f615bce596bbbeba126c0ce948477b74da89a5bc6aba68",
+  "testo": "La registrazione è ferma. La domanda non ricomincia più."
+ },
+ "EQ-019": {
+  "sorgente": "b3c2ab7c75bc248833bf5558f44f745d629e75cc9f35dbe40a1753e085a489be",
+  "testo": "Ricomincia, uguale. Le ho già detto che non lo so."
+ },
+ "EQ-020": {
+  "sorgente": "9afb24c797fee63d4d128a944ecef4bfc1760ec4a8b0c520d5435688aa690c21",
+  "testo": "Il resto della registrazione l'ho già sentito. Dormi. Domani te lo dico."
+ },
+ "EQ-021": {
+  "sorgente": "6babf3f1a8d6a0c550542664e9fc88b58cab5b8db5d16be9af1286af4075da60",
+  "testo": "Perché siete arrivati."
+ },
+ "EQ-022": {
+  "sorgente": "d88056601bf44897e75dd43e1ccb1666657852f305552b4b231839f186f60895",
+  "testo": "Non lo so."
+ },
+ "EQ-023": {
+  "sorgente": "886f309f6cd353df7b32460f9b531855a701a518fee47d2fef7de746d5cc0732",
+  "testo": "La domanda gira ancora una volta. Poi, per la prima volta, non ricomincia. Nella cuffia resta il fruscio della registrazione, che va avanti a vuoto. Non so se mi ha sentito. Non so nemmeno se una registrazione può sentire."
+ },
+ "EQ-024": {
+  "sorgente": "149924b3edb038ff7d6368a0b98828034fabb2c5ecc9abf7e8b5065aebdb3a86",
+  "testo": "La domanda ricomincia, uguale. Non era una risposta che potesse fermarla."
+ },
+ "EQ-025a": {
+  "sorgente": "dcaa8f8002e92238986ae2ef688547823e6451e5ec2a9f26e129a850c8ac753f",
+  "testo": "Sto zitto, e ascolto la registrazione fino in fondo. Dopo l'ultima domanda c'è un'altra voce, più vecchia, stanca, vicinissima: Poi più niente."
+ },
+ "EQ-025b": {
+  "sorgente": "8e00375288552968b9bed0360720d690fb18029333548ecf012148f821edb0cd",
+  "testo": "È la voce del Navarca."
+ },
+ "IN-001": {
+  "sorgente": "4e3addec7f22b66aea3f6eb854f7e377ac4ae8f76bf01e815ea23dc387536fe9",
+  "testo": "Sono fuori. Le funi degli arpioni corrono tese fra le due navi, e il mio cavo di sicurezza si srotola dal boccaporto alle mie spalle. Sotto i magneti degli stivali c'è lo scafo nero: liscio, senza una vite, senza una linea, come colato in un pezzo solo. Ci ho girato intorno con la Santa Maria cercando un portello, un punto qualunque che dicesse si entra di qui. Non c'è. Finché tengo un piede sulla rampa sento il reattore nelle ossa; sullo scafo nero, più niente. Dentro, alle mie spalle, il boccaporto."
+ },
+ "IN-002": {
+  "sorgente": "179321fc4d44666592e413a7e86e763c0cdd83c31a47a9959a40082e010c093c",
+  "testo": "Sono fuori, sullo scafo nero. Dove ho tagliato, un lembo si è piegato verso l'interno senza rumore e ha lasciato un'apertura buia, larga quanto le mie spalle: si scende giù, nel varco. Le funi degli arpioni, tese. Alle mie spalle il boccaporto della Santa Maria, con la sua luce gialla: dentro."
+ },
+ "IN-003": {
+  "sorgente": "c815201f57e73a5369b475cf8124c4a9b13045414c5b103cfbcab8a1be767565",
+  "testo": "Liscio anche attraverso il guanto, e freddo in un modo che il guanto non dovrebbe lasciar passare. Il faro ci scivola sopra senza trovare un appiglio. Da qualche parte chi l'ha costruito avrà lasciato un punto più debole, e il multiscanner lo troverebbe."
+ },
+ "IN-004": {
+  "sorgente": "d575cee8f60e71652c27f816f2b31552db617bee33330cafe0947e7d568600ad",
+  "testo": "Tese fra la prua della Santa Maria e lo scafo nero. Finché tengono loro, le due navi restano una."
+ },
+ "IN-005": {
+  "sorgente": "ab14aef02b0103c57ba8f1d2c9d56d6915070cc867c54b7242baf9c28b6ab034",
+  "testo": "Il mio cavo di sicurezza, agganciato alla cintura e srotolato dal boccaporto. Finché c'è, la strada di casa è una linea."
+ },
+ "IN-006": {
+  "sorgente": "96a40bf5f322002a6bde9a669c686d1900cbeb12fcd8bc1ffaef3d9edf92f0ea",
+  "testo": "Un metro di cavo, tranciato di netto, che mi pende dalla cintura. Il resto è rimasto fuori, con la strada di casa."
+ },
+ "IN-007": {
+  "sorgente": "193d7220c8859c1a5284645c51aa4425550b6d68f1e2140c078419b92b1c2dc6",
+  "testo": "È agganciato alla cintura. Lo lascio pendere."
+ },
+ "IN-008": {
+  "sorgente": "da463f4089da1e0e51d7931edcbfbfad5927ac34145f1f3497cde9eef698fbdb",
+  "testo": "Una linea sottilissima, che anche col faro si vede appena: una giuntura sigillata con una precisione che non ha niente di umano. Lungo un tratto il materiale ha una grana diversa, più giovane."
+ },
+ "IN-009": {
+  "sorgente": "06a47b39cff63b00e3ccd0037c300746e811d2fdb2b66014ba1fa37b56564c77",
+  "testo": "Il lembo tagliato si è piegato verso l'interno e ha lasciato un'apertura buia, larga quanto le mie spalle. Si scende giù."
+ },
+ "IN-010": {
+  "sorgente": "7ec4bfc1b6374dea393e1719ab3470df282eb8887719265f11befd06d3c34d44",
+  "testo": "Il multiscanner non si decide: una lettura dice organico, la successiva minerale, la terza rinuncia e scrive di nuovo Poi, a tre passi da me, trova quello che cercavo: una giuntura più sottile del resto dello scafo, sigillata dall'interno. Fatta per essere tagliata, e per richiudersi."
+ },
+ "IN-011": {
+  "sorgente": "7c6f5cfa0158ab8677b89675057c7314bd5edd420594fa4011c25c9d72a27ca7",
+  "testo": "Organico, minerale, non in archivio: il multiscanner continua a cambiare idea. L'unico punto debole è la giuntura."
+ },
+ "IN-012": {
+  "sorgente": "ffe953b3297d965138e0d47f2c53199c372de6fa9f13281aa0612d5cc34d5bcd",
+  "testo": "Appoggio il guanto sullo scafo. Non vibra, non scalda, non mi restituisce niente. Quando tolgo la mano non resta nemmeno l'alone della condensa."
+ },
+ "IN-013": {
+  "sorgente": "f0d849542ecbceea816ab5a51539200ddd47f5a4c7b64057da511d3d61ef09de",
+  "testo": "Il multiscanner segue la linea e si ferma sul tratto dalla grana diversa. È un taglio, rifatto: qualcuno ha già aperto qui, e la nave ha richiuso. Datazione della saldatura: centocinquant'anni, con un margine d'errore che lo scanner stesso definisce imbarazzante. Per scrupolo allargo il raggio della scansione. Intorno alla massa non c'è nessun'altra nave, nemmeno un rottame: chi ha tagliato qui non ha lasciato niente ad aspettarlo. Centocinquant'anni fa. E di una cosa così, in centocinquant'anni, non mi è mai arrivata una parola."
+ },
+ "IN-014": {
+  "sorgente": "0f0a02dadb276373c1b46fd45d15014a661288d3c6beee958b78d8e0d2ad7c03",
+  "testo": "Un taglio di centocinquant'anni fa, richiuso dalla nave. Lo scanner non ha altro da aggiungere."
+ },
+ "IN-015": {
+  "sorgente": "e07f4c96f8b1991a809296c217833a087d5cf04a8be7361f628b786acf8bcbcb",
+  "testo": "Tagliare alla cieca uno scafo che non conosco, senza sapere cosa c'è dietro: no. Prima devo trovare dove."
+ },
+ "IN-016": {
+  "sorgente": "81d7968deb6be4f72c26b9ca758e45e862fdeeaabc4f7286b6ff18c283e86043",
+  "testo": "Non qui: il punto debole è la giuntura."
+ },
+ "IN-020": {
+  "sorgente": "38d8dc41ddc33c2cee38aabc50ca5c3ee5388078867d2211f1b70a7029a577b4",
+  "testo": "Regolo la taglierina e l'appoggio alla giuntura. Nessuna scintilla: il materiale si ritira dal getto come carne da una brace, e dal taglio esce un odore che il casco non dovrebbe lasciar passare, vecchio, di chiuso. Chiudo il giro. Un lembo si piega verso l'interno senza un suono e lascia un'apertura buia. Si scende giù."
+ },
+ "IN-022": {
+  "sorgente": "16814a92ddeeb9933d892654155fd0a9681a9bb8aaacab7ea6d4ea7fb0969c0d",
+  "testo": "Con cosa? Mi serve la taglierina."
+ },
+ "IN-024": {
+  "sorgente": "fb7cd67573a917fc94380a3cd8107768b5faf0e989fe552cce7e18d95da6bbd9",
+  "testo": "Sotto gli stivali c'è solo scafo nero. Per scendere, prima bisogna aprirlo."
+ },
+ "IN-025": {
+  "sorgente": "26cd15a758416d3a07495a14fc64da12ececaeeec7acd41a77530fcd60bd37d7",
+  "testo": "Prima bisogna aprirla."
+ },
+ "IN-026": {
+  "sorgente": "7719519b42ba20359be11a767b401561f3e63a183b3bc26d82fdf2c502e0937a",
+  "testo": "Metto un piede oltre il bordo, poi l'altro, e mi lascio scendere. Il tremito del reattore, che mi saliva dalle suole, non c'è più."
+ },
+ "IN-027": {
+  "sorgente": "03e674b954549d1c875527e4798f31c1532e4a49f1dd9a8e17e2d0d43619306a",
+  "testo": "Non c'è un ingresso. Non ancora."
+ },
+ "IN-029": {
+  "sorgente": "9f35a7aea1eede01b7082ed3dfc730920bc2e346eb4b5498fc3f4a5241660a70",
+  "testo": "Mi tiro lungo il cavo fino al boccaporto e richiudo il portello esterno alle mie spalle."
+ },
+ "IN-030": {
+  "sorgente": "f841fa87a50f6d545a35305fc3c3669f1a7033ceb8b171ac944486d4b8fccc33",
+  "testo": "Il boccaporto porta fuori, nel vuoto: si esce, non si entra."
+ },
+ "IN-032": {
+  "sorgente": "9cb1381f725bbb365b339d8e9c1eb97eee2625e15aa67b4aeb4d57ac3afb527e",
+  "testo": "La strada è quella: su, fino allo scafo, e poi dentro."
+ },
+ "IN-033": {
+  "sorgente": "926fe70767124ef49f4910760e5d18a2079e8cb274e8f2989b0aad56cef1948f",
+  "testo": "La strada per tornare a bordo è dall'altra parte di una parete che si è richiusa."
+ },
+ "IN-034": {
+  "sorgente": "2bad592299f6bd5d3cd72469b21ae8a67f27a90c4efde2c15730932cbb87f1b2",
+  "testo": "Sono a bordo."
+ },
+ "IN-035": {
+  "sorgente": "656a2a360ebd663925c0efe524fad200473a5d8ad4b9831d44e17eea07d468ed",
+  "testo": "Una camera bassa e tonda, senza un angolo. Le pareti curvano con la grana fine di qualcosa che è cresciuto invece di essere montato: fredde, senza odore. Sopra di me, dove c'era il varco, solo parete. A ovest, nello stesso nero dello scafo, il profilo di una porta; sopra la porta, un'incisione."
+ },
+ "IN-036": {
+  "sorgente": "923bce3acbd547a1e8059cebadbe7218bee141dcd90b2eb922b7f672f3be3efb",
+  "testo": "Una camera bassa e tonda, senza un angolo. Le pareti curvano con la grana fine di qualcosa che è cresciuto invece di essere montato: fredde, senza odore. Sopra di me il varco, e in fondo al varco la luce gialla del boccaporto. A ovest, nello stesso nero dello scafo, il profilo di una porta; sopra la porta, un'incisione."
+ },
+ "IN-037": {
+  "sorgente": "eda54fd114f74a58902c193e11ccba7e64caf41891ebcf89105af85d020b431f",
+  "testo": "La camera bassa e tonda, ormai attraversata. A ovest la porta interna è aperta su una sala bassa da cui sale un brusio. Sopra di me, dove c'era il varco, solo parete."
+ },
+ "IN-038": {
+  "sorgente": "4663db8b97c65038fe5ef8b9547bd836580af8acf72b1bd1aa3cca45513987be",
+  "testo": "Sopra di me il lembo si richiude. Non lo vedo muoversi: un momento c'è l'apertura, con la luce gialla del boccaporto in fondo, e il momento dopo c'è parete. Il cavo di sicurezza, tranciato di netto, mi pende dalla cintura. Un metro, e basta."
+ },
+ "IN-039": {
+  "sorgente": "c2af669aeb8f2c841e25b54717149b5ced5746d8c7b299de1d3cf6b08651e343",
+  "testo": "Sopra di me c'è solo parete, liscia come se nessuno l'avesse mai tagliata."
+ },
+ "IN-040": {
+  "sorgente": "2efc21ca366260d062e830b453528b4fe113a41171333231e68ee765707ee27e",
+  "testo": "La porta non ha maniglia, né fessura, né niente da spingere. Sta chiusa."
+ },
+ "IN-041": {
+  "sorgente": "264385ed156f9dae968647d15bda4044682de20d56051fded0decd2bab5c4b58",
+  "testo": "Una stella stilizzata da cui parte una linea che finisce in una piccola spirale, come un seme che germoglia. Quasi una dichiarazione d'intenti."
+ },
+ "IN-042": {
+  "sorgente": "ac79bf8cd39fcf4a083dcb911a2a8ed457708813c8f3e5c2561650920b29834f",
+  "testo": "Una piccola superficie liscia incassata nella parete accanto alla porta. Niente pulsanti. Sembra morta."
+ },
+ "IN-043": {
+  "sorgente": "b404fd281a494461ea9713e46a062645553614d7070bc075d3ecd667fc09de17",
+  "testo": "Sul pannello brilla una linea di luce ambrata."
+ },
+ "IN-044": {
+  "sorgente": "ee41228357382b1a76cf912f705630603423c50511c976029698a82a0266bcc5",
+  "testo": "Una porta dello stesso nero dello scafo. Nessuna maniglia, nessuna fessura."
+ },
+ "IN-045": {
+  "sorgente": "0ee287d899d7884ee551fa7fa3bebb89425bf6b8cb493e32dcadc205a6491b1d",
+  "testo": "La porta si è ritirata nella parete. Di là, una sala bassa, e un brusio."
+ },
+ "IN-046": {
+  "sorgente": "e9a488e10aff77ddffaa876d116e9ca06d37dd8c20ff54729fdbf22226aa975f",
+  "testo": "Sotto la superficie il multiscanner trova una rete di fibre: pressurizzazione e apertura, tutto addormentato. E un ingresso per una fonte esterna, a bassa tensione: la batteria d'emergenza del kit, oppure, in mancanza d'altro, la mia tuta, che di corrente ne ha e ne darebbe."
+ },
+ "IN-047": {
+  "sorgente": "8888a51515fbe1a0ec15241f1dfa550113ce4405272d1822dff588ec817102ce",
+  "testo": "Trovo l'incavo sotto il bordo del pannello e ci premo il connettore della batteria. Si accende una linea di luce ambrata, e dalla porta arriva un clac sordo."
+ },
+ "IN-048": {
+  "sorgente": "70f89c6dac13550803512a98be58988d17e7aa584b87e0b1d0072ec8cd7ca42e",
+  "testo": "Il pannello è già acceso."
+ },
+ "IN-049": {
+  "sorgente": "ed63cd96f6300b39b8615bcd5fb64ee970079fae07825bf0eb34f08b81fbc727",
+  "testo": "Stacco il cavo di servizio dal fianco della tuta e lo premo nell'incavo del pannello. Una linea ambrata si accende, e dalla porta arriva un clac sordo. Sul bordo del visore la cifra dell'aria scende di dieci punti in un colpo: la tuta ha dato al pannello quello che teneva per me."
+ },
+ "IN-053": {
+  "sorgente": "243e633b4cabf7296285e0b53cde784b46a63f96c2b10fa52bc0e79cf9bfd876",
+  "testo": "Non c'è niente da tirare né da spingere, e il meccanismo, se c'è, non ha corrente."
+ },
+ "IN-055": {
+  "sorgente": "d7f33d93658c47f19502d00554f68f228abd1bb1b22c17d10e9e74ea727ae1a6",
+  "testo": "Appoggio il guanto sulla linea ambrata del pannello. Con un sibilo appena percepibile la porta si ritira nella parete. Di là c'è una sala bassa, e un brusio che mi arriva nelle cuffie prima ancora che io entri."
+ },
+ "IN-056": {
+  "sorgente": "cb77961a168214da6efdb13f484fad6d5476f699e70573a1ae8347638e0882d2",
+  "testo": "Una sala bassa e tonda, la prima vera sala della nave. Tre gole si aprono nella parete verso il buio: quella larga, a ovest, sale verso una luminescenza azzurrina; quella di mezzo scende, ed è da lì che il brusio sale più forte; la terza è crollata su se stessa. Le pareti sono percorse da venature spente, una rete fine che un tempo doveva fare luce. In una nicchia, all'altezza esatta della mia mano, qualcuno ha posato qualcosa, e il multiscanner l'ha già schedato. A est, la porta interna e la camera."
+ },
+ "IN-057": {
+  "sorgente": "0d1bcd56af6e04066990944473da44f85a5708a493a926e2350b2c2d65efe993",
+  "testo": "Una sala bassa e tonda, la prima vera sala della nave. Tre gole si aprono nella parete verso il buio: quella larga, a ovest, sale verso una luminescenza azzurrina; quella di mezzo scende; la terza è crollata su se stessa. Le pareti sono percorse da venature spente. La nicchia è vuota: dove l'arnese si saldava alla parete restano i miei tagli. A est, la porta interna e la camera."
+ },
+ "IN-058": {
+  "sorgente": "6725773d896d5c46a1f36f04a4aabecc9ddef08e418f7d2cb4c197e844ec5c01",
+  "testo": "Appoggio il guanto alla parete per orientarmi, e il multiscanner sulla spalla si impenna: il display si riempie di righe che si scavalcano. Nella cuffia, dove fino a un attimo fa c'era soltanto il mio fiato, entra un brusio. Tante voci, una sopra l'altra, nessuna intera. La tuta prova a tradurre e mi restituisce una sillaba, poi niente. E intanto, sul bordo del visore, la cifra dell'aria scende di un punto. Poi di un altro. Stacco la mano. Il brusio si abbassa, la cifra si ferma. Qualunque cosa sia, per farsi sentire beve dalla mia stessa batteria."
+ },
+ "IN-059": {
+  "sorgente": "368854aa607e1cf38f1afc9aa7a4ab92c837d3eba24c82cddd9563d7f20a949f",
+  "testo": "Scavata all'altezza giusta perché qualcuno ci posasse le cose apposta."
+ },
+ "IN-060": {
+  "sorgente": "280aa9a19f3199e8c9334c38cd7460e8c2945e5392cce6961f6ab2ed13ae979c",
+  "testo": "Vuota. Dove l'arnese si saldava alla parete restano i miei tagli, netti, già meno netti."
+ },
+ "IN-061": {
+  "sorgente": "516ea7c661370395c2bb247067340c1de5ab1ed3d34b227ee1e00adfa4ef226b",
+  "testo": "Tre bocche nella parete. La gola larga sale verso ovest, verso una luce azzurrina. Quella di mezzo scende. La terza è crollata su se stessa: dentro si vede solo materia schiacciata, piegata come carta bagnata."
+ },
+ "IN-062": {
+  "sorgente": "2eeaab1ba42807708f4591df85b311f79dba119d4f9ef73b3199ac95be211f85",
+  "testo": "Una rete fine sotto la superficie, spenta. Quando ci passo sopra il guanto, il brusio risale."
+ },
+ "IN-063": {
+  "sorgente": "e0cd0e6e3f9b9e1a1d25080a046a7c0f862fb73ddc5c79bd5f44411ef00b5390",
+  "testo": "Il brusio risale sotto il guanto e si ferma lì: con la PROTEZIONE VITALE la tuta non gli cede niente. La cifra non si muove."
+ },
+ "IN-064": {
+  "sorgente": "1d6440203b361a6631e1663d4530a3a825c0a426b5a8dd37f31d501e719e19d4",
+  "testo": "Il brusio risale sotto il guanto, e la cifra sul visore scende di un punto. Tolgo la mano."
+ },
+ "IN-065": {
+  "sorgente": "b2141e96d0516b990345d9c7b4a8ff4e00dd10c6801591200d440fcc5481c539",
+  "testo": "Non somiglia a niente che io conosca, eppure è un attrezzo: ha un davanti, un dietro, un punto dove la mano lo prenderebbe. Il multiscanner, che non sa come chiamarlo, l'ha schedato come «risuonatore». Il brusio viene da lui. Una cosa che parla ancora dopo tutto questo tempo è una cosa che funziona, e una cosa che funziona si vende: staccato intero e portato a Yusuf, varrebbe sei mesi di stive vuote. Forse un anno."
+ },
+ "IN-066": {
+  "sorgente": "b9daf53d9f1cc61d06e87101b8ee0ba0edb79106e352c63075ad730ff8a29bc6",
+  "testo": "Tiepido, più leggero di quanto pensassi. Il brusio viene da lì, e finché lo porto la cifra dell'aria scende a ogni passo. Vale sei mesi di stive vuote. Forse un anno."
+ },
+ "IN-067": {
+  "sorgente": "a66a6358d8289c79667003953a416fc99cafed1fc3a3c8b2fa5935c9283ee72d",
+  "testo": "Allungo la mano. Il brusio sale, la cifra sul visore riprende a scendere, e mi fermo con il guanto a un palmo dall'arnese. È saldato alla nicchia, cresciuto insieme alla parete: per portarlo via dovrei staccarlo."
+ },
+ "IN-068": {
+  "sorgente": "14b4350c784eb4f934390d9370215413aaf350ae35c3bea569201ecabbe0b621",
+  "testo": "Il brusio sale sotto il guanto, la cifra scende. Tolgo la mano."
+ },
+ "IN-069": {
+  "sorgente": "850c39ffd417779fd9242f2f03bfef0fb69eda4373ec391d3fad456c6c415cde",
+  "testo": "Il multiscanner rinuncia a capire cosa sia. Dice soltanto che dentro ci sono registrazioni, una quantità che non sa contare, una sopra l'altra."
+ },
+ "IN-070": {
+  "sorgente": "446ffbb7b23db0e656959efb9815b8da7e1e46995a1b13634218c1b19b1ea02f",
+  "testo": "Il brusio. Se mi concentro su una voce, ne arrivano altre dieci a coprirla."
+ },
+ "IN-071": {
+  "sorgente": "f9b3710d0d65e350880357c73b9e72dc3aebbba06c09ac648f7bfa9f5fd3e345",
+  "testo": "È già staccato."
+ },
+ "IN-072": {
+  "sorgente": "2d77617a7b0055fd894de52e333c8309c532c1ba659e38b57a5a21626ab9a564",
+  "testo": "A mani nude non viene: è cresciuto insieme alla parete. Ci vorrebbe la taglierina."
+ },
+ "IN-073": {
+  "sorgente": "8cd8e158e176f369f7f4be147b830290df5b4c38397ac94a4f5680d5d108e03f",
+  "testo": "Regolo la taglierina al minimo e incido il bordo della nicchia, dove l'arnese si salda alla parete. Il brusio si alza di colpo, e per un istante una voce si stacca dalle altre: chiede qualcosa, in fretta, a qualcuno. Poi rientra nel coro. Servono altri due tagli."
+ },
+ "IN-074": {
+  "sorgente": "664b7cabba5f9de8063b301fe1cbc965e54596758bbe1112d2c4b7b6ffd558e9",
+  "testo": "Secondo taglio. La parete cede come cartilagine. Nella cuffia le voci adesso sono tante e vicine, e una sembra contare. Ne manca uno."
+ },
+ "IN-075": {
+  "sorgente": "4d4f219fb74658fd6e8749b4b3f708be66b5ec774b613d5ffc8994498673deed",
+  "testo": "L'ultimo lembo si stacca e l'arnese mi cade nel palmo, più leggero di quanto pensassi, e tiepido. Il brusio adesso viene da lì, dalla mia mano. Sul bordo del visore la cifra scende di un punto, poi di un altro, e non smette."
+ },
+ "IN-076": {
+  "sorgente": "5885ea109063737c9d8dbc19b6c5511e66137da565a36ebc5c081b309d58e770",
+  "testo": "Mi serve il Sintonizzatore di Frequenza per separare il brusio in voci."
+ },
+ "IN-077": {
+  "sorgente": "3e0ca0cc6da7eb408ac76bae54a9d23047e34da58ca994e4c4d18404bebf6f42",
+  "testo": "La tuta non mi lascia ascoltare niente che non sia il mio fiato. Mi serve una ricarica."
+ },
+ "IN-078": {
+  "sorgente": "efa403f180d501e713eccb9f2234713c84bd8eae6f9ea4ce75fba350cbc79e2a",
+  "testo": "Il Sintonizzatore cerca una voce e ne trova cento: con il risuonatore addosso, il coro intero copre ogni eco. Per sentirne una sola dovrei posarlo."
+ },
+ "IN-079": {
+  "sorgente": "e1db4d01618a2eb9508c1ada7fc0ebaeb18f19bad13b085d01e678c1f5008087",
+  "testo": "Il Sintonizzatore separa il brusio in fili, e due restano. Una voce che chiede, con urgenza, di tenere il campo: E un'altra, più bassa, che risponde a chi non la ascolta: Poi le voci tornano a sovrapporsi, e il resto è coro."
+ },
+ "IN-080": {
+  "sorgente": "35d7d6e1dbce6c8ab94393283323b75f5e87b7f244f8a3c53e186cf5437606c9",
+  "testo": "Il campo da tenere, e qualcuno che dice che non tiene più. Il resto è coro."
+ },
+ "IN-081": {
+  "sorgente": "d8b8df1cb0e5fec3289bc59e7b82ccaefb75c3a87b3ad91df836fdf22d32043a",
+  "testo": "La gola scende a scatti: si stringe fino a sfiorarmi le spalle, poi si riallarga senza una regola, come se fosse cresciuta per conto suo. Qui le venature non sono spente del tutto: dove passa il guanto, una corre di un verde stanco per un palmo e si riaddormenta. Il brusio è più forte, e dal basso sale un freddo diverso, umido. Su si torna al vestibolo; la gola continua a scendere."
+ },
+ "IN-082": {
+  "sorgente": "9f094660a2ef96ec5509d2bec6310d572236ee03bb84c67e593cf86e40ea62e4",
+  "testo": "Una rete fine sotto la superficie. Dove la tocco, si accende."
+ },
+ "IN-083": {
+  "sorgente": "7a62123f57cd40ce650b6d03dd689601db9063a0f228514c67daa4275b7245c3",
+  "testo": "Una venatura si accende sotto il guanto, verde, e mi corre davanti per un palmo, giù per la gola, come se mi indicasse la strada. Poi si spegne."
+ },
+ "IN-084": {
+  "sorgente": "29e2dd694db3f2bb9121dd3be38fe3353ae1908f27efed2cc3b0fcb1749f13b5",
+  "testo": "Il Sintonizzatore si accende da solo. Prima che io lo tocchi aggancia una voce, una sola, bassa, che tiene un ritmo che le altre hanno perso. Dice una parola, poi un'altra, con la pazienza di chi legge un elenco, e per ogni parola il traduttore della tuta scrive la stessa riga: «nome proprio: intraducibile». Poi la scrive ancora. E ancora. Cerco l'interruttore e premo. Niente. Premo di nuovo, cerco il canale per chiuderlo a mano, e sul bordo del visore compare una riga che non ho mai visto su un visore: La voce va avanti, e la cifra dell'aria scende con lei. Poi, com'era venuta, si interrompe a metà di un nome, e il Sintonizzatore mi torna in mano muto."
+ },
+ "ME-001": {
+  "sorgente": "733aea00a0591de32f7141651ff42716ace6e8e4ce0cb651bc9760cbe05cd832",
+  "testo": "Una sala circolare, il soffitto così alto che il faro non lo trova. Una luce bianca e fredda sale dai disegni geometrici del pavimento. Le pareti sono coperte di bassorilievi, da terra fino al buio: creature alte e sottili sotto un cielo a tre soli, semi di luce piantati su un mondo fertile, navi immense in partenza. Al centro, un blocco cilindrico di pietra nera. A sud si torna al corridoio; a ovest si apre un altro passaggio."
+ },
+ "ME-002": {
+  "sorgente": "9f694eb71f5dcbbddfd351c404e1ee6d7eefee11435342555f9b570a8bac67b1",
+  "testo": "La sala dei bassorilievi a tre soli, sotto la sua luce bianca. Nel fianco del blocco di pietra nera si è aperto uno scomparto. A sud il corridoio; a ovest l'altro passaggio."
+ },
+ "ME-003a": {
+  "sorgente": "382b6ebd95ae4999be8d66dfb9da4b2d59436421ef9eaaad06e34d8bc03623f7",
+  "testo": "Scene incise con una precisione che fa male agli occhi. La prima, la più consumata: tre soli a triangolo sopra un orizzonte, il più grande in alto, e sotto una folla che guarda in su. Poi semi di luce piantati su un mondo fertile, navi immense in partenza. L'ultima: le creature entrano nelle navi, e nessuna si volta indietro. La storia di un esodo, con i suoi glifi accanto a ogni scena."
+ },
+ "ME-003b": {
+  "sorgente": "af918865bdbb9cc8827508099f1f527f768748ca51424218fab4582306885300",
+  "testo": "In basso, al margine, sotto una riga più piccola delle altre, c'è la mia: storta, accanto alla loro precisione."
+ },
+ "ME-003c": {
+  "sorgente": "cd681263dbc3d1831124be8dafe3db42ced42e3cca2b1187e5c316497acd2e37",
+  "testo": "In basso, al margine, sotto una riga più piccola delle altre, resta un palmo di pietra nuda."
+ },
+ "ME-004": {
+  "sorgente": "543c4c74177857da3bae328be9cd4795bceecb139e96cac0fe064d7c4d217f7a",
+  "testo": "Le dita seguono i solchi. Creature che guardano tre soli, semi che germogliano fra le stelle, navi che partono: un epitaffio inciso per durare più di chi l'ha inciso."
+ },
+ "ME-006": {
+  "sorgente": "3d9e4d5601087b619c1c6e7e7e034a4a4032304b1def33eab2207c741358e3b1",
+  "testo": "La mia riga è già lì, in basso, dove il fregio lasciava un palmo di pietra nuda."
+ },
+ "ME-007": {
+  "sorgente": "aaf6120e81467681bdb370ef05edc63aec83691e8d37ea4badd7fa87884ff295",
+  "testo": "Cerco un angolo libero, in basso, dove il fregio lascia un palmo di pietra nuda. Con la taglierina incido una riga mia: storta, accanto alla loro precisione, una grafia umana fra simboli piegati fino all'ultima molecola. Dice soltanto, nella mia lingua, che sono passato di qui e che ho capito. Sotto le loro navi sembra ancora più storta."
+ },
+ "ME-008": {
+  "sorgente": "87d7694c8917247e56f85024da7db82ad02cf52bcffbcbf1d036656628106477",
+  "testo": "Un blocco cilindrico di pietra nera che assorbe la luce. La faccia superiore è liscia, tranne un incavo tondo profondo pochi centimetri, con una tacca sul bordo, in cima: come se qualcosa, una volta messo lì, dovesse puntare proprio verso quella tacca."
+ },
+ "ME-009": {
+  "sorgente": "249cad0abc69850e42ea702ddadf1915c4ff99552fe9887e60e048cc99e9c762",
+  "testo": "Una sezione dell'altare si è ritirata: uno scomparto aperto."
+ },
+ "ME-010": {
+  "sorgente": "a1f72939c93e4859f52681db2478fd6f0635635a579e0ceb2fe1a8699208839c",
+  "testo": "Una lastra densa di informazioni, leggera e tiepida. Lo scanner potrebbe assorbirne l'archivio."
+ },
+ "ME-011": {
+  "sorgente": "1ea65b954a50e0edf4ffb58fe8c91b44e991d17f306267f99811d7cc5869d968",
+  "testo": "L'altare è già aperto."
+ },
+ "ME-012": {
+  "sorgente": "5acbfb7d281315ac8ded1f952c84616f3fd0fd3e2e5748768e75b159654dea53",
+  "testo": "Appoggio il disco nell'incavo. Scende di un dito e si ferma: i solchi non combaciano. Qualcosa, nella disposizione dei tre soli incisi, è sbagliato."
+ },
+ "ME-013": {
+  "sorgente": "ccf3babc45ea6cc978a597b8985d27ed77033662d474bc93e8981a024f2f0aa2",
+  "testo": "Appoggio il disco nell'incavo, con il sole più grande verso la tacca. Questa volta scende fino in fondo. Per un istante non succede niente, poi dall'interno della pietra arriva un colpo profondo, e una sezione dell'altare si ritira senza rumore. Nello scomparto, sollevata di un dito dal fondo senza niente che la regga, c'è la Stele del Ricordo."
+ },
+ "ME-017": {
+  "sorgente": "28ab2133501fd11f7e1a1f8cd7eb3ebc901617fae13ec24183c35869cc7f039f",
+  "testo": "Non vedo nessuna stele: l'altare è ancora chiuso."
+ },
+ "ME-018": {
+  "sorgente": "1e802885887449701425f2124948fbc72ce61fa2a8ff8f2cfaea5a764e71281f",
+  "testo": "Ce l'ho già."
+ },
+ "ME-019": {
+  "sorgente": "4e1c584a021fe4c3bbbcf829b2aa38be728b03af99edb7a7ecdef16d6907b581",
+  "testo": "Prendo la Stele del Ricordo dallo scomparto. È leggera, più di quanto mi aspettassi, e tiepida. Una delle chiavi."
+ },
+ "ME-020": {
+  "sorgente": "fc4c6ae54a7ea02490a46b9463654a8af882b4e59f94d5ab7d3254092be4418d",
+  "testo": "Una biblioteca circolare senza libri. Dalle nicchie delle pareti i proiettori fanno girare a mezz'aria globi di testo alieno, illeggibili e bellissimi. Al centro, una lastra scura e inclinata, i bordi consumati; intorno, utensili dalle punte di misure diverse, messi in ordine come li mette chi sa di aver finito. In una nicchia a nord il proiettore è spento. A est si torna al santuario; una porta sottile, a nord, porta più in fondo."
+ },
+ "ME-021": {
+  "sorgente": "6b9f635c9377a5418e19a0d9be2b392e9f12d2cfeebfe325002da7865663bfc0",
+  "testo": "Globi di testo alieno che girano piano a mezz'aria, illeggibili e bellissimi. Senza una chiave di lettura sono soltanto luce."
+ },
+ "ME-022": {
+  "sorgente": "ea60c9ea056d1b8e157ee43295958eefe54b62b2ff506a23d89539f0e580cf8d",
+  "testo": "Questo proiettore fa soltanto scintille: nel suo meccanismo è incastrato un disco di pietra scura, pesante, che lo blocca."
+ },
+ "ME-023": {
+  "sorgente": "39d9aa1708e51e912f0b8a62ddb942db3e6cbfef5c7ff1b71f94228dee14d797",
+  "testo": "Il proiettore resta spento, la nicchia vuota."
+ },
+ "ME-024": {
+  "sorgente": "dbae4d825dfb0b5cb8456e546a653a85fde7aef292d93129f842a7c5d0f79139",
+  "testo": "Simboli incisi nella pietra, non proiettati: tracciati a fondo, con una pressione che ha un ritmo e un'intenzione. Non un archivio: una firma. L'ultimo glifo parte e non torna."
+ },
+ "ME-025": {
+  "sorgente": "169113747805ec4be7e5b3e9a160430f28feb72c946d7c64a93e1c53b004446c",
+  "testo": "Un disco di pietra nera, spesso una decina di centimetri. Sulla faccia superiore, tre soli incisi a triangolo, di grandezze diverse; il più grande adesso è in basso. Alcuni simboli sul bordo li ho già visti: sull'altare del santuario."
+ },
+ "ME-026": {
+  "sorgente": "fdfc4284b699b2c7b2c235af0cd868c44649050093c703b348355671849d7bc6",
+  "testo": "Un disco di pietra nera, spesso una decina di centimetri. Sulla faccia superiore, tre soli incisi a triangolo; il più grande adesso è in alto."
+ },
+ "ME-027": {
+  "sorgente": "02d61e7880928b4029b327de316bcf00c622cb7288f408c78a781b8d79debf70",
+  "testo": "Un disco di pietra nera, spesso una decina di centimetri. Sulla faccia superiore, tre soli incisi a triangolo; il più grande adesso è a sinistra."
+ },
+ "ME-030": {
+  "sorgente": "baa82bd8193faccbe87306827b54d1f84fdddbbc5394341924a252aaa9a9500f",
+  "testo": "Prima devo prenderlo."
+ },
+ "ME-031": {
+  "sorgente": "c522d8e477d775ffa73b7d846c754bcae16a90b0450011b21dc524dcec45456b",
+  "testo": "Giro il disco di un terzo: il sole più grande adesso è in basso."
+ },
+ "ME-032": {
+  "sorgente": "6aeb7478f763e8b5cf461f67dea788f26990cf9d587587e306c83802a1f02715",
+  "testo": "Giro il disco di un terzo: il sole più grande adesso è in alto."
+ },
+ "ME-033": {
+  "sorgente": "f47f93e05f317aaec60fec52fdd70b6ff95b971cda25055e439235d4b93bada9",
+  "testo": "Giro il disco di un terzo: il sole più grande adesso è a sinistra."
+ },
+ "ME-034": {
+  "sorgente": "b6e71006c5fee35a37a050273c0c177cc822ce1814ce887bac08643cd6c3a737",
+  "testo": "Una caverna di cristallo nero. Pilastri di dati alti come monoliti salgono verso un soffitto che non si vede: quasi tutti spenti, molti incrinati. In fondo un pilastro solo pulsa ancora, d'una luce ambrata, intermittente, come se aspettasse corrente; il terminale accanto è spento, e non ne ha. È l'unica luce, qui dentro. A sud si torna allo scriptorium."
+ },
+ "ME-035": {
+  "sorgente": "0829a23683e7eaba9223b73e2005dbb2792cc23bbd17ae5c2921ccdc327f6dc1",
+  "testo": "La caverna di cristallo nero. In fondo l'ultimo pilastro si accende dal basso, piano, una fascia ambrata alla volta; accanto, sul terminale, la spia del pannello di emergenza. A sud si torna allo scriptorium."
+ },
+ "ME-036": {
+  "sorgente": "5a89d449d4d55c6f06216a9610f24af7bbdc9142638f97a0874be4992fa73fd4",
+  "testo": "La caverna dei pilastri spenti. In fondo anche l'ultimo, adesso, è buio: l'ho spento io. A sud si torna allo scriptorium."
+ },
+ "ME-037": {
+  "sorgente": "6c17f7b56eca23aaa44855bfec002093acf26c10c55e61188d3c8650537e71c9",
+  "testo": "La caverna di cristallo nero. In fondo l'ultimo pilastro è acceso per intero, e la sua luce ambrata arriva fino alle pareti. A sud si torna allo scriptorium."
+ },
+ "ME-038": {
+  "sorgente": "68cdba8c712a0c5e73e90b57693f6ea467a0f8d46842c167870bea8aba5a51a6",
+  "testo": "Archivi di dati cristallini, di una capacità che non so immaginare. Quasi tutti incrinati, e lungo le crepe il cristallo si è fatto bianco. L'ultimo pulsa ancora, appena, con un filo di corrente. Lo scanner mi direbbe quanto ne resta."
+ },
+ "ME-039a": {
+  "sorgente": "04a63dc7df9ff5704bf165799de4d38b31ce5db03573d4a7f93f6bcbf18183af",
+  "testo": "L'ultimo pilastro si sveglia dal basso, una fascia alla volta: una su quattro, per ora. Il resto della corrente lo prende dalla mia tuta."
+ },
+ "ME-039b": {
+  "sorgente": "a171e3bb424f6991aa64b42f955503fc65880830f56b09b1fea30b76b13e98d6",
+  "testo": "L'ultimo pilastro si sveglia dal basso, una fascia alla volta: due su quattro, per ora. Il resto della corrente lo prende dalla mia tuta."
+ },
+ "ME-039c": {
+  "sorgente": "05ce8ef4b2a877985eda96cd6597e1a1c23073cf919d33512cd29076d714c8d9",
+  "testo": "L'ultimo pilastro si sveglia dal basso, una fascia alla volta: tre su quattro, per ora. Il resto della corrente lo prende dalla mia tuta."
+ },
+ "ME-040": {
+  "sorgente": "234cda743e36d4f7a3498fe1261b108d5401603d21a80fa38b6f4681e356a44a",
+  "testo": "L'ultimo pilastro è spento. L'ho spento io, con il plasma, per arrivare prima."
+ },
+ "ME-041": {
+  "sorgente": "b4c3898e44c19ffb9f907e644af6cf686a068019e48aac19d75b8930dbcfa705",
+  "testo": "L'ultimo pilastro è acceso per intero. Ha avuto la sua corrente, e mi ha salutato."
+ },
+ "ME-042": {
+  "sorgente": "55528c1b16af021dc083846632fcd4fcbc2c1f03398c45c5ce248c95350e693c",
+  "testo": "Millenni di storia, scienza, arte, filosofia di una civiltà che ha attraversato una galassia. Ne resta una parola su centomila, e non so quale."
+ },
+ "ME-043": {
+  "sorgente": "d900455bcb5e29970f399bbe1dd72ebb3a57b8199c24cde0d44b22b6fe56d1ea",
+  "testo": "La superficie cristallina è tiepida. Una scintilla ambrata risponde al tocco, piccola, e si spegne."
+ },
+ "ME-044": {
+  "sorgente": "60cd98165f1b2d4efe53bd1df11c91a11bcd41acbd50cb9d1d8f3c90b3be1f49",
+  "testo": "Un terminale d'accesso al pilastro, spento: non ha corrente. Sulla superficie, un pannello di bypass per le emergenze."
+ },
+ "ME-045": {
+  "sorgente": "beb007241e0f2cfa6f42292fac6ae1cf7efba90c661c86aa2d9d389826da2a55",
+  "testo": "Un terminale d'accesso al pilastro. Sul pannello di emergenza la spia è accesa: il terminale beve dalla mia tuta, senza toccarla, come il risuonatore. Il bypass, con la taglierina, si aprirebbe subito."
+ },
+ "ME-046": {
+  "sorgente": "6d72c25f9d500aaec7e59223a8ba60a6032b332723e55916536213a3fed45363",
+  "testo": "Lo schermo regge a malapena un'unica parola aliena. Alla base, uno scomparto aperto."
+ },
+ "ME-047": {
+  "sorgente": "a9f34d86443e3899ff8770b6a1d2a105459d29a74dd9ec977212dec20c3164d3",
+  "testo": "Un cristallo a molte facce che pulsa di luce ambrata. Dentro c'è un'ultima voce, e lo scanner saprebbe estrarla."
+ },
+ "ME-048": {
+  "sorgente": "041d3a7c86b94f4fa922413469195084fd3135ccbb09899d367684a2fbd5a8cc",
+  "testo": "Imposto la taglierina al massimo e, per una frazione di secondo, dirigo il getto sul pannello di bypass. Il terminale sfrigola, un odore acre di metallo fuso; lo schermo si accende su un'unica parola aliena e uno scomparto si apre alla base. Accanto, l'ultimo pilastro fa una scintilla ambrata, più forte delle altre, e si spegne."
+ },
+ "ME-049": {
+  "sorgente": "630a73840c4a1b536c33c8f0db3314387feb417e947f8b326a1851b659c6fd99",
+  "testo": "È già aperto."
+ },
+ "ME-050": {
+  "sorgente": "5f949d9c2ecff36845fd1c12a2b130383dd8467e92a87f3a9d347412a070aa47",
+  "testo": "L'ultimo pilastro si accende per intero, e la sua luce ambrata arriva fino alle pareti. La cifra smette di scendere. Il terminale si sveglia: sullo schermo scorre una riga sola, e la matrice la rende al primo colpo: «Sei arrivato. Puoi prenderlo.» Lo scomparto alla base si apre piano, come una mano."
+ },
+ "ME-051": {
+  "sorgente": "2738ed16c249f14ba53cb8f45c3766205401bff9f2eca215d00316cd37b4565c",
+  "testo": "La terza fascia. La luce ambrata sale quasi fino in cima, e la cifra scende ancora."
+ },
+ "ME-052": {
+  "sorgente": "fcbdfad008a5ed475512f552e2414cb3a015b1456085d60f6d5921464df0984e",
+  "testo": "Una seconda fascia si accende sopra la prima. Sul visore la cifra scende di due punti."
+ },
+ "ME-053": {
+  "sorgente": "1374f2a99789d8098bd4673cbb0145c258cb20a6ab3ac9a00b529a52046d7c85",
+  "testo": "Appena entro, l'ultimo pilastro smette di pulsare: una fascia alla base si accende, ambrata, e resta accesa. La corrente che ho ridato alla nave arriva fin qui, ma è poca, e il resto il terminale lo cerca addosso a me: sul visore la cifra trema, come quando ho toccato il risuonatore. Se resto, il pilastro salirà una fascia alla volta, e la tuta pagherà. Oppure la taglierina apre il bypass adesso."
+ },
+ "ME-054": {
+  "sorgente": "db3ee9ce0b859d4e156bbf2e8934f2af65200e6c5ab8b0bc972c6c27382f2682",
+  "testo": "È chiuso dentro il terminale."
+ },
+ "ME-056": {
+  "sorgente": "59905cd40e922d87fd18fa2e8a737144ffd3b2a16ea1908c13d430ff2479682d",
+  "testo": "Prendo il Nucleo di Memoria dallo scomparto del terminale. Una delle chiavi."
+ },
+ "PO-001": {
+  "sorgente": "64a084b51f0532c519fcef9d67cbb76ece7b211638f8a4e1233b639ad03f0795",
+  "testo": "Una sala vasta e tonda, al buio e muta. Il soffitto è una cupola di cristallo nero. Al centro, una struttura a forma di stella galleggia immobile, spenta; intorno, postazioni di controllo silenziose. Dietro la più grande, nella parete, il profilo sottile di una porta tonda. A est si torna al corridoio."
+ },
+ "PO-002": {
+  "sorgente": "6afbe32ead2358e957ac5c80ff232ca54e312db988f8b5e6ab7230d2342edb38",
+  "testo": "Il Ponte, sotto la mappa stellare. Dietro la postazione del comandante la porta tonda è aperta su un buio pieno: a ovest, l'anticamera. A est si torna al corridoio."
+ },
+ "PO-003": {
+  "sorgente": "0d7bb4577dd653e3478a77a7e9b15006a0acf2c61bc9ab6d6349c58f15a46712",
+  "testo": "Il Ponte non è più buio. Dalla struttura centrale si alza sulla cupola una mappa stellare a tre dimensioni: una rotta tracciata attraverso il vuoto, con un arrivo che riconoscerei fra mille. Il mio sole. Dietro la postazione del comandante, la porta tonda. A est si torna al corridoio."
+ },
+ "PO-004": {
+  "sorgente": "3023756c2c814d7c7841f71e7b86a0c6fcb5093286a7ef38357468ad8b9b65a8",
+  "testo": "Una scultura di anelli e punte intrecciati: un proiettore olografico di una complessità che non riesco a seguire."
+ },
+ "PO-005": {
+  "sorgente": "4a293296bbc0b2f54eebda3fa0975b931f32c9d63ff79a05acb6b08a54a28286",
+  "testo": "Quando il Ponte non ha energia, la cupola è soltanto nera."
+ },
+ "PO-006": {
+  "sorgente": "671ec7175de3e7da58ec82d91e032da6c2f912156d70ea80476be22ee6be322d",
+  "testo": "Una proiezione che mi riempie la cupola sopra la testa. Una rotta parte da tre soli stretti in un pugno di cielo, segnati con un contorno diverso dagli altri, attraversa una distanza che fa male anche solo a guardarla, e finisce su un punto piccolo, giallo, senza niente di speciale. Il mio sole."
+ },
+ "PO-007": {
+  "sorgente": "5a0fa3b6d0e9504e3b761dd829b67e85210651ad92302f0c78af30e162e5ff3f",
+  "testo": "La postazione del comandante, più grande delle altre: una superficie scura con un'unica depressione a forma di mano al centro. Fatta per essere toccata."
+ },
+ "PO-008": {
+  "sorgente": "96f0d485dc9922e4b96b04056b30262e6fe204aab626dbdef24e7ba7eecd6a9f",
+  "testo": "Una porta tonda, esatta, senza maniglie. Al centro, un meccanismo con cinque punte luminose retrattili."
+ },
+ "PO-009": {
+  "sorgente": "063975fa9a64aaf9c68db9a96ae421ec2e833d7afae8c3724e708e118c35d905",
+  "testo": "La porta tonda è aperta su un buio pieno: a ovest, l'anticamera."
+ },
+ "PO-010": {
+  "sorgente": "9424aa8a50f31d3be3e702f16d12f6b29e782f0d8639b77916f1543ce26c8041",
+  "testo": "Cinque punte luminose retrattili, disposte a raggiera sul pannello della porta, tutte uguali: l'unica cosa che può cambiare è quante ne premo."
+ },
+ "PO-011": {
+  "sorgente": "eaa40bd14013d2f2b5d415b7a4d7f3a30ede63ab690c68ab0b85a11a8f9bb01a",
+  "testo": "Appoggio la mano sulla depressione, ma la console resta morta e gelida. Manca l'energia: finché la nave non si sveglia, il Ponte è inerte."
+ },
+ "PO-012": {
+  "sorgente": "2ac2de6f3f8318454299cd5ef00a70e966e91f99b5c1cfbf2e0237de9df56180",
+  "testo": "La console è già sveglia: la mappa stellare brilla sopra di me."
+ },
+ "PO-013": {
+  "sorgente": "6e3aedf73ecfb5043ba2484e0e050ab1d4ec6f7de22b8f2fc29b1c61a65577cd",
+  "testo": "Appoggio la mano guantata sulla depressione, e la console reagisce a quello che voglio, anche se non sono uno di loro. Le postazioni si accendono una dopo l'altra lungo la sala, senza un suono, e la struttura centrale proietta sulla cupola una mappa stellare a tre dimensioni. La rotta è chiara, e il punto d'arrivo inconfondibile: il mio sole."
+ },
+ "PO-014": {
+  "sorgente": "918740287a56d75788a26c437393ece04db9bd0625fab02774b76f935ee9ffd7",
+  "testo": "Non c'è nessuna mappa da analizzare: il Ponte è ancora inerte."
+ },
+ "PO-015": {
+  "sorgente": "127b1705565ca311121fba04c147b94e9d91b9e44faf6367dc4d604a1cd968a3",
+  "testo": "La rotta la conosco: un sistema trino, tre soli. La loro culla."
+ },
+ "PO-016": {
+  "sorgente": "32dc778a2813beef08d983546f0dcab23228646e111cdc5ea62ddd641f9fe4fd",
+  "testo": "Seguo la rotta all'indietro, partendo da casa. Attraversa un'altra galassia, fino a un ammasso denso e luminoso. Il punto d'origine non lascia dubbi: un sistema trino, tre soli che girano l'uno intorno all'altro, spenti. La culla della loro civiltà. Il mio sole non l'hanno scelto a caso. Accanto c'è un'annotazione che la matrice rende così: proto-fertile, candidato primario, classe Giardino."
+ },
+ "PO-017": {
+  "sorgente": "a8d9b98e35cb037d9a6025b009dbe4eef87f70c823c05afa5a97dbe615c09bd2",
+  "testo": "La porta è già aperta."
+ },
+ "PO-018": {
+  "sorgente": "4706f9502e4b80240dc0965b79ab1da491803a250f07d85ee08ec97008e60471",
+  "testo": "Il pannello della porta è morto: nessuna punta risponde finché il Ponte non ha energia e la console non è sveglia."
+ },
+ "PO-019": {
+  "sorgente": "f06b8e9b845297157ed80a19c381835fd83b4a156995a75cf33e346c709d9e5a",
+  "testo": "Devo premere un numero preciso di punte, e non so quale. Da qualche parte, sulla nave, ci sarà un indizio."
+ },
+ "PO-020": {
+  "sorgente": "e6f7b2a7711f2bf97cfdc7cb67b434acc327fae84ef4f3fd9c167549872d5c1e",
+  "testo": "Ripenso alla culla della rotta, i tre soli, e appoggio la mano sul pannello: premo tre punte. Un clic armonioso, e la porta tonda si apre con un movimento senza attrito su un buio pieno."
+ },
+ "PO-025": {
+  "sorgente": "c32cd95e140c8fd76434fd2bd6c3a4d428003d592a8d1e70414f69d7b9011835",
+  "testo": "La porta tonda è chiusa. Prima va sbloccato il suo meccanismo."
+ },
+ "PO-026a": {
+  "sorgente": "b8fb563c4181539998eea27daff3af84f9ca16bc45e99ddb06856bff4134354d",
+  "testo": "Sul visore la tuta mi mette davanti un conto che non le ho chiesto: Oltre quella porta, se c'è un ritorno, sarà lungo."
+ },
+ "PO-026b": {
+  "sorgente": "f8ee826ad32591cdcab2ef50344deb43d52b58c01505a9322485d31c48211a87",
+  "testo": "Il generatore, con la sua presa, è di qua."
+ },
+ "PO-026c": {
+  "sorgente": "60224b4277165bfd03325ef71ce5de50c7804a1fadff8dcee111fb8fe200aab9",
+  "testo": "La cella di riserva ce l'ho ancora."
+ },
+ "PO-026d": {
+  "sorgente": "ce2978fd0558a33a51b79301100df97bd1719ade2041f4799403389da61036b6",
+  "testo": "Di là, chissà."
+ },
+ "PO-027": {
+  "sorgente": "5385a2a5e7a4243002e6713031add81fb069b1d726352da0a1102fbd673cc997",
+  "testo": "Il passaggio si stringe. Le pareti non fanno più luce: qui è tutto scuro, di un buio denso che assorbe ogni riflesso. I miei passi non fanno rumore, e non so se è il pavimento o se ho smesso di farne io. Davanti, a ovest, una soglia aperta."
+ },
+ "PO-028": {
+  "sorgente": "1b913a1abd88d18a7fad8901384c73b5f6f175513debb579b2adf179c9461b99",
+  "testo": "Il buio beve anche la luce del faro, che qui arriva a pochi passi. Le pareti si avvicinano verso il centro, come una strozzatura, e lasciano lo spazio appena per passare."
+ },
+ "PO-029": {
+  "sorgente": "c7c696cdc5b897c1b143ebc0a40fa41ac08fd3b578441bee2d468283a395839a",
+  "testo": "Ho attraversato la soglia. Non torno indietro, adesso."
+ },
+ "PO-030": {
+  "sorgente": "619a3bc8c7781c13aa8ae60b9ad6574a496190d65c84abba980ed8a33c1ccb59",
+  "testo": "Una stanza più piccola di quanto mi aspettassi, le pareti che convergono nel buio in alto. Il pavimento è uno schema di linee luminose, la stessa geometria stellare del Ponte ridotta a qualcosa di intimo. Il silenzio non è quello del vuoto, né quello delle capsule: è il silenzio di qualcosa che aspetta da molto tempo di essere ascoltato. Al centro, sopra un sostegno sottile, galleggia la figura luminosa dell'Anziano, i bordi che si sfanno appena, come una fotografia esposta troppe volte. Mi sta guardando."
+ },
+ "PO-031": {
+  "sorgente": "d475424990b887d01405bbdb971bb259bb29f22ccded08314db7c4f0d4ffd24f",
+  "testo": "Le linee del pavimento sono spente. Al centro c'è ancora il sostegno su cui galleggiava la figura; accanto, il pavimento si è aperto su una gola che scende. La stanza trema."
+ },
+ "PO-032": {
+  "sorgente": "7776afaef5453b12830e751b7aa66077bf4618eaf30baf7db75eebe808f0aeb1",
+  "testo": "Un sostegno sottile, cresciuto dal pavimento come tutto il resto. Sul bordo, una riga di glifi."
+ },
+ "PO-033": {
+  "sorgente": "3781023b589676b69726aa03231b806e4cfeff093866e35401a9da26bb0644cc",
+  "testo": "Una proiezione di uno di loro, ma più vecchio del Navarca, con paramenti da cerimonia e un'espressione di calma profonda. Tace, e lascia a me la prima parola."
+ },
+ "PO-034": {
+  "sorgente": "51ec3f968b0cab64e65401094abc66cdc76ae750ffb7e47ad0645530f88a2573",
+  "testo": "Non c'è più. La sua luce è dentro il seme."
+ },
+ "PO-035a": {
+  "sorgente": "7a8f5da2359ebd2ff3d0f3dc9701ae235436115f87fbf2314e2912761bc8ae51",
+  "testo": "Non c'è più nessun indietro."
+ },
+ "PO-035b": {
+  "sorgente": "b63cb55cf9f011042a851d8413c1b2bcef2cf3b176b0da740b72d827f5efe1b0",
+  "testo": "C'è soltanto l'apertura accanto al sostegno, e la gola che scende."
+ },
+ "PO-035c": {
+  "sorgente": "68201b75eaa99c3b99e5b8d4024a97c24015eda8931aba10cc211ddaae453802",
+  "testo": "C'è soltanto la figura luminosa, e quello che ha da dirmi."
+ },
+ "PO-036": {
+  "sorgente": "24f80ba2883bddddc025518e84263f818be3b5e67ca5ceb0d0736f7bcc3e898a",
+  "testo": "Il sostegno lo lascia andare appena lo tocco. Me lo infilo nella tasca sul petto della tuta, dove lo sento premere a ogni respiro."
+ },
+ "PO-037a": {
+  "sorgente": "0f37da4629cfae1cf43b920a131d0e14aef0d7cd4e1b05307e19babcb658786b",
+  "testo": "(La figura non muove le labbra, ma le parole mi si aprono dentro la testa, limpide e intere.)"
+ },
+ "PO-038a": {
+  "sorgente": "401201a914e0f36f7cc9fa2e97ea1078e674870ea1edcc6ce952fc4a85f1bc0e",
+  "testo": "(La figura non muove le labbra, ma le parole mi si aprono nella mente.) (Non c'è rimprovero.)"
+ },
+ "PO-040": {
+  "sorgente": "885b3f01bfe58fde4972d133b25ab2eb5ff911a27975250b5019752d0e4caf46",
+  "testo": "Chi eravate?"
+ },
+ "PO-041": {
+  "sorgente": "bf1ef5750c4e36d22a46022195c8ae920b8e2922fd9f63120610efea17c80e20",
+  "testo": "Cosa ne è stato di voi?"
+ },
+ "PO-042": {
+  "sorgente": "3d509cc17e0d287dce0ddafdf61d6800b580feb352143960aede0bb1f06bff6a",
+  "testo": "C'era un uomo, prima di me."
+ },
+ "PO-043": {
+  "sorgente": "b1d56c98e1526eddfb207743af57e406b53ba44f3217f2776053daacc12e53cf",
+  "testo": "Sono venuto per vendervi."
+ },
+ "PO-044": {
+  "sorgente": "972ca8471c52e8e0961b5b243c733923298e102e31253cc7b8cf720dd438a992",
+  "testo": "Resto ad ascoltare."
+ },
+ "PO-045": {
+  "sorgente": "2124ec4de6e803985aa896c82a79e2820a6aa9e8abc69ddb22e1c3fa1631ae95",
+  "testo": "(Apro la mano e appoggio il risuonatore ai piedi del sostegno. Il brusio non resta nell'arnese: si alza, si allarga, entra nelle pareti, e per la prima volta le voci non si coprono. Le sento una per una: una che chiede qualcosa in fretta, una che conta, una che ride piano. Poi rientrano nella nave, e l'arnese resta lì, spento, un pezzo di pavimento come un altro. Sul bordo del visore la cifra dell'aria smette di scendere. La figura non dice niente.)"
+ },
+ "PO-051": {
+  "sorgente": "51670856cb3d1dc085142f2fbdc2698f868e05875e4a2ae4f5fe46caa71979d4",
+  "testo": "(La figura tace. Per un tempo che non so misurare sento soltanto la nave: un ronzio lontano, il mio fiato nel casco, qualcosa che si assesta. Poi la voce riprende, come se non avesse mai smesso.)"
+ },
+ "PO-055": {
+  "sorgente": "fc625a86c24491060a083afff102df784665254c60f804ef55bde0e07424bac7",
+  "testo": "E io che c'entro?"
+ },
+ "PO-056": {
+  "sorgente": "c163e262a4a98fd94fa97108030beb8bba7cc0ed927de3de371259ea719d3a3e",
+  "testo": "Cosa è rimasto di voi?"
+ },
+ "PO-057": {
+  "sorgente": "964f1851f668660d0b7e1afefab84b61484f342096ca2b12e7f35a4336dfbaa0",
+  "testo": "Perché la nave si è fermata?"
+ },
+ "PO-060": {
+  "sorgente": "d42ed317aac96af4235ca600d442232f453ec1678b7ac8bd13ff32cab543858a",
+  "testo": "E allora perché tutto questo?"
+ },
+ "PO-061": {
+  "sorgente": "53c25b2247b8febbe5f2e48864114dd135888806167a5b497fd47519b2970c00",
+  "testo": "Torno ad ascoltare."
+ },
+ "PO-063": {
+  "sorgente": "a908b789c2f64f91f5d2868234ded6b87109449c9389b8577c85563f47cf9cee",
+  "testo": "Avreste potuto aiutarlo?"
+ },
+ "PO-064": {
+  "sorgente": "ac3ff1f54f16ab90ce38aeb1050fff05ece487ee36ff0bdf6452a995bd080a31",
+  "testo": "Gli ho lasciato un segno."
+ },
+ "PO-067": {
+  "sorgente": "b45a485df51c3b3e00f82bbbfbe2b291d1ff1408a626a79c0a24e8196376c096",
+  "testo": "(Nella voce non c'è rimprovero.)"
+ },
+ "PO-068": {
+  "sorgente": "2ddc32f3a343a3d43ad9c5524cca18bb9860a160f6f989f1f7567334eb11d180",
+  "testo": "Mi serve per vivere."
+ },
+ "PO-069": {
+  "sorgente": "3fe6621c13c4990ffd0c5812a3345538d03578ac59fca39e4514abc472255386",
+  "testo": "Non più."
+ },
+ "PO-070": {
+  "sorgente": "3350d51df7f2fa46a58875c216ea459f8ab68fd6dda58fb10245e24e3d835729",
+  "testo": "(Gli mostro il sonaglio. La figura lo guarda a lungo, e quando riprende la voce è più bassa.)"
+ },
+ "PO-071b": {
+  "sorgente": "7ce6c64d4d120dc08ef2bb2da5ca1496ff6b36562b7c47abaefcf135c70dde18",
+  "testo": "(Una pausa lunga.)"
+ },
+ "PO-076": {
+  "sorgente": "1a7523aafbbae3ec30090336851dbb742db0509b579a6987f59b06c93b37a904",
+  "testo": "Ho lasciato dei segni, là dietro."
+ },
+ "PO-077": {
+  "sorgente": "afc96ad090dd52b3716a84759330f9caa3620db64b1d7611ba78b21d711e8544",
+  "testo": "(Accendo il Sintonizzatore. Non aggancia parole: aggancia quello che c'è sotto la sua voce, il canto del primo momento, basso, che non si era mai fermato.)"
+ },
+ "PO-078": {
+  "sorgente": "2cef7f76bd030ab6ca7c9f0e5fa985a8ea2591ad611644349c65816babf744a6",
+  "testo": "(Abbasso gli occhi sul visore: Quando li rialzo, la figura guarda la stessa cifra.) (Una pausa.)"
+ },
+ "PO-079": {
+  "sorgente": "311083cc42b2b3ca007139ec29fc03bad5243ff922542a993b3e81cba23c6326",
+  "testo": "(Abbasso gli occhi sul visore: Quando li rialzo, la figura guarda la stessa cifra.) (Una pausa.) (E poi, più piano:)"
+ },
+ "PO-080": {
+  "sorgente": "2235039e844f02ae769e78530ca86a985ed198c7dc4b4d154f4e3dab6243e849",
+  "testo": "(Chiudo gli occhi. Quando li riapro appena, la figura si sta raccogliendo: i bordi rientrano, la luce si stringe in un punto, e il punto scende piano sul sostegno al centro della stanza. Lì adesso c'è il seme che avevo dato alla porta. La luce ci entra dentro, e si spegne.)"
+ },
+ "SM-001": {
+  "sorgente": "ac128895aa97b8d8c1bd0e0f50d43cc6654b574342bda0b20564f929048f116a",
+  "testo": "La plancia della Santa Maria: una poltrona sola, la mia; schermi che conosco a memoria; sotto il pavimento, il lamento basso del reattore. Sul quadrante del margine la lancetta sta dove ho imparato a non guardarla. Nell'oblò, contro le stelle, c'è una sagoma nera che non ne lascia passare nessuna. Il radar la segnala da un'ora e non sa dirmi cosa sia: per saperlo mi servirebbe una scansione lunga. A ovest si va in stiva; a nord, la cuccetta."
+ },
+ "SM-002": {
+  "sorgente": "86e669bf58b6c4eb9efab3d7900cc9d783f668255c0e254f8dc0b4d8f05311a7",
+  "testo": "La plancia, con la mia poltrona consumata. Gli arpioni tengono: la Santa Maria e la massa nera adesso sono una cosa sola, e ogni minuto così costa reattore. Nell'oblò c'è soltanto nero. Dalla radio, ogni tanto, un fruscio che non è statica. A ovest si va in stiva; a nord, la cuccetta."
+ },
+ "SM-003": {
+  "sorgente": "0ffd0c766aeed41a4b2b39df24fb67333d7ff1a964c3df3f5ad5c93fd0acfaad",
+  "testo": "La massa nera riempie l'oblò da un bordo all'altro, a cinquanta metri dalla prua. Niente saldature, niente portelli, niente luci, eppure ha una forma troppo pulita per essere un sasso. Il reattore tiene il minimo, e sul quadrante del margine la lancetta scende di un pelo. A ovest si va in stiva; a nord, la cuccetta."
+ },
+ "SM-004": {
+  "sorgente": "147cf88c94fe29f5a0b52770cb85cd66fef32537486a2d78fa543f63196a3377",
+  "testo": "La plancia della Santa Maria. Sullo schermo grande la scansione lunga è ancora aperta, ferma sulla sua ultima riga: materiale non in archivio. Nell'oblò la sagoma nera non si è mossa di un metro, e il radar ci batte contro e torna corto, con un'eco che non somiglia a niente di metallico. A ovest si va in stiva; a nord, la cuccetta."
+ },
+ "SM-005": {
+  "sorgente": "d1134964171a8270f2d25d6a78cbaf01ecfe4f772c17f179193b5aa6ae3d18ad",
+  "testo": "Dall'oblò principale si vede la sagoma: un fuso allungato, più lungo della Santa Maria, così nero che contro il cielo sembra un taglio."
+ },
+ "SM-006": {
+  "sorgente": "a69d0044660978f2cc3051cafeb72d2964eb834257ad672a43540dc1edb6e52e",
+  "testo": "Da qui, solo nero. Se non sapessi che c'è, direi che l'oblò è spento."
+ },
+ "SM-007": {
+  "sorgente": "2a58f4d1f8c83b5d94bf725dbbd669a78a42dc513f9613314d0e0f95784ecd27",
+  "testo": "Troppo regolare per un sasso, troppo grande per un container scivolato da una stiva mal chiusa. Non ha luci, non ha motori, non risponde ai segnali. Sta ferma sulla mia rotta. Con una scansione lunga lo scanner di bordo mi direbbe almeno di cosa è fatta."
+ },
+ "SM-008": {
+  "sorgente": "7b9b3df2e3cf44deb7b555d9a4dba95134fa27c224ba9c32b26a3183fc1ee815",
+  "testo": "Trecentoquaranta metri di qualcosa che l'archivio non conosce. Ferma, nera, muta."
+ },
+ "SM-009": {
+  "sorgente": "5ddc565f03e22c66f94eaf65a799de6a814346c441f4a1fdc83ca7779d234238",
+  "testo": "La spia rossa della prossimità lampeggia da un'ora. Il suono l'ho tolto subito; la spia no, quella non si spegne."
+ },
+ "SM-010": {
+  "sorgente": "d1a6b2cb5397517b19ff85efaf4521164ef2b5a9a7def2223549d0f997497559",
+  "testo": "La spia della prossimità è fissa, adesso. Contatto."
+ },
+ "SM-011": {
+  "sorgente": "aacbb428bd0ac1e93334ba2abd8db3ebb073d918e1de157155e715a0f6b5f8a2",
+  "testo": "Il margine: quanta aria, quanto reattore, quanti giorni mi restano prima di dover chiamare Yusuf senza niente da offrirgli. Sei settimane di stiva vuota hanno portato la lancetta nel rosso martedì. Da martedì non la guardo."
+ },
+ "SM-012": {
+  "sorgente": "cf9af2789e53b8d8392a07548e79b4fab307d982a0f6972c6a8858ca531844c4",
+  "testo": "Il riflettore di prua: un occhio da duecento metri, quando le batterie sono cariche."
+ },
+ "SM-013": {
+  "sorgente": "2cf67ab4af6ca50912ab85271a1dea543142f8e5e56249576d7cc3773088e70b",
+  "testo": "Da qui la luce si perde molto prima di arrivare alla sagoma. Devo avvicinarmi."
+ },
+ "SM-014": {
+  "sorgente": "5c139c4084391fb882fd9f99093f894f9c8c89e450ff275405f4249d0a291273",
+  "testo": "Accendo il riflettore di prua e lo faccio correre lungo la massa. Su qualunque scafo il fascio troverebbe uno spigolo, una saldatura, un riflesso da restituirmi. Su questo scorre come su velluto bagnato, e non torna indietro niente. Lo spengo."
+ },
+ "SM-017": {
+  "sorgente": "f1aed263d0fa7724eab95f57973231017b237805347c66bd4bd93d969fd589fd",
+  "testo": "La cloche, i vettori, il pilota automatico. Roba vecchia, che risponde."
+ },
+ "SM-018": {
+  "sorgente": "2dd3a1208e6c712055e2fe9a1d02ab662d4ca878b895167f953385e03846d560",
+  "testo": "Due arpioni a testa magnetica, duecento metri di cavo ciascuno. Servono a tenere ferma una preda mentre la taglio."
+ },
+ "SM-019": {
+  "sorgente": "0d11c6a2541be70f0e5adaa2629779b8edd014a0c8a8061a2fdfc6c15cdceed3",
+  "testo": "I cavi sono tesi e tengono. Finché tengono loro, la Santa Maria e la massa nera restano una cosa sola."
+ },
+ "SM-020": {
+  "sorgente": "5fb63f4531a3a62f1883c13fc3a838e07d24c0d78fd9a80a37979d00c2ecedb7",
+  "testo": "I cavi sono già tesi."
+ },
+ "SM-021": {
+  "sorgente": "f90f28755aaf663a19e7345e4f5e6e667756d74848647833d2feafe659b3c0f0",
+  "testo": "Troppo lontano: a questa distanza i cavi tornerebbero indietro a vuoto."
+ },
+ "SM-022": {
+  "sorgente": "289f6d81ea362b1d957834ec2fd9947eb42b939ea2413c950b113bf18ef0617a",
+  "testo": "Due colpi sordi, che sento nelle ossa più che nelle orecchie. Gli arpioni volano, mordono lo scafo nero e tengono. Avvolgo i cavi a strappi corti finché le due navi non si toccano, con un urto lungo che fa tremare la plancia."
+ },
+ "SM-026": {
+  "sorgente": "894c33c8d449c14fa0bb4cce999901ba617cf638e07c809310630a16279f23f3",
+  "testo": "La radio a lungo raggio. Fra i canali salvati ce n'è uno solo che uso: Magazzino Quattro."
+ },
+ "SM-027": {
+  "sorgente": "c7ad7d4c1265893171dcaa171a1ac9720ea8c6e077e9459ddd0f24eb8c4540ec",
+  "testo": "Fra un canale e l'altro c'è un fruscio che il filtro non toglie: tante voci una sopra l'altra, nessuna intera. Abbasso il volume. Il fruscio resta sullo schermo, una riga che trema."
+ },
+ "SM-028": {
+  "sorgente": "6d8e758a66c777bfae1f586e61dbca336ab31440daa727208156c10ddacf1fe1",
+  "testo": "Magazzino Quattro è il primo canale della lista."
+ },
+ "SM-029": {
+  "sorgente": "d35f8b361daa01c3c6c3ee60f1cd80c62ecc23bbb05efaf2905df13ff75decd8",
+  "testo": "Il fruscio. Se mi concentro su una voce, ne arrivano altre dieci a coprirla."
+ },
+ "SM-030": {
+  "sorgente": "9ff2eeb89fdeb38820b8bc8e481ace308aa091565d09956caf4c2405c00d9401",
+  "testo": "Lancio la scansione lunga. Il computer di bordo ha la mia età e se la prende comoda. il calcolo parte, si ferma, riparte. Al terzo tentativo si arrende e scrive Una cosa che l'archivio non conosce o non vale niente, o vale abbastanza da chiudere il conto con Yusuf. Disinserisco il pilota automatico."
+ },
+ "SM-031": {
+  "sorgente": "c66c266f177ceae5b9aacf450c19f79c8358ad4c3131c4992d4f6431fdfbc8c9",
+  "testo": "La scansione è sullo schermo, ferma sulla stessa riga. Rifarla non le farà cambiare idea."
+ },
+ "SM-032": {
+  "sorgente": "c9fb869131500d581cfb63aea3058eeac470a5fbc2a3efabea2ba2bae100fea3",
+  "testo": "Le manovre si fanno dalla plancia."
+ },
+ "SM-033": {
+  "sorgente": "a5e59ad0d2fb74a5bd17a891af38d9a2a2dccac8a024100a26b6eea57b148acd",
+  "testo": "Accostare a una cosa che non so cos'è, no. Prima la scansione lunga."
+ },
+ "SM-034": {
+  "sorgente": "b9211180a8f1b321d922b0b4cf8b75428a0521d63790aa07243e0e8946bf49b6",
+  "testo": "Più vicino di così, mi ci appoggio."
+ },
+ "SM-035": {
+  "sorgente": "f7eab9f49e514dcb3fcc6f99e4d51f589069e46afbcf3b0160b756527228526a",
+  "testo": "Porto la Santa Maria verso la massa a spinte corte, con gli occhi sulla distanza che scende. Il reattore abbassa il suo lamento. A cinquanta metri mi fermo: la sagoma riempie l'oblò e non restituisce niente, né un riflesso né un bordo. Adesso gli arpioni ci arrivano."
+ },
+ "SM-036": {
+  "sorgente": "ae019dfe31df1a0b91f24ffed49cf389289b7f3700b2b335b3216c531b270143",
+  "testo": "Yusuf è a Magazzino Quattro, a quattro giorni di rotta da qui. Sulla Santa Maria c'è soltanto la sua voce, quando la radio la porta. Vent'anni di forniture a credito: io non gli ho mai chiesto come sta, e lui ha smesso di aspettarselo."
+ },
+ "SM-037": {
+  "sorgente": "5cd4bf85d03e2b04531b9235cb420a5e688eee07324835492395fbbe94059467",
+  "testo": "Una pausa, il tempo di leggere chi chiama."
+ },
+ "SM-038": {
+  "sorgente": "a008d05a3522efb28d04fc5f4aa5164ba6cc7e974940efa083f9950435324a87",
+  "testo": "Una pausa."
+ },
+ "SM-039": {
+  "sorgente": "a311f90ae71b1c1f8bd0478b4c54da2c9947ca99c177df42849c5fbb2451e7be",
+  "testo": "Mi serve credito."
+ },
+ "SM-040": {
+  "sorgente": "ceaa13f8eefca3a13eeabb7fbc8c859ecb2ba2a8fc769b69df2eddf538b92070",
+  "testo": "Ho trovato una cosa."
+ },
+ "SM-041": {
+  "sorgente": "a5dabe0b813c56abe79be8ee62dce656d3c4d12b8b46f0d4ed55f59d5a83bd33",
+  "testo": "Niente. Volevo sentire una voce."
+ },
+ "SM-042": {
+  "sorgente": "18d15d8b3a4cdf4917dda1a3df1accdb4cecf1b2b264729da583e3928b5eb030",
+  "testo": "Lo sento contare sottovoce, come fa sempre prima di dirmi di sì. Arriva a dieci."
+ },
+ "SM-044": {
+  "sorgente": "53a821e33fc8227a43c483f8803b4be14e6c383155c27a11c219db473c12ce04",
+  "testo": "Va bene."
+ },
+ "SM-045": {
+  "sorgente": "b9116613f61e0251392cffd3f3a3a5c799802dca6d8857c4ab90c9b8bc926ce4",
+  "testo": "Aspetta che continui. Gli racconto della massa: la scansione, i trecentoquaranta metri, la riga che lo scanner continua a scrivere. Per un po' dall'altra parte non arriva niente. Poi:"
+ },
+ "SM-046": {
+  "sorgente": "a7fed77bb161a0ab71207c602cfe7410bd29dc17fddcd6879cd3d7600484b161",
+  "testo": "E se dentro c'è qualcuno?"
+ },
+ "SM-047": {
+  "sorgente": "ec20545cd86bcd13d6ec2372b9e84b86106bcbca17c0aceae896c82d0295221f",
+  "testo": "Te lo porto."
+ },
+ "SM-048": {
+  "sorgente": "fec52611d40fafc48380aa26540d473cb561e48d7d6866f2f6c1cc47b764119a",
+  "testo": "Lo sento ridere, corto. Un'altra pausa."
+ },
+ "SM-050": {
+  "sorgente": "98a60a32cb914754ff45b2eab0413933d9a8ffa4f98969e7aeb4bbffbc4dbd9a",
+  "testo": "Però non chiude. Per qualche secondo sento il magazzino dietro di lui: un muletto in retromarcia, qualcuno che litiga con una bolla di carico. Poi la linea fa il suo schiocco."
+ },
+ "SM-051": {
+  "sorgente": "17d3246cb971f724a33be7a9263ca156353101fa8313cb33db8c49c0c4276257",
+  "testo": "La cuccetta è poco più di un corridoio: una branda con i cassetti sotto, una lampada da lettura, un armadietto, un oblò grande quanto una mano. A sud si torna in plancia."
+ },
+ "SM-052": {
+  "sorgente": "f7a68d4fd94d2ab58b8e10bf3e759deef781e7245666263f2de8dad4d4e7aecd",
+  "testo": "La mia branda, stretta, con i cassetti sotto. La coperta è tirata su alla meglio: tanto non la vede nessuno."
+ },
+ "SM-053": {
+  "sorgente": "60480276692a4056dfc5d490a1fe43fbc4c07e1d8bed7420dba17cd1a527db77",
+  "testo": "Due tute da lavoro, una giacca buona che non metto da anni, una scatola di fusibili che non sapevo dove altro tenere."
+ },
+ "SM-054": {
+  "sorgente": "04748429d3a485d29c3ba97c31e1c22268cf3347f9d13995a6d87375013bbfe8",
+  "testo": "Grande quanto una mano. Da questo lato la massa non si vede: solo stelle, ferme."
+ },
+ "SM-055": {
+  "sorgente": "3adcc653875ac7e4c687f960400c3284fc0e9bf3822e56a5e201198cd7c3848d",
+  "testo": "Il registro della Santa Maria. La prima pagina non è mia: «TSC-1972. Prima registrazione autonoma: 14 marzo 2105.» Novantasei anni di nave, tre alla radiazione. Le ultime pagine sono mie, e l'ultima riga aspetta la settimana sette."
+ },
+ "SM-056": {
+  "sorgente": "a5cb63a0f4ebf892ff36d3ffe4e566d8c32c846dd3a3b9ab6413e761002f85de",
+  "testo": "Il registro della Santa Maria è di carta: i file si perdono, la carta resta dove la metto. La prima pagina non l'ho scritta io. In una grafia d'altri tempi: «TSC-1972. Prima registrazione autonoma: 14 marzo 2105.» Novantasei anni di nave, tre alla radiazione. Le ultime pagine sono mie e si somigliano tutte. L'ultima dice: «Settimana sei. Stiva vuota. Nessun contatto. W. T.» Fra le pagine, a tenere il segno, c'è la chiavetta della cassetta di ferraglia."
+ },
+ "SM-057": {
+  "sorgente": "10c987e30e229c865161d2f379301bed3f74ff88840aa474c32b3a3c347dcd93",
+  "testo": "Il registro non lascia la nave. È la regola più vecchia che rispetto."
+ },
+ "SM-058": {
+  "sorgente": "39f4be7704b254633699a09f894af119512d9c0fb635a7528eb4c13274d598e3",
+  "testo": "Piccola, d'ottone, consumata sui denti. Apre la cassetta di ferraglia della sala macchine."
+ },
+ "SM-059": {
+  "sorgente": "c1401ff27b9f4e0c9dc27f729a84a886fc749f55723aabcf6d8ed8b3a52c1384",
+  "testo": "Si scende per una scaletta stretta e l'aria cambia: calda, ferma, olio e ozono. Il reattore prende quasi tutto lo spazio, un cilindro d'acciaio rattoppato in tre punti, e tiene la sua nota bassa, la stessa che sento in tutta la nave da tanto tempo che non la sento più. Su, si torna in stiva."
+ },
+ "SM-060": {
+  "sorgente": "9677dc99abe39dbe8b5310e0ab230f6d452131e3e2f16e37764a7d601c4c11fa",
+  "testo": "Vecchio quanto la nave, e si vede. Le guarnizioni chiedono il cambio da un anno; quelle nuove, prese a credito, sono ancora nella scatola. Finché lavora, canta."
+ },
+ "SM-061": {
+  "sorgente": "6a95bcd1c78ab59e74e20e9b44231707cad8c95a8ad92196ed6902b85990c3c4",
+  "testo": "Sto fermo e lo ascolto. Una nota sola, tenuta: un re basso. Lo stesso re del sonaglio, nella cella del piccolo, laggiù. Resto con il guanto sul metallo più del necessario."
+ },
+ "SM-062": {
+  "sorgente": "8ba062a609f5062a5cc970e138471ddae52b9ee9097d8252cea998d136690f8f",
+  "testo": "Sto fermo e lo ascolto davvero, per una volta. Una nota sola, tenuta, che non cambia mai: un re basso. Anni che ci vivo dentro, e non mi ero mai accorto che fosse una nota."
+ },
+ "SM-063": {
+  "sorgente": "e6d3216336af6cd6bc3a2f20e2c4ad2beba1493c1349aab5d5d6f151b073527d",
+  "testo": "Il re del reattore. Sempre quello."
+ },
+ "SM-064": {
+  "sorgente": "8443a8842b659833b7318f1bcd2afd63b06be7e5b34f9d5950dce2f5d7690d5f",
+  "testo": "Caldo, e vibra. La vibrazione mi sale per il braccio fino ai denti."
+ },
+ "SM-065": {
+  "sorgente": "68354e74dd03070285187438a7860c7223398782f18d87a6efb0d639b1ed582f",
+  "testo": "Una cassetta di lamiera ammaccata, che mi porto dietro da prima della Santa Maria. Ci tengo la roba che non so dove mettere e che non butterei mai."
+ },
+ "SM-066": {
+  "sorgente": "699a2295d025424d7199651f55ff20ce3ccc2770c7cdce8fcc87b1cd89b5ea0f",
+  "testo": "È già aperta."
+ },
+ "SM-067": {
+  "sorgente": "01eb348d260ab7a1d8e81dc5e6f5574aa19d02bd1d4fe01caa57ed60efefd6cf",
+  "testo": "È chiusa a chiave, e la chiavetta non è nella serratura. L'ultima volta l'ho usata per tutt'altro: tenere il segno da qualche parte."
+ },
+ "SM-068": {
+  "sorgente": "a9d58add23c6e54d7247ae0c5a41f0a21d69e287fbfb091684b45ebe718fc4b8",
+  "testo": "Giro la chiavetta, e il coperchio si alza con il suo cigolio di sempre. Fusibili, un rotolo di nastro, un amplificatore di firma che non uso da anni, e un bengala di soccorso ancora sigillato."
+ },
+ "SM-069": {
+  "sorgente": "6273b53c2292aacad28040280d029a9db4d2ca578095e10c0d7f4baf20de33a2",
+  "testo": "Un bengala di soccorso: tre minuti di luce rossa e di calore, abbastanza per farsi vedere da una nave di passaggio. Da queste parti non ne passano."
+ },
+ "SM-070": {
+  "sorgente": "f89077ff0a1cd7114edbd2989ff3abe49c2386895e07533c8cab34c724d61b5b",
+  "testo": "È l'unico che ho. Lo tengo per quando servirà davvero."
+ },
+ "SM-071": {
+  "sorgente": "f9704627f727a6f24d0a01d9a640881912ce2f4ea755c10b22b31508aa4b48c5",
+  "testo": "Roba da recuperante: serve a leggere un carico chiuso senza aprirlo. Oggi non c'è nessun carico chiuso da leggere. C'è una nave."
+ },
+ "SM-072": {
+  "sorgente": "7f77ef0b8ba2572fc03c91ba867db518bdd4bd2d1d1c494711a5ac1086f3dbdb",
+  "testo": "Lo lascio dov'è. Oggi non mi serve."
+ },
+ "SM-073": {
+  "sorgente": "15edcfdedbb27e80f1aac966b172fa029ce6a0e5f430172c90837787a8bb40a4",
+  "testo": "La stiva della Santa Maria è vuota da sei settimane. Dai ganci del soffitto non pende niente, e senza casse a fermarlo il mio passo rimbomba fino alla paratia di poppa. Ogni giorno così lo pago in aria e in reattore. Contro la paratia, la rastrelliera dell'attrezzatura; su una cassa vuota rovesciata, il vecchio lettore di ebook. A est si torna in plancia, da una botola si scende in sala macchine, e a poppa il boccaporto esterno dà sul vuoto."
+ },
+ "SM-074a": {
+  "sorgente": "4db99402539b5588ab558f7fd8536e0e42311ee992130c84ddc9e127a1c844d8",
+  "testo": "Dentro la tuta il respiro mi torna addosso, più vicino, e la stiva vuota rimbomba lo stesso. A est la plancia, giù la sala macchine. A poppa il boccaporto esterno ha la spia verde: fuori, a pochi metri, c'è la massa nera."
+ },
+ "SM-074b": {
+  "sorgente": "e596587c37d2f5f4144ba900f89d64ed3f72017f561ebfdf4497d3b86067819d",
+  "testo": "Dentro la tuta il respiro mi torna addosso, più vicino, e la stiva vuota rimbomba lo stesso. A est la plancia, giù la sala macchine. A poppa il boccaporto esterno ha la spia rossa: fuori non c'è niente a cui agganciarsi."
+ },
+ "SM-075": {
+  "sorgente": "54d595ee0f1d92678fef7803897a019cff73cd5efa53365b5f1a2506f0a54479",
+  "testo": "Otto file di ganci da carico, vuoti. L'ultima volta reggevano filtri per una colonia di Callisto: pagavano poco, ma pagavano."
+ },
+ "SM-076": {
+  "sorgente": "f846ca82946e11b8e8f9da797cfacb509dc70bb611b1edbfe0c08cf3c4c82645",
+  "testo": "Ganci, ripiani, la cinghia per la tuta. Lì sopra c'è tutto quello che serve per uscire."
+ },
+ "SM-078a": {
+  "sorgente": "84755cb67f4b75827ec08bcb9b0facaf755d6fdefe817f9bb93626e4e68e1318",
+  "testo": "Il boccaporto esterno della Santa Maria: due portelli e, in mezzo, abbastanza spazio per una persona in tuta. La spia è verde."
+ },
+ "SM-078b": {
+  "sorgente": "3ff91aeece4d56f24ce638e0b03b9284daf39983b0dcca6f95f15a01041f7fdd",
+  "testo": "Il boccaporto esterno della Santa Maria: due portelli e, in mezzo, abbastanza spazio per una persona in tuta. La spia è rossa."
+ },
+ "SM-079": {
+  "sorgente": "1de158bebaf561476399d47c947fa1db890c55ac2647bcc6bf4cb8af94d5ab50",
+  "testo": "La mia tuta extraveicolare, rattoppata a un gomito. Visore, cuffie, il faro sul casco, il multiscanner sulla spalla. Con la cella piena tiene sei ore."
+ },
+ "SM-080": {
+  "sorgente": "cac6b724d720d652aac3127213ce684db77e5831ee86eb005348b188e1f2679c",
+  "testo": "Addosso pesa meno che appesa. Sul bordo del visore, la cifra dell'aria."
+ },
+ "SM-081": {
+  "sorgente": "2fe7ef7fac432e7b74692e469abff337d441dd2a3aaf9039374da50524ab4465",
+  "testo": "Una valigetta di metallo con la sigla TSC stampigliata a vernice, mezza scrostata. Dentro, gli attrezzi delle riparazioni d'emergenza."
+ },
+ "SM-082": {
+  "sorgente": "4b4838b41a80c2d5e39e1257f5dc912c239a81fa0b04fe690d553230617b82cc",
+  "testo": "La taglierina al plasma: un getto di luce che non fa rumore e incide quasi tutto. Al minimo, incide e basta."
+ },
+ "SM-083": {
+  "sorgente": "42a96a884b6dfd0d1fa5411e344d95a2dd75d2de30d5b70b019fd606508a04e1",
+  "testo": "Una batteria d'emergenza a bassa tensione, compatta, carica. Serve a dare corrente a qualcosa che non ne ha."
+ },
+ "SM-084": {
+  "sorgente": "922a259b9e334a497b942c5148b3c5a90b433430e66d4ab09484a34a46640642",
+  "testo": "L'ultima cella d'aria che mi resta. Le altre le ho consumate, e Yusuf non me ne manda di nuove a credito. Venticinque punti di margine, da innestare nella tuta quando mi servono."
+ },
+ "SM-085": {
+  "sorgente": "a2a3a826f45502590892f87f58aaf439ffe935545c38f9d046ea4473c057d2bf",
+  "testo": "Il faro del casco, al massimo: un cono bianco che apre il buio davanti a me e lo richiude alle mie spalle."
+ },
+ "SM-086": {
+  "sorgente": "9691f68375ef4ee766a42c760362738dcc798bfa52d45afd19d1187681613e72",
+  "testo": "Il faro del casco, girato al minimo: un alone che basta appena a vedere dove metto le mani."
+ },
+ "SM-087": {
+  "sorgente": "d9954ed1470d267b52799e9631b99ea8fb4dfc5c07c5362cf07379170395ae10",
+  "testo": "Faccio scattare le chiusure. Nella gommapiuma sagomata ci sono la taglierina al plasma e la batteria d'emergenza."
+ },
+ "SM-088": {
+  "sorgente": "7030479e95b77646f1cf05031629d1724a50f7dbff04f86455aac6bb0adab418",
+  "testo": "Prima devo staccarla dalla rastrelliera."
+ },
+ "SM-089": {
+  "sorgente": "1af8e894172cc551db956b046b5518156af6cb20602b57ad1eeb3cac9a5fdad2",
+  "testo": "Ce l'ho addosso."
+ },
+ "SM-090": {
+  "sorgente": "e20002a6d368b0827f773bc945f089fe50afb4fe00f60bae7719214434f1b993",
+  "testo": "Strato su strato, come sempre: chiusure, guarnizioni, il casco. Ogni cosa la verifico due volte, perché dall'altra parte del boccaporto non c'è nessuno a verificarla per me. Il visore si accende e mi mette davanti la prima cifra, quella dell'aria. Sul casco si accende il faro."
+ },
+ "SM-092": {
+  "sorgente": "8660d6f2b4b727f6b4cd938429cf3a6296a8e10e313a60ff3e5414c5e066b952",
+  "testo": "Adesso no. Mi serve addosso."
+ },
+ "SM-094": {
+  "sorgente": "0c99104a59c3bd6d82a65f96291450178ad7502fc38427c4a93fce2efff30a2a",
+  "testo": "La tuta non mi ridà il faro: anche la luce, per lei, è un canale secondario."
+ },
+ "SM-096": {
+  "sorgente": "1e3c04d65bc9a30fce1fbee50815eadea11cee6e12ba413e94358ae8afa80514",
+  "testo": "È già al minimo."
+ },
+ "SM-097": {
+  "sorgente": "f486a1dedabe48597b65399f8d69baa7c5ab388cae6bce9b90cd8b75f7a8b964",
+  "testo": "Giro la ghiera del faro al minimo, fin quasi a chiuderlo nel guanto. Il buio mi si fa più vicino."
+ },
+ "SM-098": {
+  "sorgente": "18aff27ffd08a020f654ddf046dcd7054d842ac0b78151d822265b8f6e7cc3df",
+  "testo": "È già al minimo. Spegnerlo del tutto, qui dentro, no."
+ },
+ "SM-099": {
+  "sorgente": "0f9756bf09e4a0fbdb98d9b2f4f87a1e8219c364131fc9c970ac523eb9a52220",
+  "testo": "Spegnerlo del tutto no; al minimo sì. Giro la ghiera fin quasi a chiuderlo nel guanto."
+ },
+ "SM-100": {
+  "sorgente": "dca26fdd6a8bbf7a06c699d900febbe695212a08a3712c44bc7df52413a6f367",
+  "testo": "È già al massimo."
+ },
+ "SM-101": {
+  "sorgente": "372e7f5bacbea1479485729dc5fadd80854c1efcba936529f78c1c3357af0958",
+  "testo": "Riapro la ghiera. Il cono bianco torna a spingere il buio un po' più in là."
+ },
+ "SM-104": {
+  "sorgente": "0b74f8ebd49b1d0a854139f09aebe109e1917e51fe6f75080ed3cafe594ed3ca",
+  "testo": "È parte del casco."
+ },
+ "SM-105": {
+  "sorgente": "13641a2400a2207b728f406fa608bce7b0614073cbb97f2c61ceeae56aa4251d",
+  "testo": "Prima devo avere la tuta addosso."
+ },
+ "SM-106": {
+  "sorgente": "ef7ba23cc9b054e5886ad98f21fcdb3d3bb09556bd88f7b61c2f8c1d7141176b",
+  "testo": "La tuta è ancora piena per tre quarti: sprecherei la cella. La tengo per quando servirà."
+ },
+ "SM-107": {
+  "sorgente": "ce7f9a62454fc478a50b18aa888fc49668353345013f17ae88f585c71af1ca79",
+  "testo": "Sgancio la cella esausta dal fianco della tuta e innesto quella di riserva. La valvola sibila, e la cifra sul visore risale."
+ },
+ "SM-111": {
+  "sorgente": "f7eb56274b1782dc3a2825f94da1472a499555021ff9b2f27b30840952aff451",
+  "testo": "Il boccaporto dà sul vuoto. Senza tuta, è l'ultima porta che apro."
+ },
+ "SM-112": {
+  "sorgente": "d535f72041b0ed88b444cea9aa76249b0acb96dba1b59fab7ea9184347d953c4",
+  "testo": "Apro il portello interno e mi fermo sulla soglia. Fra me e la massa nera c'è troppo vuoto, e nessuna fune a cui agganciare il cavo di sicurezza. Prima gli arpioni, dalla plancia."
+ },
+ "TE-001": {
+  "sorgente": "479b6658597dca5a42562f467c13ee05854de663fe75b4709365ac63fa94fe9e",
+  "testo": "Il ventre della nave. L'aria è carica di elettricità statica: la sento pizzicare sotto il casco, e il multiscanner crepita di interferenze. Macchinari massicci, bobine, cristalli di focalizzazione: qui si lavorava sulla risonanza, e qualcuno ci ha lavorato fino all'ultimo, in fretta. Su un banco ingombro di schemi, qualcosa pulsa di una luce irregolare. Il montacarichi risale al corridoio."
+ },
+ "TE-002": {
+  "sorgente": "b82af3c8c335421eef0f4a2d2d0bde6381e2000f8a320ba173e3706667961293",
+  "testo": "Il ventre della nave, adesso vivo: archi di elettricità corrono fra le bobine, i monitor mostrano flussi stabili diretti al Ponte e all'Archivio. L'aria vibra. Il montacarichi risale al corridoio."
+ },
+ "TE-003": {
+  "sorgente": "07cec4fbeaf895956b4f6166585e5f6e4bb44faa07be052cce318cfe3b0ce21e",
+  "testo": "Un banco ingombro di schemi e di componenti smontati: qualcuno calibrava qualcosa in fretta. Lo scanner lo leggerebbe meglio di me."
+ },
+ "TE-004": {
+  "sorgente": "7902c84bbfd41573b25e35361b335328dbefd86303b2fbc62eee0f3d7b0cf8c9",
+  "testo": "Appunti frenetici, simboli incisi quasi con rabbia, cifre che tornano accanto a schemi di cristalli. Ma nella parte bassa del piano, lontano dai calcoli, una fila di simboli piccoli e ordinatissimi. Non numeri: nomi. Dodici, forse quattordici, incisi con cura. Chi lavorava qui ha voluto che restassero."
+ },
+ "TE-005": {
+  "sorgente": "24f8357f174d49da4575a9ebac0edffeb207c2c3fd2611381b9066afbc739e2c",
+  "testo": "Generatori di campo e stabilizzatori di fase, bobine, cristalli di focalizzazione: tecnologia che non so nemmeno da dove cominciare a capire, e che adesso tace. Il vano di alimentazione, al centro, è vuoto: ci starebbe un cristallo."
+ },
+ "TE-006": {
+  "sorgente": "df5db2887537ce289303a4a5f6c4196edfc281c856d08d88e646ed758707488c",
+  "testo": "I macchinari rombano, l'elettricità corre fra le bobine: l'energia è tornata e va al Ponte e all'Archivio. Sul fianco c'è una presa di servizio dalla forma universale delle prese di servizio: ci entrerebbe anche il cavo della mia tuta."
+ },
+ "TE-007": {
+  "sorgente": "f0e3654a351d7d65fe04b00b8f8b06271ba9ab6524da635fb3cf8a762e075ba2",
+  "testo": "Un apparecchio portatile, un display a frequenza d'onda e due manopole di calibrazione: un rilevatore di anomalie. Ascolta gli echi che restano impressi nella materia."
+ },
+ "TE-008": {
+  "sorgente": "a0c1c93c09aba5cc3c297626dbaf38ebda728d217a472677f11b9b1d56a36fcb",
+  "testo": "Il cristallo è freddo e opaco: il generatore non lo accetta. Gli serve un cristallo sveglio."
+ },
+ "TE-009": {
+  "sorgente": "917f912eb436a8473848842c073c96ed63ef53bf095be5371fe84fc6e03251fb",
+  "testo": "Inserisco il cristallo pulsante nel vano del generatore. Con un rombo che sale, i macchinari si svegliano: l'elettricità corre fra le bobine, i monitor si accendono su flussi stabili, diretti al Ponte e all'Archivio."
+ },
+ "TE-010": {
+  "sorgente": "73c2a43f3751c00fc81936e799b5731847c62c25e3bca81dd7b10a85d666fbe9",
+  "testo": "Il generatore è morto. Non c'è niente da cui ricaricare."
+ },
+ "TE-011": {
+  "sorgente": "cf7400099bab4b67afe1a025fd29ef247df790df608ab467981c4b11f5146592",
+  "testo": "Ricaricare la tuta? Servirebbe una presa, e corrente."
+ },
+ "TE-012": {
+  "sorgente": "beca48c7c658ccd32936ebf6fe281b905fb2571aaff5feeec2e451f1c59d5bbe",
+  "testo": "Il generatore non ha più niente da darmi: ogni filo di corrente va al Ponte."
+ },
+ "TE-013": {
+  "sorgente": "679212d08a10feb1d6320bd504fa4209e4d01610f128a9046914a3f624dc4ead",
+  "testo": "La tuta è piena per tre quarti. La ricarica la tengo per quando servirà."
+ },
+ "TE-014": {
+  "sorgente": "081c2f08f125f56007c2fc2ece2fa22a9adce6ce3402006ef3c0dea6d73f2c83",
+  "testo": "Stacco il cavo di servizio dal fianco della tuta e lo innesto nella presa del generatore. Un ronzio, la cifra sul visore che risale. La nave mi dà un po' della sua corrente, e io la trasformo in aria."
+ },
+ "VI-001": {
+  "sorgente": "bc7ec060c0f0b1dc8a165a9d79b96a068c87145b3d98d492afa665a4449556cd",
+  "testo": "Una serra a cupola, vasta, con l'aria secca come carta. Felci scheletriche e funghi contorti pendono dalle pareti nella posa in cui sono morti, sotto uno strato di polvere che sembra neve grigia. Una vibrazione bassa attraversa la stanza, più nelle ossa che nell'aria. Al centro, sotto la cupola, pulsa piano una luce verde. Contro la base di una delle colonne spente che reggono la cupola, a mezzo metro da quella luce, è seduto un uomo in tuta. A nord si torna al corridoio; dietro i funghi, a ovest, si apre un passaggio più scuro."
+ },
+ "VI-002": {
+  "sorgente": "b427a187906522fc56af3ea124e58de007148199f3b3430181da481e0b14fc96",
+  "testo": "La serra morta. Il campo di contenimento si è spento e il silenzio adesso è completo. Al centro, sul piedistallo, la polvere della teca. Contro la colonna, l'uomo in tuta, il casco calato sul petto. A nord il corridoio; a ovest, dietro i funghi, il passaggio scuro."
+ },
+ "VI-003a": {
+  "sorgente": "8c12b75fe0ac5bb2df886a1206fa6d462c15e48188633b47de3492948b1f11ce",
+  "testo": "Il faro ci passa sopra e va oltre, poi torna indietro da solo, come la mano di chi ha visto qualcosa prima di saperlo. Contro la colonna c'è un uomo. Una tuta di un secolo e mezzo fa, di un modello che ho visto soltanto nei cataloghi dei pezzi fuori produzione. Ma umana: due braccia, due gambe, un casco fatto per una testa come la mia. È seduto, la schiena contro la base della colonna, le gambe allungate, il casco calato sul petto. Si è lasciato andare giù piano, si capisce, quando non c'era più nessun posto dove andare."
+ },
+ "VI-003b": {
+  "sorgente": "334af8aeab98c0d4bf8588bfa274a9c1f4dfdb793f17413dcbdf071a723eae6d",
+  "testo": "Dentro non c'è mai nessuno, diceva Yusuf."
+ },
+ "VI-003c": {
+  "sorgente": "b50dacd6445199cb799058a8f5d1f94503ba1c87d647b52c36fa89c613232b9a",
+  "testo": "Qualcuno è arrivato fin qui prima di me. Da solo. Come me."
+ },
+ "VI-004": {
+  "sorgente": "5a2ebc7fe3db7e40c578b77f09d27dbf905d04fe9893a0fbda6f908e14b3a657",
+  "testo": "Resti secchi di una flora aliena che un tempo doveva essere rigogliosa. Una felce sfiorata si sbriciola in una polvere fine che mi arriva in gola anche attraverso i filtri."
+ },
+ "VI-005": {
+  "sorgente": "3d98ada2fed71a86910a2c2cd034a0f32c8431786a0dcd580cf1d642cd53f97d",
+  "testo": "Sfioro una felce scheletrica e si sbriciola in una nuvola di polvere. Qui è tutto morto, ma morto così piano che sembra ancora in attesa."
+ },
+ "VI-006": {
+  "sorgente": "f160abb518461d2110155e8942adf94375b0319e239da9bee4910d35b90606ec",
+  "testo": "Seduto contro la base della colonna, le gambe allungate, il casco calato sul petto. L'aria secca della serra non l'ha disfatto: l'ha seccato, come le felci. Dentro il casco c'è ancora una faccia, tesa sugli zigomi, di uno che a vederlo vivo avrei detto sui trentacinque anni. Nella destra stringe una punta da carotatore. Sul petto ha una placca graffiata a mano. Alla cintura, la scatola nera della tuta, spenta, e un metro di cavo di sicurezza tranciato di netto, come il mio."
+ },
+ "VI-007": {
+  "sorgente": "39d109371e69a5b6a0ca7d7fc6aa5d3d284b53ff8d25e6239736941e93d9ffb2",
+  "testo": "Il multiscanner emette un tono lento. Un uomo, su una nave che nessun uomo ha costruito."
+ },
+ "VI-008": {
+  "sorgente": "a96d8e4d0a48e685128e764343e93efad28aacda04f2837c9aad3d31f691a0a4",
+  "testo": "Per mestiere, a un corpo in tuta ci si avvicina per vedere cosa gli si può ancora prendere. Mi fermo a un palmo. Non prendo niente."
+ },
+ "VI-009": {
+  "sorgente": "6361a1efd9b78ea3219deaadc676cc3014f96e919814325e812756725f18978c",
+  "testo": "No."
+ },
+ "VI-010": {
+  "sorgente": "61e24d15adfbd15c20723a2eb2c5fe3a6e5933b5377c6d387308da2df652ccd6",
+  "testo": "In stampatello, graffiato con la punta del carotatore: QUI PRIMA. IL SEME. NON SIAMO S— La frase non è finita: dell'ultima parola c'è soltanto la esse, che si perde in un graffio che parte e non torna. Sotto, due lettere, le sole arrivate in fondo: L.V. I primi solchi sono profondi, decisi; gli ultimi appena accennati, di quando la mano non teneva più."
+ },
+ "VI-011": {
+  "sorgente": "4a34d439f19eaa6d3726a1a3e566d124b86da6852f922d4356d550167a066704",
+  "testo": "QUI PRIMA. IL SEME. NON SIAMO S— La frase è ancora a metà: la esse si perde in un graffio. Sotto, L.V. E accanto, storte, le mie due lettere."
+ },
+ "VI-012": {
+  "sorgente": "3c52319d7935aa0e46abf0f8a6ff7f51337ee529aec5fb2dbb34bf1ac2e9eaee",
+  "testo": "QUI PRIMA. IL SEME. NON SIAMO S— e poi, con un'altra mano, più storta, il pezzo che mancava. La frase adesso arriva in fondo: non siamo soli. Sotto, L.V."
+ },
+ "VI-013": {
+  "sorgente": "7426075663adac948b7cdb2a2a890617c78cbec36c428c64a156ea488d8f7e83",
+  "testo": "AURORA-7. Non l'ho mai sentita nominare."
+ },
+ "VI-014": {
+  "sorgente": "3558485106c30face5fc82bc56658e5d500b835eb625a9f5b07b6fabd00bec75",
+  "testo": "La matrice non si accende nemmeno: è stampatello, la mia lingua. Nessun alieno, nessun codice. Un uomo che voleva farsi capire."
+ },
+ "VI-016": {
+  "sorgente": "6969dff1b2d74a99240c85ea822e5310d3bfc60ca44d54510f1aa462c95d8557",
+  "testo": "C'era spazio per un segno solo, e l'ho fatto."
+ },
+ "VI-017": {
+  "sorgente": "d0e73ebfdb1ea62314e9b780c1c847b803eb726197bf3ed76ddb04cd6f0df402",
+  "testo": "C'è spazio per un segno solo, accanto alle sue due lettere. Posso lasciare le mie iniziali, oppure finire la sua parola, dove il graffio si è fermato."
+ },
+ "VI-018": {
+  "sorgente": "71c9c1ed12f6a31528c9f3559f9522251d1609097c398e38d4b743a19591837c",
+  "testo": "C'è spazio per un segno solo, accanto alle sue due lettere: le mie."
+ },
+ "VI-021": {
+  "sorgente": "17e1ec33f449ec1cfea8b754d948b32caf965a2062194003445ec1aeffd599fd",
+  "testo": "Regolo la taglierina al minimo e mi chino accanto a lui. Accanto alle sue due lettere incido le mie, W ed E, piano, perché dentro il guanto la mano mi trema. Non mi chiedo perché lo faccio: ho paura che, chiedendomelo, la mano si fermi."
+ },
+ "VI-024": {
+  "sorgente": "2e0c316f4162efd602645b961c0dbb61045ee60558b5bbb8eec8f20ca56fd080",
+  "testo": "Non so come finisce. O credo di saperlo, e non mi basta."
+ },
+ "VI-025": {
+  "sorgente": "e24085b45c535b39911b7426f862b5a78902622f3211c51eea64d549d2377a14",
+  "testo": "Mi chino. La parola si ferma all'inizio di una lettera, in un graffio rimasto a metà, come il segno dello Scriba sulla lastra. Con la taglierina al minimo lo proseguo: O. L. I. Non siamo soli. La mia grafia è storta accanto alla sua, ma la frase adesso arriva in fondo."
+ },
+ "VI-026": {
+  "sorgente": "0c44e8267a3b8629aefdbc29d34f1a98a2456d826592c7f5130fe0f5938a8b55",
+  "testo": "La scatola nera della sua tuta, agganciata alla cintura. La spia è spenta da un secolo e mezzo. Ha una presa di servizio standard: la stessa della mia tuta, che di corrente ne ha."
+ },
+ "VI-027": {
+  "sorgente": "a7e1676afc2cf7ff0495ab23aea8f19b695f11ce2144d3081d2fd7a332acfd71",
+  "testo": "La scatola nera della sua tuta. La spia è di nuovo spenta. Quello che aveva da dire l'ha detto."
+ },
+ "VI-028": {
+  "sorgente": "a9a46d5c69b2c77999fd8a3cd200549da5515037fd44e7973bf48ea69000abe8",
+  "testo": "Una punta da carotatore, di quelle che servono a staccare campioni di roccia, stretta ancora nella destra. Le dita, attorno al manico, le ha chiuse il freddo, e non le ha più riaperte."
+ },
+ "VI-029": {
+  "sorgente": "f40cea850f993434fab62506ae386547d536b766e69489c6de0c98c22e2724bc",
+  "testo": "Il freddo gli ha chiuso le dita, e non sarei io ad aprirgliele."
+ },
+ "VI-030": {
+  "sorgente": "8fbd79381bbc5344ec36a8c8782f2edd0b960a79ef4305c1bc75f23a8ddd0b98",
+  "testo": "La spia è di nuovo spenta. Quello che aveva da dire l'ha detto."
+ },
+ "VI-031": {
+  "sorgente": "0c532f36b6e60e37278eecc876419024f4590af6828232c8ae9973cc8c7d5e54",
+  "testo": "La tuta non cede corrente a nessuno."
+ },
+ "VI-032": {
+  "sorgente": "dcdbbdcfc6fefdb4696d05fd88b1b609496a588bcd18c18f5805bf3056f660f9",
+  "testo": "Stacco il cavo di servizio dal fianco della mia tuta e lo innesto nella presa della sua. La cifra sul visore scende di colpo; la spia della scatola, dopo un secolo e mezzo, si accende verde. Nella cuffia, rovinata, una voce d'uomo: Un buco. Un buco più lungo. Poi la voce dice ancora qualcosa, troppo piano, e la registrazione finisce."
+ },
+ "VI-034": {
+  "sorgente": "8e69d2eef7c2a4eef2f8e7074579088a9e7c91c633eb3d5022458bbe5fe662ab",
+  "testo": "Una teca di contenimento alta un metro, sigillata. Dentro, sospeso in un campo di stasi, un seme pulsa di una luce verde gentile: l'unica cosa viva, qui. Alla base, un pannello con tre simboli botanici e un incavo rettangolare, vuoto. La chiave che ci andava, qualcuno l'ha tenuta da un'altra parte."
+ },
+ "VI-035": {
+  "sorgente": "edb1cef39ffebebe0fe61c22a1eb088d10ecd931954c53cde0de960ecbec8488",
+  "testo": "Della teca resta una polvere fine sparsa sul piedistallo; sopra, il seme fluttua libero."
+ },
+ "VI-036": {
+  "sorgente": "998c1cc9dd48527b1e117676bf5b287d30a40961f9fd95a1faee1988c0221ec2",
+  "testo": "Della teca restano il piedistallo e un velo di pulviscolo spento."
+ },
+ "VI-037": {
+  "sorgente": "6b1707423f4872c13d2d7579cd01892dd1b8ae421be0dcd0cbfdbd33e8b17972",
+  "testo": "Campo di stasi attivo, alimentazione autonoma, quasi esaurita. Il seme, dentro, è vivo. L'incavo alla base è una serratura: forma rettangolare, tre simboli botanici. Chiave non presente."
+ },
+ "VI-038": {
+  "sorgente": "6006d7bf980adb4a54dd57921d4e93ceb886ac12750c0a4aa5b47e5c9e83f0b9",
+  "testo": "Niente maniglie: solo l'incavo alla base, rettangolare, dove va la sua chiave."
+ },
+ "VI-039": {
+  "sorgente": "19b2f80dab097e20b4396064caec946bb15322242a57b090a998c38897653f15",
+  "testo": "Il campo di stasi respinge il getto della taglierina come acqua su una piastra rovente. Per aprirla serve la sua chiave."
+ },
+ "VI-040": {
+  "sorgente": "e4a1d97ea9b0b1512e5463fd411d5823acb5ff8397f8bc809cc202890bd3903e",
+  "testo": "Il campo di stasi non si rompe. Per aprirla serve la sua chiave."
+ },
+ "VI-041": {
+  "sorgente": "5cd5d5b6133bcd02e15c7c374466e5625a72d7bf1651d820261b9d2f93280cae",
+  "testo": "Inserisco la tavoletta nell'incavo: si adatta. I simboli si accendono uno dopo l'altro, con un clic armonioso, e le pareti della teca si coprono di crepe e si sbriciolano in una polvere fine, che si posa sul piedistallo. Il seme resta a fluttuare libero davanti a me. La vibrazione cessa di colpo, e la serra diventa silenziosa del tutto."
+ },
+ "VI-042": {
+  "sorgente": "fcdd3ff475d2472a28d311de365048648f22cb870312d1a2bc5c600b7261dc2d",
+  "testo": "Caldo, quasi febbrile, e pulsa di luce verde."
+ },
+ "VI-043": {
+  "sorgente": "7d86c8f41f7d6eced8bd0ef1aed892782530632552dd60835ca9d14de8ecd82e",
+  "testo": "Piccolo, scuro, della grandezza di una mandorla. Non pulsa, non brilla. Pesa più di quanto dovrebbe."
+ },
+ "VI-044": {
+  "sorgente": "32e8e47d30be2608a104ec0c62cc504dfc6029f9e4a6332fa07a198cc9ddba60",
+  "testo": "È dentro la teca, sospeso nel suo campo di stasi."
+ },
+ "VI-045": {
+  "sorgente": "7ee839f3142de23b403dda9c7a02804fff02154323c257aefffc34ae70125a47",
+  "testo": "Chiudo le dita attorno al seme. È caldo, quasi febbrile, e una vibrazione costante mi risale il braccio. A mezzo metro da qui un uomo l'ha guardato pulsare fino all'ultimo, senza poterlo toccare. Adesso ce l'ho in mano io."
+ },
+ "VI-046": {
+  "sorgente": "f978172debf41a4a63231019ba9f0886a10a9b6cffa3f8ed4475ac2be6d74340",
+  "testo": "Una sala lunga e gelida, e il gelo arriva fino al casco: il respiro mi si condensa sul vetro. File di capsule di stasi, scure come vetro affumicato, si perdono oltre la portata del faro: centinaia, forse migliaia. Una brina sottile copre tutto e non prende impronte. A est, oltre i funghi secchi, si torna nella serra."
+ },
+ "VI-047": {
+  "sorgente": "25656fcc9bb8329ed9368eb3d0ecfdd34b5e4e71a64476264be39f08b373ccf3",
+  "testo": "Capsule di stasi criogenica, vetro scuro coperto di brina, troppe per contarle. Attraverso il vetro opaco non distinguo cosa contengano, e su nessuna c'è un segno, un nome, niente che dica chi c'è dentro. Lo scanner, sì."
+ },
+ "VI-048": {
+  "sorgente": "bb3eadeba9b712aa238b9d85deebc1cac1d9c2a8bc5511d3988c16927cf4ed34",
+  "testo": "Capsule di stasi, vetro scuro sotto la brina. Su quella più vicina, il mio segno."
+ },
+ "VI-049": {
+  "sorgente": "bd30f569ca3c357a14456cd53f69733231e881eea1e4c319c69c3c3bea07155c",
+  "testo": "Punto lo scanner sulla capsula più vicina. Un bip lento. Provo con un'altra, e un'altra ancora: Non era una stiva: era un'arca. Lo scanner scrive «deceduto» su ogni capsula che inquadro, finché lo abbasso."
+ },
+ "VI-051": {
+  "sorgente": "8cfd56a65dfaf79e307cc23d3a2670323af69c410388ffabfa721d5002af7b57",
+  "testo": "Il mio segno è già lì, sul vetro della capsula più vicina."
+ },
+ "VI-052": {
+  "sorgente": "33a305cd2f0584ae07cfcf582b02581bb36980bdff9166a652ca6de147e61225",
+  "testo": "Mi inginocchio davanti alla capsula più vicina e, con la taglierina al minimo, incido un segno sul vetro scuro. Un tratto corto. Dice soltanto che qualcuno è passato e si è fermato davanti a loro, morti nel sonno."
+ },
+ "VI-053": {
+  "sorgente": "1efba8d9d225ef28cea2da7b699c3b5813af233f7ee887957058f272ebabb862",
+  "testo": "Uno strumento portatile dal disegno elegante, intatto: un rigeneratore di tessuti a risonanza. La punta è di cristallo."
+ },
+ "VI-054": {
+  "sorgente": "5ae7a3511d5a2064df87cab34eed2fe2a0c584d7843ad336e76c6c8bdf7829f6",
+  "testo": "Un piccolo cristallo scuro, freddo e inerte. Un supporto di memoria addormentato: gli serve uno stimolo per svegliarsi."
+ },
+ "VI-055": {
+  "sorgente": "3faab8cdbdf60facc2815462e40130aab1592233afb819dfb1889936ba4d60c6",
+  "testo": "Il cristallo è trasparente, adesso, e dentro una trama di filamenti luminosi si accende e si spegne, sempre con lo stesso ritmo. È tiepido, e ha l'aria di un pezzo da montare in qualche macchina."
+ },
+ "VI-056": {
+  "sorgente": "8c94872baa74e7980158e1d079eecbf1c1fa0d151ddaa0bf90aba9404eadbedc",
+  "testo": "Accendo il dispositivo medico: la punta di cristallo emette un ronzio appena udibile e una luce ambrata. La avvicino al cristallo opaco. Appena si toccano, la superficie lattiginosa diventa trasparente, e dentro una trama di filamenti luminosi comincia a pulsare. Adesso è tiepido, e vibra: sembra fatto per essere inserito in qualcosa."
+ },
+ "VI-057": {
+  "sorgente": "5f77f13186580c8612be4ca5e3fd27caf27d6f2b60c3c4cc22f1c09118408997",
+  "testo": "Il faro scorre per metri su un pavimento vuoto, poi la sala gli si riempie davanti tutta in una volta: file di teche alte il doppio di me, a perdita di luce. Molte sono state forzate da dentro, piano, in tempi che non so contare, e da lì sono usciti filamenti pallidi, spessi come una fune, che corrono sul pavimento e salgono nel buio. Dove si posa il cono del faro, i più vicini si muovono. Verso di me. Lungo le pareti le teche sono ancora chiuse, bianche di brina. Su si torna nella gola di mezzo; a ovest, oltre il groviglio, si intravede un passaggio; a est un nodo di fibre chiude una strozzatura."
+ },
+ "VI-058": {
+  "sorgente": "63cecd928247e9708622ced720a97b5ff43db75b8fb9ab7223adeaa08a37bb08",
+  "testo": "In mezzo alla sala il bengala brucia rosso, e tutto il groviglio è lì, ammassato intorno al suo calore come intorno a un sole che finalmente è arrivato. Il passaggio a ovest è libero, finché dura. Su, la gola di mezzo; a est, il nodo di fibre."
+ },
+ "VI-059": {
+  "sorgente": "8728c53378ab92385e53183ca3118bdfed5528980d295ced3142a4ac1b3089db",
+  "testo": "Il campo regge a tratti. Una luce azzurrina corre lungo le file di teche e, dove passa, il groviglio si piega e resta giù, come erba sotto una mano. Fra le teche aperte si vede la strada per il passaggio a ovest. Su, la gola di mezzo; a est, il nodo di fibre."
+ },
+ "VI-060": {
+  "sorgente": "8577f7083f90889a2ac272d252c825891c8c9da8491a2689aab0f8533e572a91",
+  "testo": "Con il faro al minimo ho un alone e poco altro. Alle mie spalle, a ovest, il tepore del vivaio; davanti, fra me e la gola di mezzo, le teche aperte e il groviglio che cerca. Lungo le pareti sento, più che vedere, il freddo delle teche chiuse. Su, in fondo alla sala, l'imbocco della gola; a est, il nodo di fibre."
+ },
+ "VI-061": {
+  "sorgente": "344db4b53ef0df45ad55f15d4e2f5d4e5941c573c9c39657124d917b2d440b50",
+  "testo": "Dalla parte del vivaio la sala si vede al contrario: il groviglio sul pavimento, le teche aperte a perdita di luce e, in fondo, oltre tutto questo, l'imbocco della gola di mezzo. Dove si posa il cono del faro, i filamenti più vicini si muovono. Verso di me. Lungo le pareti le teche chiuse, bianche di brina. A ovest il vivaio; su, in fondo, la gola; a est, il nodo di fibre."
+ },
+ "VI-062": {
+  "sorgente": "ace4d1950607b259d43856ce6d8adbadfd6652570631220f28deef74ed3eed93",
+  "testo": "Con il faro al minimo ho un alone e poco altro. Le teche aperte sono sagome; il groviglio, che prima mi veniva incontro, si è fermato a mezz'aria e cerca. Lungo le pareti sento, più che vedere, il freddo delle teche chiuse. Su, la gola di mezzo; a ovest, da qualche parte oltre il groviglio, il passaggio; a est, il nodo di fibre."
+ },
+ "VI-063": {
+  "sorgente": "67018ffd480396d55c190373ccb77b7d8e7c4011338c84d9a1e5dbc796344b9b",
+  "testo": "Teche alte il doppio di me, il vetro spinto in fuori da dentro. Una semina riuscita troppo bene, e poi lasciata sola."
+ },
+ "VI-064": {
+  "sorgente": "489a57a8cdc994f1fa15bf2b3f6db827833530a97d544393d3721e8b0f33b6fd",
+  "testo": "Lungo le pareti le teche sono ancora sigillate, bianche di brina. Lì il freddo tiene fermi i filamenti: non ci si avvicinano."
+ },
+ "VI-065": {
+  "sorgente": "ffef6c57700d8f5f57e8327b53efbd9cbeb9263b0a273f5c1280822c8164b6f8",
+  "testo": "Filamenti pallidi, spessi come una fune, che corrono sul pavimento e salgono nel buio. Dove li tocca la luce si muovono, piano, verso la luce e verso di me."
+ },
+ "VI-066": {
+  "sorgente": "5e64edee1052830052e00c6e15e522c6cac4266bac6f1f6f220960944b44dcf1",
+  "testo": "Organico. Vivo. Cresciuto su se stesso per un tempo che lo scanner non sa datare, senza un mondo in cui attecchire. Cerca calore e luce: è quello che gli era stato promesso, un sole e una terra, e non è mai arrivato."
+ },
+ "VI-067": {
+  "sorgente": "f39b78c56e1217f1e87a0fe7f6ef583900718a8832dd9f8d3b2de17ffba27e5d",
+  "testo": "Si muovono verso il guanto, verso il caldo della mano. Ritraggo la mano prima che mi trovino."
+ },
+ "VI-068": {
+  "sorgente": "a9c48f3e7acb354afac63422823460df0608e03496d0bf3e34e4817bc65c7b00",
+  "testo": "A est, una strozzatura chiusa da un nodo di fibre spesso come un tronco. Dall'altra parte, se tengo ferma la mano, sento un'aria che si muove."
+ },
+ "VI-069": {
+  "sorgente": "bee5fab04bed406106fa3c2bd78d9e8e6311811d7c45cd151c2770b2f8f228f1",
+  "testo": "Un cavo guida di fabbricazione terrestre, di un modello che non si usa da un secolo: sottile, di quelli che si srotolano da un rocchetto alla cintura per ritrovare la strada al buio. È tranciato, e il capo libero è avvolto da fibre pallide che non lo mollano."
+ },
+ "VI-070": {
+  "sorgente": "17c053ef7a3ec7e817bede9aac6757a1d3874da84c7044296fd5a7dfab14d3fa",
+  "testo": "Un cavo guida di fabbricazione terrestre, di un modello che non si usa da un secolo: sottile, di quelli che si srotolano da un rocchetto alla cintura per ritrovare la strada al buio. È tranciato, e il capo libero è avvolto da fibre pallide che non lo mollano. Qualcuno è arrivato fin qui attaccato alla sua linea, e qui l'ha persa."
+ },
+ "VI-071": {
+  "sorgente": "00c0fe55388fad60cb07ce80ff945c2ce073378db57cb099055bda1ab8e402dd",
+  "testo": "Lega terrestre, centocinquant'anni circa. Le fibre l'hanno tranciato come si spezza un filo d'erba."
+ },
+ "VI-072": {
+  "sorgente": "8363d99983ae00123294b78ef825e0bef1b995d1db67142bf81b78377a1b19bb",
+  "testo": "Un filamento mi trova il fianco, dove la tuta scalda di più, e un altro la caviglia. Mi strappo via, scalcio, e risalgo la gola a spinte di gomiti, senza voltarmi. Quando mi fermo sono nella gola di mezzo, e la cifra sul visore è scesa di otto punti."
+ },
+ "VI-073": {
+  "sorgente": "8007c6700bc404a881785b7b2113a6ae95249459b317a0a2d39e6b91ad2a89ab",
+  "testo": "Il groviglio ha sentito il faro. I filamenti più vicini si protendono verso la luce e verso di me, piano, a cercare l'unica cosa calda e accesa in un posto morto. Uno mi sfiora lo stivale. Sul visore la cifra scende: qui qualcosa beve il calore della tuta."
+ },
+ "VI-074": {
+  "sorgente": "4f8a4418c470c3c9ebb9989a241bff34ffcc78478dd02a69c375dd55257c326f",
+  "testo": "A est la strozzatura è chiusa dal nodo di fibre, spesso come un tronco. Dall'altra parte si sente un'aria che si muove, ma di qui non si passa."
+ },
+ "VI-075a": {
+  "sorgente": "f3c6a3ea0af29ea07b5be06a9e2d404ebcf5a1ac085163f57d94532cc750ae20",
+  "testo": "Il groviglio mi si stringe davanti, verso la luce. Così non passo."
+ },
+ "VI-075b": {
+  "sorgente": "6e6742418d8dfc34f99da85897e7c3a37d94732bb4c31785c1e87a0062a43003",
+  "testo": "Al buio, fra le teche aperte, perdo l'orientamento. Le mani cercano qualcosa di freddo a cui tenersi."
+ },
+ "VI-078": {
+  "sorgente": "9d1dd59c790c7c555d2fdb7bb8638339e7e3dbfcb274a112cd55a32445ae3e45",
+  "testo": "Con il faro al massimo, lungo le pareti il groviglio mi viene dietro."
+ },
+ "VI-079a": {
+  "sorgente": "79ef820bde290ec2aca1eb48b0707d7d0b6b28d5f65a6e06afbe5a693bcb2176",
+  "testo": "Metto la spalla contro le teche chiuse e mi tengo lì, dove il freddo tiene fermi i filamenti. Passo corto, il faro basso puntato sulle suole. Uno mi cerca all'altezza del fianco e trova solo vetro gelato. Adesso so dove sono: la parete mi porta verso la gola di mezzo, su."
+ },
+ "VI-079b": {
+  "sorgente": "7bf9e6ed401ac8cf13af380bfea13e8ac89fe6e91698092c52de0a0619dd3b57",
+  "testo": "Metto la spalla contro le teche chiuse e mi tengo lì, dove il freddo tiene fermi i filamenti. Passo corto, il faro basso puntato sulle suole. Uno mi cerca all'altezza del fianco e trova solo vetro gelato. Adesso so dove sono: la parete mi porta verso il passaggio, a ovest."
+ },
+ "VI-082": {
+  "sorgente": "0d8d43a8d2d07279e707271a1f77b8ab2e2292aae6c7d4ce1ec6370965e65a9a",
+  "testo": "Costeggiare cosa? Qui non serve."
+ },
+ "VI-085": {
+  "sorgente": "8f49a24f9f79eb6f43b61903d108cf27ca2d6c4cf9743c0f8810d8ff7e58851a",
+  "testo": "Strappo la linguetta del bengala e lo lancio in mezzo alla sala. Luce rossa, violenta, e un calore che sento anche attraverso il guanto. Il groviglio si gira tutto insieme e striscia verso il finto sole. Per un poco la strada è libera."
+ },
+ "VI-089": {
+  "sorgente": "b521072120c282d589132f9a73c8bbac2814af3e5c0b375a17997b11eb8b9f22",
+  "testo": "Brucia. E il groviglio gli sta addosso."
+ },
+ "VI-090a": {
+  "sorgente": "d444ae3145be9052179348470b86ae24a7f58658c2280090236b91bcf0f67852",
+  "testo": "Il bengala sfrigola, si fa arancione, poi si spegne. Il groviglio resta un momento dov'era, poi torna a cercare."
+ },
+ "VI-090b": {
+  "sorgente": "07968a929945bade4d7ba921dd04c9e5baf20e2f0bce31a8df733a69e0a44d2b",
+  "testo": "Dalla sala delle teche arriva un ultimo bagliore rosso, poi più niente: il bengala si è spento."
+ },
+ "VI-091": {
+  "sorgente": "a40a157f07bbb33ac926b12f26bda369a9f541763dbf422fb211cc3bed4a8732",
+  "testo": "Un locale basso e tiepido: il primo posto caldo da quando sono entrato. Banchi di semina in file ordinate, ognuno sotto la sua lampada spenta. Qui la semina era ancora sotto controllo: niente è scappato, niente è cresciuto storto. Al centro un germinatoio lavora ancora, a malapena. Sui banchi, colonne di simboli: le tabelle di chi seminava. A est si torna fra le teche."
+ },
+ "VI-092": {
+  "sorgente": "da7ac452243488436aa31abb5122fa1c5913d54596f7b4a879660bd483ceaaed",
+  "testo": "Un vassoio di germogli lunghi un dito, sotto un coperchio trasparente. Respira piano, l'ultima cosa verde della nave. È verso questo calore che il groviglio, di là, preme. Chissà da quanto."
+ },
+ "VI-093": {
+  "sorgente": "a6ef860ef04cdde8a6ff59e68e0d15507b2e42e088b644599527ca7b70084d0b",
+  "testo": "Tiepido, sotto il coperchio. I germogli si piegano appena verso il guanto."
+ },
+ "VI-094": {
+  "sorgente": "0552ba97291123e561ea3172e9664c3c806e52da5162244b2457a1085b8971c7",
+  "testo": "Banchi di semina, puliti, ordinati, ognuno con la sua lampada. Chi lavorava qui sapeva cosa stava facendo, e l'ha fatto bene fino alla fine."
+ },
+ "VI-095": {
+  "sorgente": "116977183dd6854c7e81cca0f7f1d3bd372931c2837a5f48982d89164d9ae8fd",
+  "testo": "Colonne di simboli e di numeri, ordinate, tracciate con cura. Senza la matrice non dicono niente."
+ },
+ "VI-096": {
+  "sorgente": "5027b4782d4b1f62794dfbb87c7295364e75ba8bf1ec48830d48e4701239ea74",
+  "testo": "Una tavoletta rettangolare di pietra scura, con tre simboli botanici e una sequenza di linee. Gli stessi tre simboli sono sotto la teca della serra."
+ }
+}

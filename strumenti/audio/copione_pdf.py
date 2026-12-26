@@ -24,6 +24,8 @@ from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Flowable, Frame,
                                 PageBreak, PageTemplate, Paragraph, Spacer, Table, TableStyle)
 from reportlab.platypus.tableofcontents import TableOfContents
 
+import parole_delle_prese
+
 QUI = os.path.dirname(os.path.abspath(__file__))
 RADICE = os.path.normpath(os.path.join(QUI, "..", ".."))
 CARTELLA = os.path.join(RADICE, "doppiaggio", "william")
@@ -66,7 +68,6 @@ ERRORI["SM-077"] = {"titolo": "IL TESTO DI PRIMA", "detto": "un'avventura testua
                     "giusto": "un'avventura testuale italiana: «…[sione Sconosciuta]»",
                     "come": "Non è un tuo errore: abbiamo cambiato il titolo. È «Dimensione Sconosciuta», la prima avventura di "
                             "Bonaventura Di Bello, ma lo schermo è rotto e se ne legge solo la fine: comincia tagliato, «…sione»."}
-FATTE -= set(DA_RIFARE)
 
 FONT = r"C:\Windows\Fonts"
 for nome, file in [("Testo", "georgia.ttf"), ("Testo-B", "georgiab.ttf"), ("Testo-I", "georgiai.ttf"),
@@ -182,6 +183,26 @@ def descrivi_presa(p):
 # ---------------------------------------------------------------------------------------------------------------
 #  Le prese da rifare
 # ---------------------------------------------------------------------------------------------------------------
+def segna_i_testi_cambiati(copione):
+    """Le prese consegnate che il gioco non vuole più con quelle parole (voce_william.py le ha già tolte dal gioco) si
+    segnano da sole, con il testo di prima e quello nuovo. Una nota scritta a mano in DA_RIFARE vince."""
+    pezzi = {z["id"]: z for cap in copione["capitoli"] for b in cap["blocchi"] for q in b["prese"] for z in q["pezzi"]
+             if "id" in z and "uguale" not in z}
+    for sigla, r in parole_delle_prese.leggi().items():
+        z = pezzi.get(sigla)
+        if z is None or sigla in DA_RIFARE or parole_delle_prese.parole(r["testo"]) == parole_delle_prese.parole(z["william"]):
+            continue
+        DA_RIFARE[sigla] = "abbiamo cambiato il testo. Non è un tuo errore."
+        # il tratto nuovo si evidenzia dentro la presa: con meno parole intorno, se un'altra voce lo taglia; se la taglia
+        # comunque, resta la nota
+        for intorno in (4, 3, 2, 1, 0):
+            prima, dopo = parole_delle_prese.dove_cambia(r["testo"], parole_delle_prese.in_riga(z["william"]), intorno)
+            if battuta(z).count(x(dopo.replace("[", "").replace("]", ""))) == 1:
+                ERRORI[sigla] = {"titolo": "IL TESTO DI PRIMA", "detto": prima, "giusto": dopo,
+                                 "come": "Non è un tuo errore: abbiamo cambiato il testo."}
+                break
+
+
 ROSSO = "#B00020"
 ROSA = colors.HexColor("#FDECEC")
 ROSA_SCURO = "#F6B8B8"
@@ -668,6 +689,10 @@ def nota_dei_finali():
 def capitoli_da_registrare(dati):
     """I capitoli per Leonardo: al posto di quello che viene da finali.fav, i finali come li dicono le loro scene."""
     return [dati["finali"] if c.get("alle_scene") else c for c in dati["capitoli"]]
+
+
+segna_i_testi_cambiati(json.load(open(os.path.join(CARTELLA, "copione.json"), encoding="utf-8")))
+FATTE -= set(DA_RIFARE)
 
 
 def main():
