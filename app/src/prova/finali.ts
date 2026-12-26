@@ -54,7 +54,12 @@ export interface Rapporto {
   errore?: string;
 }
 
-const RIFERIMENTI = riferimenti as Record<string, Riferimento>;
+/** I finali da giocare: tutti, o quelli chiesti (&quali=vivi,mani-vuote), per dividere la prova fra più browser. */
+const QUALI = new URLSearchParams(location.search).get("quali")?.split(",") ?? null;
+const RIFERIMENTI = Object.fromEntries(Object.entries(riferimenti as Record<string, Riferimento>).filter(([id]) => !QUALI || QUALI.includes(id)));
+/** Quante volte più a lungo aspettare prima di dire «tempo scaduto» (&pazienza=3): le macchine di GitHub disegnano tutto
+ *  al processore, e i tre secondi concessi a un pulsante sono stretti (collaudo/pagina.mjs; revisione 44, PRO-1). */
+const PAZIENZA = Math.max(1, Number(new URLSearchParams(location.search).get("pazienza")) || 1);
 const aspetta = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const sonda = () => (window as unknown as { __sondaGioco?: Sonda }).__sondaGioco ?? null;
 /** Un gancio per le misure (strumenti/misure/schermo.js): se la pagina ne ha messo uno, la prova lo chiama a ogni
@@ -69,7 +74,7 @@ async function finche<T>(f: () => T | null | undefined | false, che: string, ms 
   for (;;) {
     const v = f();
     if (v) return v;
-    if (performance.now() - t0 > ms) throw new Error(`tempo scaduto: ${che}`);
+    if (performance.now() - t0 > ms * PAZIENZA) throw new Error(`tempo scaduto: ${che}`);
     await aspetta(15);
   }
 }
@@ -218,7 +223,7 @@ async function unFinale(id: string, r: Riferimento): Promise<EsitoFinale> {
     const t0Intro = performance.now();
     let loghiSaltati = false;
     while (!inCorso()) {
-      if (performance.now() - t0Intro > 60000) throw new Error("tempo scaduto: l'intro in corso, dopo i loghi");
+      if (performance.now() - t0Intro > 60000 * PAZIENZA) throw new Error("tempo scaduto: l'intro in corso, dopo i loghi");
       if (!loghiSaltati && document.querySelector("[aria-label='Loghi di apertura']")) {
         esc();
         loghiSaltati = true;

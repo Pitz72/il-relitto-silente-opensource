@@ -2113,9 +2113,10 @@ mod prove_file {
         assert!(livello > -60.0, "il brano sintetizzato non suona ({livello:.1} dB)");
     }
 
-    /// Con i file veri del repository (`cargo test --lib file_veri -- --ignored --nocapture`).
+    /// Con i file veri del repository. Da sola, e non insieme alle altre (`cargo test --release --lib file_veri -- --ignored`):
+    /// li decodifica tutti. Su GitHub la lancia prove.yml.
     #[test]
-    #[ignore]
+    #[ignore = "decodifica tutti i brani e tutte le voci"]
     fn file_veri_si_decodificano_e_si_portano_al_livello() {
         let cartella = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../audio/musica-ia");
         let mut m = Musica::nuova(SR, 9);
@@ -2139,7 +2140,7 @@ mod prove_file {
             let pcm = b.pronto(p).unwrap_or_else(|| panic!("{p:?} non si decodifica"));
             println!("{p:?}: {:.1} s", pcm.durata());
             // il canto e le voci sono corti («Deve.» dura meno di un secondo): il resto è musica lunga
-            let voce = p == Pezzo::CA || p.parlato() || super::super::musica_file::VOCI_AN.iter().any(|(a, _)| *a == p);
+            let voce = p == Pezzo::CA || p.parlato() || super::super::musica_file::VOCI_AN.iter().chain(super::super::musica_file::VOCI_LV.iter()).any(|(a, _)| *a == p);
             let minimo = if voce { 0.5 } else { 30.0 };
             assert!(pcm.durata() > minimo, "{p:?} dura {} s", pcm.durata());
         }

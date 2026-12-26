@@ -4,6 +4,7 @@
 # Uso (dalla radice del progetto):
 #   python collaudo/salvataggi.py                 tutti i percorsi con «# atteso:»
 #   python collaudo/salvataggi.py collaudo/vivi.txt
+#   python collaudo/salvataggi.py --parte 1/4     un quarto dei percorsi: le quattro parti girano insieme
 #
 # Per ogni percorso, a ogni cambio di stanza e a ogni ingresso in un dialogo:
 #   1. si salva, e si ricarica il testo del salvataggio in una partita nuova;
@@ -31,7 +32,7 @@ sys.path.insert(0, os.path.join(RADICE, "app", "src", "motore"))
 sys.path.insert(0, QUI)
 
 import ponte                                      # noqa: E402
-from regressioni import leggi_attese              # noqa: E402
+from regressioni import leggi_attese, parte       # noqa: E402
 
 STORIA = os.path.join(RADICE, "relitto-silente", "relitto.fav")
 AVANTI = 5
@@ -195,13 +196,14 @@ def rifiuti():
 def main():
     ap = argparse.ArgumentParser(description="Salva e ricarica in ogni stanza dei percorsi.")
     ap.add_argument("percorsi", nargs="*")
+    ap.add_argument("--parte", help="solo una parte dei percorsi: 1/4, 2/4…")
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     esito = json.loads(ponte.rel_compila(STORIA))
     if not esito["ok"]:
         print("Compilazione fallita:", esito.get("errore"), esito.get("rapporto", ""))
         return 2
-    percorsi = a.percorsi or sorted(f for f in glob.glob(os.path.join(QUI, "*.txt")) if leggi_attese(f))
+    percorsi = parte(a.percorsi or sorted(f for f in glob.glob(os.path.join(QUI, "*.txt")) if leggi_attese(f)), a.parte)
     falliti, totale = 0, 0
     for percorso in percorsi:
         t0 = time.perf_counter()

@@ -1069,7 +1069,7 @@ mod prove {
 
     #[test]
     fn la_prima_nota_suona_dai_file() {
-        let Some((mut f, sr)) = con_i_file() else { return };
+        let (mut f, sr) = con_i_file();
         let d = prima_nota_di_prova();
         f.avvia(&d);
         for _ in 0..600 {
@@ -1191,15 +1191,35 @@ mod prove {
         assert!(!f.attiva(), "dopo lo stop la scena è ancora attiva");
     }
 
-    fn con_i_file() -> Option<(Finale, f32)> {
-        let cartella = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../audio/musica-ia");
-        if !cartella.join("FP").join("FP-R1.mp3").is_file() || !cartella.join("C1").join("C1-02-homecoming-drone-b.mp3").is_file() {
-            return None;
-        }
+    /// La cartella dei file veri. La musica dei finali è in git; la voce provvisoria no (è una sintesi di prova), e senza di
+    /// lei queste prove uscivano alla prima riga: su GitHub risultavano passate senza aver provato niente (revisione 44,
+    /// PRO-3). Dove non c'è, al suo posto una presa vera di William, la stessa per ogni frase, in una cartella che si butta.
+    fn con_i_file() -> (Finale, f32) {
         let sr = 24000.0;
         let mut f = Finale::nuovo(sr, 11);
-        f.con_cartella(cartella);
-        Some((f, sr))
+        let vera = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../audio/musica-ia");
+        if vera.join("FP").join("FP-R1.mp3").is_file() && std::env::var_os("CI").is_none() {
+            f.con_cartella(vera);
+            return (f, sr);
+        }
+        static CARTELLA: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::new();
+        let finta = CARTELLA.get_or_init(|| {
+            let dir = std::env::temp_dir().join(format!("relitto-finale-prova-{}", std::process::id()));
+            std::fs::create_dir_all(&dir).unwrap();
+            for brano in ["C1", "C2"] {
+                for file in std::fs::read_dir(vera.join(brano)).expect("manca la musica dei finali").flatten().map(|x| x.path()) {
+                    if file.extension().is_some_and(|x| x == "mp3") {
+                        std::fs::copy(&file, dir.join(file.file_name().unwrap())).unwrap();
+                    }
+                }
+            }
+            for (_, nome) in VOCI_FP {
+                std::fs::copy(vera.join("WI").join("WI-CO-007.mp3"), dir.join(nome)).expect("manca la presa CO-007");
+            }
+            dir
+        });
+        f.con_cartella(finta.clone());
+        (f, sr)
     }
 
     fn aspetta_i_file(f: &mut Finale, d: &DatiFinale) {
@@ -1216,8 +1236,7 @@ mod prove {
 
     #[test]
     fn la_voce_e_la_musica_suonano_dai_file() {
-        // con i file veri, se ci sono (la voce provvisoria sta solo nell'albero di lavoro)
-        let Some((mut f, sr)) = con_i_file() else { return };
+        let (mut f, sr) = con_i_file();
         let d = momenti_di_prova();
         f.avvia(&d);
         aspetta_i_file(&mut f, &d);
@@ -1240,7 +1259,7 @@ mod prove {
 
     #[test]
     fn saltando_alla_riga_la_voce_tace_e_la_musica_continua() {
-        let Some((mut f, sr)) = con_i_file() else { return };
+        let (mut f, sr) = con_i_file();
         let mut d = momenti_di_prova();
         f.avvia(&d);
         aspetta_i_file(&mut f, &d);

@@ -5,6 +5,7 @@
 #   python collaudo/regressioni.py collaudo/vivi.txt
 #   python collaudo/regressioni.py --riprese        in più, la prova di ripresa
 #   python collaudo/regressioni.py --storia altra/storia.fav   un'altra versione
+#   python collaudo/regressioni.py --parte 1/2      metà dei percorsi (le due metà girano insieme)
 #
 # Un percorso dichiara le sue attese in righe di commento:
 #   # atteso: esito vinta              (vinta, persa, in_corso)
@@ -48,6 +49,15 @@ def leggi_attese(percorso):
             if m:
                 attese.append(m.group(1))
     return attese
+
+
+def parte(percorsi, quale):
+    """La parte chiesta di un elenco di percorsi («2/3»: la seconda di tre), per provarli in più processi insieme. I
+    percorsi si danno uno per uno a turno, così le parti durano più o meno lo stesso."""
+    if not quale:
+        return percorsi
+    n, di = (int(x) for x in quale.split("/"))
+    return percorsi[n - 1::di]
 
 
 def controlla(attesa, p):
@@ -118,6 +128,7 @@ def main():
     ap.add_argument("percorsi", nargs="*")
     ap.add_argument("--riprese", action="store_true", help="prova a lasciare e riprendere gli oggetti")
     ap.add_argument("--storia", default=STORIA, help="la storia da collaudare (predefinita: il gioco)")
+    ap.add_argument("--parte", help="solo una parte dei percorsi: 1/2, 2/2")
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -128,8 +139,8 @@ def main():
         print("Compilazione fallita:\n" + buf.getvalue())
         return 2
 
-    percorsi = a.percorsi or sorted(f for f in glob.glob(os.path.join(QUI, "*.txt"))
-                                    if leggi_attese(f))
+    percorsi = parte(a.percorsi or sorted(f for f in glob.glob(os.path.join(QUI, "*.txt"))
+                                          if leggi_attese(f)), a.parte)
     falliti = 0
     for percorso in percorsi:
         attese = leggi_attese(percorso)
