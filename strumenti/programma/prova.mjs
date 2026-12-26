@@ -12,6 +12,8 @@
 //  il fuoco. È una copia con un identificativo suo (collaudo.conf.json): il suo profilo,
 //  la sua configurazione, la cartella dei salvataggi della demo; quelli di chi gioca non
 //  li tocca. La pagina si guida dalla porta di WebView2, come in strumenti/finali/eseguibile.mjs.
+//  La copia prende il posto dell'eseguibile normale in target/release (Tauri gli cambia nome): dopo la
+//  prova lo si rifà con «npm --prefix app run tauri build -- --no-bundle».
 //  Solo Windows.
 // ============================================================================
 import { spawnSync } from "node:child_process";

@@ -112,6 +112,12 @@ npm --prefix app run tauri build -- --no-bundle --config ../strumenti/programma/
 node strumenti/programma/prova.mjs
 ```
 
+La copia prende il posto dell’eseguibile normale in `target/release`; dopo la prova lo si rifà:
+
+```bash
+npm --prefix app run tauri build -- --no-bundle
+```
+
 Il collaudo a pulsanti (i 17 percorsi attraverso il ponte dell’app):
 
 ```bash
