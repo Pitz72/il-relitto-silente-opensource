@@ -32,6 +32,10 @@ if (!existsSync(exe)) {
 }
 const lavoro = mkdtempSync(path.join(os.tmpdir(), "relitto-programma-")), sal = path.join(lavoro, "salvataggi"), PORTA = 9377;
 mkdirSync(sal);
+/** Quello che la copia ricorda di suo (la finestra o lo schermo intero): ogni prova comincia da pulita, e non lascia niente. */
+const RICORDI = path.join(process.env.APPDATA, JSON.parse(readFileSync(path.join(QUI, "collaudo.conf.json"), "utf8")).identifier);
+const dimentica = () => rmSync(RICORDI, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+dimentica();
 const attendi = (ms) => new Promise((r) => setTimeout(r, ms));
 /** Un comando alla scrivania nascosta. */
 const desk = (che, arg, env = process.env) => { const r = spawnSync("powershell", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", path.join(QUI, "scrivania.ps1"), che, String(arg)], { env, encoding: "utf8" }); return (r.stdout + (r.stderr ? " " + r.stderr.slice(0, 300) : "")).trim(); };
@@ -87,9 +91,11 @@ try {
   // 1. si apre; le opzioni: muto, in una finestra
   let pid = avvia(); let c = await cdp();
   await c.finche(PRONTA, "la pagina del gioco");
+  const pieno = JSON.parse(desk("finestra", pid));
   await c.js(`localStorage.setItem("relitto.opzioni", JSON.stringify({ volume: 0, schermoIntero: false, cercaAggiornamenti: false }))`);
   await c.js("location.reload()"); await attendi(1500); await alMenu(c); await attendi(1500);
   let f = JSON.parse(desk("finestra", pid));
+  dice(pieno.finestra.join() === pieno.schermo.join(), `nasce a schermo intero: finestra ${pieno.finestra}, schermo ${pieno.schermo}`);
   dice(dentro(f), `uscita dallo schermo intero, la finestra sta nello spazio libero: finestra ${f.finestra}, libero ${f.libero}, schermo ${f.schermo}`);
   // 2. una partita, due mosse, poi la pagina si blocca e arriva la X
   await preme(c, ".menu-voci button[data-voce='carica']"); await preme(c, ".salvataggi .posto", "^posto 3");
@@ -128,5 +134,6 @@ try {
 for (const p of avviati) if (vivo(p)) process.kill(p);
 await attendi(1200);
 rmSync(lavoro, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+dimentica();
 console.log(`${esiti.filter(Boolean).length} su ${esiti.length}.`);
 process.exit(esiti.every(Boolean) ? 0 : 1);

@@ -10,6 +10,7 @@ public static class Scrivania {
   [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)] struct SI { public int cb; public string r, desk, title; public int x, y, xs, ys, xc, yc, fill, flags; public short show, r2; public IntPtr r3, i, o, e; }
   [StructLayout(LayoutKind.Sequential)] struct PI { public IntPtr hp, ht; public int pid, tid; }
   [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)] static extern bool CreateProcess(string app, StringBuilder cmd, IntPtr pa, IntPtr ta, bool inh, uint fl, IntPtr env, string cwd, ref SI si, out PI pi);
+  [DllImport("user32.dll")] static extern uint WaitForInputIdle(IntPtr h, uint ms);
   delegate bool EP(IntPtr h, IntPtr l);
   [DllImport("user32.dll")] static extern bool EnumWindows(EP p, IntPtr l);
   [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint p);
@@ -39,6 +40,8 @@ public static class Scrivania {
     CreateDesktop(NOME, IntPtr.Zero, IntPtr.Zero, 0, 0x10000000, IntPtr.Zero);
     var si = new SI(); si.cb = Marshal.SizeOf(typeof(SI)); si.desk = "WinSta0\\" + NOME; PI pi;
     if (!CreateProcess(exe, null, IntPtr.Zero, IntPtr.Zero, false, 0, IntPtr.Zero, null, ref si, out pi)) return "errore " + Marshal.GetLastWin32Error();
+    // la scrivania vive finché qualcuno la tiene: chi se ne va prima che il programma ci sia entrato gliela toglie da sotto
+    WaitForInputIdle(pi.hp, 15000);
     return pi.pid.ToString();
   }
   public static string Chiudi(uint pid) { return Dentro(() => { var d = Di(pid); foreach (var h in d) PostMessage(h, 0x10, IntPtr.Zero, IntPtr.Zero); return "chieste " + d.Count; }); }
