@@ -37,7 +37,7 @@
 .pannello[data-forma="acciaio"] { border-radius: .3cqw; box-shadow: 0 30px 90px rgba(0, 0, 0, .6); }
 .pannello h2 { margin: 0 0 1.4cqw; font-weight: 300; font-style: italic; font-size: max(24px, 2cqw); color: color-mix(in srgb, var(--testo) 78%, var(--vena-2)); }
 .pannello[data-forma="acciaio"] h2 { font-style: normal; font-weight: 700; font-family: var(--stencil); font-size: max(16px, 1.15cqw); letter-spacing: .28em; text-transform: uppercase; color: var(--targa); }
-.pannello .tasto { font-family: var(--mono); font-size: max(12px, .72em); color: var(--tenue); margin-left: .6em; letter-spacing: .04em; }
+.pannello .tasto { font-family: var(--mono); font-size: max(calc(12px * var(--grande, 1)), .72em); color: var(--tenue); margin-left: .6em; letter-spacing: .04em; }
 .pannello button {
   min-height: 40px;
   color: var(--testo);
@@ -52,9 +52,22 @@
 .pannello button:disabled { opacity: .45; cursor: default; }
 .pannello .chiudi { margin-top: 1.4cqw; color: var(--tenue); }
 
+/* il titolo e il piede fermi, e in mezzo il foglio che scorre: «chiudi» è sempre in vista, e se c'è altro sotto lo dicono la
+   sfumatura e «continua ↓» (Pannello in Pannelli.tsx; revisione 44, PAG-5 e GIO-7) */
+.pannello.con-foglio { display: flex; flex-direction: column; overflow: hidden; }
+.con-foglio > * { flex: none; }
+.con-foglio > .foglio { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: -5px; padding: 5px; }
+.con-foglio > .foglio.altro-sotto {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3.2em), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 3.2em), transparent);
+}
+.con-foglio > .piede-foglio { display: flex; align-items: center; justify-content: space-between; gap: 1cqw; margin-top: 1.2cqw; }
+.pannello.con-foglio > .piede-foglio .chiudi { margin-top: 0; }
+.con-foglio > .piede-foglio .continua-opzioni { margin-left: auto; }
+
 /* la conferma */
 .conferma { text-align: center; min-width: min(520px, 70cqw); }
-.conferma .domanda { margin: 0 0 .6cqw; font-size: max(22px, 1.8cqw); line-height: 1.35; }
+.conferma .domanda { margin: 0 0 .6cqw; font-size: calc(max(22px, 1.8cqw) * var(--grande, 1)); line-height: 1.35; }
 .conferma .sotto { margin: 0 0 1.2cqw; color: var(--tenue); }
 .scelte-conferma { display: flex; gap: 1.2cqw; justify-content: center; margin-top: 1.6cqw; }
 /* con un elenco (le novità di una versione da scaricare) scorre l'elenco, e la domanda e i due pulsanti restano fermi: il
@@ -70,11 +83,19 @@
 /* la pausa */
 .voci-pausa { display: flex; flex-direction: column; gap: .7cqw; align-items: stretch; min-width: min(360px, 40cqw); }
 .voci-pausa button { text-align: left; font-size: max(17px, 1.2cqw); display: flex; justify-content: space-between; align-items: baseline; }
+/* sugli schermi bassi le voci si stringono, e la pausa ci sta intera: a 1093 × 614 «Menu principale», l'unica strada con il
+   mouse per lasciare il gioco a tutto schermo, era una striscia di undici punti (revisione 44, GIO-7) */
+@container (max-height: 700px) {
+  .pannello.pausa { max-height: 95cqh; padding-block: 1.5cqw; }
+  .pannello.pausa h2 { margin-bottom: .9cqw; }
+  .voci-pausa { gap: .45cqw; }
+  .pannello .voci-pausa button { min-height: 38px; padding-block: .3em; }
+}
 .pausa .misure { margin-top: 1.6cqw; border: 0; background: none; padding: .3em 0; font-family: var(--mono); font-size: max(12px, .66cqw); letter-spacing: .14em; color: var(--tenue); min-height: 0; }
 .pausa .misure:hover { color: var(--testo); }
 
-/* i salvataggi: sei posti, e l'automatico */
-.posti { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 26cqw), 1fr)); gap: 1cqw; }
+/* i salvataggi: i sei posti, l'automatico, e le due partite tenute da parte: tre righe da tre */
+.posti { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1cqw; }
 .pannello .posto {
   display: flex;
   flex-direction: column;
@@ -86,12 +107,13 @@
   min-height: 7.6cqw;
 }
 .pannello[data-forma="acciaio"] .posto { border-radius: .2em; }
-.posto .nome-posto { font-family: var(--mono); font-size: max(12px, .66cqw); letter-spacing: .2em; text-transform: uppercase; color: var(--accento); }
-.posto .stanza-posto { font-size: max(17px, 1.2cqw); color: var(--testo); font-family: var(--serif); }
+.posto .nome-posto { font-family: var(--mono); font-size: calc(max(12px, .66cqw) * var(--grande, 1)); letter-spacing: .2em; text-transform: uppercase; color: var(--accento); }
+.posto .stanza-posto { font-size: calc(max(17px, 1.2cqw) * var(--grande, 1)); color: var(--testo); font-family: var(--serif); }
 .posto.vuoto .stanza-posto { color: var(--tenue); font-style: italic; }
-.posto .dettagli-posto, .posto .data-posto { font-family: var(--mono); font-size: max(12px, .72cqw); color: var(--tenue); }
+.posto .dettagli-posto, .posto .data-posto { font-family: var(--mono); font-size: calc(max(12px, .72cqw) * var(--grande, 1)); color: var(--tenue); }
 .posto.automatico { border-style: dashed; }
-.salvataggi .dove { margin: 1.2cqw 0 0; font-size: max(13px, .85cqw); color: var(--tenue); user-select: text; }
+.salvataggi .dove.grave { color: var(--rosso); }
+.salvataggi .dove { margin: 1.2cqw 0 0; font-size: calc(max(13px, .85cqw) * var(--grande, 1)); color: var(--tenue); user-select: text; }
 
 /* le opzioni: il foglio scorre da solo fra le schede e il piede, così «chiudi» resta sempre in
    vista anche quando il foglio è più alto dello schermo (revisione 25, M2). Le barre restano
@@ -112,7 +134,7 @@
 }
 .opzioni .piede-opzioni { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1cqw; margin-top: .6cqw; padding-top: 1cqw; border-top: 1px solid color-mix(in srgb, var(--bordo) 70%, transparent); }
 .pannello.opzioni .piede-opzioni .chiudi { margin-top: 0; }
-.pannello .continua-opzioni { border: 0; background: none; min-height: 38px; padding: .3em .7em; margin-right: -.7em; font-family: var(--mono); font-size: max(12px, .72cqw); letter-spacing: .14em; color: var(--tenue); }
+.pannello .continua-opzioni { border: 0; background: none; min-height: 38px; padding: .3em .7em; margin-right: -.7em; font-family: var(--mono); font-size: calc(max(12px, .72cqw) * var(--grande, 1)); letter-spacing: .14em; color: var(--tenue); }
 .pannello .continua-opzioni:hover { color: var(--testo); }
 .opzioni .opzioni-schede { display: flex; gap: .4cqw; padding-bottom: .6cqw; border-bottom: 1px solid color-mix(in srgb, var(--bordo) 70%, transparent); }
 .pannello.opzioni .opzioni-schede button { min-height: 34px; padding: .3em 1.05em; font-size: max(14px, .9cqw); color: var(--tenue); background: none; border-color: transparent; }
@@ -138,23 +160,23 @@
 .opzioni .valori { display: flex; flex-wrap: wrap; gap: .5cqw; }
 .opzioni .valori button { min-height: 36px; padding: .35em 1em; font-size: max(14px, .9cqw); }
 .opzioni .valori button[aria-pressed="true"] { background: var(--testo); color: var(--fondo-2); border-color: var(--testo); }
-.opzioni .spiega { grid-column: 2; font-size: max(13px, .8cqw); color: var(--tenue); }
+.opzioni .spiega { grid-column: 2; font-size: calc(max(13px, .8cqw) * var(--grande, 1)); color: var(--tenue); }
 
 /* i tasti: quattro gruppi in due colonne; i tasti come piccole targhe */
 .pannello.tasti { width: min(960px, 86cqw); max-width: none; }
-.tasti .sotto { margin: -.4cqw 0 1.6cqw; color: var(--tenue); font-size: max(14px, .9cqw); }
+.tasti .sotto { margin: -.4cqw 0 1.6cqw; color: var(--tenue); font-size: calc(max(14px, .9cqw) * var(--grande, 1)); }
 .gruppi-tasti { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8cqw 3.2cqw; }
-.gruppo-tasti h3 { margin: 0 0 .7cqw; font-family: var(--mono); font-weight: 400; font-size: max(12px, .7cqw); letter-spacing: .2em; text-transform: uppercase; color: var(--accento); }
+.gruppo-tasti h3 { margin: 0 0 .7cqw; font-family: var(--mono); font-weight: 400; font-size: calc(max(12px, .7cqw) * var(--grande, 1)); letter-spacing: .2em; text-transform: uppercase; color: var(--accento); }
 .gruppo-tasti dl { margin: 0; display: grid; gap: .6cqw; }
 .riga-tasti { display: grid; grid-template-columns: minmax(9.5em, auto) 1fr; gap: 1.2cqw; align-items: baseline; }
 .riga-tasti dt { display: flex; flex-wrap: wrap; gap: .3em; }
-.riga-tasti dd { margin: 0; color: var(--testo); font-size: max(15px, .95cqw); line-height: 1.4; }
+.riga-tasti dd { margin: 0; color: var(--testo); font-size: calc(max(15px, .95cqw) * var(--grande, 1)); line-height: 1.4; }
 .tasti kbd {
   position: relative;
   min-width: 2em;
   padding: .12em .55em;
   font-family: var(--mono);
-  font-size: max(12.5px, .78cqw);
+  font-size: calc(max(12.5px, .78cqw) * var(--grande, 1));
   text-align: center;
   color: var(--testo);
   border: 1px solid var(--bordo);
@@ -172,7 +194,7 @@
   transform: translateX(-50%);
   z-index: 40;
   padding: .6em 1.3em;
-  font-size: max(14px, .95cqw);
+  font-size: calc(max(14px, .95cqw) * var(--grande, 1));
   color: var(--testo);
   border: 1px solid var(--bordo);
   border-radius: 999px;
@@ -184,7 +206,16 @@
 .avviso.grave { color: var(--rosso); border-color: color-mix(in srgb, var(--rosso) 50%, var(--bordo)); }
 /* l'avviso che resta finché non lo si chiude (revisione 37, M5): la partita ricostruita, o diversa */
 .avviso.resta { display: flex; align-items: center; gap: 1.2em; max-width: min(70cqw, 60em); padding: .7em .8em .7em 1.4em; border-radius: 1.6em; line-height: 1.4; pointer-events: auto; }
-.avviso .chiudi-avviso { flex: none; min-height: 38px; padding: .3em 1em; font-family: var(--mono); font-size: max(12px, .78cqw); letter-spacing: .12em; color: var(--testo); border: 1px solid var(--bordo); border-radius: 999px; background: none; }
+.avviso .chiudi-avviso { flex: none; min-height: 38px; padding: .3em 1em; font-family: var(--mono); font-size: calc(max(12px, .78cqw) * var(--grande, 1)); letter-spacing: .12em; color: var(--testo); border: 1px solid var(--bordo); border-radius: 999px; background: none; }
 .avviso .chiudi-avviso:hover { border-color: var(--accento); }
 [data-movimento="ridotto"] .velo-pannello, [data-movimento="ridotto"] .avviso { animation: none; }
 .pannello.salvataggi { width: min(1000px, 84cqw); max-width: none; }
+/* con il testo grande i pannelli larghi si allargano di un quinto anche loro, come il registro dei finali: le righe vanno a capo
+   negli stessi punti, e si scorre di meno (revisione 44, PAG-6) */
+[data-testo="grande"] .pannello.salvataggi { width: min(1200px, 90cqw); }
+[data-testo="grande"] .pannello.tasti { width: min(1152px, 90cqw); }
+[data-testo="grande"] .riga-tasti { grid-template-columns: minmax(7.2em, auto) 1fr; }
+/* a 1280 × 720 i nove posti pieni ci stanno senza scorrere */
+@container (max-height: 760px) {
+  .pannello .posto { gap: .1em; padding: .65em 1.1em; line-height: 1.45; }
+}

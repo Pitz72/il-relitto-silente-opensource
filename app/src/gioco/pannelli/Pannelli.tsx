@@ -7,7 +7,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import type { Forma } from "../../stile/atmosfere";
 import { QUALITA, qualitaDi, type Opzioni, type Qualita } from "../../stile/opzioni";
 import { romano } from "../../lib/italiano";
-import { POSTI, quando, type IdPosto, type Posto } from "../salvataggi";
+import { DA_PARTE, nomeDelPosto, POSTI, quando, type Posto } from "../salvataggi";
 import RigheNovita from "../../menu/RigheNovita";
 import "./pannelli.css";
 import { DEMO } from "../../demo";
@@ -49,16 +49,49 @@ function useTrappola(ref: React.RefObject<HTMLElement | null>, daSolo = false) {
   }, [ref, daSolo]);
 }
 
-export function Pannello({ forma, titolo, children, classe = "", etichetta, daSolo = false }: { forma: Forma; titolo?: string; children: ReactNode; classe?: string; etichetta?: string; daSolo?: boolean }) {
+/** Un pannello. Con `piede` (anche vuoto: `null`) il titolo e il piede stanno fermi e in mezzo scorre il foglio: le barre sono
+ *  nascoste, e un pannello lungo che scorresse tutto intero porterebbe «chiudi» sotto il bordo senza dirlo. È successo nelle
+ *  Opzioni (revisione 25), nel registro, nella domanda dell'aggiornamento, e in «Tasti», «Carica» e nella pausa (revisione 44,
+ *  PAG-5 e GIO-7): da qui in poi non può succedere a nessuno. `contenuto`: se cambia mentre è aperto, il foglio si rimisura. */
+export function Pannello({ forma, titolo, children, classe = "", etichetta, daSolo = false, piede, contenuto }: { forma: Forma; titolo?: string; children: ReactNode; classe?: string; etichetta?: string; daSolo?: boolean; piede?: ReactNode; contenuto?: unknown }) {
   const ref = useRef<HTMLDivElement>(null);
   useTrappola(ref, daSolo);
+  const foglio = useFoglio(contenuto);
+  const conFoglio = piede !== undefined;
   return (
     <div className="velo-pannello">
-      <div ref={ref} className={`pannello ${classe}`} data-forma={forma} role="dialog" aria-modal="true" aria-label={etichetta ?? titolo}>
+      <div ref={ref} className={`pannello ${classe}${conFoglio ? " con-foglio" : ""}`} data-forma={forma} role="dialog" aria-modal="true" aria-label={etichetta ?? titolo}>
         {titolo && <h2>{titolo}</h2>}
-        {children}
+        {conFoglio ? (
+          <>
+            <div className={`foglio${foglio.sotto ? " altro-sotto" : ""}`} ref={foglio.ref} onScroll={foglio.misura}>
+              {children}
+            </div>
+            {(piede || foglio.sotto) && (
+              <div className="piede-foglio">
+                {piede}
+                {foglio.sotto && (
+                  <button type="button" className="continua-opzioni" tabIndex={-1} aria-hidden="true" onClick={foglio.avanti}>
+                    continua ↓
+                  </button>
+                )}
+              </div>
+            )}
+          </>
+        ) : (
+          children
+        )}
       </div>
     </div>
+  );
+}
+
+/** «chiudi», nel piede di un pannello. */
+export function Chiudi({ chiudi }: { chiudi: () => void }) {
+  return (
+    <button type="button" className="chiudi" onClick={chiudi}>
+      chiudi <span className="tasto">Esc</span>
+    </button>
   );
 }
 
@@ -161,7 +194,8 @@ export interface VociPausa {
   /** null nella demo dell'atto I: niente salvataggi (documento 42) */
   salva: (() => void) | null;
   carica: (() => void) | null;
-  annulla: (() => void) | null;
+  /** l'ultima mossa, o dentro un colloquio la conversazione intera (è un passo solo): con le sue parole */
+  annulla: { etichetta: string; fa: () => void } | null;
   opzioni: () => void;
   tasti: () => void;
   ricomincia: () => void;
@@ -174,7 +208,7 @@ export interface VociPausa {
 
 export function Pausa({ forma, voci, scritti = false }: { forma: Forma; voci: VociPausa; /** la modalità scritta: lì la D è una lettera della riga, e il diario si apre scrivendo DIARIO */ scritti?: boolean }) {
   return (
-    <Pannello forma={forma} titolo="In pausa" classe="pausa">
+    <Pannello forma={forma} titolo="In pausa" classe="pausa" piede={null}>
       <nav className="voci-pausa">
         <button type="button" data-primo="" data-tocco="annulla" onClick={voci.riprendi}>
           Riprendi <span className="tasto">Esc</span>
@@ -193,8 +227,8 @@ export function Pausa({ forma, voci, scritti = false }: { forma: Forma; voci: Vo
           </button>
         )}
         {voci.annulla && (
-          <button type="button" onClick={voci.annulla}>
-            Annulla l’ultima mossa
+          <button type="button" data-voce="annulla" onClick={voci.annulla.fa}>
+            {voci.annulla.etichetta}
           </button>
         )}
         <button type="button" onClick={voci.opzioni}>
@@ -230,6 +264,7 @@ export function Salvataggi({
   forma,
   posti,
   dove,
+  errore = null,
   scegli,
   chiudi,
 }: {
@@ -237,11 +272,14 @@ export function Salvataggi({
   forma: Forma;
   posti: Posto[] | null;
   dove: string;
+  /** l'elenco non si è letto: il motivo, al posto di «i salvataggi stanno in…» (revisione 44, PAG-4) */
+  errore?: string | null;
   scegli: (p: Posto) => void;
   chiudi: () => void;
 }) {
-  const elenco = (posti ?? []).filter((p) => modo === "carica" || p.posto !== "automatico");
-  const ordine = (p: Posto) => (p.posto === "automatico" ? -1 : POSTI.indexOf(p.posto as IdPosto));
+  // «automatico, quello di prima» e «ancora prima» ci sono solo quando tengono qualcosa: vuoti non direbbero niente
+  const elenco = (posti ?? []).filter((p) => POSTI.includes(p.posto) || (modo === "carica" && (p.posto === "automatico" || p.presente)));
+  const ordine = (p: Posto) => [...DA_PARTE, ...POSTI].indexOf(p.posto);
   const spento = (p: Posto) => modo === "carica" && (!p.presente || !p.leggibile);
   const ordinati = [...elenco].sort((a, b) => ordine(a) - ordine(b));
   // il fuoco va sul primo posto che si può scegliere, non sul primo dell'elenco. L'elenco arriva un attimo dopo il
@@ -254,7 +292,7 @@ export function Salvataggi({
     if (letti && (!ora || ora === document.body || ora.classList.contains("chiudi"))) postiRef.current?.querySelector<HTMLElement>("[data-primo]")?.focus({ preventScroll: true });
   }, [letti]);
   return (
-    <Pannello forma={forma} titolo={modo === "salva" ? "Salva la partita" : "Carica una partita"} classe="salvataggi">
+    <Pannello forma={forma} titolo={modo === "salva" ? "Salva la partita" : "Carica una partita"} classe="salvataggi" piede={<Chiudi chiudi={chiudi} />} contenuto={posti}>
       {!posti ? (
         <p className="sotto">Lettura dei posti…</p>
       ) : (
@@ -264,17 +302,18 @@ export function Salvataggi({
             const disabilitato = spento(p);
             const r = p.riassunto;
             return (
-              <button key={p.posto} type="button" className={`posto${vuoto ? " vuoto" : ""}${p.posto === "automatico" ? " automatico" : ""}`} disabled={disabilitato} data-primo={i === primoUsabile ? "" : undefined} data-tocco="conferma" onClick={() => scegli(p)}>
-                <span className="nome-posto">{p.posto === "automatico" ? "automatico" : `posto ${p.posto}`}</span>
+              <button key={p.posto} type="button" className={`posto${vuoto ? " vuoto" : ""}${POSTI.includes(p.posto) ? "" : " automatico"}`} disabled={disabilitato} data-primo={i === primoUsabile ? "" : undefined} data-tocco="conferma" onClick={() => scegli(p)}>
+                <span className="nome-posto">{nomeDelPosto(p.posto)}</span>
                 {vuoto ? (
                   <span className="stanza-posto">vuoto</span>
                 ) : !p.leggibile ? (
                   <span className="stanza-posto">illeggibile</span>
                 ) : (
                   <>
-                    <span className="stanza-posto">{(r?.nome_stanza ?? r?.stanza ?? "").replace(/'/g, "’").replace(/^./, (x) => x.toUpperCase())}</span>
+                    <span className="stanza-posto">{r ? (r.nome_stanza ?? r.stanza).replace(/'/g, "’").replace(/^./, (x) => x.toUpperCase()) : "una partita"}</span>
                     <span className="dettagli-posto">
-                      {r ? `Atto ${romano(r.atto)} · turno ${r.turno}${r.aria !== null ? ` · aria ${r.aria}` : ""}` : ""}
+                      {/* una partita finita si salva come le altre, e il posto non lo diceva (revisione 44, GIO-11) */}
+                      {r ? `Atto ${romano(r.atto)} · turno ${r.turno}${r.esito !== "in_corso" ? " · finita" : r.aria !== null ? ` · aria ${r.aria}` : ""}` : ""}
                     </span>
                     <span className="data-posto">{quando(p.creato)}</span>
                   </>
@@ -284,10 +323,13 @@ export function Salvataggi({
           })}
         </div>
       )}
-      <p className="dove">I salvataggi stanno in {dove}.</p>
-      <button type="button" className="chiudi" onClick={chiudi}>
-        chiudi <span className="tasto">Esc</span>
-      </button>
+      {errore ? (
+        <p className="dove grave" role="alert">
+          Non riesco a leggere i salvataggi: {errore}
+        </p>
+      ) : (
+        <p className="dove">I salvataggi stanno in {dove}.</p>
+      )}
     </Pannello>
   );
 }
@@ -300,8 +342,8 @@ const SCHEDE_OPZIONI: readonly [SchedaOpzioni, string][] = [["gioco", "Gioco"], 
 
 /** Che cosa fa ogni livello della grafica, in una riga. */
 const SPIEGA_QUALITA: Record<Qualita, string> = {
-  piena: "Tutto acceso: la grana che si muove, le vene vive, la luce della stanza, il segnale sui fili, i riflessi del casco, la sfocatura dietro i pannelli, le apparizioni, la pellicola dell’apertura.",
-  leggera: "Per i computer meno potenti: la grana ferma, niente luce della stanza né sfocatura; il resto acceso, anche la pellicola dell’apertura.",
+  piena: "Tutto acceso: la grana che si muove, le vene vive, la luce della stanza, il segnale sui fili, i riflessi del casco, la sfocatura dietro i pannelli, le apparizioni, la pellicola delle cinematiche.",
+  leggera: "Per i computer meno potenti: la grana ferma, niente luce della stanza né sfocatura; il resto acceso, anche la pellicola delle cinematiche.",
   essenziale: "Il minimo: niente grana, vene ferme, niente luci, segnali, riflessi, sfocature, apparizioni e pellicola. Restano i colori e le forme.",
 };
 
@@ -442,7 +484,7 @@ export function PannelloOpzioni({ forma, opzioni, cambia, chiudi }: { forma: For
             {riga("Riflessi sul vetro", "riflessi", [[true, "sì"], [false, "no"]], "Con la tuta: il riflesso del casco, e il fiato che appanna il vetro quando l’aria è poca.")}
             {riga("Sfocatura dietro i pannelli", "sfocatura", [[true, "sì"], [false, "no"]], "Con un pannello aperto, come questo, il gioco dietro si sfoca.")}
             {riga("Apparizioni", "apparizioni", [[true, "sì"], [false, "no"]], "I momenti della storia che hanno un’animazione loro, lenta: durano da pochi secondi a una ventina, e un clic li salta. Senza, tutto compare subito.")}
-            {riga("Pellicola dell’apertura", "pellicola", [[true, "sì"], [false, "no"]], "I loghi e la cinematica d’apertura come un film proiettato: il colore della pellicola, la luce che respira appena, ogni tanto un granello di polvere o un graffio. Senza, l’immagine com’è.")}
+            {riga("Pellicola delle cinematiche", "pellicola", [[true, "sì"], [false, "no"]], "L’apertura e i finali come un film proiettato: il colore della pellicola, la luce che respira appena, ogni tanto un granello di polvere o un graffio. Senza, l’immagine com’è.")}
           </>
         )}
         {scheda === "audio" && (
@@ -559,7 +601,7 @@ const TASTI_SCRITTI: typeof TASTI = [
 export function PannelloTasti({ forma, chiudi, scritti = false }: { forma: Forma; chiudi: () => void; scritti?: boolean }) {
   const tabella = scritti ? TASTI_SCRITTI : TASTI;
   return (
-    <Pannello forma={forma} titolo="Tasti" classe="tasti">
+    <Pannello forma={forma} titolo="Tasti" classe="tasti" piede={<Chiudi chiudi={chiudi} />}>
       <p className="sotto">{scritti ? "Si gioca scrivendo: le lettere, le cifre e lo spazio sono della riga." : "Tutto si fa anche senza mouse, e si può passare dall’uno all’altra quando si vuole."}</p>
       <div className="gruppi-tasti">
         {tabella.map((g) => (
@@ -589,9 +631,6 @@ export function PannelloTasti({ forma, chiudi, scritti = false }: { forma: Forma
           </section>
         ))}
       </div>
-      <button type="button" className="chiudi" onClick={chiudi}>
-        chiudi <span className="tasto">Esc</span>
-      </button>
     </Pannello>
   );
 }

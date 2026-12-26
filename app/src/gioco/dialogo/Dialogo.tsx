@@ -10,13 +10,14 @@
 import { anteprimaWilliam } from "../suono";
 import { SOSTA } from "../racconto";
 import { presaDellaRisposta } from "../racconto-tabella";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { gestoSulMomento } from "../gesti";
 import { cicloA, FOTOGRAMMI } from "../ritmo";
 import type { Forma } from "../../stile/atmosfere";
 import type { SceltaModello } from "../../azione/modello";
 import type { Blocco, Segmento } from "../lamina/grammatica";
 import { generatore } from "../../intro/glifi";
+import { useFoglio } from "../pannelli/foglio";
 import { DURATA, type Arrivo, type Momento } from "./apparizione";
 import Inno from "./Inno";
 import "./dialogo.css";
@@ -156,6 +157,13 @@ export default function Dialogo({ personaggio, blocchi, detto, scelte, forma, ri
     sostaRef.current.daCodice = true;
     primoSeme.current.focus({ preventScroll: true });
   }, [chiave, formata, coperto]);
+  // le parole che non ci stanno scorrono, e lo si dice, come nella lamina: con il testo grande il benvenuto lungo
+  // dell'Anziano finiva sotto il bordo senza un segno (revisione 44, INT-4). Una battuta nuova si legge dall'inizio
+  const foglio = useFoglio(chiave);
+  useLayoutEffect(() => {
+    if (foglio.ref.current) foglio.ref.current.scrollTop = 0;
+    foglio.misura();
+  }, [chiave]); // eslint-disable-line react-hooks/exhaustive-deps
   const battute = blocchi.filter((b) => b.tipo === "dialogo");
   const narrazione = blocchi.filter((b) => b.tipo === "paragrafo");
   return (
@@ -164,7 +172,8 @@ export default function Dialogo({ personaggio, blocchi, detto, scelte, forma, ri
       {/* gli occhi di William: al gesto del congedo si chiudono e si riaprono appena, e restano socchiusi */}
       {andato && <div key={tipo === "dissolvenza" ? numero : 0} className={`palpebre${tipo === "dissolvenza" && !formata ? " battito" : ""}`} aria-hidden="true" />}
       <div className={`sinistra${formata ? "" : " attesa"}`} inert={!formata}>
-      <div className="parole">
+      <div className={`parole-cornice${foglio.sotto ? " con-altro" : ""}`}>
+      <div className="parole" ref={foglio.ref} onScroll={foglio.misura} tabIndex={foglio.sotto ? 0 : undefined}>
         <div className="chi">{CHI[personaggio] ?? personaggio}</div>
         {detto && <div className="detto">› {detto}</div>}
         <div className="battute" aria-live="polite">
@@ -198,6 +207,12 @@ export default function Dialogo({ personaggio, blocchi, detto, scelte, forma, ri
               </>
             )}
         </div>
+      </div>
+      {foglio.sotto && (
+        <button type="button" className="dialogo-continua" tabIndex={-1} aria-hidden="true" onClick={foglio.avanti}>
+          continua ↓
+        </button>
+      )}
       </div>
       {personaggio === "anziano" && nodo === "musica" && (
         <div className="ascolta">

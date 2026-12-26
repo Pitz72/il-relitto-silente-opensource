@@ -2,6 +2,7 @@ import { lazy, StrictMode, Suspense, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { comando, dentroTauri, type InfoSistema } from "./lib/tauri";
 import { pressioneRipetuta } from "./gioco/gesti";
+import Riparo from "./riparo/Riparo";
 import { seguiLaTastiera } from "./stile/fuoco";
 
 // Il contorno del fuoco solo per chi usa la tastiera (stile/fuoco.ts).
@@ -110,7 +111,9 @@ async function pagina() {
 pagina().then((p) =>
   createRoot(document.getElementById("radice")!).render(
     <StrictMode>
-      <Suspense fallback={null}>{p}</Suspense>
+      <Riparo>
+        <Suspense fallback={null}>{p}</Suspense>
+      </Riparo>
       {ConsoleMix && (
         <Suspense fallback={null}>
           <ConsoleMix />

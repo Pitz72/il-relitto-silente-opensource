@@ -13,8 +13,11 @@
   aspect-ratio: 16 / 9;
   container-type: size;
   --corpo: max(16px, 1.1cqw);
+  /* quanto crescono le scritte piccole con «Testo: grande», come nel gioco (gioco.css): nel menu non cresceva niente, e la
+     riga sotto «Continua», l'atto e la data dei posti sono quelle che servono a scegliere (revisione 44, PAG-6) */
+  --grande: 1;
 }
-.relitto-app[data-testo="grande"] .palco-app { --corpo: max(19px, 1.32cqw); }
+.relitto-app[data-testo="grande"] .palco-app { --corpo: max(19px, 1.32cqw); --grande: 1.2; }
 .relitto-app .avvio-app {
   position: absolute;
   inset: 0;
@@ -57,7 +60,7 @@
   background: linear-gradient(90deg, var(--vena-2), transparent);
   opacity: .7;
 }
-.menu-titolo p { margin: 0; font-weight: 300; font-size: max(15px, 1.1cqw); color: var(--tenue); }
+.menu-titolo p { margin: 0; font-weight: 300; font-size: calc(max(15px, 1.1cqw) * var(--grande, 1)); color: var(--tenue); }
 
 /* le voci */
 .menu-voci {
@@ -106,9 +109,15 @@
 [data-movimento="ridotto"] .menu-voci button::before { transition: none; }
 .menu-dettaglio {
   font-family: var(--mono);
-  font-size: max(12px, .5em);
+  font-size: calc(max(12px, .5em) * var(--grande, 1));
   letter-spacing: .1em;
   color: var(--tenue);
+}
+
+/* nelle finestre basse le otto voci si stringono: a 1093 × 614 «Esci» finiva sulla riga della versione, a 1024 × 576 fuori */
+@container (max-height: 660px) {
+  .menu-voci { top: 19.6cqw; gap: 0; }
+  .menu-voci button { min-height: 34px; padding-block: .1em; font-size: max(17px, 1.45cqw); line-height: 1.4; }
 }
 
 .menu-piede {
@@ -120,13 +129,13 @@
   justify-content: space-between;
   gap: 2em;
   font-family: var(--mono);
-  font-size: max(12px, .66cqw);
+  font-size: calc(max(12px, .66cqw) * var(--grande, 1));
   letter-spacing: .12em;
   color: var(--tenue);
 }
 
 /* il motore che non è partito (revisione 25, M7): una riga sola, leggibile, con il rimedio */
-.menu-problema { color: var(--rosso); font-size: max(14px, .85cqw); letter-spacing: .04em; }
+.menu-problema { color: var(--rosso); font-size: calc(max(14px, .85cqw) * var(--grande, 1)); letter-spacing: .04em; }
 .menu-problema button {
   margin-left: .8em;
   padding: .35em 1em;
@@ -139,13 +148,9 @@
 .menu-problema button:hover { border-color: var(--accento-2); }
 
 /* il registro dei finali: una pagina del registro di bordo. Con i sei finali scritti la pagina è alta: il pannello
-   prende un poco più di finestra degli altri, e se ancora non basta scorrono le righe, non tutta la pagina, così
-   «chiudi» resta in vista (a 1280 × 720 e a 1366 × 768 finiva sotto il bordo; verifica del 9 dicembre 2026,
-   documento 43, §28) */
-.pannello.registro-finali { width: min(860px, 72cqw); max-width: none; max-height: 92cqh; display: flex; flex-direction: column; }
-.pannello.registro-finali > * { flex: none; }
-.pannello.registro-finali > .registro-righe { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
-.pannello.registro-finali > .chiudi { align-self: flex-start; }
+   prende un poco più di finestra degli altri, e se ancora non basta scorrono le righe, fra il titolo e il piede (a
+   1280 × 720 e a 1366 × 768 «chiudi» finiva sotto il bordo; verifica del 9 dicembre 2026, documento 43, §28) */
+.pannello.registro-finali { width: min(860px, 72cqw); max-width: none; max-height: 92cqh; }
 /* nelle finestre basse (720 e 768 righe) i margini di sopra e di sotto si stringono, e le sei righe ci stanno intere */
 @media (max-height: 800px) {
   .pannello.registro-finali { max-height: 95cqh; padding-block: 1.7cqw; }
@@ -222,11 +227,11 @@
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3.5em), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 3.5em), transparent);
 }
-.novita-data { margin: -.8cqw 0 1cqw; font-family: var(--mono); font-size: max(12px, .72cqw); letter-spacing: .06em; color: var(--tenue); }
+.novita-data { margin: -.8cqw 0 1cqw; font-family: var(--mono); font-size: calc(max(12px, .72cqw) * var(--grande, 1)); letter-spacing: .06em; color: var(--tenue); }
 .novita-versione + .novita-versione { margin-top: 1.4cqw; padding-top: 1.1cqw; border-top: 1px solid color-mix(in srgb, var(--bordo) 70%, transparent); }
-.novita-versione h3 { margin: 0 0 .3cqw; font-family: var(--mono); font-weight: 400; font-size: max(14px, .9cqw); letter-spacing: .08em; color: var(--testo); }
+.novita-versione h3 { margin: 0 0 .3cqw; font-family: var(--mono); font-weight: 400; font-size: calc(max(14px, .9cqw) * var(--grande, 1)); letter-spacing: .08em; color: var(--testo); }
 .novita-righe { list-style: none; margin: 0; padding: 0; }
-.novita-righe li { position: relative; padding: .4em 0 .4em 1.5em; font-size: max(17px, 1.15cqw); line-height: 1.5; }
+.novita-righe li { position: relative; padding: .4em 0 .4em 1.5em; font-size: calc(max(17px, 1.15cqw) * var(--grande, 1)); line-height: 1.5; }
 .novita-righe li::before {
   content: "";
   position: absolute;
@@ -244,4 +249,7 @@
 
 /* la domanda «È uscita la versione…» con le sue novità (le righe del corpo della release) */
 .conferma .novita-righe { width: fit-content; max-width: min(46em, 70cqw); margin: .4cqw auto 1cqw; text-align: left; }
-.conferma .novita-righe li { font-size: max(16px, 1.05cqw); }
+.conferma .novita-righe li { font-size: calc(max(16px, 1.05cqw) * var(--grande, 1)); }
+
+/* «La partita non si è salvata. Esci lo stesso?»: sopra qualunque schermata, che dietro si vede (revisione 44, PAG-4) */
+.uscita-sopra { position: fixed; inset: 0; z-index: 60; background: none; }

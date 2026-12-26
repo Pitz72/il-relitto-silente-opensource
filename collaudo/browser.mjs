@@ -28,7 +28,7 @@ const CANDIDATI = [
 
 const TASTI = { Escape: 27, Enter: 13, " ": 32, Tab: 9, Home: 36, End: 35, ArrowUp: 38, ArrowDown: 40, ArrowLeft: 37, ArrowRight: 39, F2: 113, F5: 116, F9: 120, F11: 122 };
 
-export async function apri(W, H, url, { prima = "" } = {}) {
+export async function apri(W, H, url, { prima = "", sempre = "" } = {}) {
   const eseguibile = CANDIDATI.find((f) => existsSync(f));
   if (!eseguibile) throw new Error("nessun browser: serve Edge o Chrome (RELITTO_EDGE ne indica uno)");
   const profilo = mkdtempSync(path.join(os.tmpdir(), "relitto-pagina-"));
@@ -65,8 +65,8 @@ export async function apri(W, H, url, { prima = "" } = {}) {
 
   let id = 0;
   const attese = new Map();
-  /** le eccezioni che nessuno ha raccolto, e i messaggi d'errore della console */
-  const errori = [];
+  /** le eccezioni che nessuno ha raccolto, e i messaggi d'errore della console; e gli avvisi, per capire una prova caduta */
+  const errori = [], avvisi = [];
   ws.addEventListener("message", (ev) => {
     const m = JSON.parse(ev.data);
     if (m.id && attese.has(m.id)) {
@@ -77,6 +77,8 @@ export async function apri(W, H, url, { prima = "" } = {}) {
       errori.push(d.exception?.description ?? d.text);
     } else if (m.method === "Runtime.consoleAPICalled" && m.params.type === "error") {
       errori.push(`console: ${m.params.args.map((a) => a.value ?? a.description ?? "").join(" ")}`);
+    } else if (m.method === "Runtime.consoleAPICalled" && m.params.type === "warning") {
+      avvisi.push(m.params.args.map((a) => a.value ?? a.description ?? "").join(" "));
     }
   });
   const manda = (method, params = {}) =>
@@ -92,6 +94,8 @@ export async function apri(W, H, url, { prima = "" } = {}) {
   // quello che la pagina deve trovare già pronto (le opzioni, un salvataggio), una volta sola: ricaricandola, resta
   // com'era diventato
   if (prima) await manda("Page.addScriptToEvaluateOnNewDocument", { source: `if (!sessionStorage.__pronto) { sessionStorage.__pronto = "1"; ${prima} }` });
+  // e quello che deve trovare ogni volta che si apre (il processo finto)
+  if (sempre) await manda("Page.addScriptToEvaluateOnNewDocument", { source: sempre });
   await manda("Page.navigate", { url });
 
   const js = async (espressione) => {
@@ -151,5 +155,5 @@ export async function apri(W, H, url, { prima = "" } = {}) {
       } catch {}
     }
   };
-  return { js, finche, manda, misura, muovi, clic, rotella, tasto, foto, errori, chiudi };
+  return { js, finche, manda, misura, muovi, clic, rotella, tasto, foto, errori, avvisi, chiudi };
 }

@@ -13,6 +13,7 @@ import { romano } from "../../lib/italiano";
 import type { Evento, VoceCronaca } from "../../motore/tipi";
 import { blocchiDelTurno, type Blocco } from "../lamina/grammatica";
 import { TestoInerte, Turno } from "../lamina/Lamina";
+import { useFoglio } from "../pannelli/foglio";
 import { Pannello } from "../pannelli/Pannelli";
 import { allaMatrice, nomeDiLuogo, pagine, pagineAperte, titoloPagina, type IdPagina } from "./pagine";
 import "./diario.css";
@@ -44,14 +45,15 @@ export default function Diario({ forma, apertura, cronaca, verbi, pagina, scegli
   const p = useMemo(() => pagine(cronaca), [cronaca]);
   const aperte = pagineAperte(p);
   const attuale = aperte.includes(pagina) ? pagina : "trascrizione";
-  const foglioRef = useRef<HTMLDivElement>(null);
+  const { ref: foglioRef, sotto, misura, avanti } = useFoglio(attuale);
   const schedeRef = useRef<HTMLDivElement>(null);
 
   // la trascrizione si apre sull'ultimo turno; le altre pagine dall'inizio
   useLayoutEffect(() => {
     const f = foglioRef.current;
     if (f) f.scrollTop = attuale === "trascrizione" ? f.scrollHeight : 0;
-  }, [attuale]);
+    misura();
+  }, [attuale, foglioRef, misura]);
 
   // le schede (ARIA tabs): le frecce passano da una all'altra
   const frecce = (e: KeyboardEvent) => {
@@ -91,7 +93,7 @@ export default function Diario({ forma, apertura, cronaca, verbi, pagina, scegli
           ))}
         </div>
       </header>
-      <div className="diario-foglio" id="diario-foglio" role="tabpanel" aria-labelledby={`scheda-${attuale}`} tabIndex={0} ref={foglioRef}>
+      <div className="diario-foglio" id="diario-foglio" role="tabpanel" aria-labelledby={`scheda-${attuale}`} tabIndex={0} ref={foglioRef} onScroll={misura}>
         <TestoInerte>
           <div className="diario-colonna">
             {attuale === "trascrizione" && <Trascrizione apertura={apertura} cronaca={cronaca} verbi={verbi} forma={forma} />}
@@ -144,6 +146,12 @@ export default function Diario({ forma, apertura, cronaca, verbi, pagina, scegli
         </TestoInerte>
       </div>
       <footer className="diario-piede">
+        {/* le pagine diverse dalla trascrizione si aprono dall'inizio, e quando erano lunghe niente diceva che sotto c'era altro */}
+        {sotto && (
+          <button type="button" className="continua-opzioni" tabIndex={-1} aria-hidden="true" onClick={avanti}>
+            continua ↓
+          </button>
+        )}
         <button type="button" className="chiudi" onClick={chiudi}>
           torna al gioco <span className="tasto">D · Esc</span>
         </button>

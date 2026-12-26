@@ -164,7 +164,7 @@ I menu sono quelli del modello d’azione (`app/src/azione/`), mai ricostruiti.
   sono della fase 5.**
 - Il cartello d’atto compare quando l’atto cresce, non al caricamento; si salta con un clic.
 - Il bordo del visore respira con la tuta; la fuga fa tremare il telaio (il ramo, il visore), mai il
-  testo; l’ipossia vignetta e fa vacillare la spaziatura.
+  testo; l’ipossia vignetta (sotto le scritte e i pulsanti, dalla revisione 44) e fa vacillare il testo.
 
 ## 7. Il dialogo, la conferma, i salvataggi
 

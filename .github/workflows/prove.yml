@@ -107,7 +107,8 @@ jobs:
         run: npm ci
       # tutte insieme, una per processore: in fila duravano trentasette minuti
       - name: Le prove e i collaudi
-        run: node collaudo/tutte.mjs --insieme 4
+        # (le licenze le prova il lavoro del motore audio, che ha le librerie di Rust)
+        run: node collaudo/tutte.mjs --insieme 4 --senza riconoscimenti
       # menu.mjs riscrive il riferimento dei sei finali: se è cambiato, quello in git è rimasto indietro, e la prova
       # della pagina e quella dell'eseguibile confronterebbero con il gioco di ieri (revisione 44, PRO-8)
       - name: Il riferimento dei sei finali è quello di adesso

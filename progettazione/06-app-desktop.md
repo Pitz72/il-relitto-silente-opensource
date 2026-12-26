@@ -174,7 +174,8 @@ più prudente; la struttura dello schermo (§4) vale per tutte e due.
 ## 4. Lo schermo di gioco (direzione B)
 
 Riferimento 1920×1080, scala fino a 1280×720; sugli schermi più larghi crescono i margini, non la
-colonna del testo.
+colonna del testo. La finestra scende fino a 1093×614 (revisione 44): la misura più piccola a cui tutto
+si raggiunge e le scritte non si pestano, anche con il testo grande.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────┐
@@ -310,7 +311,7 @@ secondi, mai di colpo.
 | **Zone del relitto** | per stanza | variazioni dell’accento: la serra secca e grigia, il laboratorio elettrico, il santuario bianco, l’anticamera nera | | ogni stanza ha il suo fondo sonoro | |
 | **Protezione vitale** | aria sotto 30, prima della fuga | il rosso `#FF5247` entra nel visore | il faro scende: la vista si scurisce | i canali secondari tacciono: brusio e voci spariscono, resta il fiato | il bordo respira più in fretta |
 | **Fuga** | Atto V | `#100607` · `#F3DEDB` · rosso `#FF5A4A`, ambra `#FFB020` | crepe di luce sui bordi | crolli, il groviglio, la nave che geme | tremito leggero del telaio, mai del testo |
-| **Ipossia** | aria al massimo 15 | i colori si spengono del 60% | vignettatura, una leggera aberrazione ai bordi | un filtro passa-basso su tutto; il fiato si spezza | la spaziatura delle lettere vacilla appena |
+| **Ipossia** | aria al massimo 15 | i colori si spengono del 60% | vignettatura, una leggera aberrazione ai bordi | un filtro passa-basso su tutto; il fiato si spezza | il testo vacilla appena, allargandosi tutto intero (con la spaziatura delle lettere le parole cambiavano riga; revisione 44) |
 
 Tutte le coppie testo-fondo superano 4,5:1 (fra 6,1 e 16,5); il colore dell’aria non è mai l’unico
 segnale: anche la forma dell’anello e la scritta cambiano. Con «movimento ridotto» il tremito, la

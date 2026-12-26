@@ -148,3 +148,4 @@
   border-top: 1px solid color-mix(in srgb, var(--bordo) 70%, transparent);
 }
 .pannello.diario .chiudi { margin-top: 0; }
+.pannello.diario .continua-opzioni { margin: 0 auto 0 -.7em; }

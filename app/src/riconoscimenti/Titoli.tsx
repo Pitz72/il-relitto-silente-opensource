@@ -208,8 +208,15 @@ const Titoli = forwardRef<TitoliVivi, Props>(function Titoli({ ridotto, onFine, 
     }
 
     let spinta = 0; // quanto ha spostato la rotella, in pixel
+    /** dove ci si ferma tornando indietro: il primo cartello al centro della finestra */
+    const primo = n.firstElementChild as HTMLElement;
+    const inizioInVista = () => f.clientHeight / 2 + primo.offsetTop + primo.offsetHeight / 2;
     const giro = () => {
-      const pos = Math.min(fermata(), Math.max(0, (secondi() / ARRIVO_S) * fermata() + spinta));
+      const corsa = (secondi() / ARRIVO_S) * fermata();
+      // il conto della rotella si ferma con il nastro: sommato senza un limite, dodici scatti all'indietro lo portavano sotto il
+      // bordo, e lo schermo restava vuoto, con la canzone, finché non li aveva recuperati tutti (revisione 44, PAG-12)
+      spinta = Math.max(spinta, Math.min(0, inizioInVista() - corsa));
+      const pos = Math.min(fermata(), corsa + spinta);
       metti(pos);
       if (pos >= fermata()) tieni();
       quadro = requestAnimationFrame(giro);

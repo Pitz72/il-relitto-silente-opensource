@@ -18,12 +18,14 @@
 
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
-Aggiornato il 26 dicembre 2026: **la revisione totale è finita** (documento 44: diciotto parti lette, nessun problema
-gravissimo). I tre gravi del 25 dicembre sono corretti e pubblicati su `main`; restano 103 problemi aperti, due gravi (il doppio
-clic che vale due mosse e può sovrascrivere un salvataggio; le voci della nave e di William una sull’altra già nel primo
-minuto), 64 medi e 37 lievi. **Il piano è in sette blocchi (documento 44, §4)**: prima di ogni blocco si leggono all’autore i
-suoi problemi e si aspetta il sì; prima di toccare qualunque frase dei `.fav` va fatta la guardia sulle prese registrate (oggi
-una frase corretta terrebbe la voce vecchia, senza avviso). Consegne, strumenti e i quattro problemi riservati stanno in
+Aggiornato il 26 dicembre 2026, nella notte: **il blocco 1 della revisione totale è fatto** (documento 44, §4), con il sì
+dell’autore: «Parti dal primo — Correggo partite, mouse e testo grande; nessuna parola del gioco cambia». Dei 103 problemi
+aperti ne sono corretti 29, con le loro prove; ne restano 74. Le due guardie ci sono: una presa registrata esce dal gioco se la
+sua frase cambia, e le prove aprono la pagina vera e la giocano (`collaudo/pagina.mjs`). **Adesso il blocco 2, il suono e le
+voci**: comincia da una decisione sua, se una voce della nave tace o finisce la frase quando si va avanti (il mio consiglio: tace,
+come fa già William). All’inizio del blocco 3 entra fra le prove l’esploratore automatico, prima di toccare le regole dei
+`.fav`; al blocco 3 sono passate anche le due regole per «Usa» sul bengala e sulla tuta appesa. Prima di ogni blocco si leggono
+all’autore i suoi problemi e si aspetta il sì. Consegne, strumenti e i tre problemi riservati stanno in
 `consegne/Revisione totale 2026-12-25/` (fuori da git). Nessuna beta senza ordine.
 Prima, il 23 dicembre 2026: **la consegna di Leonardo del 23 dicembre è nel gioco**, 32 prese (il colloquio con l’Anziano,
 `ME-011`, le quattro rifatte): 444 su 617, il 72,0 %, e l’atto IV è completo. William e l’Anziano adesso si alternano, nell’ordine

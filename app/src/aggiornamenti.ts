@@ -11,7 +11,8 @@
 //  ?aggiornamento-finto, solo nello sviluppo, si finge un aggiornamento per vedere la barra.
 // ============================================================================
 import { dentroTauri } from "./lib/tauri";
-import { ANNULLATO, sorveglia, TETTO_CONTROLLO, type Avanzamento, type Segnale } from "./menu/avanzamento";
+import { ANNULLATO, TETTO_CONTROLLO, type Avanzamento, type Segnale } from "./menu/avanzamento";
+import { scarica } from "./menu/scaricamento";
 
 export { ANNULLATO, FERMO, type Segnale } from "./menu/avanzamento";
 
@@ -21,12 +22,13 @@ export const FINTO = import.meta.env.DEV && new URLSearchParams(location.search)
 export type Esito =
   | { tipo: "nuova"; versione: string; note: string; installa: (avanza?: (a: Avanzamento) => void, segnale?: Segnale) => Promise<void> }
   | { tipo: "aggiornato" }
-  /** il canale risponde ma non ha ancora un latest.json: nessuna versione pubblicata */
-  | { tipo: "nessuna" }
+  /** la rete c'è, ma il canale non ha dato un latest.json buono: un guasto suo. Si diceva «non c'è ancora una versione da
+   *  scaricare», che era vero solo prima della prima beta (revisione 44, PAG-11) */
+  | { tipo: "muto" }
   | { tipo: "errore"; testo: string };
 
-/** Il canale c'è ma non ha niente (il plugin, quando nessun indirizzo risponde 200: un 404). */
-const NESSUNA = /valid release JSON/i;
+/** Che cosa dice il plugin quando nessun indirizzo risponde 200: un 404, un guasto di GitHub. */
+const MUTO = /valid release JSON/i;
 
 /** Un pacchetto con la firma sbagliata (la chiave pubblica di tauri.conf.json non lo riconosce). */
 export const FIRMA = /signature|minisign/i;
@@ -43,45 +45,18 @@ export async function cercaAggiornamento(): Promise<Esito> {
       tipo: "nuova",
       versione: u.version,
       note: u.body ?? "",
-      installa: async (avanza, segnale = { annullato: false }) => {
-        // l'avanzamento arriva a pezzi di pochi kB: alla pagina se ne dice al più uno ogni decimo di secondo
-        let totale: number | null = null;
-        let scaricati = 0;
-        let ultimo = 0;
-        // quando è arrivato l'ultimo pezzo: se la rete cade in silenzio, non ne arrivano più
-        let ultimoPezzo = performance.now();
+      installa: async (avanza = () => undefined, segnale = { annullato: false }) => {
         // prima si scarica, poi si installa: fra l'uno e l'altro si guarda se chi gioca ha annullato
-        const scarico = u.download((ev) => {
-          ultimoPezzo = performance.now();
-          if (ev.event === "Started") {
-            totale = ev.data.contentLength ?? null;
-            avanza?.({ fase: "scarica", scaricati: 0, totale });
-          } else if (ev.event === "Progress") {
-            scaricati += ev.data.chunkLength;
-            const ora = performance.now();
-            if (ora - ultimo > 100) {
-              ultimo = ora;
-              avanza?.({ fase: "scarica", scaricati, totale });
-            }
-          }
-        });
-        try {
-          await sorveglia(scarico, () => ultimoPezzo, segnale);
-        } catch (e) {
-          // lo scaricamento lasciato a metà non deve più installare niente
-          void scarico.catch(() => undefined);
-          void u.close().catch(() => undefined);
-          throw e;
-        }
-        avanza?.({ fase: "installa" });
-        await u.install();
+        const pronto = await scarica(u, avanza, segnale);
+        avanza({ fase: "installa" });
+        await pronto.install();
         const { relaunch } = await import("@tauri-apps/plugin-process");
         await relaunch();
       },
     };
   } catch (e) {
     const testo = e instanceof Error ? e.message : String(e);
-    if (NESSUNA.test(testo)) return { tipo: "nessuna" };
+    if (MUTO.test(testo)) return { tipo: "muto" };
     return { tipo: "errore", testo };
   }
 }

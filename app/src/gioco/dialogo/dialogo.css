@@ -65,7 +65,29 @@
 .dialogo .sinistra { position: absolute; left: 5cqw; top: 5cqw; width: 45cqw; bottom: 3.6cqw; display: flex; flex-direction: column; gap: 2.2cqw; transition: opacity 1s ease-out; }
 /* le parole aspettano la fine dell'apparizione dell'Anziano, e arrivano in dissolvenza (Dialogo.tsx) */
 .dialogo .sinistra.attesa { opacity: 0; transition: none; }
+.dialogo .parole-cornice { position: relative; flex: 1; min-height: 0; display: flex; }
 .dialogo .parole { flex: 1; min-height: 0; overflow-y: auto; }
+/* c'è altro sotto: le parole sfumano prima del bordo, e «continua ↓» le porta avanti (come nella lamina) */
+.dialogo .con-altro .parole {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3.4em), transparent calc(100% - .4em));
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 3.4em), transparent calc(100% - .4em));
+}
+.dialogo .dialogo-continua {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  min-height: 38px;
+  padding: .3em 1em;
+  font-family: var(--mono);
+  font-size: calc(max(12px, .74cqw) * var(--grande, 1));
+  letter-spacing: .14em;
+  color: var(--testo);
+  border: 1px solid var(--bordo);
+  border-radius: 999px;
+  background: var(--lamina-2);
+}
+.dialogo .dialogo-continua:hover { border-color: var(--accento-2); }
+.dialogo[data-forma="acciaio"] .dialogo-continua { border-radius: .2em; }
 .dialogo .chi { font-style: italic; font-size: calc(max(17px, 1.3cqw) * var(--grande, 1)); color: var(--accento); margin-bottom: 1cqw; }
 .dialogo[data-forma="acciaio"] .chi { font-style: normal; font-family: var(--mono); font-size: calc(max(12px, .8cqw) * var(--grande, 1)); letter-spacing: .24em; text-transform: uppercase; }
 .dialogo .detto { font-family: var(--mono); font-size: calc(max(12px, .74cqw) * var(--grande, 1)); letter-spacing: .1em; color: var(--tenue); margin-bottom: .9cqw; font-style: italic; }
@@ -98,7 +120,7 @@
 .dialogo .semi button.esci { color: var(--tenue); font-style: italic; }
 /* con il testo grande sei risposte prendevano quasi tutta la colonna, e alle parole restavano quattro righe:
    i margini si stringono (revisione 37, L8) */
-[data-testo="grande"] .dialogo .sinistra { gap: 1.4cqw; }
+[data-testo="grande"] .dialogo .sinistra { top: 3cqw; bottom: 2cqw; gap: 1.4cqw; }
 [data-testo="grande"] .dialogo .semi { gap: .5cqw; }
 [data-testo="grande"] .dialogo .semi button, [data-testo="grande"] .dialogo .ascolta button { padding: .42em 1.2em; }
 .dialogo[data-forma="acciaio"] .semi button { border-radius: .2em; font-family: var(--mono); font-size: calc(max(13px, .9cqw) * var(--grande, 1)); background: linear-gradient(var(--lamina-1), var(--lamina-2)); box-shadow: none; border-color: var(--bordo); }

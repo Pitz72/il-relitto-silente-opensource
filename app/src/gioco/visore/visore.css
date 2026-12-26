@@ -134,8 +134,10 @@
 }
 .cellula .cifra i { display: block; margin-top: .45cqw; }
 .cellula.stato-ipossia .cifra b { color: var(--aria); }
-[data-movimento="pieno"] .cellula.stato-ipossia .cifra b { animation: intermittente 1.6s steps(2, jump-none) infinite; }
-@keyframes intermittente { 50% { opacity: .45; } }
+/* a lampeggiare è il contorno della cellula, non la cifra: le forme si muovono, le cifre no, e quanta aria resta è la prima cosa
+   da leggere (era la sola scritta dello schermo che per metà del tempo si spegneva: 1,9 a 1; revisione 44, INT-6) */
+[data-movimento="pieno"] .cellula.stato-ipossia .membrana-esterna { animation: intermittente 1.6s steps(2, jump-none) infinite; }
+@keyframes intermittente { 50% { opacity: .3; } }
 /* a ogni consumo la cifra scende con un segno che si dissolve (§4.3) */
 .cellula .differenza {
   position: absolute;
@@ -222,6 +224,11 @@
 /* la scritta sta stretta sotto la mappa: più in basso toccava l'etichetta «azioni» del ramo, a 1280 × 720
    (revisione 37, L8: si è visto misurando il testo grande, ma c'era anche con il testo normale) */
 .mappa figcaption { margin-top: 0; line-height: 1.2; text-align: right; }
+/* nelle finestre basse la mappa sale e si stringe: con il testo grande la sua scritta stava sopra «azioni» (revisione 44) */
+@container (max-height: 660px) {
+  .mappa { top: 31.2cqw; }
+  .mappa svg { height: 7.4cqw; }
+}
 
 /* il cartello d'atto (§4.5): due secondi, sopra il gioco, saltabile */
 .cartello-atto {
@@ -306,12 +313,17 @@
 [data-movimento="pieno"] .appannato { animation: appanna var(--respiro, 2.2s) steps(24) infinite; will-change: opacity; }
 @keyframes appanna { 0%, 100% { opacity: .2; } 38% { opacity: 1; } }
 
-/* l'ipossia: la vignettatura e una leggera aberrazione ai bordi; la spaziatura vacilla */
-.ipossia-velo { position: absolute; inset: 0; z-index: 8; pointer-events: none; background: radial-gradient(ellipse at 40% 45%, transparent 42%, rgba(0, 0, 0, .72)); box-shadow: inset 2px 0 0 rgba(255, 70, 70, .08), inset -2px 0 0 rgba(70, 200, 255, .08); }
+/* l'ipossia: la vignettatura e una leggera aberrazione ai bordi; il testo vacilla. Il buio sta sotto le scritte e i pulsanti
+   (la lamina, il ramo, il visore): sopra, scuriva i bordi proprio dove stanno le uscite, e con l'aria a 4 «ovest» e «su» si
+   leggevano peggio di tutto il resto, 3,5 a 1 (revisione 44, INT-6). È dopo la luce della stanza, sullo stesso piano */
+.ipossia-velo { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 40% 45%, transparent 42%, rgba(0, 0, 0, .72)); box-shadow: inset 2px 0 0 rgba(255, 70, 70, .08), inset -2px 0 0 rgba(70, 200, 255, .08); }
 [data-movimento="pieno"] .ipossia-velo { animation: vigna 3.6s steps(27) infinite; }
 @keyframes vigna { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
-[data-movimento="pieno"][data-ipossia] .turno.attuale .b-paragrafo { animation: vacilla 4.4s ease-in-out infinite; }
-@keyframes vacilla { 0%, 100% { letter-spacing: 0; } 50% { letter-spacing: .03em; } }
+/* il testo vacilla allargandosi appena, tutto intero: con lo spazio fra le lettere le righe si allungavano, gli a capo si
+   rifacevano a ogni fotogramma, e le parole saltavano da una riga all'altra mentre le si leggeva (revisione 44, INT-5).
+   A partita finita sta fermo: è il testo di un finale, e lo si rilegge con calma */
+[data-movimento="pieno"][data-ipossia]:not([data-finita]) .turno.attuale .b-paragrafo { transform-origin: 0 50%; animation: vacilla 4.4s ease-in-out infinite; }
+@keyframes vacilla { 0%, 100% { transform: none; } 50% { transform: scaleX(1.02); } }
 
 /* la fuga: un tremito leggero del telaio, mai del testo (§5) */
 [data-movimento="pieno"][data-atmosfera="fuga"] .visore, [data-movimento="pieno"][data-atmosfera="fuga"] .ramo { animation: trema 2.8s infinite; }

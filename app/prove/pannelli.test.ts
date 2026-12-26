@@ -6,7 +6,8 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { effettoSulContorno, TASTI_CHE_SPOSTANO } from "../src/stile/fuoco.ts";
 import { durataAvviso } from "../src/gioco/pannelli/avviso.ts";
-import { ANNULLATO, FERMO, sorveglia, TETTO_CONTROLLO, TETTO_SENZA_PEZZI } from "../src/menu/avanzamento.ts";
+import { ANNULLATO, FERMO, sorveglia, TETTO_CONTROLLO, TETTO_SENZA_PEZZI, type Avanzamento } from "../src/menu/avanzamento.ts";
+import { scarica, type Pacchetto } from "../src/menu/scaricamento.ts";
 import { OPZIONI_DI_BASE, ripulisci } from "../src/stile/opzioni.ts";
 
 const leggi = (f: string) => readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8");
@@ -59,7 +60,8 @@ test("«Carica» dentro la partita chiede conferma, dal pannello e scritto", () 
   assert.match(g, /const caricaChiedendo = useCallback/);
   // il pannello e «carica 3» passano dalla conferma; il caricamento diretto resta solo all'avvio e dentro la conferma
   assert.equal([...g.matchAll(/caricaChiedendo\(/g)].length, 2);
-  assert.equal([...g.matchAll(/void caricaDa\(|await caricaDa\(/g)].length, 2);
+  // tre: all'avvio, dopo la domanda, e «caricare lo stesso?» quando la partita di adesso non si è scritta
+  assert.equal([...g.matchAll(/void caricaDa\(|await caricaDa\(/g)].length, 3);
 });
 
 test("la conferma: non prende S e N con Ctrl, e una domanda arrivata da sola ha il fuoco sul «no»", () => {
@@ -107,8 +109,48 @@ test("lo scaricamento dell'aggiornamento: finisce, si ferma, si annulla", async 
   assert.match(leggi("menu/Aggiornamento.tsx"), /avanzamento\.fase !== "installa" && \([\s\S]{0,200}onClick=\{annulla\}/);
   const a = leggi("aggiornamenti.ts");
   assert.match(a, /check\(\{ timeout: TETTO_CONTROLLO \}\)/);
-  assert.match(a, /await sorveglia\(scarico, \(\) => ultimoPezzo, segnale\);[\s\S]{0,400}await u\.install\(\);/);
+  assert.match(a, /const pronto = await scarica\(u, avanza, segnale\);[\s\S]{0,200}await pronto\.install\(\);/);
   assert.doesNotMatch(a, /downloadAndInstall/);
+});
+
+test("l'aggiornamento annullato e ripreso è uno scaricamento solo; lasciato, finisce e libera la memoria (revisione 44, PAG-10)", async () => {
+  const fatti: string[] = [];
+  /** un pacchetto da quattro pezzi, uno ogni `ms`; con `cade`, l'errore in fondo */
+  const pacchetto = (nome: string, ms: number, cade?: Error): Pacchetto => ({
+    version: nome.slice(0, 5),
+    async download(dice) {
+      fatti.push(`${nome} scarica`);
+      dice({ event: "Started", data: { contentLength: 400 } });
+      for (let k = 0; k < 4; k++) {
+        await new Promise((r) => setTimeout(r, ms));
+        dice({ event: "Progress", data: { chunkLength: 100 } });
+      }
+      if (cade) throw cade;
+      fatti.push(`${nome} finito`);
+    },
+    install: async () => undefined,
+    close: async () => void fatti.push(`${nome} chiuso`),
+  });
+  const barra: Avanzamento[] = [];
+  const primo = pacchetto("9.9.9 primo", 400);
+  const via = { annullato: false };
+  const annullata = scarica(primo, () => undefined, via);
+  setTimeout(() => (via.annullato = true), 450);
+  await assert.rejects(annullata, new RegExp(ANNULLATO));
+  // ci si ripensa: la stessa versione, trovata di nuovo; quella che scende è la prima, e la barra riparte da dov'era
+  assert.equal(await scarica(pacchetto("9.9.9 secondo", 400), (a) => barra.push(a), { annullato: false }), primo);
+  assert.ok(barra[0].fase === "scarica" && barra[0].scaricati >= 100 && barra[0].totale === 400, JSON.stringify(barra[0]));
+  assert.deepEqual(fatti.splice(0), ["9.9.9 primo scarica", "9.9.9 secondo chiuso", "9.9.9 primo finito"], "quello da installare resta aperto");
+  // annullato e lasciato: finisce da solo, e si chiude
+  const lasciato = { annullato: false };
+  const attesa = scarica(pacchetto("8.8.8", 250), () => undefined, lasciato);
+  lasciato.annullato = true;
+  await assert.rejects(attesa, new RegExp(ANNULLATO));
+  await new Promise((r) => setTimeout(r, 900));
+  assert.deepEqual(fatti.splice(0), ["8.8.8 scarica", "8.8.8 finito", "8.8.8 chiuso"]);
+  // caduto: l'errore passa com'è, e il pacchetto si chiude
+  await assert.rejects(scarica(pacchetto("7.7.7", 5, new Error("signature mismatch")), () => undefined, { annullato: false }), /signature/);
+  assert.deepEqual(fatti.splice(0), ["7.7.7 scarica", "7.7.7 chiuso"]);
 });
 
 test("i loghi e l'intro: un clic li salta, ma non nel primo secondo; i loghi seguono volume e movimento del gioco", () => {
@@ -169,7 +211,10 @@ test("le lievi della pagina: il cartello d'atto, il tasto tenuto premuto, l'intr
   assert.match(t, /if \(coperto\) return;/);
   assert.match(t, /if \(e\.repeat\) \{/);
   // (e sotto la scena del finale, documento 43)
-  assert.match(leggi("Relitto.tsx"), /coperto=\{introSopra \|\| scena !== null\}/);
+  assert.match(leggi("Relitto.tsx"), /const giocoCoperto = introSopra \|\| scena !== null \|\| domandaDiUscita !== null;/);
+  assert.match(leggi("Relitto.tsx"), /coperto=\{giocoCoperto\}/);
+  // e quello che il gioco coperto non ascolta lo tiene la pagina: F11 (revisione 44, PAG-14)
+  assert.match(leggi("Relitto.tsx"), /if \(schermata\.tipo === "gioco" && !giocoCoperto\) return;/);
   // L14: il motore grafico dell'intro si spegne quando l'intro se ne va
   assert.match(leggi("intro/Intro.tsx"), /motore\.current\?\.distruggi\(\);/);
   // L16: i pixel del marchio dove li mette il logo d'apertura

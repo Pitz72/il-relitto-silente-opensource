@@ -76,6 +76,8 @@ export default function RigaComando({ invia, completa, storia, bloccata, chiave,
         id="riga-comando"
         type="text"
         value={testo}
+        // più lungo di così non è un comando: il ponte non riaprirebbe un salvataggio che ne ha uno (ponte.py, SIC-5)
+        maxLength={200}
         autoComplete="off"
         autoCapitalize="off"
         autoCorrect="off"

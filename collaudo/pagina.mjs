@@ -11,7 +11,8 @@
 // motore parta, che i pulsanti rispondano, che una partita salvata si ritrovi, non lo guardava nessuna. Messi ventinove
 // guasti in una copia, uno per volta, se ne vedevano due. Qui si apre la pagina costruita, quella che entra nel programma,
 // in un browser senza finestra (browser.mjs), e la si gioca con il mouse e con i tasti come chi gioca. Fuori resta quello
-// che fa il processo Tauri: il suono, i file, la finestra (strumenti/prova_eseguibile.py, a mano, prima di una consegna).
+// che fa il processo Tauri: il suono, i file, la finestra (strumenti/prova_eseguibile.py, a mano, prima di una consegna);
+// quello che la pagina gli chiede si prova con un processo finto (tauri-finto.mjs).
 //
 // Una prova cade anche se la pagina lancia un'eccezione che nessuno raccoglie.
 import { createServer } from "node:http";
@@ -20,12 +21,14 @@ import { existsSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { apri, attendi } from "./browser.mjs";
 import { Ponte, RADICE, STORIA } from "./ponte.mjs";
+import { tauriFinto } from "./tauri-finto.mjs";
 
 const argomenti = process.argv.slice(2);
 const opzione = (nome) => (argomenti.includes(nome) ? argomenti.splice(argomenti.indexOf(nome), 2)[1] : null);
 const FOTO = opzione("--foto");
 const ALTRA = opzione("--pagina");
-/** --avanti: una cosa che non torna si scrive, e la prova continua (per vedere tutto quello che una pagina guasta sbaglia). */
+/** --avanti: una cosa che non torna si scrive, e la prova continua (per vedere tutto quello che una pagina guasta sbaglia). Una
+ *  prova alla volta: le cose storte sono di chi le trova. */
 const AVANTI = argomenti.includes("--avanti") && !!argomenti.splice(argomenti.indexOf("--avanti"), 1);
 const storte = [];
 /** Le macchine di GitHub disegnano tutto al processore: lì le attese sono più lunghe. */
@@ -105,9 +108,10 @@ class Giocatore {
       if (c) await e.clic(...c);
       await attendi(200);
     }
+    // l'elenco dei salvataggi arriva un attimo dopo, e con lui «Continua» e «Carica»; e a chi ha già giocato, le novità
+    await attendi(350);
+    if (await e.js("!!document.querySelector('.pannello .novita-foglio')")) await this.clicca(".pannello button.chiudi");
     await e.finche(centro(".menu-voci button[data-voce='nuova']"), "il menu principale", 5000 * PAZIENZA);
-    // l'elenco dei salvataggi arriva un attimo dopo, e con lui «Continua» e «Carica»
-    await attendi(250);
   }
   voci() {
     return this.e.js("[...document.querySelectorAll('.menu-voci button')].map((b) => b.dataset.voce)");
@@ -117,15 +121,22 @@ class Giocatore {
     await this.e.finche("!!document.querySelector('.gioco .ramo .baccello:not(.misura), .gioco .dialogo .semi button')", "il gioco", 60000 * PAZIENZA);
     await attendi(400);
   }
-  /** Una partita nuova: i loghi e l'intro si saltano con Esc, uno per ciascuno. */
+  /** Una partita nuova: i loghi e l'intro si saltano con Esc, uno per ciascuno. Se l'intro non si può vedere la pagina la
+   *  salta da sé (senza scheda video può succedere), e il gioco c'è già. */
   async partitaNuova() {
     const { e } = this;
     await this.clicca(".menu-voci button[data-voce='nuova']");
     await e.finche("!!document.querySelector(\"[aria-label='Loghi di apertura']\")", "i loghi", 20000 * PAZIENZA);
     await e.tasto("Escape");
-    await e.finche("(() => { const i = document.querySelector('.intro.in-corso'); return i && i.style.visibility !== 'hidden'; })()", "l'intro", 60000 * PAZIENZA);
-    await attendi(400);
-    await e.tasto("Escape");
+    const dove = await e.finche(
+      "(() => { const i = document.querySelector('.intro.in-corso'); return i && i.style.visibility !== 'hidden' ? 'intro' : !i && document.querySelector('.gioco .ramo .baccello:not(.misura)') ? 'gioco' : null; })()",
+      "l'intro",
+      60000 * PAZIENZA,
+    );
+    if (dove === "intro") {
+      await attendi(400);
+      await e.tasto("Escape");
+    }
     await this.nelGioco();
   }
   /** Dal menu, «Carica» e un posto con questo salvataggio dentro. */
@@ -175,14 +186,116 @@ async function foto(e, nome) {
 }
 
 /** Il salvataggio di un percorso di collaudo giocato fino a un comando compreso (o per tanti comandi, o quanti ne dice una
- *  funzione), fatto dal motore in Python: la pagina lo carica come il file di chi gioca. */
-async function salvataggio(ponte, percorso, fino) {
+ *  funzione), fatto dal motore in Python: la pagina lo carica come il file di chi gioca. Il motore è uno per tutte le prove
+ *  che girano insieme: una partita si gioca intera prima che ne cominci un'altra, se no si mescolano. */
+let inFila = Promise.resolve();
+function salvataggio(...quale) {
+  const mio = inFila.then(() => giocaESalva(...quale));
+  inFila = mio.catch(() => undefined);
+  return mio;
+}
+async function giocaESalva(ponte, percorso, fino) {
   const dati = await ponte.chiama("rel_percorso", path.join(RADICE, "collaudo", percorso));
   const quanti = typeof fino === "number" ? fino : typeof fino === "function" ? fino(dati.comandi) : dati.comandi.indexOf(fino) + 1;
   pretendi(quanti > 0, `${percorso}: il comando «${fino}» non c'è`);
   await ponte.chiama("rel_avvia", 1);
   for (const c of dati.comandi.slice(0, quanti)) await ponte.chiama("rel_comando", c);
   return JSON.stringify(await ponte.chiama("rel_salva", "collaudo", new Date().toISOString()));
+}
+
+/** Che cosa non va nel pannello aperto: esce dallo schermo, scorre tutto intero (e porta via i suoi pulsanti), ha altro sotto e
+ *  non lo dice, o un pulsante fermo che il mouse non raggiunge. */
+const GUAI_DEL_PANNELLO = `(() => {
+  const tocca = ${TOCCABILE};
+  const p = [...document.querySelectorAll(".velo-pannello > .pannello")].at(-1);
+  if (!p) return ["non si è aperto"];
+  const r = p.getBoundingClientRect(), guai = [];
+  if (r.top < -.5 || r.left < -.5 || r.bottom > innerHeight + .5 || r.right > innerWidth + .5) guai.push("esce dallo schermo");
+  const scorre = [p, ...p.querySelectorAll("*")].filter((x) => x.scrollHeight > x.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(x).overflowY));
+  if (scorre.includes(p)) guai.push("scorre tutto intero: " + p.scrollHeight + " punti in " + p.clientHeight);
+  const continua = p.querySelector(".continua-opzioni"), sotto = Math.max(0, ...scorre.map((x) => x.scrollHeight - x.scrollTop - x.clientHeight));
+  if (sotto > 4 && !(continua && tocca(continua))) guai.push("ha altro sotto (" + sotto + " punti) e non lo dice");
+  for (const b of p.querySelectorAll("button")) {
+    if (b.disabled || scorre.some((f) => f !== p && f.contains(b))) continue;
+    const q = b.getBoundingClientRect();
+    if (q.top < r.top - .5 || q.bottom > r.bottom + .5 || !tocca(b)) guai.push("«" + b.textContent.trim().slice(0, 30) + "» non si tocca");
+  }
+  return guai;
+})()`;
+
+/** Che cosa non va nello schermo del gioco: un pulsante fuori, o che il mouse non raggiunge; due scritte di zone diverse una
+ *  sull'altra; una scritta che esce. */
+const GUAI_DELLO_SCHERMO = `(() => {
+  const tocca = ${TOCCABILE}, guai = [];
+  for (const b of document.querySelectorAll(".ramo .baccello:not(.misura), .dialogo .semi button, .comandi-app button")) {
+    if (getComputedStyle(b).visibility === "hidden" || !b.offsetWidth || b.disabled) continue;
+    const r = b.getBoundingClientRect();
+    if (r.bottom > innerHeight || r.right > innerWidth || r.left < 0) guai.push("fuori: " + b.textContent.trim());
+    else if (!tocca(b)) guai.push("il mouse non arriva a " + b.textContent.trim().slice(0, 40));
+  }
+  // sotto un colloquio la lamina e il ramo ci sono ancora, spenti: non si guardano
+  const zone = document.querySelector(".dialogo") ? ".dialogo, .comandi-app" : ".lamina, .ramo, .visore, .atto, .comandi-app, .velo-protezione";
+  const scritte = [...document.querySelectorAll(".palco *")].flatMap((x) => {
+    const z = x.closest(zone);
+    if (!z || x.closest(".misura, .solo-lettori, svg") || getComputedStyle(x).visibility === "hidden") return [];
+    const foglio = x.closest(".lamina-scorre, .parole")?.getBoundingClientRect();
+    return [...x.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).flatMap((n) => {
+      const r = document.createRange();
+      r.selectNodeContents(n);
+      // (l'altezza della riga è più di quella delle lettere)
+      return [...r.getClientRects()].filter((q) => q.width > 2 && q.height > 4 && (!foglio || (q.bottom > foglio.top + 4 && q.top < foglio.bottom - 4)))
+        .map((q) => ({ z: z.className.split(" ")[0], t: n.textContent.trim().slice(0, 24), sx: q.left, su: q.top + q.height * .18, dx: q.right, giu: q.bottom - q.height * .18 }));
+    });
+  });
+  for (const s of scritte) if (s.dx > innerWidth || s.sx < 0 || s.giu > innerHeight) guai.push("esce dallo schermo «" + s.t + "»");
+  for (let i = 0; i < scritte.length; i++) for (let k = i + 1; k < scritte.length; k++) {
+    const p = scritte[i], q = scritte[k];
+    if (p.z === q.z && p.z !== "visore" && p.z !== "ramo") continue;
+    if (Math.min(p.dx, q.dx) - Math.max(p.sx, q.sx) > 2 && Math.min(p.giu, q.giu) - Math.max(p.su, q.su) > 1) guai.push(p.z + " «" + p.t + "» sopra " + q.z + " «" + q.t + "»");
+  }
+  return [...new Set(guai)];
+})()`;
+
+/** Il contrasto delle scritte sullo schermo com'è, con i veli, la grana e le ombre: due fotografie della stessa schermata ferma, con
+ *  e senza le scritte, confrontate punto per punto nella pagina. La prova dei colori (prove/atmosfere.test.ts) guarda soltanto
+ *  la tavolozza, e gli strati che ci passano sopra non li vede. Torna le scritte, dalla peggiore. */
+async function contrasti(e, dove) {
+  await e.js("document.getAnimations().forEach((a) => (a instanceof CSSTransition ? a.finish() : a.pause()))");
+  const png = async () => (await e.manda("Page.captureScreenshot", { format: "png" })).result.data;
+  await attendi(150);
+  const con = await png();
+  const riquadri = await e.js(`[...document.querySelectorAll(${JSON.stringify(dove)})].flatMap((el) => [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).flatMap((n) => {
+    // (i pulsanti spenti e i segni da soli, come un punto in mezzo, non sono da leggere)
+    if (el.closest(".misura, .solo-lettori, .turno.passato, :disabled") || getComputedStyle(el).visibility === "hidden" || !/[\\p{L}\\p{N}]/u.test(n.textContent)) return [];
+    const r = document.createRange(); r.selectNodeContents(n);
+    return [...r.getClientRects()].filter((x) => x.width > 2 && x.height > 4 && x.left >= 0 && x.top >= 0 && x.right <= innerWidth && x.bottom <= innerHeight).slice(0, 1).map((x) => ({ testo: n.textContent.trim().slice(0, 30), corpo: parseFloat(getComputedStyle(el).fontSize), r: [x.left, x.top, x.right, x.bottom] }));
+  }))`);
+  await e.js(`document.head.insertAdjacentHTML("beforeend", "<style id='senza-scritte'>.gioco *, .gioco *::before, .gioco *::after { color: transparent !important; text-shadow: none !important; transition: none !important; }</style>")`);
+  await attendi(150);
+  const senza = await png();
+  await e.js("document.getElementById('senza-scritte').remove(); document.getAnimations().forEach((a) => a.play())");
+  return e.js(`(async () => {
+    const luce = async (b64) => {
+      const i = await createImageBitmap(await (await fetch("data:image/png;base64," + b64)).blob());
+      const c = new OffscreenCanvas(i.width, i.height).getContext("2d", { willReadFrequently: true });
+      c.drawImage(i, 0, 0);
+      const d = c.getImageData(0, 0, i.width, i.height).data, l = (v) => ((v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+      const y = new Float32Array(i.width * i.height);
+      for (let k = 0; k < y.length; k++) y[k] = .2126 * l(d[4 * k]) + .7152 * l(d[4 * k + 1]) + .0722 * l(d[4 * k + 2]);
+      return { y, w: i.width };
+    };
+    const A = await luce(${JSON.stringify(con)}), B = await luce(${JSON.stringify(senza)});
+    const mediana = (v) => v.sort((p, q) => p - q)[v.length >> 1];
+    return ${JSON.stringify(riquadri)}.map((q) => {
+      const [x0, y0, x1, y1] = q.r.map(Math.round), a = [], b = [];
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { a.push(A.y[y * A.w + x]); b.push(B.y[y * B.w + x]); }
+      const scarti = a.map((v, i) => Math.abs(v - b[i])), massimo = [...scarti].sort((p, r) => p - r)[Math.floor(scarti.length * .995)];
+      if (massimo < .003) return null;
+      // il tratto: i punti dove la scritta è piena; il fondo: quello che c'è sotto
+      const tratto = mediana(a.filter((_, i) => scarti[i] >= .72 * massimo)), fondo = mediana(b);
+      return { testo: q.testo, corpo: q.corpo, rapporto: (Math.max(tratto, fondo) + .05) / (Math.min(tratto, fondo) + .05) };
+    }).filter(Boolean).sort((p, q) => p.rapporto - q.rapporto);
+  })()`);
 }
 
 // ------------------------------------------------------------------ le prove
@@ -238,6 +351,86 @@ const PROVE = {
       const dopo = await g.stato();
       pretendi(dopo.impronta === prima.impronta && dopo.partita.comandi.length === 2, "«Continua» non riporta la partita di prima");
       return `${dopo.riassunto.nome_stanza}, turno ${dopo.riassunto.turno}`;
+    },
+  },
+
+  /** Le partite non si perdono: quella più avanti resta da parte, una finita lo dice, una rovinata non fa cadere niente. */
+  partite: {
+    che: "aperto un salvataggio vecchio, la partita più avanti si ritrova in «Carica»; una finita lo dice; ricominciare non perde niente",
+    async gioca({ e, g, ponte }) {
+      const [avanti, vecchia, finita] = [await salvataggio(ponte, "vivi.txt", 59), await salvataggio(ponte, "tutto.txt", 6), await salvataggio(ponte, "due-lettere.txt", (c) => c.length)];
+      await e.finche("document.readyState === 'complete'", "la pagina");
+      // «Continua» prende il più recente
+      await g.metti("automatico", avanti.replace(/"creato":"[^"]*"/, `"creato":"${new Date(Date.now() + 60000).toISOString()}"`));
+      await g.metti(2, vecchia);
+      await g.metti(4, finita);
+      // un file di un altro, con un numero al posto del nome della stanza: prima, schermo nero a ogni avvio
+      const rovinato = JSON.parse(vecchia);
+      Object.assign(rovinato.riassunto, { nome_stanza: 5, stanza: { x: 1 }, atto: "tre" });
+      await g.metti(6, JSON.stringify(rovinato));
+      await e.manda("Page.reload");
+      await g.alMenu();
+      const turno = JSON.parse(avanti).riassunto.turno;
+      pretendi(new RegExp(`turno ${turno}$`).test(await e.js("document.querySelector(\"[data-voce='continua'] .menu-dettaglio\")?.textContent ?? ''")), "«Continua» non propone il posto automatico");
+      await g.clicca(".menu-voci button[data-voce='carica']");
+      pretendi(/· finita/.test(await e.js("[...document.querySelectorAll('.posto')].find((b) => /^posto 4/i.test(b.textContent))?.textContent ?? ''")), "il posto di una partita finita non dice che è finita");
+      await g.clicca(".salvataggi .posto", "^posto 2");
+      await g.nelGioco();
+      // guardare e basta non scrive niente; cambiare stanza sì, e la partita di prima resta da parte
+      pretendi(JSON.parse(avanti).partita.impronta === (await g.posto("automatico")).partita.impronta, "aprire un salvataggio ha già cambiato il posto automatico");
+      await g.clicca(".ramo .baccello.bocca");
+      await e.finche(`JSON.parse(localStorage.getItem("relitto.salvataggio.automatico")).partita.impronta !== ${JSON.stringify(JSON.parse(avanti).partita.impronta)}`, "il salvataggio automatico", 6000 * PAZIENZA);
+      pretendi((await g.posto("prima"))?.partita.impronta === JSON.parse(avanti).partita.impronta, "la partita più avanti non è rimasta da parte");
+      // la si ritrova, con il suo nome, e si riprende da lì
+      await e.tasto("F9");
+      await g.clicca(".salvataggi .posto", "^automatico, quello di prima");
+      await g.clicca(".conferma [data-risposta='si']");
+      await e.finche(`/da parte/.test(document.querySelector('.avviso')?.textContent ?? '')`, "la partita ripresa", 20000 * PAZIENZA);
+      pretendi((await g.stato()).partita.impronta === JSON.parse(avanti).partita.impronta, "la partita ripresa non è quella");
+      // da capo: la partita di adesso si ritrova anche lei
+      await g.clicca(".comandi-app button", "^menu");
+      await g.clicca(".voci-pausa button", "^ricomincia");
+      pretendi(/non si perde/.test(await e.js("document.querySelector('.conferma .sotto')?.textContent ?? ''")), "la domanda di «Ricomincia» non dice dove resta la partita");
+      await g.clicca(".conferma [data-risposta='si']");
+      await e.finche("/plancia/i.test(document.querySelector('.lamina')?.innerText ?? '') && !document.querySelector('.velo-pannello')", "la partita nuova", 8000 * PAZIENZA);
+      await g.clicca(".ramo [data-chiave='uscita:ovest']");
+      await e.finche("JSON.parse(localStorage.getItem('relitto.salvataggio.automatico')).riassunto.turno === 1", "il salvataggio della partita nuova", 6000 * PAZIENZA);
+      const daParte = [await g.posto("prima"), await g.posto("prima2")].map((p) => p?.partita.impronta);
+      pretendi(daParte.includes(JSON.parse(avanti).partita.impronta), "ricominciando, la partita di prima si è persa");
+      // una partita finita si riapre dicendolo
+      await e.tasto("F9");
+      await g.clicca(".salvataggi .posto", "^posto 4");
+      await g.clicca(".conferma [data-risposta='si']");
+      await e.finche("/La partita è finita\\./.test(document.querySelector('.lamina').innerText)", "«La partita è finita.»", 20000 * PAZIENZA);
+      return `da parte al turno ${turno}`;
+    },
+  },
+
+  /** Un errore mentre si disegna una schermata, e un disco che non risponde: il gioco lo dice, e c'è un'uscita. */
+  guasti: {
+    che: "una schermata che non si disegna dice che il gioco si è inceppato; un disco che non risponde lo dice il menu",
+    prima: `
+      const vero = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (...a) { if (window.__guasto === "disegno") throw new Error("guasto di prova"); return vero.apply(this, a); };
+      const legge = Storage.prototype.getItem;
+      Storage.prototype.getItem = function (k) { if (window.__guasto === "disco" && /salvataggio/.test(k)) throw new Error("accesso negato (prova)"); return legge.call(this, k); };
+      window.__guasto = "disco";`,
+    tollera: /guasto di prova|\[riparo\]|An error occurred|error boundary/i,
+    async gioca({ e, g }) {
+      await g.alMenu();
+      await e.finche("/Non riesco a leggere i salvataggi: accesso negato/.test(document.querySelector('.avviso')?.textContent ?? '')", "l'avviso del disco che non risponde", 5000 * PAZIENZA);
+      await attendi(4500);
+      pretendi(await e.js("!!document.querySelector('.avviso.resta')"), "l'avviso del disco che non risponde se ne va da solo");
+      await g.clicca(".avviso .chiudi-avviso");
+      // i titoli di coda, che disegnano: la tela non parte
+      await e.js("window.__guasto = 'disegno'");
+      await g.clicca(".menu-voci button[data-voce='nuova']");
+      await e.finche("!!document.querySelector('.inceppo')", "«Il gioco si è inceppato.»", 30000 * PAZIENZA);
+      pretendi(await g.raggiunge(".inceppo button", "^riavvia il gioco"), "inceppato il gioco, «Riavvia» non si raggiunge");
+      await foto(e, "inceppo");
+      await e.js("window.__guasto = null");
+      await g.clicca(".inceppo button", "^torna al menu");
+      await e.finche(centro(".menu-voci button[data-voce='nuova']"), "il menu dopo l'inceppo", 8000 * PAZIENZA);
     },
   },
 
@@ -364,6 +557,322 @@ const PROVE = {
     },
   },
 
+  /** Durante una conversazione il menu si apre con il mouse, «Annulla» la disfa tutta, e le parole che non ci stanno lo dicono. */
+  colloquio: {
+    che: "parlando con l'Anziano il menu si apre con il mouse, la conversazione si annulla, e il benvenuto lungo si legge tutto",
+    prima: 'localStorage.setItem("relitto.opzioni", JSON.stringify({ testoGrande: true, carattere: "atkinson" }));',
+    async gioca({ e, g, ponte }) {
+      await g.alMenu();
+      let scorse = 0;
+      for (const [percorso, fino, nome] of [["tutto.txt", "parla con l'anziano", "il benvenuto lungo"], ["anziano-in-ascolto.txt", "[Resta.]", "l'ultima voce"]]) {
+        await g.carica(await salvataggio(ponte, percorso, fino));
+        await attendi(1200);
+        await foto(e, `colloquio-${scorse}`);
+        const [parole, spazio] = await e.js("(() => { const p = document.querySelector('.dialogo .parole'); return [p.scrollHeight, p.clientHeight]; })()");
+        if (parole > spazio + 6) {
+          scorse += 1;
+          await g.clicca(".dialogo .dialogo-continua");
+          await attendi(900);
+          const [dove, resta] = await e.js("(() => { const p = document.querySelector('.dialogo .parole'); return [p.scrollTop, p.scrollHeight - p.scrollTop - p.clientHeight]; })()");
+          pretendi(dove > 0 && (resta < 6 || dove > spazio / 2), `${nome}: «continua» non porta avanti le parole (${dove} punti, ne restano ${resta})`);
+        }
+        pretendi(await g.raggiunge(".comandi-app button", "^diario"), `${nome}: il mouse non arriva a «diario»`);
+        await g.clicca(".comandi-app button", "^menu");
+        await g.clicca(".voci-pausa button", "^annulla la conversazione");
+        await e.finche("!document.querySelector('.dialogo')", `${nome}: la conversazione annullata`, 5000 * PAZIENZA);
+        await attendi(300);
+        const s = await g.stato();
+        pretendi(s.riassunto.stanza === "santuario centrale" && !s.partita.comandi.some((c) => /anziano/i.test(c)), `${nome}: annullata la conversazione, restano i comandi ${s.partita.comandi.slice(-3).join(", ")}`);
+      }
+      pretendi(scorse > 0, "il benvenuto lungo con il testo grande ci sta tutto: la prova di «continua» non guarda più niente");
+    },
+  },
+
+  /** I pannelli, dallo schermo più piccolo al più largo: come uscirne si vede sempre, e se c'è altro sotto lo si dice. */
+  pannelli: {
+    che: "da 1024 × 576 a 2560 × 1080, con il testo normale e grande, ogni pannello mostra come uscirne, e quello che non ci sta lo dice",
+    async gioca({ e, g, ponte }) {
+      const guai = [], scorrono = new Set();
+      let visti = 0;
+      const guarda = async (quale) => {
+        visti += 1;
+        await attendi(60);
+        const [w, h, testo] = aspetto;
+        for (const x of await e.js(GUAI_DEL_PANNELLO)) guai.push(`${quale}, ${w} × ${h}, testo ${testo}: ${x}`);
+        const sotto = await e.js("Math.max(0, ...[...document.querySelectorAll('.pannello *')].filter((x) => /auto|scroll/.test(getComputedStyle(x).overflowY)).map((x) => x.scrollHeight - x.scrollTop - x.clientHeight))");
+        if (sotto > 4) scorrono.add(`${quale} a ${w} × ${h}, ${testo}: ${sotto} punti`);
+      };
+      const preme = (selettore, testo = null) => e.js(`[...document.querySelectorAll(${JSON.stringify(selettore)})].find((b) => ${testo ? `new RegExp(${JSON.stringify(testo)}, "i").test(b.textContent.trim())` : "true"}).click()`);
+      const opzioni = async (dove) => {
+        for (const s of ["gioco", "grafica", "audio"]) {
+          await preme(".opzioni-schede button", `^${s}`);
+          await guarda(`Opzioni, ${s}${dove}`);
+        }
+      };
+      const ASPETTI = [[1024, 576, "normale"], [1024, 576, "grande"], [1093, 614, "normale"], [1093, 614, "grande"], [1280, 720, "normale"], [1280, 720, "grande"], [1366, 768, "grande"], [1920, 1080, "grande"], [2560, 1080, "grande"]];
+      let aspetto = ASPETTI[0];
+      const mostra = async (a) => {
+        aspetto = a;
+        await e.misura(a[0], a[1]);
+        await e.js(`document.querySelectorAll("[data-testo]").forEach((x) => { x.dataset.testo = "${a[2]}"; x.dataset.carattere = "${a[2] === "grande" ? "atkinson" : "newsreader"}"; })`);
+      };
+      // tutti i posti pieni, con i nomi lunghi delle stanze vere, e il registro con i sei finali
+      await e.finche("document.readyState === 'complete'", "la pagina");
+      const [prima, dopo] = [await salvataggio(ponte, "vivi.txt", 3), await salvataggio(ponte, "vivi.txt", 59)];
+      for (const [k, posto] of [1, 2, 3, 4, 5, 6, "automatico", "prima", "prima2"].entries()) await g.metti(posto, k % 2 ? dopo : prima);
+      const righe = (await readFile(path.join(RADICE, "relitto-silente", "finali.fav"), "utf8")).match(/Registro di bordo, [^"\\\\]*/g);
+      const sei = ["vivi", "prima-nota", "stiva-piena", "doppio-fondo", "mani-vuote", "due-lettere"].map((finale, k) => ({ finale, data: `2026-12-0${k + 1}T10:00:00Z`, riga: finale === "due-lettere" ? null : righe[k] }));
+      await e.js(`localStorage.setItem("relitto.registro-dei-finali", ${JSON.stringify(JSON.stringify(sei))})`);
+      await e.manda("Page.reload");
+      await g.alMenu();
+      for (const a of ASPETTI) {
+        await mostra(a);
+        for (const voce of ["carica", "opzioni", "registro"]) {
+          await preme(`.menu-voci button[data-voce='${voce}']`);
+          if (voce === "opzioni") await opzioni(" (menu)");
+          else await guarda(voce === "carica" ? "Carica (menu)" : "Registro dei finali");
+          await preme(".velo-pannello .chiudi");
+        }
+      }
+      for (const [forma, testo] of [["acciaio", prima], ["membrana", dopo]]) {
+        await e.misura(1280, 720);
+        await g.carica(testo);
+        for (const a of ASPETTI) {
+          await mostra(a);
+          await preme(".comandi-app button", "^menu");
+          await guarda(`In pausa, ${forma}`);
+          for (const [voce, nome] of [["^salva", "Salva"], ["^carica", "Carica"], ["^opzioni", "Opzioni"], ["^tasti", "Tasti"], ["^diario", "Diario"]]) {
+            if (!(await e.js("!!document.querySelector('.voci-pausa')"))) await preme(".comandi-app button", "^menu");
+            await preme(".voci-pausa button", voce);
+            if (nome === "Opzioni") await opzioni(`, ${forma}`);
+            else if (nome === "Diario")
+              for (const scheda of await e.js("[...document.querySelectorAll('.diario-schede button')].map((b) => b.dataset.pagina)")) {
+                await preme(`.diario-schede [data-pagina='${scheda}']`);
+                await guarda(`Diario, ${scheda}, ${forma}`);
+              }
+            else await guarda(`${nome}, ${forma}`);
+            await preme(".velo-pannello .chiudi");
+            await attendi(30);
+          }
+          if (await e.js("!!document.querySelector('.voci-pausa')")) await preme(".voci-pausa button", "^riprendi");
+        }
+      }
+      pretendi(!guai.length, `${guai.length} volte su ${visti}:\n     ${guai.slice(0, 40).join("\n     ")}`);
+      if (process.env.RELITTO_DICE) console.log([...scorrono].join("\n"));
+      return `${visti} pannelli guardati, ${scorrono.size} con «continua»`;
+    },
+  },
+
+  /** Lo schermo del gioco nella finestra più piccola, 1093 × 614 (tauri.conf.json): si raggiunge tutto, e le scritte non si pestano. */
+  finestra: {
+    che: "nella finestra più piccola, con il testo normale e grande, ogni pulsante si raggiunge e nessuna scritta ne copre un'altra",
+    prima: 'localStorage.setItem("relitto.opzioni", JSON.stringify({ rivelazione: false, apparizioni: false }));',
+    async gioca({ e, g, ponte }) {
+      const { minWidth: W, minHeight: H } = JSON.parse(await readFile(path.join(RADICE, "app", "src-tauri", "tauri.conf.json"), "utf8")).app.windows[0];
+      const guai = [];
+      await g.alMenu();
+      for (const [percorso, fino, dove] of [["vivi.txt", 6, "nella stiva"], ["vivi.txt", 56, "davanti alla porta"], ["vivi.txt", 66, "con l'Anziano"], ["tutto.txt", 108, "nella protezione"], ["limite-I3.txt", 153, "nella fuga"]]) {
+        await e.misura(1280, 720);
+        await g.carica(await salvataggio(ponte, percorso, fino));
+        await e.misura(W, H);
+        for (const testo of ["normale", "grande"]) {
+          await e.js(`document.querySelectorAll("[data-testo]").forEach((x) => (x.dataset.testo = "${testo}"))`);
+          await attendi(700);
+          for (const x of await e.js(GUAI_DELLO_SCHERMO)) guai.push(`${dove}, testo ${testo}: ${x}`);
+          await foto(e, `finestra-${dove.replace(/[^a-z]+/gi, "-")}-${testo}`);
+        }
+      }
+      pretendi(!guai.length, `a ${W} × ${H}:\n     ${guai.join("\n     ")}`);
+      return `${W} × ${H}`;
+    },
+  },
+
+  /** Con l'aria quasi finita le scritte si leggono, e stanno ferme sulla loro riga. */
+  ipossia: {
+    che: "con l'aria quasi finita le uscite e la cifra dell'aria si leggono, e le parole non saltano da una riga all'altra",
+    prima: 'localStorage.setItem("relitto.opzioni", JSON.stringify({ rivelazione: false, apparizioni: false }));',
+    async gioca({ e, g, ponte }) {
+      await g.alMenu();
+      const peggiori = [];
+      for (const [percorso, fino, nome] of [["due-lettere.txt", 100, "aria bassa"], ["limite-I3.txt", 153, "la fuga"]]) {
+        await g.carica(await salvataggio(ponte, percorso, fino));
+        await attendi(2500);
+        pretendi(await e.js("!!document.querySelector('.gioco[data-ipossia]')"), `${percorso}, ${fino} comandi: non c'è più l'ipossia da guardare`);
+        // la riga di ogni parola, in quattro momenti del vacillare
+        const righe = await e.js(`(() => {
+          const p = [...document.querySelectorAll(".turno.attuale .b-paragrafo")], giri = document.getAnimations().filter((a) => a.animationName === "vacilla");
+          const dove = () => p.flatMap((x) => { const n = document.createTreeWalker(x, NodeFilter.SHOW_TEXT), out = []; while (n.nextNode()) for (const m of n.currentNode.textContent.matchAll(/\\S+/g)) { const r = document.createRange(); r.setStart(n.currentNode, m.index); r.setEnd(n.currentNode, m.index + m[0].length); out.push(m[0] + "@" + Math.round(r.getClientRects()[0].top)); } return out; });
+          const tutte = [0, 1100, 2200, 3300].map((t) => { giri.forEach((a) => { a.pause(); a.currentTime = t; }); return dove(); });
+          giri.forEach((a) => a.play());
+          return { vacillano: giri.length, parole: tutte[0].length, saltate: tutte[0].filter((x, k) => tutte.some((t) => t[k] !== x)).map((x) => x.split("@")[0]) };
+        })()`);
+        pretendi(righe.vacillano > 0 && righe.parole > 0, `${nome}: il testo non vacilla più`);
+        pretendi(!righe.saltate.length, `${nome}: vacillando cambiano riga ${righe.saltate.length} parole su ${righe.parole}: ${righe.saltate.slice(0, 6).join(", ")}`);
+        const c = await contrasti(e, ".ramo .baccello, .ramo .baccello *, .visore *, .lamina *, .comandi-app *, .atto");
+        await foto(e, `ipossia-${peggiori.length}`);
+        // le scritte grandi (24 punti in su) si leggono da 3 a 1, le altre da 4,5
+        const sotto = c.filter((x) => x.rapporto < (x.corpo >= 24 ? 3 : 4.5));
+        pretendi(c.length > 20 && !sotto.length, `${nome}: ${sotto.length} scritte su ${c.length} si leggono male: ${sotto.slice(0, 12).map((x) => `«${x.testo}» ${x.rapporto.toFixed(2)}`).join(", ")}`);
+        peggiori.push(`${nome} ${c[0].rapporto.toFixed(1)} («${c[0].testo}»)`);
+      }
+      // a partita finita il testo del finale sta fermo
+      await g.carica(await salvataggio(ponte, "due-lettere.txt", (c) => c.length));
+      await attendi(1500);
+      pretendi(!(await e.js("document.getAnimations().some((a) => a.animationName === 'vacilla')")), "finita la partita, il testo del finale vacilla ancora");
+      return `le peggiori: ${peggiori.join(", ")}`;
+    },
+  },
+
+  /** I titoli di coda, tornando indietro con la rotella. */
+  titoli: {
+    che: "nei titoli di coda, tornando indietro con la rotella, il primo cartello resta in vista e il nastro riparte subito",
+    async gioca({ e, g }) {
+      await g.alMenu();
+      await g.clicca(".menu-voci button[data-voce='riconoscimenti']");
+      await e.finche("!!document.querySelector('.titoli-nastro')", "i titoli di coda", 10000 * PAZIENZA);
+      const primo = () => e.js("(() => { const r = document.querySelector('.tit-apertura').getBoundingClientRect(); return [r.top, r.bottom, innerHeight]; })()");
+      await e.finche("document.querySelector('.tit-apertura').getBoundingClientRect().bottom < innerHeight * .55", "il primo cartello oltre la metà", 40000 * PAZIENZA);
+      for (let i = 0; i < 14; i++) await e.rotella(640, 360, -120);
+      await attendi(120);
+      const [su, giu, alta] = await primo();
+      pretendi(su >= 0 && giu <= alta, `tornando indietro il primo cartello sta da ${Math.round(su)} a ${Math.round(giu)} punti, in una finestra di ${alta}`);
+      await attendi(1500);
+      pretendi((await primo())[0] < su - 5, "tornati indietro, il nastro non riparte");
+      for (let i = 0; i < 10; i++) await e.rotella(640, 360, 120);
+      await attendi(200);
+      pretendi((await primo())[0] < su - 600, "la rotella in avanti non porta avanti");
+      await e.tasto("Escape");
+      await e.finche(centro(".menu-voci button[data-voce='nuova']"), "il menu", 8000 * PAZIENZA);
+    },
+  },
+
+  /** Uscire, con un processo finto: la partita si scrive; se il disco non può, lo si dice, e si può restare. */
+  uscire: {
+    che: "uscendo la partita si scrive; se il disco è pieno o non risponde il gioco lo dice e chiede; F11 funziona anche durante un finale",
+    sempre: tauriFinto(),
+    tollera: /spazio insufficiente|registro dei finali/i,
+    async gioca({ e, g, ponte }) {
+      const fatti = () => e.js("window.__finto.fatti");
+      await g.alMenu();
+      await g.carica(await salvataggio(ponte, "vivi.txt", 3));
+      // non si è giocato niente: la X chiude senza scrivere
+      await e.js("window.__finto.chiudi()");
+      await e.finche("window.__finto.fatti.distrutta === 1", "la finestra chiusa", 5000 * PAZIENZA);
+      pretendi((await g.posto("automatico")) === null, "guardare un salvataggio e uscire ha scritto il posto automatico");
+      // con una mossa, e il disco pieno: si chiede
+      await g.clicca(".ramo [data-comando='aspetta']");
+      await attendi(500);
+      await e.js("window.__finto.disco = 'pieno'");
+      await e.js("window.__finto.chiudi()");
+      await e.finche("/non si è salvata. Esci lo stesso/.test(document.querySelector('.uscita-sopra .domanda')?.textContent ?? '')", "«La partita non si è salvata. Esci lo stesso?»", 5000 * PAZIENZA);
+      pretendi(/Spazio insufficiente/.test(await e.js("document.querySelector('.uscita-sopra .sotto').textContent")), "la domanda non dice il motivo");
+      pretendi((await fatti()).distrutta === 1, "la finestra si è chiusa senza aspettare la risposta");
+      await foto(e, "uscita");
+      await g.clicca(".uscita-sopra [data-risposta='no']");
+      await attendi(300);
+      pretendi(await g.raggiunge(".ramo .baccello.bocca"), "detto «Resta», il gioco non risponde");
+      // tornato il disco, la X scrive e chiude
+      await e.js("window.__finto.disco = null");
+      await e.js("window.__finto.chiudi()");
+      await e.finche("window.__finto.fatti.distrutta === 2", "la finestra chiusa", 5000 * PAZIENZA);
+      pretendi((await g.posto("automatico"))?.partita.comandi.at(-1) === "aspetta", "uscendo, l'ultima mossa non si è scritta");
+      // un disco che non risponde: due secondi, e lo si dice; la seconda X chiude comunque
+      await g.clicca(".ramo [data-comando='aspetta']");
+      await attendi(500);
+      await e.js("window.__finto.disco = 'muto'");
+      await e.js("window.__finto.chiudi()");
+      await e.finche("/disco non risponde/i.test(document.querySelector('.uscita-sopra .sotto')?.textContent ?? '')", "«Il disco non risponde»", 8000 * PAZIENZA);
+      await e.js("window.__finto.chiudi()");
+      await e.finche("window.__finto.fatti.distrutta === 3", "la seconda X", 5000 * PAZIENZA);
+      await e.js("window.__finto.disco = null");
+      await g.clicca(".uscita-sopra [data-risposta='no']");
+      // F11: nel gioco, e durante la scena di un finale
+      const pieno = () => e.js("window.__finto.schermo");
+      const cambia = async (dove) => {
+        const prima = await pieno();
+        await e.tasto("F11");
+        await attendi(300);
+        pretendi((await pieno()) === !prima, `F11 ${dove} non fa niente`);
+      };
+      await cambia("nel gioco");
+      await g.carica(await salvataggio(ponte, "vivi.txt", (c) => c.length - 1), 5);
+      await g.clicca(".ramo [data-chiave='uscita:dentro']");
+      await e.finche("!!document.querySelector('.finale')", "la scena del finale", 30000 * PAZIENZA);
+      await cambia("durante la scena di un finale");
+      const ignoti = await e.js("[...new Set(window.__finto.ignoti)]");
+      pretendi(!ignoti.length, `il processo finto non conosce ${ignoti.join(", ")}`);
+    },
+  },
+
+  /** L'aggiornamento, con una rete finta: una domanda alla volta, uno scaricamento alla volta. */
+  aggiornamento: {
+    che: "la versione nuova si chiede quando non c'è altro davanti; annullata e ripresa è uno scaricamento solo; cercando a mano si sa che cerca",
+    sempre: tauriFinto({ rete: { attesa: 2500, versione: "9.9.9", note: "- Una cosa nuova." } }),
+    async gioca({ e, g, ponte }) {
+      const fatti = () => e.js("window.__finto.fatti");
+      const domanda = () => e.js("document.querySelector('.conferma .domanda')?.textContent ?? ''");
+      await g.alMenu();
+      await g.metti("automatico", await salvataggio(ponte, "vivi.txt", 30));
+      await e.manda("Page.reload");
+      await g.alMenu();
+      // la ricerca dell'avvio è in viaggio: intanto si va su «Nuova partita»
+      await g.clicca(".menu-voci button[data-voce='nuova']");
+      await e.finche("/Cominciare una partita nuova/.test(document.querySelector('.conferma .domanda')?.textContent ?? '')", "la domanda della partita nuova", 4000 * PAZIENZA);
+      await e.finche("window.__finto.fatti.cercate >= 1", "la ricerca dell'avvio", 5000 * PAZIENZA);
+      await attendi(3200);
+      pretendi(/Cominciare una partita nuova/.test(await domanda()), `l'aggiornamento ha preso il posto della domanda aperta: «${await domanda()}»`);
+      await g.clicca(".conferma [data-risposta='no']");
+      await e.finche("/È uscita la versione 9.9.9/.test(document.querySelector('.conferma .domanda')?.textContent ?? '')", "la domanda dell'aggiornamento, dopo l'altra", 4000 * PAZIENZA);
+      await g.clicca(".conferma [data-risposta='no']");
+      await attendi(400);
+      pretendi(!(await domanda()), "detto «Più tardi», la domanda torna");
+      // a mano, con la rete lenta: l'avviso resta fino alla risposta, e due clic sono una ricerca
+      const prima = (await fatti()).cercate;
+      await e.js("Object.assign(window.__finto.rete, { attesa: 5000 })");
+      await g.clicca(".menu-voci button[data-voce='aggiorna']");
+      await attendi(4200);
+      pretendi(/Cerco una versione nuova/.test(await g.avviso()), "la ricerca è in corso, e l'avviso se n'è già andato");
+      await g.clicca(".menu-voci button[data-voce='aggiorna']");
+      await e.finche("/È uscita la versione 9.9.9/.test(document.querySelector('.conferma .domanda')?.textContent ?? '')", "la domanda dell'aggiornamento", 6000 * PAZIENZA);
+      pretendi((await fatti()).cercate === prima + 1, "due clic su «Cerca aggiornamenti» sono due ricerche");
+      pretendi(!(await g.avviso()), "trovata la versione, l'avviso della ricerca è ancora lì");
+      // si scarica, si annulla, ci si ripensa: è lo stesso scaricamento, da dov'era
+      await e.js("Object.assign(window.__finto.rete, { attesa: 0, pezzi: 60, ogni: 100 })");
+      await g.clicca(".conferma [data-risposta='si']");
+      await e.finche("/Scarico l.aggiornamento/.test(document.querySelector('.aggiornamento .sotto')?.textContent ?? '')", "la barra che si riempie", 4000 * PAZIENZA);
+      await g.clicca(".aggiornamento [data-tocco='annulla']");
+      await attendi(700);
+      await g.clicca(".menu-voci button[data-voce='aggiorna']");
+      await g.clicca(".conferma [data-risposta='si']");
+      await e.finche("/Scarico l.aggiornamento: [1-9]/.test(document.querySelector('.aggiornamento .sotto')?.textContent ?? '')", "lo scaricamento ripreso", 4000 * PAZIENZA);
+      await e.finche("window.__finto.fatti.installate === 1", "l'installazione", 15000 * PAZIENZA);
+      let f = await fatti();
+      pretendi(f.scaricate === 1 && f.finite === 1, `annullato e ripreso, gli scaricamenti sono ${f.scaricate}`);
+      // annullato e lasciato: finisce da solo, non installa niente, e il pacchetto si lascia
+      await e.manda("Page.reload");
+      await g.alMenu();
+      await e.js("Object.assign(window.__finto.rete, { attesa: 0, pezzi: 20, ogni: 60 })");
+      const chiusa = await e.js(centro(".conferma [data-risposta='no']"));
+      if (chiusa) await e.clic(...chiusa);
+      await g.clicca(".menu-voci button[data-voce='aggiorna']");
+      await g.clicca(".conferma [data-risposta='si']");
+      await e.finche("/Scarico/.test(document.querySelector('.aggiornamento .sotto')?.textContent ?? '')", "la barra", 4000 * PAZIENZA);
+      await g.clicca(".aggiornamento [data-tocco='annulla']");
+      await e.finche("window.__finto.fatti.finite === 1", "lo scaricamento lasciato, finito", 8000 * PAZIENZA);
+      await attendi(500);
+      f = await fatti();
+      pretendi(!f.installate, "annullato, l'aggiornamento si è installato lo stesso");
+      pretendi(f.chiuse.length >= 2, "il pacchetto annullato resta in memoria");
+      // un guasto del canale, e la rete che non c'è
+      for (const [errore, dice] of [["Could not fetch a valid release JSON from the remote", /non risponde: riprova/], ["error sending request for url", /serve la rete/]]) {
+        await e.js(`Object.assign(window.__finto.rete, { errore: ${JSON.stringify(errore)} })`);
+        await g.clicca(".menu-voci button[data-voce='aggiorna']");
+        await attendi(600);
+        pretendi(dice.test(await g.avviso()), `«${errore}»: il menu dice «${await g.avviso()}»`);
+      }
+    },
+  },
+
   /** Le scene dei finali partono, con le loro immagini: ne basta una che manca, e la scena si ritira in silenzio. */
   scene: {
     che: "le scene dei sei finali caricano tutte le loro immagini e partono",
@@ -392,15 +901,16 @@ async function una(nome, ponte) {
   const sito = server.indirizzo;
   let e = null;
   try {
-    e = await apri(W, H, prova.dove ? prova.dove(sito) : `${sito}/`, { prima: prova.prima ?? "" });
+    e = await apri(W, H, prova.dove ? prova.dove(sito) : `${sito}/`, { prima: prova.prima, sempre: prova.sempre });
     const detto = await prova.gioca({ e, g: new Giocatore(e), sito, ponte });
+    e.errori.splice(0, Infinity, ...e.errori.filter((x) => !prova.tollera?.test(x)));
     pretendi(!e.errori.length, "la pagina ha dato errori");
     pretendi(!server.mancanti.size, `file che la pagina ha chiesto e che non ci sono: ${[...server.mancanti].slice(0, 5).join(", ")}`);
     if (storte.length) throw new Error(storte.splice(0).join("\n     "));
     console.log(`[OK] ${nome}: ${prova.che} (${detto ? `${detto}; ` : ""}${((Date.now() - t0) / 1000).toFixed(0)} s)`);
     return true;
   } catch (x) {
-    console.log(`[NO] ${nome}: ${prova.che}\n     ${x.message}${e?.errori.length ? `\n     errori della pagina: ${e.errori.slice(0, 3).join(" | ").slice(0, 600)}` : ""}`);
+    console.log(`[NO] ${nome}: ${prova.che}\n     ${x.message}${e?.errori.length ? `\n     errori della pagina: ${e.errori.slice(0, 3).join(" | ").slice(0, 600)}` : ""}${e?.avvisi.length ? `\n     avvisi della pagina: ${e.avvisi.slice(0, 4).join(" | ").slice(0, 600)}` : ""}`);
     if (FOTO && e) {
       mkdirSync(FOTO, { recursive: true });
       await e.foto(path.join(FOTO, `${nome}.jpg`)).catch(() => {});

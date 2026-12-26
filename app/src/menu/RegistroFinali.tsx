@@ -3,13 +3,13 @@
 //  bordo della Santa Maria, sei righe. Quelle scritte, nell'ordine in cui le hai
 //  scritte; sotto, le righe ancora vuote. Nessun conto, nessuna percentuale.
 // ============================================================================
-import { Pannello } from "../gioco/pannelli/Pannelli";
+import { Chiudi, Pannello } from "../gioco/pannelli/Pannelli";
 import { FINALI, giorno, type VoceRegistro } from "./registro";
 
 export default function RegistroFinali({ registro, chiudi }: { registro: readonly VoceRegistro[]; chiudi: () => void }) {
   const vuote = Math.max(0, FINALI.length - registro.length);
   return (
-    <Pannello forma="acciaio" titolo="Registro dei finali" classe="registro-finali">
+    <Pannello forma="acciaio" titolo="Registro dei finali" classe="registro-finali" piede={<Chiudi chiudi={chiudi} />} contenuto={registro}>
       <p className="registro-targa" aria-hidden="true">
         TSC-1972 · registro di bordo
       </p>
@@ -27,9 +27,6 @@ export default function RegistroFinali({ registro, chiudi }: { registro: readonl
           </li>
         ))}
       </ol>
-      <button type="button" className="chiudi" onClick={chiudi}>
-        chiudi <span className="tasto">Esc</span>
-      </button>
     </Pannello>
   );
 }

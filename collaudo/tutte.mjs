@@ -3,6 +3,7 @@
 //   node collaudo/tutte.mjs                 tutte, tante alla volta quanti sono i processori (meno uno)
 //   node collaudo/tutte.mjs salvataggi menu solo quelle con queste parole nel nome
 //   node collaudo/tutte.mjs --insieme 4     quante alla volta
+//   node collaudo/tutte.mjs --senza riconoscimenti    tutte tranne quelle con queste parole nel nome
 //
 // Sono le prove che non hanno bisogno del programma costruito, le stesse che partono su GitHub (.github/workflows/prove.yml):
 // in fila durano mezz'ora, insieme quanto la più lunga. Di quelle che passano si legge una riga; di quelle che cadono, tutto
@@ -36,7 +37,9 @@ const PROVE = [
 const argomenti = process.argv.slice(2);
 const i = argomenti.indexOf("--insieme");
 const insieme = i >= 0 ? Number(argomenti.splice(i, 2)[1]) : Math.max(2, os.availableParallelism() - 1);
-const scelte = argomenti.length ? PROVE.filter(([nome]) => argomenti.some((a) => nome.includes(a))) : PROVE;
+const s = argomenti.indexOf("--senza");
+const senza = s >= 0 ? argomenti.splice(s, 2)[1] : null;
+const scelte = (argomenti.length ? PROVE.filter(([nome]) => argomenti.some((a) => nome.includes(a))) : PROVE).filter(([nome]) => !senza || !nome.includes(senza));
 if (!scelte.length) {
   console.log(`nessuna prova con questo nome. Ci sono:\n  ${PROVE.map(([n]) => n).join("\n  ")}`);
   process.exit(2);

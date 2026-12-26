@@ -39,7 +39,7 @@ test("un momento non si salta nel suo primo secondo, né con un tasto tenuto pre
 
 test("le schermate usano la stessa regola", () => {
   const leggi = (f: string) => readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8");
-  for (const f of ["gioco/Gioco.tsx", "Relitto.tsx"]) assert.match(leggi(f), /onClickCapture=\{\(e\) => \{[\s\S]{0,260}if \(clicDiTroppo\(e\)\)/, f);
+  for (const f of ["gioco/Gioco.tsx", "Relitto.tsx"]) assert.match(leggi(f), /onClickCapture=\{\(e\) => \{[\s\S]{0,460}if \(clicDiTroppo\(e\)/, f);
   for (const f of ["gioco/momenti/MappaStellare.tsx", "gioco/momenti/Risveglio.tsx", "gioco/dialogo/Dialogo.tsx", "gioco/visore/Visore.tsx"]) assert.match(leggi(f), /gestoSulMomento\(e, /, f);
   assert.match(leggi("main.tsx"), /pressioneRipetuta\(e\) && e\.preventDefault\(\), true\)/);
 });

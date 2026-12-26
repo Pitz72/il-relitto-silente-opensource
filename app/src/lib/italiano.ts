@@ -10,3 +10,6 @@ const ROMANI = ["I", "II", "III", "IV", "V"];
 export const romano = (n: number): string => ROMANI[n - 1] ?? String(n);
 
 export const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+
+/** La prima lettera maiuscola: un motivo che diventa una frase. */
+export const maiuscola = (s: string): string => s.replace(/^./, (x) => x.toUpperCase());

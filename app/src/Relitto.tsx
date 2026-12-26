@@ -28,8 +28,10 @@ import { tavolozza, variabiliCss } from "./stile/atmosfere";
 import { attributiSchermo, opzioniRicordate, qualitaDi, useMovimentoRidotto, useOpzioni } from "./stile/opzioni";
 import { comando, dentroTauri } from "./lib/tauri";
 import { ricordaSchermoIntero, schermoIntero } from "./lib/finestra";
-import { salvaUscendo } from "./gioco/uscita";
-import { ANNULLATO, cercaAggiornamento, FERMO, FINTO, FIRMA, type Segnale } from "./aggiornamenti";
+import { mosseGiocate, salvaUscendo, type Uscita } from "./gioco/uscita";
+import Riparo from "./riparo/Riparo";
+import { maiuscola } from "./lib/italiano";
+import { ANNULLATO, cercaAggiornamento, FERMO, FINTO, FIRMA, type Esito, type Segnale } from "./aggiornamenti";
 import { DEMO } from "./demo";
 import Aggiornamento from "./menu/Aggiornamento";
 import FinestraNovita from "./menu/FinestraNovita";
@@ -39,7 +41,7 @@ import { avviaSuono, menuSuono, mixSuono, suonaTocco, suonoVivo, vociDelFinale }
 import { battuteDelTesto, CON_LA_SCENA, DEL_COMPUTER, frasiDi, haLaScena, type Battuta, type FinaleInScena } from "./finali/frasi";
 import { gestoDelClic } from "./gioco/tocco";
 import { clicDiTroppo } from "./gioco/gesti";
-import { archivio, type Posto } from "./gioco/salvataggi";
+import { archivio, domandaDiCarica, sorteDellaPartita, type Posto } from "./gioco/salvataggi";
 import type { Inizio } from "./gioco/Gioco";
 import { Avviso, Conferma, PannelloOpzioni, Salvataggi, useAvviso, type Domanda } from "./gioco/pannelli/Pannelli";
 import Menu, { type VoceMenu } from "./menu/Menu";
@@ -66,6 +68,9 @@ const NERO = 400;
 const ATTESA_INTRO = 8000;
 
 const VERSIONE = __VERSIONE__;
+type VersioneNuova = Extract<Esito, { tipo: "nuova" }>;
+/** La partita in corso non si è salvata prima di aggiornare: il segno, davanti al motivo, nell'errore del pannello. */
+const PARTITA_NON_SALVATA = "partita-non-salvata: ";
 const NOVITA = __NOVITA__;
 /** Lo sviluppo, con ?novita: la finestra delle novità con le righe della prossima versione. */
 const PROVA_NOVITA = import.meta.env.DEV && new URLSearchParams(location.search).has("novita");
@@ -100,13 +105,22 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
   const registroRef = useRef<VoceRegistro[]>([]);
   const [posti, setPosti] = useState<Posto[] | null>(null);
   const [dove, setDove] = useState("");
+  /** l'elenco dei salvataggi non si è letto: il motivo (revisione 44, PAG-4) */
+  const [erroreDeiPosti, setErroreDeiPosti] = useState<string | null>(null);
+  const postiRef = useRef<Posto[] | null>(null);
+  postiRef.current = posti;
   const [pannello, setPannello] = useState<PannelloMenu>(null);
   const [domanda, setDomanda] = useState<Domanda | null>(null);
   const [avviso, mostraAvviso, chiudiAvviso] = useAvviso();
-  /** l'aggiornamento in corso: il pannello con la barra (menu/Aggiornamento.tsx) */
-  const [aggiornamento, setAggiornamento] = useState<{ versione: string; avanzamento: Avanzamento; errore: string | null } | null>(null);
-  /** l'«Annulla» dello scaricamento in corso (revisione 37, M2) */
-  const segnaleAggiornamento = useRef<Segnale | null>(null);
+  /** l'aggiornamento in corso: il pannello con la barra (menu/Aggiornamento.tsx), e il suo «Annulla» (revisione 37, M2). Il
+   *  segnale sta con il suo scaricamento: uno solo per tutti fermava sempre l'ultimo, e gli altri installavano (revisione 44, PAG-8) */
+  const [aggiornamento, setAggiornamento] = useState<{ versione: string; avanzamento: Avanzamento; errore: string | null; segnale: Segnale } | null>(null);
+  /** una versione trovata, che aspetta di essere chiesta */
+  const [trovata, setTrovata] = useState<{ nuova: VersioneNuova; aMano: boolean } | null>(null);
+  /** chi gioca ha chiesto di cercare una versione nuova, e la rete non ha ancora risposto */
+  const [cerco, setCerco] = useState(false);
+  /** la partita non si è salvata: uscire lo stesso? Sta sopra qualunque schermata, anche il gioco e le scene */
+  const [domandaDiUscita, setDomandaDiUscita] = useState<Domanda | null>(null);
   /** le novità da mostrare (menu/FinestraNovita.tsx), e se si è già deciso, in questo avvio */
   const [novita, setNovita] = useState<NovitaVersione[]>([]);
   const [novitaDecise, setNovitaDecise] = useState(false);
@@ -123,16 +137,25 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
     return () => clearTimeout(t);
   }, []);
 
-  const leggiPosti = useCallback(async () => {
-    try {
-      const a = archivio();
-      setDove(await a.dove());
-      setPosti(await a.elenco());
-    } catch (e) {
-      setPosti([]);
-      setDove(String(e instanceof Error ? e.message : e));
-    }
-  }, []);
+  const lettura = useRef<Promise<void>>(Promise.resolve());
+  const leggiPosti = useCallback(() => {
+    lettura.current = (async () => {
+      try {
+        const a = archivio();
+        setDove(await a.dove());
+        setPosti(await a.elenco());
+        setErroreDeiPosti(null);
+      } catch (e) {
+        // una cartella che non risponde (negata, su un disco che non c'è, tenuta dall'antivirus) dava il menu di chi non ha
+        // mai giocato, senza una parola: si dice, e resta scritto (revisione 44, PAG-4)
+        const motivo = String(e instanceof Error ? e.message : e);
+        setPosti([]);
+        setErroreDeiPosti(motivo);
+        mostraAvviso(`Non riesco a leggere i salvataggi: ${motivo}. Le partite di prima non sono perse: chiudi il gioco e riaprilo.`, true, true);
+      }
+    })();
+    return lettura.current;
+  }, [mostraAvviso]);
   useEffect(() => {
     if (schermata.tipo === "menu") void leggiPosti();
   }, [schermata.tipo, leggiPosti]);
@@ -228,8 +251,22 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
     if (nuovo.length === registroRef.current.length) return;
     registroRef.current = nuovo;
     setRegistro(nuovo);
-    void scriviRegistro(nuovo).catch(() => undefined);
+    registroDaScrivere.current = true;
+    void scriviRegistro(nuovo).then(
+      () => void (registroDaScrivere.current = false),
+      () => undefined,
+    );
   }, []);
+  /** il registro dei finali non si è scritto: tornando al menu si riprova, e se non riesce si dice (revisione 44, DAT-8: il
+   *  finale restava nel menu fino alla chiusura, e poi non c'era più) */
+  const registroDaScrivere = useRef(false);
+  useEffect(() => {
+    if (schermata.tipo !== "menu" || !registroDaScrivere.current) return;
+    void scriviRegistro(registroRef.current).then(
+      () => void (registroDaScrivere.current = false),
+      (e: unknown) => mostraAvviso(`Il registro dei finali non si scrive: ${String(e instanceof Error ? e.message : e)}`, true, true),
+    );
+  }, [schermata.tipo, mostraAvviso]);
 
   // dopo il cartello, la dichiarazione
   const dopoIlCartello = useCallback(() => setSchermata({ tipo: "dichiarazione" }), []);
@@ -332,8 +369,11 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
     void schermoIntero(opzioni.schermoIntero);
     void ricordaSchermoIntero(opzioni.schermoIntero);
   }, [opzioni.schermoIntero]);
+  // sotto l'intro che si apre, una scena o una domanda il gioco non ascolta i tasti: F11 allora lo tiene la pagina, se no
+  // durante un finale, che dura minuti, non faceva niente (revisione 44, PAG-14)
+  const giocoCoperto = introSopra || scena !== null || domandaDiUscita !== null;
   useEffect(() => {
-    if (schermata.tipo === "gioco") return; // nel gioco F11 lo tiene Gioco.tsx
+    if (schermata.tipo === "gioco" && !giocoCoperto) return; // nel gioco F11 lo tiene Gioco.tsx
     const tasto = (e: KeyboardEvent) => {
       if (e.key !== "F11") return;
       e.preventDefault();
@@ -341,7 +381,7 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
     };
     addEventListener("keydown", tasto);
     return () => removeEventListener("keydown", tasto);
-  }, [schermata.tipo, cambiaOpzioni]);
+  }, [schermata.tipo, giocoCoperto, cambiaOpzioni]);
 
   // la prova dei finali: la guida il pilota, dal DOM, come chi gioca con il mouse
   // (uno solo: nello sviluppo React esegue gli effetti due volte)
@@ -361,6 +401,18 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
     })();
   }, [prova]);
 
+  const giaChiesto = useRef(false);
+  const chiediDiUscire = useCallback((u: Extract<Uscita, { esito: "no" }>) => {
+    setDomandaDiUscita({
+      testo: "La partita non si è salvata. Esci lo stesso?",
+      sotto: `${maiuscola(u.motivo)}. Se esci, quello che hai fatto dall’ultimo cambio di stanza si perde.`,
+      si: "Esci",
+      no: "Resta",
+      allora: () => void comando("esci", { codice: 0 }),
+      altrimenti: () => void (giaChiesto.current = false),
+    });
+  }, []);
+
   // ---- uscire senza perdere niente (revisione 25, M6): chiudendo la finestra (la X, Alt+F4) la
   // partita in corso va nel posto automatico, e Continua la riprende. Le prove non salvano.
   useEffect(() => {
@@ -369,8 +421,16 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
     let vivo = true;
     void import("@tauri-apps/api/window").then(({ getCurrentWindow }) =>
       getCurrentWindow()
-        .onCloseRequested(async () => {
-          await salvaUscendo();
+        .onCloseRequested(async (e) => {
+          // la pagina ha sentito: il processo non deve chiudere senza di lei (lib.rs, DAT-7)
+          void comando("chiusura_sentita").catch(() => undefined);
+          if (giaChiesto.current) return;
+          const u = await salvaUscendo();
+          if (u.esito !== "no") return;
+          // non si è salvata: lo si dice, e si chiede. Una volta sola: la seconda X chiude (revisione 44, PAG-4)
+          e.preventDefault();
+          giaChiesto.current = true;
+          chiediDiUscire(u);
         })
         .then((u) => (vivo ? (via = u) : u())),
     );
@@ -378,60 +438,83 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
       vivo = false;
       via?.();
     };
-  }, [prova]);
+  }, [prova, chiediDiUscire]);
 
   // ---- l'aggiornamento: all'avvio in silenzio (se l'opzione lo vuole), dal menu a mano ----
+  // Una ricerca per volta: chi la chiede mentre quella dell'avvio aspetta la rete ha la sua risposta. Due risposte facevano
+  // due domande, e due scaricamenti (revisione 44, PAG-8)
+  const ricerca = useRef<{ aMano: boolean } | null>(null);
   const cercaNuova = useCallback(
     async (aMano: boolean) => {
-      if (aMano) mostraAvviso("Cerco una versione nuova…");
-      const e = await cercaAggiornamento();
-      if (e.tipo === "nuova") {
-        setDomanda({
-          testo: `È uscita la versione ${e.versione}.`,
-          // le sue novità, dal corpo della release (le righe «Per chi gioca»; revisione 25, L15)
-          righe: righeDalleNote(e.note),
-          daSolo: !aMano,
-          sotto: "Si scarica, si installa e il gioco si riapre. Una partita in corso si salva da sola nel posto automatico, e «Continua» la riprende.",
-          si: "Aggiorna",
-          no: "Più tardi",
-          allora: () => {
-            // il pannello con la barra, fino a quando il gioco si chiude per installare
-            const v = e.versione;
-            setAggiornamento({ versione: v, avanzamento: { fase: "prepara" }, errore: null });
-            const avanza = (a: Avanzamento) => setAggiornamento((s) => (s && !s.errore ? { ...s, avanzamento: a } : s));
-            const segnale: Segnale = { annullato: false };
-            segnaleAggiornamento.current = segnale;
-            void salvaUscendo()
-              .then(() => e.installa(avanza, segnale))
-              .catch((err) => {
-                const testo = String(err instanceof Error ? err.message : err);
-                // annullato da chi gioca: il pannello è già chiuso, e non c'è niente da dire di più
-                if (testo === ANNULLATO) return;
-                setAggiornamento((s) => ({
-                  versione: v,
-                  avanzamento: s?.avanzamento ?? { fase: "prepara" },
-                  errore: FIRMA.test(testo)
-                    ? "L’aggiornamento non porta la firma dell’autore: non lo installo."
-                    : testo === FERMO
-                      ? "Lo scaricamento si è fermato: la rete non risponde. Il gioco resta com’era; puoi riprovare più tardi, da «Cerca aggiornamenti»."
-                      : "L’aggiornamento non è andato a buon fine. Il gioco resta com’era.",
-                }));
-              });
-          },
-        });
-      } else if (aMano) {
-        mostraAvviso(
-          e.tipo === "aggiornato"
-            ? "Il gioco è aggiornato."
-            : e.tipo === "nessuna"
-              ? "Non c’è ancora una versione da scaricare."
-              : "Non riesco a controllare: serve la rete.",
-          e.tipo === "errore",
-        );
+      if (aMano) {
+        // l'avviso resta fino alla risposta: spariva dopo tre secondi, e con la rete lenta sembrava che non cercasse (PAG-11)
+        chiudiAvviso();
+        setCerco(true);
       }
+      if (ricerca.current) {
+        ricerca.current.aMano ||= aMano;
+        return;
+      }
+      const questa = (ricerca.current = { aMano });
+      const e = await cercaAggiornamento();
+      ricerca.current = null;
+      setCerco(false);
+      if (e.tipo === "nuova") setTrovata({ nuova: e, aMano: questa.aMano });
+      else if (questa.aMano)
+        mostraAvviso(
+          e.tipo === "aggiornato" ? "Il gioco è aggiornato." : e.tipo === "muto" ? "Il controllo non risponde: riprova più tardi." : "Non riesco a controllare: serve la rete.",
+          e.tipo !== "aggiornato",
+        );
     },
-    [mostraAvviso],
+    [mostraAvviso, chiudiAvviso],
   );
+  // la versione trovata si chiede quando non c'è altro davanti: arrivava sopra la domanda aperta, sotto il mouse di chi stava
+  // andando su «Comincia», e il clic cadeva su «Aggiorna» (PAG-8). Se ha aspettato non risponde più a un gesto di chi gioca
+  useEffect(() => {
+    if (!trovata) return;
+    if (schermata.tipo !== "menu" || pannello || domanda || aggiornamento || domandaDiUscita) {
+      if (trovata.aMano) setTrovata({ ...trovata, aMano: false });
+      return;
+    }
+    const { nuova, aMano } = trovata;
+    setTrovata(null);
+    setDomanda({
+      testo: `È uscita la versione ${nuova.versione}.`,
+      // le sue novità, dal corpo della release (le righe «Per chi gioca»; revisione 25, L15)
+      righe: righeDalleNote(nuova.note),
+      daSolo: !aMano,
+      sotto: "Si scarica, si installa e il gioco si riapre. Una partita in corso si salva da sola nel posto automatico, e «Continua» la riprende.",
+      si: "Aggiorna",
+      no: "Più tardi",
+      allora: () => {
+        // il pannello con la barra, fino a quando il gioco si chiude per installare
+        const segnale: Segnale = { annullato: false };
+        setAggiornamento({ versione: nuova.versione, avanzamento: { fase: "prepara" }, errore: null, segnale });
+        // uno scaricamento annullato va avanti da solo per un po': non muove la barra di un altro
+        const nelSuo = (che: { avanzamento?: Avanzamento; errore?: string }) => setAggiornamento((s) => (s?.segnale === segnale && !s.errore ? { ...s, ...che } : s));
+        void salvaUscendo()
+          .then((u) => {
+            // la domanda ha promesso che la partita si salva: se non riesce, l'aggiornamento non parte (PAG-4)
+            if (u.esito === "no") throw new Error(`${PARTITA_NON_SALVATA}${u.motivo}`);
+            return nuova.installa((avanzamento) => nelSuo({ avanzamento }), segnale);
+          })
+          .catch((err) => {
+            const testo = String(err instanceof Error ? err.message : err);
+            // annullato da chi gioca: il pannello è già chiuso, e non c'è niente da dire di più
+            if (testo === ANNULLATO) return;
+            nelSuo({
+              errore: testo.startsWith(PARTITA_NON_SALVATA)
+                ? `La partita in corso non si è salvata (${testo.slice(PARTITA_NON_SALVATA.length)}), e l’aggiornamento chiuderebbe il gioco: non l’ho cominciato.`
+                : FIRMA.test(testo)
+                  ? "L’aggiornamento non porta la firma dell’autore: non lo installo."
+                  : testo === FERMO
+                    ? "Lo scaricamento si è fermato: la rete non risponde. Il gioco resta com’era; puoi riprovare più tardi, da «Cerca aggiornamenti»."
+                    : "L’aggiornamento non è andato a buon fine. Il gioco resta com’era.",
+            });
+          });
+      },
+    });
+  }, [trovata, schermata.tipo, pannello, domanda, aggiornamento, domandaDiUscita]);
   // (dopo le novità: prima si legge che cosa è arrivato, poi si sente se c'è altro)
   const cercatoAvvio = useRef(false);
   useEffect(() => {
@@ -449,27 +532,45 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
   voci.push({
     id: "nuova",
     etichetta: DEMO ? "Gioca" : "Nuova partita",
-    azione: () => {
-      const via = () => {
-        setIntroPronta(false);
-        setLoghiPrima(true);
-        setSchermata({ tipo: "intro" });
-      };
-      // la partita di prima sta soltanto nel posto automatico, e la nuova ci scriverà sopra al primo cambio di
-      // stanza: prima lo si dice, con il rimedio (revisione 37, L12)
-      const automatico = DEMO ? null : automaticoDaPerdere(posti);
-      if (inCorso)
-        setDomanda({ testo: "Cominciare una partita nuova?", sotto: "La partita in corso si perde, se non l’hai salvata.", si: "Comincia", no: "Lascia stare", allora: via });
-      else if (automatico)
-        setDomanda({
-          testo: "Cominciare una partita nuova?",
-          sotto: `La partita di prima è salvata nel posto automatico (${dettaglioDi(automatico)}), e una partita nuova ci scrive sopra al primo cambio di stanza. Per tenerla: «Lascia stare», poi «Carica», e salvala in uno dei sei posti.`,
-          si: "Comincia",
-          no: "Lascia stare",
-          allora: via,
-        });
-      else via();
-    },
+    azione: () =>
+      void (async () => {
+        const via = () => {
+          setIntroPronta(false);
+          setLoghiPrima(true);
+          setSchermata({ tipo: "intro" });
+        };
+        // l'elenco dei salvataggi può metterci qualche secondo (un disco lento): senza, la partita di prima non si vedeva, e
+        // non si chiedeva niente (revisione 44, PAG-4). Lo si aspetta, ma non più di due secondi
+        if (postiRef.current === null && !DEMO) {
+          mostraAvviso("Leggo i salvataggi…");
+          await Promise.race([lettura.current, new Promise((fatto) => setTimeout(fatto, 2000))]);
+        }
+        // la partita di prima non si perde: la nuova prende il suo posto al primo cambio di stanza, e lei resta da parte
+        // (salvataggi.rs; revisione 44, PAG-9). La domanda resta, per chi ha toccato la voce per sbaglio, e dice dov'è
+        const automatico = DEMO ? null : automaticoDaPerdere(postiRef.current);
+        if (inCorso)
+          setDomanda({
+            testo: "Cominciare una partita nuova?",
+            sotto: DEMO ? "La partita in corso si perde." : sorteDellaPartita(mosseGiocate()),
+            si: "Comincia",
+            no: "Lascia stare",
+            // quello che si è fatto nell'ultima stanza va nel posto automatico, prima che la partita nuova lo sposti
+            allora: () =>
+              void salvaUscendo().then((u) => {
+                if (u.esito !== "no") return via();
+                setDomanda({ testo: "La partita di adesso non si è salvata. Cominciare lo stesso?", sotto: `${maiuscola(u.motivo)}.`, si: "Comincia", no: "Lascia stare", allora: via });
+              }),
+          });
+        else if (automatico)
+          setDomanda({
+            testo: "Cominciare una partita nuova?",
+            sotto: `La partita di prima (${dettaglioDi(automatico)}) non si perde: la ritrovi in «Carica».`,
+            si: "Comincia",
+            no: "Lascia stare",
+            allora: via,
+          });
+        else via();
+      })(),
   });
   if (!DEMO) {
     if (posti?.some((p) => p.presente)) voci.push({ id: "carica", etichetta: "Carica", azione: () => setPannello("carica") });
@@ -482,7 +583,7 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
     voci.push({ id: "sito", etichetta: "Vai al sito", dettaglio: "thesantamaria.it", azione: () => void comando("apri_sito").catch(() => mostraAvviso("Il sito non si apre: thesantamaria.it", true)) });
   }
   // uscendo, la partita in corso va nel posto automatico (M6): niente da confermare, Continua la riprende
-  if (dentroTauri()) voci.push({ id: "esci", etichetta: "Esci", azione: () => void salvaUscendo().then(() => comando("esci", { codice: 0 })) });
+  if (dentroTauri()) voci.push({ id: "esci", etichetta: "Esci", azione: () => void salvaUscendo().then((u) => (u.esito === "no" ? chiediDiUscire(u) : comando("esci", { codice: 0 }))) });
 
   // Esc chiude il pannello aperto sopra il menu
   useEffect(() => {
@@ -496,6 +597,15 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
     return () => removeEventListener("keydown", tasto);
   }, [schermata.tipo, pannello, domanda]);
 
+  /** «La partita non si è salvata. Esci lo stesso?», sopra la schermata che c'è: anche il gioco, l'intro, una scena */
+  const uscitaSopra = domandaDiUscita && (
+    <div className="schermo tema relitto-app uscita-sopra" style={STILE} data-forma="membrana" {...attributiSchermo(opzioni, ridotto)}>
+      <main className="palco-app">
+        <Conferma domanda={domandaDiUscita} forma="membrana" chiudi={() => setDomandaDiUscita(null)} />
+      </main>
+    </div>
+  );
+
   // ---- le schermate -------------------------------------------------------------
   if (schermata.tipo === "nero") return <div className="nero-avvio" aria-hidden="true" />;
   if (schermata.tipo === "cartello")
@@ -508,7 +618,7 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
   // perché l'intro non riparta quando sotto arriva il gioco)
   if (schermata.tipo === "gioco" || schermata.tipo === "intro")
     return (
-      <>
+      <Riparo alMenu={() => alMenu("invariata")}>
         {schermata.tipo === "gioco" ? (
           <Suspense key="gioco" fallback={null}>
             <Gioco
@@ -520,7 +630,7 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
               scenaMancata={scenaMancata}
               aiTitoli={aiTitoli}
               alFineDemo={alFineDemo}
-              coperto={introSopra || scena !== null}
+              coperto={giocoCoperto}
             />
           </Suspense>
         ) : null}
@@ -578,11 +688,13 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
             <Loghi onFine={finitiILoghi} grana={opzioni.grana} pellicola={opzioni.pellicola} parti={introPronta && (motorePronto || attesaFinita)} ridotto={ridotto} volume={opzioni.volume} />
           </Suspense>
         ) : null}
-      </>
+        {uscitaSopra}
+      </Riparo>
     );
 
   const caricamento = passo === "pronto" || passo === MOTORE_FALLITO ? null : passo.replace(/…$/, "").toLowerCase() + "…";
   return (
+    <Riparo alMenu={schermata.tipo === "menu" ? undefined : () => alMenu("invariata")}>
     <div
       className="schermo tema relitto-app"
       style={STILE}
@@ -617,10 +729,11 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
                 forma="membrana"
                 posti={posti}
                 dove={dove}
+                errore={erroreDeiPosti}
                 chiudi={() => setPannello(null)}
                 scegli={(p) => {
                   const via = () => gioca({ tipo: "carica", posto: p.posto });
-                  if (inCorso) setDomanda({ testo: `Caricare il posto ${p.posto}?`, sotto: "La partita in corso si perde, se non l’hai salvata.", si: "Carica", no: "Lascia stare", allora: via });
+                  if (inCorso) setDomanda({ testo: domandaDiCarica(p.posto), sotto: sorteDellaPartita(mosseGiocate()), si: "Carica", no: "Lascia stare", allora: via });
                   else via();
                 }}
               />
@@ -636,7 +749,7 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
                 errore={aggiornamento.errore}
                 chiudi={() => setAggiornamento(null)}
                 annulla={() => {
-                  if (segnaleAggiornamento.current) segnaleAggiornamento.current.annullato = true;
+                  aggiornamento.segnale.annullato = true;
                   setAggiornamento(null);
                   mostraAvviso("Aggiornamento annullato: il gioco resta com’era.");
                 }}
@@ -664,8 +777,10 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
             <Dichiarazione onFine={() => setSchermata({ tipo: "menu" })} />
           </Suspense>
         )}
-        {avviso && <Avviso testo={avviso.testo} grave={avviso.grave} chiudi={avviso.resta ? chiudiAvviso : undefined} />}
+        {avviso ? <Avviso testo={avviso.testo} grave={avviso.grave} chiudi={avviso.resta ? chiudiAvviso : undefined} /> : cerco && <Avviso testo="Cerco una versione nuova…" />}
       </main>
     </div>
+    {uscitaSopra}
+    </Riparo>
   );
 }
