@@ -18,15 +18,10 @@
 
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
-Aggiornato il 26 dicembre 2026, nella notte: **il blocco 1 della revisione totale è fatto** (documento 44, §4), con il sì
-dell’autore: «Parti dal primo — Correggo partite, mouse e testo grande; nessuna parola del gioco cambia». Dei 103 problemi
-aperti ne sono corretti 29, con le loro prove; ne restano 74. Le due guardie ci sono: una presa registrata esce dal gioco se la
-sua frase cambia, e le prove aprono la pagina vera e la giocano (`collaudo/pagina.mjs`). **Adesso il blocco 2, il suono e le
-voci**: comincia da una decisione sua, se una voce della nave tace o finisce la frase quando si va avanti (il mio consiglio: tace,
-come fa già William). All’inizio del blocco 3 entra fra le prove l’esploratore automatico, prima di toccare le regole dei
-`.fav`; al blocco 3 sono passate anche le due regole per «Usa» sul bengala e sulla tuta appesa. Prima di ogni blocco si leggono
-all’autore i suoi problemi e si aspetta il sì. Consegne, strumenti e i tre problemi riservati stanno in
-`consegne/Revisione totale 2026-12-25/` (fuori da git). Nessuna beta senza ordine.
+Aggiornato il 26 dicembre 2026, nella notte, quando l’autore ha chiuso la sessione: «Per ora ci fermiamo qui. Fai in modo che
+appena riprenderemo il lavoro, domani magari, si riparta precisamente da dove ci stiamo fermando ora». **Si riparte da «Da qui
+si riparte (26 dicembre 2026)», subito dopo il prompt**: il blocco 1 della revisione totale è fatto, e la prima cosa è leggergli i
+problemi del blocco 2, il suono e le voci, con il testo già pronto lì.
 Prima, il 23 dicembre 2026: **la consegna di Leonardo del 23 dicembre è nel gioco**, 32 prese (il colloquio con l’Anziano,
 `ME-011`, le quattro rifatte): 444 su 617, il 72,0 %, e l’atto IV è completo. William e l’Anziano adesso si alternano, nell’ordine
 del testo; l’autore ha ascoltato tutto («ok», punto per punto). Il copione (211 prese, con i finali divisi frase per frase) e il
@@ -91,22 +86,99 @@ sessione si aggiorna qui, e non con note aggiunte in fondo ad altri documenti.
 
 ## Il prompt
 
-**Le digressioni del 13 dicembre 2026 sono chiuse: si riprende il Relitto da «Da verificare (10 dicembre 2026)».**
-Le tre prove (la nave camminabile, le stanze della nave in TEATRO3D, il personaggio 3D nell’ufficio) sono descritte in
-«Le digressioni del 13 dicembre», qui sotto, solo per memoria: non si riprendono se non lo chiede l’autore.
+Riprendiamo «Il Relitto Silente». Carica la memoria del progetto, poi leggi questo documento da qui fino a «Le regole fisse
+dell’autore» compresa, e il documento 44 (`progettazione/44-revisione-totale.md`). Gli altri si aprono quando il lavoro li
+tocca (l’elenco è in fondo). Comincia da «Da qui si riparte», qui sotto, e comincia davvero da lì: niente riepiloghi di quello
+che è già fatto, niente misure da rifare. Le digressioni del 13 dicembre sono chiuse, e non si riprendono se non lo chiede lui.
 
-Riprendiamo «Il Relitto Silente». Carica la memoria del progetto, poi leggi questo documento e il documento 33
-(`progettazione/33-revisione-narrativa.md`, la roadmap della revisione narrativa). Gli altri si aprono quando il
-lavoro li tocca (l’elenco è in fondo). Comincia dal punto 0 dell’ordine del lavoro: i blocchi dalla A alla F del
-documento 33 sono decisi (4 novembre 2026; le decisioni sono nel registro, §9; le schede delle voci nel documento
-34). **La scrittura** (documento 33, §2 e §10, punto 4) è finita per i blocchi dalla A alla F (5 novembre 2026),
-compresi il diario di William (F7) e la taratura dell’aria (F1, documento 33, §12: i costi restano, cambiano due
-avvisi). Anche **il blocco G, lo stile, è scritto** (5 novembre 2026; registro, §9, RN-G1–G6, e le proposte in
-`progettazione/stile-G/`), con le otto frasi fatte che le sue sessioni avevano segnalato fuori dalle decisioni
-(6 novembre 2026, approvate una per una). Si continua con **il blocco H, le dipendenze** (documento 33, §8), e
-una beta sola. Prima del commit di ogni blocco, all’autore si mostra ogni frase prima e dopo, e si aspetta il suo
-sì. Ogni proposta all’autore va scritta per intera nel
-messaggio finale, dopo la casella della domanda: mai «la proposta è quella sopra».
+## Da qui si riparte (26 dicembre 2026)
+
+**A che punto è.** La revisione totale (documento 44) ha sette blocchi. Il blocco 1, partite, mouse e testo grande, è fatto e
+pubblicato: 29 problemi chiusi su 103, nessun `.fav` toccato, tutte le prove verdi qui e su GitHub. Restano 74 problemi in sei
+blocchi. Nessuna beta. Non c’è niente a metà: nessun file in sospeso, nessun ramo, nessuna prova da rifare.
+
+**Che cosa ha già sentito.** Il resoconto del blocco 1, che cosa non è provato (Windows che si spegne a gioco aperto, uno schermo
+ingrandito vero, il programma installato, Linux), e la stima del resto: sei o sette ore di lavoro, più le sue risposte. Gli è
+stato promesso di dirgli, alla fine del blocco 2, quanto consuma un blocco: il numero di partenza è nella memoria.
+
+### Il primo passo: questa lettura, com’è
+
+Gli si manda così, in chat, prima di toccare qualunque cosa. Poi si aspetta la risposta alla domanda in fondo.
+
+> Il blocco del suono ha diciannove problemi: uno grave, dieci medi e otto lievi. Te li leggo dal più pesante.
+>
+> **Il grave.** Se vai avanti mentre parla la nave, L.V. o la tuta, William le parla sopra. Succede già nel primo minuto: cinque
+> secondi di due voci insieme. E le voci rimaste in fila si sentono dopo, in altre stanze.
+>
+> **I dieci medi.**
+> - Il piccolo ripete la sua domanda anche quando il testo dice che non ricomincia più. E con poca aria blocca la tuta, e William si
+>   ferma a metà frase.
+> - Con la protezione vitale due voci restano mute: l’eco che fa scendere l’aria sotto il trenta e l’ultima dell’Archivista. Non si
+>   possono riascoltare.
+> - Le frasi di William già dette restano in memoria: fino a quasi quattrocento megabyte.
+> - Se le cuffie o le casse spariscono anche solo due secondi, il gioco resta muto finché non lo chiudi.
+> - Lo schermo può spegnersi da solo durante l’apertura, i finali e i titoli di coda.
+> - Nella fuga, chi si ferma ad ascoltare la voce dei nomi paga l’aria e non sente niente. Chi passa e basta sente tutto, anche il
+>   nome in più.
+> - Alcuni suoni partono dal pulsante e non da quello che succede: la cella posata per terra sibila come se fosse consumata, la radio
+>   muta gracchia. E tre gesti importanti non hanno suono, come lo strappo dal groviglio nella fuga.
+> - Cinquantotto parole di William, quelle intorno all’ultima voce, non sono nel copione di Leonardo.
+> - Chi risponde con il tasto S a «Da qui non si torna» perde la scena del congedo.
+> - Con «Suoni intensi: ridotti» la musica va su e giù sotto William: è l’effetto radio che avevi fatto togliere.
+>
+> **Gli otto lievi.** Entrando in fretta nel relitto il brusio del primo contatto sparisce. F2 fa ripetere William sopra chi parla, ed
+> Esc a volte non apre la pausa. Leonardo deve ancora registrare una frase che nessuna partita può far sentire. Tre voci della nave
+> vanno divise prima che arrivino le sue echi. Una risposta comparsa sotto il mouse fermo a volte resta muta. Con il mouse non puoi
+> far ripetere una frase a William, né farlo tacere. Con «Voce di William: nessuna» lo si sente lo stesso nell’apertura. E due cose
+> piccole: con certe schede audio il suono costa il doppio o il quadruplo, e saltando «Due lettere» il respiro continua un attimo.
+>
+> Cinque aspettano una tua decisione, e te le chiedo una alla volta. La prima è sul grave.
+>
+> Quando vai avanti mentre parla una voce della nave, deve tacere subito, come fa già William? Ti consiglio di sì: nelle partite di
+> prova le voci una sull’altra passano da tredici a zero. Il prezzo è che un’eco interrotta non si riascolta. L’alternativa è che
+> finisca la frase, con William che aspetta.
+
+### Le altre decisioni del blocco 2, una alla volta, dopo la prima
+
+1. «Nel copione di Leonardo mancano cinquantotto parole di William: quelle con cui racconta l’ultima voce, dopo il congedo
+   dell’Anziano. Le aggiungo tutte? Ti consiglio di sì: per lui è una registrazione in più, e nessun’altra cambia numero.» (`VOC-2`)
+2. «Leonardo deve ancora registrare una frase che nessuna partita può far sentire. La tolgo dal copione? Ti consiglio di sì.»
+   (`ESP-8`: è `TR-012`; altre sei si sentono solo con i comandi scritti, e vanno per ultime)
+3. «Con il mouse non puoi far ripetere una frase a William, né farlo tacere: c’è solo il tasto F2. Metto accanto a «diario» e
+   «menu» un pulsante piccolo, «ridici», che mentre lui parla diventa «basta»? Ti consiglio di sì.» (`GIO-12`)
+4. «Chi sceglie «Voce di William: nessuna» lo sente lo stesso nell’apertura, per quaranta secondi. Lo faccio tacere anche lì, con le
+   sue parole scritte a schermo? Ti consiglio di sì.» (`MUS-5`)
+
+Una scelta tecnica la prendo io, e gliela dico: con «Suoni intensi: ridotti» il tetto va sul mondo e sulla musica, prima delle voci;
+lo stesso per «Dinamica: ridotta» (`MUS-2`).
+
+### L’ordine del lavoro, dopo i suoi sì
+
+1. **Le voci una sull’altra** (`REG-1`), e con lei F2 ed Esc (`REG-8`). La correzione è già scritta e provata su una copia:
+   `VociNave::avanti` al posto di `scarta_servizio`, per la fila della nave e per quella della radio; la voce in corso sfuma in 0,3
+   secondi se in quel turno parla William o se la stanza è un’altra.
+2. **Il piccolo** (`REG-2`, `REG-3`, `REG-7`, `PON-4`) insieme alla regola di `VOC-3`, che da sola la prima peggiorerebbe, e alla
+   **protezione vitale** (`REG-4`), che senza la prima farebbe sentire il giro del piccolo dove non deve.
+3. **La memoria** (`REG-5`, `DAT-9`: una riga), **le rampe** (`REG-6`), **i cursori e le frequenze** (`MUS-2`, `MUS-4`, `MUS-6`).
+4. **Il guardiano dell’audio** (`DAT-1`), già provato fuori dal progetto, e **lo schermo acceso** nelle scene (`DAT-4`).
+5. **Gli eventi**: la voce dei nomi (`PON-5`), i suoni che partono dal pulsante e i gesti muti (`PON-6`, `PON-7`).
+6. **La pagina**: il tasto S (`GIO-4`), la risposta sotto il mouse (`GIO-8`), «ridici» (`GIO-12`), l’apertura (`MUS-5`).
+7. **Il copione**: `VOC-2`, `ESP-8`, le tre voci da dividere (`VOC-4`, prima di integrare `EC-006`, `EC-058` e `PO-081`); poi il PDF
+   nuovo in Download. Nessun `.fav` in tutto il blocco.
+8. **L’ascolto suo**, uno alla volta e con un pulsante per ciascuno: il corridoio, le gole, la scatola nera, il piccolo, un’eco con la
+   protezione vitale. Poi tutte le prove, il programma vero di nascosto, CHANGELOG, documento 44, push.
+
+### Gli strumenti, pronti
+
+- **Un problema per intero**, con causa, prova, correzione provata e rischio:
+  `python "consegne/Revisione totale 2026-12-25/strumenti/problema.py" REG-1,REG-8`
+- **Le voci misurate con il motore audio vero**, in `consegne/Revisione totale 2026-12-25/strumenti/per-parte/regia-del-suono/`:
+  `crate/` è il motore com’è, `crate_prova/` la copia con le correzioni (`src/mondo/voci_nave.rs`, `regia.rs`, `mod.rs`); i
+  programmi compilati sono in `target/` e `target_prova/`; le misure in `py/`. La prima da rifare, sei secondi:
+  `python t15_primo_minuto.py` (oggi: 5,1, 3,2 e 0,8 secondi di voci insieme). `passo_lettura.py` gioca i percorsi interi.
+- **Le prove**: `node collaudo/tutte.mjs` (venti, quattro minuti), `npm --prefix app run build` e `node collaudo/pagina.mjs` (sedici,
+  tre minuti), `cargo test --release --lib` in `app/src-tauri`, `node strumenti/programma/prova.mjs` (il programma vero, di nascosto).
+- **I tre problemi riservati**, che non stanno in questo archivio pubblico, sono in quella stessa cartella e nella memoria.
 
 ## Le regole fisse dell’autore
 
@@ -122,7 +194,8 @@ messaggio finale, dopo la casella della domanda: mai «la proposta è quella sop
 - **Gli effetti non si tolgono** (27 ottobre): se costano, si alleggeriscono e si mettono fra le scelte
   della scheda «Grafica» delle Opzioni, tutti accesi di base.
 - **Le misure** si fanno senza la lente di Windows: quando gioca la toglie.
-- **Prima di aprire l’eseguibile** lo avviso: il gioco gli si apre sullo schermo e gioca da solo.
+- **Prima di aprire l’eseguibile** lo avviso: il gioco gli si apre sullo schermo e gioca da solo. Meglio: di nascosto, con
+  `strumenti/programma/prova.mjs`, che non gli compare e non suona (26 dicembre 2026).
 - **I `.fav` sono congelati**: toccarli è una sua decisione (il 27 ottobre l’aria fra 0 e 100; il 29 tutto il testo
   in prima persona). **William racconta in prima persona**, e dal 25 novembre è una regola senza eccezioni («tutto
   il racconto è in prima persona, questo è assoluto, non si torna indietro»): nemmeno il «tu» impersonale; lo
@@ -209,7 +282,7 @@ dall’agente di Google e in parte rifatta quel giorno (la plancia col manifesto
 qualità, l’elenco delle stanze). L’autore l’ha chiusa così: «Ci fermiamo qui per ora. […] Per ora mi serviva come
 prototipo concettuale». Non ha dato un giudizio sul campione. Non si riprende se non lo chiede lui.
 
-## Da verificare (10 dicembre 2026) — da qui si riparte, quando si riprende il Relitto
+## Da verificare (10 dicembre 2026)
 
 L’autore, il 10 dicembre a metà mattina, alla domanda se andare avanti con le prove dei pezzi mai giocati: «No, documenta in
 un file le cose ancora da verificare e fermati qui. Devo aprire nuova sessione per i nuovi doppiaggi di Leo. Poi
@@ -322,7 +395,7 @@ Nel gioco 74 prese nuove, **413 su 617** (documento 41, §5). Da fare, in ordine
 
 ## Dove siamo (9 dicembre 2026)
 
-- **La verifica generale, a costruzione finita (da qui si riparte).** L’autore, la notte del 9 dicembre: «Con la chiusura dei
+- **La verifica generale, a costruzione finita.** L’autore, la notte del 9 dicembre: «Con la chiusura dei
   sei finali il gioco, dal punto di vista della costruzione, è completo. Mancano solo i doppiaggi e il sound design. Dammi un
   riscontro». Il riscontro: **sì, la costruzione è completa**, con le poche cose qui sotto che non sono né voce né suono.
   - *Le prove, sul computer, da `46437ed`:* tutte passate. Il collaudo dei finali (6 dichiarati, 6 raggiunti), i 20 percorsi,
