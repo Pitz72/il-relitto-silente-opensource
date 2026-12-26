@@ -28,7 +28,7 @@ function cosa(c: CosaFinta): Cosa {
   };
 }
 
-const TUTTI = ["esamina", "prendi", "lascia", "apri", "chiudi", "usa", "parla", "analizza", "traduci", "sintonizza",
+const TUTTI = ["togli", "esamina", "prendi", "lascia", "apri", "chiudi", "usa", "parla", "analizza", "traduci", "sintonizza",
   "incidi", "taglia", "tocca", "stacca", "firma", "alza", "abbassa", "accendi", "ricarica"];
 
 function turno(cose: Cosa[], opz: { stanza?: string; tuta?: boolean; contatto?: string; eventi?: Evento[];
@@ -100,10 +100,19 @@ test("Prendi solo per le cose che si prendono, Lascia per quelle che porti", () 
   assert.deepEqual(verbiDi(t, "chiavetta"), ["Esamina", "Lascia", "Usa con…"]);
 });
 
-test("Apri o Chiudi secondo lo stato della cosa", () => {
+test("Apri o Chiudi secondo lo stato della cosa, e solo se a qualcosa servono (revisione 44, AZI-12)", () => {
   assert.ok(verbiDi(turno([cosa({ id: "kit", radici: ["chius"] })]), "kit").includes("Apri"));
-  const aperto = verbiDi(turno([cosa({ id: "kit", radici: ["apert"] })]), "kit");
-  assert.ok(aperto.includes("Chiudi") && !aperto.includes("Apri"));
+  // aperta, non si apre più, nemmeno se la sua regola per «apri» c'è (la Grande Porta: «Non si apre.»)
+  const porta = verbiDi(turno([cosa({ id: "porta", radici: ["apert"], regole: ["apri"] })]), "porta");
+  assert.ok(!porta.includes("Apri") && !porta.includes("Chiudi"));
+  // si chiude quello che ha una regola, o che l'autore ha detto apribile
+  assert.ok(verbiDi(turno([cosa({ id: "botola", radici: ["apert"], regole: ["chiudi"] })]), "botola").includes("Chiudi"));
+  assert.ok(verbiDi(turno([cosa({ id: "botola", radici: ["apert", "apribil"] })]), "botola").includes("Chiudi"));
+});
+
+test("Togli solo quello che si ha addosso (revisione 44, M12-11)", () => {
+  assert.ok(!verbiDi(turno([cosa({ id: "tuta", regole: ["togli"] })]), "tuta").includes("Togli"));
+  assert.ok(verbiDi(turno([cosa({ id: "tuta", con_te: true, regole: ["togli"], radici: ["vestit"] })]), "tuta").includes("Togli"));
 });
 
 test("«Usa con…» di un attrezzo manda il verbo dell'attrezzo (revisione 44)", () => {

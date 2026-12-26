@@ -1,6 +1,7 @@
 import { lazy, StrictMode, Suspense, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { comando, dentroTauri, type InfoSistema } from "./lib/tauri";
+import { pressioneRipetuta } from "./gioco/gesti";
 import { seguiLaTastiera } from "./stile/fuoco";
 
 // Il contorno del fuoco solo per chi usa la tastiera (stile/fuoco.ts).
@@ -9,6 +10,8 @@ seguiLaTastiera();
 // Niente menu contestuale del browser e niente zoom col tasto Ctrl (§2.5 del 06).
 addEventListener("contextmenu", (e) => e.preventDefault());
 addEventListener("wheel", (e) => e.ctrlKey && e.preventDefault(), { passive: false });
+// un tasto tenuto premuto preme un pulsante una volta sola (gioco/gesti.ts), in qualunque schermata
+addEventListener("keydown", (e) => pressioneRipetuta(e) && e.preventDefault(), true);
 addEventListener("keydown", (e) => {
   if (e.ctrlKey && ["+", "-", "=", "0"].includes(e.key)) e.preventDefault();
   if (!import.meta.env.DEV && tastoDelBrowser(e)) e.preventDefault();

@@ -158,7 +158,7 @@
   color: var(--accento);
   margin-bottom: .15em;
 }
-.b-voce .inciso { display: block; font-style: italic; color: var(--tenue); font-size: .92em; margin-bottom: .1em; }
+.b-voce .inciso { display: block; font-style: italic; color: var(--tenue); font-size: max(calc(12px * var(--grande, 1)), .92em); margin-bottom: .1em; }
 .b-voce .detto { display: block; }
 .s-parlato { font-style: italic; }
 .b-voce .s-didascalia { color: var(--tenue); }
@@ -240,16 +240,19 @@
   border-radius: 0;
   cursor: pointer;
 }
-[data-movimento="pieno"] .lamina[data-forma="membrana"] .turno.attuale .s-suggerimento { animation: luce-propria 2.6s steps(20) infinite; }
+[data-movimento="pieno"] .lamina[data-forma="membrana"] .turno.attuale .s-suggerimento:not(:disabled) { animation: luce-propria 2.6s steps(20) infinite; }
 @keyframes luce-propria {
   0%, 100% { text-shadow: 0 0 .35em color-mix(in srgb, var(--accento-2) 60%, transparent); }
   50% { text-shadow: 0 0 1.1em var(--accento-2), 0 0 .25em color-mix(in srgb, var(--accento-2) 80%, transparent); }
 }
-.s-suggerimento:hover { color: var(--testo); }
-.s-suggerimento:disabled { cursor: default; text-shadow: none; }
+.s-suggerimento:hover:not(:disabled) { color: var(--testo); }
+/* spento: resta scritto, attenuato, e non ha niente che lo faccia sembrare un pulsante. La luce che respira gli restava, ed
+   era il segno di quelli che si toccano (revisione 44, INT-8) */
+.s-suggerimento:disabled { cursor: default; text-shadow: none; border-bottom-color: transparent; color: color-mix(in srgb, var(--accento-2) 55%, var(--tenue)); }
+.lamina[data-forma="acciaio"] .s-suggerimento:disabled { background: none; color: var(--accento-2); padding: 0; }
 .lamina[data-forma="acciaio"] .s-suggerimento {
   font-family: var(--mono);
-  font-size: .86em;
+  font-size: max(calc(12px * var(--grande, 1)), .86em);
   letter-spacing: .04em;
   padding: .05em .4em;
   color: #120d08;
@@ -258,19 +261,19 @@
   border-bottom: 0;
   border-radius: .12em;
 }
-.lamina[data-forma="acciaio"] .s-suggerimento:hover { background: var(--testo); }
+.lamina[data-forma="acciaio"] .s-suggerimento:hover:not(:disabled) { background: var(--testo); }
 .turno.passato .s-suggerimento { pointer-events: none; animation: none; }
 .attenuato { color: var(--tenue); }
 
 .s-protezione { font-family: var(--mono); font-size: max(calc(12px * var(--grande, 1)), .86em); letter-spacing: .06em; color: var(--rosso); }
 .s-schermo, .s-maiuscolo { font-family: var(--mono); font-size: max(calc(12px * var(--grande, 1)), .86em); letter-spacing: .06em; }
 .b-lettura .s-schermo { font-size: 1em; color: var(--testo); font-weight: 500; letter-spacing: .08em; }
-.s-etichetta { font-family: var(--mono); font-size: .86em; color: var(--accento); }
+.s-etichetta { font-family: var(--mono); font-size: max(calc(12px * var(--grande, 1)), .86em); color: var(--accento); }
 .b-lettura .s-etichetta { font-size: 1em; }
-.s-matrice { font-family: var(--mono); font-size: .76em; letter-spacing: .04em; color: var(--tenue); white-space: nowrap; }
-.s-intraducibile { font-family: var(--mono); font-style: normal; font-size: .78em; color: var(--tenue); }
+.s-matrice { font-family: var(--mono); font-size: max(calc(12px * var(--grande, 1)), .76em); letter-spacing: .04em; color: var(--tenue); white-space: nowrap; }
+.s-intraducibile { font-family: var(--mono); font-style: normal; font-size: max(calc(12px * var(--grande, 1)), .78em); color: var(--tenue); }
 .s-stampo { font-family: var(--stencil); font-weight: 700; letter-spacing: .12em; font-size: max(calc(12px * var(--grande, 1)), .98em); }
-.s-graffio { letter-spacing: .16em; font-size: .9em; font-weight: 500; }
+.s-graffio { letter-spacing: .16em; font-size: max(calc(12px * var(--grande, 1)), .9em); font-weight: 500; }
 .s-nome {
   cursor: pointer;
   border-bottom: 1px dotted color-mix(in srgb, var(--accento) 70%, transparent);

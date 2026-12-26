@@ -332,6 +332,8 @@ function Segmenti({ s, suSuggerimento }: { s: readonly Segmento[]; suSuggeriment
             className={`s-suggerimento${att}`}
             data-indice={x.suggerimento}
             disabled={(x.suggerimento ?? -1) < 0}
+            // nei turni passati (niente `suSuggerimento`) non fa più niente: Tab non ci si ferma (revisione 44, GIO-9)
+            tabIndex={suSuggerimento ? undefined : -1}
             onClick={(e) => {
               e.stopPropagation();
               if ((x.suggerimento ?? -1) >= 0) suSuggerimento?.(x.suggerimento!, e.currentTarget);

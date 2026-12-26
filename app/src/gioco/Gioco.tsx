@@ -21,6 +21,7 @@ import { attributiSchermo, useMovimentoRidotto, useOpzioni } from "../stile/opzi
 import { schermoIntero as cambiaSchermo } from "../lib/finestra";
 import { avviaSuono, mixSuono, pausaSuono, suonaTocco, suonaTurno, taciSuono } from "./suono";
 import { gestoDelClic } from "./tocco";
+import { clicDiTroppo } from "./gesti";
 import { blocchiDelTurno, segnaNomi, type Blocco } from "./lamina/grammatica";
 import Lamina, { type VoceDiario } from "./lamina/Lamina";
 import Ramo from "./ramo/Ramo";
@@ -94,7 +95,7 @@ const siPuoToccare = (s: Suggerimento | undefined, m: ModelloAzione) => !!s && (
 function blocchiDi(t: Turno, m: ModelloAzione, nomi: boolean, soloTesto = false): Blocco[] {
   const verbi = new Set([...t.pulsanti.verbi.map((v) => v.verbo), ...AZIONI_DI_SITUAZIONE.map((a) => a.comando.split(" ")[0])]);
   // a solo testo i suggerimenti restano nel testo (in maiuscolo, per chi scrive) ma non sono pulsanti
-  const blocchi = blocchiDelTurno(t.eventi, { suggerimenti: soloTesto ? [] : m.suggerimenti, verbi, soloTesto }).map((b): Blocco => {
+  const blocchi = blocchiDelTurno(t.eventi, { suggerimenti: soloTesto ? [] : m.suggerimenti, verbi, soloTesto, fase: t.pulsanti.fase }).map((b): Blocco => {
     // un suggerimento che il modello conosce ma che adesso non ha un comando resta scritto, e non è un pulsante
     // acceso che non fa niente (revisione 37, L10)
     if (!("segmenti" in b) || !b.segmenti.some((x) => (x.suggerimento ?? -1) >= 0 && !siPuoToccare(m.suggerimenti[x.suggerimento!], m))) return b;
@@ -734,6 +735,13 @@ export default function Gioco({ prova, inizio = { tipo: "nuova" }, alMenu, alFin
       data-pannello={pannello || domanda || domandaDelMotore ? "" : undefined}
       {...attributiSchermo(opzioni, ridotto)}
       onClickCapture={(e) => {
+        // un doppio clic è un clic solo: il secondo si ferma qui, prima di qualunque pulsante (e anche nel vuoto, dove
+        // chiuderebbe il fiore appena aperto)
+        if (clicDiTroppo(e)) {
+          e.stopPropagation();
+          e.preventDefault();
+          return;
+        }
         // il tocco sul pulsante (bibbia sonora, §5.8): in cattura, prima che un pannello si chiuda
         const g = gestoDelClic(e.target);
         if (g) void suonaTocco(g);
@@ -782,6 +790,7 @@ export default function Gioco({ prova, inizio = { tipo: "nuova" }, alMenu, alFin
               palco={palco}
               azione={azione}
               altri={altri}
+              aria={aria}
               canaliChiusi={clima?.protezione}
               scrittura={opzioni.carattere}
               apriAltri={(filo, gruppo) => {
@@ -800,6 +809,7 @@ export default function Gioco({ prova, inizio = { tipo: "nuova" }, alMenu, alFin
             arrivo={opzioni.apparizioni ? arrivo : null}
             nodo={turno.stato.nodo}
             momenti={opzioni.apparizioni}
+            coperto={!!pannello || !!domanda || cartello !== null}
             riga={
               scritti ? (
                 <RigaComando inDialogo invia={inviaScritto} completa={() => setCompleta((n) => n + 1)} storia={storiaScritti.current} bloccata={!!pannello || !!domanda || cartello !== null} chiave={turno} />
@@ -834,7 +844,8 @@ export default function Gioco({ prova, inizio = { tipo: "nuova" }, alMenu, alFin
               opzioni: () => setPannello("opzioni"),
               tasti: () => setPannello("tasti"),
               ricomincia: () =>
-                setDomanda({ testo: "Ricominciare da capo?", sotto: "La partita in corso si perde, se non l’hai salvata.", si: "Ricomincia", no: "Torna al gioco", allora: ricomincia }),
+                // «Torna al gioco» torna al gioco: prima chiudeva la domanda, e restava la pausa (revisione 44, GIO-2)
+                setDomanda({ testo: "Ricominciare da capo?", sotto: "La partita in corso si perde, se non l’hai salvata.", si: "Ricomincia", no: "Torna al gioco", allora: ricomincia, altrimenti: () => setPannello(null) }),
               // solo nello sviluppo: ricaricare la pagina perderebbe la partita (revisione 25, G1)
               misure: import.meta.env.DEV ? () => (location.search = "?prova") : null,
               menu: alMenu ? () => alMenu(turno?.esito ?? "in_corso") : null,

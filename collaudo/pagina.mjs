@@ -5,6 +5,7 @@
 //   node collaudo/pagina.mjs salvataggi          una, o più d'una
 //   node collaudo/pagina.mjs --foto <cartella>   con una fotografia dove una prova cade
 //   node collaudo/pagina.mjs --pagina http://localhost:5274    la pagina dello sviluppo, invece di app/dist
+//   node collaudo/pagina.mjs gesti --avanti      una prova sola, senza fermarsi alla prima cosa che non torna
 //
 // Le altre prove controllano il motore, la storia e i pezzi della pagina presi uno per uno: che la pagina si apra, che il
 // motore parta, che i pulsanti rispondano, che una partita salvata si ritrovi, non lo guardava nessuna. Messi ventinove
@@ -24,9 +25,13 @@ const argomenti = process.argv.slice(2);
 const opzione = (nome) => (argomenti.includes(nome) ? argomenti.splice(argomenti.indexOf(nome), 2)[1] : null);
 const FOTO = opzione("--foto");
 const ALTRA = opzione("--pagina");
+/** --avanti: una cosa che non torna si scrive, e la prova continua (per vedere tutto quello che una pagina guasta sbaglia). */
+const AVANTI = argomenti.includes("--avanti") && !!argomenti.splice(argomenti.indexOf("--avanti"), 1);
+const storte = [];
 /** Le macchine di GitHub disegnano tutto al processore: lì le attese sono più lunghe. */
 const PAZIENZA = Number(process.env.RELITTO_PAZIENZA) || 1;
-const DIST = path.join(RADICE, "app", "dist");
+/** RELITTO_DIST: un'altra pagina costruita (quella di prima, per vedere che la prova se ne accorge). */
+const DIST = process.env.RELITTO_DIST ? path.resolve(process.env.RELITTO_DIST) : path.join(RADICE, "app", "dist");
 
 // ------------------------------------------------------------------ la pagina costruita, servita com'è
 
@@ -123,6 +128,16 @@ class Giocatore {
     await e.tasto("Escape");
     await this.nelGioco();
   }
+  /** Dal menu, «Carica» e un posto con questo salvataggio dentro. */
+  async carica(testo, posto = 3) {
+    await this.metti(posto, testo);
+    // l'elenco dei posti si legge arrivando al menu: una partita di prima non c'era ancora
+    await this.e.manda("Page.reload");
+    await this.alMenu();
+    await this.clicca(".menu-voci button[data-voce='carica']");
+    await this.clicca(".salvataggi .posto", `^posto ${posto}`);
+    await this.nelGioco();
+  }
   posto(n) {
     return this.e.js(`(() => { const t = localStorage.getItem("relitto.salvataggio.${n}"); return t ? JSON.parse(t) : null; })()`);
   }
@@ -147,14 +162,23 @@ class Giocatore {
 }
 
 function pretendi(vero, che) {
-  if (!vero) throw new Error(che);
+  if (vero) return;
+  if (!AVANTI) throw new Error(che);
+  storte.push(che);
 }
 
-/** Il salvataggio di un percorso di collaudo giocato fino a un comando compreso (o per tanti comandi), fatto dal motore
- *  in Python: la pagina lo carica come il file di chi gioca. */
+/** Una fotografia di passaggio, se le si chiedono. */
+async function foto(e, nome) {
+  if (!FOTO) return;
+  mkdirSync(FOTO, { recursive: true });
+  await e.foto(path.join(FOTO, `${nome}.jpg`));
+}
+
+/** Il salvataggio di un percorso di collaudo giocato fino a un comando compreso (o per tanti comandi, o quanti ne dice una
+ *  funzione), fatto dal motore in Python: la pagina lo carica come il file di chi gioca. */
 async function salvataggio(ponte, percorso, fino) {
   const dati = await ponte.chiama("rel_percorso", path.join(RADICE, "collaudo", percorso));
-  const quanti = typeof fino === "number" ? fino : dati.comandi.indexOf(fino) + 1;
+  const quanti = typeof fino === "number" ? fino : typeof fino === "function" ? fino(dati.comandi) : dati.comandi.indexOf(fino) + 1;
   pretendi(quanti > 0, `${percorso}: il comando «${fino}» non c'è`);
   await ponte.chiama("rel_avvia", 1);
   for (const c of dati.comandi.slice(0, quanti)) await ponte.chiama("rel_comando", c);
@@ -217,6 +241,129 @@ const PROVE = {
     },
   },
 
+  /** I clic di chi ha l'abitudine del doppio clic, di chi mira all'orlo, di chi tiene premuto un tasto. */
+  gesti: {
+    che: "un doppio clic è una mossa sola, l'orlo basso dei pulsanti prende il clic, un tasto tenuto premuto preme una volta",
+    async gioca({ e, g, ponte }) {
+      await g.alMenu();
+      await g.carica(await salvataggio(ponte, "vivi.txt", 3));
+      const comandi = async () => (await g.stato()).partita.comandi;
+      const inizio = await comandi();
+      // «ovest», due volte in fretta: una stanza, non l'andata e il ritorno
+      for (const fra of [60, 200, 380]) {
+        const prima = (await comandi()).length;
+        const [verso] = await e.js("[...document.querySelectorAll('.ramo .baccello.bocca')].map((b) => b.dataset.chiave).filter((c) => /ovest|est$/.test(c))");
+        await g.clicca(`.ramo [data-chiave='${verso}']`, null, { volte: 2, fra });
+        await attendi(700);
+        const dopo = await comandi();
+        pretendi(dopo.length === prima + 1, `un doppio clic su «${verso}» (${fra} ms) ha giocato ${dopo.slice(prima).join(", ")}`);
+      }
+      // in stiva: il fiore di una cosa resta aperto; «aspetta» invece aspetta due volte
+      if ((await g.stato()).riassunto.stanza !== "stiva") await g.clicca(".ramo [data-chiave='uscita:ovest']");
+      await attendi(700);
+      await g.clicca(".ramo [data-chiave='cosa:tuta']", null, { volte: 2 });
+      await attendi(600);
+      pretendi(await e.js("document.querySelectorAll('.fiore.aperto .petalo').length > 2"), "un doppio clic su una cosa apre il fiore e lo richiude");
+      await e.tasto("Escape");
+      let prima = (await comandi()).length;
+      await g.clicca(".ramo [data-comando='aspetta']", null, { volte: 2 });
+      await attendi(600);
+      pretendi((await comandi()).length === prima + 2, "due clic in fretta su «aspetta» non aspettano due volte");
+      // l'orlo basso: il pulsante sale di poco sotto il mouse, e il clic non si perde
+      const orlo = await e.js("(() => { const r = document.querySelector(\".ramo [data-chiave='cosa:tuta']\").getBoundingClientRect(); return [r.left + r.width / 2, r.bottom]; })()");
+      for (const su of [1.5, 2.5]) {
+        await e.muovi(640, 200);
+        await attendi(250);
+        await e.muovi(orlo[0], orlo[1] - su);
+        await attendi(500);
+        await e.clic(orlo[0], orlo[1] - su);
+        await attendi(400);
+        pretendi(await e.js("!!document.querySelector('.fiore.aperto')"), `un clic a ${su} punti dall'orlo basso di un pulsante si perde`);
+        await e.tasto("Escape");
+        await attendi(200);
+      }
+      // «Salva» su un posto pieno: la domanda resta, e il posto non cambia
+      await g.metti(5, JSON.stringify({ ...(await g.posto(3)), creato: "2026-01-01T10:00:00.000Z" }));
+      await e.tasto("F5");
+      await g.raggiunge(".salvataggi .posto", "^posto 5");
+      const pieno = await e.finche(centro(".salvataggi .posto", "^posto 5"), "il posto 5");
+      await e.clic(...pieno);
+      const si = await e.finche(centro(".conferma [data-risposta='si']"), "«Sovrascrivere il posto 5?»");
+      await e.tasto("n");
+      await attendi(300);
+      // il punto comune ai due, se c'è: è lì che il secondo clic rispondeva da solo
+      const riquadro = await e.js("(() => { const b = [...document.querySelectorAll('.salvataggi .posto')].find((x) => /^posto 5/i.test(x.textContent.trim())).getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; })()");
+      const x = Math.min(Math.max(si[0], riquadro[0] + 4), riquadro[2] - 4), y = Math.min(Math.max(si[1], riquadro[1] + 4), riquadro[3] - 4);
+      await e.clic(x, y, { volte: 2, fra: 200 });
+      await attendi(600);
+      pretendi((await g.posto(5)).creato.startsWith("2026-01-01"), "un doppio clic su un posto pieno lo sovrascrive senza chiedere");
+      pretendi(await e.js("!!document.querySelector('.conferma')"), "la domanda «Sovrascrivere?» non è rimasta");
+      await e.tasto("n");
+      await e.tasto("Escape");
+      await e.tasto("Escape");
+      // «Torna al gioco» torna al gioco, e non disfa niente
+      prima = (await comandi()).length;
+      await g.clicca(".comandi-app button", "^menu");
+      await g.clicca(".voci-pausa button", "^ricomincia");
+      await g.clicca(".conferma [data-risposta='no']", null, { volte: 2, fra: 200 });
+      await attendi(500);
+      pretendi(await e.js("!document.querySelector('.velo-pannello')"), "«Torna al gioco» lascia aperta la pausa");
+      pretendi((await comandi()).length === prima, "un doppio clic su «Torna al gioco» ha cambiato la partita");
+      // davanti all'Anziano: il doppio clic su «[Resta.]» non salta l'ultima voce
+      await g.carica(await salvataggio(ponte, "vivi.txt", "[Chiudi gli occhi e lascia andare.]"));
+      await g.clicca(".dialogo .semi button", "Resta", { volte: 2, fra: 200 }, 12000);
+      await attendi(900);
+      pretendi(/Apri gli occhi/.test(await e.js("document.querySelector('.dialogo .semi')?.innerText ?? ''")), "un doppio clic su «[Resta.]» salta l'ultima voce");
+      // Invio tenuto premuto su «Nuova partita»: la domanda resta lì
+      await e.tasto("Escape");
+      await g.clicca(".voci-pausa button", "^menu principale");
+      await e.finche(centro(".menu-voci button[data-voce='nuova']"), "il menu");
+      await e.js("document.querySelector(\".menu-voci button[data-voce='nuova']\").focus()");
+      await e.tasto("Enter", { ripetizioni: 8 });
+      await attendi(400);
+      pretendi(await e.js("!!document.querySelector('.conferma') && !document.querySelector('.intro')"), "Invio tenuto premuto su «Nuova partita» risponde da solo «Comincia»");
+      return `${inizio.length} comandi di partenza`;
+    },
+  },
+
+  /** Su uno schermo da portatile non tutto quello che si porta sta sul filo: in vista restano le cose che servono, quelle dietro
+   *  «+N» si accendono come le altre, e chi le apre legge di che cosa è il menu. */
+  portatile: {
+    che: "a 1280 × 720 le chiavi si vedono davanti alla Grande Porta, e quello che sta dietro «+N» si accende e dice il suo nome",
+    async gioca({ e, g, ponte }) {
+      await g.alMenu();
+      await g.carica(await salvataggio(ponte, "vivi.txt", (c) => c.indexOf("usa il seme sulla grande porta")));
+      const portate = await e.js("document.querySelectorAll('.ramo .baccello.con-te:not(.piu)').length");
+      for (const chiave of ["seme", "stele", "nucleo"]) {
+        const dietro = await e.js(`[...document.querySelectorAll(".ramo [data-nascosti]")].some((b) => b.dataset.nascosti.split(/ (?=cosa:)/).includes("cosa:${chiave}"))`);
+        pretendi(!dietro, `davanti alla Grande Porta «${chiave}» sta dietro «+N»`);
+      }
+      await foto(e, "porta");
+      // una cosa dietro «+N»: aperto il suo menu, al posto di «+N» c'è il suo nome
+      const dietro = await e.js("document.querySelector('.ramo [data-nascosti]')?.dataset.nascosti.split(/ (?=cosa:)/)[0].slice(5) ?? null");
+      if (dietro) {
+        pretendi(await e.js("!!document.querySelector('.ramo [data-nascosti]').title"), "«+N» non dice i nomi di quello che nasconde");
+        await g.clicca(".ramo [data-avvia='altri']");
+        await g.clicca(`.fiore .petalo[data-chiave='cosa:${dietro}']`);
+        await attendi(500);
+        pretendi(await e.js("!!document.querySelector('.ramo .nome-dietro.aperto')?.textContent.trim()"), `aperto «${dietro}» da «+N», niente dice di che cosa è il menu`);
+        await foto(e, "dietro");
+        await e.tasto("Escape");
+      }
+      // il cristallo si sveglia con il dispositivo medico, un passo obbligato: «tocca una cosa accesa», e lui è acceso
+      await g.carica(await salvataggio(ponte, "vivi.txt", "prendi il cristallo"));
+      await g.clicca(".ramo [data-chiave='cosa:dispositivo medico']");
+      await g.clicca(".fiore .petalo", "^usa con");
+      await attendi(500);
+      const spenti = await e.js("[...document.querySelectorAll('.ramo [data-comando]')].filter((b) => b.style.visibility !== 'hidden' && !b.classList.contains('possibile')).map((b) => b.textContent.trim())");
+      pretendi(!spenti.length, `«tocca una cosa accesa», e si possono toccare anche queste, spente: ${spenti.join(", ")}`);
+      await foto(e, "cristallo");
+      await g.clicca(".ramo .possibile", "^il cristallo$");
+      await e.finche("/tiepido/.test(document.querySelector('.turno.attuale').innerText)", "il cristallo sveglio", 5000 * PAZIENZA);
+      return `${portate} cose portate`;
+    },
+  },
+
   /** Le scene dei finali partono, con le loro immagini: ne basta una che manca, e la scena si ritira in silenzio. */
   scene: {
     che: "le scene dei sei finali caricano tutte le loro immagini e partono",
@@ -249,6 +396,7 @@ async function una(nome, ponte) {
     const detto = await prova.gioca({ e, g: new Giocatore(e), sito, ponte });
     pretendi(!e.errori.length, "la pagina ha dato errori");
     pretendi(!server.mancanti.size, `file che la pagina ha chiesto e che non ci sono: ${[...server.mancanti].slice(0, 5).join(", ")}`);
+    if (storte.length) throw new Error(storte.splice(0).join("\n     "));
     console.log(`[OK] ${nome}: ${prova.che} (${detto ? `${detto}; ` : ""}${((Date.now() - t0) / 1000).toFixed(0)} s)`);
     return true;
   } catch (x) {
@@ -271,7 +419,7 @@ if (ignote.length) {
   console.log(`prove che non conosco: ${ignote.join(", ")}. Ci sono: ${Object.keys(PROVE).join(", ")}`);
   process.exit(2);
 }
-if (!ALTRA) {
+if (!ALTRA && !process.env.RELITTO_DIST) {
   const vecchia = existsSync(DIST) ? await costruitaDopo() : "app/dist non c'è";
   if (vecchia) {
     console.log(`${vecchia}: prima «npm --prefix app run build»`);

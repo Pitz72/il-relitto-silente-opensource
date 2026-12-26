@@ -172,7 +172,9 @@ export function trovaSuggerimenti(
       } else if (voce) {
         s.comando = voce.comando;
         s.dove = "cosa";
-      } else if (menu.attrezzi.some((a) => a.verbi.some((x) => x.verbo === v.verbo))) {
+      } else if (!cosa && menu.attrezzi.some((a) => a.verbi.some((x) => x.verbo === v.verbo))) {
+        // l'attrezzo in mano solo se la frase non nomina una cosa: riletto il cilindro, «ANALIZZALO» metteva in mano il
+        // multiscanner, e fra le cose accese il cilindro non c'era (revisione 44, AZI-8). L'indizio resta scritto, spento
         s.dove = "attrezzo";
       }
       const chiave = `${s.verbo}|${s.comando ?? s.frase}`;

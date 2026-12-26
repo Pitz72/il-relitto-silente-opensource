@@ -84,6 +84,10 @@
 }
 .baccello:hover, .baccello.aperto { border-color: var(--vena-2); box-shadow: 0 0 2.2cqw color-mix(in srgb, var(--vena-2) 32%, transparent); }
 [data-movimento="pieno"] .baccello:hover, [data-movimento="pieno"] .baccello.aperto { transform: translate(-50%, -58%); }
+/* il pulsante sale di poco sotto il mouse, e con lui saliva la zona che lo sente: chi arrivava sull'orlo basso ne
+   restava fuori, il pulsante ridiscendeva e risaliva dieci volte al secondo, e il clic si perdeva (revisione 44, INT-3).
+   La zona resta giù quanto lui sale; quello che si vede non cambia */
+.baccello::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; bottom: -16%; }
 /* «Testo: grande» (revisione 37, L8; l'autore, 25 novembre 2026): i pulsanti in basso restano della loro misura,
    e quello sotto il mouse si ingrandisce di un terzo, lì dov'è, sopra i vicini. Niente altro si sposta: è una
    trasformazione, e la disposizione del ramo non la vede. Vicino al bordo dello schermo cresce verso l'interno
@@ -118,6 +122,8 @@
 .baccello.in-mano { border-color: var(--accento-2); color: var(--accento-2); border-style: solid; }
 .baccello.piu { font-family: var(--mono); font-size: calc(var(--corpo-ramo) * .88 * var(--scala, 1)); color: var(--tenue); }
 .baccello.piu.misura { visibility: hidden; left: -9999px; top: 0; }
+/* il nome di una cosa che sta dietro «+N», finché il suo fiore è aperto: copre il vicino, e se ne va con il fiore */
+.baccello.nome-dietro { z-index: 4; }
 .baccello.scelta { font-size: calc(var(--corpo-ramo) * 1.05); padding: .6em 1.3em; }
 
 /* accesi dai suggerimenti, possibili (Usa con…, un attrezzo in mano), spenti */
@@ -131,7 +137,7 @@
   0%, 100% { box-shadow: 0 0 1.2cqw color-mix(in srgb, var(--accento-2) 25%, transparent); }
   50% { box-shadow: 0 0 3cqw color-mix(in srgb, var(--accento-2) 55%, transparent); }
 }
-.baccello.possibile { border-color: var(--accento-2); border-style: solid; color: var(--accento-2); box-shadow: 0 0 2cqw color-mix(in srgb, var(--accento-2) 30%, transparent); }
+.baccello.possibile, .petalo.possibile { border-color: var(--accento-2); border-style: solid; color: var(--accento-2); box-shadow: 0 0 2cqw color-mix(in srgb, var(--accento-2) 30%, transparent); }
 .baccello.spento { opacity: .32; }
 
 /* l'acciaio: targhette squadrate, mono, ambra quando accese */
@@ -146,7 +152,7 @@
 }
 .ramo[data-forma="acciaio"] .baccello.bocca::before { border-radius: 1px; background: var(--accento); width: .5em; height: .5em; }
 .ramo[data-forma="acciaio"] .baccello.acceso, .ramo[data-forma="acciaio"] .petalo.acceso { background: var(--accento-2); color: #120d08; border-color: var(--accento-2); box-shadow: none; }
-.ramo[data-forma="acciaio"] .baccello.possibile { background: color-mix(in srgb, var(--accento-2) 18%, var(--lamina-1)); box-shadow: none; }
+.ramo[data-forma="acciaio"] .baccello.possibile, .ramo[data-forma="acciaio"] .petalo.possibile { background: color-mix(in srgb, var(--accento-2) 18%, var(--lamina-1)); box-shadow: none; }
 
 /* «Usa con…», un attrezzo in mano: che cosa si sta facendo */
 .scelta-in-corso {

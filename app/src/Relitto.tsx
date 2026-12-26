@@ -38,6 +38,7 @@ import type { Avanzamento } from "./menu/avanzamento";
 import { avviaSuono, menuSuono, mixSuono, suonaTocco, suonoVivo, vociDelFinale } from "./gioco/suono";
 import { battuteDelTesto, CON_LA_SCENA, DEL_COMPUTER, frasiDi, haLaScena, type Battuta, type FinaleInScena } from "./finali/frasi";
 import { gestoDelClic } from "./gioco/tocco";
+import { clicDiTroppo } from "./gioco/gesti";
 import { archivio, type Posto } from "./gioco/salvataggi";
 import type { Inizio } from "./gioco/Gioco";
 import { Avviso, Conferma, PannelloOpzioni, Salvataggi, useAvviso, type Domanda } from "./gioco/pannelli/Pannelli";
@@ -588,6 +589,12 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
       data-forma="membrana"
       {...attributiSchermo(opzioni, ridotto)}
       onClickCapture={(e) => {
+        // un doppio clic è un clic solo, come nel gioco: il secondo cadeva sulla domanda, o sulla schermata, appena comparsa
+        if (clicDiTroppo(e)) {
+          e.stopPropagation();
+          e.preventDefault();
+          return;
+        }
         // il tocco sul pulsante, anche nel menu (bibbia sonora, §5.8): tutto membrana
         const g = gestoDelClic(e.target);
         if (g) void suonaTocco(g);

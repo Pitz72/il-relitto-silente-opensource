@@ -23,6 +23,7 @@
 //  ci sono il velo, il rientro nella lente e l'orologio.
 // ============================================================================
 import { useEffect, useRef } from "react";
+import { gestoSulMomento } from "../gesti";
 import { cicloA, FOTOGRAMMI } from "../ritmo";
 import { blocca, cubica, disegnaMappa, morbido } from "./disegnaMappa";
 import { DURATA, TEMPI } from "./mappa";
@@ -94,10 +95,14 @@ export default function MappaStellare({ onFine }: { onFine: () => void }) {
 
     const ferma = cicloA(FOTOGRAMMI, disegna);
     // un clic o un tasto: subito al ritiro (e il gesto non arriva al gioco che sta sotto)
+    const nato = performance.now();
     const salta = (e: Event) => {
+      const ora = performance.now();
+      const gesto = gestoSulMomento(e, ora - nato);
+      if (gesto === "lascia") return;
       e.stopPropagation();
       e.preventDefault();
-      const ora = performance.now();
+      if (gesto === "ferma") return;
       if (da !== null && (ora - da) / 1000 < TEMPI.ritiro) da = ora - TEMPI.ritiro * 1000;
     };
     addEventListener("keydown", salta, true);

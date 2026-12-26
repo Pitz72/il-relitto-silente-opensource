@@ -180,3 +180,9 @@ test("i nomi toccabili: la prima volta, mai dentro una parentesi attenuata", () 
   assert.deepEqual(p.segmenti.filter((s) => s.tipo === "nome").map((s) => [s.testo, s.cosa]), [["arnese", "risuonatore"], ["nicchia", "nicchia"]]);
   assert.equal(p.segmenti.map((s) => s.testo).join(""), tipografico(e[0].testo));
 });
+
+test("una domanda del motore resta a schermo quando nessun pulsante la mostra (revisione 44, AZI-4)", () => {
+  const eventi = [{ tipo: "domanda", testo: "Con cosa vuoi usarla?" }] as unknown as Evento[];
+  assert.equal(blocchiDelTurno(eventi, { fase: "gioco" }).length, 1, "nel gioco il turno non resta muto");
+  for (const fase of ["conferma", "scelta", "dialogo", undefined]) assert.equal(blocchiDelTurno(eventi, { fase }).length, 0, `in ${fase} la mostrano i pulsanti`);
+});

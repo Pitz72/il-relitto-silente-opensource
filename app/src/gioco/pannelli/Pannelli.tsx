@@ -85,8 +85,8 @@ export interface Domanda {
 export function Conferma({ domanda, forma, chiudi }: { domanda: Domanda; forma: Forma; chiudi: () => void }) {
   useEffect(() => {
     const tasto = (e: KeyboardEvent) => {
-      // con Ctrl, Alt o Meta non è una risposta (revisione 37, L4)
-      if (e.ctrlKey || e.altKey || e.metaKey) return;
+      // con Ctrl, Alt o Meta non è una risposta (revisione 37, L4), e nemmeno un tasto tenuto premuto da prima
+      if (e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
       const k = e.key.toLowerCase();
       if (k === "s") {
         e.preventDefault();
@@ -244,14 +244,21 @@ export function Salvataggi({
   const ordine = (p: Posto) => (p.posto === "automatico" ? -1 : POSTI.indexOf(p.posto as IdPosto));
   const spento = (p: Posto) => modo === "carica" && (!p.presente || !p.leggibile);
   const ordinati = [...elenco].sort((a, b) => ordine(a) - ordine(b));
-  // il fuoco va sul primo posto che si può scegliere, non sul primo dell'elenco
+  // il fuoco va sul primo posto che si può scegliere, non sul primo dell'elenco. L'elenco arriva un attimo dopo il
+  // pannello, che intanto l'ha messo su «chiudi»: F5 e Invio chiudevano, e non si era salvato niente (revisione 44, GIO-9)
   const primoUsabile = ordinati.findIndex((p) => !spento(p));
+  const postiRef = useRef<HTMLDivElement>(null);
+  const letti = posti !== null;
+  useEffect(() => {
+    const ora = document.activeElement;
+    if (letti && (!ora || ora === document.body || ora.classList.contains("chiudi"))) postiRef.current?.querySelector<HTMLElement>("[data-primo]")?.focus({ preventScroll: true });
+  }, [letti]);
   return (
     <Pannello forma={forma} titolo={modo === "salva" ? "Salva la partita" : "Carica una partita"} classe="salvataggi">
       {!posti ? (
         <p className="sotto">Lettura dei posti…</p>
       ) : (
-        <div className="posti">
+        <div className="posti" ref={postiRef}>
           {ordinati.map((p, i) => {
             const vuoto = !p.presente;
             const disabilitato = spento(p);

@@ -173,11 +173,29 @@ const coseFinte = [cosaFinta("nicchia", "La nicchia"), cosaFinta("batteria", "La
 test("i baccelli: le uscite, le cose, le azioni; sotto gli attrezzi della tuta e ciò che porti", () => {
   const f = baccelliDi(modelloFinto, coseFinte);
   assert.deepEqual(f.alto.map((g) => g.nome), ["uscite", "qui", "azioni"]);
-  assert.deepEqual(f.basso.map((g) => [g.nome, g.baccelli.map((b) => b.etichetta)]), [["attrezzi", ["multiscanner"]], ["con te", ["la batteria", "la taglierina"]]]);
-  assert.equal(f.basso[1].baccelli[1].attrezzo, "taglierina", "la taglierina è una cosa e un attrezzo");
+  assert.deepEqual(f.basso.map((g) => [g.nome, g.baccelli.map((b) => b.etichetta)]), [["attrezzi", ["multiscanner"]], ["con te", ["la taglierina", "la batteria"]]]);
+  assert.equal(f.basso[1].baccelli[0].attrezzo, "taglierina", "la taglierina è una cosa e un attrezzo");
   assert.equal(f.alto[0].baccelli[0].titolo, "verso corridoio principale");
   assert.equal(nomeDi({ nome: "L'arca biologica", etichetta: "" }), "l’arca biologica");
   assert.equal(nomeDi({ nome: "Yusuf", etichetta: "" }), "Yusuf");
+});
+
+test("con te: prima le cose del relitto, in fondo quelle di casa; con poca aria, la cella davanti a tutte (revisione 44, INT-1)", () => {
+  const porta = ["chiavetta", "tuta", "taglierina", "batteria", "cella di riserva", "visore", "faro del casco", "tavoletta", "seme", "cristallo", "sintonizzatore", "disco", "stele", "nucleo", "una cosa nuova"];
+  const m: ModelloAzione = { ...modelloFinto, conTe: porta.map((id) => menu(id, true, [voce("esamina", "base", `esamina ${id}`)])) };
+  const inFila = (aria: number | null) => baccelliDi(m, porta.map((id) => cosaFinta(id, id, true)), aria).basso.find((g) => g.nome === "con te")!.baccelli.map((b) => b.cosa);
+  const fila = inFila(80);
+  assert.equal(fila.length, porta.length, "nessuna si perde");
+  assert.deepEqual(fila.slice(0, 7), ["seme", "stele", "nucleo", "disco", "tavoletta", "cristallo", "sintonizzatore"]);
+  assert.deepEqual(fila.slice(-4), ["chiavetta", "batteria", "tuta", "visore"]);
+  assert.ok(fila.indexOf("una cosa nuova") > fila.indexOf("sintonizzatore") && fila.indexOf("una cosa nuova") < fila.indexOf("faro del casco"), "una cosa che l'elenco non conosce sta con quelle del relitto");
+  assert.equal(inFila(39)[0], "cella di riserva");
+  assert.notEqual(inFila(40)[0], "cella di riserva");
+  // ogni nome dell'elenco è una cosa della storia: rinominata lì, qui finirebbe fra quelle che non conosce
+  const storia = ["santamaria", "ingresso", "corridoio", "vita", "tecnica", "equipaggio", "memoria", "ponte", "aria", "relitto"].map((f) => readFileSync(new URL(`../../relitto-silente/${f}.fav`, import.meta.url), "utf8")).join("\n");
+  const azioni = readFileSync(new URL("../src/gioco/ramo/azioni.ts", import.meta.url), "utf8");
+  const elenco = [.../const ORDINE_CON_TE = \[([\s\S]*?)\];/.exec(azioni)![1].matchAll(/"([^"]+)"/g)].map((x) => x[1]);
+  for (const id of elenco) assert.match(storia, new RegExp(`(?:^|\\n)(?:Il|Lo|La|I|Le|L')\\s*${id} (?:è|sono) `, "i"), `«${id}» non è una cosa della storia`);
 });
 
 test("i petali: la base vicino, gli attrezzi fuori; Usa con…; l'attrezzo in mano; i costi imparati", () => {

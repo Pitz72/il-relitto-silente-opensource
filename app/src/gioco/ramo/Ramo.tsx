@@ -33,6 +33,8 @@ interface Props {
   /** «altri» apre il gruppo nascosto di un filo */
   apriAltri: (filo: Filo, gruppo: string) => void;
   altri: { filo: Filo; gruppo: string } | null;
+  /** l'aria sul visore, se si legge: quando è poca la cella di riserva passa davanti */
+  aria?: number | null;
   /** la protezione vitale: l'ascolto e la traduzione sono spenti */
   canaliChiusi?: boolean;
   /** il carattere scelto nelle opzioni: quando cambia i baccelli si rimisurano */
@@ -46,8 +48,8 @@ interface Pezzo extends Baccello {
 
 const STRINGI = "+";
 
-export default function Ramo({ modello, cose, forma, selezione, accesi, costi, palco, azione, apriAltri, altri, canaliChiusi = false, scrittura = "" }: Props) {
-  const fili = useMemo(() => baccelliDi(modello, cose), [modello, cose]);
+export default function Ramo({ modello, cose, forma, selezione, accesi, costi, palco, azione, apriAltri, altri, aria = null, canaliChiusi = false, scrittura = "" }: Props) {
+  const fili = useMemo(() => baccelliDi(modello, cose, aria), [modello, cose, aria]);
   const pezzi: Pezzo[] = useMemo(
     () => (["alto", "basso"] as Filo[]).flatMap((filo) => fili[filo].flatMap((g) => g.baccelli.map((b) => ({ ...b, filo, gruppo: g.nome })))),
     [fili],
@@ -333,12 +335,20 @@ export default function Ramo({ modello, cose, forma, selezione, accesi, costi, p
               })}
           </div>
         ))}
-        {piu.map((x) => (
+        {piu.map((x) => {
+          // aperta una cosa che sta qui dietro, al posto di «+7» c'è il suo nome, acceso come il pulsante di una cosa in
+          // vista: prima il fiore restava appeso a «+7», e niente diceva di quale cosa fosse (revisione 44, INT-7). Cresce
+          // verso sinistra, dal bordo destro del «+N»
+          const sua = aperta ? x.nascosti.find((b) => b.cosa === aperta) : undefined;
+          const largo = sua ? (((misure.current.get(sua.chiave)?.offsetWidth ?? 0) - (misure.current.get("misura:+")?.offsetWidth ?? 0)) * x.scala) / 2 : 0;
+          return (
           <button
             key={`piu:${x.filo}:${x.gruppo}`}
             type="button"
-            className={`baccello piu ${x.gruppo === "con te" ? "con-te" : ""} ${altri?.gruppo === x.gruppo && altri.filo === x.filo ? "aperto" : ""} ${x.nascosti.some((b) => accesi.has(b.chiave)) ? "acceso" : ""}`}
-            style={{ left: x.x, top: x.y, ["--scala" as string]: x.scala }}
+            className={`baccello ${sua ? "nome-dietro" : "piu"} ${x.gruppo === "con te" ? "con-te" : ""} ${sua || (altri?.gruppo === x.gruppo && altri.filo === x.filo) ? "aperto" : ""} ${scegliendo ? "spento" : x.nascosti.some((b) => accesi.has(b.chiave)) ? "acceso" : ""}`}
+            style={{ left: x.x - Math.max(0, largo), top: x.y, ["--scala" as string]: x.scala }}
+            // i nomi di quello che c'è dietro, per chi ci passa sopra con il mouse
+            title={sua ? undefined : x.nascosti.map((b) => b.etichetta).join(", ")}
             aria-haspopup="menu"
             data-avvia="altri"
             data-nascosti={x.nascosti.map((b) => b.chiave).join(" ")}
@@ -346,14 +356,14 @@ export default function Ramo({ modello, cose, forma, selezione, accesi, costi, p
             aria-label={`altre ${x.nascosti.length} cose: ${x.nascosti.map((b) => b.etichetta).join(", ")}`}
             onClick={(e) => {
               e.stopPropagation();
-              if (altri?.gruppo === x.gruppo && altri.filo === x.filo) azione({ tipo: "chiudi" });
+              if (sua || scegliendo || (altri?.gruppo === x.gruppo && altri.filo === x.filo)) azione({ tipo: "chiudi" });
               else apriAltri(x.filo, x.gruppo);
             }}
           >
-            {STRINGI}
-            {x.nascosti.length}
+            {sua ? <span className="baccello-testo">{sua.etichetta}</span> : `${STRINGI}${x.nascosti.length}`}
           </button>
-        ))}
+          );
+        })}
         {/* il campione del «+N», per misurarlo */}
         <span
           className="baccello piu misura"
@@ -406,7 +416,9 @@ export default function Ramo({ modello, cose, forma, selezione, accesi, costi, p
                 data-chiave={p.chiave}
                 data-comando={p.azione.tipo === "comando" ? p.azione.comando : undefined}
                 data-avvia={p.azione.tipo !== "comando" ? p.azione.tipo : undefined}
-                className={`petalo anello-${posto?.anello ?? p.anello} ${p.comando && accesi.has(`comando:${p.comando}`) ? "acceso" : ""}${chiuso ? " chiuso" : ""}`}
+                // i bersagli che stanno dietro «+N» si accendono come quelli in vista: «tocca una cosa accesa» vale anche per
+                // loro (revisione 44, INT-2: il cristallo, un passo obbligato, restava bianco)
+                className={`petalo anello-${posto?.anello ?? p.anello} ${scegliendo ? "possibile" : p.comando && accesi.has(`comando:${p.comando}`) ? "acceso" : ""}${chiuso ? " chiuso" : ""}`}
                 disabled={chiuso}
                 title={chiuso ? MOTIVO_CANALI : undefined}
                 aria-label={chiuso ? `${p.etichetta}: ${MOTIVO_CANALI.toLowerCase()}` : undefined}

@@ -11,6 +11,7 @@ import { anteprimaWilliam } from "../suono";
 import { SOSTA } from "../racconto";
 import { presaDellaRisposta } from "../racconto-tabella";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { gestoSulMomento } from "../gesti";
 import { cicloA, FOTOGRAMMI } from "../ritmo";
 import type { Forma } from "../../stile/atmosfere";
 import type { SceltaModello } from "../../azione/modello";
@@ -39,6 +40,8 @@ interface Props {
   nodo?: string | null;
   /** le animazioni dei momenti sono accese (la scheda «Grafica», «Apparizioni») */
   momenti?: boolean;
+  /** un pannello, una domanda o il cartello d'atto sono aperti sopra il colloquio: il fuoco è loro */
+  coperto?: boolean;
 }
 
 /** I nodi in cui l'Anziano non c'è più: sul sostegno c'è il seme (ponte.fav). */
@@ -46,7 +49,7 @@ const SENZA_FIGURA = ["dissolvenza", "ultima voce"];
 
 const CHI: Record<string, string> = { anziano: "l’Anziano", yusuf: "Yusuf", eco: "l’eco" };
 
-export default function Dialogo({ personaggio, blocchi, detto, scelte, forma, ridotto, scegli, riga, arrivo, nodo = null, momenti = true }: Props) {
+export default function Dialogo({ personaggio, blocchi, detto, scelte, forma, ridotto, scegli, riga, arrivo, nodo = null, momenti = true, coperto = false }: Props) {
   const primoSeme = useRef<HTMLButtonElement>(null);
   // La voce di William sulle risposte (documento 41, come nel Viaggiatore): fermandosi un terzo di secondo con il
   // mouse su una risposta, o arrivandoci con la tastiera, William la dice; mai sopra chi parla (lo decide il motore).
@@ -116,29 +119,43 @@ export default function Dialogo({ personaggio, blocchi, detto, scelte, forma, ri
   const tipo = apparizione?.tipo ?? null;
   useEffect(() => {
     if (formata || !tipo) return;
-    const subito = () => {
+    const nato = performance.now();
+    // il tasto che salta l'animazione si ferma qui: le parole non ci sono ancora, e «1» o Invio sceglievano già una
+    // risposta che nessuno aveva letto (revisione 44, GIO-9)
+    const subito = (e: Event) => {
+      const gesto = gestoSulMomento(e, performance.now() - nato);
+      if (gesto === "lascia") return;
+      if (e.type === "keydown") {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      if (gesto === "ferma") return;
       setSalta((n) => n + 1);
       setFinita(numero);
     };
-    addEventListener("keydown", subito);
-    addEventListener("pointerdown", subito);
+    addEventListener("keydown", subito, true);
+    addEventListener("pointerdown", subito, true);
     // se il disegno non gira (la finestra nascosta, la tela che non parte) le parole arrivano lo stesso
     const comunque = setTimeout(() => setFinita(numero), (DURATA[tipo] + 2.5) * 1000);
     return () => {
-      removeEventListener("keydown", subito);
-      removeEventListener("pointerdown", subito);
+      removeEventListener("keydown", subito, true);
+      removeEventListener("pointerdown", subito, true);
       clearTimeout(comunque);
     };
   }, [formata, numero, tipo]);
   // solo nello sviluppo: un clic sulla figura rifà il momento, con le parole che aspettano
   const rivedi = import.meta.env.DEV && personaggio === "anziano" && !ridotto ? (quale: Momento) => setApparizione((a) => ({ tipo: quale, n: (a?.n ?? 0) + 1 })) : undefined;
-  // il fuoco sul primo seme a ogni battuta nuova (e quando le parole arrivano)
+  // il fuoco sul primo seme a ogni battuta nuova (e quando le parole arrivano); mai sotto un pannello, dove Invio
+  // sceglieva una risposta che non si vedeva (revisione 44, GIO-9): lo prende quando si chiude, se nessuno ce l'ha
+  const colFuoco = useRef<string | null>(null);
   useEffect(() => {
-    if (formata && primoSeme.current) {
-      sostaRef.current.daCodice = true;
-      primoSeme.current.focus({ preventScroll: true });
-    }
-  }, [chiave, formata]);
+    if (!formata || coperto || !primoSeme.current) return;
+    const ora = document.activeElement;
+    if (colFuoco.current === chiave && ora instanceof HTMLElement && ora.closest(".dialogo")) return;
+    colFuoco.current = chiave;
+    sostaRef.current.daCodice = true;
+    primoSeme.current.focus({ preventScroll: true });
+  }, [chiave, formata, coperto]);
   const battute = blocchi.filter((b) => b.tipo === "dialogo");
   const narrazione = blocchi.filter((b) => b.tipo === "paragrafo");
   return (

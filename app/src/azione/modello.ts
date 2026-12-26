@@ -207,10 +207,13 @@ function menuDi(c: Cosa, verbi: Map<string, VerboPulsante>, attrezzi: Set<string
   else if (c.prendibile || ha("prendi")) aggiungi("prendi", "base");
   aggiungi("parla", "dialogo");
   aggiungi("chiedi", "dialogo");
+  // «Apri» su una cosa già aperta rispondeva «Non si apre.», e «Chiudi» compariva su ogni cosa aperta senza che niente si
+  // chiudesse mai (230 volte su 230; revisione 44, AZI-12): si chiude quello che ha una regola, o che l'autore ha detto
+  // apribile
   const aperta = c.radici.includes("apert");
-  const chiusa = c.radici.includes("chius") || c.radici.includes("apribil");
-  if (ha("apri") || (chiusa && !aperta)) aggiungi("apri", "base");
-  if (ha("chiudi") || aperta) aggiungi("chiudi", "base");
+  const apribile = c.radici.includes("apribil");
+  if (!aperta && (ha("apri") || c.radici.includes("chius") || apribile)) aggiungi("apri", "base");
+  if (ha("chiudi") || (aperta && apribile)) aggiungi("chiudi", "base");
   if (ha("usa")) aggiungi("usa", "base", "solo");
   if (c.con_te || inCoppia("usa")) aggiungi("usa", "base", "con", "Usa con…");
   if (ha("metti") || inCoppia("metti")) aggiungi("metti", "base", "con", "Metti…");
@@ -225,6 +228,8 @@ function menuDi(c: Cosa, verbi: Map<string, VerboPulsante>, attrezzi: Set<string
   //    situazione stanno in «Azioni», non sulle cose: «ricarica la tuta»)
   for (const v of verbi.values()) {
     if (VERBI_DI_BASE.has(v.verbo) || VERBI_DEGLI_ATTREZZI.has(v.verbo) || VERBI_DI_SITUAZIONE.has(v.verbo)) continue;
+    // «Togli» solo su quello che si ha addosso (revisione 44, M12-11)
+    if (v.verbo === "togli" && !c.radici.includes("vestit")) continue;
     if (ha(v.verbo) || inCoppia(v.verbo)) aggiungi(v.verbo, "autore");
   }
   return { id: c.id, etichetta: c.etichetta, conTe: c.con_te, personaggio: c.personaggio, stato: c.radici.join(" "), voci };

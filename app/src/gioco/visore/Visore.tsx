@@ -11,6 +11,7 @@
 //  multiscanner, disegnate in codice stanza per stanza (scansioni/).
 // ============================================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { gestoSulMomento } from "../gesti";
 import { cicloA, FOTOGRAMMI } from "../ritmo";
 import { romano } from "../../lib/italiano";
 import type { Turno } from "../../motore/tipi";
@@ -427,7 +428,20 @@ function Mappa({ turno, acciaio }: { turno: Turno; acciaio: boolean }) {
 export function CartelloAtto({ atto, titolo, acciaio, chiudi }: { atto: number; titolo: string; acciaio: boolean; chiudi: () => void }) {
   useEffect(() => {
     const t = setTimeout(chiudi, 2600);
-    return () => clearTimeout(t);
+    // finché c'è lui, il primo tasto lo chiude e basta: prima giocava una mossa in una stanza che non si vedeva ancora
+    // (revisione 44, GIO-9)
+    const tasto = (e: KeyboardEvent) => {
+      const gesto = gestoSulMomento(e, Infinity);
+      if (gesto === "lascia") return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (gesto === "salta") chiudi();
+    };
+    addEventListener("keydown", tasto, true);
+    return () => {
+      clearTimeout(t);
+      removeEventListener("keydown", tasto, true);
+    };
   }, [chiudi]);
   return (
     <div className={`cartello-atto${acciaio ? " acciaio" : ""}`} role="status" onClick={chiudi}>

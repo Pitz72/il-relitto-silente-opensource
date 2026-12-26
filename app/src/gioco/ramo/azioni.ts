@@ -100,8 +100,29 @@ const TITOLI: Baccello = {
   tasto: null,
 };
 
-/** I baccelli dei due fili. */
-export function baccelliDi(m: ModelloAzione, cose: readonly Cosa[]): Fili {
+/** L'ordine delle cose che porti (revisione 44, INT-1). Quando il filo è pieno si nasconde la coda, e nell'ordine della
+ *  storia vengono prima le cose di casa: dietro «+7» finivano sempre quelle trovate nel relitto, proprio nella stanza in cui
+ *  servono (a 1280 × 720 il seme, la Stele e il Nucleo davanti alla Grande Porta, il cristallo davanti al generatore).
+ *  Prima le tre chiavi e quello che apre la strada, poi le voci, poi quello che si usa dovunque, in fondo quello che è
+ *  servito a bordo. Una cosa che qui non c'è sta con quelle del relitto. */
+const ORDINE_CON_TE = [
+  "seme", "stele", "nucleo", "disco", "tavoletta", "cristallo", "dispositivo medico",
+  "sintonizzatore", "risuonatore", "sonaglio", "cilindro mnemonico", "lastra dati",
+  "faro del casco", "bengala", "cella di riserva", "taglierina",
+  "chiavetta", "batteria", "tuta", "cavo di sicurezza", "visore",
+];
+const DEL_RELITTO = ORDINE_CON_TE.indexOf("lastra dati") + 0.5;
+/** Sotto questa aria la cella di riserva passa davanti a tutto. */
+const POCA_ARIA = 40;
+
+function postoConTe(id: string, aria: number | null): number {
+  if (id === "cella di riserva" && aria !== null && aria < POCA_ARIA) return -1;
+  const i = ORDINE_CON_TE.indexOf(id);
+  return i < 0 ? DEL_RELITTO : i;
+}
+
+/** I baccelli dei due fili. `aria`: quella che si legge sul visore, se c'è. */
+export function baccelliDi(m: ModelloAzione, cose: readonly Cosa[], aria: number | null = null): Fili {
   const nome = (id: string) => {
     const c = cose.find((x) => x.id === id);
     return c ? nomeDi(c) : id;
@@ -154,7 +175,7 @@ export function baccelliDi(m: ModelloAzione, cose: readonly Cosa[]): Fili {
       tipo: "attrezzo",
       attrezzo: a.id,
     }));
-  const conTe: Baccello[] = m.conTe.map((c) => {
+  const conTe: Baccello[] = [...m.conTe].sort((a, b) => postoConTe(a.id, aria) - postoConTe(b.id, aria)).map((c) => {
     const attrezzo = (Object.keys(ATTREZZI_COSA) as IdAttrezzo[]).find((k) => ATTREZZI_COSA[k] === c.id && m.attrezzi.some((a) => a.id === k));
     return { chiave: `cosa:${c.id}`, etichetta: nome(c.id), azione: { tipo: "apri", cosa: c.id }, tipo: "cosa", cosa: c.id, attrezzo };
   });

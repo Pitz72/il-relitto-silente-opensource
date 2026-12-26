@@ -64,7 +64,7 @@ test("«Carica» dentro la partita chiede conferma, dal pannello e scritto", () 
 
 test("la conferma: non prende S e N con Ctrl, e una domanda arrivata da sola ha il fuoco sul «no»", () => {
   const p = leggi("gioco/pannelli/Pannelli.tsx");
-  assert.match(p, /if \(e\.ctrlKey \|\| e\.altKey \|\| e\.metaKey\) return;\s+const k = e\.key\.toLowerCase\(\);/);
+  assert.match(p, /if \(e\.ctrlKey \|\| e\.altKey \|\| e\.metaKey \|\| e\.repeat\) return;\s+const k = e\.key\.toLowerCase\(\);/);
   assert.match(p, /data-primo=\{domanda\.daSolo \? undefined : ""\}\s+data-risposta="si"/);
   assert.match(p, /data-primo=\{domanda\.daSolo \? "" : undefined\}\s+data-risposta="no"/);
 });

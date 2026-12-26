@@ -15,6 +15,7 @@
 //  sistema, guidate da un orologio solo. I tempi sono in tempiRisveglio.ts.
 // ============================================================================
 import { useEffect, useRef } from "react";
+import { gestoSulMomento } from "../gesti";
 import { cicloA, FOTOGRAMMI } from "../ritmo";
 import { ACCENSIONE, chiavi, DURATA, fioritura, fronte, luceLente, morbido, onda, PAROLE, TEMPI, veneAlBuio } from "./tempiRisveglio";
 
@@ -164,10 +165,14 @@ export default function Risveglio({ onFine }: { onFine: () => void }) {
     });
 
     // un clic o un tasto: subito alle parole (e il gesto non arriva al gioco che sta sotto)
+    const nato = performance.now();
     const salta = (e: Event) => {
+      const ora = performance.now();
+      const gesto = gestoSulMomento(e, ora - nato);
+      if (gesto === "lascia") return;
       e.stopPropagation();
       e.preventDefault();
-      const ora = performance.now();
+      if (gesto === "ferma") return;
       if (da !== null && (ora - da) / 1000 < TEMPI.parole) da = ora - TEMPI.parole * 1000;
     };
     addEventListener("keydown", salta, true);

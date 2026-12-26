@@ -126,7 +126,7 @@ async function apri(cosa: string): Promise<"fiore" | "altri"> {
   await finche(() => pulsante(".ramo .baccello"), "il ramo", 3000);
   // il «+N» che nasconde la cosa (data-nascosti): se c'è, la cosa sta lì
   const tutti = [...document.querySelectorAll<HTMLElement>(".ramo [data-avvia='altri']")].filter(visibile);
-  const giusto = (el: HTMLElement) => (el.dataset.nascosti ?? "").split(" ").includes(`cosa:${cosa}`);
+  const giusto = (el: HTMLElement) => (el.dataset.nascosti ?? "").split(/ (?=cosa:)/).includes(`cosa:${cosa}`);
   const b = tutti.some(giusto) ? null : await finche(() => pulsante(`.ramo .baccello[data-chiave="${chiave}"]`), `il baccello di ${cosa}`, 2000).catch(() => null);
   if (b) {
     await tocca(b, cosa);
