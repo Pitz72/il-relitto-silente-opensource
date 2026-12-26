@@ -5,7 +5,7 @@
 // Si comanda e si legge da window.__finto:
 //   disco     null, "pieno" (non scrive) o "muto" (non risponde)
 //   rete      { attesa, versione, note, errore, pezzi, ogni }: che cosa risponde il canale degli aggiornamenti, dopo quanti
-//             millisecondi, e in quanti pezzi, uno ogni quanto, arriva il pacchetto
+//             millisecondi (null: quando lo dice risponde()), e in quanti pezzi, uno ogni quanto, arriva il pacchetto
 //   schermo   a tutto schermo, sì o no
 //   fatti     quante volte: cercate, scaricate, finite, installate, uscite, distrutta; e chiuse, le risorse lasciate
 //   chiudi()  la X della finestra
@@ -25,6 +25,7 @@ export const tauriFinto = ({ disco = null, rete = {} } = {}) => `
     schermo: true,
     fatti: { cercate: 0, scaricate: 0, finite: 0, installate: 0, uscite: 0, distrutta: 0, chiuse: [] },
     ignoti: [],
+    risponde() {},
     chiudi() { for (const [evento, h] of ascolti) if (evento === "tauri://close-requested") richiami.get(h)?.({ event: evento, id: 0, payload: null }); },
   });
   const legge = async () => { if (f.disco === "muto") await new Promise(() => {}); };
@@ -62,8 +63,8 @@ export const tauriFinto = ({ disco = null, rete = {} } = {}) => `
     "plugin:resources|close": (a) => { f.fatti.chiuse.push(a.rid); return null; },
     "plugin:updater|check": async () => {
       f.fatti.cercate += 1;
-      const r = { ...f.rete };
-      await dopo(r.attesa);
+      await (f.rete.attesa === null ? new Promise((r) => (f.risponde = r)) : dopo(f.rete.attesa));
+      const r = f.rete;
       if (r.errore) throw r.errore;
       return r.versione ? { rid: id++, currentVersion: "0", version: r.versione, date: null, body: r.note, rawJson: {} } : null;
     },

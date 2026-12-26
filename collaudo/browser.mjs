@@ -6,7 +6,8 @@
 //
 // È Edge, il motore che il gioco usa su Windows (WebView2); se non c'è, Chrome o
 // Chromium. RELITTO_EDGE dice quale usare. RELITTO_SENZA_SCHEDA=1 fa disegnare tutto al
-// processore, come sulle macchine di GitHub.
+// processore, e RELITTO_RIDOTTO=1 chiede meno movimento, come il Windows delle macchine di
+// GitHub: le due insieme rifanno qui quello che succede là.
 
 import { spawn } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -91,6 +92,7 @@ export async function apri(W, H, url, { prima = "", sempre = "" } = {}) {
   await manda("Runtime.enable");
   await manda("Page.enable");
   await misura(W, H);
+  if (process.env.RELITTO_RIDOTTO) await manda("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   // quello che la pagina deve trovare già pronto (le opzioni, un salvataggio), una volta sola: ricaricandola, resta
   // com'era diventato
   if (prima) await manda("Page.addScriptToEvaluateOnNewDocument", { source: `if (!sessionStorage.__pronto) { sessionStorage.__pronto = "1"; ${prima} }` });

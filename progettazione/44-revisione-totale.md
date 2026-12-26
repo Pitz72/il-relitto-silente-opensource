@@ -224,7 +224,7 @@ Sette blocchi, in quest’ordine. Prima di ogni blocco si leggono all’autore i
 
 ## 5. Che cosa non è verificato
 
-- **L’eseguibile vero**: tutto è provato nel motore, nei collaudi, nella pagina di sviluppo o costruita, e nel motore audio con un dispositivo finto. Prima della prossima beta va provato dentro il programma installato.
+- **L’eseguibile vero**: tutto è provato nel motore, nei collaudi, nella pagina di sviluppo o costruita, e nel motore audio con un dispositivo finto. Dal 26 dicembre la finestra, la chiusura, l’ultima mossa e il secondo avvio sono provati nel programma vero (`strumenti/programma/prova.mjs`, su una scrivania nascosta); non lo spegnimento di Windows, né uno schermo al 125 o al 150 %. Prima della prossima beta va provato il programma installato.
 - **Niente è stato ascoltato**: volumi, tempi e sovrapposizioni sono misurati.
 - Linux, le schede grafiche Intel, due schermi, un lettore di schermo vero, uno schermo da portatile vero.
 - Le voci dei finali, che non ci sono ancora.

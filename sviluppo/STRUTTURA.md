@@ -100,6 +100,18 @@ npm --prefix app run build
 node collaudo/pagina.mjs
 ```
 
+**Il programma vero, di nascosto** (solo Windows): una copia con un nome suo, aperta su una scrivania di Windows che non si vede,
+con il volume a zero. Non compare niente e non suona niente, e i salvataggi di chi gioca non si toccano. Prova la finestra dentro lo
+schermo, la X con la pagina sana e con la pagina bloccata, l’ultima mossa scritta, il secondo avvio:
+
+```bash
+npm --prefix app run tauri build -- --no-bundle --config ../strumenti/programma/collaudo.conf.json
+```
+
+```bash
+node strumenti/programma/prova.mjs
+```
+
 Il collaudo a pulsanti (i 17 percorsi attraverso il ponte dell’app):
 
 ```bash

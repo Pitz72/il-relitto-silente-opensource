@@ -6,13 +6,14 @@
 //   node collaudo/pagina.mjs --foto <cartella>   con una fotografia dove una prova cade
 //   node collaudo/pagina.mjs --pagina http://localhost:5274    la pagina dello sviluppo, invece di app/dist
 //   node collaudo/pagina.mjs gesti --avanti      una prova sola, senza fermarsi alla prima cosa che non torna
+//   (RELITTO_DICE=1: «pannelli» elenca anche quelli che scorrono, e di quanto)
 //
 // Le altre prove controllano il motore, la storia e i pezzi della pagina presi uno per uno: che la pagina si apra, che il
 // motore parta, che i pulsanti rispondano, che una partita salvata si ritrovi, non lo guardava nessuna. Messi ventinove
 // guasti in una copia, uno per volta, se ne vedevano due. Qui si apre la pagina costruita, quella che entra nel programma,
 // in un browser senza finestra (browser.mjs), e la si gioca con il mouse e con i tasti come chi gioca. Fuori resta quello
-// che fa il processo Tauri: il suono, i file, la finestra (strumenti/prova_eseguibile.py, a mano, prima di una consegna);
-// quello che la pagina gli chiede si prova con un processo finto (tauri-finto.mjs).
+// che fa il processo Tauri: il suono, i file, la finestra (strumenti/prova_eseguibile.py, a mano, prima di una consegna; e
+// strumenti/programma/prova.mjs, di nascosto). Quello che la pagina gli chiede si prova con un processo finto (tauri-finto.mjs).
 //
 // Una prova cade anche se la pagina lancia un'eccezione che nessuno raccoglie.
 import { createServer } from "node:http";
@@ -690,7 +691,8 @@ const PROVE = {
   /** Con l'aria quasi finita le scritte si leggono, e stanno ferme sulla loro riga. */
   ipossia: {
     che: "con l'aria quasi finita le uscite e la cifra dell'aria si leggono, e le parole non saltano da una riga all'altra",
-    prima: 'localStorage.setItem("relitto.opzioni", JSON.stringify({ rivelazione: false, apparizioni: false }));',
+    // (il movimento lo si chiede: con quello ridotto, che certe macchine hanno di loro, il testo sta fermo)
+    prima: 'localStorage.setItem("relitto.opzioni", JSON.stringify({ rivelazione: false, apparizioni: false, movimento: "pieno" }));',
     async gioca({ e, g, ponte }) {
       await g.alMenu();
       const peggiori = [];
@@ -726,6 +728,7 @@ const PROVE = {
   /** I titoli di coda, tornando indietro con la rotella. */
   titoli: {
     che: "nei titoli di coda, tornando indietro con la rotella, il primo cartello resta in vista e il nastro riparte subito",
+    prima: 'localStorage.setItem("relitto.opzioni", JSON.stringify({ movimento: "pieno" }));',
     async gioca({ e, g }) {
       await g.alMenu();
       await g.clicca(".menu-voci button[data-voce='riconoscimenti']");
@@ -807,7 +810,7 @@ const PROVE = {
   /** L'aggiornamento, con una rete finta: una domanda alla volta, uno scaricamento alla volta. */
   aggiornamento: {
     che: "la versione nuova si chiede quando non c'è altro davanti; annullata e ripresa è uno scaricamento solo; cercando a mano si sa che cerca",
-    sempre: tauriFinto({ rete: { attesa: 2500, versione: "9.9.9", note: "- Una cosa nuova." } }),
+    sempre: tauriFinto({ rete: { attesa: null, versione: "9.9.9", note: "- Una cosa nuova." } }),
     async gioca({ e, g, ponte }) {
       const fatti = () => e.js("window.__finto.fatti");
       const domanda = () => e.js("document.querySelector('.conferma .domanda')?.textContent ?? ''");
@@ -819,7 +822,8 @@ const PROVE = {
       await g.clicca(".menu-voci button[data-voce='nuova']");
       await e.finche("/Cominciare una partita nuova/.test(document.querySelector('.conferma .domanda')?.textContent ?? '')", "la domanda della partita nuova", 4000 * PAZIENZA);
       await e.finche("window.__finto.fatti.cercate >= 1", "la ricerca dell'avvio", 5000 * PAZIENZA);
-      await attendi(3200);
+      await e.js("window.__finto.risponde()");
+      await attendi(800);
       pretendi(/Cominciare una partita nuova/.test(await domanda()), `l'aggiornamento ha preso il posto della domanda aperta: «${await domanda()}»`);
       await g.clicca(".conferma [data-risposta='no']");
       await e.finche("/È uscita la versione 9.9.9/.test(document.querySelector('.conferma .domanda')?.textContent ?? '')", "la domanda dell'aggiornamento, dopo l'altra", 4000 * PAZIENZA);
@@ -828,11 +832,12 @@ const PROVE = {
       pretendi(!(await domanda()), "detto «Più tardi», la domanda torna");
       // a mano, con la rete lenta: l'avviso resta fino alla risposta, e due clic sono una ricerca
       const prima = (await fatti()).cercate;
-      await e.js("Object.assign(window.__finto.rete, { attesa: 5000 })");
       await g.clicca(".menu-voci button[data-voce='aggiorna']");
       await attendi(4200);
       pretendi(/Cerco una versione nuova/.test(await g.avviso()), "la ricerca è in corso, e l'avviso se n'è già andato");
       await g.clicca(".menu-voci button[data-voce='aggiorna']");
+      await attendi(300);
+      await e.js("window.__finto.risponde()");
       await e.finche("/È uscita la versione 9.9.9/.test(document.querySelector('.conferma .domanda')?.textContent ?? '')", "la domanda dell'aggiornamento", 6000 * PAZIENZA);
       pretendi((await fatti()).cercate === prima + 1, "due clic su «Cerca aggiornamenti» sono due ricerche");
       pretendi(!(await g.avviso()), "trovata la versione, l'avviso della ricerca è ancora lì");
@@ -852,10 +857,11 @@ const PROVE = {
       await e.manda("Page.reload");
       await g.alMenu();
       await e.js("Object.assign(window.__finto.rete, { attesa: 0, pezzi: 20, ogni: 60 })");
-      const chiusa = await e.js(centro(".conferma [data-risposta='no']"));
-      if (chiusa) await e.clic(...chiusa);
+      // chi la chiede a mano mentre quella dell'avvio aspetta ha la sua risposta
       await g.clicca(".menu-voci button[data-voce='aggiorna']");
+      await e.js("window.__finto.risponde()");
       await g.clicca(".conferma [data-risposta='si']");
+      pretendi((await fatti()).cercate === 1, "chiesta a mano mentre quella dell'avvio aspetta, la ricerca è doppia");
       await e.finche("/Scarico/.test(document.querySelector('.aggiornamento .sotto')?.textContent ?? '')", "la barra", 4000 * PAZIENZA);
       await g.clicca(".aggiornamento [data-tocco='annulla']");
       await e.finche("window.__finto.fatti.finite === 1", "lo scaricamento lasciato, finito", 8000 * PAZIENZA);
