@@ -272,7 +272,7 @@ scheduler 0.28.0
 
 
 
-LE LIBRERIE DEL PROGRAMMA · WINDOWS (278)
+LE LIBRERIE DEL PROGRAMMA · WINDOWS (280)
 -----------------------------------------
 
 adler2 2.0.1
@@ -1337,6 +1337,11 @@ tauri-plugin-process 2.4.0
   Copyright (c) 2017 - Present Tauri Apps Contributors
   https://github.com/tauri-apps/plugins-workspace
 
+tauri-plugin-single-instance 2.5.5
+  Licenza: MIT (dichiarata: Apache-2.0 OR MIT)
+  Copyright (c) 2017 - Present The Tauri Programme in the Commons Conservancy
+  https://github.com/tauri-apps/plugins-workspace
+
 tauri-plugin-updater 2.14.1
   Licenza: MIT (dichiarata: Apache-2.0 OR MIT)
   Copyright (c) 2017 - Present Tauri Apps Contributors
@@ -1453,6 +1458,11 @@ tower-service 0.3.3
   https://github.com/tower-rs/tower
 
 tracing 0.1.44
+  Licenza: MIT
+  Copyright (c) 2019 Tokio Contributors
+  https://github.com/tokio-rs/tracing
+
+tracing-attributes 0.1.32
   Licenza: MIT
   Copyright (c) 2019 Tokio Contributors
   https://github.com/tokio-rs/tracing

@@ -3314,6 +3314,18 @@
     "sorgente": "https://github.com/tauri-apps/plugins-workspace"
    },
    {
+    "nome": "tauri-plugin-single-instance",
+    "versione": "2.5.5",
+    "licenza": "Apache-2.0 OR MIT",
+    "usata": [
+     "MIT"
+    ],
+    "copyright": [
+     "Copyright (c) 2017 - Present The Tauri Programme in the Commons Conservancy"
+    ],
+    "sorgente": "https://github.com/tauri-apps/plugins-workspace"
+   },
+   {
     "nome": "tauri-plugin-updater",
     "versione": "2.14.1",
     "licenza": "Apache-2.0 OR MIT",
@@ -3594,6 +3606,18 @@
    {
     "nome": "tracing",
     "versione": "0.1.44",
+    "licenza": "MIT",
+    "usata": [
+     "MIT"
+    ],
+    "copyright": [
+     "Copyright (c) 2019 Tokio Contributors"
+    ],
+    "sorgente": "https://github.com/tokio-rs/tracing"
+   },
+   {
+    "nome": "tracing-attributes",
+    "versione": "0.1.32",
     "licenza": "MIT",
     "usata": [
      "MIT"

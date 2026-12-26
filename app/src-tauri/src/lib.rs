@@ -9,6 +9,8 @@ pub mod mondo;
 mod salvataggi;
 
 use std::sync::Mutex;
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::time::Duration;
 
 use serde::Serialize;
 use tauri::{AppHandle, Manager, State};
@@ -228,6 +230,17 @@ struct Finestra {
     schermo_intero: bool,
 }
 
+/// Quanto è alta la barra del titolo, in punti (Windows 11: 31; un punto in più per gli arrotondamenti).
+const BARRA_DEL_TITOLO: f64 = 32.0;
+
+/// Il minimo della finestra, in punti, su uno schermo con questo spazio libero (senza la barra delle applicazioni). Quello della
+/// configurazione, 1093 × 614, è la misura più piccola a cui lo schermo del gioco sta intero; dove non c'entra (un portatile con
+/// Windows ingrandito al 175 %) scende quanto serve: con un minimo più grande dello schermo la fila in basso dei pulsanti finiva
+/// sotto la barra, e con il solo mouse non si giocava (revisione 44, PAG-7 e DAT-5).
+fn minimo_della_finestra(voluto: (f64, f64), spazio: (f64, f64)) -> (f64, f64) {
+    (voluto.0.min(spazio.0), voluto.1.min(spazio.1 - BARRA_DEL_TITOLO))
+}
+
 fn file_della_finestra(app: &AppHandle) -> Option<std::path::PathBuf> {
     app.path().app_config_dir().ok().map(|d| d.join("finestra.json"))
 }
@@ -253,6 +266,30 @@ fn finestra_ricorda(app: AppHandle, schermo_intero: bool) -> Result<(), String> 
 #[tauri::command]
 fn esci(app: AppHandle, codice: i32) {
     app.exit(codice);
+}
+
+/// Quante volte la pagina ha risposto a una richiesta di chiusura.
+static CHIUSURE_SENTITE: AtomicU64 = AtomicU64::new(0);
+/// Quanto si aspetta la risposta della pagina prima di chiudere senza di lei.
+const ATTESA_DELLA_PAGINA: Duration = Duration::from_secs(3);
+
+/// La pagina ha sentito la richiesta di chiudere: salva, se serve chiede, e chiude lei.
+#[tauri::command]
+fn chiusura_sentita() {
+    CHIUSURE_SENTITE.fetch_add(1, Ordering::SeqCst);
+}
+
+/// La X e Alt+F4 li decide la pagina, perché prima di chiudere salva. Se la pagina è bloccata (un conto senza fine) o è
+/// caduta (poca memoria, la scheda video) non rispondeva nessuno, e a schermo intero restava la Gestione attività (revisione
+/// 44, DAT-7). Se in tre secondi non risponde, chiude il processo, che ha tenuto l'ultimo turno e lo scrive uscendo.
+fn chiudi_se_la_pagina_non_risponde(app: AppHandle) {
+    let prima = CHIUSURE_SENTITE.load(Ordering::SeqCst);
+    std::thread::spawn(move || {
+        std::thread::sleep(ATTESA_DELLA_PAGINA);
+        if CHIUSURE_SENTITE.load(Ordering::SeqCst) == prima {
+            app.exit(0);
+        }
+    });
 }
 
 /// Il sito del progetto, dal menu della demo (documento 42): l'indirizzo è fisso, la pagina non ne può chiedere altri.
@@ -295,7 +332,24 @@ fn prepara_grafica() {
 pub fn run() {
     audio::adesso_ns(); // fissa l'epoca
     prepara_grafica();
-    tauri::Builder::default()
+    let app = tauri::Builder::default();
+    // Il gioco si apre una volta sola (revisione 44, DAT-2): il secondo doppio clic sull'icona porta davanti la finestra che
+    // c'è già. Con due copie aperte suonavano due musiche, e quella chiusa per ultima scriveva sopra la partita dell'altra.
+    // Le prove aprono la loro anche con il gioco di chi gioca aperto. Su Linux no (la libreria passa da D-Bus, che può non
+    // esserci): lì la partita più avanti la salva il posto «prima» (salvataggi.rs)
+    #[cfg(windows)]
+    let app = if ["RELITTO_PROVA", "RELITTO_SALVATAGGI"].iter().any(|v| std::env::var_os(v).is_some_and(|x| !x.is_empty())) {
+        app
+    } else {
+        app.plugin(tauri_plugin_single_instance::init(|app, _argomenti, _cartella| {
+            if let Some(finestra) = app.get_webview_window("main") {
+                let _ = finestra.unminimize();
+                let _ = finestra.show();
+                let _ = finestra.set_focus();
+            }
+        }))
+    };
+    app
         // l'aggiornamento automatico: controlla le release su GitHub, firmate (documento 06, fase 9)
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
@@ -313,10 +367,14 @@ pub fn run() {
                 .find(|w| w.label == "main")
                 .cloned()
                 .ok_or("manca la finestra «main» in tauri.conf.json")?;
-            let finestra = tauri::WebviewWindowBuilder::from_config(app.handle(), &conf)?
-                .visible(false)
-                .fullscreen(schermo_intero)
-                .build()?;
+            let mut finestra = tauri::WebviewWindowBuilder::from_config(app.handle(), &conf)?.visible(false).fullscreen(schermo_intero);
+            // la misura della finestra la tiene dentro lo schermo «preventOverflow», nella configurazione; il minimo, qui
+            if let (Some(schermo), Some(l), Some(a)) = (app.primary_monitor()?, conf.min_width, conf.min_height) {
+                let spazio = schermo.work_area().size.to_logical::<f64>(schermo.scale_factor());
+                let (l, a) = minimo_della_finestra((l, a), (spazio.width, spazio.height));
+                finestra = finestra.min_inner_size(l, a);
+            }
+            let finestra = finestra.build()?;
             finestra.show()?;
             Ok(())
         })
@@ -331,6 +389,7 @@ pub fn run() {
             audio_mondo,
             audio_mondo_stato,
             finale_voci,
+            chiusura_sentita,
             tempo_avvio,
             info_sistema,
             scrivi_rapporto,
@@ -340,17 +399,48 @@ pub fn run() {
             salvataggi::salvataggi_elenco,
             salvataggi::salvataggio_scrivi,
             salvataggi::salvataggio_leggi,
+            salvataggi::salvataggio_tieni,
             salvataggi::salvataggi_cartella,
             salvataggi::registro_finali_leggi,
             salvataggi::registro_finali_scrivi
         ])
-        .run(tauri::generate_context!())
-        .expect("errore all'avvio dell'applicazione");
+        .on_window_event(|finestra, evento| {
+            if let tauri::WindowEvent::CloseRequested { .. } = evento {
+                chiudi_se_la_pagina_non_risponde(finestra.app_handle().clone());
+            }
+        })
+        .build(tauri::generate_context!())
+        .expect("errore all'avvio dell'applicazione")
+        .run(|app, evento| {
+            // il gioco finisce, comunque finisca: anche con Windows che si spegne, che alla pagina non lo dice nessuno
+            if let tauri::RunEvent::Exit = evento {
+                salvataggi::scrivi_quello_tenuto(app);
+            }
+        });
 }
 
 #[cfg(test)]
 mod prove {
-    use super::{nome_di_rapporto_valido, rapporto_valido, MASSIMO_RAPPORTO};
+    use super::{minimo_della_finestra, nome_di_rapporto_valido, rapporto_valido, MASSIMO_RAPPORTO};
+
+    #[test]
+    fn la_finestra_sta_nello_schermo() {
+        let voluto = (1093.0, 614.0);
+        // schermo per schermo: i punti liberi sopra la barra delle applicazioni (48), e se il minimo ci sta con il titolo
+        for (nome, larga, alta) in [("1920 x 1080", 1920.0, 1032.0), ("1920 x 1080 al 125 %", 1536.0, 816.0), ("1920 x 1080 al 150 %", 1280.0, 672.0), ("1366 x 768", 1366.0, 720.0)] {
+            assert_eq!(minimo_della_finestra(voluto, (larga, alta)), voluto, "{nome}");
+        }
+        for (nome, larga, alta) in [("1920 x 1080 al 175 %", 1097.0, 569.0), ("1366 x 768 al 125 %", 1093.0, 566.0)] {
+            let (l, a) = minimo_della_finestra(voluto, (larga, alta));
+            assert!(l <= larga && a + 31.0 <= alta, "{nome}: {l} x {a}");
+        }
+        // la configurazione vera, e quella della demo
+        for testo in [include_str!("../tauri.conf.json"), include_str!("../tauri.demo.conf.json")] {
+            let v: serde_json::Value = serde_json::from_str(testo).unwrap();
+            let w = &v["app"]["windows"][0];
+            assert_eq!((w["minWidth"].as_f64(), w["minHeight"].as_f64(), w["preventOverflow"].as_bool()), (Some(1093.0), Some(614.0), Some(true)));
+        }
+    }
 
     #[test]
     fn i_nomi_dei_rapporti() {

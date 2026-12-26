@@ -13,9 +13,10 @@
         "title": "Il Relitto Silente - Demo",
         "width": 1600,
         "height": 900,
-        "minWidth": 1280,
-        "minHeight": 720,
+        "minWidth": 1093,
+        "minHeight": 614,
         "center": true,
+        "preventOverflow": true,
         "resizable": true,
         "fullscreen": true,
         "backgroundColor": "#060708"

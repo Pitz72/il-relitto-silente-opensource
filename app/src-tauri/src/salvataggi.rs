@@ -18,19 +18,28 @@
 //  registro dei finali tiene accanto una copia con tutti i finali visti, e un
 //  registro che non si legge non vale come vuoto (M17); una scrittura per volta
 //  (L23); una prova (RELITTO_PROVA) non scrive mai nei posti di chi gioca (L20).
+//  Revisione 44: il posto automatico non butta mai una partita più avanti di
+//  quella che arriva, la tiene da parte (`automatico-prima.json`, «automatico,
+//  quello di prima»: PAG-2, PAG-9, DAT-2); i salvataggi fatti nel ripiego, le
+//  sere in cui in Documenti non si poteva scrivere, tornano in Documenti (DAT-3);
+//  una cartella che sparisce a metà partita si risceglie (DAT-8); l'ultimo turno
+//  resta in memoria, e il processo lo scrive quando il gioco finisce senza che la
+//  pagina lo sappia: Windows che si spegne, la pagina bloccata (DAT-6, DAT-7).
 // =============================================================================
 
 use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::sync::{Mutex, MutexGuard, OnceLock};
+use std::sync::{Mutex, MutexGuard};
 use std::time::Duration;
 
 use serde::Serialize;
 use serde_json::Value;
 use tauri::{AppHandle, Manager};
 
-/// I posti: «1»…«6» e «automatico». Nient'altro diventa un nome di file.
-const POSTI: [&str; 7] = ["1", "2", "3", "4", "5", "6", "automatico"];
+/// I posti: «1»…«6», «automatico», e le ultime due partite diverse che l'automatico teneva prima. Nient'altro diventa un
+/// nome di file.
+const POSTI: [&str; 9] = ["1", "2", "3", "4", "5", "6", "automatico", "prima", "prima2"];
+const DA_PARTE: [&str; 2] = ["prima", "prima2"];
 
 /// Un salvataggio è un JSON di pochi kilobyte: oltre questo limite non lo si legge.
 const MASSIMO: u64 = 4 * 1024 * 1024;
@@ -51,8 +60,8 @@ pub struct Posto {
     leggibile: bool,
 }
 
-/// La cartella scelta per questa sessione (si prova a scrivere una volta sola).
-static CARTELLA: OnceLock<PathBuf> = OnceLock::new();
+/// La cartella scelta per questa sessione (si prova a scrivere una volta sola), finché c'è.
+static CARTELLA: Mutex<Option<PathBuf>> = Mutex::new(None);
 
 /// Una scrittura per volta (revisione 37, L23): il file provvisorio ha un nome per posto, e due scritture
 /// insieme dello stesso posto si pestavano. I salvataggi sono pochi kilobyte: aspettare non si nota.
@@ -83,7 +92,11 @@ fn cartella(app: &AppHandle) -> Result<PathBuf, String> {
         std::fs::create_dir_all(&c).map_err(|e| format!("la cartella dei salvataggi non si crea: {e}"))?;
         return Ok(c);
     }
-    if let Some(c) = CARTELLA.get() {
+    // la cartella scelta vale finché c'è: se sparisce a partita aperta (OneDrive che sposta Documenti, qualcuno che la
+    // cancella) si risceglie, e si segue Documenti dov'è andata. Prima, da lì alla chiusura, non si salvava più niente,
+    // nemmeno a mano (revisione 44, DAT-8)
+    let mut scelta = CARTELLA.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(c) = scelta.as_ref().filter(|c| c.is_dir()) {
         return Ok(c.clone());
     }
     let candidati: Vec<PathBuf> = [
@@ -96,9 +109,58 @@ fn cartella(app: &AppHandle) -> Result<PathBuf, String> {
     .flatten()
     .collect();
     let (c, sicura) = scegli_cartella(&candidati)?;
+    // in Documenti si scrive: quello che era finito nel ripiego torna qui
+    if let (true, [documenti, ripiego]) = (sicura, candidati.as_slice()) {
+        if c == *documenti {
+            riporta_dal_ripiego(documenti, ripiego);
+        }
+    }
     // la scelta vale per la sessione solo se è sicura: una cartella tenuta perché ha già dei salvataggi,
     // senza esserci riusciti a scrivere, si riprova alla prossima chiamata
-    Ok(if sicura { CARTELLA.get_or_init(|| c).clone() } else { c })
+    *scelta = sicura.then(|| c.clone());
+    Ok(c)
+}
+
+/// I salvataggi delle sere in cui in Documenti non si poteva scrivere (revisione 44, DAT-3). Con l'«Accesso controllato
+/// alle cartelle» il gioco salvava giustamente nel ripiego; dato il permesso, all'avvio dopo in Documenti non c'era
+/// niente, e il menu era quello di chi non ha mai giocato. Si copia quello che in Documenti non c'è, mai sopra a quello
+/// che c'è; l'automatico, se Documenti ne ha già uno, diventa «quello di prima»; i due registri dei finali si uniscono.
+/// Una volta sola: la cartella di ripiego, copiata, cambia nome e resta dov'è.
+fn riporta_dal_ripiego(documenti: &Path, ripiego: &Path) {
+    if documenti == ripiego || !ha_salvataggi(ripiego) {
+        return;
+    }
+    let mut tutto = true;
+    let mut copia = |da: PathBuf, a: PathBuf| {
+        if da.exists() && !a.exists() {
+            tutto &= std::fs::copy(&da, &a).is_ok();
+        }
+    };
+    for posto in POSTI {
+        if let (Ok(da), Ok(a)) = (file(ripiego, posto), file(documenti, posto)) {
+            if posto == "automatico" {
+                if a.exists() || riserva_di(&a).exists() {
+                    if let Ok(prima) = file(documenti, "prima") {
+                        copia(da, prima);
+                    }
+                    continue;
+                }
+                copia(riserva_di(&da), riserva_di(&a));
+            }
+            copia(da, a);
+        }
+    }
+    let nostri: Vec<Value> = serde_json::from_str(&registro_da(documenti)).unwrap_or_default();
+    let suoi: Vec<Value> = serde_json::from_str(&registro_da(ripiego)).unwrap_or_default();
+    if !contiene(&nostri, &suoi) {
+        tutto &= registro_in(documenti, &in_testo(&unione(&nostri, &suoi))).is_ok();
+    }
+    if tutto {
+        let libero = (1..100).map(|n| ripiego.with_file_name(format!("salvataggi-riportati-in-documenti-{n}"))).find(|p| !p.exists());
+        if let Some(nome) = libero {
+            let _ = std::fs::rename(ripiego, nome);
+        }
+    }
 }
 
 /// La prima cartella in cui si riesce a scrivere davvero; con lei, se la scelta è sicura (ci si è scritto).
@@ -155,7 +217,12 @@ fn file(cartella: &Path, posto: &str) -> Result<PathBuf, String> {
     if !POSTI.contains(&posto) {
         return Err(format!("posto sconosciuto: {posto}"));
     }
-    let nome = if posto == "automatico" { "automatico.json".to_string() } else { format!("posto-{posto}.json") };
+    let nome = match posto {
+        "automatico" => "automatico.json".to_string(),
+        "prima" => "automatico-prima.json".to_string(),
+        "prima2" => "automatico-prima-2.json".to_string(),
+        n => format!("posto-{n}.json"),
+    };
     Ok(cartella.join(nome))
 }
 
@@ -190,7 +257,97 @@ fn scrivi_in(cartella: &Path, posto: &str, testo: &str) -> Result<(), String> {
     }
     let percorso = file(cartella, posto)?;
     let _una = una_per_volta();
+    if posto == "automatico" {
+        metti_da_parte(cartella, testo);
+    }
     scrivi_intero(&percorso, testo, posto == "automatico").map_err(|e| format!("il salvataggio non si scrive: {e}"))
+}
+
+/// Quanto è andata avanti una partita: il seme del caso, che è suo, e i comandi giocati.
+struct Strada {
+    seme: Option<i64>,
+    comandi: Vec<String>,
+}
+
+fn strada_di(v: &Value) -> Option<Strada> {
+    let comandi = v.get("partita")?.get("comandi")?.as_array()?;
+    Some(Strada {
+        seme: v.get("seme").and_then(Value::as_i64),
+        comandi: comandi.iter().map(|c| c.as_str().unwrap_or("").to_string()).collect(),
+    })
+}
+
+/// Quante mosse di `vecchia` andrebbero perse se al suo posto ci fosse `nuova`: nessuna, se è la stessa partita che va
+/// avanti; quelle annullate, se chi gioca è tornato indietro di qualche passo; tutte, se è un'altra partita.
+fn mosse_perse(vecchia: &Strada, nuova: &Strada) -> usize {
+    if vecchia.seme != nuova.seme {
+        return vecchia.comandi.len();
+    }
+    vecchia.comandi.len() - vecchia.comandi.iter().zip(&nuova.comandi).take_while(|(a, b)| a == b).count()
+}
+
+/// Meno di così non è una partita da tenere: sono due mosse annullate, o una prova di un minuto.
+const DA_TENERE: usize = 5;
+
+/// Prima di scrivere il posto automatico (revisione 44, PAG-2, PAG-9 e DAT-2). «Continua» riprende da lì, e chi apriva dal
+/// menu un salvataggio vecchio, anche solo per guardarlo, chi cominciava da capo, chi aveva due copie del gioco aperte
+/// perdeva la partita più avanti senza una parola. Se quella che c'è non continua in quella che arriva, resta da parte in
+/// «prima», e quella che era lì scala in «prima2»: le ultime due partite lasciate si ritrovano in «Carica». Una che
+/// continua in un'altra più avanti non serve più. Se qualcosa non si legge o non si copia, il salvataggio si fa lo stesso.
+fn metti_da_parte(cartella: &Path, nuovo: &str) {
+    let Some(nuova) = serde_json::from_str::<Value>(nuovo).ok().as_ref().and_then(strada_di) else { return };
+    let strada = |posto: &str| {
+        let (testo, v) = leggi_valido(&file(cartella, posto).ok()?)?;
+        Some((testo, strada_di(&v)?))
+    };
+    let prima: Vec<(String, Strada)> = DA_PARTE.iter().filter_map(|p| strada(p)).collect();
+    let mut dopo: Vec<(String, Strada)> = strada("automatico").into_iter().filter(|(_, s)| mosse_perse(s, &nuova) >= DA_TENERE).collect();
+    for (testo, s) in &prima {
+        if mosse_perse(s, &nuova) >= DA_TENERE && dopo.iter().all(|(_, d)| mosse_perse(s, d) >= DA_TENERE) {
+            dopo.push((testo.clone(), Strada { seme: s.seme, comandi: s.comandi.clone() }));
+        }
+    }
+    dopo.truncate(DA_PARTE.len());
+    if prima.len() == dopo.len() && prima.iter().zip(&dopo).all(|(a, b)| a.0 == b.0) {
+        return;
+    }
+    // dall'ultimo: se si ferma a metà, ce n'è una due volte, e nessuna manca
+    for (k, posto) in DA_PARTE.iter().enumerate().rev() {
+        let Ok(percorso) = file(cartella, posto) else { continue };
+        let _ = match dopo.get(k) {
+            Some((testo, _)) => scrivi_intero(&percorso, testo, false),
+            None if leggi_valido(&percorso).is_some() => std::fs::remove_file(&percorso),
+            None => Ok(()),
+        };
+    }
+}
+
+/// L'ultimo turno di chi gioca, tenuto in memoria (revisione 44, DAT-6): la pagina lo consegna a ogni mossa, e `None` quando
+/// non c'è niente da salvare (una partita finita, una appena caricata). Il posto automatico si scrive a ogni cambio di
+/// stanza, e uscendo; ma se Windows si spegne con il gioco aperto la pagina non lo sa, e in plancia si perdevano venti mosse.
+static TENUTO: Mutex<Option<String>> = Mutex::new(None);
+
+#[tauri::command]
+pub fn salvataggio_tieni(testo: Option<String>) {
+    *TENUTO.lock().unwrap_or_else(|e| e.into_inner()) = testo.filter(|t| t.len() as u64 <= MASSIMO);
+}
+
+/// Il gioco finisce: l'ultimo turno, se il posto automatico non ce l'ha già, si scrive lì.
+pub fn scrivi_quello_tenuto(app: &AppHandle) {
+    let Some(testo) = TENUTO.lock().unwrap_or_else(|e| e.into_inner()).take() else { return };
+    if let Ok(c) = cartella(app) {
+        let _ = scrivi_se_manca(&c, &testo);
+    }
+}
+
+fn scrivi_se_manca(cartella: &Path, testo: &str) -> Result<(), String> {
+    let strada = |v: &Value| strada_di(v).map(|s| (s.seme, s.comandi));
+    let nuova = serde_json::from_str::<Value>(testo).ok().as_ref().and_then(strada);
+    let gia = file(cartella, "automatico").ok().and_then(|p| leggi_valido(&p)).and_then(|(_, v)| strada(&v));
+    if nuova.is_none() || nuova == gia {
+        return Ok(());
+    }
+    scrivi_in(cartella, "automatico", testo)
 }
 
 /// Scrive `testo` in `percorso` senza lasciarlo mai a metà: un file accanto, scritto su disco
@@ -431,7 +588,7 @@ mod prove {
         scrivi_in(&c, "2", testo).unwrap();
         assert_eq!(leggi_da(&c, "2").unwrap(), testo);
         let elenco = elenco_in(&c).unwrap();
-        assert_eq!(elenco.len(), 7);
+        assert_eq!(elenco.len(), 9);
         let p = elenco.iter().find(|p| p.posto == "2").unwrap();
         assert!(p.presente && p.leggibile);
         assert_eq!(p.riassunto.as_ref().unwrap()["turno"], 4);
@@ -498,6 +655,123 @@ mod prove {
         scrivi_in(&c, "2", b).unwrap();
         assert!(!c.join("posto-2.json.bak").exists());
         assert!(std::fs::read_dir(&c).unwrap().all(|f| !f.unwrap().file_name().to_string_lossy().ends_with(".tmp")));
+        let _ = std::fs::remove_dir_all(&c);
+    }
+
+    /// Un salvataggio di questa partita, con questi comandi.
+    fn partita(seme: i64, comandi: &[&str]) -> String {
+        serde_json::json!({ "formato": "il-relitto-silente/salvataggio", "creato": format!("{seme}-{}", comandi.len()), "seme": seme,
+            "riassunto": { "turno": comandi.len(), "esito": "in_corso" }, "partita": { "comandi": comandi } })
+        .to_string()
+    }
+
+    fn lunga(n: usize) -> Vec<String> {
+        (0..n).map(|k| format!("mossa {k}")).collect()
+    }
+
+    fn di(seme: i64, comandi: &[String]) -> String {
+        partita(seme, &comandi.iter().map(String::as_str).collect::<Vec<_>>())
+    }
+
+    #[test]
+    fn il_posto_automatico_non_butta_una_partita_piu_avanti() {
+        // revisione 44, PAG-2, PAG-9 e DAT-2
+        let c = cartella_di_prova("da-parte");
+        let da_parte = |c: &Path| DA_PARTE.iter().filter_map(|p| leggi_da(c, p).ok()).collect::<Vec<_>>();
+        let avanti = lunga(59);
+        // la stessa partita che cresce, o che torna indietro di qualche mossa, non mette niente da parte
+        for n in [12, 30, 59, 57] {
+            scrivi_in(&c, "automatico", &di(7, &avanti[..n])).unwrap();
+        }
+        assert!(da_parte(&c).is_empty());
+        scrivi_in(&c, "automatico", &di(7, &avanti)).unwrap();
+        // si apre dal menu un salvataggio di prima della stessa partita, e si gioca un po': la partita al turno 59 resta
+        let mut vecchia: Vec<String> = avanti[..5].to_vec();
+        vecchia.push("un'altra strada".into());
+        scrivi_in(&c, "automatico", &di(7, &vecchia)).unwrap();
+        assert_eq!(da_parte(&c), [di(7, &avanti)]);
+        assert_eq!(leggi_da(&c, "automatico").unwrap(), di(7, &vecchia), "e «Continua» riprende da quella che si gioca");
+        // una partita di tre mosse non si tiene; quella da parte resta
+        scrivi_in(&c, "automatico", &di(8, &lunga(3))).unwrap();
+        assert_eq!(da_parte(&c), [di(7, &vecchia), di(7, &avanti)]);
+        scrivi_in(&c, "automatico", &di(9, &lunga(2))).unwrap();
+        assert_eq!(da_parte(&c), [di(7, &vecchia), di(7, &avanti)]);
+        // le ultime due: la più vecchia lascia il posto
+        scrivi_in(&c, "automatico", &di(9, &lunga(40))).unwrap();
+        scrivi_in(&c, "automatico", &di(10, &lunga(1))).unwrap();
+        assert_eq!(da_parte(&c), [di(9, &lunga(40)), di(7, &vecchia)]);
+        // si riprende quella da parte e la si porta avanti: continua nel posto automatico, e lì non serve più
+        scrivi_in(&c, "automatico", &di(9, &lunga(41))).unwrap();
+        assert_eq!(da_parte(&c), [di(7, &vecchia)]);
+        assert!(!c.join("automatico-prima-2.json").exists());
+        // due copie del gioco aperte: quella chiusa per ultima è più indietro, e l'altra non si perde
+        scrivi_in(&c, "automatico", &di(9, &lunga(68))).unwrap();
+        scrivi_in(&c, "automatico", &di(9, &lunga(41))).unwrap();
+        assert_eq!(da_parte(&c), [di(9, &lunga(68)), di(7, &vecchia)]);
+        // nell'elenco ci sono, con il loro riassunto
+        let elenco = elenco_in(&c).unwrap();
+        let p = elenco.iter().find(|p| p.posto == "prima").unwrap();
+        assert!(p.presente && p.leggibile);
+        assert_eq!(p.riassunto.as_ref().unwrap()["turno"], 68);
+        // un automatico rovinato, o un testo che non è un salvataggio, non fermano la scrittura e non toccano le altre
+        std::fs::write(c.join("automatico.json"), "{ rotto").unwrap();
+        scrivi_in(&c, "automatico", "{}").unwrap();
+        assert_eq!(da_parte(&c), [di(9, &lunga(68)), di(7, &vecchia)]);
+        let _ = std::fs::remove_dir_all(&c);
+    }
+
+    #[test]
+    fn i_salvataggi_del_ripiego_tornano_in_documenti() {
+        // revisione 44, DAT-3: la prima sera in Documenti non si scrive, la seconda sì
+        let c = cartella_di_prova("riportati");
+        let (documenti, ripiego) = (c.join("documenti").join("salvataggi"), c.join("dati").join("salvataggi"));
+        std::fs::create_dir_all(&documenti).unwrap();
+        std::fs::create_dir_all(&ripiego).unwrap();
+        scrivi_in(&ripiego, "1", &di(3, &lunga(60))).unwrap();
+        scrivi_in(&ripiego, "automatico", &di(3, &lunga(68))).unwrap();
+        registro_in(&ripiego, &registro_con(&[("vivi", 2)])).unwrap();
+        riporta_dal_ripiego(&documenti, &ripiego);
+        assert_eq!(leggi_da(&documenti, "1").unwrap(), di(3, &lunga(60)));
+        assert_eq!(leggi_da(&documenti, "automatico").unwrap(), di(3, &lunga(68)));
+        assert_eq!(finali_di(&registro_da(&documenti)), ["vivi"]);
+        // una volta sola, e gli originali restano: la cartella ha cambiato nome
+        assert!(!ripiego.exists());
+        assert!(c.join("dati").join("salvataggi-riportati-in-documenti-1").join("posto-1.json").exists());
+        // un'altra sera nel ripiego, e adesso in Documenti ci sono già dei salvataggi: niente si sovrascrive
+        std::fs::create_dir_all(&ripiego).unwrap();
+        scrivi_in(&ripiego, "1", &di(4, &lunga(9))).unwrap();
+        scrivi_in(&ripiego, "2", &di(4, &lunga(11))).unwrap();
+        scrivi_in(&ripiego, "automatico", &di(4, &lunga(12))).unwrap();
+        registro_in(&ripiego, &registro_con(&[("mani-vuote", 5)])).unwrap();
+        riporta_dal_ripiego(&documenti, &ripiego);
+        assert_eq!(leggi_da(&documenti, "1").unwrap(), di(3, &lunga(60)));
+        assert_eq!(leggi_da(&documenti, "2").unwrap(), di(4, &lunga(11)));
+        assert_eq!(leggi_da(&documenti, "automatico").unwrap(), di(3, &lunga(68)));
+        assert_eq!(leggi_da(&documenti, "prima").unwrap(), di(4, &lunga(12)));
+        assert_eq!(finali_di(&registro_da(&documenti)), ["vivi", "mani-vuote"]);
+        assert!(c.join("dati").join("salvataggi-riportati-in-documenti-2").exists());
+        // senza niente nel ripiego non succede niente
+        std::fs::create_dir_all(&ripiego).unwrap();
+        riporta_dal_ripiego(&documenti, &ripiego);
+        assert!(ripiego.exists());
+        let _ = std::fs::remove_dir_all(&c);
+    }
+
+    #[test]
+    fn l_ultimo_turno_si_scrive_uscendo_solo_se_manca() {
+        // revisione 44, DAT-6: Windows si spegne con il gioco aperto, venti mosse dopo l'ultimo cambio di stanza
+        let c = cartella_di_prova("tenuto");
+        scrivi_in(&c, "automatico", &di(5, &lunga(20))).unwrap();
+        scrivi_se_manca(&c, &di(5, &lunga(41))).unwrap();
+        assert_eq!(leggi_da(&c, "automatico").unwrap(), di(5, &lunga(41)));
+        // la pagina ha già salvato uscendo: la data del salvataggio non cambia
+        let adesso = di(5, &lunga(41)).replace("\"creato\":\"5-41\"", "\"creato\":\"più tardi\"");
+        assert!(adesso.contains("più tardi"));
+        scrivi_se_manca(&c, &adesso).unwrap();
+        assert_eq!(leggi_da(&c, "automatico").unwrap(), di(5, &lunga(41)));
+        // un testo che non è una partita non si scrive
+        scrivi_se_manca(&c, "{}").unwrap();
+        assert_eq!(leggi_da(&c, "automatico").unwrap(), di(5, &lunga(41)));
         let _ = std::fs::remove_dir_all(&c);
     }
 
