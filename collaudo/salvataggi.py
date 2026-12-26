@@ -16,7 +16,9 @@
 # deve arrivare allo stesso esito con la stessa impronta.
 # In più, le prove dei rifiuti: un file che non è un salvataggio, un formato
 # più recente, un salvataggio danneggiato, una storia cambiata, un'impronta che
-# non torna; e un caricamento rifiutato non tocca la partita in corso.
+# non torna; e un caricamento rifiutato non tocca la partita in corso. E «annulla»:
+# in ogni stanza, e in ogni punto delle conversazioni, riporta la partita com'era,
+# e quello che si salva dopo è identico (revisione 44, PON-1 e PON-2).
 
 import argparse
 import glob
@@ -123,6 +125,54 @@ def gioca(percorso):
     return problemi, punti, len(storia)
 
 
+def annullare(percorsi=("vivi.txt", "tutto.txt")):
+    """«Annulla» riporta la partita com'era: l'impronta, la mappa, il diario; e la partita salvata dopo si ricarica
+    identica. In ogni stanza (nella gola del ritorno, nella fuga, segnava come vista una stanza che il motore non aveva
+    mostrato, e ogni caricamento da lì in poi avvisava, a torto, che la partita non era quella). E in ogni punto delle
+    conversazioni, dove torna a prima di «parla con»."""
+    problemi, provati = [], 0
+    for nome in percorsi:
+        comandi = json.loads(ponte.rel_percorso(os.path.join(QUI, nome)))["comandi"]
+        ponte.rel_avvia(1)
+        stanza, prima = None, None
+
+        def com_era():
+            m = ponte._mondo
+            return m.impronta_stato(), sorted(ponte._stato()["mappa"]), len(ponte._cronaca), m.dialogo_attivo
+
+        def torna(dove, giocati):
+            nonlocal provati
+            provati += 1
+            ponte.rel_comando("annulla")
+            if com_era() != prima:
+                problemi.append(f"{nome}, {dove}: «annulla» non riporta la partita com'era")
+            esito = json.loads(ponte.rel_carica(ponte.rel_salva()))
+            if esito.get("esito") != "identica":
+                problemi.append(f"{nome}, {dove}: dopo «annulla» la partita salvata si ricarica «{esito.get('esito') or esito.get('motivo')}»")
+            for c in giocati:
+                ponte.rel_comando(c)
+
+        colloquio = []
+        for cmd in comandi:
+            m = ponte._mondo
+            if m.stato_partita != "in_corso":
+                break
+            if not m.dialogo_attivo:
+                prima, colloquio = com_era(), []
+                if m.posizione_giocatore != stanza:
+                    stanza = m.posizione_giocatore
+                    ponte.rel_comando("aspetta")
+                    if ponte._mondo.stato_partita == "in_corso":
+                        torna(f"in «{stanza}»", [])
+                    else:
+                        ponte.rel_comando("annulla")
+            ponte.rel_comando(cmd)
+            colloquio.append(cmd)
+            if ponte._mondo.dialogo_attivo:
+                torna(f"parlando con {ponte._mondo.dialogo_attivo}, al nodo «{ponte._mondo.nodo_dialogo}»", list(colloquio))
+    return problemi, provati
+
+
 def rifiuti():
     """I caricamenti che devono essere rifiutati, o segnalati."""
     problemi, casi = [], []
@@ -156,10 +206,27 @@ def rifiuti():
                          (con(versione=ponte._versione["formatoSalvataggi"] + 1), "piu_recente"),
                          (con(versione=0), "formato"),
                          (con(seme=None), "danneggiato"),
-                         (con(**{"partita.comandi": None}), "motore")):
+                         (con(**{"partita.comandi": None}), "motore"),
+                         # un tipo sbagliato in un campo faceva cadere il motore, e a schermo c'era la pila delle chiamate
+                         # in inglese (revisione 44, SIC-7)
+                         (con(**{"partita.versione": "x"}), "danneggiato"),
+                         (con(**{"partita.versione": None}), "danneggiato"),
+                         (con(**{"partita.storia": ["x"]}), "danneggiato"),
+                         (con(**{"partita.storia": {"x": 1}}), "danneggiato"),
+                         # un file costruito apposta per tenere ferma la finestra (SIC-5)
+                         (con(**{"partita.comandi": ["aspetta"] * 10_001}), "danneggiato"),
+                         (con(**{"partita.comandi": ["a e " * 2000]}), "danneggiato")):
         carica(dati, False, motivo)
         if ponte._mondo.impronta_stato() != prima:
             problemi.append(f"il rifiuto «{motivo}» ha cambiato la partita in corso")
+    # «salva x» e «carica x» del motore, nell'app, non salvano e non caricano: venti caricamenti dentro un salvataggio
+    # rigiocavano la partita venti volte (SIC-5), e non resta nessun file
+    casi.append("salva e carica del motore")
+    t0 = time.perf_counter()
+    json.loads(ponte.rel_carica(json.dumps(con(**{"partita.comandi": ["aspetta"] * 40 + ["salva x"] + ["carica x"] * 60}))))
+    if time.perf_counter() - t0 > 6 or os.path.exists("x.salvataggio"):
+        problemi.append("un salvataggio con «salva x» e tanti «carica x» rigioca la partita ogni volta, o scrive un file")
+    carica(buono, True, "identica")
     r = carica(con(impronta_storia="0" * 64), True, "ricostruita")
     if "non si riapre" in r.get("messaggio", ""):
         problemi.append(f"una partita ricostruita nello stesso punto dice di essersi riaperta altrove: {r.get('messaggio')}")
@@ -220,6 +287,10 @@ def main():
             print(f"[OK] {riga}")
     problemi, casi = rifiuti()
     print(f"[{'NO' if problemi else 'OK'}] i rifiuti e le segnalazioni ({casi} casi)")
+    if (a.parte or "1/").startswith("1/") and not a.percorsi:
+        storti, provati = annullare()
+        print(f"[{'NO' if storti else 'OK'}] «annulla» riporta la partita com'era, e si salva identica ({provati} punti)")
+        problemi += storti
     for p in problemi:
         print(f"     {p}")
     print(f"\nPercorsi: {len(percorsi)}; falliti: {falliti}. Salvataggi provati: {totale}.")

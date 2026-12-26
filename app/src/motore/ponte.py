@@ -29,6 +29,7 @@
 # ============================================================================
 import contextlib
 import copy
+import gc
 import hashlib
 import io
 import itertools
@@ -61,6 +62,34 @@ _chiave = 0       # il numero dell'ultima voce di cronaca, unico nella sessione
 FORMATO = "il-relitto-silente/salvataggio"
 
 
+class _SenzaArchivio:
+    """I salvataggi del motore («salva nome», «carica nome»), nell'app, non esistono: i posti sono i suoi. Senza questo
+    archivio vuoto il motore ne scriveva nella memoria del browser, e un salvataggio costruito apposta, con «salva x» e
+    mille volte «carica x» fra i suoi comandi, rigiocava tutta la partita mille volte e bloccava la finestra per minuti
+    (revisione 44, SIC-5)."""
+
+    def scrivi(self, nome, testo):
+        raise RuntimeError("i posti dei salvataggi sono nel menu")
+
+    def leggi(self, nome):
+        return None
+
+
+_ARCHIVIO = _SenzaArchivio()
+
+
+def _pulisci_la_memoria(poi_basta=False):
+    """Python cerca da sé la memoria da liberare, e ogni volta ripassa tutte le istantanee tenute per «Annulla»: capitava
+    dentro una mossa, e la pagina restava ferma fino a un quarto di secondo, una mossa su venti (revisione 44, PON-12). Nell'app
+    si fa quando comincia o si carica una partita, dove un'attesa c'è già, e mai durante il gioco: in una partita intera da
+    liberare ci sono poche migliaia di oggetti. In CPython (i collaudi, migliaia di partite) resta com'è."""
+    if sys.platform != "emscripten":
+        return
+    gc.collect()
+    if poi_basta:
+        gc.disable()
+
+
 def _ms(t0, t1=None):
     return round(((t1 if t1 is not None else time.perf_counter()) - t0) * 1000, 3)
 
@@ -88,10 +117,12 @@ def rel_compila(percorso):
     # mondo compilato, e ogni partita, che ne è una copia, lo eredita
     mondo.modo_comandi = "pulsanti"
     _base, _storia = mondo, percorso
+    _impronte.clear()
     _versione = _leggi_versione(percorso)
     copia = copy.deepcopy(mondo)
     copia.carica_azioni(LIBRERIA_AZIONI)
     _indice = _indicizza(copia)
+    _pulisci_la_memoria(poi_basta=True)
     return _json({"ok": True, "ms": _ms(t0), "stanze": len(mondo.stanze),
                   "oggetti": len(mondo.oggetti), "motore": VERSIONE_MOTORE,
                   "impronta_storia": impronta_storia(), "versione": _versione,
@@ -119,7 +150,9 @@ def _nuova_partita(seme):
     della prima stanza, separati. È nuova_partita del motore (dalla 1.5.0), che
     mette il seme prima dell'apertura e fissa il punto di partenza dei
     salvataggi dopo (L18): fino alla 0.2.0 il ponte lo faceva a mano."""
-    return nuova_partita(_base, seme)
+    m, apertura, eventi = nuova_partita(_base, seme)
+    m.archivio_salvataggi = _ARCHIVIO
+    return m, apertura, eventi
 
 
 def rel_avvia(seme=None):
@@ -134,6 +167,7 @@ def rel_avvia(seme=None):
     _ultimi = None
     _apertura = [e.come_dizionario() for e in apertura + eventi]
     _cronaca = []
+    _pulisci_la_memoria()
     return _turno(eventi, t0, time.perf_counter(), prima=None, comando=None,
                   extra={"apertura": [e.come_dizionario() for e in apertura],
                          "cronaca": {"lunghezza": 0, "nuova": None}})
@@ -243,6 +277,27 @@ def rel_costo(comando):
     return _json({"aria": _costo_adesso(comando)})
 
 
+_ANNULLA = ("annulla", "disfa")
+
+
+def _annulla_in_ordine(m):
+    """Prepara «annulla», e restituisce come vanno rimesse le stanze viste dopo che il motore l'ha fatto.
+
+    Dentro una conversazione il motore lo prende per una risposta sbagliata: non annullava niente, e la battuta a cui
+    rispondere spariva dallo schermo (revisione 44, PON-2). Una conversazione intera è un passo solo di «annulla»: qui si
+    chiude, in silenzio, e il motore la disfa tutta, fino a prima di «parla con».
+
+    E «annulla» rimostra la stanza con la funzione che la segna come vista: nella gola del ritorno, dove si arriva con una
+    regola che racconta la discesa senza mostrarla, l'impronta cambiava, e ogni salvataggio da lì in poi diceva di non essere
+    identico alla partita salvata (PON-1). La copia del motore non si corregge a mano: le stanze viste si rimettono com'erano."""
+    if m.in_dialogo() and m._snap_dialogo is not None:
+        with raccogli_uscita(m):
+            elabora_comando(m, "esci")
+    if m.in_dialogo() or not m._storia_stati or "stanze_visitate" not in m._storia_stati[-1]:
+        return None
+    return set(m._storia_stati[-1]["stanze_visitate"])
+
+
 def rel_comando(comando):
     global _ultimi, _voci_prima
     t0 = time.perf_counter()
@@ -256,8 +311,11 @@ def rel_comando(comando):
         prima_diario = _diario_stati(_mondo)
         analisi = _analizza(comando)
         n0 = len(_mondo._registro_comandi)
+        viste = _annulla_in_ordine(_mondo) if _norm(comando) in _ANNULLA else None
         with raccogli_uscita(_mondo) as uscita, _aria_a_comando_fatto(_mondo) as letta:
             _elabora_analizzando(_mondo, comando, analisi)
+        if viste is not None:
+            _mondo.stanze_visitate = viste
         t1 = time.perf_counter()
         # la sequenza del motore si è accorciata: un ANNULLA. Per il suono la partita riprende da
         # uno stato di prima, come dopo un caricamento (revisione 25, G2: annullare la mossa di un
@@ -315,9 +373,26 @@ def _eventi(eventi):
 NODI_SENZA_USCITA = ("dissolvenza", "ultima voce")
 
 
+def _passate():
+    """Le stanze dove si è stati, dal diario. Il motore segna come vista una stanza quando la mostra: nella gola del ritorno,
+    nella fuga, si arriva con una regola che racconta la discesa e non la mostra, e appena usciti spariva dalla mappa («19
+    stanze viste», e poi 18), con «Est» che tornava «dove non sei ancora stato» (revisione 44, PON-1)."""
+    return {v["stanza"] for v in _cronaca}
+
+
 def _pulsanti(m):
-    """I pulsanti del motore, senza «Chiudi la conversazione» dove la storia non la vuole."""
+    """I pulsanti del motore, senza «Chiudi la conversazione» dove la storia non la vuole, e con il nome delle stanze da cui si è
+    passati senza vederle descritte."""
     p = pulsanti(m)
+    passate = _passate() if m is _mondo else set()
+    if any(u.get("stanza") is None for u in p["uscite"]) and passate:
+        stanza = m.trova_stanza(m.posizione_giocatore)
+        uscite = []
+        for u in p["uscite"]:
+            dove = stanza.uscite.get(m.direzioni.get(u["comando"], u["comando"])) if stanza is not None else None
+            s = m.trova_stanza(dove) if u.get("stanza") is None and dove in passate else None
+            uscite.append(dict(u, stanza=s.nome_visualizzato) if s is not None else u)
+        p = dict(p, uscite=uscite)
     if m.dialogo_attivo == "anziano" and m.nodo_dialogo in NODI_SENZA_USCITA:
         p = dict(p, scelte=[s for s in p["scelte"] if s.get("comando") != "esci"])
     return p
@@ -476,7 +551,7 @@ def _atto(m):
 def _mappa(m):
     """Le stanze viste, con le uscite note: una direzione porta a una stanza
     che si nomina solo se è già stata vista (come nel testo del gioco)."""
-    viste = set(getattr(m, "stanze_visitate", ()) or ()) | {m.posizione_giocatore}
+    viste = set(getattr(m, "stanze_visitate", ()) or ()) | {m.posizione_giocatore} | _passate()
     mappa = {}
     for id_s in sorted(viste):
         s = m.trova_stanza(id_s)
@@ -1778,7 +1853,11 @@ def _aggiorna_cronaca(m, comando, analisi, prima, eventi):
     la voce nuova, se il comando ci è entrato; nessuna, se non è entrato (un
     comando di servizio) o se ANNULLA l'ha accorciata."""
     n = len(m._registro_comandi)
-    del _cronaca[n:]
+    if n < len(_cronaca):
+        del _cronaca[n:]
+        # quello che la cronaca ricordava sul mondo vale per le voci che restano: disfatto il primo sguardo alla Grande
+        # Porta, i suoi tre incavi non sono più una cosa che si sa (revisione 44, ESP-2)
+        m._porta_grande_guardata = any(_INCAVI_DELLA_PORTA in (e.get("testo") or "") for v in _cronaca for e in v["eventi"])
     if n != len(_cronaca) + 1:
         return None
     # il comando come il motore l'ha registrato («esci» è «fuori»): lo stesso
@@ -1827,10 +1906,19 @@ def rel_diario():
 # ----------------------------------------------------------------------------
 #  L'impronta della storia: i sorgenti e il motore (per i salvataggi)
 # ----------------------------------------------------------------------------
+_impronte = {}    # l'impronta della storia compilata, per versione del motore: i sorgenti non cambiano durante la partita
+
+
 def impronta_storia(motore=VERSIONE_MOTORE):
     """`motore`: la versione del motore con cui contare. Con quella scritta in un
     salvataggio dice se i sorgenti sono gli stessi anche quando il motore è
     cambiato dopo (rel_carica)."""
+    if str(motore) not in _impronte:
+        _impronte[str(motore)] = _conta_impronta(motore)
+    return _impronte[str(motore)]
+
+
+def _conta_impronta(motore):
     h = hashlib.sha256(str(motore).encode())
     cartella = os.path.dirname(_storia) if _storia else "."
     for nome in sorted(os.listdir(cartella)):
@@ -1904,6 +1992,13 @@ def _altrove(riassunto, m):
     return None
 
 
+# Quanto può essere lungo un salvataggio (revisione 44, SIC-5): caricare è rigiocare, e un file costruito apposta poteva
+# tenere ferma la finestra per minuti. Le partite di collaudo hanno al più 174 comandi, di 39 lettere al più; la riga dei
+# comandi scritti ne prende 200.
+_MASSIMO_COMANDI = 10_000
+_MASSIMO_LETTERE = 400
+
+
 def rel_carica(testo):
     global _mondo, _seme, _ultimi, _apertura, _cronaca
     t0 = time.perf_counter()
@@ -1931,8 +2026,16 @@ def rel_carica(testo):
     if not isinstance(partita, dict) or not isinstance(seme, int):
         return rifiuto("danneggiato", "Il salvataggio è danneggiato: mancano la partita o il seme.")
 
-    m, _, _ = _nuova_partita(seme)
-    ok, messaggio = carica_da_dati(m, partita)
+    comandi = partita.get("comandi")
+    if isinstance(comandi, list) and (len(comandi) > _MASSIMO_COMANDI or any(isinstance(c, str) and len(c) > _MASSIMO_LETTERE for c in comandi)):
+        return rifiuto("danneggiato", "Il salvataggio è danneggiato: i suoi comandi non sono quelli di una partita.")
+    # un salvataggio rovinato in un certo modo (un numero al posto di una parola) faceva cadere il motore, e a schermo
+    # compariva la pila delle chiamate, in inglese (revisione 44, SIC-7)
+    try:
+        m, _, _ = _nuova_partita(seme)
+        ok, messaggio = carica_da_dati(m, partita)
+    except Exception:                                       # noqa: BLE001
+        return rifiuto("danneggiato", "Il salvataggio è danneggiato: non si riesce a rigiocarlo.")
     if not ok:
         return rifiuto("motore", messaggio)
     stessa_storia = dati.get("impronta_storia") == impronta_storia()
@@ -1962,6 +2065,7 @@ def rel_carica(testo):
                      f"salvata. Controlla che tutto sia come lo ricordi.")
     _mondo, _seme, _ultimi = m, seme, None
     _apertura, _cronaca = _ricostruisci_cronaca(seme, list(m._registro_comandi))
+    _pulisci_la_memoria()
     eventi = _mostra_su_un_ramo(m)
     turno = json.loads(_turno(eventi, t0, time.perf_counter(), prima=None, comando=None))
     turno["suono"]["eventi"] = [{"evento": "caricamento", "stanza": m.posizione_giocatore}]
