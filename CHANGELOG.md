@@ -8,6 +8,30 @@ documenti di `progettazione/`.
 
 ## [Non rilasciato]
 
+## [0.2.5-beta.25] - 2027-01-01
+
+### Per chi gioca
+
+- **Quando torna l’aria, la tuta dice com’è il faro**: resta basso, e lo rialzi tu se ti serve.
+- **L’indizio sulla seconda voce del Navarca è giusto**: dice che cosa serve, e non che lì manca qualcosa.
+- **Il Nucleo già letto non finge di essere vuoto**, e la firma sulla pietra non fa un nome che William non ha ancora sentito.
+- **Un’immagine che si perde non fa più saltare l’apertura o un finale**: il gioco la richiede da solo.
+
+### Cambiato
+
+- **Cinque righe di William, fra quelle che Leonardo deve ancora registrare** (revisione 44, blocco 4; l’autore, 1° gennaio 2027: «Sì, tutte»).
+  - `AR-009b`, tornata l’aria: «La tuta riapre i canali secondari. Il faro resta basso: lo rialzo io, se mi serve.» (MVT-19).
+  - `EC-025`, il secondo strato del Navarca: «Il Sintonizzatore non riesce a fissarlo: dovrei avere in mano qualcosa di suo.» (MEM-14).
+  - `TR-008`, la Stele letta per prima: «Ne esce una voce quasi perfetta, malinconica:». Il traduttore, con poca aria, è spento (MEM-16).
+  - `TR-013`, il Nucleo già letto: «Quello che c’è dietro, la matrice non sa aprirlo nemmeno adesso.» (MEM-11).
+  - `TR-028`, la firma incompiuta: «chi lo incideva non l’ha più ripreso.» (MEM-7).
+- **Due righe si dividono in due, con le stesse parole**: `AR-007`, perché il faro «scende al minimo, da solo» soltanto se era alto (ESP-5), e `AR-002`, perché nella fuga il visore non scrive PROTEZIONE VITALE (M12-10). Le altre sigle non si spostano; le prove sono in `collaudo/stato.py`.
+
+### Corretto
+
+- **L’apertura e le scene dei finali richiedono le immagini che non arrivano** (`app/src/lib/riprova.ts`): ne chiedono decine tutte insieme, e bastava perderne una perché la scena intera si saltasse, senza dirlo a chi gioca. L’ha trovato GitHub, sulla versione di prima: «Manca la tessitura della nave: ruvido». La prova nuova, `perse`, fa cadere la prima richiesta di ogni immagine (duecentosei), e le due scene partono lo stesso.
+- **La prova «finestra» non misura più la pagina a metà**: con il computer occupato il disegno era ancora da finire, e sembrava tutto fuori dallo schermo. Adesso aspetta che si metta a posto; un guaio vero resta, e la fa cadere come prima.
+
 ## [0.2.5-beta.24] - 2027-01-01
 
 ### Per chi gioca

@@ -3,7 +3,7 @@
 //! il nome del loro file in `audio/musica-ia/WI/`. Una presa che non è ancora arrivata ha la sua sigla e
 //! nessun file: resta muta. In fondo, le parti delle prese con la voce di servizio in mezzo (`-p1`, `-p2`…).
 
-pub const PRESE: [(&str, &str); 660] = [
+pub const PRESE: [(&str, &str); 662] = [
     ("SM-001", "WI-SM-001.mp3"),
     ("SM-002", "WI-SM-002.mp3"),
     ("SM-003", "WI-SM-003.mp3"),
@@ -602,11 +602,13 @@ pub const PRESE: [(&str, &str); 660] = [
     ("TR-042", "WI-TR-042.mp3"),
     ("TR-043", "WI-TR-043.mp3"),
     ("AR-001", "WI-AR-001.mp3"),
-    ("AR-002", "WI-AR-002.mp3"),
+    ("AR-002a", "WI-AR-002a.mp3"),
+    ("AR-002b", "WI-AR-002b.mp3"),
     ("AR-003", "WI-AR-003.mp3"),
     ("AR-005", "WI-AR-005.mp3"),
     ("AR-006", "WI-AR-006.mp3"),
-    ("AR-007", "WI-AR-007.mp3"),
+    ("AR-007a", "WI-AR-007a.mp3"),
+    ("AR-007b", "WI-AR-007b.mp3"),
     ("AR-008", "WI-AR-008.mp3"),
     ("AR-009a", "WI-AR-009a.mp3"),
     ("AR-009b", "WI-AR-009b.mp3"),

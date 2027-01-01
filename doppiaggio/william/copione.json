@@ -1,12 +1,12 @@
 {
- "impronta_fav": "867a7e31a001ba2f5a8ec7228b4b5953f0ccce1a64a6eb20604d41d861557704",
+ "impronta_fav": "e714d117b4288379051264713775cdab8b835735cf67ed4075ffeb84844121c9",
  "totali": {
-  "prese": 620,
+  "prese": 622,
   "uguali": 171,
-  "parole": 16128,
+  "parole": 16137,
   "parlato": 23,
   "citazione": 251,
-  "william": 597
+  "william": 599
  },
  "capitoli": [
   {
@@ -16222,11 +16222,11 @@
          "segmenti": [
           [
            "william",
-           "Dietro l'eco del Navarca intuisco un secondo strato, più privato. Il Sintonizzatore non riesce a fissarlo: manca qualcosa, qui, che lo tenga ancorato. Qualcosa che era suo.",
+           "Dietro l'eco del Navarca intuisco un secondo strato, più privato. Il Sintonizzatore non riesce a fissarlo: dovrei avere in mano qualcosa di suo.",
            ""
           ]
          ],
-         "william": "Dietro l'eco del Navarca intuisco un secondo strato, più privato. Il Sintonizzatore non riesce a fissarlo: manca qualcosa, qui, che lo tenga ancorato. Qualcosa che era suo.",
+         "william": "Dietro l'eco del Navarca intuisco un secondo strato, più privato. Il Sintonizzatore non riesce a fissarlo: dovrei avere in mano qualcosa di suo.",
          "id": "EC-025"
         }
        ]
@@ -17657,7 +17657,7 @@
          "segmenti": [
           [
            "william",
-           "Lo scanner assorbe i dati a una velocità che non ho mai visto: una chiave di volta linguistica, un archivio intero. Una voce quasi perfetta, malinconica, esce dal traduttore: ",
+           "Lo scanner assorbe i dati a una velocità che non ho mai visto: una chiave di volta linguistica, un archivio intero. Ne esce una voce quasi perfetta, malinconica: ",
            ""
           ],
           [
@@ -17681,7 +17681,7 @@
            ""
           ]
          ],
-         "william": "Lo scanner assorbe i dati a una velocità che non ho mai visto: una chiave di volta linguistica, un archivio intero. Una voce quasi perfetta, malinconica, esce dal traduttore:  I tre soli, adesso, hanno un nome.)",
+         "william": "Lo scanner assorbe i dati a una velocità che non ho mai visto: una chiave di volta linguistica, un archivio intero. Ne esce una voce quasi perfetta, malinconica:  I tre soli, adesso, hanno un nome.)",
          "id": "TR-008"
         }
        ]
@@ -17840,11 +17840,11 @@
          "segmenti": [
           [
            "william",
-           "L'ultima eco di questo cristallo l'ho già estratta. Non c'è altro.",
+           "L'ultima eco di questo cristallo l'ho già estratta. Quello che c'è dietro, la matrice non sa aprirlo nemmeno adesso.",
            ""
           ]
          ],
-         "william": "L'ultima eco di questo cristallo l'ho già estratta. Non c'è altro.",
+         "william": "L'ultima eco di questo cristallo l'ho già estratta. Quello che c'è dietro, la matrice non sa aprirlo nemmeno adesso.",
          "id": "TR-013"
         }
        ]
@@ -18355,11 +18355,11 @@
           ],
           [
            "william",
-           " Dopo, un glifo solo, incompiuto: un solco profondo che si interrompe a metà del segno; lo Scriba non l'ha più ripreso. Lì la matrice non ha niente da tradurre. Eppure è la riga che capisco meglio.",
+           " Dopo, un glifo solo, incompiuto: un solco profondo che si interrompe a metà del segno; chi lo incideva non l'ha più ripreso. Lì la matrice non ha niente da tradurre. Eppure è la riga che capisco meglio.",
            ""
           ]
          ],
-         "william": "Leggo la firma fino in fondo: «Questa pietra è mia, e ci scrivo il mio nome.» Dopo, un glifo solo, incompiuto: un solco profondo che si interrompe a metà del segno; lo Scriba non l'ha più ripreso. Lì la matrice non ha niente da tradurre. Eppure è la riga che capisco meglio.",
+         "william": "Leggo la firma fino in fondo: «Questa pietra è mia, e ci scrivo il mio nome.» Dopo, un glifo solo, incompiuto: un solco profondo che si interrompe a metà del segno; chi lo incideva non l'ha più ripreso. Lì la matrice non ha niente da tradurre. Eppure è la riga che capisco meglio.",
          "id": "TR-028"
         }
        ]
@@ -18899,7 +18899,14 @@
            "servizio",
            "ARIA [aria]%.",
            "la cifra dell'aria"
-          ],
+          ]
+         ],
+         "william": "Sul bordo del visore, in rosso:",
+         "id": "AR-002a"
+        },
+        {
+         "condizione": "se la fuga è lontana",
+         "segmenti": [
           [
            "william",
            " Sotto, fissa, la scritta ",
@@ -18911,8 +18918,8 @@
            "SV-01-protezione-vitale"
           ]
          ],
-         "william": "Sul bordo del visore, in rosso:  Sotto, fissa, la scritta",
-         "id": "AR-002"
+         "william": "Sotto, fissa, la scritta",
+         "id": "AR-002b"
         }
        ]
       },
@@ -19062,12 +19069,24 @@
           ],
           [
            "william",
-           " Niente ascolto, niente traduzione, finché non le do altra aria. Anche il faro scende al minimo, da solo.",
+           " Niente ascolto, niente traduzione, finché non le do altra aria.",
            ""
           ]
          ],
-         "william": "La cifra è rossa. La tuta fa da sola quello che le hanno insegnato: stacca i canali secondari, e sul visore compare la scritta che speravo di non leggere,  Niente ascolto, niente traduzione, finché non le do altra aria. Anche il faro scende al minimo, da solo.",
-         "id": "AR-007"
+         "william": "La cifra è rossa. La tuta fa da sola quello che le hanno insegnato: stacca i canali secondari, e sul visore compare la scritta che speravo di non leggere,  Niente ascolto, niente traduzione, finché non le do altra aria.",
+         "id": "AR-007a"
+        },
+        {
+         "condizione": "se il faro del casco è pieno",
+         "segmenti": [
+          [
+           "william",
+           " Anche il faro scende al minimo, da solo.",
+           ""
+          ]
+         ],
+         "william": "Anche il faro scende al minimo, da solo.",
+         "id": "AR-007b"
         }
        ]
       },
@@ -19126,11 +19145,11 @@
          "segmenti": [
           [
            "william",
-           " La tuta riapre i canali secondari, e mi restituisce il faro.",
+           " La tuta riapre i canali secondari. Il faro resta basso: lo rialzo io, se mi serve.",
            ""
           ]
          ],
-         "william": "La tuta riapre i canali secondari, e mi restituisce il faro.",
+         "william": "La tuta riapre i canali secondari. Il faro resta basso: lo rialzo io, se mi serve.",
          "id": "AR-009b"
         }
        ]

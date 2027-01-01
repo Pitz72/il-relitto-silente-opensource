@@ -508,7 +508,7 @@ def frasi_di_stato():
             break
     if cella is None:
         problemi.append("«stiva-al-limite» non ha più un turno della fuga con l'aria sotto il 30 e la cella da usare")
-    elif "La cifra torna sopra il rosso" not in cella or "mi restituisce il faro" in cella:
+    elif "La cifra torna sopra il rosso" not in cella or "La tuta riapre i canali secondari" in cella:
         problemi.append("la cella usata nella fuga restituisce un faro che nessuno aveva tolto, o non dice la cifra")
 
     # la teca aperta, prima e dopo aver preso il seme (verifica generale, 9 dicembre 2026; l'autore: «ok correggi»):

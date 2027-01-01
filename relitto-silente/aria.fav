@@ -45,7 +45,7 @@ Il visore è una cosa.
 Il visore si chiama anche "cifra".
 Il visore si chiama anche "display".
 La descrizione del visore è "Sul bordo del visore, in verde: ARIA [aria]%.".
-La descrizione del visore se l'aria è meno di 30 è "Sul bordo del visore, in rosso: ARIA [aria]%. Sotto, fissa, la scritta PROTEZIONE VITALE.".
+La descrizione del visore se l'aria è meno di 30 è "Sul bordo del visore, in rosso: ARIA [aria]%.[se la fuga è lontana] Sotto, fissa, la scritta PROTEZIONE VITALE.[fine]".
 La descrizione del visore se l'aria è al massimo 60 è "Sul bordo del visore, in ambra: ARIA [aria]%.".
 Invece di lascia il visore: dire "È parte del casco.".
 
@@ -65,8 +65,8 @@ Quando l'aria è al massimo 40 e la fuga è lontana e il preavviso è nuovo dive
 # La protezione vitale (sotto 30, prima della fuga) chiude anche il faro: al
 # minimo il groviglio delle teche non trova più niente da cercare, e prima
 # della fuga non si muore se non portando il risuonatore (decisione D6).
-Quando l'aria è meno di 30 e la fuga è lontana diventa vera: dire "ARIA [aria]%. La cifra è rossa. La tuta fa da sola quello che le hanno insegnato: stacca i canali secondari, e sul visore compare la scritta che speravo di non leggere, PROTEZIONE VITALE. Niente ascolto, niente traduzione, finché non le do altra aria. Anche il faro scende al minimo, da solo." e adesso il faro del casco è basso.
+Quando l'aria è meno di 30 e la fuga è lontana diventa vera: dire "ARIA [aria]%. La cifra è rossa. La tuta fa da sola quello che le hanno insegnato: stacca i canali secondari, e sul visore compare la scritta che speravo di non leggere, PROTEZIONE VITALE. Niente ascolto, niente traduzione, finché non le do altra aria.[se il faro del casco è pieno] Anche il faro scende al minimo, da solo.[fine]" e adesso il faro del casco è basso.
 Quando l'aria è meno di 30 e la fuga è iniziata diventa vera: dire "ARIA [aria]%. La cifra è rossa. Da qui alla Santa Maria la tuta lavora soltanto per tenermi in vita.".
-Quando l'aria è almeno 30 diventa vera: dire "La cifra torna sopra il rosso: ARIA [aria]%.[se la fuga è lontana] La tuta riapre i canali secondari, e mi restituisce il faro.[fine]".
+Quando l'aria è almeno 30 diventa vera: dire "La cifra torna sopra il rosso: ARIA [aria]%.[se la fuga è lontana] La tuta riapre i canali secondari. Il faro resta basso: lo rialzo io, se mi serve.[fine]".
 Quando l'aria è al massimo 15 diventa vera: dire "ARIA [aria]%. Mi accorgo che ragiono più piano, e che la cosa non mi spaventa. È così che comincia.".
 

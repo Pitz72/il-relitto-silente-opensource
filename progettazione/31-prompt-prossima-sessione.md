@@ -20,9 +20,9 @@ Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
 Aggiornato il 1° gennaio 2027, a sera tardi: **i blocchi 2 e 3 della revisione totale, il suono e le voci, e la storia che non segue lo
 stato, sono fatti**. **Si riparte da «Da qui si riparte (1° gennaio 2027, sera)», subito dopo il prompt**: il blocco 4, le
-parole nuove, è cominciato, e la prima cosa è la sua risposta sulle cinque righe per Leonardo. Lo stesso giorno, prima, è arrivata la consegna di Leonardo con tutta la fuga: 54 prese, ora 498 su
+parole nuove, è cominciato, e la prima cosa è la sua risposta sulle righe della fuga. Lo stesso giorno, prima, è arrivata la consegna di Leonardo con tutta la fuga: 54 prese, ora 498 su
 655, e i cinque atti sono completi (che cosa resta di lei sta in «La consegna del 1° gennaio 2027», subito sotto «Da verificare»). Il
-gioco è alla 0.2.5-beta.24, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
+gioco è alla 0.2.5-beta.25, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
 progetti), senza segnalibro, perché il segnalibro pubblica.
 Prima, il 26 dicembre 2026, nella notte: il blocco 1, partite, mouse e testo grande.
 Prima, il 23 dicembre 2026: **la consegna di Leonardo del 23 dicembre è nel gioco**, 32 prese (il colloquio con l’Anziano,
@@ -117,9 +117,12 @@ La lettura dei quattordici problemi è andata in chat il 1° gennaio, a sera, do
 **Deciso e fatto.** «Sì, la promessa resta»: «Non più.», detto all’Anziano, non cancella più la promessa a Yusuf (MFI-8 e il terzo caso
 di M12-3; 0.2.5-beta.24, nessuna parola nuova).
 
-**Aspetta il suo sì.** Le cinque righe che Leonardo deve ancora registrare, lette in chat la stessa sera con quelle di oggi accanto.
-Le proposte, con quello che lui dice di ognuna, stanno in `consegne/Parole nuove (blocco 4)/proposte.md`, che non va su GitHub; lì c’è
-anche lo script che le mette al loro posto.
+«Sì, tutte»: le cinque righe che Leonardo deve ancora registrare (AR-009b, EC-025, TR-008, TR-013, TR-028), e due che si dividono in due
+con le stesse parole (AR-002, AR-007; 0.2.5-beta.25).
+
+**Aspettano il suo sì.** Le righe della fuga, nove prese, lette in chat la stessa sera con quelle di oggi accanto. Le proposte, con quello
+che lui dice di ognuna, stanno in `consegne/Parole nuove (blocco 4)/proposte.md`, che non va su GitHub; lì ci sono anche gli script che
+le mettono al loro posto e che le provano su una copia.
 
 **I documenti di Leonardo si rifanno alla sua prossima spedizione, non prima.** L’autore, 1° gennaio 2027: il copione e il rapporto glieli
 ha già dati, e fino al prossimo pacco non è sicuro di riuscire a sentirlo. Quindi niente PDF nuovi e niente messaggi finché il pacco
@@ -131,7 +134,7 @@ incontrano giocando, tre o quattro per volta; ognuna la registra poi Leonardo.
 
 ### L’ordine del lavoro
 
-1. **Per prime, le cinque righe che Leonardo deve ancora registrare e che cambierebbero**: AR-009b (MVT-19), EC-025 (MEM-14), TR-008
+1. **Fatte**, le cinque righe che Leonardo deve ancora registrare: AR-009b (MVT-19), EC-025 (MEM-14), TR-008
    (MEM-16), TR-013 (MEM-11), TR-028 (MEM-7). Le altre 152 non cambiano parole in nessun problema ancora aperto.
 2. **La fuga** (circa nove): le venature toccate ed esaminate, le gole crollate, lo scafo che trema (M12-10); il nodo, il vivaio anche
    in breve, la gola illuminata in breve, il groviglio (MVT-8). E l’indizio che accende «Strappa», senza prese (MVT-12, MVT-16).

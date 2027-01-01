@@ -415,6 +415,50 @@ def il_diario_non_sa_le_cose_prima_di_william():
     assert diario()[-1]["sospesi"] == [], diario()[-1]["sospesi"]
 
 
+@prova
+def la_tuta_dice_del_faro_quello_che_succede():
+    # sotto il trenta il faro «scende al minimo, da solo» soltanto se era alto; tornata l'aria, resta basso (ESP-5, MVT-19)
+    for gesto, alto in (("alza il faro", True), ("abbassa il faro", False)):
+        p = Partita("vivi.txt", "prendi il sintonizzatore", compreso=False)
+        p.dice(gesto)
+        p.aria(29)
+        t = p.dice("aspetta")
+        si(t, "PROTEZIONE VITALE.", "finché non le do altra aria.")
+        assert ("Anche il faro scende al minimo, da solo." in t) == alto, f"«{gesto}», e poi: «{t[-160:]}»"
+        si(p.dice("usa la cella di riserva"), "Il faro resta basso: lo rialzo io, se mi serve.")
+        si(p.dice("esamina il faro del casco"), "girato al minimo")
+    # nella fuga la protezione vitale non c'è, e il visore non la scrive (M12-10)
+    for percorso, comando, scritta in (("vivi.txt", "prendi il sintonizzatore", True), ("vivi.txt", "[Apri gli occhi.]", False)):
+        p = Partita(percorso, comando)
+        p.aria(24)
+        t = p.dice("esamina il visore").split("la cifra passa all'ambra")[0]
+        si(t, "Sul bordo del visore, in rosso:")
+        assert ("Sotto, fissa, la scritta PROTEZIONE VITALE." in t) == scritta, f"il visore, dopo «{comando}»: «{t[:160]}»"
+
+
+@prova
+def le_voci_e_i_reperti_dicono_soltanto_quello_che_william_sa():
+    # il secondo strato del Navarca chiede una cosa sua in mano: il cilindro, che è lì (MEM-14)
+    p = Partita("tutto.txt", "sintonizza le alcove")
+    p.dice("lascia il cilindro mnemonico")
+    si(p.dice("sintonizza le alcove"), "dovrei avere in mano qualcosa di suo.")
+    p.dice("prendi il cilindro mnemonico")
+    si(p.dice("sintonizza le alcove"), "dal fondo viene su un secondo strato.")
+    # la voce della Stele non esce dal traduttore, che sotto il trenta è spento (MEM-16)
+    p = Partita("vivi.txt", "prendi la stele")
+    p.aria(25)
+    t = p.dice("analizza la stele")
+    si(t, "un archivio intero. Ne esce una voce quasi perfetta, malinconica: «Quando i tre soli")
+    no(t, "esce dal traduttore")
+    # il Nucleo già letto ha ancora qualcosa dietro (MEM-11), e chi ha inciso la firma lo sa solo chi ha ascoltato i globi (MEM-7)
+    p = Partita("tutto.txt", "analizza il nucleo")
+    si(p.dice("analizza il nucleo"), "Quello che c'è dietro, la matrice non sa aprirlo nemmeno adesso.")
+    p.m.posizione_giocatore = "scriptorium"
+    t = p.dice("traduci la lastra incisa")
+    si(t, "chi lo incideva non l'ha più ripreso.")
+    no(t, "Scriba")
+
+
 def una(n):
     """Una prova, in un processo suo: [che cosa non va], o niente."""
     if not getattr(ponte, "_base", None):

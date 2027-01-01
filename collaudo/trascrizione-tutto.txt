@@ -513,7 +513,7 @@ ARIA 24%. La cifra è rossa. La tuta fa da sola quello che le hanno insegnato: s
 
 > ricarica la tuta
 Stacco il cavo di servizio dal fianco della tuta e lo innesto nella presa del generatore. Un ronzio, la cifra sul visore che risale. La nave mi dà un po' della sua corrente, e io la trasformo in aria.
-La cifra torna sopra il rosso: ARIA 49%. La tuta riapre i canali secondari, e mi restituisce il faro.
+La cifra torna sopra il rosso: ARIA 49%. La tuta riapre i canali secondari. Il faro resta basso: lo rialzo io, se mi serve.
 
 > sintonizza il generatore
 Soltanto un residuo statico: questa eco l'ho già sentita fino in fondo.
