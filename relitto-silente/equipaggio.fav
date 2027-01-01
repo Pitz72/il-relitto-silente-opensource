@@ -50,7 +50,7 @@ Il cilindro mnemonico si chiama anche "cilindro".
 Il cilindro mnemonico è stretto.
 # Appena lo prendo, la mano del Navarca resta vuota, anche se il cilindro lo riporto qui (l'autore, 10 dicembre 2026).
 Quando il giocatore ha il cilindro mnemonico diventa vera: adesso il cilindro mnemonico è sfilato.
-La descrizione del cilindro mnemonico è "Un piccolo cilindro di metallo, freddo e liscio: un registratore personale. Lo scanner saprebbe leggerlo. (ANALIZZALO.)".
+La descrizione del cilindro mnemonico è "Un piccolo cilindro di metallo, freddo e liscio: un registratore personale. Lo scanner saprebbe leggerlo.[se il cilindro mnemonico è inedito] (ANALIZZALO.)[fine]".
 
 # ============================================================================
 # NIDO
@@ -100,11 +100,11 @@ Il dialogo dell'eco comincia con "domanda".
 L'eco al nodo "domanda" dice "«…perché non si muove… perché nessuno…» La domanda gira e ricomincia, uguale, con una pausa breve fra un giro e l'altro.".
 L'eco al nodo "domanda" dice "La voce c'è, ma la tuta tiene chiusi i canali secondari: PROTEZIONE VITALE. ARIA [aria]%. Non mi lascia ascoltare." se l'aria è meno di 30 e la fuga è lontana.
 L'eco al nodo "domanda" dice "La registrazione è ferma. La domanda non ricomincia più." se la risposta è vera.
-L'eco al nodo "domanda" dice "«…perché non si muove… perché nessuno…» Ricomincia, uguale. Le ho già detto che non lo so." se la risposta è incerta.
+L'eco al nodo "domanda" dice "«…perché non si muove… perché nessuno…» Ricomincia, uguale. Le ho già detto che non lo so." se la risposta è incerta e il giocatore non ha il risuonatore.
 L'eco al nodo "domanda" dice "Il resto della registrazione l'ho già sentito. Dormi. Domani te lo dico." se la risposta è taciuta.
-Al nodo "domanda" l'opzione "Perché siete arrivati." se la proiezione è attiva e la risposta è nessuna e l'aria è almeno 30 e il giocatore non ha il risuonatore conduce al nodo "arrivati" e adesso la risposta è vera e adesso aumenta le risonanze e adesso diminuisci l'aria di 6.
-Al nodo "domanda" l'opzione "Non lo so." se la risposta è nessuna e l'aria è almeno 30 e il giocatore non ha il risuonatore conduce al nodo "nonso" e adesso la risposta è incerta e adesso aumenta le risonanze e adesso diminuisci l'aria di 6.
-Al nodo "domanda" l'opzione "[Resta in silenzio.]" se la risposta è nessuna e l'aria è almeno 30 e il giocatore non ha il risuonatore conduce al nodo "taciuto" e adesso la risposta è taciuta e adesso aumenta le risonanze e adesso diminuisci l'aria di 6.
+Al nodo "domanda" l'opzione "Perché siete arrivati." se la proiezione è attiva e la risposta è nessuna e l'aria è almeno 30 e il giocatore non ha il risuonatore e il giocatore ha il sintonizzatore conduce al nodo "arrivati" e adesso la risposta è vera e adesso aumenta le risonanze e adesso diminuisci l'aria di 6.
+Al nodo "domanda" l'opzione "Non lo so." se la risposta è nessuna e l'aria è almeno 30 e il giocatore non ha il risuonatore e il giocatore ha il sintonizzatore conduce al nodo "nonso" e adesso la risposta è incerta e adesso aumenta le risonanze e adesso diminuisci l'aria di 6.
+Al nodo "domanda" l'opzione "[Resta in silenzio.]" se la risposta è nessuna e l'aria è almeno 30 e il giocatore non ha il risuonatore e il giocatore ha il sintonizzatore conduce al nodo "taciuto" e adesso la risposta è taciuta e adesso aumenta le risonanze e adesso diminuisci l'aria di 6.
 Al nodo "domanda" l'opzione "Lascia stare." chiude il dialogo.
 
 L'eco al nodo "arrivati" dice "La domanda gira ancora una volta. «…perché non si muove…» Poi, per la prima volta, non ricomincia. Nella cuffia resta il fruscio della registrazione, che va avanti a vuoto. Non so se mi ha sentito. Non so nemmeno se una registrazione può sentire.".
@@ -119,3 +119,9 @@ Al nodo "taciuto" l'opzione "Lascia stare." chiude il dialogo.
 # --- La voce del piccolo, con il risuonatore addosso: il coro la copre, come copre ogni eco ---
 # (in fondo al file, perché le sigle del copione di William non si spostino: revisione 37, L35)
 L'eco al nodo "domanda" dice "Il Sintonizzatore cerca una voce e ne trova cento: con il risuonatore addosso, il coro intero copre ogni eco. Per sentirne una sola dovrei posarlo." se il giocatore ha il risuonatore.
+
+# --- Quello che segue lo stato (revisione 44) ---
+# Senza il Sintonizzatore la voce del piccolo non si sente, come le altre (ESP-6): la sua battuta è in fondo a echi.fav.
+# «Usa» fa suonare il sonaglio, e la nota si riconosce come con «Suona» (MEM-18).
+Invece di usa il sonaglio se la nota è reattore: dire "Lo scuoto piano. Una nota sola, chiara, che resta nell'aria più del dovuto: un re. Lo stesso re che il reattore della Santa Maria tiene da sempre, sotto il pavimento della mia plancia. Resto fermo finché non si spegne." e adesso la nota è riconosciuta.
+Invece di usa il sonaglio se la nota è ignota: dire "Lo scuoto piano. Una nota sola, chiara, che resta nell'aria più del dovuto. Un re." e adesso la nota è sonaglio.

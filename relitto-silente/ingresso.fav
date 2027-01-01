@@ -207,7 +207,6 @@ Il risuonatore è una cosa.
 Il risuonatore è nel vestibolo delle gole.
 Il risuonatore è incastrato.
 Il risuonatore si chiama anche "arnese".
-Il risuonatore si chiama anche "matrice".
 Il risuonatore si chiama anche "macchina".
 Il risuonatore si chiama anche "attrezzo".
 La descrizione del risuonatore è "Non somiglia a niente che io conosca, eppure è un attrezzo: ha un davanti, un dietro, un punto dove la mano lo prenderebbe. Il multiscanner, che non sa come chiamarlo, l'ha schedato come «risuonatore». Il brusio viene da lui. Una cosa che parla ancora dopo tutto questo tempo è una cosa che funziona, e una cosa che funziona si vende: staccato intero e portato a Yusuf, varrebbe sei mesi di stive vuote. Forse un anno.".
@@ -252,3 +251,9 @@ Invece di tocca le venature verdi: dire "Una venatura si accende sotto il guanto
 Quando il giocatore è nella gola di mezzo e il giocatore ha il sintonizzatore e il giocatore non ha il risuonatore e la connessione è nuova e l'aria è almeno 30 e la fuga è lontana: dire "Il Sintonizzatore si accende da solo. Prima che io lo tocchi aggancia una voce, una sola, bassa, che tiene un ritmo che le altre hanno perso. Dice una parola, poi un'altra, con la pazienza di chi legge un elenco, e per ogni parola il traduttore della tuta scrive la stessa riga: «nome proprio: intraducibile». Poi la scrive ancora. E ancora.\nCerco l'interruttore e premo. Niente. Premo di nuovo, cerco il canale per chiuderlo a mano, e sul bordo del visore compare una riga che non ho mai visto su un visore: CHIUSURA RIFIUTATA. CANALE APERTO DA REMOTO.\nLa voce va avanti, e la cifra dell'aria scende con lei. Poi, com'era venuta, si interrompe a metà di un nome, e il Sintonizzatore mi torna in mano muto." e adesso la connessione è avvenuta e adesso aumenta gli echi e adesso diminuisci l'aria di 3.
 
 # Più giù la gola porta alla Sala delle teche (vita.fav).
+
+# --- Quello che segue lo stato (revisione 44): in fondo, perché le sigle non si spostino ---
+# La batteria posata davanti al pannello vale come in mano: prima si prendeva dieci d'aria dalla tuta (M12-2).
+Invece di alimenta il pannello se il pannello è spento e la batteria è nella camera di compensazione: dire "Trovo l'incavo sotto il bordo del pannello e ci premo il connettore della batteria. Si accende una linea di luce ambrata, e dalla porta arriva un clac sordo." e adesso il pannello è acceso e adesso la batteria è nel nulla.
+Invece di analizza il pannello se il pannello è acceso: dire "Sul pannello brilla una linea di luce ambrata.".
+Invece di usa la taglierina sul risuonatore se il risuonatore è staccato: dire "È già staccato.".

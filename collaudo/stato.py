@@ -1,0 +1,426 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+stato.py — la storia segue quello che è successo (revisione 44, blocco 3).
+
+    python collaudo/stato.py
+
+Per ogni punto in cui il gioco rispondeva come se una cosa non fosse ancora successa: un percorso di collaudo fino al
+punto giusto, qualche comando, e che cosa si deve leggere (o non leggere). Nessuna parola è nuova: le condizioni stanno
+in fondo ai .fav, sotto «Quello che segue lo stato».
+"""
+import json
+import multiprocessing
+import os
+import sys
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+RADICE = os.path.dirname(QUI)
+sys.dont_write_bytecode = True
+sys.path[:0] = [os.path.join(RADICE, "motore"), os.path.join(RADICE, "app", "src", "motore"), QUI]
+import gioco                                                      # noqa: E402
+import ponte                                                      # noqa: E402
+from favella_utils import raccogli_uscita                         # noqa: E402
+
+STORIA = os.path.join(RADICE, "relitto-silente", "relitto.fav")
+
+
+class Partita:
+    """Una partita nel ponte, giocata lungo un percorso fino a un comando (compreso, o no)."""
+
+    def __init__(self, percorso=None, fino=None, compreso=True, seme=1):
+        ponte.rel_avvia(seme)
+        if percorso:
+            comandi = json.loads(ponte.rel_percorso(os.path.join(QUI, percorso)))["comandi"]
+            assert fino is None or fino in comandi, f"{percorso} non ha più «{fino}»"
+            for c in comandi:
+                if c == fino and not compreso:
+                    break
+                self.dice(c)
+                if c == fino:
+                    break
+        self.m = ponte._mondo
+
+    def dice(self, *comandi):
+        """Gioca, e rende il testo di tutti i comandi insieme."""
+        out = []
+        for c in comandi:
+            self.turno = json.loads(ponte.rel_comando(c))
+            out.append(" ".join(str(e.get("testo", "")) for e in self.turno["eventi"]))
+        return " ".join(out)
+
+    def aspetta(self, n, aria=None):
+        """Tanti turni di fila, nel motore e basta; con `aria`, a ogni turno l'aria torna lì."""
+        out = []
+        for _ in range(n):
+            if aria:
+                self.aria(aria)
+            with raccogli_uscita(self.m) as u:
+                gioco.elabora_comando(self.m, "aspetta")
+            out.append(u.testo())
+        return " ".join(out)
+
+    def v(self, nome):
+        return self.m.variabili[nome]
+
+    def aria(self, n):
+        self.m.variabili["aria"] = n
+
+    def addosso(self, cosa):
+        """Per la sola prova, una cosa in mano che il percorso non ha."""
+        o = self.m.oggetti[cosa]
+        if o.posizione in self.m.stanze:
+            self.m.stanze[o.posizione].oggetti.pop(cosa, None)
+        o.posizione = "inventario"
+        self.m.inventario.add(cosa)
+
+    def scelte(self):
+        return [s["etichetta"] for s in self.turno["pulsanti"]["scelte"] if s["comando"] != "esci"]
+
+    def cose(self):
+        return [c["id"] for c in self.turno["cose"]]
+
+
+PROVE = []
+
+
+def prova(f):
+    PROVE.append(f)
+    return f
+
+
+def si(testo, *frasi):
+    for x in frasi:
+        assert x in testo, f"non dice «{x}»: «{testo[:150]}»"
+
+
+def no(testo, *frasi):
+    for x in frasi:
+        assert x not in testo, f"dice ancora «{x}»"
+
+
+@prova
+def la_fuga_comincia_con_le_sue_parole():
+    for prima in ("giù", "guarda", "est"):
+        p = Partita("mani-vuote.txt", "[Apri gli occhi.]", compreso=False)
+        aria = p.v("aria")
+        si(p.dice("[Apri gli occhi.]"), "La nave trema. Sotto i miei piedi")
+        assert p.v("aria") == aria, "aprire gli occhi costa aria"
+        no(p.dice(prima), "La nave trema. Sotto i miei piedi")
+
+
+@prova
+def l_avviso_della_tuta_conta_il_risuonatore_e_torna_a_ogni_visita():
+    avviso = "se c'è un ritorno, sarà lungo"
+    for aria, con, atteso in ((60, False, False), (54, False, True), (75, True, False), (74, True, True), (60, True, True)):
+        p = Partita("vivi.txt", "tocca le punte")
+        if con:
+            p.addosso("risuonatore")
+        p.aria(aria)
+        t = p.dice("ovest")
+        assert (avviso in t) == atteso, f"con {aria} d'aria{' e il risuonatore' if con else ''}: «{t[:90]}»"
+        if atteso:
+            no(p.dice("ovest"), avviso)
+            assert p.m.posizione_giocatore == "anticamera", "ripetendo non si passa"
+    p = Partita("vivi.txt", "tocca le punte")
+    p.aria(54)
+    si(p.dice("ovest"), avviso)
+    si(p.dice("est", "ovest", "ovest"), avviso)
+
+
+@prova
+def posato_davanti_all_anziano_il_risuonatore_e_restituito():
+    for gesto in ("lascia il risuonatore", "usa il risuonatore con l'anziano", "usa il risuonatore con il sostegno"):
+        p = Partita("restituisci.txt", "parla con l'anziano", compreso=False)
+        si(p.dice(gesto), "appoggio il risuonatore ai piedi del sostegno")
+        assert p.v("restituzione") == "fatta" and p.m.oggetti["risuonatore"].posizione is None, gesto
+        p.dice("parla con l'anziano")
+        assert "[Posa il risuonatore.]" not in p.scelte()
+    p = Partita("restituisci.txt", "prendi il risuonatore")
+    si(p.dice("lascia il risuonatore"), "Lasciato")
+    assert p.v("restituzione") != "fatta", "posato altrove non è restituito"
+
+
+@prova
+def nella_fuga_l_anziano_non_c_e_piu_nemmeno_con_il_risuonatore():
+    p = Partita("vivi.txt", "[Apri gli occhi.]")
+    p.addosso("risuonatore")
+    t = p.dice("parla con l'anziano")
+    si(t, "Non c'è più. La sua luce è dentro il seme.")
+    no(t, "Benvenuto lo stesso")
+
+
+@prova
+def le_chiavi_posate_davanti_alla_porta_la_aprono():
+    p = Partita("vivi.txt", "usa il seme sulla grande porta", compreso=False)
+    p.dice("lascia il seme", "lascia la stele", "lascia il nucleo")
+    for k, cosa in enumerate(("il seme", "la stele", "il nucleo"), 1):
+        no(p.dice(f"usa {cosa} con la grande porta"), "non ha alcun effetto")
+        assert p.v("chiavi") == k, f"{cosa} da terra non conta"
+    p = Partita("vivi.txt", "usa la batteria sul pannello", compreso=False)
+    aria = p.v("aria")
+    si(p.dice("lascia la batteria", "alimenta il pannello"), "il connettore della batteria")
+    assert p.v("aria") == aria, "con la batteria a terra il pannello beve dalla tuta"
+
+
+@prova
+def la_teca_sbriciolata_non_e_piu_chiusa():
+    p = Partita("vivi.txt", "usa la tavoletta sulla teca", compreso=False)
+    si(p.dice("esamina il seme"), "È dentro la teca")
+    si(p.dice("analizza la teca"), "Campo di stasi attivo")
+    for cmd in ("analizza la teca", "rompi la teca"):
+        p = Partita("vivi.txt", "usa la tavoletta sulla teca")
+        si(p.dice(cmd), "sopra, il seme fluttua libero.")
+        p.dice("prendi il seme")
+        si(p.dice(cmd), "un velo di pulviscolo spento.")
+    si(p.dice("apri la teca"), "È già aperta.")
+    si(p.dice("usa la taglierina con la teca"), "un velo di pulviscolo spento.")
+    si(p.dice("prendi il seme"), "Ce l'ho già.")
+    p.dice("lascia il seme")
+    no(p.dice("esamina la teca"), "fluttua libero")
+    no(p.dice("prendi il seme"), "Chiudo le dita attorno al seme")
+    assert "seme" in p.m.inventario
+
+
+@prova
+def il_seme_si_sfila_dal_sostegno_una_volta_sola():
+    p = Partita("vivi.txt", "[Apri gli occhi.]")
+    si(p.dice("prendi il seme"), "Il sostegno lo lascia andare")
+    si(p.dice("prendi il seme"), "Ce l'ho già.")
+    no(p.dice("lascia il seme", "prendi il seme"), "Il sostegno lo lascia andare")
+    assert "seme" in p.m.inventario
+
+
+@prova
+def il_pannello_il_risuonatore_e_il_pilastro_sanno_che_cosa_e_successo():
+    p = Partita("prova-atti-I-II.txt", "usa la batteria sul pannello")
+    si(p.dice("analizza il pannello"), "Sul pannello brilla una linea di luce ambrata.")
+    p = Partita("prova-atti-I-II.txt", "lascia il risuonatore")
+    si(p.dice("usa la taglierina con il risuonatore"), "È già staccato.")
+    p = Partita("tutto.txt", "sintonizza la lastra incisa")
+    p.dice("nord", "usa la taglierina con il terminale")
+    assert p.v("archivio") == "forzato", "il terminale non si forza più"
+    t = p.dice("tocca il pilastro")
+    si(t, "L'ho spento io, con il plasma")
+    no(t, "scintilla")
+
+
+@prova
+def chiedere_a_yusuf_non_e_promettere():
+    p = Partita("prova-atti-I-II.txt", "E se dentro c'è qualcuno?")
+    assert p.v("promessa") == "nessuna", "la domanda vale come promessa"
+    p.dice("Te lo porto.")
+    assert p.v("promessa") == "carico", "«Te lo porto.» non promette più"
+    # nella serra William ricorda la frase di Yusuf soltanto se gliel'ha sentita dire
+    for dubbio in ("taciuto", "detto"):
+        p = Partita("tutto.txt", "sud")
+        p.m.variabili.update(dubbio=dubbio, promessa="carico", specchio="velato")
+        p.m.posizione_giocatore = "corridoio principale"
+        t = p.dice("sud")
+        assert ("diceva Yusuf" in t) == (dubbio == "detto"), f"il dubbio è {dubbio}: «{t[-200:]}»"
+
+
+@prova
+def il_brusio_non_cala_prima_di_cominciare_e_i_segni_non_si_ripetono():
+    gemito, cala, lampo = "non ne segue un altro", "il brusio cala fino quasi", "si accende tutto insieme"
+    p = Partita("vivi.txt", "apri la porta interna")
+    t = p.aspetta(400)
+    assert cala not in t, "il brusio cala nella camera, prima del primo contatto"
+    no(p.dice("ascolta"), "Il brusio della nave")
+    si(t, gemito, lampo)
+    p = Partita("vivi.txt", "apri la porta interna")
+    t = p.dice("ovest") + p.aspetta(500)
+    assert (t.count(gemito), t.count(cala), t.count(lampo)) == (1, 2, 2), (t.count(gemito), t.count(cala), t.count(lampo))
+    si(p.dice("ascolta"), "Il brusio della nave")
+
+
+@prova
+def nella_fuga_l_ultima_volta_e_una_volta_sola():
+    p = Partita("vivi.txt", "[Apri gli occhi.]")
+    t = p.aspetta(60, aria=90)
+    assert (t.count("per l'ultima volta"), t.count("qualcosa crolla")) == (1, 2), (t.count("per l'ultima volta"), t.count("qualcosa crolla"))
+
+
+@prova
+def la_stele_letta_dopo_il_nucleo_dice_la_frase_che_l_anziano_smentisce():
+    p = Partita("tutto.txt", "prendi la stele")
+    assert p.v("traduzione") == 100, "il Nucleo non è più stato letto prima"
+    t = p.dice("analizza la stele")
+    si(t, "Non piangemmo il nostro mondo")
+    voci = [b for e in p.turno["suono"]["eventi"] if e["evento"] == "voci" for b in e["battute"]]
+    assert "NV-14c-stele" in voci, f"la Stele non si sente: {voci}"
+
+
+@prova
+def la_mappa_stellare_nasce_con_la_console_e_si_scopre_la_prima_volta():
+    p = Partita("tutto.txt", "usa la postazione", compreso=False)
+    assert "mappa stellare" not in p.cose() and "cupola" in p.cose(), p.cose()
+    si(p.dice("esamina la cupola"), "il Ponte è ancora inerte")
+    p.dice("usa la postazione")
+    assert "mappa stellare" in p.cose() and "cupola" not in p.cose(), p.cose()
+    si(p.dice("esamina la postazione"), "Fatta per essere toccata.")
+    no(p.dice("esamina la postazione"), "USALA")
+    si(p.dice("tocca la postazione"), "La console è già sveglia")
+    assert p.v("sistema") == "noto", "«tutto» non legge più la Stele prima"
+    si(p.dice("analizza la mappa stellare"), "Il mio sole non l'hanno scelto a caso")
+    si(p.dice("analizza la mappa stellare"), "La rotta la conosco")
+    si(p.dice("apri la porta circolare"), "Prima va sbloccato il suo meccanismo")
+
+
+@prova
+def usare_il_sonaglio_e_suonarlo():
+    p = Partita("tutto.txt", "suona il sonaglio", compreso=False)
+    si(p.dice("usa il sonaglio"), "Lo stesso re che il reattore")
+    assert p.v("nota") == "riconosciuta"
+
+
+@prova
+def la_voce_del_piccolo_segue_le_regole_delle_altre():
+    p = Partita("tutto.txt", "parla con l'eco", compreso=False)
+    p.dice("lascia il sintonizzatore")
+    si(p.dice("parla con l'eco"), "Mi serve il Sintonizzatore di Frequenza.")
+    assert p.scelte() == ["Lascia stare."], p.scelte()
+    p = Partita("tutto.txt", "parla con l'eco")
+    p.dice("Non lo so.", "Lascia stare.")
+    p.addosso("risuonatore")
+    si(p.dice("parla con l'eco"), "il coro intero copre ogni eco")
+
+
+@prova
+def sotto_il_trenta_il_sintonizzatore_tace_dappertutto():
+    p = Partita("tutto.txt", "usa la postazione")
+    p.aria(25)
+    t = p.dice("sintonizza la postazione")
+    si(t, "La tuta non mi lascia ascoltare niente")
+    no(t, "torna a zero")
+
+
+@prova
+def il_sonaglio_si_mostra_soltanto_se_c_e():
+    p = Partita("tutto.txt", "parla con l'anziano", compreso=False)
+    p.addosso("sonaglio")
+    p.dice("parla con l'anziano", "Chi eravate?")
+    assert "[Mostra il sonaglio.]" in p.scelte(), p.scelte()
+    si(p.dice("[Mostra il sonaglio.]"), "Gli mostro il sonaglio")
+    p.dice("esci", "lascia il sonaglio", "parla con l'anziano")
+    t = p.dice("Chi eravate?", "Perché la nave si è fermata?")
+    si(t, "Era l'unico nato durante il viaggio")
+    no(t, "Gli mostro il sonaglio")
+
+
+@prova
+def scendere_dall_apertura_si_racconta_una_volta():
+    p = Partita("vivi.txt", "[Apri gli occhi.]")
+    t = p.dice("entra nell'apertura")
+    assert p.m.posizione_giocatore == "gola del ritorno", p.m.posizione_giocatore
+    assert t.count("sento un fruscio che conosco") == 1, t
+
+
+@prova
+def i_pulsanti_che_non_rispondevano():
+    p = Partita("tutto.txt", "prendi il bengala")
+    si(p.dice("usa il bengala"), "Lo tengo per quando servirà davvero.")
+    p = Partita("vivi.txt", "ovest")
+    si(p.dice("usa la tuta"), "Prima devo staccarla dalla rastrelliera.")
+    p = Partita("vivi.txt", "spara gli arpioni")
+    si(p.dice("usa i comandi di manovra"), "Più vicino di così, mi ci appoggio.")
+    no(p.dice("esamina i comandi di manovra"), "ACCOSTA")
+    p = Partita("tutto.txt", "ascolta la scatola nera")
+    si(p.dice("accendi la scatola nera"), "Quello che aveva da dire l'ha detto.")
+    # con il campo che regge il bengala non si brucia per niente
+    p = Partita("tutto.txt", "ricarica la tuta")
+    p.addosso("bengala")
+    p.m.posizione_giocatore = "sala delle teche"
+    si(p.dice("accendi il bengala"), "Lo tengo per quando servirà davvero.")
+    # la chiavetta posata a terra apre la sua cassetta
+    p = Partita("tutto.txt", "apri la cassetta", compreso=False)
+    si(p.dice("lascia la chiavetta", "usa la chiavetta con la cassetta di ferraglia"), "il coperchio si alza")
+
+
+@prova
+def l_ovale_sa_che_cosa_c_e_ancora():
+    stati = lambda p: p.turno["suono"]["stati"]
+    p = Partita("vivi.txt", "usa la tavoletta sulla teca")
+    assert (stati(p)["teca"], stati(p)["seme_serra"]) == ("svuotata", "al suo posto"), "aperta la teca, il seme non si vede"
+    p.dice("prendi il seme")
+    assert stati(p)["seme_serra"] == "preso"
+    p.dice("lascia il seme", "guarda")
+    assert stati(p)["seme_serra"] == "preso", "il seme posato torna a fluttuare"
+    p = Partita("vivi.txt", "prendi il sintonizzatore")
+    assert stati(p)["sintonizzatore"] == "preso"
+    no(p.dice("guarda"), "qualcosa pulsa di una luce irregolare")
+    p = Partita("tutto.txt", "prendi il cilindro mnemonico")
+    p.dice("lascia il cilindro mnemonico")
+    assert stati(p)["cilindro"] == "preso", "riportato lì, il cilindro torna nella mano"
+    assert not stati(p)["navarca"]
+    p = Partita("tutto.txt", "suona il sonaglio")
+    assert stati(p)["navarca"], "le luci del Navarca non arrivano all'ovale"
+    # le chiavi, nell'ordine in cui si mettono
+    p = Partita("vivi.txt", "usa il seme sulla grande porta", compreso=False)
+    assert stati(p)["chiavi_messe"] == []
+    p.dice("usa la stele con la grande porta")
+    assert stati(p)["chiavi_messe"] == ["stele"], stati(p)["chiavi_messe"]
+    p.dice("usa il nucleo con la grande porta", "usa il seme con la grande porta")
+    assert stati(p)["chiavi_messe"] == ["seme", "stele", "nucleo"]
+    p = Partita("vivi.txt", "[Apri gli occhi.]")
+    assert len(stati(p)["chiavi_messe"]) == 3, "tornato il seme, una chiave esce dalla porta"
+
+
+@prova
+def il_diario_non_sa_le_cose_prima_di_william():
+    diario = lambda: json.loads(ponte.rel_diario())["cronaca"]
+    sospesi = lambda: " ".join(diario()[-1]["sospesi"])
+    appunti = lambda: " ".join(a["testo"] for v in diario() for a in v["appunti"])
+    p = Partita("vivi.txt", "usa la postazione")
+    no(appunti(), "La rotta parte da tre soli")
+    no(sospesi(), "cinque punte")
+    p.dice("esamina le punte")
+    si(sospesi(), "La porta tonda ha cinque punte.")
+    p.dice("analizza la mappa stellare")
+    si(appunti(), "La rotta parte da tre soli")
+    # la teca e il vano, soltanto dopo averli guardati
+    p = Partita("prova-atti-I-II.txt")
+    p.dice("ovest", "ovest", "sud")
+    assert p.m.posizione_giocatore == "serra morente", p.m.posizione_giocatore
+    no(sospesi(), "la teca vuole una chiave")
+    p.dice("esamina la teca")
+    si(sospesi(), "la teca vuole una chiave")
+    p.dice("nord", "giù")
+    no(sospesi(), "nel vano manca qualcosa")
+    p.dice("esamina il generatore")
+    si(sospesi(), "nel vano manca qualcosa")
+    # a partita finita non resta niente
+    p = Partita("vivi.txt")
+    assert diario()[-1]["sospesi"] == [], diario()[-1]["sospesi"]
+
+
+def una(n):
+    """Una prova, in un processo suo: [che cosa non va], o niente."""
+    if not getattr(ponte, "_base", None):
+        ponte.rel_compila(STORIA)
+    try:
+        PROVE[n]()
+    except AssertionError as e:
+        return str(e)
+    except Exception as e:                                        # noqa: BLE001
+        return f"la prova non gira: {type(e).__name__}: {e}"
+    return None
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    esito = json.loads(ponte.rel_compila(STORIA))
+    if not esito["ok"]:
+        print("Compilazione fallita:", esito.get("errore"))
+        return 2
+    with multiprocessing.Pool(4) as pool:
+        esiti = pool.map(una, range(len(PROVE)), chunksize=1)
+    for f, guaio in zip(PROVE, esiti):
+        print(f"[{'NO' if guaio is not None else 'OK'}] {f.__name__.replace('_', ' ')}" + (f"\n     {guaio}" if guaio is not None else ""))
+    cadute = sum(x is not None for x in esiti)
+    print(f"\nProve: {len(PROVE)}; cadute: {cadute}.")
+    return 1 if cadute else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

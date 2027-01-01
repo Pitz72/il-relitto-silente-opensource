@@ -165,6 +165,13 @@ export interface StatiSuono {
   /** il cilindro nella mano del Navarca e il sonaglio nel nido: al loro posto, o presi (le viste delle due stanze) */
   cilindro: "al suo posto" | "preso" | null;
   sonaglio: "al suo posto" | "preso" | null;
+  /** il seme che fluttua sopra i resti della teca, il Sintonizzatore sul banco del laboratorio */
+  seme_serra: "al suo posto" | "preso";
+  sintonizzatore: "al suo posto" | "preso" | null;
+  /** William ha ascoltato la voce profonda del Navarca: nella fuga le sue luci lo guidano */
+  navarca: boolean;
+  /** le chiavi già nella Grande Porta: «seme», «stele», «nucleo» */
+  chiavi_messe: string[];
   chiavi: number | null;
   traduzione: number | null;
   echi: number | null;

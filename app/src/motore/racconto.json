@@ -1,6 +1,6 @@
 {
 "nota": "Scritto da strumenti/audio/voce_william.py: non si corregge a mano.",
-"impronta_fav": "3ba033fd9cece9c01193275d3c43c95a5636772759c1a630aaede6f5cedb14ed",
+"impronta_fav": "9b55d94c9293f683dfabd98b62dc0d905e94950dac17b0204596580b35ab662c",
 "pezzi": [
 {
 "id": "SM-001",
@@ -971,6 +971,22 @@
 ]
 },
 {
+"id": "SM-118",
+"file": "SM-034",
+"tipo": "risposta",
+"parti": [
+"più vicino di così mi ci appoggio"
+]
+},
+{
+"id": "SM-119",
+"file": "SM-088",
+"tipo": "risposta",
+"parti": [
+"prima devo staccarla dalla rastrelliera"
+]
+},
+{
 "id": "IN-001",
 "file": "IN-001",
 "tipo": "descrizione",
@@ -1663,6 +1679,30 @@
 "IN-084-p1",
 "IN-084-p1",
 "IN-084-p2"
+]
+},
+{
+"id": "IN-085",
+"file": "IN-047",
+"tipo": "risposta",
+"parti": [
+"trovo l incavo sotto il bordo del pannello e ci premo il connettore della batteria si accende una linea di luce ambrata e dalla porta arriva un clac sordo"
+]
+},
+{
+"id": "IN-086",
+"file": "IN-043",
+"tipo": "risposta",
+"parti": [
+"sul pannello brilla una linea di luce ambrata"
+]
+},
+{
+"id": "IN-087",
+"file": "IN-071",
+"tipo": "risposta",
+"parti": [
+"è già staccato"
 ]
 },
 {
@@ -2747,11 +2787,115 @@
 ]
 },
 {
-"id": "TE-001",
-"file": "TE-001",
+"id": "VI-099",
+"file": "VI-035",
+"tipo": "risposta",
+"parti": [
+"della teca resta una polvere fine sparsa sul piedistallo sopra il seme fluttua libero"
+]
+},
+{
+"id": "VI-100",
+"file": "VI-036",
+"tipo": "risposta",
+"parti": [
+"della teca restano il piedistallo e un velo di pulviscolo spento"
+]
+},
+{
+"id": "VI-101",
+"file": "VI-035",
+"tipo": "risposta",
+"parti": [
+"della teca resta una polvere fine sparsa sul piedistallo sopra il seme fluttua libero"
+]
+},
+{
+"id": "VI-102",
+"file": "VI-036",
+"tipo": "risposta",
+"parti": [
+"della teca restano il piedistallo e un velo di pulviscolo spento"
+]
+},
+{
+"id": "VI-103",
+"file": "VI-036",
+"tipo": "risposta",
+"parti": [
+"della teca restano il piedistallo e un velo di pulviscolo spento"
+]
+},
+{
+"id": "VI-104",
+"file": "SM-066",
+"tipo": "risposta",
+"parti": [
+"è già aperta"
+]
+},
+{
+"id": "VI-105",
+"file": "VI-044",
 "tipo": "descrizione",
 "parti": [
-"il ventre della nave l aria è carica di elettricità statica la sento pizzicare sotto il casco e il multiscanner crepita di interferenze macchinari massicci bobine cristalli di focalizzazione qui si lavorava sulla risonanza e qualcuno ci ha lavorato fino all ultimo in fretta su un banco ingombro di schemi qualcosa pulsa di una luce irregolare il montacarichi risale al corridoio"
+"è dentro la teca sospeso nel suo campo di stasi"
+]
+},
+{
+"id": "VI-106",
+"file": "VI-030",
+"tipo": "risposta",
+"parti": [
+"la spia è di nuovo spenta quello che aveva da dire l ha detto"
+]
+},
+{
+"id": "VI-107",
+"file": "VI-031",
+"tipo": "risposta",
+"parti": [
+"la tuta non cede corrente a nessuno"
+]
+},
+{
+"id": "VI-108",
+"file": "VI-030",
+"tipo": "risposta",
+"parti": [
+"la spia è di nuovo spenta quello che aveva da dire l ha detto"
+]
+},
+{
+"id": "VI-109",
+"file": "SM-070",
+"tipo": "risposta",
+"parti": [
+"è l unico che ho lo tengo per quando servirà davvero"
+]
+},
+{
+"id": "TE-001a",
+"file": "TE-001a",
+"tipo": "descrizione",
+"parti": [
+"il ventre della nave l aria è carica di elettricità statica la sento pizzicare sotto il casco e il multiscanner crepita di interferenze macchinari massicci bobine cristalli di focalizzazione qui si lavorava sulla risonanza e qualcuno ci ha lavorato fino all ultimo in fretta"
+]
+},
+{
+"id": "TE-001b",
+"file": "TE-001b",
+"tipo": "descrizione",
+"parti": [
+"su un banco ingombro di schemi qualcosa pulsa di una luce irregolare"
+]
+},
+{
+"id": "TE-001c",
+"file": "TE-001c",
+"tipo": "descrizione",
+"parti": [
+"il montacarichi risale al corridoio"
 ]
 },
 {
@@ -3204,6 +3348,22 @@
 "tipo": "battuta",
 "parti": [
 "il sintonizzatore cerca una voce e ne trova cento con il risuonatore addosso il coro intero copre ogni eco per sentirne una sola dovrei posarlo"
+]
+},
+{
+"id": "EQ-027",
+"file": "EQ-011",
+"tipo": "risposta",
+"parti": [
+"lo scuoto piano una nota sola chiara che resta nell aria più del dovuto un re lo stesso re che il reattore della santa maria tiene da sempre sotto il pavimento della mia plancia resto fermo finché non si spegne"
+]
+},
+{
+"id": "EQ-028",
+"file": "EQ-012",
+"tipo": "risposta",
+"parti": [
+"lo scuoto piano una nota sola chiara che resta nell aria più del dovuto un re"
 ]
 },
 {
@@ -3686,6 +3846,14 @@
 "tipo": "risposta",
 "parti": [
 "prendo il nucleo di memoria dallo scomparto del terminale una delle chiavi"
+]
+},
+{
+"id": "ME-057",
+"file": "ME-040",
+"tipo": "risposta",
+"parti": [
+"l ultimo pilastro è spento l ho spento io con il plasma per arrivare prima"
 ]
 },
 {
@@ -4403,6 +4571,62 @@
 ]
 },
 {
+"id": "PO-082",
+"file": "PO-014",
+"tipo": "descrizione",
+"parti": [
+"non c è nessuna mappa da analizzare il ponte è ancora inerte"
+]
+},
+{
+"id": "PO-083",
+"file": "PO-012",
+"tipo": "risposta",
+"parti": [
+"la console è già sveglia la mappa stellare brilla sopra di me"
+]
+},
+{
+"id": "PO-084",
+"file": "PO-025",
+"tipo": "risposta",
+"parti": [
+"la porta tonda è chiusa prima va sbloccato il suo meccanismo"
+]
+},
+{
+"id": "PO-085",
+"file": "PO-045",
+"tipo": "risposta",
+"parti": [
+"apro la mano e appoggio il risuonatore ai piedi del sostegno il brusio non resta nell arnese si alza si allarga entra nelle pareti e per la prima volta le voci non si coprono le sento una per una una che chiede qualcosa in fretta una che conta una che ride piano poi rientrano nella nave e l arnese resta lì spento un pezzo di pavimento come un altro sul bordo del visore la cifra dell aria smette di scendere la figura non dice niente"
+]
+},
+{
+"id": "PO-086",
+"file": "PO-045",
+"tipo": "risposta",
+"parti": [
+"apro la mano e appoggio il risuonatore ai piedi del sostegno il brusio non resta nell arnese si alza si allarga entra nelle pareti e per la prima volta le voci non si coprono le sento una per una una che chiede qualcosa in fretta una che conta una che ride piano poi rientrano nella nave e l arnese resta lì spento un pezzo di pavimento come un altro sul bordo del visore la cifra dell aria smette di scendere la figura non dice niente"
+]
+},
+{
+"id": "PO-087",
+"file": "PO-045",
+"tipo": "risposta",
+"parti": [
+"apro la mano e appoggio il risuonatore ai piedi del sostegno il brusio non resta nell arnese si alza si allarga entra nelle pareti e per la prima volta le voci non si coprono le sento una per una una che chiede qualcosa in fretta una che conta una che ride piano poi rientrano nella nave e l arnese resta lì spento un pezzo di pavimento come un altro sul bordo del visore la cifra dell aria smette di scendere la figura non dice niente"
+]
+},
+{
+"id": "PO-088",
+"file": "ME-018",
+"tipo": "risposta",
+"parti": [
+"ce l ho già"
+]
+},
+{
 "id": "FU-001",
 "file": "FU-001",
 "tipo": "evento",
@@ -5021,6 +5245,14 @@
 "tipo": "risposta",
 "parti": [
 "il sintonizzatore cerca una voce e ne trova cento con il risuonatore addosso il coro intero copre ogni eco per sentirne una sola dovrei posarlo"
+]
+},
+{
+"id": "EC-062",
+"file": "IN-077",
+"tipo": "risposta",
+"parti": [
+"la tuta non mi lascia ascoltare niente che non sia il mio fiato mi serve una ricarica"
 ]
 },
 {

@@ -113,8 +113,11 @@ def prova_riprese(mondo, comandi):
             istantanea, caso = p.m.cattura_stato(), p.m.rng.getstate()
             nome = p.m.oggetti[oggetto].nome
             p.esegui(f"lascia {nome}")
-            # (se nello stesso turno qualcosa ti sposta, l'oggetto resta dov'era: non conta)
-            if oggetto not in p.m.inventario and p.in_corso and p.m.posizione_giocatore == stanza:
+            # (se nello stesso turno qualcosa ti sposta, l'oggetto resta dov'era: non conta; e non conta quello che posandolo
+            # si dà via, come il risuonatore restituito davanti all'Anziano. Una cosa che serve non può sparire: lo guarda
+            # esplora.py)
+            if (oggetto not in p.m.inventario and p.in_corso and p.m.posizione_giocatore == stanza
+                    and p.m.oggetti[oggetto].posizione is not None):
                 risposta = p.esegui(f"prendi {nome}")
                 if oggetto not in p.m.inventario:
                     difetti.setdefault(oggetto, (stanza, i + 1, risposta.strip().splitlines()[0]))

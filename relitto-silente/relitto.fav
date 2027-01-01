@@ -94,7 +94,7 @@ Svelata e celata sono opposte.
 Invece di tocca: dire "[se l'ingresso è richiuso]Passo il guanto, piano, perché su questa nave le cose a volte rispondono. Non succede niente.[altrimenti]Sfioro appena. Non succede niente.[fine]".
 Invece di incidi se il giocatore non ha la taglierina: dire "Mi servirebbe qualcosa con cui incidere.".
 Invece di analizza: dire "[se la tuta è vestita]Il multiscanner registra, confronta, e non trova niente da segnalare.[altrimenti]Il multiscanner sta sulla spalla della tuta, e la tuta non ce l'ho addosso.[fine]".
-Invece di ascolta: dire "[se l'ingresso è richiuso]Ascolto. Il brusio della nave, che non smette, e il mio fiato nel casco.[altrimenti]Ascolto. Niente, a parte il mio fiato.[fine]".
+Invece di ascolta: dire "[se il contatto è avvenuto]Ascolto. Il brusio della nave, che non smette, e il mio fiato nel casco.[altrimenti]Ascolto. Niente, a parte il mio fiato.[fine]".
 Invece di incidi: dire "Sollevo la taglierina, poi mi fermo. Su questa nave ci sono posti da segnare, e questo non mi sembra uno di quelli.".
 
 # ============================================================================
@@ -173,9 +173,9 @@ Includi "finali.fav".
 # (Era «Ogni 9 turni» nell'originale, sempre la stessa frase, e si sentiva
 # anche sulla Santa Maria.) Tre segni diversi, rari: insieme circa uno ogni
 # dodici turni.
-Ogni turno se l'ingresso è richiuso e la fuga è lontana e càpita (1 su 36): dire "Da qualche parte nella nave qualcosa si assesta, con un gemito lungo e basso che mi arriva nei denti prima che nelle cuffie. Resto fermo ad ascoltare, ma non ne segue un altro.".
-Ogni turno se l'ingresso è richiuso e la fuga è lontana e càpita (1 su 36): dire "Nella cuffia il brusio cala fino quasi a sparire, come una sala piena che smette di parlare quando entro. Poi riprende.".
-Ogni turno se l'ingresso è richiuso e la fuga è lontana e càpita (1 su 36): dire "Per un battito, qualcosa nelle pareti si accende tutto insieme e si rispegne. Non le ho toccate.".
+Ogni turno se l'ingresso è richiuso e la fuga è lontana e il gemito della nave è atteso e càpita (1 su 36): dire "Da qualche parte nella nave qualcosa si assesta, con un gemito lungo e basso che mi arriva nei denti prima che nelle cuffie. Resto fermo ad ascoltare, ma non ne segue un altro." e adesso il gemito della nave è sentito.
+Ogni turno se il contatto è avvenuto e la fuga è lontana e il calo del brusio è meno di 2 e càpita (1 su 36): dire "Nella cuffia il brusio cala fino quasi a sparire, come una sala piena che smette di parlare quando entro. Poi riprende." e adesso aumenta il calo del brusio.
+Ogni turno se l'ingresso è richiuso e la fuga è lontana e il lampo delle pareti è meno di 2 e càpita (1 su 36): dire "Per un battito, qualcosa nelle pareti si accende tutto insieme e si rispegne. Non le ho toccate." e adesso aumenta il lampo delle pareti.
 
 # ============================================================================
 # 8. DEMONI — if-then autonomi, valutati a fine turno
@@ -184,3 +184,15 @@ Ogni turno se l'ingresso è richiuso e la fuga è lontana e càpita (1 su 36): d
 Quando le chiavi è almeno 3: dire "Il circuito si chiude, e un ronzio profondo, armonico, riempie il corridoio. Le tre luci — verde, bianca e ambrata — pulsano all'unisono. La loro frequenza accelera, il ronzio diventa un gong risonante che vibra in tutta la nave. Il simbolo a stella si accende una punta dopo l'altra, e la Grande Porta, a ovest, si fa trasparente e sempre più sottile, finché al suo posto resta un varco aperto." e adesso la grande porta è aperta.
 Quando l'energia è ripristinata diventa vera: dire "Lo scafo mi vibra sotto i piedi, una volta sola. Lontano, dietro le pareti, sistemi spenti da sempre tornano a respirare uno dopo l'altro, e per la prima volta sento la nave lavorare.".
 Quando la traduzione è almeno 100 diventa vera: dire "(MATRICE DI TRADUZIONE: [traduzione]% — DECODIFICA COMPLETATA) Per un momento leggo i loro glifi senza più accorgermi che sono glifi.".
+
+# I tre segni della nave, qui sopra, non si ripetono all'infinito (revisione 44, M12-15): «ma non ne segue un altro» si dice
+# una volta sola, gli altri due al più due. E il brusio non cala prima del primo contatto, quando non è ancora cominciato (M12-4).
+Il gemito della nave è uno stato.
+Il gemito della nave è atteso.
+Il calo del brusio è un contatore.
+Il lampo delle pareti è un contatore.
+
+# Le frasi che aspettano un cambiamento guardano anche dopo il turno, e quando si chiude un dialogo: aperti gli occhi davanti
+# all'Anziano, «La nave trema…» esce lì, e non dopo la prima mossa, già pagata (revisione 44, MFI-2; prima la fuga cominciava
+# senza una parola, e chi scendeva subito leggeva del pavimento che si apre quando era già nella gola).
+I demoni guardano la fine del turno.

@@ -1,12 +1,12 @@
 {
- "impronta_fav": "3ba033fd9cece9c01193275d3c43c95a5636772759c1a630aaede6f5cedb14ed",
+ "impronta_fav": "9b55d94c9293f683dfabd98b62dc0d905e94950dac17b0204596580b35ab662c",
  "totali": {
-  "prese": 618,
-  "uguali": 143,
+  "prese": 620,
+  "uguali": 171,
   "parole": 16128,
   "parlato": 23,
   "citazione": 251,
-  "william": 595
+  "william": 597
  },
  "capitoli": [
   {
@@ -394,7 +394,19 @@
          "segmenti": [
           [
            "william",
-           "La cloche, i vettori, il pilota automatico. Roba vecchia, che risponde. ",
+           "La cloche, i vettori, il pilota automatico. Roba vecchia, che risponde.",
+           ""
+          ]
+         ],
+         "william": "La cloche, i vettori, il pilota automatico. Roba vecchia, che risponde.",
+         "id": "SM-017"
+        },
+        {
+         "condizione": "se l'aggancio è lontano",
+         "segmenti": [
+          [
+           "spazio",
+           " ",
            ""
           ],
           [
@@ -403,8 +415,7 @@
            "SV-30-per-portarti-vicino-alla"
           ]
          ],
-         "william": "La cloche, i vettori, il pilota automatico. Roba vecchia, che risponde.",
-         "id": "SM-017"
+         "william": ""
         }
        ]
       },
@@ -2079,7 +2090,7 @@
        "tipo": "descrizione",
        "soggetto": "la cella di riserva",
        "condizione": null,
-       "riga": "santamaria.fav:327",
+       "riga": "santamaria.fav:326",
        "pezzi": [
         {
          "condizione": null,
@@ -2100,7 +2111,7 @@
        "tipo": "descrizione",
        "soggetto": "faro del casco",
        "condizione": null,
-       "riga": "santamaria.fav:335",
+       "riga": "santamaria.fav:334",
        "pezzi": [
         {
          "condizione": null,
@@ -2121,7 +2132,7 @@
        "tipo": "descrizione",
        "soggetto": "faro del casco",
        "condizione": "il faro del casco è basso",
-       "riga": "santamaria.fav:336",
+       "riga": "santamaria.fav:335",
        "pezzi": [
         {
          "condizione": null,
@@ -2151,7 +2162,7 @@
        "tipo": "risposta",
        "soggetto": "apri il kit",
        "condizione": "il kit è chiuso",
-       "riga": "santamaria.fav:339",
+       "riga": "santamaria.fav:338",
        "pezzi": [
         {
          "condizione": null,
@@ -2181,7 +2192,7 @@
        "tipo": "risposta",
        "soggetto": "indossa la tuta",
        "condizione": "non ho la tuta",
-       "riga": "santamaria.fav:342",
+       "riga": "santamaria.fav:341",
        "pezzi": [
         {
          "condizione": null,
@@ -2202,7 +2213,7 @@
        "tipo": "risposta",
        "soggetto": "indossa la tuta",
        "condizione": "la tuta è vestita",
-       "riga": "santamaria.fav:343",
+       "riga": "santamaria.fav:342",
        "pezzi": [
         {
          "condizione": null,
@@ -2223,7 +2234,7 @@
        "tipo": "risposta",
        "soggetto": "indossa la tuta",
        "condizione": null,
-       "riga": "santamaria.fav:344",
+       "riga": "santamaria.fav:343",
        "pezzi": [
         {
          "condizione": null,
@@ -2244,7 +2255,7 @@
        "tipo": "risposta",
        "soggetto": "usa la tuta",
        "condizione": "la tuta è svestita e ho la tuta",
-       "riga": "santamaria.fav:345",
+       "riga": "santamaria.fav:344",
        "pezzi": [
         {
          "condizione": null,
@@ -2266,7 +2277,7 @@
        "tipo": "risposta",
        "soggetto": "togli la tuta",
        "condizione": "la tuta è vestita",
-       "riga": "santamaria.fav:346",
+       "riga": "santamaria.fav:345",
        "pezzi": [
         {
          "condizione": null,
@@ -2287,7 +2298,7 @@
        "tipo": "risposta",
        "soggetto": "lascia la tuta",
        "condizione": "la tuta è vestita",
-       "riga": "santamaria.fav:347",
+       "riga": "santamaria.fav:346",
        "pezzi": [
         {
          "condizione": null,
@@ -2321,7 +2332,7 @@
        "tipo": "risposta",
        "soggetto": "alza il faro del casco",
        "condizione": "l'aria è sotto 30 e la fuga è lontana",
-       "riga": "santamaria.fav:352",
+       "riga": "santamaria.fav:351",
        "pezzi": [
         {
          "condizione": null,
@@ -2357,7 +2368,7 @@
        "tipo": "risposta",
        "soggetto": "accendi il faro del casco",
        "condizione": "l'aria è sotto 30 e la fuga è lontana",
-       "riga": "santamaria.fav:353",
+       "riga": "santamaria.fav:352",
        "pezzi": [
         {
          "condizione": null,
@@ -2394,7 +2405,7 @@
        "tipo": "risposta",
        "soggetto": "abbassa il faro del casco",
        "condizione": "il faro del casco è basso",
-       "riga": "santamaria.fav:354",
+       "riga": "santamaria.fav:353",
        "pezzi": [
         {
          "condizione": null,
@@ -2415,7 +2426,7 @@
        "tipo": "risposta",
        "soggetto": "abbassa il faro del casco",
        "condizione": null,
-       "riga": "santamaria.fav:355",
+       "riga": "santamaria.fav:354",
        "pezzi": [
         {
          "condizione": null,
@@ -2436,7 +2447,7 @@
        "tipo": "risposta",
        "soggetto": "spegni il faro del casco",
        "condizione": "il faro del casco è basso",
-       "riga": "santamaria.fav:356",
+       "riga": "santamaria.fav:355",
        "pezzi": [
         {
          "condizione": null,
@@ -2457,7 +2468,7 @@
        "tipo": "risposta",
        "soggetto": "spegni il faro del casco",
        "condizione": null,
-       "riga": "santamaria.fav:357",
+       "riga": "santamaria.fav:356",
        "pezzi": [
         {
          "condizione": null,
@@ -2478,7 +2489,7 @@
        "tipo": "risposta",
        "soggetto": "alza il faro del casco",
        "condizione": "il faro del casco è pieno",
-       "riga": "santamaria.fav:358",
+       "riga": "santamaria.fav:357",
        "pezzi": [
         {
          "condizione": null,
@@ -2499,7 +2510,7 @@
        "tipo": "risposta",
        "soggetto": "alza il faro del casco",
        "condizione": null,
-       "riga": "santamaria.fav:359",
+       "riga": "santamaria.fav:358",
        "pezzi": [
         {
          "condizione": null,
@@ -2520,7 +2531,7 @@
        "tipo": "risposta",
        "soggetto": "accendi il faro del casco",
        "condizione": "il faro del casco è pieno",
-       "riga": "santamaria.fav:360",
+       "riga": "santamaria.fav:359",
        "pezzi": [
         {
          "condizione": null,
@@ -2542,7 +2553,7 @@
        "tipo": "risposta",
        "soggetto": "accendi il faro del casco",
        "condizione": null,
-       "riga": "santamaria.fav:361",
+       "riga": "santamaria.fav:360",
        "pezzi": [
         {
          "condizione": null,
@@ -2564,7 +2575,7 @@
        "tipo": "risposta",
        "soggetto": "lascia il faro del casco",
        "condizione": null,
-       "riga": "santamaria.fav:362",
+       "riga": "santamaria.fav:361",
        "pezzi": [
         {
          "condizione": null,
@@ -2594,7 +2605,7 @@
        "tipo": "risposta",
        "soggetto": "usa la cella di riserva",
        "condizione": "la tuta è svestita",
-       "riga": "santamaria.fav:365",
+       "riga": "santamaria.fav:364",
        "pezzi": [
         {
          "condizione": null,
@@ -2615,7 +2626,7 @@
        "tipo": "risposta",
        "soggetto": "usa la cella di riserva",
        "condizione": "l'aria è sopra 75",
-       "riga": "santamaria.fav:366",
+       "riga": "santamaria.fav:365",
        "pezzi": [
         {
          "condizione": null,
@@ -2636,7 +2647,7 @@
        "tipo": "risposta",
        "soggetto": "usa la cella di riserva",
        "condizione": null,
-       "riga": "santamaria.fav:367",
+       "riga": "santamaria.fav:366",
        "pezzi": [
         {
          "condizione": null,
@@ -2657,7 +2668,7 @@
        "tipo": "risposta",
        "soggetto": "usa la cella di riserva sulla tuta",
        "condizione": "la tuta è svestita",
-       "riga": "santamaria.fav:368",
+       "riga": "santamaria.fav:367",
        "pezzi": [
         {
          "condizione": null,
@@ -2679,7 +2690,7 @@
        "tipo": "risposta",
        "soggetto": "usa la cella di riserva sulla tuta",
        "condizione": "l'aria è sopra 75",
-       "riga": "santamaria.fav:369",
+       "riga": "santamaria.fav:368",
        "pezzi": [
         {
          "condizione": null,
@@ -2701,7 +2712,7 @@
        "tipo": "risposta",
        "soggetto": "usa la cella di riserva sulla tuta",
        "condizione": null,
-       "riga": "santamaria.fav:370",
+       "riga": "santamaria.fav:369",
        "pezzi": [
         {
          "condizione": null,
@@ -2732,7 +2743,7 @@
        "tipo": "risposta",
        "soggetto": "vai fuori",
        "condizione": "sono nella stiva e la tuta non è vestita",
-       "riga": "santamaria.fav:373",
+       "riga": "santamaria.fav:372",
        "pezzi": [
         {
          "condizione": null,
@@ -2753,7 +2764,7 @@
        "tipo": "risposta",
        "soggetto": "vai fuori",
        "condizione": "sono nella stiva e l'aggancio non è fatto",
-       "riga": "santamaria.fav:374",
+       "riga": "santamaria.fav:373",
        "pezzi": [
         {
          "condizione": null,
@@ -2787,7 +2798,7 @@
        "tipo": "risposta",
        "soggetto": "usa la tuta sulla cella di riserva",
        "condizione": "la tuta è svestita e non ho la tuta",
-       "riga": "santamaria.fav:380",
+       "riga": "santamaria.fav:379",
        "pezzi": [
         {
          "condizione": null,
@@ -2809,7 +2820,7 @@
        "tipo": "risposta",
        "soggetto": "usa la tuta sulla cella di riserva",
        "condizione": "la tuta è vestita e l'aria è sopra 75",
-       "riga": "santamaria.fav:381",
+       "riga": "santamaria.fav:380",
        "pezzi": [
         {
          "condizione": null,
@@ -2831,7 +2842,7 @@
        "tipo": "risposta",
        "soggetto": "usa la tuta sulla cella di riserva",
        "condizione": "la tuta è vestita",
-       "riga": "santamaria.fav:382",
+       "riga": "santamaria.fav:381",
        "pezzi": [
         {
          "condizione": null,
@@ -2865,7 +2876,7 @@
        "tipo": "risposta",
        "soggetto": "usa la chiavetta sulla cassetta di ferraglia",
        "condizione": "la cassetta di ferraglia è aperta",
-       "riga": "santamaria.fav:387",
+       "riga": "santamaria.fav:386",
        "pezzi": [
         {
          "condizione": null,
@@ -2886,8 +2897,8 @@
        "id": "SM-117",
        "tipo": "risposta",
        "soggetto": "usa la chiavetta sulla cassetta di ferraglia",
-       "condizione": "ho la chiavetta",
-       "riga": "santamaria.fav:388",
+       "condizione": null,
+       "riga": "santamaria.fav:387",
        "pezzi": [
         {
          "condizione": null,
@@ -2901,6 +2912,61 @@
          "william": "Giro la chiavetta, e il coperchio si alza con il suo cigolio di sempre. Fusibili, un rotolo di nastro, un amplificatore di firma che non uso da anni, e un bengala di soccorso ancora sigillato.",
          "uguale": "SM-068",
          "id": "SM-117"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SM-21",
+     "titolo": "STIVA · Quello che segue lo stato (revisione 44): in fondo, perché le sigle non si spostino",
+     "sezione": "STIVA",
+     "sotto": "Quello che segue lo stato (revisione 44): in fondo, perché le sigle non si spostino",
+     "note": [
+      "Che cosa ha detto Yusuf («dentro non c'è mai nessuno») e che cosa gli ha promesso William sono due cose (M12-3)."
+     ],
+     "prese": [
+      {
+       "id": "SM-118",
+       "tipo": "risposta",
+       "soggetto": "usa i comandi di manovra",
+       "condizione": "l'aggancio non è lontano",
+       "riga": "santamaria.fav:393",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Più vicino di così, mi ci appoggio.",
+           ""
+          ]
+         ],
+         "william": "Più vicino di così, mi ci appoggio.",
+         "uguale": "SM-034",
+         "id": "SM-118"
+        }
+       ]
+      },
+      {
+       "id": "SM-119",
+       "tipo": "risposta",
+       "soggetto": "usa la tuta",
+       "condizione": "non ho la tuta",
+       "riga": "santamaria.fav:394",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Prima devo staccarla dalla rastrelliera.",
+           ""
+          ]
+         ],
+         "william": "Prima devo staccarla dalla rastrelliera.",
+         "uguale": "SM-088",
+         "id": "SM-119"
         }
        ]
       }
@@ -4407,7 +4473,7 @@
        "tipo": "descrizione",
        "soggetto": "risuonatore",
        "condizione": null,
-       "riga": "ingresso.fav:213",
+       "riga": "ingresso.fav:212",
        "pezzi": [
         {
          "condizione": null,
@@ -4438,7 +4504,7 @@
        "tipo": "descrizione",
        "soggetto": "risuonatore",
        "condizione": "il risuonatore è staccato",
-       "riga": "ingresso.fav:214",
+       "riga": "ingresso.fav:213",
        "pezzi": [
         {
          "condizione": null,
@@ -4459,7 +4525,7 @@
        "tipo": "risposta",
        "soggetto": "prendi il risuonatore",
        "condizione": "il risuonatore è incastrato",
-       "riga": "ingresso.fav:216",
+       "riga": "ingresso.fav:215",
        "pezzi": [
         {
          "condizione": null,
@@ -4485,7 +4551,7 @@
        "tipo": "risposta",
        "soggetto": "tocca il risuonatore",
        "condizione": "il risuonatore è incastrato",
-       "riga": "ingresso.fav:217",
+       "riga": "ingresso.fav:216",
        "pezzi": [
         {
          "condizione": null,
@@ -4506,7 +4572,7 @@
        "tipo": "risposta",
        "soggetto": "analizza il risuonatore",
        "condizione": null,
-       "riga": "ingresso.fav:218",
+       "riga": "ingresso.fav:217",
        "pezzi": [
         {
          "condizione": null,
@@ -4527,7 +4593,7 @@
        "tipo": "risposta",
        "soggetto": "ascolta il risuonatore",
        "condizione": null,
-       "riga": "ingresso.fav:219",
+       "riga": "ingresso.fav:218",
        "pezzi": [
         {
          "condizione": null,
@@ -4548,7 +4614,7 @@
        "tipo": "risposta",
        "soggetto": "stacca il risuonatore",
        "condizione": "il risuonatore è staccato",
-       "riga": "ingresso.fav:221",
+       "riga": "ingresso.fav:220",
        "pezzi": [
         {
          "condizione": null,
@@ -4569,7 +4635,7 @@
        "tipo": "risposta",
        "soggetto": "stacca il risuonatore",
        "condizione": "non ho la taglierina",
-       "riga": "ingresso.fav:222",
+       "riga": "ingresso.fav:221",
        "pezzi": [
         {
          "condizione": null,
@@ -4590,7 +4656,7 @@
        "tipo": "risposta",
        "soggetto": "stacca il risuonatore",
        "condizione": "il taglio è sotto 1",
-       "riga": "ingresso.fav:223",
+       "riga": "ingresso.fav:222",
        "pezzi": [
         {
          "condizione": null,
@@ -4611,7 +4677,7 @@
        "tipo": "risposta",
        "soggetto": "stacca il risuonatore",
        "condizione": "il taglio è sotto 2",
-       "riga": "ingresso.fav:224",
+       "riga": "ingresso.fav:223",
        "pezzi": [
         {
          "condizione": null,
@@ -4632,7 +4698,7 @@
        "tipo": "risposta",
        "soggetto": "stacca il risuonatore",
        "condizione": null,
-       "riga": "ingresso.fav:225",
+       "riga": "ingresso.fav:224",
        "pezzi": [
         {
          "condizione": null,
@@ -4662,7 +4728,7 @@
        "tipo": "risposta",
        "soggetto": "sintonizza le gole",
        "condizione": "non ho il sintonizzatore",
-       "riga": "ingresso.fav:229",
+       "riga": "ingresso.fav:228",
        "pezzi": [
         {
          "condizione": null,
@@ -4683,7 +4749,7 @@
        "tipo": "risposta",
        "soggetto": "sintonizza le gole",
        "condizione": "l'aria è sotto 30 e la fuga è lontana",
-       "riga": "ingresso.fav:230",
+       "riga": "ingresso.fav:229",
        "pezzi": [
         {
          "condizione": null,
@@ -4719,7 +4785,7 @@
        "tipo": "risposta",
        "soggetto": "sintonizza le gole",
        "condizione": "ho il risuonatore",
-       "riga": "ingresso.fav:231",
+       "riga": "ingresso.fav:230",
        "pezzi": [
         {
          "condizione": null,
@@ -4740,7 +4806,7 @@
        "tipo": "risposta",
        "soggetto": "sintonizza le gole",
        "condizione": "le gole è muta",
-       "riga": "ingresso.fav:232",
+       "riga": "ingresso.fav:231",
        "pezzi": [
         {
          "condizione": null,
@@ -4781,7 +4847,7 @@
        "tipo": "risposta",
        "soggetto": "sintonizza le gole",
        "condizione": null,
-       "riga": "ingresso.fav:233",
+       "riga": "ingresso.fav:232",
        "pezzi": [
         {
          "condizione": null,
@@ -4811,7 +4877,7 @@
        "tipo": "descrizione",
        "soggetto": "la gola di mezzo",
        "condizione": null,
-       "riga": "ingresso.fav:239",
+       "riga": "ingresso.fav:238",
        "pezzi": [
         {
          "condizione": null,
@@ -4832,7 +4898,7 @@
        "tipo": "descrizione",
        "soggetto": "le venature verdi",
        "condizione": null,
-       "riga": "ingresso.fav:247",
+       "riga": "ingresso.fav:246",
        "pezzi": [
         {
          "condizione": null,
@@ -4853,7 +4919,7 @@
        "tipo": "risposta",
        "soggetto": "tocca le venature verdi",
        "condizione": null,
-       "riga": "ingresso.fav:248",
+       "riga": "ingresso.fav:247",
        "pezzi": [
         {
          "condizione": null,
@@ -4874,7 +4940,7 @@
        "tipo": "evento",
        "soggetto": "",
        "condizione": "sono nella gola di mezzo e ho il sintonizzatore e non ho il risuonatore e la connessione è nuova e l'aria è almeno 30 e la fuga è lontana",
-       "riga": "ingresso.fav:252",
+       "riga": "ingresso.fav:251",
        "pezzi": [
         {
          "condizione": null,
@@ -4917,6 +4983,83 @@
          ],
          "william": "Il Sintonizzatore si accende da solo. Prima che io lo tocchi aggancia una voce, una sola, bassa, che tiene un ritmo che le altre hanno perso. Dice una parola, poi un'altra, con la pazienza di chi legge un elenco, e per ogni parola il traduttore della tuta scrive la stessa riga: «nome proprio: intraducibile». Poi la scrive ancora. E ancora.\nCerco l'interruttore e premo. Niente. Premo di nuovo, cerco il canale per chiuderlo a mano, e sul bordo del visore compare una riga che non ho mai visto su un visore: \nLa voce va avanti, e la cifra dell'aria scende con lei. Poi, com'era venuta, si interrompe a metà di un nome, e il Sintonizzatore mi torna in mano muto.",
          "id": "IN-084"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "IN-16",
+     "titolo": "GOLA DI MEZZO · Quello che segue lo stato (revisione 44): in fondo, perché le sigle non si spostino",
+     "sezione": "GOLA DI MEZZO",
+     "sotto": "Quello che segue lo stato (revisione 44): in fondo, perché le sigle non si spostino",
+     "note": [
+      "La batteria posata davanti al pannello vale come in mano: prima si prendeva dieci d'aria dalla tuta (M12-2)."
+     ],
+     "prese": [
+      {
+       "id": "IN-085",
+       "tipo": "risposta",
+       "soggetto": "alimenta il pannello",
+       "condizione": "il pannello è spento e la batteria è nella camera di compensazione",
+       "riga": "ingresso.fav:257",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Trovo l'incavo sotto il bordo del pannello e ci premo il connettore della batteria. Si accende una linea di luce ambrata, e dalla porta arriva un clac sordo.",
+           ""
+          ]
+         ],
+         "william": "Trovo l'incavo sotto il bordo del pannello e ci premo il connettore della batteria. Si accende una linea di luce ambrata, e dalla porta arriva un clac sordo.",
+         "uguale": "IN-047",
+         "id": "IN-085"
+        }
+       ]
+      },
+      {
+       "id": "IN-086",
+       "tipo": "risposta",
+       "soggetto": "analizza il pannello",
+       "condizione": "il pannello è acceso",
+       "riga": "ingresso.fav:258",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Sul pannello brilla una linea di luce ambrata.",
+           ""
+          ]
+         ],
+         "william": "Sul pannello brilla una linea di luce ambrata.",
+         "uguale": "IN-043",
+         "id": "IN-086"
+        }
+       ]
+      },
+      {
+       "id": "IN-087",
+       "tipo": "risposta",
+       "soggetto": "usa la taglierina sul risuonatore",
+       "condizione": "il risuonatore è staccato",
+       "riga": "ingresso.fav:259",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "È già staccato.",
+           ""
+          ]
+         ],
+         "william": "È già staccato.",
+         "uguale": "IN-071",
+         "id": "IN-087"
         }
        ]
       }
@@ -5261,7 +5404,19 @@
          "segmenti": [
           [
            "william",
-           "Una lastra sottile e levigata, fredda, che somiglia all'onice. Se la muovo nella luce, sotto la superficie scorrono deboli circuiti perlescenti. Lo scanner saprebbe leggerla. ",
+           "Una lastra sottile e levigata, fredda, che somiglia all'onice. Se la muovo nella luce, sotto la superficie scorrono deboli circuiti perlescenti. Lo scanner saprebbe leggerla.",
+           ""
+          ]
+         ],
+         "william": "Una lastra sottile e levigata, fredda, che somiglia all'onice. Se la muovo nella luce, sotto la superficie scorrono deboli circuiti perlescenti. Lo scanner saprebbe leggerla.",
+         "id": "CO-011"
+        },
+        {
+         "condizione": "se la lastra dati è inedito",
+         "segmenti": [
+          [
+           "spazio",
+           " ",
            ""
           ],
           [
@@ -5270,8 +5425,7 @@
            "SV-19-analizzala"
           ]
          ],
-         "william": "Una lastra sottile e levigata, fredda, che somiglia all'onice. Se la muovo nella luce, sotto la superficie scorrono deboli circuiti perlescenti. Lo scanner saprebbe leggerla.",
-         "id": "CO-011"
+         "william": ""
         }
        ]
       },
@@ -5368,7 +5522,7 @@
        "id": "CO-014",
        "tipo": "risposta",
        "soggetto": "usa il seme sulla grande porta",
-       "condizione": "ho il seme",
+       "condizione": null,
        "riga": "corridoio.fav:65",
        "pezzi": [
         {
@@ -5389,7 +5543,7 @@
        "id": "CO-015",
        "tipo": "risposta",
        "soggetto": "usa la stele sulla grande porta",
-       "condizione": "ho la stele",
+       "condizione": null,
        "riga": "corridoio.fav:66",
        "pezzi": [
         {
@@ -5410,7 +5564,7 @@
        "id": "CO-016",
        "tipo": "risposta",
        "soggetto": "usa il nucleo sulla grande porta",
-       "condizione": "ho il nucleo",
+       "condizione": null,
        "riga": "corridoio.fav:67",
        "pezzi": [
         {
@@ -5556,7 +5710,7 @@
          "id": "VI-003a"
         },
         {
-         "condizione": "se la promessa è carico",
+         "condizione": "se il dubbio è detto",
          "segmenti": [
           [
            "william",
@@ -6370,7 +6524,7 @@
        "id": "VI-035",
        "tipo": "descrizione",
        "soggetto": "la teca",
-       "condizione": "la teca è svuotata e il seme è nella serra morente e non ho il seme",
+       "condizione": "la teca è svuotata e il seme è nella serra morente e il seme è stretto",
        "riga": "vita.fav:145",
        "pezzi": [
         {
@@ -6518,7 +6672,7 @@
        "tipo": "descrizione",
        "soggetto": "seme",
        "condizione": null,
-       "riga": "vita.fav:158",
+       "riga": "vita.fav:159",
        "pezzi": [
         {
          "condizione": null,
@@ -6539,7 +6693,7 @@
        "tipo": "descrizione",
        "soggetto": "seme",
        "condizione": "il seme è scuro",
-       "riga": "vita.fav:159",
+       "riga": "vita.fav:160",
        "pezzi": [
         {
          "condizione": null,
@@ -6560,7 +6714,7 @@
        "tipo": "risposta",
        "soggetto": "prendi il seme",
        "condizione": "la teca è sigillata",
-       "riga": "vita.fav:160",
+       "riga": "vita.fav:161",
        "pezzi": [
         {
          "condizione": null,
@@ -6580,8 +6734,8 @@
        "id": "VI-045",
        "tipo": "risposta",
        "soggetto": "prendi il seme",
-       "condizione": "il seme è nella serra morente",
-       "riga": "vita.fav:161",
+       "condizione": "il seme è nella serra morente e il seme è stretto",
+       "riga": "vita.fav:162",
        "pezzi": [
         {
          "condizione": null,
@@ -6611,7 +6765,7 @@
        "tipo": "descrizione",
        "soggetto": "l'arca biologica",
        "condizione": null,
-       "riga": "vita.fav:167",
+       "riga": "vita.fav:168",
        "pezzi": [
         {
          "condizione": null,
@@ -6632,7 +6786,7 @@
        "tipo": "descrizione",
        "soggetto": "le capsule",
        "condizione": null,
-       "riga": "vita.fav:176",
+       "riga": "vita.fav:177",
        "pezzi": [
         {
          "condizione": null,
@@ -6658,7 +6812,7 @@
        "tipo": "descrizione",
        "soggetto": "le capsule",
        "condizione": "le capsule è segnata",
-       "riga": "vita.fav:177",
+       "riga": "vita.fav:178",
        "pezzi": [
         {
          "condizione": null,
@@ -6679,7 +6833,7 @@
        "tipo": "risposta",
        "soggetto": "analizza le capsule",
        "condizione": null,
-       "riga": "vita.fav:178",
+       "riga": "vita.fav:179",
        "pezzi": [
         {
          "condizione": null,
@@ -6730,7 +6884,7 @@
        "tipo": "risposta",
        "soggetto": "incidi le capsule",
        "condizione": "non ho la taglierina",
-       "riga": "vita.fav:179",
+       "riga": "vita.fav:180",
        "pezzi": [
         {
          "condizione": null,
@@ -6752,7 +6906,7 @@
        "tipo": "risposta",
        "soggetto": "incidi le capsule",
        "condizione": "le capsule è segnata",
-       "riga": "vita.fav:180",
+       "riga": "vita.fav:181",
        "pezzi": [
         {
          "condizione": null,
@@ -6773,7 +6927,7 @@
        "tipo": "risposta",
        "soggetto": "incidi le capsule",
        "condizione": null,
-       "riga": "vita.fav:181",
+       "riga": "vita.fav:182",
        "pezzi": [
         {
          "condizione": null,
@@ -6803,7 +6957,7 @@
        "tipo": "descrizione",
        "soggetto": "dispositivo medico",
        "condizione": null,
-       "riga": "vita.fav:189",
+       "riga": "vita.fav:190",
        "pezzi": [
         {
          "condizione": null,
@@ -6824,7 +6978,7 @@
        "tipo": "descrizione",
        "soggetto": "cristallo",
        "condizione": null,
-       "riga": "vita.fav:196",
+       "riga": "vita.fav:197",
        "pezzi": [
         {
          "condizione": null,
@@ -6845,7 +6999,7 @@
        "tipo": "descrizione",
        "soggetto": "cristallo",
        "condizione": "il cristallo è attivo",
-       "riga": "vita.fav:197",
+       "riga": "vita.fav:198",
        "pezzi": [
         {
          "condizione": null,
@@ -6866,7 +7020,7 @@
        "tipo": "risposta",
        "soggetto": "usa il dispositivo medico sul cristallo",
        "condizione": "il cristallo è opaco",
-       "riga": "vita.fav:198",
+       "riga": "vita.fav:199",
        "pezzi": [
         {
          "condizione": null,
@@ -6896,7 +7050,7 @@
        "tipo": "descrizione",
        "soggetto": "la sala delle teche",
        "condizione": null,
-       "riga": "vita.fav:204",
+       "riga": "vita.fav:205",
        "pezzi": [
         {
          "condizione": null,
@@ -6917,7 +7071,7 @@
        "tipo": "descrizione",
        "soggetto": "la sala delle teche",
        "condizione": "il bengala è acceso e la fuga è lontana",
-       "riga": "vita.fav:205",
+       "riga": "vita.fav:206",
        "pezzi": [
         {
          "condizione": null,
@@ -6938,7 +7092,7 @@
        "tipo": "descrizione",
        "soggetto": "la sala delle teche",
        "condizione": "l'energia è ripristinata e la fuga è lontana",
-       "riga": "vita.fav:206",
+       "riga": "vita.fav:207",
        "pezzi": [
         {
          "condizione": null,
@@ -6959,7 +7113,7 @@
        "tipo": "descrizione",
        "soggetto": "la sala delle teche",
        "condizione": "la sponda è lontana e il faro del casco è basso e la fuga è lontana",
-       "riga": "vita.fav:207",
+       "riga": "vita.fav:208",
        "pezzi": [
         {
          "condizione": null,
@@ -6980,7 +7134,7 @@
        "tipo": "descrizione",
        "soggetto": "la sala delle teche",
        "condizione": "la sponda è lontana e la fuga è lontana",
-       "riga": "vita.fav:208",
+       "riga": "vita.fav:209",
        "pezzi": [
         {
          "condizione": null,
@@ -7001,7 +7155,7 @@
        "tipo": "descrizione",
        "soggetto": "la sala delle teche",
        "condizione": "il faro del casco è basso e la fuga è lontana",
-       "riga": "vita.fav:209",
+       "riga": "vita.fav:210",
        "pezzi": [
         {
          "condizione": null,
@@ -7031,7 +7185,7 @@
        "tipo": "descrizione",
        "soggetto": "le teche aperte",
        "condizione": null,
-       "riga": "vita.fav:216",
+       "riga": "vita.fav:217",
        "pezzi": [
         {
          "condizione": null,
@@ -7052,7 +7206,7 @@
        "tipo": "descrizione",
        "soggetto": "le teche chiuse",
        "condizione": null,
-       "riga": "vita.fav:225",
+       "riga": "vita.fav:226",
        "pezzi": [
         {
          "condizione": null,
@@ -7073,7 +7227,7 @@
        "tipo": "descrizione",
        "soggetto": "groviglio",
        "condizione": null,
-       "riga": "vita.fav:235",
+       "riga": "vita.fav:236",
        "pezzi": [
         {
          "condizione": null,
@@ -7094,7 +7248,7 @@
        "tipo": "risposta",
        "soggetto": "analizza il groviglio",
        "condizione": null,
-       "riga": "vita.fav:236",
+       "riga": "vita.fav:237",
        "pezzi": [
         {
          "condizione": null,
@@ -7115,7 +7269,7 @@
        "tipo": "risposta",
        "soggetto": "tocca il groviglio",
        "condizione": null,
-       "riga": "vita.fav:237",
+       "riga": "vita.fav:238",
        "pezzi": [
         {
          "condizione": null,
@@ -7136,7 +7290,7 @@
        "tipo": "descrizione",
        "soggetto": "nodo di fibre",
        "condizione": null,
-       "riga": "vita.fav:244",
+       "riga": "vita.fav:245",
        "pezzi": [
         {
          "condizione": null,
@@ -7157,7 +7311,7 @@
        "tipo": "descrizione",
        "soggetto": "cavo spezzato",
        "condizione": null,
-       "riga": "vita.fav:253",
+       "riga": "vita.fav:254",
        "pezzi": [
         {
          "condizione": null,
@@ -7178,7 +7332,7 @@
        "tipo": "risposta",
        "soggetto": "esamina il cavo spezzato",
        "condizione": "il ritrovamento è atteso",
-       "riga": "vita.fav:254",
+       "riga": "vita.fav:255",
        "pezzi": [
         {
          "condizione": null,
@@ -7199,7 +7353,7 @@
        "tipo": "risposta",
        "soggetto": "analizza il cavo spezzato",
        "condizione": null,
-       "riga": "vita.fav:255",
+       "riga": "vita.fav:256",
        "pezzi": [
         {
          "condizione": null,
@@ -7232,7 +7386,7 @@
        "tipo": "demone",
        "soggetto": "ogni turno",
        "condizione": "sono nella sala delle teche e la fuga è lontana e il faro del casco è pieno e l'energia è assente e il bengala è spento e la minaccia è vicina",
-       "riga": "vita.fav:260",
+       "riga": "vita.fav:261",
        "pezzi": [
         {
          "condizione": null,
@@ -7253,7 +7407,7 @@
        "tipo": "demone",
        "soggetto": "ogni turno",
        "condizione": "sono nella sala delle teche e la fuga è lontana e il faro del casco è pieno e l'energia è assente e il bengala è spento e la minaccia è lontana",
-       "riga": "vita.fav:261",
+       "riga": "vita.fav:262",
        "pezzi": [
         {
          "condizione": null,
@@ -7283,7 +7437,7 @@
        "tipo": "risposta",
        "soggetto": "vai est",
        "condizione": "sono nella sala delle teche e la fuga è lontana",
-       "riga": "vita.fav:270",
+       "riga": "vita.fav:271",
        "pezzi": [
         {
          "condizione": null,
@@ -7313,7 +7467,7 @@
        "tipo": "risposta",
        "soggetto": "vai ovest",
        "condizione": "sono nella sala delle teche e la fuga è lontana e la sponda è vicina e l'energia è assente e il bengala è spento e l'appoggio è libero",
-       "riga": "vita.fav:273",
+       "riga": "vita.fav:274",
        "pezzi": [
         {
          "condizione": "se il faro del casco è pieno",
@@ -7346,7 +7500,7 @@
        "tipo": "risposta",
        "soggetto": "vai su",
        "condizione": "sono nella sala delle teche e la fuga è lontana e la sponda è lontana e l'energia è assente e il bengala è spento e l'appoggio è libero",
-       "riga": "vita.fav:274",
+       "riga": "vita.fav:275",
        "pezzi": [
         {
          "condizione": "se il faro del casco è pieno",
@@ -7381,7 +7535,7 @@
        "tipo": "risposta",
        "soggetto": "segui le teche chiuse",
        "condizione": "il faro del casco è pieno",
-       "riga": "vita.fav:276",
+       "riga": "vita.fav:277",
        "pezzi": [
         {
          "condizione": null,
@@ -7402,7 +7556,7 @@
        "tipo": "risposta",
        "soggetto": "segui le teche chiuse",
        "condizione": null,
-       "riga": "vita.fav:277",
+       "riga": "vita.fav:278",
        "pezzi": [
         {
          "condizione": "intera: se la sponda è lontana",
@@ -7435,7 +7589,7 @@
        "tipo": "risposta",
        "soggetto": "tocca le teche chiuse",
        "condizione": "il faro del casco è pieno",
-       "riga": "vita.fav:278",
+       "riga": "vita.fav:279",
        "pezzi": [
         {
          "condizione": null,
@@ -7457,7 +7611,7 @@
        "tipo": "risposta",
        "soggetto": "tocca le teche chiuse",
        "condizione": null,
-       "riga": "vita.fav:279",
+       "riga": "vita.fav:280",
        "pezzi": [
         {
          "condizione": "intera: se la sponda è lontana",
@@ -7492,7 +7646,7 @@
        "tipo": "risposta",
        "soggetto": "costeggia",
        "condizione": "non sono nella sala delle teche",
-       "riga": "vita.fav:280",
+       "riga": "vita.fav:281",
        "pezzi": [
         {
          "condizione": null,
@@ -7513,7 +7667,7 @@
        "tipo": "risposta",
        "soggetto": "costeggia",
        "condizione": "il faro del casco è pieno",
-       "riga": "vita.fav:281",
+       "riga": "vita.fav:282",
        "pezzi": [
         {
          "condizione": null,
@@ -7535,7 +7689,7 @@
        "tipo": "risposta",
        "soggetto": "costeggia",
        "condizione": null,
-       "riga": "vita.fav:282",
+       "riga": "vita.fav:283",
        "pezzi": [
         {
          "condizione": "intera: se la sponda è lontana",
@@ -7578,8 +7732,8 @@
        "id": "VI-085",
        "tipo": "risposta",
        "soggetto": "accendi il bengala",
-       "condizione": "sono nella sala delle teche",
-       "riga": "vita.fav:286",
+       "condizione": "sono nella sala delle teche e ( l'energia è assente oppure la fuga è iniziata )",
+       "riga": "vita.fav:287",
        "pezzi": [
         {
          "condizione": null,
@@ -7599,8 +7753,8 @@
        "id": "VI-086",
        "tipo": "risposta",
        "soggetto": "lancia il bengala",
-       "condizione": "sono nella sala delle teche",
-       "riga": "vita.fav:287",
+       "condizione": "sono nella sala delle teche e ( l'energia è assente oppure la fuga è iniziata )",
+       "riga": "vita.fav:288",
        "pezzi": [
         {
          "condizione": null,
@@ -7621,8 +7775,8 @@
        "id": "VI-087",
        "tipo": "risposta",
        "soggetto": "usa il bengala",
-       "condizione": "sono nella sala delle teche",
-       "riga": "vita.fav:288",
+       "condizione": "sono nella sala delle teche e ( l'energia è assente oppure la fuga è iniziata )",
+       "riga": "vita.fav:289",
        "pezzi": [
         {
          "condizione": null,
@@ -7644,7 +7798,7 @@
        "tipo": "risposta",
        "soggetto": "lancia il bengala",
        "condizione": null,
-       "riga": "vita.fav:289",
+       "riga": "vita.fav:290",
        "pezzi": [
         {
          "condizione": null,
@@ -7666,7 +7820,7 @@
        "tipo": "risposta",
        "soggetto": "prendi il bengala",
        "condizione": "il bengala è acceso",
-       "riga": "vita.fav:290",
+       "riga": "vita.fav:291",
        "pezzi": [
         {
          "condizione": null,
@@ -7687,7 +7841,7 @@
        "tipo": "dopo",
        "soggetto": "Tre turni",
        "condizione": "il bengala è acceso",
-       "riga": "vita.fav:291",
+       "riga": "vita.fav:292",
        "pezzi": [
         {
          "condizione": "se sono nella sala delle teche",
@@ -7729,7 +7883,7 @@
        "tipo": "descrizione",
        "soggetto": "vivaio",
        "condizione": null,
-       "riga": "vita.fav:297",
+       "riga": "vita.fav:298",
        "pezzi": [
         {
          "condizione": null,
@@ -7750,7 +7904,7 @@
        "tipo": "descrizione",
        "soggetto": "germinatoio",
        "condizione": null,
-       "riga": "vita.fav:304",
+       "riga": "vita.fav:305",
        "pezzi": [
         {
          "condizione": null,
@@ -7771,7 +7925,7 @@
        "tipo": "risposta",
        "soggetto": "tocca il germinatoio",
        "condizione": null,
-       "riga": "vita.fav:305",
+       "riga": "vita.fav:306",
        "pezzi": [
         {
          "condizione": null,
@@ -7792,7 +7946,7 @@
        "tipo": "descrizione",
        "soggetto": "banchi",
        "condizione": null,
-       "riga": "vita.fav:312",
+       "riga": "vita.fav:313",
        "pezzi": [
         {
          "condizione": null,
@@ -7813,7 +7967,7 @@
        "tipo": "descrizione",
        "soggetto": "le tabelle di semina",
        "condizione": null,
-       "riga": "vita.fav:319",
+       "riga": "vita.fav:320",
        "pezzi": [
         {
          "condizione": null,
@@ -7839,7 +7993,7 @@
        "tipo": "descrizione",
        "soggetto": "la tavoletta",
        "condizione": null,
-       "riga": "vita.fav:326",
+       "riga": "vita.fav:327",
        "pezzi": [
         {
          "condizione": null,
@@ -7873,7 +8027,7 @@
        "tipo": "risposta",
        "soggetto": "usa il cristallo sul dispositivo medico",
        "condizione": "il cristallo è opaco",
-       "riga": "vita.fav:332",
+       "riga": "vita.fav:333",
        "pezzi": [
         {
          "condizione": null,
@@ -7895,7 +8049,7 @@
        "tipo": "risposta",
        "soggetto": "usa la tuta sulla scatola nera",
        "condizione": "il diario è ascoltato",
-       "riga": "vita.fav:333",
+       "riga": "vita.fav:334",
        "pezzi": [
         {
          "condizione": null,
@@ -7909,6 +8063,274 @@
          "william": "La spia è di nuovo spenta. Quello che aveva da dire l'ha detto.",
          "uguale": "VI-030",
          "id": "VI-098"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "VI-17",
+     "titolo": "VIVAIO · Quello che segue lo stato (revisione 44): in fondo, perché le sigle non si spostino",
+     "sezione": "VIVAIO",
+     "sotto": "Quello che segue lo stato (revisione 44): in fondo, perché le sigle non si spostino",
+     "note": [
+      "La teca sbriciolata non ha più un campo, una serratura e un seme dentro (MVT-4, AZI-9)."
+     ],
+     "prese": [
+      {
+       "id": "VI-099",
+       "tipo": "risposta",
+       "soggetto": "analizza la teca",
+       "condizione": "la teca è svuotata e il seme è nella serra morente e il seme è stretto",
+       "riga": "vita.fav:339",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Della teca resta una polvere fine sparsa sul piedistallo; sopra, il seme fluttua libero.",
+           ""
+          ]
+         ],
+         "william": "Della teca resta una polvere fine sparsa sul piedistallo; sopra, il seme fluttua libero.",
+         "uguale": "VI-035",
+         "id": "VI-099"
+        }
+       ]
+      },
+      {
+       "id": "VI-100",
+       "tipo": "risposta",
+       "soggetto": "analizza la teca",
+       "condizione": "la teca è svuotata",
+       "riga": "vita.fav:340",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Della teca restano il piedistallo e un velo di pulviscolo spento.",
+           ""
+          ]
+         ],
+         "william": "Della teca restano il piedistallo e un velo di pulviscolo spento.",
+         "uguale": "VI-036",
+         "id": "VI-100"
+        }
+       ]
+      },
+      {
+       "id": "VI-101",
+       "tipo": "risposta",
+       "soggetto": "rompi la teca",
+       "condizione": "la teca è svuotata e il seme è nella serra morente e il seme è stretto",
+       "riga": "vita.fav:341",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Della teca resta una polvere fine sparsa sul piedistallo; sopra, il seme fluttua libero.",
+           ""
+          ]
+         ],
+         "william": "Della teca resta una polvere fine sparsa sul piedistallo; sopra, il seme fluttua libero.",
+         "uguale": "VI-035",
+         "id": "VI-101"
+        }
+       ]
+      },
+      {
+       "id": "VI-102",
+       "tipo": "risposta",
+       "soggetto": "rompi la teca",
+       "condizione": "la teca è svuotata",
+       "riga": "vita.fav:342",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Della teca restano il piedistallo e un velo di pulviscolo spento.",
+           ""
+          ]
+         ],
+         "william": "Della teca restano il piedistallo e un velo di pulviscolo spento.",
+         "uguale": "VI-036",
+         "id": "VI-102"
+        }
+       ]
+      },
+      {
+       "id": "VI-103",
+       "tipo": "risposta",
+       "soggetto": "usa la taglierina sulla teca",
+       "condizione": "la teca è svuotata",
+       "riga": "vita.fav:343",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Della teca restano il piedistallo e un velo di pulviscolo spento.",
+           ""
+          ]
+         ],
+         "william": "Della teca restano il piedistallo e un velo di pulviscolo spento.",
+         "uguale": "VI-036",
+         "id": "VI-103"
+        }
+       ]
+      },
+      {
+       "id": "VI-104",
+       "tipo": "risposta",
+       "soggetto": "apri la teca",
+       "condizione": "la teca è svuotata",
+       "riga": "vita.fav:344",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "È già aperta.",
+           ""
+          ]
+         ],
+         "william": "È già aperta.",
+         "uguale": "SM-066",
+         "id": "VI-104"
+        }
+       ]
+      },
+      {
+       "id": "VI-105",
+       "tipo": "descrizione",
+       "soggetto": "seme",
+       "condizione": "la teca è sigillata",
+       "riga": "vita.fav:346",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "È dentro la teca, sospeso nel suo campo di stasi.",
+           ""
+          ]
+         ],
+         "william": "È dentro la teca, sospeso nel suo campo di stasi.",
+         "uguale": "VI-044",
+         "id": "VI-105"
+        }
+       ]
+      },
+      {
+       "id": "VI-106",
+       "tipo": "risposta",
+       "soggetto": "accendi la scatola nera",
+       "condizione": "il diario è ascoltato",
+       "riga": "vita.fav:348",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La spia è di nuovo spenta. Quello che aveva da dire l'ha detto.",
+           ""
+          ]
+         ],
+         "william": "La spia è di nuovo spenta. Quello che aveva da dire l'ha detto.",
+         "uguale": "VI-030",
+         "id": "VI-106"
+        }
+       ]
+      },
+      {
+       "id": "VI-107",
+       "tipo": "risposta",
+       "soggetto": "accendi la scatola nera",
+       "condizione": "l'aria è sotto 30 e la fuga è lontana",
+       "riga": "vita.fav:349",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "servizio",
+           "PROTEZIONE VITALE.",
+           "SV-01-protezione-vitale"
+          ],
+          [
+           "spazio",
+           " ",
+           ""
+          ],
+          [
+           "servizio",
+           "ARIA [aria]%.",
+           "la cifra dell'aria"
+          ],
+          [
+           "william",
+           " La tuta non cede corrente a nessuno.",
+           ""
+          ]
+         ],
+         "william": "La tuta non cede corrente a nessuno.",
+         "uguale": "VI-031",
+         "id": "VI-107"
+        }
+       ]
+      },
+      {
+       "id": "VI-108",
+       "tipo": "risposta",
+       "soggetto": "usa la scatola nera sulla tuta",
+       "condizione": "il diario è ascoltato",
+       "riga": "vita.fav:350",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La spia è di nuovo spenta. Quello che aveva da dire l'ha detto.",
+           ""
+          ]
+         ],
+         "william": "La spia è di nuovo spenta. Quello che aveva da dire l'ha detto.",
+         "uguale": "VI-030",
+         "id": "VI-108"
+        }
+       ]
+      },
+      {
+       "id": "VI-109",
+       "tipo": "risposta",
+       "soggetto": "usa il bengala",
+       "condizione": null,
+       "riga": "vita.fav:352",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "È l'unico che ho. Lo tengo per quando servirà davvero.",
+           ""
+          ]
+         ],
+         "william": "È l'unico che ho. Lo tengo per quando servirà davvero.",
+         "uguale": "SM-070",
+         "id": "VI-109"
         }
        ]
       }
@@ -7951,12 +8373,36 @@
          "segmenti": [
           [
            "william",
-           "Il ventre della nave. L'aria è carica di elettricità statica: la sento pizzicare sotto il casco, e il multiscanner crepita di interferenze. Macchinari massicci, bobine, cristalli di focalizzazione: qui si lavorava sulla risonanza, e qualcuno ci ha lavorato fino all'ultimo, in fretta. Su un banco ingombro di schemi, qualcosa pulsa di una luce irregolare. Il montacarichi risale al corridoio.",
+           "Il ventre della nave. L'aria è carica di elettricità statica: la sento pizzicare sotto il casco, e il multiscanner crepita di interferenze. Macchinari massicci, bobine, cristalli di focalizzazione: qui si lavorava sulla risonanza, e qualcuno ci ha lavorato fino all'ultimo, in fretta.",
            ""
           ]
          ],
-         "william": "Il ventre della nave. L'aria è carica di elettricità statica: la sento pizzicare sotto il casco, e il multiscanner crepita di interferenze. Macchinari massicci, bobine, cristalli di focalizzazione: qui si lavorava sulla risonanza, e qualcuno ci ha lavorato fino all'ultimo, in fretta. Su un banco ingombro di schemi, qualcosa pulsa di una luce irregolare. Il montacarichi risale al corridoio.",
-         "id": "TE-001"
+         "william": "Il ventre della nave. L'aria è carica di elettricità statica: la sento pizzicare sotto il casco, e il multiscanner crepita di interferenze. Macchinari massicci, bobine, cristalli di focalizzazione: qui si lavorava sulla risonanza, e qualcuno ci ha lavorato fino all'ultimo, in fretta.",
+         "id": "TE-001a"
+        },
+        {
+         "condizione": "se il sintonizzatore è nel laboratorio di risonanza e non ho il sintonizzatore",
+         "segmenti": [
+          [
+           "william",
+           " Su un banco ingombro di schemi, qualcosa pulsa di una luce irregolare.",
+           ""
+          ]
+         ],
+         "william": "Su un banco ingombro di schemi, qualcosa pulsa di una luce irregolare.",
+         "id": "TE-001b"
+        },
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           " Il montacarichi risale al corridoio.",
+           ""
+          ]
+         ],
+         "william": "Il montacarichi risale al corridoio.",
+         "id": "TE-001c"
         }
        ]
       },
@@ -8079,7 +8525,19 @@
          "segmenti": [
           [
            "william",
-           "I macchinari rombano, l'elettricità corre fra le bobine: l'energia è tornata e va al Ponte e all'Archivio. Sul fianco c'è una presa di servizio dalla forma universale delle prese di servizio: ci entrerebbe anche il cavo della mia tuta. ",
+           "I macchinari rombano, l'elettricità corre fra le bobine: l'energia è tornata e va al Ponte e all'Archivio. Sul fianco c'è una presa di servizio dalla forma universale delle prese di servizio: ci entrerebbe anche il cavo della mia tuta.",
+           ""
+          ]
+         ],
+         "william": "I macchinari rombano, l'elettricità corre fra le bobine: l'energia è tornata e va al Ponte e all'Archivio. Sul fianco c'è una presa di servizio dalla forma universale delle prese di servizio: ci entrerebbe anche il cavo della mia tuta.",
+         "id": "TE-006"
+        },
+        {
+         "condizione": "se la ricarica è disponibile",
+         "segmenti": [
+          [
+           "spazio",
+           " ",
            ""
           ],
           [
@@ -8088,8 +8546,7 @@
            "SV-34-ricarica-la-tuta-se"
           ]
          ],
-         "william": "I macchinari rombano, l'elettricità corre fra le bobine: l'energia è tornata e va al Ponte e all'Archivio. Sul fianco c'è una presa di servizio dalla forma universale delle prese di servizio: ci entrerebbe anche il cavo della mia tuta.",
-         "id": "TE-006"
+         "william": ""
         }
        ]
       },
@@ -8626,7 +9083,19 @@
          "segmenti": [
           [
            "william",
-           "Un piccolo cilindro di metallo, freddo e liscio: un registratore personale. Lo scanner saprebbe leggerlo. ",
+           "Un piccolo cilindro di metallo, freddo e liscio: un registratore personale. Lo scanner saprebbe leggerlo.",
+           ""
+          ]
+         ],
+         "william": "Un piccolo cilindro di metallo, freddo e liscio: un registratore personale. Lo scanner saprebbe leggerlo.",
+         "id": "EQ-006"
+        },
+        {
+         "condizione": "se il cilindro mnemonico è inedito",
+         "segmenti": [
+          [
+           "spazio",
+           " ",
            ""
           ],
           [
@@ -8635,8 +9104,7 @@
            "SV-22-analizzalo"
           ]
          ],
-         "william": "Un piccolo cilindro di metallo, freddo e liscio: un registratore personale. Lo scanner saprebbe leggerlo.",
-         "id": "EQ-006"
+         "william": ""
         }
        ]
       }
@@ -9013,7 +9481,7 @@
        "id": "EQ-019",
        "tipo": "battuta",
        "soggetto": "L'eco · domanda",
-       "condizione": "la risposta è incerta",
+       "condizione": "la risposta è incerta e non ho il risuonatore",
        "riga": "equipaggio.fav:103",
        "pezzi": [
         {
@@ -9060,7 +9528,7 @@
        "id": "EQ-021",
        "tipo": "opzione",
        "soggetto": "nodo domanda",
-       "condizione": "la proiezione è attiva e la risposta è nessuna e l'aria è almeno 30 e non ho il risuonatore",
+       "condizione": "la proiezione è attiva e la risposta è nessuna e l'aria è almeno 30 e non ho il risuonatore e ho il sintonizzatore",
        "riga": "equipaggio.fav:105",
        "pezzi": [
         {
@@ -9081,7 +9549,7 @@
        "id": "EQ-022",
        "tipo": "opzione",
        "soggetto": "nodo domanda",
-       "condizione": "la risposta è nessuna e l'aria è almeno 30 e non ho il risuonatore",
+       "condizione": "la risposta è nessuna e l'aria è almeno 30 e non ho il risuonatore e ho il sintonizzatore",
        "riga": "equipaggio.fav:106",
        "pezzi": [
         {
@@ -9233,6 +9701,62 @@
          "william": "Il Sintonizzatore cerca una voce e ne trova cento: con il risuonatore addosso, il coro intero copre ogni eco. Per sentirne una sola dovrei posarlo.",
          "uguale": "IN-078",
          "id": "EQ-026"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "EQ-06",
+     "titolo": "NIDO · Quello che segue lo stato (revisione 44)",
+     "sezione": "NIDO",
+     "sotto": "Quello che segue lo stato (revisione 44)",
+     "note": [
+      "Senza il Sintonizzatore la voce del piccolo non si sente, come le altre (ESP-6): la sua battuta è in fondo a echi.fav.",
+      "«Usa» fa suonare il sonaglio, e la nota si riconosce come con «Suona» (MEM-18)."
+     ],
+     "prese": [
+      {
+       "id": "EQ-027",
+       "tipo": "risposta",
+       "soggetto": "usa il sonaglio",
+       "condizione": "la nota è reattore",
+       "riga": "equipaggio.fav:126",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Lo scuoto piano. Una nota sola, chiara, che resta nell'aria più del dovuto: un re. Lo stesso re che il reattore della Santa Maria tiene da sempre, sotto il pavimento della mia plancia. Resto fermo finché non si spegne.",
+           ""
+          ]
+         ],
+         "william": "Lo scuoto piano. Una nota sola, chiara, che resta nell'aria più del dovuto: un re. Lo stesso re che il reattore della Santa Maria tiene da sempre, sotto il pavimento della mia plancia. Resto fermo finché non si spegne.",
+         "uguale": "EQ-011",
+         "id": "EQ-027"
+        }
+       ]
+      },
+      {
+       "id": "EQ-028",
+       "tipo": "risposta",
+       "soggetto": "usa il sonaglio",
+       "condizione": "la nota è ignota",
+       "riga": "equipaggio.fav:127",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Lo scuoto piano. Una nota sola, chiara, che resta nell'aria più del dovuto. Un re.",
+           ""
+          ]
+         ],
+         "william": "Lo scuoto piano. Una nota sola, chiara, che resta nell'aria più del dovuto. Un re.",
+         "uguale": "EQ-012",
+         "id": "EQ-028"
         }
        ]
       }
@@ -9494,7 +10018,19 @@
          "segmenti": [
           [
            "william",
-           "Una lastra densa di informazioni, leggera e tiepida. Lo scanner potrebbe assorbirne l'archivio. ",
+           "Una lastra densa di informazioni, leggera e tiepida. Lo scanner potrebbe assorbirne l'archivio.",
+           ""
+          ]
+         ],
+         "william": "Una lastra densa di informazioni, leggera e tiepida. Lo scanner potrebbe assorbirne l'archivio.",
+         "id": "ME-010"
+        },
+        {
+         "condizione": "se la stele è inedito",
+         "segmenti": [
+          [
+           "spazio",
+           " ",
            ""
           ],
           [
@@ -9503,8 +10039,7 @@
            "SV-19-analizzala"
           ]
          ],
-         "william": "Una lastra densa di informazioni, leggera e tiepida. Lo scanner potrebbe assorbirne l'archivio.",
-         "id": "ME-010"
+         "william": ""
         }
        ]
       }
@@ -10376,7 +10911,19 @@
          "segmenti": [
           [
            "william",
-           "Un cristallo a molte facce che pulsa di luce ambrata. Dentro c'è un'ultima voce, e lo scanner saprebbe estrarla. ",
+           "Un cristallo a molte facce che pulsa di luce ambrata. Dentro c'è un'ultima voce, e lo scanner saprebbe estrarla.",
+           ""
+          ]
+         ],
+         "william": "Un cristallo a molte facce che pulsa di luce ambrata. Dentro c'è un'ultima voce, e lo scanner saprebbe estrarla.",
+         "id": "ME-047"
+        },
+        {
+         "condizione": "se il nucleo è inedito",
+         "segmenti": [
+          [
+           "spazio",
+           " ",
            ""
           ],
           [
@@ -10385,8 +10932,7 @@
            "SV-22-analizzalo"
           ]
          ],
-         "william": "Un cristallo a molte facce che pulsa di luce ambrata. Dentro c'è un'ultima voce, e lo scanner saprebbe estrarla.",
-         "id": "ME-047"
+         "william": ""
         }
        ]
       }
@@ -10615,6 +11161,28 @@
          "id": "ME-056"
         }
        ]
+      },
+      {
+       "id": "ME-057",
+       "tipo": "risposta",
+       "soggetto": "tocca il pilastro",
+       "condizione": "l'archivio è forzato",
+       "riga": "memoria.fav:177",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "L'ultimo pilastro è spento. L'ho spento io, con il plasma, per arrivare prima.",
+           ""
+          ]
+         ],
+         "william": "L'ultimo pilastro è spento. L'ho spento io, con il plasma, per arrivare prima.",
+         "uguale": "ME-040",
+         "id": "ME-057"
+        }
+       ]
       }
      ]
     }
@@ -10719,9 +11287,9 @@
       {
        "id": "PO-005",
        "tipo": "descrizione",
-       "soggetto": "la mappa stellare",
+       "soggetto": "la cupola",
        "condizione": null,
-       "riga": "ponte.fav:52",
+       "riga": "ponte.fav:51",
        "pezzi": [
         {
          "condizione": null,
@@ -10741,15 +11309,27 @@
        "id": "PO-006",
        "tipo": "descrizione",
        "soggetto": "la mappa stellare",
-       "condizione": "la proiezione è attiva",
-       "riga": "ponte.fav:53",
+       "condizione": null,
+       "riga": "ponte.fav:52",
        "pezzi": [
         {
          "condizione": null,
          "segmenti": [
           [
            "william",
-           "Una proiezione che mi riempie la cupola sopra la testa. Una rotta parte da tre soli stretti in un pugno di cielo, segnati con un contorno diverso dagli altri, attraversa una distanza che fa male anche solo a guardarla, e finisce su un punto piccolo, giallo, senza niente di speciale. Il mio sole. ",
+           "Una proiezione che mi riempie la cupola sopra la testa. Una rotta parte da tre soli stretti in un pugno di cielo, segnati con un contorno diverso dagli altri, attraversa una distanza che fa male anche solo a guardarla, e finisce su un punto piccolo, giallo, senza niente di speciale. Il mio sole.",
+           ""
+          ]
+         ],
+         "william": "Una proiezione che mi riempie la cupola sopra la testa. Una rotta parte da tre soli stretti in un pugno di cielo, segnati con un contorno diverso dagli altri, attraversa una distanza che fa male anche solo a guardarla, e finisce su un punto piccolo, giallo, senza niente di speciale. Il mio sole.",
+         "id": "PO-006"
+        },
+        {
+         "condizione": "se la lettura della rotta è nuova",
+         "segmenti": [
+          [
+           "spazio",
+           " ",
            ""
           ],
           [
@@ -10758,8 +11338,7 @@
            "SV-31-per-studiarla-meglio-analizzala"
           ]
          ],
-         "william": "Una proiezione che mi riempie la cupola sopra la testa. Una rotta parte da tre soli stretti in un pugno di cielo, segnati con un contorno diverso dagli altri, attraversa una distanza che fa male anche solo a guardarla, e finisce su un punto piccolo, giallo, senza niente di speciale. Il mio sole.",
-         "id": "PO-006"
+         "william": ""
         }
        ]
       }
@@ -10777,14 +11356,26 @@
        "tipo": "descrizione",
        "soggetto": "la postazione",
        "condizione": null,
-       "riga": "ponte.fav:61",
+       "riga": "ponte.fav:60",
        "pezzi": [
         {
          "condizione": null,
          "segmenti": [
           [
            "william",
-           "La postazione del comandante, più grande delle altre: una superficie scura con un'unica depressione a forma di mano al centro. Fatta per essere toccata. ",
+           "La postazione del comandante, più grande delle altre: una superficie scura con un'unica depressione a forma di mano al centro. Fatta per essere toccata.",
+           ""
+          ]
+         ],
+         "william": "La postazione del comandante, più grande delle altre: una superficie scura con un'unica depressione a forma di mano al centro. Fatta per essere toccata.",
+         "id": "PO-007"
+        },
+        {
+         "condizione": "se la proiezione è spenta",
+         "segmenti": [
+          [
+           "spazio",
+           " ",
            ""
           ],
           [
@@ -10793,8 +11384,7 @@
            "SV-41-usala"
           ]
          ],
-         "william": "La postazione del comandante, più grande delle altre: una superficie scura con un'unica depressione a forma di mano al centro. Fatta per essere toccata.",
-         "id": "PO-007"
+         "william": ""
         }
        ]
       },
@@ -10803,7 +11393,7 @@
        "tipo": "descrizione",
        "soggetto": "la porta circolare",
        "condizione": null,
-       "riga": "ponte.fav:67",
+       "riga": "ponte.fav:66",
        "pezzi": [
         {
          "condizione": null,
@@ -10824,7 +11414,7 @@
        "tipo": "descrizione",
        "soggetto": "la porta circolare",
        "condizione": "la porta circolare è aperta",
-       "riga": "ponte.fav:68",
+       "riga": "ponte.fav:67",
        "pezzi": [
         {
          "condizione": null,
@@ -10845,7 +11435,7 @@
        "tipo": "descrizione",
        "soggetto": "le punte",
        "condizione": null,
-       "riga": "ponte.fav:74",
+       "riga": "ponte.fav:73",
        "pezzi": [
         {
          "condizione": null,
@@ -10875,7 +11465,7 @@
        "tipo": "risposta",
        "soggetto": "usa la postazione",
        "condizione": "l'energia è assente",
-       "riga": "ponte.fav:77",
+       "riga": "ponte.fav:76",
        "pezzi": [
         {
          "condizione": null,
@@ -10896,7 +11486,7 @@
        "tipo": "risposta",
        "soggetto": "usa la postazione",
        "condizione": "la proiezione è attiva",
-       "riga": "ponte.fav:78",
+       "riga": "ponte.fav:77",
        "pezzi": [
         {
          "condizione": null,
@@ -10917,7 +11507,7 @@
        "tipo": "risposta",
        "soggetto": "usa la postazione",
        "condizione": null,
-       "riga": "ponte.fav:79",
+       "riga": "ponte.fav:78",
        "pezzi": [
         {
          "condizione": null,
@@ -10936,9 +11526,9 @@
       {
        "id": "PO-014",
        "tipo": "risposta",
-       "soggetto": "analizza la mappa stellare",
-       "condizione": "la proiezione è spenta",
-       "riga": "ponte.fav:82",
+       "soggetto": "analizza la cupola",
+       "condizione": null,
+       "riga": "ponte.fav:81",
        "pezzi": [
         {
          "condizione": null,
@@ -10958,8 +11548,8 @@
        "id": "PO-015",
        "tipo": "risposta",
        "soggetto": "analizza la mappa stellare",
-       "condizione": "il sistema è noto",
-       "riga": "ponte.fav:83",
+       "condizione": "la lettura della rotta è fatta",
+       "riga": "ponte.fav:82",
        "pezzi": [
         {
          "condizione": null,
@@ -10980,7 +11570,7 @@
        "tipo": "risposta",
        "soggetto": "analizza la mappa stellare",
        "condizione": null,
-       "riga": "ponte.fav:84",
+       "riga": "ponte.fav:83",
        "pezzi": [
         {
          "condizione": null,
@@ -11010,7 +11600,7 @@
        "tipo": "risposta",
        "soggetto": "tocca le punte",
        "condizione": "la porta circolare è aperta",
-       "riga": "ponte.fav:87",
+       "riga": "ponte.fav:86",
        "pezzi": [
         {
          "condizione": null,
@@ -11031,7 +11621,7 @@
        "tipo": "risposta",
        "soggetto": "tocca le punte",
        "condizione": "la proiezione è spenta",
-       "riga": "ponte.fav:88",
+       "riga": "ponte.fav:87",
        "pezzi": [
         {
          "condizione": null,
@@ -11052,7 +11642,7 @@
        "tipo": "risposta",
        "soggetto": "tocca le punte",
        "condizione": "il sistema è ignoto",
-       "riga": "ponte.fav:89",
+       "riga": "ponte.fav:88",
        "pezzi": [
         {
          "condizione": null,
@@ -11073,7 +11663,7 @@
        "tipo": "risposta",
        "soggetto": "tocca le punte",
        "condizione": null,
-       "riga": "ponte.fav:90",
+       "riga": "ponte.fav:89",
        "pezzi": [
         {
          "condizione": null,
@@ -11094,7 +11684,7 @@
        "tipo": "risposta",
        "soggetto": "premi le punte",
        "condizione": "la porta circolare è aperta",
-       "riga": "ponte.fav:91",
+       "riga": "ponte.fav:90",
        "pezzi": [
         {
          "condizione": null,
@@ -11116,7 +11706,7 @@
        "tipo": "risposta",
        "soggetto": "premi le punte",
        "condizione": "la proiezione è spenta",
-       "riga": "ponte.fav:92",
+       "riga": "ponte.fav:91",
        "pezzi": [
         {
          "condizione": null,
@@ -11138,7 +11728,7 @@
        "tipo": "risposta",
        "soggetto": "premi le punte",
        "condizione": "il sistema è ignoto",
-       "riga": "ponte.fav:93",
+       "riga": "ponte.fav:92",
        "pezzi": [
         {
          "condizione": null,
@@ -11160,7 +11750,7 @@
        "tipo": "risposta",
        "soggetto": "premi le punte",
        "condizione": null,
-       "riga": "ponte.fav:94",
+       "riga": "ponte.fav:93",
        "pezzi": [
         {
          "condizione": null,
@@ -11191,7 +11781,7 @@
        "tipo": "risposta",
        "soggetto": "vai ovest",
        "condizione": "sono nel ponte di comando e la porta circolare è chiusa",
-       "riga": "ponte.fav:97",
+       "riga": "ponte.fav:96",
        "pezzi": [
         {
          "condizione": null,
@@ -11211,8 +11801,8 @@
        "id": "PO-026",
        "tipo": "risposta",
        "soggetto": "vai ovest",
-       "condizione": "sono nel ponte di comando e l'aria è sotto 55 e l'avviso è pendente",
-       "riga": "ponte.fav:100",
+       "condizione": "sono nel ponte di comando e ( l'aria è sotto 55 oppure ( ho il risuonatore e l'aria è sotto 75 ) ) e l'avviso è pendente",
+       "riga": "ponte.fav:101",
        "pezzi": [
         {
          "condizione": null,
@@ -11293,7 +11883,7 @@
        "tipo": "descrizione",
        "soggetto": "l'anticamera",
        "condizione": null,
-       "riga": "ponte.fav:106",
+       "riga": "ponte.fav:107",
        "pezzi": [
         {
          "condizione": null,
@@ -11314,7 +11904,7 @@
        "tipo": "descrizione",
        "soggetto": "buio",
        "condizione": null,
-       "riga": "ponte.fav:113",
+       "riga": "ponte.fav:114",
        "pezzi": [
         {
          "condizione": null,
@@ -11335,7 +11925,7 @@
        "tipo": "risposta",
        "soggetto": "vai est",
        "condizione": "sono nell'anticamera",
-       "riga": "ponte.fav:115",
+       "riga": "ponte.fav:116",
        "pezzi": [
         {
          "condizione": null,
@@ -11365,7 +11955,7 @@
        "tipo": "descrizione",
        "soggetto": "santuario centrale",
        "condizione": null,
-       "riga": "ponte.fav:121",
+       "riga": "ponte.fav:122",
        "pezzi": [
         {
          "condizione": null,
@@ -11391,7 +11981,7 @@
        "tipo": "descrizione",
        "soggetto": "santuario centrale",
        "condizione": "la fuga è iniziata",
-       "riga": "ponte.fav:122",
+       "riga": "ponte.fav:123",
        "pezzi": [
         {
          "condizione": null,
@@ -11412,7 +12002,7 @@
        "tipo": "descrizione",
        "soggetto": "sostegno",
        "condizione": null,
-       "riga": "ponte.fav:128",
+       "riga": "ponte.fav:129",
        "pezzi": [
         {
          "condizione": null,
@@ -11438,7 +12028,7 @@
        "tipo": "descrizione",
        "soggetto": "l'anziano",
        "condizione": null,
-       "riga": "ponte.fav:135",
+       "riga": "ponte.fav:136",
        "pezzi": [
         {
          "condizione": null,
@@ -11464,7 +12054,7 @@
        "tipo": "descrizione",
        "soggetto": "l'anziano",
        "condizione": "la fuga è iniziata",
-       "riga": "ponte.fav:136",
+       "riga": "ponte.fav:137",
        "pezzi": [
         {
          "condizione": null,
@@ -11485,7 +12075,7 @@
        "tipo": "risposta",
        "soggetto": "vai est",
        "condizione": "sono nel santuario centrale",
-       "riga": "ponte.fav:138",
+       "riga": "ponte.fav:139",
        "pezzi": [
         {
          "condizione": null,
@@ -11538,8 +12128,8 @@
        "id": "PO-036",
        "tipo": "risposta",
        "soggetto": "prendi il seme",
-       "condizione": "il seme è nel santuario centrale",
-       "riga": "ponte.fav:141",
+       "condizione": "il seme è nel santuario centrale e il seme è stretto",
+       "riga": "ponte.fav:142",
        "pezzi": [
         {
          "condizione": null,
@@ -11569,7 +12159,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · benvenuto",
        "condizione": null,
-       "riga": "ponte.fav:148",
+       "riga": "ponte.fav:149",
        "pezzi": [
         {
          "condizione": null,
@@ -11616,8 +12206,8 @@
        "id": "PO-038",
        "tipo": "battuta",
        "soggetto": "L'anziano · benvenuto",
-       "condizione": "ho il risuonatore",
-       "riga": "ponte.fav:149",
+       "condizione": "ho il risuonatore e la fuga è lontana",
+       "riga": "ponte.fav:150",
        "pezzi": [
         {
          "condizione": null,
@@ -11675,7 +12265,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · benvenuto",
        "condizione": "la fuga è iniziata",
-       "riga": "ponte.fav:152",
+       "riga": "ponte.fav:153",
        "pezzi": [
         {
          "condizione": null,
@@ -11697,7 +12287,7 @@
        "tipo": "opzione",
        "soggetto": "nodo benvenuto",
        "condizione": "la fuga è lontana",
-       "riga": "ponte.fav:153",
+       "riga": "ponte.fav:154",
        "pezzi": [
         {
          "condizione": null,
@@ -11718,7 +12308,7 @@
        "tipo": "opzione",
        "soggetto": "nodo benvenuto",
        "condizione": "la fuga è lontana",
-       "riga": "ponte.fav:154",
+       "riga": "ponte.fav:155",
        "pezzi": [
         {
          "condizione": null,
@@ -11739,7 +12329,7 @@
        "tipo": "opzione",
        "soggetto": "nodo benvenuto",
        "condizione": "le tracce è almeno 3 e la fuga è lontana",
-       "riga": "ponte.fav:155",
+       "riga": "ponte.fav:156",
        "pezzi": [
         {
          "condizione": null,
@@ -11760,7 +12350,7 @@
        "tipo": "opzione",
        "soggetto": "nodo benvenuto",
        "condizione": "la promessa è carico e la fuga è lontana",
-       "riga": "ponte.fav:156",
+       "riga": "ponte.fav:157",
        "pezzi": [
         {
          "condizione": null,
@@ -11781,7 +12371,7 @@
        "tipo": "opzione",
        "soggetto": "nodo benvenuto",
        "condizione": "la fuga è lontana",
-       "riga": "ponte.fav:158",
+       "riga": "ponte.fav:159",
        "pezzi": [
         {
          "condizione": null,
@@ -11812,7 +12402,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · voci",
        "condizione": null,
-       "riga": "ponte.fav:160",
+       "riga": "ponte.fav:161",
        "pezzi": [
         {
          "condizione": null,
@@ -11833,7 +12423,7 @@
        "tipo": "opzione",
        "soggetto": "nodo voci",
        "condizione": null,
-       "riga": "ponte.fav:161",
+       "riga": "ponte.fav:162",
        "pezzi": [
         {
          "condizione": null,
@@ -11855,7 +12445,7 @@
        "tipo": "opzione",
        "soggetto": "nodo voci",
        "condizione": null,
-       "riga": "ponte.fav:162",
+       "riga": "ponte.fav:163",
        "pezzi": [
         {
          "condizione": null,
@@ -11877,7 +12467,7 @@
        "tipo": "opzione",
        "soggetto": "nodo voci",
        "condizione": "le tracce è almeno 3",
-       "riga": "ponte.fav:163",
+       "riga": "ponte.fav:164",
        "pezzi": [
         {
          "condizione": null,
@@ -11899,7 +12489,7 @@
        "tipo": "opzione",
        "soggetto": "nodo voci",
        "condizione": "la promessa è carico",
-       "riga": "ponte.fav:164",
+       "riga": "ponte.fav:165",
        "pezzi": [
         {
          "condizione": null,
@@ -11921,7 +12511,7 @@
        "tipo": "opzione",
        "soggetto": "nodo voci",
        "condizione": null,
-       "riga": "ponte.fav:165",
+       "riga": "ponte.fav:166",
        "pezzi": [
         {
          "condizione": null,
@@ -11953,7 +12543,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · silenzio",
        "condizione": null,
-       "riga": "ponte.fav:167",
+       "riga": "ponte.fav:168",
        "pezzi": [
         {
          "condizione": null,
@@ -11979,7 +12569,7 @@
        "tipo": "opzione",
        "soggetto": "nodo silenzio",
        "condizione": null,
-       "riga": "ponte.fav:168",
+       "riga": "ponte.fav:169",
        "pezzi": [
         {
          "condizione": null,
@@ -12001,7 +12591,7 @@
        "tipo": "opzione",
        "soggetto": "nodo silenzio",
        "condizione": null,
-       "riga": "ponte.fav:169",
+       "riga": "ponte.fav:170",
        "pezzi": [
         {
          "condizione": null,
@@ -12033,7 +12623,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · salto",
        "condizione": "la stele è decifrato",
-       "riga": "ponte.fav:172",
+       "riga": "ponte.fav:173",
        "pezzi": [
         {
          "condizione": null,
@@ -12065,7 +12655,7 @@
        "tipo": "opzione",
        "soggetto": "nodo salto",
        "condizione": null,
-       "riga": "ponte.fav:173",
+       "riga": "ponte.fav:174",
        "pezzi": [
         {
          "condizione": null,
@@ -12086,7 +12676,7 @@
        "tipo": "opzione",
        "soggetto": "nodo salto",
        "condizione": null,
-       "riga": "ponte.fav:174",
+       "riga": "ponte.fav:175",
        "pezzi": [
         {
          "condizione": null,
@@ -12107,7 +12697,7 @@
        "tipo": "opzione",
        "soggetto": "nodo salto",
        "condizione": "non ho il sonaglio",
-       "riga": "ponte.fav:176",
+       "riga": "ponte.fav:177",
        "pezzi": [
         {
          "condizione": null,
@@ -12138,7 +12728,7 @@
        "tipo": "opzione",
        "soggetto": "nodo memoria",
        "condizione": null,
-       "riga": "ponte.fav:181",
+       "riga": "ponte.fav:182",
        "pezzi": [
         {
          "condizione": null,
@@ -12159,7 +12749,7 @@
        "tipo": "opzione",
        "soggetto": "nodo memoria",
        "condizione": null,
-       "riga": "ponte.fav:182",
+       "riga": "ponte.fav:183",
        "pezzi": [
         {
          "condizione": null,
@@ -12190,7 +12780,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · altro",
        "condizione": null,
-       "riga": "ponte.fav:184",
+       "riga": "ponte.fav:185",
        "pezzi": [
         {
          "condizione": null,
@@ -12222,7 +12812,7 @@
        "tipo": "opzione",
        "soggetto": "nodo altro",
        "condizione": null,
-       "riga": "ponte.fav:185",
+       "riga": "ponte.fav:186",
        "pezzi": [
         {
          "condizione": null,
@@ -12243,7 +12833,7 @@
        "tipo": "opzione",
        "soggetto": "nodo altro",
        "condizione": "il segno non è assente",
-       "riga": "ponte.fav:186",
+       "riga": "ponte.fav:187",
        "pezzi": [
         {
          "condizione": null,
@@ -12274,7 +12864,7 @@
        "tipo": "opzione",
        "soggetto": "nodo aiuto",
        "condizione": null,
-       "riga": "ponte.fav:189",
+       "riga": "ponte.fav:190",
        "pezzi": [
         {
          "condizione": null,
@@ -12296,7 +12886,7 @@
        "tipo": "opzione",
        "soggetto": "nodo aiuto",
        "condizione": "il segno non è assente",
-       "riga": "ponte.fav:190",
+       "riga": "ponte.fav:191",
        "pezzi": [
         {
          "condizione": null,
@@ -12328,7 +12918,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · prezzo",
        "condizione": null,
-       "riga": "ponte.fav:192",
+       "riga": "ponte.fav:193",
        "pezzi": [
         {
          "condizione": null,
@@ -12359,7 +12949,7 @@
        "tipo": "opzione",
        "soggetto": "nodo prezzo",
        "condizione": null,
-       "riga": "ponte.fav:193",
+       "riga": "ponte.fav:194",
        "pezzi": [
         {
          "condizione": null,
@@ -12380,7 +12970,7 @@
        "tipo": "opzione",
        "soggetto": "nodo prezzo",
        "condizione": null,
-       "riga": "ponte.fav:194",
+       "riga": "ponte.fav:195",
        "pezzi": [
         {
          "condizione": null,
@@ -12411,10 +13001,10 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · piccolo",
        "condizione": null,
-       "riga": "ponte.fav:196",
+       "riga": "ponte.fav:197",
        "pezzi": [
         {
-         "condizione": "se il gesto del sonaglio è fatto",
+         "condizione": "se il gesto del sonaglio è fatto e ho il sonaglio",
          "segmenti": [
           [
            "william",
@@ -12443,10 +13033,10 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · piccolo",
        "condizione": "la risposta è vera",
-       "riga": "ponte.fav:197",
+       "riga": "ponte.fav:198",
        "pezzi": [
         {
-         "condizione": "se il gesto del sonaglio è fatto",
+         "condizione": "se il gesto del sonaglio è fatto e ho il sonaglio",
          "segmenti": [
           [
            "william",
@@ -12487,10 +13077,10 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · piccolo",
        "condizione": "la risposta è incerta",
-       "riga": "ponte.fav:198",
+       "riga": "ponte.fav:199",
        "pezzi": [
         {
-         "condizione": "se il gesto del sonaglio è fatto",
+         "condizione": "se il gesto del sonaglio è fatto e ho il sonaglio",
          "segmenti": [
           [
            "william",
@@ -12532,10 +13122,10 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · piccolo",
        "condizione": "la risposta è taciuta",
-       "riga": "ponte.fav:199",
+       "riga": "ponte.fav:200",
        "pezzi": [
         {
-         "condizione": "se il gesto del sonaglio è fatto",
+         "condizione": "se il gesto del sonaglio è fatto e ho il sonaglio",
          "segmenti": [
           [
            "william",
@@ -12577,7 +13167,7 @@
        "tipo": "opzione",
        "soggetto": "nodo piccolo",
        "condizione": null,
-       "riga": "ponte.fav:200",
+       "riga": "ponte.fav:201",
        "pezzi": [
         {
          "condizione": null,
@@ -12609,7 +13199,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · sangue",
        "condizione": null,
-       "riga": "ponte.fav:202",
+       "riga": "ponte.fav:203",
        "pezzi": [
         {
          "condizione": null,
@@ -12641,7 +13231,7 @@
        "tipo": "opzione",
        "soggetto": "nodo sangue",
        "condizione": "le tacche è segnata oppure il bassorilievo è segnata oppure le capsule è segnata oppure il segno non è assente",
-       "riga": "ponte.fav:203",
+       "riga": "ponte.fav:204",
        "pezzi": [
         {
          "condizione": null,
@@ -12672,7 +13262,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · musica",
        "condizione": null,
-       "riga": "ponte.fav:213",
+       "riga": "ponte.fav:214",
        "pezzi": [
         {
          "condizione": null,
@@ -12708,7 +13298,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · congedo",
        "condizione": null,
-       "riga": "ponte.fav:216",
+       "riga": "ponte.fav:217",
        "pezzi": [
         {
          "condizione": null,
@@ -12754,7 +13344,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · congedo",
        "condizione": "l'ascolto è dato",
-       "riga": "ponte.fav:217",
+       "riga": "ponte.fav:218",
        "pezzi": [
         {
          "condizione": null,
@@ -12820,7 +13410,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · dissolvenza",
        "condizione": null,
-       "riga": "ponte.fav:223",
+       "riga": "ponte.fav:224",
        "pezzi": [
         {
          "condizione": null,
@@ -12851,7 +13441,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · ultima voce",
        "condizione": null,
-       "riga": "ponte.fav:226",
+       "riga": "ponte.fav:227",
        "pezzi": [
         {
          "condizione": null,
@@ -12909,6 +13499,173 @@
       }
      ],
      "cosa": "nodo ultima voce"
+    },
+    {
+     "id": "PO-23",
+     "titolo": "L'ANZIANO — quindici nodi (l'ultimo è l'ultima voce, U1) · Quello che segue lo stato (revisione 44)",
+     "sezione": "L'ANZIANO — quindici nodi (l'ultimo è l'ultima voce, U1)",
+     "sotto": "Quello che segue lo stato (revisione 44)",
+     "note": [
+      "Stanno in fondo perché le sigle del copione di William non si spostino.",
+      "La prima lettura della rotta: «La rotta la conosco» vale per chi l'ha già guardata, non per chi ha letto la Stele (MFI-3).",
+      "Prima della console la mappa non c'è: c'è la cupola (MFI-9)."
+     ],
+     "prese": [
+      {
+       "id": "PO-082",
+       "tipo": "descrizione",
+       "soggetto": "la cupola",
+       "condizione": "l'energia è ripristinata",
+       "riga": "ponte.fav:239",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Non c'è nessuna mappa da analizzare: il Ponte è ancora inerte.",
+           ""
+          ]
+         ],
+         "william": "Non c'è nessuna mappa da analizzare: il Ponte è ancora inerte.",
+         "uguale": "PO-014",
+         "id": "PO-082"
+        }
+       ]
+      },
+      {
+       "id": "PO-083",
+       "tipo": "risposta",
+       "soggetto": "tocca la postazione",
+       "condizione": "la proiezione è attiva",
+       "riga": "ponte.fav:240",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La console è già sveglia: la mappa stellare brilla sopra di me.",
+           ""
+          ]
+         ],
+         "william": "La console è già sveglia: la mappa stellare brilla sopra di me.",
+         "uguale": "PO-012",
+         "id": "PO-083"
+        }
+       ]
+      },
+      {
+       "id": "PO-084",
+       "tipo": "risposta",
+       "soggetto": "apri la porta circolare",
+       "condizione": "la porta circolare è chiusa",
+       "riga": "ponte.fav:241",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La porta tonda è chiusa. Prima va sbloccato il suo meccanismo.",
+           ""
+          ]
+         ],
+         "william": "La porta tonda è chiusa. Prima va sbloccato il suo meccanismo.",
+         "uguale": "PO-025",
+         "id": "PO-084"
+        }
+       ]
+      },
+      {
+       "id": "PO-085",
+       "tipo": "risposta",
+       "soggetto": "lascia il risuonatore",
+       "condizione": "sono nel santuario centrale e la fuga è lontana e ho il risuonatore",
+       "riga": "ponte.fav:245",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Apro la mano e appoggio il risuonatore ai piedi del sostegno. Il brusio non resta nell'arnese: si alza, si allarga, entra nelle pareti, e per la prima volta le voci non si coprono. Le sento una per una: una che chiede qualcosa in fretta, una che conta, una che ride piano. Poi rientrano nella nave, e l'arnese resta lì, spento, un pezzo di pavimento come un altro. Sul bordo del visore la cifra dell'aria smette di scendere. La figura non dice niente.",
+           ""
+          ]
+         ],
+         "william": "Apro la mano e appoggio il risuonatore ai piedi del sostegno. Il brusio non resta nell'arnese: si alza, si allarga, entra nelle pareti, e per la prima volta le voci non si coprono. Le sento una per una: una che chiede qualcosa in fretta, una che conta, una che ride piano. Poi rientrano nella nave, e l'arnese resta lì, spento, un pezzo di pavimento come un altro. Sul bordo del visore la cifra dell'aria smette di scendere. La figura non dice niente.",
+         "uguale": "PO-045",
+         "id": "PO-085"
+        }
+       ]
+      },
+      {
+       "id": "PO-086",
+       "tipo": "risposta",
+       "soggetto": "usa il risuonatore sull'anziano",
+       "condizione": "la fuga è lontana",
+       "riga": "ponte.fav:246",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Apro la mano e appoggio il risuonatore ai piedi del sostegno. Il brusio non resta nell'arnese: si alza, si allarga, entra nelle pareti, e per la prima volta le voci non si coprono. Le sento una per una: una che chiede qualcosa in fretta, una che conta, una che ride piano. Poi rientrano nella nave, e l'arnese resta lì, spento, un pezzo di pavimento come un altro. Sul bordo del visore la cifra dell'aria smette di scendere. La figura non dice niente.",
+           ""
+          ]
+         ],
+         "william": "Apro la mano e appoggio il risuonatore ai piedi del sostegno. Il brusio non resta nell'arnese: si alza, si allarga, entra nelle pareti, e per la prima volta le voci non si coprono. Le sento una per una: una che chiede qualcosa in fretta, una che conta, una che ride piano. Poi rientrano nella nave, e l'arnese resta lì, spento, un pezzo di pavimento come un altro. Sul bordo del visore la cifra dell'aria smette di scendere. La figura non dice niente.",
+         "uguale": "PO-045",
+         "id": "PO-086"
+        }
+       ]
+      },
+      {
+       "id": "PO-087",
+       "tipo": "risposta",
+       "soggetto": "usa il risuonatore sul sostegno",
+       "condizione": "la fuga è lontana",
+       "riga": "ponte.fav:247",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Apro la mano e appoggio il risuonatore ai piedi del sostegno. Il brusio non resta nell'arnese: si alza, si allarga, entra nelle pareti, e per la prima volta le voci non si coprono. Le sento una per una: una che chiede qualcosa in fretta, una che conta, una che ride piano. Poi rientrano nella nave, e l'arnese resta lì, spento, un pezzo di pavimento come un altro. Sul bordo del visore la cifra dell'aria smette di scendere. La figura non dice niente.",
+           ""
+          ]
+         ],
+         "william": "Apro la mano e appoggio il risuonatore ai piedi del sostegno. Il brusio non resta nell'arnese: si alza, si allarga, entra nelle pareti, e per la prima volta le voci non si coprono. Le sento una per una: una che chiede qualcosa in fretta, una che conta, una che ride piano. Poi rientrano nella nave, e l'arnese resta lì, spento, un pezzo di pavimento come un altro. Sul bordo del visore la cifra dell'aria smette di scendere. La figura non dice niente.",
+         "uguale": "PO-045",
+         "id": "PO-087"
+        }
+       ]
+      },
+      {
+       "id": "PO-088",
+       "tipo": "risposta",
+       "soggetto": "prendi il seme",
+       "condizione": "ho il seme",
+       "riga": "ponte.fav:250",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Ce l'ho già.",
+           ""
+          ]
+         ],
+         "william": "Ce l'ho già.",
+         "uguale": "ME-018",
+         "id": "PO-088"
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -13072,7 +13829,7 @@
        "id": "FU-004",
        "tipo": "demone",
        "soggetto": "ogni turno",
-       "condizione": "la fuga è iniziata e l'aria è sopra 15 e non sono nella stiva e a caso, 1 volta su 4",
+       "condizione": "la fuga è iniziata e l'aria è sopra 15 e non sono nella stiva e i crolli sentiti è sotto 2 e a caso, 1 volta su 4",
        "riga": "fuga.fav:42",
        "pezzi": [
         {
@@ -13093,7 +13850,7 @@
        "id": "FU-005",
        "tipo": "demone",
        "soggetto": "ogni turno",
-       "condizione": "la fuga è iniziata e l'aria è sopra 15 e non sono nella stiva e non sono nello scafo e a caso, 1 volta su 4",
+       "condizione": "la fuga è iniziata e l'aria è sopra 15 e non sono nella stiva e non sono nello scafo e le crepe viste è sotto 1 e a caso, 1 volta su 4",
        "riga": "fuga.fav:43",
        "pezzi": [
         {
@@ -14731,7 +15488,7 @@
        "id": "EC-002",
        "tipo": "risposta",
        "soggetto": "sintonizza",
-       "condizione": null,
+       "condizione": "l'aria è almeno 30 oppure la fuga è iniziata",
        "riga": "echi.fav:33",
        "pezzi": [
         {
@@ -16560,9 +17317,68 @@
          "id": "EC-061"
         }
        ]
+      },
+      {
+       "id": "EC-062",
+       "tipo": "risposta",
+       "soggetto": "sintonizza",
+       "condizione": "l'aria è sotto 30 e la fuga è lontana",
+       "riga": "echi.fav:132",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "servizio",
+           "PROTEZIONE VITALE.",
+           "SV-01-protezione-vitale"
+          ],
+          [
+           "spazio",
+           " ",
+           ""
+          ],
+          [
+           "servizio",
+           "ARIA [aria]%.",
+           "la cifra dell'aria"
+          ],
+          [
+           "william",
+           " La tuta non mi lascia ascoltare niente che non sia il mio fiato. Mi serve una ricarica.",
+           ""
+          ]
+         ],
+         "william": "La tuta non mi lascia ascoltare niente che non sia il mio fiato. Mi serve una ricarica.",
+         "uguale": "IN-077",
+         "id": "EC-062"
+        }
+       ]
+      },
+      {
+       "id": "EC-063",
+       "tipo": "battuta",
+       "soggetto": "L'eco · domanda",
+       "condizione": "non ho il sintonizzatore",
+       "riga": "echi.fav:134",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Mi serve il Sintonizzatore di Frequenza.",
+           ""
+          ]
+         ],
+         "william": "Mi serve il Sintonizzatore di Frequenza.",
+         "uguale": "EC-001",
+         "id": "EC-063"
+        }
+       ]
       }
      ],
-     "cosa": "generatore"
+     "cosa": "generatore, sintonizza, nodo domanda"
     }
    ]
   },
@@ -16886,8 +17702,8 @@
            ""
           ],
           [
-           "breve",
-           "«Quando i tre soli sanguinarono, sapemmo che il tempo era cenere. Lo affidammo al Grande Vuoto, perché un seme nuovo potesse attecchire in una terra non ancora scritta. Il nostro corpo è polvere, ma il nostro ricordo è una stella.»",
+           "voce",
+           "«Quando i tre soli sanguinarono, sapemmo che il tempo era cenere. Non piangemmo il nostro mondo, perché il mondo è un'idea, e le idee non muoiono. Lo affidammo al Grande Vuoto, perché un seme nuovo potesse attecchire in una terra non ancora scritta. Il nostro corpo è polvere, ma il nostro ricordo è una stella.»",
            "NV-14c-stele"
           ],
           [
@@ -18460,7 +19276,7 @@
        "riga": "relitto.fav:97",
        "pezzi": [
         {
-         "condizione": "se l'ingresso è richiuso",
+         "condizione": "se il contatto è avvenuto",
          "segmenti": [
           [
            "william",
@@ -18472,7 +19288,7 @@
          "id": "RE-004a"
         },
         {
-         "condizione": "altrimenti (se non: l'ingresso è richiuso)",
+         "condizione": "altrimenti (se non: il contatto è avvenuto)",
          "segmenti": [
           [
            "william",
@@ -18523,7 +19339,7 @@
        "id": "RE-006",
        "tipo": "demone",
        "soggetto": "ogni turno",
-       "condizione": "l'ingresso è richiuso e la fuga è lontana e a caso, 1 volta su 36",
+       "condizione": "l'ingresso è richiuso e la fuga è lontana e il gemito della nave è atteso e a caso, 1 volta su 36",
        "riga": "relitto.fav:176",
        "pezzi": [
         {
@@ -18544,7 +19360,7 @@
        "id": "RE-007",
        "tipo": "demone",
        "soggetto": "ogni turno",
-       "condizione": "l'ingresso è richiuso e la fuga è lontana e a caso, 1 volta su 36",
+       "condizione": "il contatto è avvenuto e la fuga è lontana e il calo del brusio è sotto 2 e a caso, 1 volta su 36",
        "riga": "relitto.fav:177",
        "pezzi": [
         {
@@ -18565,7 +19381,7 @@
        "id": "RE-008",
        "tipo": "demone",
        "soggetto": "ogni turno",
-       "condizione": "l'ingresso è richiuso e la fuga è lontana e a caso, 1 volta su 36",
+       "condizione": "l'ingresso è richiuso e la fuga è lontana e il lampo delle pareti è sotto 2 e a caso, 1 volta su 36",
        "riga": "relitto.fav:178",
        "pezzi": [
         {

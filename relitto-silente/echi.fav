@@ -30,7 +30,7 @@ Il generatore è muta.
 Il generatore è celata.
 
 Invece di sintonizza se il giocatore non ha il sintonizzatore: dire "Mi serve il Sintonizzatore di Frequenza.".
-Invece di sintonizza: dire "Il Sintonizzatore scorre le frequenze e torna a zero: lì non è rimasta impressa nessuna voce. Le voci restano soltanto in certe cose, e devo trovare quelle giuste.".
+Invece di sintonizza se l'aria è almeno 30 oppure la fuga è iniziata: dire "Il Sintonizzatore scorre le frequenze e torna a zero: lì non è rimasta impressa nessuna voce. Le voci restano soltanto in certe cose, e devo trovare quelle giuste.".
 
 # ╔════════════════════════════════════════════════════════════════════════╗
 # ║ CORRIDOIO — quattro voci in una (la partenza)                            ║
@@ -127,3 +127,8 @@ Invece di sintonizza il generatore se il generatore è muta: dire "Il Sintonizza
 Invece di sintonizza il generatore se il generatore è risuonata e il generatore è celata e la traduzione è almeno 75: dire "Sotto la voce dell'Ingegnere il Sintonizzatore aggancia un secondo strato: una voce più bassa, quasi un canto sottovoce.[se la connessione è avvenuta] È la stessa che nella gola di mezzo non si lasciava spegnere.[fine] «Li ho scritti tutti, qui sul banco. Ogni nome di chi è salito sulle navi, e ogni nome di chi è rimasto quaggiù con me a tenere fermo il campo. Dopo di noi non li leggerà nessuno. Vanno detti ad alta voce ancora una volta, finché c'è una voce che li dice. Allora li dico. Uno per uno. Piano. Finché la voce regge.»" e adesso il generatore è svelata e adesso aumenta le risonanze e adesso diminuisci l'aria di 6.
 Invece di sintonizza il generatore se il generatore è risuonata e il generatore è celata: dire "Sotto la voce dell'Ingegnere ne affiora un'altra, più bassa, che sembra recitare un elenco. Il traduttore ancora non la aggancia: forse con la matrice più avanti.".
 Invece di sintonizza il generatore: dire "Soltanto un residuo statico: questa eco l'ho già sentita fino in fondo.".
+
+# Sotto il 30 la tuta chiude l'ascolto dappertutto, anche davanti alle cose che non hanno una voce (revisione 44, MFI-10).
+Invece di sintonizza se l'aria è meno di 30 e la fuga è lontana: dire "PROTEZIONE VITALE. ARIA [aria]%. La tuta non mi lascia ascoltare niente che non sia il mio fiato. Mi serve una ricarica.".
+# La voce del piccolo (equipaggio.fav) senza il Sintonizzatore (ESP-6): qui, dopo la riga che ha già la sigla di questa frase.
+L'eco al nodo "domanda" dice "Mi serve il Sintonizzatore di Frequenza." se il giocatore non ha il sintonizzatore.

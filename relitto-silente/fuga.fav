@@ -36,11 +36,11 @@ Quando la fuga è iniziata diventa vera: dire "La nave trema. Sotto i miei piedi
 # Dal santuario si scende con uno spostamento diretto: l'apertura nel pavimento
 # c'è dal primo istante della fuga, e non compare fra le uscite prima.
 Invece di vai giù se il giocatore è nel santuario centrale e la fuga è iniziata: dire "Mi calo nell'apertura accanto al sostegno, e la gola mi prende. [se le alcove è svelata]Davanti a me, una dopo l'altra, le venature delle pareti si accendono: una luce fredda, azzurra, senza calore, che corre giù e mi aspetta. Aveva tenuto le luci accese, il Navarca, perché qualcuno trovasse la strada.[altrimenti]È ripida, nera, e trema: il faro mi apre davanti un metro alla volta, e dalle pareti cade una polvere fine.[fine] In fondo, a ovest, sento un fruscio che conosco: il groviglio." e adesso il giocatore è nella gola del ritorno.
-Invece di entra l'apertura se il giocatore è nel santuario centrale e la fuga è iniziata: dire "Mi calo nell'apertura accanto al sostegno, e la gola mi prende. [se le alcove è svelata]Davanti a me, una dopo l'altra, le venature delle pareti si accendono: una luce fredda, azzurra, senza calore, che corre giù e mi aspetta. Aveva tenuto le luci accese, il Navarca, perché qualcuno trovasse la strada.[altrimenti]È ripida, nera, e trema: il faro mi apre davanti un metro alla volta, e dalle pareti cade una polvere fine.[fine] In fondo, a ovest, sento un fruscio che conosco: il groviglio." e adesso il giocatore è nella gola del ritorno.
+Invece di entra l'apertura se il giocatore è nel santuario centrale e la fuga è iniziata: dire "Mi calo nell'apertura accanto al sostegno, e la gola mi prende. [se le alcove è svelata]Davanti a me, una dopo l'altra, le venature delle pareti si accendono: una luce fredda, azzurra, senza calore, che corre giù e mi aspetta. Aveva tenuto le luci accese, il Navarca, perché qualcuno trovasse la strada.[altrimenti]È ripida, nera, e trema: il faro mi apre davanti un metro alla volta, e dalle pareti cade una polvere fine.[fine] In fondo, a ovest, sento un fruscio che conosco: il groviglio." e adesso il giocatore si ritrova nella gola del ritorno.
 
 # (Il calo di 4 a turno è in aria.fav, prima delle soglie.)
-Ogni turno se la fuga è iniziata e l'aria è più di 15 e il giocatore non è nella stiva e càpita (1 su 4): dire "Da qualche parte dietro di me qualcosa crolla, con un rumore che non arriva: lo sento nelle suole.".
-Ogni turno se la fuga è iniziata e l'aria è più di 15 e il giocatore non è nella stiva e il giocatore non è nello scafo e càpita (1 su 4): dire "Le pareti si incrinano in lunghe linee verdi, come vene che si accendono per l'ultima volta.".
+Ogni turno se la fuga è iniziata e l'aria è più di 15 e il giocatore non è nella stiva e i crolli sentiti è meno di 2 e càpita (1 su 4): dire "Da qualche parte dietro di me qualcosa crolla, con un rumore che non arriva: lo sento nelle suole." e adesso aumenta i crolli sentiti.
+Ogni turno se la fuga è iniziata e l'aria è più di 15 e il giocatore non è nella stiva e il giocatore non è nello scafo e le crepe viste è meno di 1 e càpita (1 su 4): dire "Le pareti si incrinano in lunghe linee verdi, come vene che si accendono per l'ultima volta." e adesso aumenta le crepe viste.
 
 # ============================================================================
 # GOLA DEL RITORNO
@@ -128,3 +128,7 @@ La descrizione dell'apertura è "Accanto al sostegno il pavimento si è aperto s
 # «Usa la taglierina con il groviglio» è «taglia il groviglio»: nella fuga rispondeva che non ha alcun effetto, e
 # costava lo stesso il turno (revisione 44).
 Invece di usa la taglierina sul groviglio se il giocatore è nella sala delle teche e la fuga è iniziata e il giocatore ha la taglierina: dire "Accendo la taglierina e taglio la fibra che mi tiene. Le altre sentono il calore del getto e arrivano tutte insieme: mi butto verso la gola di mezzo prima che mi trovino." e adesso diminuisci l'aria di 6 e adesso il giocatore è nella gola di mezzo.
+
+# I crolli e le crepe, qui sopra: «per l'ultima volta» si dice una volta, il crollo al più due (revisione 44, MFI-7).
+I crolli sentiti è un contatore.
+Le crepe viste è un contatore.

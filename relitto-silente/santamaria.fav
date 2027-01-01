@@ -104,7 +104,7 @@ I comandi di manovra si chiama anche "cloche".
 I comandi di manovra si chiama anche "pilota automatico".
 I comandi di manovra si chiama anche "propulsori".
 I comandi di manovra si chiama anche "vettori".
-La descrizione dei comandi di manovra è "La cloche, i vettori, il pilota automatico. Roba vecchia, che risponde. (Per portarti vicino alla massa: ACCOSTA.)".
+La descrizione dei comandi di manovra è "La cloche, i vettori, il pilota automatico. Roba vecchia, che risponde.[se l'aggancio è lontano] (Per portarti vicino alla massa: ACCOSTA.)[fine]".
 Invece di usa i comandi di manovra: dire "(Per portarti vicino alla massa: ACCOSTA.)".
 
 Il lanciarpioni è una cosa.
@@ -158,11 +158,11 @@ Al nodo "credito" l'opzione "Ho trovato una cosa." se la scansione è completa e
 Al nodo "credito" l'opzione "Va bene." chiude il dialogo.
 
 Yusuf al nodo "cosa" dice "«Una cosa.» Aspetta che continui. Gli racconto della massa: la scansione, i trecentoquaranta metri, la riga che lo scanner continua a scrivere. Per un po' dall'altra parte non arriva niente. Poi: «Tagliane un pezzo. Uno solo, pulito, e portamelo. Se è roba che l'archivio non conosce, il compratore lo trovo io. E in fretta.»".
-Al nodo "cosa" l'opzione "E se dentro c'è qualcuno?" conduce al nodo "qualcuno" e adesso la promessa è carico.
+Al nodo "cosa" l'opzione "E se dentro c'è qualcuno?" conduce al nodo "qualcuno" e adesso il dubbio è detto.
 Al nodo "cosa" l'opzione "Te lo porto." chiude il dialogo e adesso la promessa è carico.
 
 Yusuf al nodo "qualcuno" dice "«Dentro una cosa così?» Lo sento ridere, corto. «Allora non è roba mia, William. E nemmeno tua.» Un'altra pausa. «Ma dentro non c'è mai nessuno.»".
-Al nodo "qualcuno" l'opzione "Te lo porto." chiude il dialogo.
+Al nodo "qualcuno" l'opzione "Te lo porto." chiude il dialogo e adesso la promessa è carico.
 
 Yusuf al nodo "voce" dice "«Allora sei messo peggio di quanto pensassi.» Però non chiude. Per qualche secondo sento il magazzino dietro di lui: un muletto in retromarcia, qualcuno che litiga con una bolla di carico. Poi la linea fa il suo schiocco.".
 Al nodo "voce" l'opzione "Chiudi la comunicazione." chiude il dialogo.
@@ -321,7 +321,6 @@ La descrizione della batteria è "Una batteria d'emergenza a bassa tensione, com
 La cella di riserva è una cosa.
 La cella di riserva è prendibile.
 La cella di riserva è nella stiva.
-La cella di riserva si chiama anche "cella".
 La cella di riserva si chiama anche "cella d'aria".
 La cella di riserva si chiama anche "bombola".
 La descrizione della cella di riserva è "L'ultima cella d'aria che mi resta. Le altre le ho consumate, e Yusuf non me ne manda di nuove a credito. Venticinque punti di margine, da innestare nella tuta quando mi servono.".
@@ -331,7 +330,7 @@ Il faro del casco è una cosa.
 Il faro del casco è pieno.
 Il faro del casco si chiama anche "faro".
 Il faro del casco si chiama anche "luce del casco".
-Il faro del casco si chiama anche "lampada".
+Il faro del casco si chiama anche "lampada del casco".
 La descrizione del faro del casco è "Il faro del casco, al massimo: un cono bianco che apre il buio davanti a me e lo richiude alle mie spalle.".
 La descrizione del faro del casco se il faro del casco è basso è "Il faro del casco, girato al minimo: un alone che basta appena a vedere dove metto le mani.".
 
@@ -385,4 +384,11 @@ Invece di usa la tuta sulla cella di riserva se la tuta è vestita: dire "Sganci
 # «Usa la chiavetta con la cassetta» rispondeva che non ha alcun effetto: è «apri la cassetta», con le stesse parole
 # (revisione 44).
 Invece di usa la chiavetta sulla cassetta di ferraglia se la cassetta di ferraglia è aperta: dire "È già aperta.".
-Invece di usa la chiavetta sulla cassetta di ferraglia se il giocatore ha la chiavetta: dire "Giro la chiavetta, e il coperchio si alza con il suo cigolio di sempre. Fusibili, un rotolo di nastro, un amplificatore di firma che non uso da anni, e un bengala di soccorso ancora sigillato." e adesso la cassetta di ferraglia è aperta.
+Invece di usa la chiavetta sulla cassetta di ferraglia: dire "Giro la chiavetta, e il coperchio si alza con il suo cigolio di sempre. Fusibili, un rotolo di nastro, un amplificatore di firma che non uso da anni, e un bengala di soccorso ancora sigillato." e adesso la cassetta di ferraglia è aperta.
+
+# --- Quello che segue lo stato (revisione 44): in fondo, perché le sigle non si spostino ---
+# Che cosa ha detto Yusuf («dentro non c'è mai nessuno») e che cosa gli ha promesso William sono due cose (M12-3).
+Il dubbio è uno stato.
+Il dubbio è taciuto.
+Invece di usa i comandi di manovra se l'aggancio non è lontano: dire "Più vicino di così, mi ci appoggio.".
+Invece di usa la tuta se il giocatore non ha la tuta: dire "Prima devo staccarla dalla rastrelliera.".

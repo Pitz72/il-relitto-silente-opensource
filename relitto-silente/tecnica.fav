@@ -15,7 +15,7 @@ La ricarica è disponibile.
 "ricarica" è un comando.
 
 Il laboratorio di risonanza è una stanza.
-La descrizione del laboratorio di risonanza è "Il ventre della nave. L'aria è carica di elettricità statica: la sento pizzicare sotto il casco, e il multiscanner crepita di interferenze. Macchinari massicci, bobine, cristalli di focalizzazione: qui si lavorava sulla risonanza, e qualcuno ci ha lavorato fino all'ultimo, in fretta. Su un banco ingombro di schemi, qualcosa pulsa di una luce irregolare. Il montacarichi risale al corridoio.".
+La descrizione del laboratorio di risonanza è "Il ventre della nave. L'aria è carica di elettricità statica: la sento pizzicare sotto il casco, e il multiscanner crepita di interferenze. Macchinari massicci, bobine, cristalli di focalizzazione: qui si lavorava sulla risonanza, e qualcuno ci ha lavorato fino all'ultimo, in fretta.[se il sintonizzatore è nel laboratorio di risonanza e il giocatore non ha il sintonizzatore] Su un banco ingombro di schemi, qualcosa pulsa di una luce irregolare.[fine] Il montacarichi risale al corridoio.".
 La descrizione del laboratorio di risonanza se l'energia è ripristinata è "Il ventre della nave, adesso vivo: archi di elettricità corrono fra le bobine, i monitor mostrano flussi stabili diretti al Ponte e all'Archivio. L'aria vibra. Il montacarichi risale al corridoio.".
 
 # --- Sfondo -----------------------------------------------------------------
@@ -33,7 +33,7 @@ Il generatore si chiama anche "macchinari".
 Il generatore si chiama anche "bobine".
 Il generatore si chiama anche "presa di servizio".
 La descrizione del generatore è "Generatori di campo e stabilizzatori di fase, bobine, cristalli di focalizzazione: tecnologia che non so nemmeno da dove cominciare a capire, e che adesso tace. Il vano di alimentazione, al centro, è vuoto: ci starebbe un cristallo.".
-La descrizione del generatore se l'energia è ripristinata è "I macchinari rombano, l'elettricità corre fra le bobine: l'energia è tornata e va al Ponte e all'Archivio. Sul fianco c'è una presa di servizio dalla forma universale delle prese di servizio: ci entrerebbe anche il cavo della mia tuta. (RICARICA LA TUTA, se ti serve aria: una volta sola.)".
+La descrizione del generatore se l'energia è ripristinata è "I macchinari rombano, l'elettricità corre fra le bobine: l'energia è tornata e va al Ponte e all'Archivio. Sul fianco c'è una presa di servizio dalla forma universale delle prese di servizio: ci entrerebbe anche il cavo della mia tuta.[se la ricarica è disponibile] (RICARICA LA TUTA, se ti serve aria: una volta sola.)[fine]".
 
 Il sintonizzatore è una cosa.
 Il sintonizzatore è prendibile.

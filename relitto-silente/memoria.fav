@@ -52,7 +52,7 @@ La stele è una cosa.
 La stele è prendibile.
 La stele si chiama anche "stele del ricordo".
 La stele è incastrata.
-La descrizione della stele è "Una lastra densa di informazioni, leggera e tiepida. Lo scanner potrebbe assorbirne l'archivio. (ANALIZZALA.)".
+La descrizione della stele è "Una lastra densa di informazioni, leggera e tiepida. Lo scanner potrebbe assorbirne l'archivio.[se la stele è inedito] (ANALIZZALA.)[fine]".
 
 # --- L'altare e il disco orientato (N5) --------------------------------------
 Invece di usa il disco sull'altare se l'altare è schiuso: dire "L'altare è già aperto.".
@@ -149,7 +149,7 @@ Il nucleo è una cosa.
 Il nucleo è prendibile.
 Il nucleo si chiama anche "nucleo di memoria".
 Il nucleo è incastrato.
-La descrizione del nucleo è "Un cristallo a molte facce che pulsa di luce ambrata. Dentro c'è un'ultima voce, e lo scanner saprebbe estrarla. (ANALIZZALO.)".
+La descrizione del nucleo è "Un cristallo a molte facce che pulsa di luce ambrata. Dentro c'è un'ultima voce, e lo scanner saprebbe estrarla.[se il nucleo è inedito] (ANALIZZALO.)[fine]".
 
 # --- La forza: il plasma sul bypass, e il pilastro si spegne -----------------
 Invece di usa la taglierina sul terminale se il terminale è spento: dire "Imposto la taglierina al massimo e, per una frazione di secondo, dirigo il getto sul pannello di bypass. Il terminale sfrigola, un odore acre di metallo fuso; lo schermo si accende su un'unica parola aliena e uno scomparto si apre alla base. Accanto, l'ultimo pilastro fa una scintilla ambrata, più forte delle altre, e si spegne." e adesso il terminale è acceso e adesso il nucleo è nell'arca della memoria e adesso l'archivio è forzato.
@@ -172,3 +172,6 @@ Ogni turno se il giocatore è nell'arca della memoria e l'energia è ripristinat
 Invece di prendi il nucleo se il terminale è spento: dire "È chiuso dentro il terminale.".
 Invece di prendi il nucleo se il giocatore ha il nucleo: dire "Ce l'ho già.".
 Invece di prendi il nucleo se il nucleo è incastrato: dire "Prendo il Nucleo di Memoria dallo scomparto del terminale. Una delle chiavi." e adesso il nucleo è staccato e adesso il nucleo è in inventario.
+
+# Il pilastro spento con il plasma non fa più scintille (revisione 44, AZI-9).
+Invece di tocca il pilastro se l'archivio è forzato: dire "L'ultimo pilastro è spento. L'ho spento io, con il plasma, per arrivare prima.".

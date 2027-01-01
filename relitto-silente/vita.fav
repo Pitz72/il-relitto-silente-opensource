@@ -59,7 +59,7 @@ La descrizione della serra morente è "Una serra a cupola, vasta, con l'aria sec
 La descrizione della serra morente se la teca è svuotata e la fuga è lontana è "La serra morta. Il campo di contenimento si è spento e il silenzio adesso è completo. Al centro, sul piedistallo, la polvere della teca. Contro la colonna, l'uomo in tuta, il casco calato sul petto. A nord il corridoio; a ovest, dietro i funghi, il passaggio scuro.".
 
 # Lo specchio: la prima volta che entri.
-Quando il giocatore è nella serra morente e lo specchio è velato: dire "Il faro ci passa sopra e va oltre, poi torna indietro da solo, come la mano di chi ha visto qualcosa prima di saperlo. Contro la colonna c'è un uomo.\nUna tuta di un secolo e mezzo fa, di un modello che ho visto soltanto nei cataloghi dei pezzi fuori produzione. Ma umana: due braccia, due gambe, un casco fatto per una testa come la mia. È seduto, la schiena contro la base della colonna, le gambe allungate, il casco calato sul petto. Si è lasciato andare giù piano, si capisce, quando non c'era più nessun posto dove andare.\n[se la promessa è carico]Dentro non c'è mai nessuno, diceva Yusuf. [fine]Qualcuno è arrivato fin qui prima di me. Da solo. Come me." e adesso lo specchio è visto e adesso aumenta le tracce.
+Quando il giocatore è nella serra morente e lo specchio è velato: dire "Il faro ci passa sopra e va oltre, poi torna indietro da solo, come la mano di chi ha visto qualcosa prima di saperlo. Contro la colonna c'è un uomo.\nUna tuta di un secolo e mezzo fa, di un modello che ho visto soltanto nei cataloghi dei pezzi fuori produzione. Ma umana: due braccia, due gambe, un casco fatto per una testa come la mia. È seduto, la schiena contro la base della colonna, le gambe allungate, il casco calato sul petto. Si è lasciato andare giù piano, si capisce, quando non c'era più nessun posto dove andare.\n[se il dubbio è detto]Dentro non c'è mai nessuno, diceva Yusuf. [fine]Qualcuno è arrivato fin qui prima di me. Da solo. Come me." e adesso lo specchio è visto e adesso aumenta le tracce.
 
 # --- Sfondo -----------------------------------------------------------------
 Le piante è una cosa.
@@ -142,7 +142,7 @@ La teca è una cosa.
 La teca è nella serra morente.
 La teca è sigillata.
 La descrizione della teca è "Una teca di contenimento alta un metro, sigillata. Dentro, sospeso in un campo di stasi, un seme pulsa di una luce verde gentile: l'unica cosa viva, qui. Alla base, un pannello con tre simboli botanici e un incavo rettangolare, vuoto. La chiave che ci andava, qualcuno l'ha tenuta da un'altra parte.".
-La descrizione della teca se la teca è svuotata e il seme è nella serra morente e il giocatore non ha il seme è "Della teca resta una polvere fine sparsa sul piedistallo; sopra, il seme fluttua libero.".
+La descrizione della teca se la teca è svuotata e il seme è nella serra morente e il seme è stretto è "Della teca resta una polvere fine sparsa sul piedistallo; sopra, il seme fluttua libero.".
 La descrizione della teca se la teca è svuotata è "Della teca restano il piedistallo e un velo di pulviscolo spento.".
 Invece di analizza la teca: dire "Campo di stasi attivo, alimentazione autonoma, quasi esaurita. Il seme, dentro, è vivo. L'incavo alla base è una serratura: forma rettangolare, tre simboli botanici. Chiave non presente.".
 Invece di apri la teca se la teca è sigillata: dire "Niente maniglie: solo l'incavo alla base, rettangolare, dove va la sua chiave.".
@@ -154,11 +154,12 @@ Il seme è una cosa.
 Il seme è nella serra morente.
 Il seme è prendibile.
 Il seme è vivente.
+Il seme è stretto.
 Il seme si chiama anche "seme vivente".
 La descrizione del seme è "Caldo, quasi febbrile, e pulsa di luce verde.".
 La descrizione del seme se il seme è scuro è "Piccolo, scuro, della grandezza di una mandorla. Non pulsa, non brilla. Pesa più di quanto dovrebbe.".
 Invece di prendi il seme se la teca è sigillata: dire "È dentro la teca, sospeso nel suo campo di stasi.".
-Invece di prendi il seme se il seme è nella serra morente: dire "Chiudo le dita attorno al seme. È caldo, quasi febbrile, e una vibrazione costante mi risale il braccio. A mezzo metro da qui un uomo l'ha guardato pulsare fino all'ultimo, senza poterlo toccare. Adesso ce l'ho in mano io." e adesso il seme è in inventario.
+Invece di prendi il seme se il seme è nella serra morente e il seme è stretto: dire "Chiudo le dita attorno al seme. È caldo, quasi febbrile, e una vibrazione costante mi risale il braccio. A mezzo metro da qui un uomo l'ha guardato pulsare fino all'ultimo, senza poterlo toccare. Adesso ce l'ho in mano io." e adesso il seme è in inventario e adesso il seme è sfilato.
 
 # ============================================================================
 # ARCA BIOLOGICA
@@ -283,9 +284,9 @@ Invece di costeggia: dire "Metto la spalla contro le teche chiuse e mi tengo lì
 
 # --- Il bengala: un sole finto per tre turni ---------------------------------
 Il bengala è spento.
-Invece di accendi il bengala se il giocatore è nella sala delle teche: dire "Strappo la linguetta del bengala e lo lancio in mezzo alla sala. Luce rossa, violenta, e un calore che sento anche attraverso il guanto. Il groviglio si gira tutto insieme e striscia verso il finto sole. Per un poco la strada è libera." e adesso il bengala è acceso e adesso il bengala è nella sala delle teche.
-Invece di lancia il bengala se il giocatore è nella sala delle teche: dire "Strappo la linguetta del bengala e lo lancio in mezzo alla sala. Luce rossa, violenta, e un calore che sento anche attraverso il guanto. Il groviglio si gira tutto insieme e striscia verso il finto sole. Per un poco la strada è libera." e adesso il bengala è acceso e adesso il bengala è nella sala delle teche.
-Invece di usa il bengala se il giocatore è nella sala delle teche: dire "Strappo la linguetta del bengala e lo lancio in mezzo alla sala. Luce rossa, violenta, e un calore che sento anche attraverso il guanto. Il groviglio si gira tutto insieme e striscia verso il finto sole. Per un poco la strada è libera." e adesso il bengala è acceso e adesso il bengala è nella sala delle teche.
+Invece di accendi il bengala se il giocatore è nella sala delle teche e ( l'energia è assente oppure la fuga è iniziata ): dire "Strappo la linguetta del bengala e lo lancio in mezzo alla sala. Luce rossa, violenta, e un calore che sento anche attraverso il guanto. Il groviglio si gira tutto insieme e striscia verso il finto sole. Per un poco la strada è libera." e adesso il bengala è acceso e adesso il bengala è nella sala delle teche.
+Invece di lancia il bengala se il giocatore è nella sala delle teche e ( l'energia è assente oppure la fuga è iniziata ): dire "Strappo la linguetta del bengala e lo lancio in mezzo alla sala. Luce rossa, violenta, e un calore che sento anche attraverso il guanto. Il groviglio si gira tutto insieme e striscia verso il finto sole. Per un poco la strada è libera." e adesso il bengala è acceso e adesso il bengala è nella sala delle teche.
+Invece di usa il bengala se il giocatore è nella sala delle teche e ( l'energia è assente oppure la fuga è iniziata ): dire "Strappo la linguetta del bengala e lo lancio in mezzo alla sala. Luce rossa, violenta, e un calore che sento anche attraverso il guanto. Il groviglio si gira tutto insieme e striscia verso il finto sole. Per un poco la strada è libera." e adesso il bengala è acceso e adesso il bengala è nella sala delle teche.
 Invece di lancia il bengala: dire "È l'unico che ho. Lo tengo per quando servirà davvero.".
 Invece di prendi il bengala se il bengala è acceso: dire "Brucia. E il groviglio gli sta addosso.".
 Tre turni dopo che il bengala è acceso: dire "[se il giocatore è nella sala delle teche]Il bengala sfrigola, si fa arancione, poi si spegne. Il groviglio resta un momento dov'era, poi torna a cercare.[altrimenti]Dalla sala delle teche arriva un ultimo bagliore rosso, poi più niente: il bengala si è spento.[fine]" e adesso il bengala è spento e adesso il bengala è nel nulla.
@@ -332,3 +333,20 @@ La descrizione della tavoletta è "Una tavoletta rettangolare di pietra scura, c
 Invece di usa il cristallo sul dispositivo medico se il cristallo è opaco: dire "Accendo il dispositivo medico: la punta di cristallo emette un ronzio appena udibile e una luce ambrata. La avvicino al cristallo opaco. Appena si toccano, la superficie lattiginosa diventa trasparente, e dentro una trama di filamenti luminosi comincia a pulsare. Adesso è tiepido, e vibra: sembra fatto per essere inserito in qualcosa." e adesso il cristallo è attivo.
 Invece di usa la tuta sulla scatola nera se il diario è ascoltato: dire "La spia è di nuovo spenta. Quello che aveva da dire l'ha detto.".
 Invece di usa la tuta sulla scatola nera: dire "(Per ascoltarla: ASCOLTA LA SCATOLA NERA.)".
+
+# --- Quello che segue lo stato (revisione 44): in fondo, perché le sigle non si spostino ---
+# La teca sbriciolata non ha più un campo, una serratura e un seme dentro (MVT-4, AZI-9).
+Invece di analizza la teca se la teca è svuotata e il seme è nella serra morente e il seme è stretto: dire "Della teca resta una polvere fine sparsa sul piedistallo; sopra, il seme fluttua libero.".
+Invece di analizza la teca se la teca è svuotata: dire "Della teca restano il piedistallo e un velo di pulviscolo spento.".
+Invece di rompi la teca se la teca è svuotata e il seme è nella serra morente e il seme è stretto: dire "Della teca resta una polvere fine sparsa sul piedistallo; sopra, il seme fluttua libero.".
+Invece di rompi la teca se la teca è svuotata: dire "Della teca restano il piedistallo e un velo di pulviscolo spento.".
+Invece di usa la taglierina sulla teca se la teca è svuotata: dire "Della teca restano il piedistallo e un velo di pulviscolo spento.".
+Invece di apri la teca se la teca è svuotata: dire "È già aperta.".
+# Dietro il vetro il seme non si tocca (MVT-17; in mano non si prende di nuovo: la regola è in ponte.fav).
+La descrizione del seme se la teca è sigillata è "È dentro la teca, sospeso nel suo campo di stasi.".
+# La scatola nera ha già detto tutto, o la tuta non le cede corrente, anche per «accendi» (MVT-18).
+Invece di accendi la scatola nera se il diario è ascoltato: dire "La spia è di nuovo spenta. Quello che aveva da dire l'ha detto.".
+Invece di accendi la scatola nera se l'aria è meno di 30 e la fuga è lontana: dire "PROTEZIONE VITALE. ARIA [aria]%. La tuta non cede corrente a nessuno.".
+Invece di usa la scatola nera sulla tuta se il diario è ascoltato: dire "La spia è di nuovo spenta. Quello che aveva da dire l'ha detto.".
+# Il bengala risponde anche a «Usa», e con il campo che regge non si brucia per niente (AZI-4, MVT-15).
+Invece di usa il bengala: dire "È l'unico che ho. Lo tengo per quando servirà davvero.".

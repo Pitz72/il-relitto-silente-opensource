@@ -48,7 +48,7 @@ La lastra dati è una cosa.
 La lastra dati è prendibile.
 La lastra dati è nel corridoio principale.
 La lastra dati si chiama anche "lastra".
-La descrizione della lastra dati è "Una lastra sottile e levigata, fredda, che somiglia all'onice. Se la muovo nella luce, sotto la superficie scorrono deboli circuiti perlescenti. Lo scanner saprebbe leggerla. (ANALIZZALA.)".
+La descrizione della lastra dati è "Una lastra sottile e levigata, fredda, che somiglia all'onice. Se la muovo nella luce, sotto la superficie scorrono deboli circuiti perlescenti. Lo scanner saprebbe leggerla.[se la lastra dati è inedito] (ANALIZZALA.)[fine]".
 
 La grande porta è una cosa.
 La grande porta è nel corridoio principale.
@@ -62,9 +62,9 @@ La descrizione della grande porta se la grande porta è aperta è "Dove c'era la
 
 # --- Le tre chiavi (il demone in relitto.fav apre la porta alla terza) -------
 # «Le chiavi» conta i depositi sulla porta, non le prese.
-Invece di usa il seme sulla grande porta se il giocatore ha il seme: dire "Avvicino il seme all'incavo ovoidale: viene attratto e si incastra con un clic delicato. La sua luce verde corre lungo il bordo della porta e ci resta. In mano, del seme, non ho più niente." e adesso il seme è nel nulla e adesso aumenta le chiavi.
-Invece di usa la stele sulla grande porta se il giocatore ha la stele: dire "Inserisco la Stele del Ricordo nell'incavo rettangolare. Si adatta. Una linea di luce bianca corre lungo il bordo della porta e ci resta." e adesso la stele è nel nulla e adesso aumenta le chiavi.
-Invece di usa il nucleo sulla grande porta se il giocatore ha il nucleo: dire "Posiziono il Nucleo di Memoria nell'incavo a molte facce: una linea di luce ambrata corre lungo il bordo della porta e ci resta." e adesso il nucleo è nel nulla e adesso aumenta le chiavi.
+Invece di usa il seme sulla grande porta: dire "Avvicino il seme all'incavo ovoidale: viene attratto e si incastra con un clic delicato. La sua luce verde corre lungo il bordo della porta e ci resta. In mano, del seme, non ho più niente." e adesso il seme è nel nulla e adesso aumenta le chiavi.
+Invece di usa la stele sulla grande porta: dire "Inserisco la Stele del Ricordo nell'incavo rettangolare. Si adatta. Una linea di luce bianca corre lungo il bordo della porta e ci resta." e adesso la stele è nel nulla e adesso aumenta le chiavi.
+Invece di usa il nucleo sulla grande porta: dire "Posiziono il Nucleo di Memoria nell'incavo a molte facce: una linea di luce ambrata corre lungo il bordo della porta e ci resta." e adesso il nucleo è nel nulla e adesso aumenta le chiavi.
 Invece di apri la grande porta se la grande porta è chiusa: dire "Non ha maniglie né serrature. Si apre soltanto con quello che va nei tre incavi.".
 
 # --- Gating ------------------------------------------------------------------

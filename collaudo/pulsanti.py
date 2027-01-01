@@ -169,6 +169,9 @@ def stesse_parole():
     }
 
     def forma(x):
+        # «è» e «si ritrova» portano nello stesso posto: la seconda non ripete la descrizione della stanza
+        if type(x).__name__ == "ConseguenzaSpostamentoGiocatore":
+            return ("va", x.id_stanza)
         if isinstance(x, (list, tuple)):
             return tuple(forma(y) for y in x)
         if hasattr(x, "__dict__"):

@@ -640,6 +640,15 @@ def _al_suo_posto(m, nome, stanza):
     return "al suo posto" if _posizione(m, nome) == stanza else "preso"
 
 
+def _chiavi_messe(m):
+    """Quali chiavi sono nella Grande Porta: quelle prese che non sono più da nessuna parte. Al congedo il seme torna sul
+    sostegno, ma a quel punto le chiavi messe sono tutte e tre."""
+    nomi = ("seme", "stele", "nucleo")
+    if (_intero(m.variabili.get("chiavi")) or 0) >= 3:
+        return list(nomi)
+    return [n for n in nomi if _posizione(m, n) is None and m.oggetti[n].spostato]
+
+
 def _suono_stati():
     m = _mondo
     v = m.variabili
@@ -704,8 +713,15 @@ def _suono_stati():
         "diario": v.get("diario"),
         # il cilindro nella mano del Navarca e il sonaglio nel nido: presi, le viste delle due stanze non li
         # mostrano più (revisione 37, L17)
-        "cilindro": _al_suo_posto(m, "cilindro mnemonico", "alloggio dell'equipaggio"),
+        # (il cilindro riportato lì non torna nella mano: revisione 44, MEM-13)
+        "cilindro": "preso" if _prop(m, "cilindro mnemonico", "sfilato") else "al suo posto",
         "sonaglio": _al_suo_posto(m, "sonaglio", "nido"),
+        # per l'ovale in alto a destra (revisione 44, MVT-5, MVT-11, MVT-21, PON-8): il seme che fluttua sopra i resti della
+        # teca, il Sintonizzatore sul banco, le luci del Navarca nella fuga, e quali chiavi sono nella Grande Porta
+        "seme_serra": "al suo posto" if _posizione(m, "seme") == "serra morente" and _prop(m, "seme", "stretto") else "preso",
+        "sintonizzatore": _al_suo_posto(m, "sintonizzatore", "laboratorio di risonanza"),
+        "navarca": _prop(m, "alcove", "svelata") is not None,
+        "chiavi_messe": _chiavi_messe(m),
         "chiavi": _intero(v.get("chiavi")),
         "traduzione": _intero(v.get("traduzione")),
         "echi": _intero(v.get("echi")),
@@ -1762,7 +1778,9 @@ APPUNTI = (
      "L’ultimo pilastro si è acceso per intero, e mi ha lasciato il Nucleo."),
     ("porta", lambda m: _prop(m, "grande porta", "aperta") is not None,
      "La porta grande si è aperta sul Ponte."),
-    ("rotta", lambda m: _var(m, "proiezione") == "attiva",
+    # la rotta si conosce studiando la mappa, o dalla Stele: accesa la console l'appunto diceva già i tre soli, cioè quante punte
+    # premere, mentre William non lo sapeva ancora (revisione 44, PON-3)
+    ("rotta", lambda m: _var(m, "proiezione") == "attiva" and _var(m, "sistema") == "noto",
      "Sul Ponte, la mappa delle stelle. La rotta parte da tre soli e finisce sul mio."),
     ("figura", lambda m: _vista(m, "santuario centrale"),
      "In fondo alla nave c’è una figura di luce, e mi guarda."),
@@ -1774,8 +1792,24 @@ APPUNTI = (
 _TESTO_APPUNTO = {nome: testo for nome, _, testo in APPUNTI}
 
 _INCAVI = ("Sono vuoti.", "Uno è pieno.", "Due sono pieni.")
-# le parole con cui il gioco descrive gli incavi della porta grande (corridoio.fav)
-_INCAVI_DELLA_PORTA = "tre incavi scuri di forma diversa"
+# le parole con cui il gioco dice che cosa manca: il diario ne parla soltanto quando sono uscite a schermo, non quando si entra
+# nella stanza (revisione 37, L39 per la porta grande; revisione 44, PON-3 per le altre)
+_GUARDATE = {
+    "porta grande": ("tre incavi scuri di forma diversa",),
+    "teca": ("un incavo rettangolare, vuoto", "dove va la sua chiave", "Per aprirla serve la sua chiave", "Chiave non presente"),
+    "vano": ("Il vano di alimentazione, al centro, è vuoto",),
+    "punte": ("cinque punte luminose retrattili", "Cinque punte luminose retrattili", "un numero preciso di punte"),
+}
+
+
+def _guarda(eventi):
+    """Che cosa, di `_GUARDATE`, dicono questi eventi."""
+    testi = [e.get("testo") or "" for e in eventi]
+    return {cosa for cosa, frasi in _GUARDATE.items() if any(f in t for f in frasi for t in testi)}
+
+
+def _guardata(m, cosa):
+    return cosa in getattr(m, "_guardate", ())
 
 
 def _porta_grande(m):
@@ -1783,8 +1817,13 @@ def _porta_grande(m):
             + _INCAVI[min(_num(m, "chiavi"), 2)])
 
 
+def _chiave_nota(m):
+    """Chi le ha perse lo ha detto: dov'è la chiave della teca si sa dalla voce dello xeno-botanico, o da L.V."""
+    return _prop(m, "piante", "risuonata") is not None or _var(m, "diario") == "ascoltato"
+
+
 def _teca(m):
-    if _prop(m, "piante", "risuonata") is not None or _var(m, "diario") == "ascoltato":
+    if _chiave_nota(m):
         return "La chiave della teca è giù, al vivaio, oltre il groviglio."
     return "Il seme è chiuso in una teca, e la teca vuole una chiave che qui non c’è."
 
@@ -1801,16 +1840,19 @@ SOSPESI = (
     # i tre incavi e le loro forme si sanno guardando la porta, o mettendoci una chiave: il corridoio parla
     # soltanto di «una parete più scura delle altre» (revisione 37, L39)
     (lambda m: _vista(m, "corridoio principale") and _prop(m, "grande porta", "aperta") is None
-     and (getattr(m, "_porta_grande_guardata", False) or _num(m, "chiavi") > 0), _porta_grande),
+     and (_guardata(m, "porta grande") or _num(m, "chiavi") > 0), _porta_grande),
+    # la chiave è la tavoletta del vivaio: finché sta lì. Chi c'è stato l'ha vista, e non gli si dice che «qui non c'è»
+    # (revisione 44, PON-10)
     (lambda m: _vista(m, "serra morente") and _prop(m, "teca", "sigillata") is not None
-     and "tavoletta" not in _portati(m), _teca),
-    (lambda m: _vista(m, "laboratorio di risonanza") and _var(m, "energia") != "ripristinata",
+     and _posizione(m, "tavoletta") == "vivaio"
+     and (_chiave_nota(m) or (_guardata(m, "teca") and not _vista(m, "vivaio"))), _teca),
+    (lambda m: _vista(m, "laboratorio di risonanza") and _var(m, "energia") != "ripristinata" and _guardata(m, "vano"),
      "Il generatore del laboratorio è spento: nel vano manca qualcosa."),
     (lambda m: _vista(m, "arca della memoria") and _var(m, "energia") != "ripristinata"
      and _var(m, "archivio") == "intatto",
      "Il pilastro dell’archivio aspetta corrente, e il generatore è spento."),
     (lambda m: _vista(m, "ponte di comando") and _var(m, "proiezione") == "attiva"
-     and _prop(m, "porta circolare", "aperta") is None,
+     and _prop(m, "porta circolare", "aperta") is None and _guardata(m, "punte"),
      "La porta tonda ha cinque punte. Quante ne vuole?"),
     (lambda m: _intero(_var(m, "aria")) is not None and _intero(_var(m, "aria")) < 30,
      "Sotto il trenta la tuta non mi lascia ascoltare né tradurre. Mi serve aria."),
@@ -1833,6 +1875,9 @@ def _appunti(m):
 
 
 def _sospesi(m):
+    # a partita finita non resta niente in sospeso: «Tornare alla Santa Maria, adesso.» si leggeva a casa (PON-10)
+    if m.stato_partita != "in_corso":
+        return []
     if _fuga(m) == "iniziata":
         return ["Tornare alla Santa Maria, adesso."]
     return [t(m) if callable(t) else t for cond, t in SOSPESI if cond(m)]
@@ -1871,10 +1916,9 @@ def _voce_di_cronaca(m, comando, analisi, prima, dopo, eventi):
         lettura = {"cosa": cosa, "nome": _nome_di(m, cosa), "matrice": prima["traduzione"]}
     a0, a1 = prima["aria"], dopo["aria"]
     stanza = m.trova_stanza(m.posizione_giocatore)
-    # la porta grande è stata guardata: lo si ricorda sul mondo (non nella partita: l'impronta non cambia), e la
-    # cronaca ricostruita dopo un caricamento lo ritrova rigiocando
-    if any(_INCAVI_DELLA_PORTA in (e.get("testo") or "") for e in _eventi(eventi)):
-        m._porta_grande_guardata = True
+    # che cosa si è guardato: lo si ricorda sul mondo (non nella partita: l'impronta non cambia), e la cronaca ricostruita
+    # dopo un caricamento lo ritrova rigiocando
+    m._guardate = getattr(m, "_guardate", frozenset()) | _guarda(_eventi(eventi))
     return {
         "chiave": _chiave,
         # come lo si legge: una scelta del dialogo con le sue parole
@@ -1910,7 +1954,7 @@ def _aggiorna_cronaca(m, comando, analisi, prima, eventi):
         del _cronaca[n:]
         # quello che la cronaca ricordava sul mondo vale per le voci che restano: disfatto il primo sguardo alla Grande
         # Porta, i suoi tre incavi non sono più una cosa che si sa (revisione 44, ESP-2)
-        m._porta_grande_guardata = any(_INCAVI_DELLA_PORTA in (e.get("testo") or "") for v in _cronaca for e in v["eventi"])
+        m._guardate = frozenset(_guarda(e for v in _cronaca for e in v["eventi"]))
     if n != len(_cronaca) + 1:
         return None
     # il comando come il motore l'ha registrato («esci» è «fuori»): lo stesso
@@ -1946,8 +1990,8 @@ def _ricostruisci_cronaca(seme, comandi):
     finally:
         _mondo, _ultimi = vero, ultimi
     # quello che la cronaca ha ritrovato rigiocando vale anche per la partita vera
-    if vero is not None and getattr(m, "_porta_grande_guardata", False):
-        vero._porta_grande_guardata = True
+    if vero is not None:
+        vero._guardate = getattr(vero, "_guardate", frozenset()) | getattr(m, "_guardate", frozenset())
     return [e.come_dizionario() for e in apertura + stanza], cronaca
 
 

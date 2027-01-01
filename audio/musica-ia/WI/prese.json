@@ -3292,12 +3292,28 @@
    1.42
   ]
  },
- "TE-001": {
-  "sorgente": "479b6658597dca5a42562f467c13ee05854de663fe75b4709365ac63fa94fe9e",
-  "secondi": 30.32,
+ "TE-001a": {
+  "sorgente": "400db9d814c0d0873daea4a14f71102df299180bee175f107755d5078bb3d352",
+  "secondi": 22.48,
   "tolti": [
    1.12,
-   1.28
+   0.05
+  ]
+ },
+ "TE-001b": {
+  "sorgente": "866430b62715a6b04297ee8cc429ff541c29d14cb5dcfe6b7b12875390404760",
+  "secondi": 4.74,
+  "tolti": [
+   0.04,
+   0.02
+  ]
+ },
+ "TE-001c": {
+  "sorgente": "24f761b19424468ab8b4a6078c92c9a0cd9337ebb2bcc29b70262b8a7f3b5457",
+  "secondi": 2.78,
+  "tolti": [
+   0.22,
+   1.27
   ]
  },
  "TE-002": {

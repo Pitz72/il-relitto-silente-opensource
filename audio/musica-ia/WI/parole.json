@@ -1599,6 +1599,18 @@
   "sorgente": "479b6658597dca5a42562f467c13ee05854de663fe75b4709365ac63fa94fe9e",
   "testo": "Il ventre della nave. L'aria è carica di elettricità statica: la sento pizzicare sotto il casco, e il multiscanner crepita di interferenze. Macchinari massicci, bobine, cristalli di focalizzazione: qui si lavorava sulla risonanza, e qualcuno ci ha lavorato fino all'ultimo, in fretta. Su un banco ingombro di schemi, qualcosa pulsa di una luce irregolare. Il montacarichi risale al corridoio."
  },
+ "TE-001a": {
+  "sorgente": "400db9d814c0d0873daea4a14f71102df299180bee175f107755d5078bb3d352",
+  "testo": "Il ventre della nave. L'aria è carica di elettricità statica: la sento pizzicare sotto il casco, e il multiscanner crepita di interferenze. Macchinari massicci, bobine, cristalli di focalizzazione: qui si lavorava sulla risonanza, e qualcuno ci ha lavorato fino all'ultimo, in fretta."
+ },
+ "TE-001b": {
+  "sorgente": "866430b62715a6b04297ee8cc429ff541c29d14cb5dcfe6b7b12875390404760",
+  "testo": "Su un banco ingombro di schemi, qualcosa pulsa di una luce irregolare."
+ },
+ "TE-001c": {
+  "sorgente": "24f761b19424468ab8b4a6078c92c9a0cd9337ebb2bcc29b70262b8a7f3b5457",
+  "testo": "Il montacarichi risale al corridoio."
+ },
  "TE-002": {
   "sorgente": "b82af3c8c335421eef0f4a2d2d0bde6381e2000f8a320ba173e3706667961293",
   "testo": "Il ventre della nave, adesso vivo: archi di elettricità corrono fra le bobine, i monitor mostrano flussi stabili diretti al Ponte e all'Archivio. L'aria vibra. Il montacarichi risale al corridoio."

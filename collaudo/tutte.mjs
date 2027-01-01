@@ -26,6 +26,8 @@ const PROVE = [
   ["i comandi scritti", ...py("collaudo/scritti.py")],
   ...parti("le regressioni, con le riprese", 2, (p) => py("collaudo/regressioni.py", "--riprese", "--parte", p)),
   ["gli eventi del suono, e la voce di William", ...py("collaudo/eventi.py")],
+  ["la storia segue quello che è successo", ...py("collaudo/stato.py")],
+  ["l'esploratore: tutti i pulsanti, da ogni punto dei percorsi", ...py("collaudo/esplora.py")],
   ["il diario", ...py("collaudo/diario.py")],
   ["la tipografia", ...js("collaudo/tipografia.mjs")],
   ["la tipografia, a solo testo", ...js("collaudo/tipografia.mjs", "--solo-testo")],

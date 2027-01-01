@@ -209,13 +209,13 @@ def main():
             if not s["voci"] or not s["letture"] or not s["reperti"]:
                 problemi.append(f"mancano voci, letture o reperti: {s}")
             # il diario di William (RN-F7): ogni appunto una volta sola; alla fine della
-            # partita in sospeso c'è soltanto il ritorno alla Santa Maria
+            # partita in sospeso non c'è più niente (nemmeno il ritorno: William è a casa, o non ci torna)
             ids = [x["id"] for v in voci for x in v.get("appunti", [])]
             if len(ids) != len(set(ids)):
                 problemi.append(f"un appunto di William ripetuto: {ids}")
             if not {"massa", "corridoio", "porta", "fuga"} <= set(ids):
                 problemi.append(f"mancano appunti di William: {ids}")
-            if voci and voci[-1].get("sospesi") != ["Tornare alla Santa Maria, adesso."]:
+            if voci and voci[-1].get("sospesi") != []:
                 problemi.append(f"in sospeso, alla fine: {voci[-1].get('sospesi')}")
         riga = f"{nome} ({len(voci)} voci; caricamento con la cronaca {ms:.0f} ms)"
         if problemi:
