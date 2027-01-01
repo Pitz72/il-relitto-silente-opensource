@@ -1015,14 +1015,14 @@ const PROVE = {
     che: "se le immagini dell'apertura e di un finale la prima volta non arrivano, si richiedono, e le scene partono lo stesso",
     inciampa: /^\/(intro|finali|viste)\/.*\.(webp|bin|json)$/,
     tollera: /503|Failed to load resource/,
-    async gioca({ e, g, sito, server }) {
-      await g.alMenu();
-      await g.clicca(".menu-voci button[data-voce='nuova']");
-      const INTRO = "(() => { const i = document.querySelector('.intro.in-corso'); return !!i && i.style.visibility !== 'hidden' && !document.querySelector(\"[aria-label='Loghi di apertura']\"); })()";
-      const LOGHI = "!!document.querySelector(\"[aria-label='Loghi di apertura']\")";
-      if (await e.finche(`${LOGHI} ? "loghi" : ${INTRO} ? "intro" : null`, "i loghi, o l'apertura", 80000 * PAZIENZA) === "loghi") await e.tasto("Escape");
-      await e.finche(`${INTRO} || (document.querySelector(".gioco .ramo .baccello:not(.misura)") && "saltata")`, "l'apertura", 60000 * PAZIENZA);
-      pretendi(await e.js(INTRO), "con le immagini perse una volta, l'apertura si salta da sola");
+    // l'apertura da sola, senza i loghi: con le animazioni spente si chiudono da sé, e un Esc per loro salterebbe lei
+    dove: (sito) => `${sito}/?intro`,
+    async gioca({ e, sito, server }) {
+      const caduta = () => e.avvisi.find((x) => /\[intro\] si salta/.test(x));
+      const fine = Date.now() + 80000 * PAZIENZA;
+      while (!caduta() && !(await e.js("!!document.querySelector('.intro.in-corso')")) && Date.now() < fine) await attendi(100);
+      pretendi(!caduta(), `con le immagini perse una volta, l'apertura si salta da sola: ${caduta()}`);
+      pretendi(await e.js("!!document.querySelector('.intro.in-corso')"), "l'apertura non parte");
       const perseQui = server.persi.size;
       const indirizzo = `${sito}/?finale=vivi&apertura=stiva&chiusa=carta-stelle&scritte`;
       await e.manda("Page.navigate", { url: indirizzo });
