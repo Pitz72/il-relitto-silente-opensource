@@ -19,6 +19,7 @@
 //  tempo lo dà lei (`daFuori`, e `vai`): niente orologio, niente canzone, niente tasti.
 // ============================================================================
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { useSchermoAcceso } from "../lib/schermo";
 import elencoJson from "./elenco.json";
 import { nomiDelleLibrerie, type Elenco } from "./elenco";
 import { sfumaSuono, titoliSuono } from "../gioco/suono";
@@ -124,6 +125,7 @@ const Titoli = forwardRef<TitoliVivi, Props>(function Titoli({ ridotto, onFine, 
     [],
   );
 
+  useSchermoAcceso();
   // la canzone dei titoli; il menu, dopo, rifà il suo mondo
   useEffect(() => {
     if (daFuori) return;

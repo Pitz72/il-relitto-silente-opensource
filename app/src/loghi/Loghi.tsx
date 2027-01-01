@@ -38,6 +38,7 @@
 //  file (vedi src/loghi/esporta.ts): servono a esportare i video dei loghi.
 // ====================================================================
 import { useEffect, useRef, useState } from "react";
+import { useSchermoAcceso } from "../lib/schermo";
 import LogoRuntime, { DURATA_RUNTIME, type Animabile } from "../loghi/LogoRuntime";
 import LogoFavella, { DURATA_FAVELLA } from "../loghi/LogoFavella";
 import { caricaSuonoFilmato, SuonoLoghi, type SuonoFilmato } from "../loghi/suono";
@@ -81,6 +82,7 @@ export default function Loghi({ onFine, grana = "mossa", pellicola = true, parti
   fine.current = onFine;
   const chiudi = () => { if (!fatto.current && fermo === null) { fatto.current = true; fine.current(); } };
   const nato = useRef(performance.now());
+  useSchermoAcceso();
   const livello = useRef(volume);
   livello.current = volume;
 

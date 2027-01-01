@@ -56,17 +56,12 @@ export default function Dialogo({ personaggio, blocchi, detto, scelte, forma, ri
   // mouse su una risposta, o arrivandoci con la tastiera, William la dice; mai sopra chi parla (lo decide il motore).
   // Se a un turno nuovo il mouse è già fermo su una risposta, aspetta che si muova; il fuoco che il dialogo mette da
   // sé sulla prima risposta non conta.
-  const sostaRef = useRef<{ timer: number; detta: string | null; mosso: boolean; daCodice: boolean }>({ timer: 0, detta: null, mosso: false, daCodice: false });
+  const sostaRef = useRef<{ timer: number; detta: string | null; su: string | null; daCodice: boolean }>({ timer: 0, detta: null, su: null, daCodice: false });
   useEffect(() => {
     const st = sostaRef.current;
-    st.mosso = false;
     st.detta = null;
-    const muovi = () => (st.mosso = true);
-    addEventListener("mousemove", muovi, { once: true });
-    return () => {
-      removeEventListener("mousemove", muovi);
-      clearTimeout(st.timer);
-    };
+    st.su = null;
+    return () => clearTimeout(st.timer);
   }, [scelte]);
   const dici = (etichetta: string) => {
     const st = sostaRef.current;
@@ -75,16 +70,20 @@ export default function Dialogo({ personaggio, blocchi, detto, scelte, forma, ri
     st.detta = sigla;
     void anteprimaWilliam(sigla);
   };
+  // (l'attesa parte quando il mouse entra, o si muove sopra una risposta che gli è comparsa sotto: lì per il browser non
+  // «entra» mai, e William restava muto; revisione 44, GIO-8)
   const sosta = (etichetta: string) => {
     const st = sostaRef.current;
+    if (st.su === etichetta) return;
+    st.su = etichetta;
     clearTimeout(st.timer);
-    if (st.mosso) st.timer = window.setTimeout(() => dici(etichetta), SOSTA);
-    else addEventListener("mousemove", () => sosta(etichetta), { once: true });
+    st.timer = window.setTimeout(() => dici(etichetta), SOSTA);
   };
   const lascia = () => {
     const st = sostaRef.current;
     clearTimeout(st.timer);
     st.detta = null;
+    st.su = null;
   };
   const fuoco = (b: HTMLButtonElement, etichetta: string) => {
     const st = sostaRef.current;
@@ -232,7 +231,7 @@ export default function Dialogo({ personaggio, blocchi, detto, scelte, forma, ri
             className={s.comando === "esci" ? "esci" : ""}
             onClick={() => scegli(s)}
             aria-keyshortcuts={s.tasto ?? undefined}
-            onMouseEnter={() => sosta(s.etichetta)}
+            onMouseMove={() => sosta(s.etichetta)}
             onMouseLeave={lascia}
             onFocus={(e) => fuoco(e.currentTarget, s.etichetta)}
           >

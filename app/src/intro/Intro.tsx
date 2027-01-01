@@ -20,6 +20,7 @@
 //  alla barra di revisione.
 // ============================================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useSchermoAcceso } from "../lib/schermo";
 import Pellicola, { type PellicolaViva } from "../pellicola/Pellicola";
 import { glifiDelTitolo } from "./glifi";
 import { contorni, posa, sciogli, spezzata, type P, type Scioglimento } from "./titolo";
@@ -164,6 +165,7 @@ export default function Intro({
   ridotto,
   grana = "mossa",
   voce = false,
+  senzaWilliam = false,
   pellicola = true,
   attesa = false,
   onPronta,
@@ -182,6 +184,9 @@ export default function Intro({
    *  e resta solo la scritta della scatola nera. Senza voce (la revisione nel browser, il parlato a zero)
    *  i testi ci sono, come prima */
   voce?: boolean;
+  /** «Voce di William: nessuna»: il suo registro di bordo tace anche qui, e le sue parole si leggono sempre (l'autore, 1°
+   *  gennaio 2027: «Sì, tace anche lì»; revisione 44, MUS-5) */
+  senzaWilliam?: boolean;
   /** l'effetto pellicola (scheda Grafica): il taglio di colore, la lampada, le sporcature */
   pellicola?: boolean;
   /** i loghi stanno ancora passando, sopra (Relitto.tsx): l'intro si prepara sotto, nascosta e ferma, e
@@ -237,6 +242,7 @@ export default function Intro({
   const [opzioni, setOpzioni] = useState<Opzioni>(() => ({ plancia3d: !(import.meta.env.DEV && new URLSearchParams(location.search).get("plancia") === "2d"), ridotto: ridotto ?? preferisceMenoMovimento(), sottotitoli: revisione || sottotitoli, ridotta: leggera, voce }));
   const opz = useRef(opzioni);
   opz.current = opzioni;
+  useSchermoAcceso();
   // quello che l'app sa dopo che l'intro è nata (il suono che non è partito) arriva anche a intro montata
   useEffect(() => {
     if (revisione) return;
@@ -507,7 +513,7 @@ export default function Intro({
           const dopo = t - (b.entra + stampa);
           cursore.style.opacity = !ridotto && t >= b.entra && (dopo < 0 || (dopo < 1.9 && Math.floor(dopo / 0.32) % 2 === 1)) ? "1" : "0";
           el.style.opacity = String(t < b.esce ? (t >= b.entra ? 1 : 0) : op);
-        } else if (o.voce) {
+        } else if (o.voce && !(senzaWilliam && b.voce === "william")) {
           // la voce si sente (L.V., William, Yusuf): il testo non c'è
           el.style.opacity = "0";
           el.style.visibility = "hidden";

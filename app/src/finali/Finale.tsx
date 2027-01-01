@@ -37,6 +37,7 @@
 //  La voce, la musica e i suoni della nave li suona il motore audio (mondo/finale.rs), con i momenti di questa regia.
 // ============================================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useSchermoAcceso } from "../lib/schermo";
 import Pellicola, { type PellicolaViva } from "../pellicola/Pellicola";
 import { mandaFinale } from "../gioco/suono";
 import { BANDA, otticaOblo } from "../intro/plancia";
@@ -1095,6 +1096,7 @@ export default function Finale({
   ariaRef.current = aria;
   const opz = useRef(opzioni);
   opz.current = opzioni;
+  useSchermoAcceso();
   useEffect(() => {
     if (revisione) return;
     const pc = computer ?? voce;
