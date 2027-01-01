@@ -61,7 +61,7 @@ export default function Visore({ turno, clima, ridotto, differenza, battito }: P
         <div className="satelliti">
           {s.mostra.matrice && <Matrice percento={s.traduzione ?? 0} protezione={clima.protezione} />}
           {s.mostra.voci && <Voci echi={s.echi ?? 0} risonanze={s.risonanze ?? 0} protezione={clima.protezione} />}
-          {s.mostra.chiavi && <Chiavi chiavi={s.chiavi ?? 0} />}
+          {s.mostra.chiavi && <Chiavi messe={turno.suono.stati.chiavi_messe} />}
         </div>
       </div>
       <Mappa turno={turno} acciaio={acciaio} />
@@ -360,15 +360,21 @@ function Voci({ echi, risonanze, protezione }: { echi: number; risonanze: number
   );
 }
 
-function Chiavi({ chiavi }: { chiavi: number }) {
-  // tre incavi: ovoidale, rettangolare, a faccette (§4.3)
-  const forme = ["M16 3c7 0 11 6 11 13s-4 13-11 13S5 23 5 16 9 3 16 3z", "M7 4h18v24H7z", "M16 3l11 6.5v13L16 29 5 22.5v-13z"];
+/** I tre incavi della Grande Porta (§4.3), ognuno con la sua chiave: si accende quello in cui è stata messa, non il primo
+ *  della fila (revisione 44, PON-8). */
+const INCAVI: [string, string][] = [
+  ["seme", "M16 3c7 0 11 6 11 13s-4 13-11 13S5 23 5 16 9 3 16 3z"],
+  ["stele", "M7 4h18v24H7z"],
+  ["nucleo", "M16 3l11 6.5v13L16 29 5 22.5v-13z"],
+];
+
+function Chiavi({ messe }: { messe: string[] }) {
   return (
-    <div className="satellite chiavi" role="img" aria-label={`Chiavi: ${chiavi} su 3`}>
+    <div className="satellite chiavi" role="img" aria-label={`Chiavi: ${messe.length} su 3`}>
       <span className="etichetta">chiavi</span>
       <span className="incavi" aria-hidden="true">
-        {forme.map((d, i) => (
-          <svg key={i} viewBox="0 0 32 32" className={i < chiavi ? "piena" : ""}>
+        {INCAVI.map(([chiave, d]) => (
+          <svg key={chiave} viewBox="0 0 32 32" className={messe.includes(chiave) ? "piena" : ""}>
             <path d={d} />
           </svg>
         ))}

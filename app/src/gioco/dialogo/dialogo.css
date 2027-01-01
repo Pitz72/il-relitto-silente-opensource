@@ -91,6 +91,7 @@
 .dialogo .chi { font-style: italic; font-size: calc(max(17px, 1.3cqw) * var(--grande, 1)); color: var(--accento); margin-bottom: 1cqw; }
 .dialogo[data-forma="acciaio"] .chi { font-style: normal; font-family: var(--mono); font-size: calc(max(12px, .8cqw) * var(--grande, 1)); letter-spacing: .24em; text-transform: uppercase; }
 .dialogo .detto { font-family: var(--mono); font-size: calc(max(12px, .74cqw) * var(--grande, 1)); letter-spacing: .1em; color: var(--tenue); margin-bottom: .9cqw; font-style: italic; }
+.dialogo .detto .comando-aria { margin-left: .5em; font-style: normal; }
 .dialogo .battute { display: flex; flex-direction: column; gap: 1cqw; }
 .dialogo .battuta { margin: 0; font-size: calc(max(18px, 1.5cqw) * var(--grande, 1)); line-height: 1.55; color: var(--testo); }
 .dialogo .narrazione { margin: 0; font-size: calc(max(16px, 1.1cqw) * var(--grande, 1)); line-height: 1.55; color: var(--tenue); }

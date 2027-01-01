@@ -28,6 +28,8 @@ interface Props {
   blocchi: readonly Blocco[];
   /** la risposta appena data, come si legge */
   detto: string | null;
+  /** l'aria che la risposta è costata (o ha reso), se ne è costata */
+  differenza?: number | null;
   scelte: readonly SceltaModello[];
   forma: Forma;
   ridotto: boolean;
@@ -50,7 +52,7 @@ const SENZA_FIGURA = ["dissolvenza", "ultima voce"];
 
 const CHI: Record<string, string> = { anziano: "l’Anziano", yusuf: "Yusuf", eco: "l’eco" };
 
-export default function Dialogo({ personaggio, blocchi, detto, scelte, forma, ridotto, scegli, riga, arrivo, nodo = null, momenti = true, coperto = false }: Props) {
+export default function Dialogo({ personaggio, blocchi, detto, differenza = null, scelte, forma, ridotto, scegli, riga, arrivo, nodo = null, momenti = true, coperto = false }: Props) {
   const primoSeme = useRef<HTMLButtonElement>(null);
   // La voce di William sulle risposte (documento 41, come nel Viaggiatore): fermandosi un terzo di secondo con il
   // mouse su una risposta, o arrivandoci con la tastiera, William la dice; mai sopra chi parla (lo decide il motore).
@@ -174,7 +176,18 @@ export default function Dialogo({ personaggio, blocchi, detto, scelte, forma, ri
       <div className={`parole-cornice${foglio.sotto ? " con-altro" : ""}`}>
       <div className="parole" ref={foglio.ref} onScroll={foglio.misura} tabIndex={foglio.sotto ? 0 : undefined}>
         <div className="chi">{CHI[personaggio] ?? personaggio}</div>
-        {detto && <div className="detto">› {detto}</div>}
+        {detto && (
+          <div className="detto">
+            › {detto}
+            {/* il dialogo copre l'ovale con la cifra dell'aria: quello che una risposta è costata si legge qui, come accanto ai
+                comandi (revisione 44, MEM-15: rispondere al piccolo ne toglie sei, e niente lo diceva) */}
+            {differenza ? (
+              <span className="comando-aria" aria-label={`aria ${differenza}`}>
+                {differenza > 0 ? `+${differenza}` : `−${Math.abs(differenza)}`}
+              </span>
+            ) : null}
+          </div>
+        )}
         <div className="battute" aria-live="polite">
           {riga
             ? // nella modalità scritta le risposte numerate stanno nel testo: i blocchi nell'ordine in cui arrivano,

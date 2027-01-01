@@ -826,7 +826,7 @@ export default function Gioco({ prova, inizio = { tipo: "nuova" }, alMenu, alFin
           {turno && clima && <Visore turno={turno} clima={clima} ridotto={ridotto} differenza={ultima?.differenza ?? null} battito={ultima?.chiave ?? 0} />}
         </div>
         {inDialogo && modello && turno && ultima && (
-          <Dialogo personaggio={turno.stato.dialogo!} blocchi={ultima.blocchi} detto={ultima.comando && ultima.comando !== turno.comando?.testo ? ultima.comando : null} scelte={modello.scelte}
+          <Dialogo personaggio={turno.stato.dialogo!} blocchi={ultima.blocchi} differenza={ultima.differenza} detto={ultima.comando && ultima.comando !== turno.comando?.testo ? ultima.comando : null} scelte={modello.scelte}
             forma={forma}
             ridotto={ridotto}
             scegli={scegli}

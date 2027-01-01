@@ -354,6 +354,14 @@ function salaDelleTeche(s: Stati): Strato[] {
     sc.alone(centro, 3.2, "rosso", 0.95);
     sc.alone(centro, 0.6, "rosso", 1);
   }
+  if (s.navarca && fuga(s)) {
+    // le luci del Navarca: una strada fredda sopra le teche chiuse, lungo le pareti, fino all'imbocco della gola (MVT-21)
+    for (const lato of [-1, 1]) {
+      const strada: V3[] = [[lato * 6.4, 3.7, 4], [lato * 6.4, 3.7, 32], [lato * 3.2, 3.2, 35], [0, 2.5, 36]];
+      sc.linea("vena", strada.flatMap((p, i) => (i ? segmento(strada[i - 1], p, 10) : [])), { forza: 1, spessore: 1.8 });
+    }
+    sc.alone([0, 1.4, 36], 4, "vena", 0.6);
+  }
   // in fondo, oltre il groviglio, il passaggio
   sc.massa(suPiano([-0.6, 0, 36], [1, 0, 0], [0, 1, 0], [[0, 0], [1.2, 0], [1.2, 2.2], [0, 2.2]]), 0.3);
   return sc.strati;
@@ -399,8 +407,9 @@ function vivaio(_s: Stati): Strato[] {
   return sc.strati;
 }
 
-/** La gola del ritorno: ripida, nera, trema; il faro apre un metro alla volta; la polvere cade. */
-function golaDelRitorno(_s: Stati): Strato[] {
+/** La gola del ritorno: ripida, nera, trema; il faro apre un metro alla volta; la polvere cade. Con le luci del Navarca le
+ *  venature si accendono una dopo l'altra, fredde, fino in fondo (revisione 44, MVT-21). */
+function golaDelRitorno(s: Stati): Strato[] {
   const sc = new Scena(cam({ h: 1.9, beccheggio: -0.9, cy: 150 }), 606, [3, 5.5]);
   const spina: V3[] = [[0, 0.9, 1.4], [0.1, -0.8, 1.9], [-0.12, -2.6, 2.4], [0.18, -4.4, 2.8], [0, -6.3, 3.2], [-0.4, -7.9, 3.8], [-1.6, -8.9, 4.5]];
   const forma = tubo(spina, [0.95, 0.82, 0.88, 0.72, 0.8, 0.78, 0.9]);
@@ -420,6 +429,11 @@ function golaDelRitorno(_s: Stati): Strato[] {
   sc.nuvola("osso", (u, v) => su(u * 0.6, v), 220, { forza: 0.4 });
   // in fondo, a ovest, il fruscio del groviglio
   sc.linee("osso", Array.from({ length: 5 }, () => filamento(sc.r, [-1.8 + sc.r() * 0.4, -8.8, 4.6 + sc.r() * 0.3], null, false, 1.4)), { forza: 0.28, spessore: 1.2 });
+  if (s.navarca) {
+    const corsa = (giro: number): V3[] => Array.from({ length: 48 }, (_, i) => su(0.06 + (i / 47) * 0.92, giro + 0.012 * Math.sin(i * 0.7 + giro * 9)));
+    sc.linee("vena", [0.06, 0.22, 0.4, 0.58, 0.74, 0.9].map(corsa), { forza: 1, spessore: 1.5 });
+    for (const k of [0.3, 0.55, 0.8]) sc.alone(su(k, 0.25), 1.1 + k, "vena", 0.4);
+  }
   return sc.strati;
 }
 
@@ -508,11 +522,13 @@ function laboratorio(s: Stati): Strato[] {
     sc.linee("vena", [...fianchi.map((f) => [punta, f, giu]), [...fianchi, fianchi[0]]], { forza: 0.75 });
     sc.linea("vena", segmento(b, giu, 4), { forza: 0.35 });
   }
-  // il generatore: il vano di alimentazione è vuoto, ci starebbe un cristallo
+  // il generatore: il vano di alimentazione è vuoto, ci starebbe un cristallo; tornata l'energia, c'è, ed è acceso (MVT-11)
   sc.linee("vena", cilindroInPiedi(0, 7.2, 0.7, 0, 1.05), { forza: 0.55 });
-  sc.linea("vena", [[0, 1.05, 7.2], [0.12, 1.25, 7.2], [0, 1.5, 7.2], [-0.12, 1.25, 7.2], [0, 1.05, 7.2]], { forza: 0.8, tratteggio: "2 2" });
-  sc.marca([0, 1.27, 7.2], 0.5, 0.6);
-  // il banco ingombro di schemi, e qualcosa che pulsa di una luce irregolare
+  const cristallo: V3[] = [[0, 1.05, 7.2], [0.12, 1.25, 7.2], [0, 1.5, 7.2], [-0.12, 1.25, 7.2], [0, 1.05, 7.2]];
+  sc.linea(vivo ? "brina" : "vena", cristallo, vivo ? { forza: 1, spessore: 1.3 } : { forza: 0.8, tratteggio: "2 2" });
+  if (vivo) sc.alone([0, 1.27, 7.2], 0.6, "brina", 0.9);
+  else sc.marca([0, 1.27, 7.2], 0.5, 0.6);
+  // il banco ingombro di schemi, e qualcosa che pulsa di una luce irregolare: il Sintonizzatore, finché sta lì
   sc.linee("vena", scatola(-3.3, 0, 3.4, -1.4, 0.95, 4.2), { forza: 0.5 });
   sc.linee(
     "vena",
@@ -523,9 +539,11 @@ function laboratorio(s: Stati): Strato[] {
     { forza: 0.4, spessore: 0.6 },
   );
   const pulsa: V3 = [-1.85, 1.02, 3.75];
-  sc.linee("vena", scatola(-2.0, 0.95, 3.65, -1.7, 1.08, 3.85), { forza: 0.8 });
-  sc.alone(pulsa, 0.35, "caldo", 0.85);
-  sc.marca(pulsa, 0.45, 0.3);
+  if (s.sintonizzatore !== "preso") {
+    sc.linee("vena", scatola(-2.0, 0.95, 3.65, -1.7, 1.08, 3.85), { forza: 0.8 });
+    sc.alone(pulsa, 0.35, "caldo", 0.85);
+    sc.marca(pulsa, 0.45, 0.3);
+  }
   if (vivo) {
     // archi di elettricità fra le bobine, i monitor accesi
     const arco = (a: V3, b: V3) => Array.from({ length: 14 }, (_, i) => {
@@ -573,13 +591,13 @@ function serra(s: Stati): Strato[] {
   sc.nuvola("osso", ellissoide([uomo[0], 0.48, uomo[2]], 0.2, 0.3, 0.14), 220, { forza: 0.75 });
   sc.nuvola("osso", (u, v) => [uomo[0] + (u < 0.5 ? -0.1 : 0.1) + (v - 0.5) * 0.05, 0.12, uomo[2] - 0.2 - ((u * 2) % 1) * 0.9], 140, { forza: 0.7 });
   sc.linea("osso", cerchioDiFronte(uomo[0], 0.82, uomo[2] - 0.12, 0.18, 0, PI * 2, 24), { forza: 0.6 });
-  // al centro la teca: dentro, sospeso, il seme che pulsa di una luce verde gentile (svuotata: niente)
+  // al centro la teca: dentro, sospeso, il seme che pulsa di una luce verde gentile. Dissolta la teca, il seme resta lì a
+  // fluttuare finché William non lo prende (revisione 44, MVT-5: spariva nel momento in cui il testo lo diceva libero)
   const teca: V3 = [0.15, 0, cz - 0.9];
   sc.linee("vena", cilindroInPiedi(teca[0], teca[2], 0.35, 0, 0.5), { forza: 0.55 });
-  if (s.teca === "svuotata") {
-    sc.linee("vena", cilindroInPiedi(teca[0], teca[2], 0.22, 0.5, 1.45), { forza: 0.3, tratteggio: "1 3" });
-  } else {
-    sc.linee("vena", cilindroInPiedi(teca[0], teca[2], 0.22, 0.5, 1.45), { forza: 0.7 });
+  const aperta = s.teca === "svuotata";
+  sc.linee("vena", cilindroInPiedi(teca[0], teca[2], 0.22, 0.5, 1.45), aperta ? { forza: 0.3, tratteggio: "1 3" } : { forza: 0.7 });
+  if (!aperta || s.seme_serra === "al suo posto") {
     sc.alone([teca[0], 1.0, teca[2]], 3.6, "vivo", 0.28);
     sc.alone([teca[0], 1.0, teca[2]], 0.6, "vivo", 0.95);
     sc.nuvola("vivo", ellissoide([teca[0], 1.0, teca[2]], 0.06, 0.08, 0.06), 60, { forza: 1 });
@@ -1022,9 +1040,9 @@ export const STANZE: Readonly<Record<string, DefStanza>> = {
   "sala delle teche": {
     descrizione: (s) =>
       `file di teche alte il doppio di me, molte forzate da dentro, e il groviglio di filamenti pallidi${s.bengala === "acceso" ? (fuga(s) || s.groviglio === "desto" ? ", sveglio, ammassato intorno al bengala rosso" : " ammassato intorno al bengala rosso") : fuga(s) || s.groviglio === "desto" ? ", sveglio, che si muove dappertutto" : s.energia === "ripristinata" ? ", piegato sotto la luce azzurrina del campo" : ""}; lungo le pareti le teche chiuse, bianche di brina`,
-    chiave: (s) => k(s.bengala, s.energia, s.fuga, s.groviglio, s.faro),
+    chiave: (s) => k(s.bengala, s.energia, s.fuga, s.groviglio, s.faro, fuga(s) && s.navarca),
     disegna: salaDelleTeche,
-    varianti: { quieta: {}, bengala: { bengala: "acceso" }, energia: { energia: "ripristinata" }, "faro basso": { faro: "basso" }, fuga: { fuga: "iniziata", groviglio: "desto" } },
+    varianti: { quieta: {}, bengala: { bengala: "acceso" }, energia: { energia: "ripristinata" }, "faro basso": { faro: "basso" }, fuga: { fuga: "iniziata", groviglio: "desto" }, "fuga, con le luci del Navarca": { fuga: "iniziata", groviglio: "desto", navarca: true } },
   },
   vivaio: {
     descrizione: () => "il locale basso e tiepido: i banchi di semina in file, ognuno sotto la sua lampada spenta, e al centro il germinatoio con i germogli",
@@ -1033,10 +1051,13 @@ export const STANZE: Readonly<Record<string, DefStanza>> = {
     varianti: { sempre: {} },
   },
   "gola del ritorno": {
-    descrizione: () => "la gola che scende ripida e trema; il faro apre un metro alla volta, la polvere cade, in fondo il fruscio del groviglio",
-    chiave: () => "",
+    descrizione: (s) =>
+      s.navarca
+        ? "la gola che scende ripida e trema; le venature si accendono una dopo l’altra, di una luce fredda che arriva fino in fondo, dove fruscia il groviglio"
+        : "la gola che scende ripida e trema; il faro apre un metro alla volta, la polvere cade, in fondo il fruscio del groviglio",
+    chiave: (s) => k(s.navarca),
     disegna: golaDelRitorno,
-    varianti: { sempre: {} },
+    varianti: { sempre: {}, "con le luci del Navarca": { navarca: true } },
   },
   "corridoio principale": {
     descrizione: (s) =>
@@ -1048,18 +1069,18 @@ export const STANZE: Readonly<Record<string, DefStanza>> = {
   "laboratorio di risonanza": {
     descrizione: (s) =>
       s.energia === "ripristinata"
-        ? "il ventre della nave, vivo: archi di elettricità fra le bobine, i monitor accesi"
-        : "il ventre della nave: bobine, cristalli di focalizzazione, il vano vuoto al centro, e sul banco qualcosa che pulsa; il sensore crepita di interferenze",
-    chiave: (s) => k(s.energia),
+        ? `il ventre della nave, vivo: archi di elettricità fra le bobine, i monitor accesi, il cristallo nel vano${s.sintonizzatore === "preso" ? "" : "; sul banco qualcosa che pulsa"}`
+        : `il ventre della nave: bobine, cristalli di focalizzazione, il vano vuoto al centro${s.sintonizzatore === "preso" ? "" : ", e sul banco qualcosa che pulsa"}; il sensore crepita di interferenze`,
+    chiave: (s) => k(s.energia, s.sintonizzatore),
     disegna: laboratorio,
-    varianti: { spento: {}, energia: { energia: "ripristinata" } },
+    varianti: { spento: {}, energia: { energia: "ripristinata" }, "spento, senza il Sintonizzatore": { sintonizzatore: "preso" }, "energia, senza il Sintonizzatore": { energia: "ripristinata", sintonizzatore: "preso" } },
   },
   "serra morente": {
     descrizione: (s) =>
-      `la serra a cupola, le felci scheletriche, la polvere come neve grigia; ${s.teca === "svuotata" ? "al centro i resti della teca dissolta" : "al centro la teca con il seme che brilla di verde"}; contro una colonna, l’uomo in tuta`,
-    chiave: (s) => k(s.teca),
+      `la serra a cupola, le felci scheletriche, la polvere come neve grigia; ${s.teca === "svuotata" ? (s.seme_serra === "al suo posto" ? "al centro il seme che fluttua libero sopra i resti della teca" : "al centro i resti della teca dissolta") : "al centro la teca con il seme che brilla di verde"}; contro una colonna, l’uomo in tuta`,
+    chiave: (s) => k(s.teca, s.seme_serra),
     disegna: serra,
-    varianti: { sigillata: { teca: "sigillata" }, svuotata: { teca: "svuotata" } },
+    varianti: { sigillata: { teca: "sigillata" }, "il seme libero": { teca: "svuotata", seme_serra: "al suo posto" }, svuotata: { teca: "svuotata", seme_serra: "preso" } },
   },
   "arca biologica": {
     descrizione: () => "la sala lunga e gelida: file di capsule di stasi scure, coperte di brina, che si perdono oltre il faro",
