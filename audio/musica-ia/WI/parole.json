@@ -231,6 +231,214 @@
   "sorgente": "8e00375288552968b9bed0360720d690fb18029333548ecf012148f821edb0cd",
   "testo": "È la voce del Navarca."
  },
+ "FU-001": {
+  "sorgente": "3d066cc9875253db3b87d5df416d5c2bf14e270b526c9679794a4b50084fd0c0",
+  "testo": "La nave trema. Sotto i miei piedi le linee del pavimento si spengono una dopo l'altra, e accanto al sostegno il pavimento si è aperto su una gola che scende. Sul visore, la cifra dell'aria ha cominciato a scendere da sola."
+ },
+ "FU-002a": {
+  "sorgente": "adc2371410f8fdce6ade86f244aa4cf2b009b132dcafce06fafa3cce350198e6",
+  "testo": "Mi calo nell'apertura accanto al sostegno, e la gola mi prende."
+ },
+ "FU-002b": {
+  "sorgente": "0650110b3a5b20950f0fa51e7eb1400f535e1303386394cc57c4ee87a05f7700",
+  "testo": "Davanti a me, una dopo l'altra, le venature delle pareti si accendono: una luce fredda, azzurra, senza calore, che corre giù e mi aspetta. Aveva tenuto le luci accese, il Navarca, perché qualcuno trovasse la strada."
+ },
+ "FU-002c": {
+  "sorgente": "59b0828f1a0f63f19b24b75686bcde2d06ab2965c1b87a3ec7abc3c0b22e99cf",
+  "testo": "È ripida, nera, e trema: il faro mi apre davanti un metro alla volta, e dalle pareti cade una polvere fine."
+ },
+ "FU-002d": {
+  "sorgente": "3c7f1cb914ec339d1b2f04bcc8f15af45ac17ec4d33f0b90322198703be402ee",
+  "testo": "In fondo, a ovest, sento un fruscio che conosco: il groviglio."
+ },
+ "FU-004": {
+  "sorgente": "13265e26fac2df015521fc4ffb8f99c5704d655e5ae36140c3a780bc664df422",
+  "testo": "Da qualche parte dietro di me qualcosa crolla, con un rumore che non arriva: lo sento nelle suole."
+ },
+ "FU-005": {
+  "sorgente": "820054e088560cb01d67be4a96a318345aa8872f8fe942e49c8de380e3193d3f",
+  "testo": "Le pareti si incrinano in lunghe linee verdi, come vene che si accendono per l'ultima volta."
+ },
+ "FU-006": {
+  "sorgente": "b89b8bc958bafb1e1f62f63716974a01fea84cd416199294c6699bf4b69b7648",
+  "testo": "Una gola che scende ripida, nera, e trema. Il faro mi apre davanti un metro alla volta, e dalle pareti cade una polvere fine. In fondo, a ovest, sento un fruscio che conosco: il groviglio."
+ },
+ "FU-007": {
+  "sorgente": "1f0e49a3184cfd44c19783f0caef0b3713897cd9917b9d7567f63c3ef084c768",
+  "testo": "Gola. Buio. Il fruscio, in fondo. Ovest."
+ },
+ "FU-008": {
+  "sorgente": "521cf71ff4550c41f5078d0dcd9b56fe1b5fd05d62c2c4b5c2bea2027ffdcd8c",
+  "testo": "Davanti a me, una dopo l'altra, le venature delle pareti si accendono: una luce fredda, azzurra, senza calore, che corre giù per la gola e mi aspetta. Aveva tenuto le luci accese, il Navarca, perché qualcuno trovasse la strada. In fondo, a ovest, il fruscio del groviglio."
+ },
+ "FU-009a": {
+  "sorgente": "046aa951584a24491fed0f3b34b8610d88558d9c76b0d7a8fd11c610c1c2a638",
+  "testo": "Una rete fine sotto la superficie, accesa di una luce fredda che va avanti a me."
+ },
+ "FU-009b": {
+  "sorgente": "06c381cdd705c3b323efa280306482ee9a570bc85e7e924fdb9ba78c2cd2e30c",
+  "testo": "Una rete fine sotto la superficie, spenta."
+ },
+ "FU-010": {
+  "sorgente": "65d65b524ea024e495264720dd78bb59e52989d6559d52a1d08376e8ed7fbb32",
+  "testo": "Dietro di me la gola è crollata. Non c'è più un sopra."
+ },
+ "FU-011": {
+  "sorgente": "a7c1d7e6876256fefbdb75419382b10c12ab6e36d6e6847a10cb7d1871ecf6d1",
+  "testo": "Teche. Il groviglio, sveglio. Le pareti fredde. Su."
+ },
+ "FU-012": {
+  "sorgente": "1e14f44d70587ee3e62aef67879bceea439b42d633c38ad20460003e62fed96d",
+  "testo": "Le venature accese del Navarca corrono lungo le pareti, sopra le teche chiuse, fino all'imbocco della gola di mezzo: una strada di luce fredda. Il groviglio è sveglio e si muove in tutta la sala, ma quella luce non la sente. Su, la gola di mezzo; a ovest il vivaio; a est la gola da cui sono arrivato."
+ },
+ "FU-013": {
+  "sorgente": "30d7023ad66913642cead5920019fba2716712fad856c4f9856308da2aefa7d0",
+  "testo": "Il bengala brucia rosso in mezzo alla sala, e tutto il groviglio, sveglio, gli sta addosso. La strada verso la gola di mezzo è libera, finché dura. Su, la gola; a ovest il vivaio; a est la gola da cui sono arrivato."
+ },
+ "FU-014": {
+  "sorgente": "dc39b022f1a7694e69fdbf201b6ced7416b1dc94da8d32ffbceb5a0f079beebe",
+  "testo": "La sala delle teche, sveglia. Il campo è caduto del tutto: il groviglio si muove dappertutto, a frustate molli e cieche, e cerca il caldo. Lungo le pareti, le teche chiuse, bianche di brina. Su, in fondo alla sala, l'imbocco della gola di mezzo; a ovest il vivaio; a est la gola da cui sono arrivato."
+ },
+ "FU-015a": {
+  "sorgente": "5df4fe2a73b82099b0a8afa76297a7087c6fd642229eabf0c0559704d8448506",
+  "testo": "Un filamento mi serra la caviglia, viscido e forte, e mi tira indietro."
+ },
+ "FU-015b": {
+  "sorgente": "364a4d051f55de5c6c797428d6e6cdd1ba86fa99c1c7b13ec5b391ccd6b39e7e",
+  "testo": "Il faro, al massimo, li chiama tutti."
+ },
+ "FU-015c": {
+  "sorgente": "84a24449588683d9eff911f92a93b594cfe64d5552545964dc18145f4e24fd5f",
+  "testo": "Posso strapparmi via, o trovare un'altra strada."
+ },
+ "FU-016": {
+  "sorgente": "03343f25f368468c8ae2325f8e4c9d3decf9da0f107b8f1a0755319648986bfa",
+  "testo": "Do un calcio all'indietro con lo stivale, strappo la fibra che mi tiene e mi butto verso la gola di mezzo, a spinte, senza voltarmi. Mi segue un'ultima frustata, che trova solo la suola."
+ },
+ "FU-017": {
+  "sorgente": "879876e1bc625042f8091df00491d006cec3c54c2f2ad47b382a4c3437856579",
+  "testo": "Accendo la taglierina e taglio la fibra che mi tiene. Le altre sentono il calore del getto e arrivano tutte insieme: mi butto verso la gola di mezzo prima che mi trovino."
+ },
+ "FU-018": {
+  "sorgente": "3da93ac6dd31ac1dd3118e52516eeb039e54c4ae089f889baa032350732c5d56",
+  "testo": "Qui non mi tiene niente."
+ },
+ "FU-019": {
+  "sorgente": "1e9263de5b325202488f92899eed3dccaad3e4ff3566ff1fb4612a30929bf496",
+  "testo": "Non c'è niente da strappare."
+ },
+ "FU-020": {
+  "sorgente": "94c1bc12513157e23ed3a17c7c0b18a10adfba2bf4f0290b99eb59f63eba773e",
+  "testo": "Gola. Su. Su."
+ },
+ "FU-021": {
+  "sorgente": "53f94ebe0db3bf7a96cdd121520aec3ac525448e1a747ac596167f21291cc56c",
+  "testo": "La gola di mezzo trema e si stringe, e le venature si accendono tutte insieme di un verde malato, che va e viene a scatti. Sopra, il vestibolo. Sotto, il groviglio."
+ },
+ "FU-022a": {
+  "sorgente": "e7e0215b3fbf118ce7fda9d61526e92cdd1a8ace4e983775a26571c6783a5e15",
+  "testo": "Nella cuffia torna la voce dei nomi, una parola dopo l'altra, senza fretta. È l'Ingegnere. Sta ancora dicendo i nomi."
+ },
+ "FU-022b": {
+  "sorgente": "cc51ab8fc386272a7364f6a30bf0ba574142730a17a27f257fa7d584230aa517",
+  "testo": "Nella cuffia torna la voce dei nomi, una parola dopo l'altra, senza fretta."
+ },
+ "FU-022c": {
+  "sorgente": "5ea6b347f89064fc6db77690b292180e459112f8af84510e3a52004cb474cebd",
+  "testo": "Nella cuffia entra una voce bassa, paziente, che dice nomi, una parola dopo l'altra, senza fretta. È l'Ingegnere. Sta ancora dicendo i nomi."
+ },
+ "FU-022d": {
+  "sorgente": "64962449c194aa145e60d92e0d58c65365d4707ea8e47b858fde78d53cd629da",
+  "testo": "Nella cuffia entra una voce bassa, paziente, che dice nomi, una parola dopo l'altra, senza fretta."
+ },
+ "FU-023": {
+  "sorgente": "f6d20100dbd1450abdc5ab9775ce8e5d9265dac14abe2bab38c448e7e1d0295e",
+  "testo": "Sotto di me, nella gola, la voce dei nomi tace a metà di un nome."
+ },
+ "FU-024": {
+  "sorgente": "e30721b5a53b2d12f9717c4916b11445bc43bd5966fd136e8da5e5274992e779",
+  "testo": "Mi fermo. Lascio che la voce vada avanti, e la cifra dell'aria scende con lei. Dice i nomi uno per uno, e io li ascolto anche se non ne capisco nessuno. Poi l'elenco finisce, e la voce, dopo una pausa, ne dice uno in più, più piano degli altri. Il traduttore scrive la sua riga di sempre, nome proprio, intraducibile. Ma io lo so, di chi è. È il suo."
+ },
+ "FU-025": {
+  "sorgente": "b099f71c0e98188bcc278f1368bc1197ff4244b3da567c044ef9d68d2b1eef97",
+  "testo": "Il brusio, e sotto il brusio un ritmo lento, con la cadenza di un elenco."
+ },
+ "FU-026": {
+  "sorgente": "5a91ecfb8019accf2fd6f9bee57a110478655edb5b6624c87be3c36a66d99371",
+  "testo": "Vestibolo. La nicchia. Est."
+ },
+ "FU-027a": {
+  "sorgente": "71f0e468c4d865822faeaa64e3a27b7f82789b9e63c7be50ab43705d159a88d1",
+  "testo": "Il vestibolo trema. A ovest la gola larga è crollata: dove c'era il passaggio per il corridoio c'è un tappo di materia schiacciata. A est la porta interna è aperta sulla camera; sotto, la gola di mezzo."
+ },
+ "FU-027b": {
+  "sorgente": "3f2f2553587105500fe1d2d216dc097e95839ecf548e24077069ee9510fba90b",
+  "testo": "Dalla nicchia il brusio sale, uguale a sempre."
+ },
+ "FU-027c": {
+  "sorgente": "a75f2ce8672284b9ee648a6932a9167be5a819cd93ea9221c0c1fea0f9ae02de",
+  "testo": "Accanto alla nicchia vuota le voci si sentono una per una, e una ripete piano."
+ },
+ "FU-027d": {
+  "sorgente": "febc71bf243b5d6744a48353df7e316cec629694d2a93e2e020bd1acd3ad7223",
+  "testo": "È il tecnico di carico, ancora alle sue capsule."
+ },
+ "FU-027e": {
+  "sorgente": "9e5c4ab748db2080a1fe7897afd660a33b312a92753290ad898fceaee59fea60",
+  "testo": "Il brusio nella mano sale di colpo, e l'arnese tira verso le pareti, come se le voci volessero tornarci."
+ },
+ "FU-028": {
+  "sorgente": "6a59c4e0be8523942b60ef16cafe8147ce6fc07ee4658666a7a1b998ada28de2",
+  "testo": "La gola larga è crollata. Di là non c'è più niente."
+ },
+ "FU-029": {
+  "sorgente": "06400043f72003f3fd7d6bda63afe52cfe8532ad8a085cab1d83ed066bf47d94",
+  "testo": "Camera. Sopra, la luce gialla. Su."
+ },
+ "FU-030": {
+  "sorgente": "fc5da5ee2e889beb7eced7ddab42ddfbfab14105f6c8e9b4f10a330ffa1ed4b1",
+  "testo": "La camera trema. Sopra di me la parete si è riaperta: il varco, e in fondo al varco la luce gialla del boccaporto. Dal bordo pende ancora il resto del mio cavo di sicurezza."
+ },
+ "FU-031": {
+  "sorgente": "fb96cda40861881d13a59b09daca2032289b6cb11f0645b46ffd5c8096f55a23",
+  "testo": "Fuori. Le funi. Il boccaporto. Dentro."
+ },
+ "FU-032": {
+  "sorgente": "524c38d8cc524fc220161566096d111bc8e54ac01c5f4863976404a344fb787b",
+  "testo": "Sono fuori. Lo scafo nero trema sotto i magneti degli stivali, e le funi degli arpioni vibrano come corde tese. Il boccaporto della Santa Maria è lì, con la sua luce gialla: dentro."
+ },
+ "FU-033a": {
+  "sorgente": "ec5206e532af2964a94a2c8497f16e21ecefc7b9a86708ccde05c3a4703ad727",
+  "testo": "Nella cuffia entra il canale della Santa Maria: il boccaporto è a pochi metri, e la tuta lo aggancia da sola. Yusuf."
+ },
+ "FU-033b": {
+  "sorgente": "c7ce19fef6d95fb04112466c5bf69325aa9e95ddb9077898053305c6f1decf66",
+  "testo": "Aspetta."
+ },
+ "FU-033c": {
+  "sorgente": "510974aa0aa4ae3468abe489829f4719aba9a6cd944f28342a115f94cdcb7034",
+  "testo": "Una pausa, e dietro di lui il magazzino."
+ },
+ "FU-033d": {
+  "sorgente": "ee66ff2cee68b78f1155257c84a66f2b6805f1040f374eb1b2a3ae3708b72752",
+  "testo": "Non rispondo. Il fiato mi serve per arrivarci."
+ },
+ "FU-034": {
+  "sorgente": "1df9d1c1e7ac0b375d40736cb208017679e885729c4053947cb9502df06d7704",
+  "testo": "La stiva della Santa Maria, vuota, con la sua luce gialla di servizio."
+ },
+ "FU-035": {
+  "sorgente": "0bce7f383c7f5eb9eb6ae4c84f67194baa84ec495a8cbf7b477be3f0d6cc3b50",
+  "testo": "L'elenco è finito. Dopo l'ultimo nome, nella cuffia resta solo il brusio."
+ },
+ "FU-036": {
+  "sorgente": "d8ceda850dac0b5c373c7c050fc1673b17ac65601464835202357598a22064e0",
+  "testo": "La voce non riprende: si è fermata a metà di un nome."
+ },
+ "FU-037": {
+  "sorgente": "3df10d1910d5af7e179c5dfdaf40eb12d75c1e6cd92dbb5fe64d0c212339c83b",
+  "testo": "Accanto al sostegno il pavimento si è aperto su una gola che scende, ripida e nera."
+ },
  "IN-001": {
   "sorgente": "4e3addec7f22b66aea3f6eb854f7e377ac4ae8f76bf01e815ea23dc387536fe9",
   "testo": "Sono fuori. Le funi degli arpioni corrono tese fra le due navi, e il mio cavo di sicurezza si srotola dal boccaporto alle mie spalle. Sotto i magneti degli stivali c'è lo scafo nero: liscio, senza una vite, senza una linea, come colato in un pezzo solo. Ci ho girato intorno con la Santa Maria cercando un portello, un punto qualunque che dicesse si entra di qui. Non c'è. Finché tengo un piede sulla rampa sento il reattore nelle ossa; sullo scafo nero, più niente. Dentro, alle mie spalle, il boccaporto."
@@ -622,6 +830,10 @@
  "ME-027": {
   "sorgente": "02d61e7880928b4029b327de316bcf00c622cb7288f408c78a781b8d79debf70",
   "testo": "Un disco di pietra nera, spesso una decina di centimetri. Sulla faccia superiore, tre soli incisi a triangolo; il più grande adesso è a sinistra."
+ },
+ "ME-029": {
+  "sorgente": "58d622fd4b2aa6358800b231e1997a2aec63f5d11e413c24dce788a4b04a6099",
+  "testo": "Libero il disco di pietra incastrato nel meccanismo del proiettore. Il proiettore non si ripara, ma il disco, coperto di incisioni come quelle dell'altare, adesso ce l'ho io."
  },
  "ME-030": {
   "sorgente": "baa82bd8193faccbe87306827b54d1f84fdddbbc5394341924a252aaa9a9500f",
@@ -1266,6 +1478,10 @@
  "SM-076": {
   "sorgente": "f846ca82946e11b8e8f9da797cfacb509dc70bb611b1edbfe0c08cf3c4c82645",
   "testo": "Ganci, ripiani, la cinghia per la tuta. Lì sopra c'è tutto quello che serve per uscire."
+ },
+ "SM-077": {
+  "sorgente": "014848f08f1ed4e9a4d88542a0b2bb97e1707f7320649526a8009240b7724389",
+  "testo": "Un vecchio lettore di ebook, lo schermo incrinato ma ancora acceso. Mostra il titolo di un'avventura testuale italiana: «…sione Sconosciuta». Qualcuno ci ha giocato, su questa nave, prima di me."
  },
  "SM-078a": {
   "sorgente": "84755cb67f4b75827ec08bcb9b0facaf755d6fdefe817f9bb93626e4e68e1318",

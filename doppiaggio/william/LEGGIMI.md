@@ -124,3 +124,8 @@ rifare. Lo stesso giorno il capitolo dei finali è diventato **una presa per ogn
 dalla tabella del gioco, con la riga del registro di bordo): le prese in tutto sono 655, e siamo a **444 su 655, il 67,8 %, il
 74,0 % delle parole**. Il PDF ha le 211 da registrare, con `ME-029` e `SM-077` nel testo nuovo; il rapporto è quello del 23
 dicembre. Sono questi da mandare a Leonardo.
+
+Il 1° gennaio 2027 sono entrate `FU-001`…`FU-037` (la fuga) e `ME-029` e `SM-077`, rifatte con il testo nuovo: **498 su 655, il
+76,0 %, l’81,1 % delle parole**. I cinque atti sono completi e da rifare non c’è niente. Restano 157 prese: i finali, la matrice, le
+echi, l’aria, quelle di «Dappertutto». L’autore ha ascoltato i punti dubbi: «tutti perfetti». Il copione e il rapporto nuovi si
+fanno dopo le sue due decisioni sul copione (documento 31, «La consegna del 1° gennaio 2027»).

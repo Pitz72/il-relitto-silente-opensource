@@ -633,6 +633,16 @@
 ]
 },
 {
+"id": "SM-077",
+"file": "SM-077",
+"tipo": "descrizione",
+"parti": [
+"un vecchio lettore di ebook lo schermo incrinato ma ancora acceso mostra il titolo di un avventura testuale italiana",
+"sione sconosciuta",
+"qualcuno ci ha giocato su questa nave prima di me"
+]
+},
+{
 "id": "SM-078a",
 "file": "SM-078a",
 "tipo": "descrizione",
@@ -3437,6 +3447,14 @@
 ]
 },
 {
+"id": "ME-029",
+"file": "ME-029",
+"tipo": "risposta",
+"parti": [
+"libero il disco di pietra incastrato nel meccanismo del proiettore il proiettore non si ripara ma il disco coperto di incisioni come quelle dell altare adesso ce l ho io"
+]
+},
+{
 "id": "ME-030",
 "file": "ME-030",
 "tipo": "risposta",
@@ -4385,6 +4403,467 @@
 ]
 },
 {
+"id": "FU-001",
+"file": "FU-001",
+"tipo": "evento",
+"parti": [
+"la nave trema sotto i miei piedi le linee del pavimento si spengono una dopo l altra e accanto al sostegno il pavimento si è aperto su una gola che scende sul visore la cifra dell aria ha cominciato a scendere da sola"
+]
+},
+{
+"id": "FU-002a",
+"file": "FU-002a",
+"tipo": "risposta",
+"parti": [
+"mi calo nell apertura accanto al sostegno e la gola mi prende"
+]
+},
+{
+"id": "FU-002b",
+"file": "FU-002b",
+"tipo": "risposta",
+"parti": [
+"davanti a me una dopo l altra le venature delle pareti si accendono una luce fredda azzurra senza calore che corre giù e mi aspetta aveva tenuto le luci accese il navarca perché qualcuno trovasse la strada"
+]
+},
+{
+"id": "FU-002c",
+"file": "FU-002c",
+"tipo": "risposta",
+"parti": [
+"è ripida nera e trema il faro mi apre davanti un metro alla volta e dalle pareti cade una polvere fine"
+]
+},
+{
+"id": "FU-002d",
+"file": "FU-002d",
+"tipo": "risposta",
+"parti": [
+"in fondo a ovest sento un fruscio che conosco il groviglio"
+]
+},
+{
+"id": "FU-003a",
+"file": "FU-002a",
+"tipo": "risposta",
+"parti": [
+"mi calo nell apertura accanto al sostegno e la gola mi prende"
+]
+},
+{
+"id": "FU-003b",
+"file": "FU-002b",
+"tipo": "risposta",
+"parti": [
+"davanti a me una dopo l altra le venature delle pareti si accendono una luce fredda azzurra senza calore che corre giù e mi aspetta aveva tenuto le luci accese il navarca perché qualcuno trovasse la strada"
+]
+},
+{
+"id": "FU-003c",
+"file": "FU-002c",
+"tipo": "risposta",
+"parti": [
+"è ripida nera e trema il faro mi apre davanti un metro alla volta e dalle pareti cade una polvere fine"
+]
+},
+{
+"id": "FU-003d",
+"file": "FU-002d",
+"tipo": "risposta",
+"parti": [
+"in fondo a ovest sento un fruscio che conosco il groviglio"
+]
+},
+{
+"id": "FU-004",
+"file": "FU-004",
+"tipo": "demone",
+"parti": [
+"da qualche parte dietro di me qualcosa crolla con un rumore che non arriva lo sento nelle suole"
+]
+},
+{
+"id": "FU-005",
+"file": "FU-005",
+"tipo": "demone",
+"parti": [
+"le pareti si incrinano in lunghe linee verdi come vene che si accendono per l ultima volta"
+]
+},
+{
+"id": "FU-006",
+"file": "FU-006",
+"tipo": "descrizione",
+"parti": [
+"una gola che scende ripida nera e trema il faro mi apre davanti un metro alla volta e dalle pareti cade una polvere fine in fondo a ovest sento un fruscio che conosco il groviglio"
+]
+},
+{
+"id": "FU-007",
+"file": "FU-007",
+"tipo": "descrizione",
+"parti": [
+"gola buio il fruscio in fondo ovest"
+]
+},
+{
+"id": "FU-008",
+"file": "FU-008",
+"tipo": "descrizione",
+"parti": [
+"davanti a me una dopo l altra le venature delle pareti si accendono una luce fredda azzurra senza calore che corre giù per la gola e mi aspetta aveva tenuto le luci accese il navarca perché qualcuno trovasse la strada in fondo a ovest il fruscio del groviglio"
+]
+},
+{
+"id": "FU-009a",
+"file": "FU-009a",
+"tipo": "descrizione",
+"parti": [
+"una rete fine sotto la superficie accesa di una luce fredda che va avanti a me"
+]
+},
+{
+"id": "FU-009b",
+"file": "FU-009b",
+"tipo": "descrizione",
+"parti": [
+"una rete fine sotto la superficie spenta"
+]
+},
+{
+"id": "FU-010",
+"file": "FU-010",
+"tipo": "risposta",
+"parti": [
+"dietro di me la gola è crollata non c è più un sopra"
+]
+},
+{
+"id": "FU-011",
+"file": "FU-011",
+"tipo": "descrizione",
+"parti": [
+"teche il groviglio sveglio le pareti fredde su"
+]
+},
+{
+"id": "FU-012",
+"file": "FU-012",
+"tipo": "descrizione",
+"parti": [
+"le venature accese del navarca corrono lungo le pareti sopra le teche chiuse fino all imbocco della gola di mezzo una strada di luce fredda il groviglio è sveglio e si muove in tutta la sala ma quella luce non la sente su la gola di mezzo a ovest il vivaio a est la gola da cui sono arrivato"
+]
+},
+{
+"id": "FU-013",
+"file": "FU-013",
+"tipo": "descrizione",
+"parti": [
+"il bengala brucia rosso in mezzo alla sala e tutto il groviglio sveglio gli sta addosso la strada verso la gola di mezzo è libera finché dura su la gola a ovest il vivaio a est la gola da cui sono arrivato"
+]
+},
+{
+"id": "FU-014",
+"file": "FU-014",
+"tipo": "descrizione",
+"parti": [
+"la sala delle teche sveglia il campo è caduto del tutto il groviglio si muove dappertutto a frustate molli e cieche e cerca il caldo lungo le pareti le teche chiuse bianche di brina su in fondo alla sala l imbocco della gola di mezzo a ovest il vivaio a est la gola da cui sono arrivato"
+]
+},
+{
+"id": "FU-015a",
+"file": "FU-015a",
+"tipo": "risposta",
+"parti": [
+"un filamento mi serra la caviglia viscido e forte e mi tira indietro"
+]
+},
+{
+"id": "FU-015b",
+"file": "FU-015b",
+"tipo": "risposta",
+"parti": [
+"il faro al massimo li chiama tutti"
+]
+},
+{
+"id": "FU-015c",
+"file": "FU-015c",
+"tipo": "risposta",
+"parti": [
+"posso strapparmi via o trovare un altra strada"
+]
+},
+{
+"id": "FU-016",
+"file": "FU-016",
+"tipo": "risposta",
+"parti": [
+"do un calcio all indietro con lo stivale strappo la fibra che mi tiene e mi butto verso la gola di mezzo a spinte senza voltarmi mi segue un ultima frustata che trova solo la suola"
+]
+},
+{
+"id": "FU-017",
+"file": "FU-017",
+"tipo": "risposta",
+"parti": [
+"accendo la taglierina e taglio la fibra che mi tiene le altre sentono il calore del getto e arrivano tutte insieme mi butto verso la gola di mezzo prima che mi trovino"
+]
+},
+{
+"id": "FU-018",
+"file": "FU-018",
+"tipo": "risposta",
+"parti": [
+"qui non mi tiene niente"
+]
+},
+{
+"id": "FU-019",
+"file": "FU-019",
+"tipo": "risposta",
+"parti": [
+"non c è niente da strappare"
+]
+},
+{
+"id": "FU-020",
+"file": "FU-020",
+"tipo": "descrizione",
+"parti": [
+"gola su su"
+]
+},
+{
+"id": "FU-021",
+"file": "FU-021",
+"tipo": "descrizione",
+"parti": [
+"la gola di mezzo trema e si stringe e le venature si accendono tutte insieme di un verde malato che va e viene a scatti sopra il vestibolo sotto il groviglio"
+]
+},
+{
+"id": "FU-022a",
+"file": "FU-022a",
+"tipo": "evento",
+"parti": [
+"nella cuffia torna la voce dei nomi una parola dopo l altra senza fretta è l ingegnere sta ancora dicendo i nomi"
+]
+},
+{
+"id": "FU-022b",
+"file": "FU-022b",
+"tipo": "evento",
+"parti": [
+"nella cuffia torna la voce dei nomi una parola dopo l altra senza fretta"
+]
+},
+{
+"id": "FU-022c",
+"file": "FU-022c",
+"tipo": "evento",
+"parti": [
+"nella cuffia entra una voce bassa paziente che dice nomi una parola dopo l altra senza fretta è l ingegnere sta ancora dicendo i nomi"
+]
+},
+{
+"id": "FU-022d",
+"file": "FU-022d",
+"tipo": "evento",
+"parti": [
+"nella cuffia entra una voce bassa paziente che dice nomi una parola dopo l altra senza fretta"
+]
+},
+{
+"id": "FU-023",
+"file": "FU-023",
+"tipo": "evento",
+"parti": [
+"sotto di me nella gola la voce dei nomi tace a metà di un nome"
+]
+},
+{
+"id": "FU-024",
+"file": "FU-024",
+"tipo": "risposta",
+"parti": [
+"mi fermo lascio che la voce vada avanti e la cifra dell aria scende con lei dice i nomi uno per uno e io li ascolto anche se non ne capisco nessuno poi l elenco finisce e la voce dopo una pausa ne dice uno in più più piano degli altri il traduttore scrive la sua riga di sempre nome proprio intraducibile ma io lo so di chi è è il suo"
+]
+},
+{
+"id": "FU-025",
+"file": "FU-025",
+"tipo": "risposta",
+"parti": [
+"il brusio e sotto il brusio un ritmo lento con la cadenza di un elenco"
+]
+},
+{
+"id": "FU-026",
+"file": "FU-026",
+"tipo": "descrizione",
+"parti": [
+"vestibolo la nicchia est"
+]
+},
+{
+"id": "FU-027a",
+"file": "FU-027a",
+"tipo": "descrizione",
+"parti": [
+"il vestibolo trema a ovest la gola larga è crollata dove c era il passaggio per il corridoio c è un tappo di materia schiacciata a est la porta interna è aperta sulla camera sotto la gola di mezzo"
+]
+},
+{
+"id": "FU-027b",
+"file": "FU-027b",
+"tipo": "descrizione",
+"parti": [
+"dalla nicchia il brusio sale uguale a sempre"
+]
+},
+{
+"id": "FU-027c",
+"file": "FU-027c",
+"tipo": "descrizione",
+"parti": [
+"accanto alla nicchia vuota le voci si sentono una per una e una ripete",
+"piano"
+],
+"file_parti": [
+"FU-027c-p1",
+"FU-027c-p2"
+]
+},
+{
+"id": "FU-027d",
+"file": "FU-027d",
+"tipo": "descrizione",
+"parti": [
+"è il tecnico di carico ancora alle sue capsule"
+]
+},
+{
+"id": "FU-027e",
+"file": "FU-027e",
+"tipo": "descrizione",
+"parti": [
+"il brusio nella mano sale di colpo e l arnese tira verso le pareti come se le voci volessero tornarci"
+]
+},
+{
+"id": "FU-028",
+"file": "FU-028",
+"tipo": "risposta",
+"parti": [
+"la gola larga è crollata di là non c è più niente"
+]
+},
+{
+"id": "FU-029",
+"file": "FU-029",
+"tipo": "descrizione",
+"parti": [
+"camera sopra la luce gialla su"
+]
+},
+{
+"id": "FU-030",
+"file": "FU-030",
+"tipo": "descrizione",
+"parti": [
+"la camera trema sopra di me la parete si è riaperta il varco e in fondo al varco la luce gialla del boccaporto dal bordo pende ancora il resto del mio cavo di sicurezza"
+]
+},
+{
+"id": "FU-031",
+"file": "FU-031",
+"tipo": "descrizione",
+"parti": [
+"fuori le funi il boccaporto dentro"
+]
+},
+{
+"id": "FU-032",
+"file": "FU-032",
+"tipo": "descrizione",
+"parti": [
+"sono fuori lo scafo nero trema sotto i magneti degli stivali e le funi degli arpioni vibrano come corde tese il boccaporto della santa maria è lì con la sua luce gialla dentro"
+]
+},
+{
+"id": "FU-033a",
+"file": "FU-033a",
+"tipo": "evento",
+"parti": [
+"nella cuffia entra il canale della santa maria il boccaporto è a pochi metri e la tuta lo aggancia da sola yusuf"
+]
+},
+{
+"id": "FU-033b",
+"file": "FU-033b",
+"tipo": "evento",
+"parti": [
+"aspetta"
+]
+},
+{
+"id": "FU-033c",
+"file": "FU-033c",
+"tipo": "evento",
+"parti": [
+"una pausa e dietro di lui il magazzino"
+]
+},
+{
+"id": "FU-033d",
+"file": "FU-033d",
+"tipo": "evento",
+"parti": [
+"non rispondo il fiato mi serve per arrivarci"
+]
+},
+{
+"id": "FU-034",
+"file": "FU-034",
+"tipo": "descrizione",
+"parti": [
+"la stiva della santa maria vuota con la sua luce gialla di servizio"
+]
+},
+{
+"id": "FU-035",
+"file": "FU-035",
+"tipo": "risposta",
+"parti": [
+"l elenco è finito dopo l ultimo nome nella cuffia resta solo il brusio"
+]
+},
+{
+"id": "FU-036",
+"file": "FU-036",
+"tipo": "risposta",
+"parti": [
+"la voce non riprende si è fermata a metà di un nome"
+]
+},
+{
+"id": "FU-037",
+"file": "FU-037",
+"tipo": "descrizione",
+"parti": [
+"accanto al sostegno il pavimento si è aperto su una gola che scende ripida e nera"
+]
+},
+{
+"id": "FU-038",
+"file": "FU-017",
+"tipo": "risposta",
+"parti": [
+"accendo la taglierina e taglio la fibra che mi tiene le altre sentono il calore del getto e arrivano tutte insieme mi butto verso la gola di mezzo prima che mi trovino"
+]
+},
+{
 "id": "EC-004",
 "file": "IN-077",
 "tipo": "risposta",
@@ -4563,16 +5042,6 @@
 ],
 "muti": [
 [
-"accanto al sostegno il pavimento si è aperto su una gola che scende ripida e nera"
-],
-[
-"accanto alla nicchia vuota le voci si sentono una per una e una ripete",
-"piano"
-],
-[
-"accendo la taglierina e taglio la fibra che mi tiene le altre sentono il calore del getto e arrivano tutte insieme mi butto verso la gola di mezzo prima che mi trovino"
-],
-[
 "affiorano poche parole e fra queste un pronome che torna",
 "io io che ho inciso",
 "l ultima",
@@ -4585,16 +5054,7 @@
 "ascolto niente a parte il mio fiato"
 ],
 [
-"aspetta"
-],
-[
-"camera sopra la luce gialla su"
-],
-[
 "colonne di simboli e di numeri la matrice riconosce che sono numeri e si ferma lì"
-],
-[
-"da qualche parte dietro di me qualcosa crolla con un rumore che non arriva lo sento nelle suole"
 ],
 [
 "da qualche parte nella nave qualcosa si assesta con un gemito lungo e basso che mi arriva nei denti prima che nelle cuffie resto fermo ad ascoltare ma non ne segue un altro"
@@ -4603,38 +5063,14 @@
 "da qualche parte una domanda ha smesso di ricominciare"
 ],
 [
-"dalla nicchia il brusio sale uguale a sempre"
-],
-[
-"davanti a me una dopo l altra le venature delle pareti si accendono una luce fredda azzurra senza calore che corre giù e mi aspetta aveva tenuto le luci accese il navarca perché qualcuno trovasse la strada"
-],
-[
-"davanti a me una dopo l altra le venature delle pareti si accendono una luce fredda azzurra senza calore che corre giù per la gola e mi aspetta aveva tenuto le luci accese il navarca perché qualcuno trovasse la strada in fondo a ovest il fruscio del groviglio"
-],
-[
-"dietro di me la gola è crollata non c è più un sopra"
-],
-[
 "dietro l eco del navarca intuisco un secondo strato più privato il sintonizzatore non riesce a fissarlo manca qualcosa qui che lo tenga ancorato qualcosa che era suo"
-],
-[
-"do un calcio all indietro con lo stivale strappo la fibra che mi tiene e mi butto verso la gola di mezzo a spinte senza voltarmi mi segue un ultima frustata che trova solo la suola"
 ],
 [
 "fra centocinquant anni forse qualcuno passerà di qui con un faro acceso e si chinerà a leggere"
 ],
 [
-"fuori le funi il boccaporto dentro"
-],
-[
 "gli archivi si leggono interi un globo in disparte contiene un messaggio solo lasciato aperto per chi sarebbe venuto",
 "non leggerci tutti non potresti e non devi leggine uno e portalo via con te ne basta uno perché non sia stato invano"
-],
-[
-"gola buio il fruscio in fondo ovest"
-],
-[
-"gola su su"
 ],
 [
 "ho rifatto la strada di un altro dalla giuntura alla serra e anche il mezzo metro che a lui è mancato"
@@ -4650,15 +5086,6 @@
 "i globi girano troppo in fretta perché la matrice li agganci per un istante un simbolo si ferma quasi leggibile poi si scioglie di nuovo nel flusso e dietro ne arrivano altri cento"
 ],
 [
-"il bengala brucia rosso in mezzo alla sala e tutto il groviglio sveglio gli sta addosso la strada verso la gola di mezzo è libera finché dura su la gola a ovest il vivaio a est la gola da cui sono arrivato"
-],
-[
-"il brusio e sotto il brusio un ritmo lento con la cadenza di un elenco"
-],
-[
-"il brusio nella mano sale di colpo e l arnese tira verso le pareti come se le voci volessero tornarci"
-],
-[
 "il cilindro l ho già letto"
 ],
 [
@@ -4666,9 +5093,6 @@
 ],
 [
 "il cristallo non contiene storia in testa c è una registrazione breve l ultima prima che l archivio crollasse dietro qualcosa che la matrice non sa aprire una voce calma stanca fino in fondo"
-],
-[
-"il faro al massimo li chiama tutti"
 ],
 [
 "il fregio si apre del tutto",
@@ -4737,12 +5161,6 @@
 "il sintonizzatore torna sull eco già nota ma non si ferma la frequenza scende sotto la soglia di prima e dal fondo viene su un secondo strato più nudo lo xeno botanico con un filo di voce più fermo"
 ],
 [
-"il vestibolo trema a ovest la gola larga è crollata dove c era il passaggio per il corridoio c è un tappo di materia schiacciata a est la porta interna è aperta sulla camera sotto la gola di mezzo"
-],
-[
-"in fondo a ovest sento un fruscio che conosco il groviglio"
-],
-[
 "in testa al cristallo l ultima voce dell archivista",
 "dietro qualcosa che la matrice non sa aprire"
 ],
@@ -4757,13 +5175,7 @@
 "intorno nel buio il groviglio si avvicina piano al poco calore che mi resta"
 ],
 [
-"l elenco è finito dopo l ultimo nome nella cuffia resta solo il brusio"
-],
-[
 "l ultima eco di questo cristallo l ho già estratta non c è altro"
-],
-[
-"la camera trema sopra di me la parete si è riaperta il varco e in fondo al varco la luce gialla del boccaporto dal bordo pende ancora il resto del mio cavo di sicurezza"
 ],
 [
 "la cifra sul visore è a zero e il visore non ha più niente da dirmi"
@@ -4784,28 +5196,13 @@
 "l ultimo glifo la matrice non lo prende ancora"
 ],
 [
-"la gola di mezzo trema e si stringe e le venature si accendono tutte insieme di un verde malato che va e viene a scatti sopra il vestibolo sotto il groviglio"
-],
-[
-"la gola larga è crollata di là non c è più niente"
-],
-[
 "la matrice cerca un testo e non lo trova non c è niente da tradurre è un sole"
 ],
 [
 "la matrice è già più avanti di questa lastra ma il frammento lo legge lo stesso"
 ],
 [
-"la nave trema sotto i miei piedi le linee del pavimento si spengono una dopo l altra e accanto al sostegno il pavimento si è aperto su una gola che scende sul visore la cifra dell aria ha cominciato a scendere da sola"
-],
-[
-"la sala delle teche sveglia il campo è caduto del tutto il groviglio si muove dappertutto a frustate molli e cieche e cerca il caldo lungo le pareti le teche chiuse bianche di brina su in fondo alla sala l imbocco della gola di mezzo a ovest il vivaio a est la gola da cui sono arrivato"
-],
-[
 "la stele l ho già letta"
-],
-[
-"la stiva della santa maria vuota con la sua luce gialla di servizio"
 ],
 [
 "la tuta riapre i canali secondari e mi restituisce il faro"
@@ -4824,17 +5221,8 @@
 "la voce giovane è ancora agganciata"
 ],
 [
-"la voce non riprende si è fermata a metà di un nome"
-],
-[
 "le annotazioni si aprono lungo la rotta segnavia un conto alla rovescia di cicli che nessuno avrebbe visto finire le coordinate della partenza presso i tre soli e accanto al mio sole finalmente la parola ripetuta",
 "giardino qui se da qualche parte"
-],
-[
-"le pareti si incrinano in lunghe linee verdi come vene che si accendono per l ultima volta"
-],
-[
-"le venature accese del navarca corrono lungo le pareti sopra le teche chiuse fino all imbocco della gola di mezzo una strada di luce fredda il groviglio è sveglio e si muove in tutta la sala ma quella luce non la sente su la gola di mezzo a ovest il vivaio a est la gola da cui sono arrivato"
 ],
 [
 "le voci le ho lasciate laggiù ai piedi di chi le aveva"
@@ -4849,9 +5237,6 @@
 "giardino qui se da qualche parte",
 "e proprio sopra il mio sole in una grafia più piccola aggiunta dopo una riga senza numeri",
 "non torneremo a vedere se è fiorito va bene così"
-],
-[
-"libero il disco di pietra incastrato nel meccanismo del proiettore il proiettore non si ripara ma il disco coperto di incisioni come quelle dell altare adesso ce l ho io"
 ],
 [
 "lo scafo mi vibra sotto i piedi una volta sola lontano dietro le pareti sistemi spenti da sempre tornano a respirare uno dopo l altro e per la prima volta sento la nave lavorare"
@@ -4876,12 +5261,6 @@
 "mi accorgo di avere il pugno chiuso e non so da quanto lo apro dentro c è il seme scuro piccolo di nessun valore per nessun compratore al mondo e allora come se aspettasse proprio questo dentro il seme si accende un battito di luce verde si spegne torna"
 ],
 [
-"mi calo nell apertura accanto al sostegno e la gola mi prende"
-],
-[
-"mi fermo lascio che la voce vada avanti e la cifra dell aria scende con lei dice i nomi uno per uno e io li ascolto anche se non ne capisco nessuno poi l elenco finisce e la voce dopo una pausa ne dice uno in più più piano degli altri il traduttore scrive la sua riga di sempre nome proprio intraducibile ma io lo so di chi è è il suo"
-],
-[
 "mi guardo le mani sono vuote lo scanner non ha registrazioni il radar non ha tracce il visore ha la cifra dell aria che ho consumato e nessuna spiegazione"
 ],
 [
@@ -4899,22 +5278,7 @@
 "seminare comunque"
 ],
 [
-"nella cuffia entra il canale della santa maria il boccaporto è a pochi metri e la tuta lo aggancia da sola yusuf"
-],
-[
-"nella cuffia entra una voce bassa paziente che dice nomi una parola dopo l altra senza fretta"
-],
-[
-"nella cuffia entra una voce bassa paziente che dice nomi una parola dopo l altra senza fretta è l ingegnere sta ancora dicendo i nomi"
-],
-[
 "nella cuffia il brusio cala fino quasi a sparire come una sala piena che smette di parlare quando entro poi riprende"
-],
-[
-"nella cuffia torna la voce dei nomi una parola dopo l altra senza fretta"
-],
-[
-"nella cuffia torna la voce dei nomi una parola dopo l altra senza fretta è l ingegnere sta ancora dicendo i nomi"
 ],
 [
 "nella mano il brusio continua le voci hanno bevuto anche l ultima aria e vanno avanti senza di me"
@@ -4932,16 +5296,10 @@
 "non c è nessuno a cui dirlo e il silenzio della plancia per la prima volta non mi basta lo appoggio sul ripiano proprio davanti alla poltrona in un punto dove mi cadrà l occhio ogni volta prima o poi gli troverò un posto più sicuro una teca qualcosa di stagno alla prima sosta sblocco i comandi rimetto in asse i giroscopi do mezza spinta di prua il reattore ricomincia a cantare il suo re sotto il pavimento nel seme la luce verde batte a tempo due cose che non si sono mai conosciute tengono la stessa nota e nessuno le sente tranne me basta così"
 ],
 [
-"non c è niente da strappare"
-],
-[
 "non c è niente da tradurre qui è tutto nella mia lingua"
 ],
 [
 "non ho niente con cui incidere resto con le mani in grembo e va bene anche così"
-],
-[
-"non rispondo il fiato mi serve per arrivarci"
 ],
 [
 "passo il guanto piano perché su questa nave le cose a volte rispondono non succede niente"
@@ -4971,9 +5329,6 @@
 "poi lo sento un brusio che viene da giù dalla stiva dove ho lasciato il risuonatore la nave non c è più ma le sue voci sì tutte insieme yusuf richiama prima che io lo chiami ha già un compratore su ganimede uno che paga e non chiede da dove arriva la roba quando chiudo il margine sul quadrante è verde per la prima volta in un anno la notte in stiva il risuonatore continua a dire nomi il seme è rimasto su una nave che non c è più"
 ],
 [
-"posso strapparmi via o trovare un altra strada"
-],
-[
 "provo a leggere i glifi accanto a ogni scena la matrice restituisce soltanto forme linee che si rincorrono spirali un ritmo le immagini parlano tre soli semi di luce navi in partenza ma le parole restano chiuse mi serve altro materiale"
 ],
 [
@@ -4985,9 +5340,6 @@
 "non il mondo ma l idea",
 "affidare",
 "il senso intero ancora mi sfugge ma le parole messe in fila fanno una frase spezzata che qualcuno ha voluto lasciare"
-],
-[
-"qui non mi tiene niente"
 ],
 [
 "quote di attecchimento percentuali una per ogni seme decine di righe quasi tutte vicine allo zero"
@@ -5031,13 +5383,7 @@
 "soltanto un residuo statico queste voci le ho già sentite"
 ],
 [
-"sono fuori lo scafo nero trema sotto i magneti degli stivali e le funi degli arpioni vibrano come corde tese il boccaporto della santa maria è lì con la sua luce gialla dentro"
-],
-[
 "sotto di me la nave trema e poi dopo tanto tempo si muove mi porta con sé"
-],
-[
-"sotto di me nella gola la voce dei nomi tace a metà di un nome"
 ],
 [
 "sotto il pavimento il reattore tiene il suo re e per la prima volta lo sento è lo stesso del sonaglio nella cella del piccolo"
@@ -5081,29 +5427,6 @@
 "sul bordo del visore la cifra passa all ambra"
 ],
 [
-"teche il groviglio sveglio le pareti fredde su"
-],
-[
-"un filamento mi serra la caviglia viscido e forte e mi tira indietro"
-],
-[
-"un vecchio lettore di ebook lo schermo incrinato ma ancora acceso mostra il titolo di un avventura testuale italiana",
-"sione sconosciuta",
-"qualcuno ci ha giocato su questa nave prima di me"
-],
-[
-"una gola che scende ripida nera e trema il faro mi apre davanti un metro alla volta e dalle pareti cade una polvere fine in fondo a ovest sento un fruscio che conosco il groviglio"
-],
-[
-"una pausa e dietro di lui il magazzino"
-],
-[
-"una rete fine sotto la superficie accesa di una luce fredda che va avanti a me"
-],
-[
-"una rete fine sotto la superficie spenta"
-],
-[
 "una riga sola di glifi sul bordo la matrice ne riconosce la forma non il senso"
 ],
 [
@@ -5111,19 +5434,10 @@
 "per chi raccoglie"
 ],
 [
-"vestibolo la nicchia est"
-],
-[
 "yusuf aspetta la mia chiamata non lo chiamerò"
 ],
 [
-"è il tecnico di carico ancora alle sue capsule"
-],
-[
 "è la stessa che nella gola di mezzo non si lasciava spegnere"
-],
-[
-"è ripida nera e trema il faro mi apre davanti un metro alla volta e dalle pareti cade una polvere fine"
 ]
 ]
 }

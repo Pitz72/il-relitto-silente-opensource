@@ -8,8 +8,11 @@ documenti di `progettazione/`.
 
 ## [Non rilasciato]
 
+## [0.2.5-beta.19] - 2027-01-01
+
 ### Per chi gioca
 
+- **William racconta la fuga** (Leonardo Tomassetti), con 52 battute nuove: la nave che trema, il groviglio che lo afferra, la voce dei nomi, la chiamata di Yusuf quando è già sullo scafo. Adesso la sua voce c’è in tutti e cinque gli atti.
 - **Una partita non si perde più per sbaglio**: aprire un salvataggio vecchio, o cominciare da capo, scriveva sopra la partita più avanti. Adesso il gioco tiene da parte le ultime due, e le ritrovi in «Carica».
 - **Se la partita non si salva, il gioco lo dice**: con il disco pieno, o che non risponde, prima di uscire te lo chiede. E in «Carica» si vede quando una partita è finita.
 - **Mentre parli con qualcuno, il mouse arriva a «diario» e «menu»**: per salvare, alzare la voce o ingrandire il testo. «Annulla la conversazione» la riporta a prima che cominciasse, e le parole che non ci stanno si leggono con «continua».
@@ -55,6 +58,7 @@ documenti di `progettazione/`.
 
 ### Aggiunto
 
+- La consegna di Leonardo del 1° gennaio 2027: `FU-001`…`FU-037` (la fuga, 52 prese) e `ME-029` e `SM-077` rifatte con il testo nuovo; controllate con Whisper, preparate da `strumenti/audio/voce_william.py` e provate tutte al loro comando (documento 41, §5). `FU-027c` si divide dove parla il tecnico di carico (`TAGLI`). Le prese nel gioco sono 498 su 655, il 76,0 %, e l’81,1 % delle parole: gli atti sono completi, restano i finali, la matrice, le echi, l’aria.
 - **Il programma vero, provato di nascosto** (revisione 44; `strumenti/programma/`): una copia dell’eseguibile con un identificativo suo, aperta su una scrivania di Windows che non si vede e muta. La finestra sta nello spazio libero anche con la lente di Windows agganciata in alto; con la pagina bloccata la X chiude in tre secondi e l’ultima mossa si scrive; il secondo avvio porta davanti il primo. Non compare niente a chi sta usando il computer.
 - **Nove prove nuove nella pagina vera** (revisione 44; `collaudo/pagina.mjs`), ognuna provata anche sulla pagina di prima, dove cade: le partite da parte, il disco che non risponde e la schermata che si rompe, il colloquio, i 216 pannelli da 1024 × 576 a 2560 × 1080, lo schermo del gioco nella finestra più piccola, l’ipossia (le scritte misurate sui punti dello schermo, con i veli e la grana sopra, e la riga di ogni parola), i titoli di coda, l’uscita con il disco pieno o muto, l’aggiornamento. Le ultime due hanno un processo finto (`collaudo/tauri-finto.mjs`), così la pagina crede di stare nel programma. `collaudo/salvataggi.py` prova «annulla» in 39 punti di una partita e ventidue salvataggi rovinati.
 - **Le prove aprono la pagina vera e la giocano** (revisione 44, PRO-1; `collaudo/pagina.mjs`, `browser.mjs`, il lavoro «La pagina vera» in `prove.yml`). Il motore, la storia e i pezzi della pagina avevano le loro prove, ma nessuna apriva il gioco: messi ventinove guasti in una copia, uno per volta, se ne vedevano due. Adesso la pagina costruita si apre in Edge senza finestra e si gioca con il mouse: i sei finali con i soli pulsanti (il pilota che c’era già, diviso in tre), una partita nuova che si salva e si ritrova con «Continua», le scene dei finali con tutte le loro immagini. Una prova cade anche se la pagina lancia un errore che nessuno raccoglie, o chiede un file che non c’è. Un minuto in locale.
@@ -78,6 +82,7 @@ documenti di `progettazione/`.
 
 ### Cambiato
 
+- **Il rapporto per Leonardo dice quali righe mancano** (`strumenti/audio/rapporto_william_pdf.py`, 1° gennaio 2027): accanto a un capitolo cominciato ci sono le sigle. Quello del 23 dicembre diceva «98 su 99» per l’atto I, senza dire che la riga era `SM-077`, e Leonardo ha dovuto chiederlo.
 - L’opzione «Pellicola dell’apertura» si chiama «Pellicola delle cinematiche», e dice che vale anche per i finali (revisione 44, PAG-15): da dicembre comandava anche quelli.
 - **Il minimo della finestra è 1093 × 614** (era 1280 × 720; revisione 44, PAG-7 e DAT-5): la misura più piccola a cui lo schermo del gioco sta intero, misurata con il testo normale e grande.
 - **I finali nel copione di Leonardo, frase per frase** (`strumenti/audio/copione_william.py`, `copione_pdf.py`, 23 dicembre 2026): il capitolo veniva da `finali.fav`, in 33 prese lunghe, e le scene dei finali hanno una frase per immagine. Ora sono le 71 frasi delle scene, dalla stessa tabella che usa il gioco (`app/src/finali/frasi.ts`; una prova in `racconto.test.ts` le tiene uguali), con la riga del registro di bordo letta da William e, sopra ogni frase, quello che si vede. Un quarto di parole in meno da registrare. Nel gioco non cambia niente.

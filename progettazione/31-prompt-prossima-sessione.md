@@ -22,6 +22,10 @@ Aggiornato il 26 dicembre 2026, nella notte, quando l’autore ha chiuso la sess
 appena riprenderemo il lavoro, domani magari, si riparta precisamente da dove ci stiamo fermando ora». **Si riparte da «Da qui
 si riparte (26 dicembre 2026)», subito dopo il prompt**: il blocco 1 della revisione totale è fatto, e la prima cosa è leggergli i
 problemi del blocco 2, il suono e le voci, con il testo già pronto lì.
+**Il 1° gennaio 2027, prima del blocco 2, è arrivata la consegna di Leonardo con tutta la fuga**: 54 prese, ora 498 su 655, e i
+cinque atti sono completi. Che cosa resta da fare di lei sta in «La consegna del 1° gennaio 2027», subito sotto «Da verificare». Il
+gioco è alla 0.2.5-beta.19, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
+progetti), senza segnalibro, perché il segnalibro pubblica.
 Prima, il 23 dicembre 2026: **la consegna di Leonardo del 23 dicembre è nel gioco**, 32 prese (il colloquio con l’Anziano,
 `ME-011`, le quattro rifatte): 444 su 617, il 72,0 %, e l’atto IV è completo. William e l’Anziano adesso si alternano, nell’ordine
 del testo; l’autore ha ascoltato tutto («ok», punto per punto). Il copione (211 prese, con i finali divisi frase per frase) e il
@@ -325,6 +329,19 @@ l’avviso di GitHub su `glib`: gli avvisi di Dependabot sono tutti risolti, nes
 6. **Decisioni sue**, una alla volta e in breve, quando vorrà: Linux su una macchina vera; la firma per Windows
    (SmartScreen, una spesa); una beta con i sei finali da giocare lui dall’inizio alla fine (il numero 18 è in
    `versione.json`, mai pubblicato; prima di pubblicarla, le prove dentro l’eseguibile).
+
+### La consegna del 1° gennaio 2027
+
+Nel gioco `FU-001`…`FU-037`, `ME-029` e `SM-077`: **498 su 655** (documento 41, §5). Da fare, in ordine:
+
+1. ~~Le risposte dell’autore alla pagina d’ascolto~~ **Date lo stesso giorno**: «gli audio […] sono tutti perfetti», cioè la parola
+   dubbia di `FU-031` e le tre scene (le due chiamate di Yusuf, il «Deve.» del tecnico di carico). Niente da rifare.
+2. **Le due decisioni sul copione** del blocco 2, prima di rifarlo, così Leonardo ne riceve uno solo: le cinquantotto parole intorno
+   all’ultima voce (`VOC-2`) e la frase che nessuno può sentire (`ESP-8`).
+3. **Il copione e il rapporto**, in Download con la data. Le note del rapporto sono già scritte (`NOTE` in `rapporto_william_pdf.py`):
+   la prima risponde a Leonardo, che cercava la riga dell’atto I che mancava (`SM-077`).
+4. **La voce dei nomi** (`PON-5`), nel blocco 2: con le prese nuove William le racconta sopra la gola, e dice che sente una voce
+   quando quella ha appena finito.
 
 ### La consegna del 23 dicembre 2026
 

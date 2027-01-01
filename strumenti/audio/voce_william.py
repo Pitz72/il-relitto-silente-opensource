@@ -82,6 +82,7 @@ TESTA, CODA = 0.06, 0.12
 #           «Una pausa.» (l'Anziano)
 #   PO-079  «…sul visore:» 2,64 | 4,34 «Quando li rialzo…» (la tuta);  «…la stessa cifra.» 7,20 | 9,92 «Una pausa.»
 #           (l'Anziano);  10,60 | 12,54 «E poi, più piano:» (l'Anziano, «Vivi.»)
+#   FU-027c «…e una ripete» 5,80 | 7,60 «piano.» (il tecnico di carico, «Deve.»)
 # Una presa con un'altra voce in mezzo e senza tagli suona intera, come prima (`SM-048`, con Yusuf: approvata così
 # dall'autore il 17 novembre 2026).
 TAGLI = {
@@ -100,6 +101,7 @@ TAGLI = {
     "PO-038a": [7.17],
     "PO-078": [3.50, 9.13],
     "PO-079": [3.57, 8.64, 11.65],
+    "FU-027c": [6.70],
 }
 # le voci degli altri che nel testo stanno fra due pezzi di William (gli spazi e le etichette non sono voci)
 NON_VOCI = ("spazio", "etichetta")

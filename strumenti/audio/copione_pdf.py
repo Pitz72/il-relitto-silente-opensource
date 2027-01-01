@@ -35,7 +35,7 @@ VERSIONE = json.load(open(os.path.join(RADICE, "versione.json"), encoding="utf-8
 MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre",
         "novembre", "dicembre"]
 _OGGI = datetime.date.today()
-DATA = f"{_OGGI.day} {MESI[_OGGI.month - 1]} {_OGGI.year}"
+DATA = f"{'1°' if _OGGI.day == 1 else _OGGI.day} {MESI[_OGGI.month - 1]} {_OGGI.year}"
 # Le prese già consegnate e nel gioco (strumenti/audio/voce_william.py): non si stampano più. L'autore, 19 novembre
 # 2026: «togli le cose che ha già doppiato».
 FATTE = set(json.load(open(os.path.join(RADICE, "audio", "musica-ia", "WI", "prese.json"), encoding="utf-8")))
@@ -49,25 +49,15 @@ FATTE = set(json.load(open(os.path.join(RADICE, "audio", "musica-ia", "WI", "pre
 # TE-014 («innesco» al posto di «innesto») è arrivata rifatta, giusta, l'11 dicembre 2026.
 # ME-039a, b e c (il numero delle fasce, tre prese intere al posto di una) e PO-030 («schermo» al posto di «schema»)
 # sono arrivate giuste il 23 dicembre 2026.
+# ME-029 («non si ripara») e SM-077 («…sione Sconosciuta»), con il testo cambiato dall'autore il 18 dicembre 2026, sono arrivate
+# giuste il 1° gennaio 2027. Da rifare, adesso, niente.
 DA_RIFARE = {}
-# ME-029 (l'autore, 18 dicembre 2026, sul «tu» rimasto nel racconto: «Sì, cambiala»): la presa di prima è fuori dal gioco.
-DA_RIFARE["ME-029"] = "abbiamo cambiato il testo: «non si ripara» al posto di «non lo ripari». Non è un tuo errore."
-# SM-077 (l'autore, 18 dicembre 2026, sul titolo del vecchio gioco: «Si metti quella»): «…nello di Ghiaccio» era un titolo
-# che non risulta; la presa di prima è fuori dal gioco.
-DA_RIFARE["SM-077"] = "abbiamo cambiato il titolo: «…sione Sconosciuta» al posto di «…nello di Ghiaccio». Non è un tuo errore."
 # Dove sta l'errore, perché si veda a colpo d'occhio (l'autore, 26 novembre 2026: «evidenziagli dove ha sbagliato, nel
 # nuovo copione. Che gli sia chiaro»). Per ogni presa da rifare: quello che si sente e quello che va detto, con la
 # parola in questione fra [ ]. «giusto» è un tratto del testo della presa, parola per parola: lì si evidenzia. «come»,
 # se c'è, spiega nel riquadro come dirlo.
 # Per una presa da rifare si può dare anche «titolo» (al posto di «HAI DETTO»), «nota» e «come» (come dirla).
 ERRORI = {}
-ERRORI["ME-029"] = {"titolo": "IL TESTO DI PRIMA", "detto": "Il proiettore non [lo ripari], ma il disco",
-                    "giusto": "Il proiettore non [si ripara], ma il disco",
-                    "come": "Non è un tuo errore: abbiamo cambiato il testo. Il racconto di William non dà mai del «tu»."}
-ERRORI["SM-077"] = {"titolo": "IL TESTO DI PRIMA", "detto": "un'avventura testuale italiana: «…[nello di Ghiaccio]»",
-                    "giusto": "un'avventura testuale italiana: «…[sione Sconosciuta]»",
-                    "come": "Non è un tuo errore: abbiamo cambiato il titolo. È «Dimensione Sconosciuta», la prima avventura di "
-                            "Bonaventura Di Bello, ma lo schermo è rotto e se ne legge solo la fine: comincia tagliato, «…sione»."}
 
 FONT = r"C:\Windows\Fonts"
 for nome, file in [("Testo", "georgia.ttf"), ("Testo-B", "georgiab.ttf"), ("Testo-I", "georgiai.ttf"),

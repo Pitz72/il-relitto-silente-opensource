@@ -19,23 +19,39 @@ from reportlab.platypus import BaseDocTemplate, Frame, PageTemplate, Paragraph, 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import copione_pdf as cp  # noqa: E402  (i caratteri, gli stili, le prese fatte e quelle da rifare)
 
-MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre",
-        "novembre", "dicembre"]
 OGGI = datetime.date.today()
-DATA = f"{OGGI.day} {MESI[OGGI.month - 1]} {OGGI.year}"
+DATA = cp.DATA
 USCITA = os.path.join(cp.CARTELLA, "resoconti", f"Il Relitto Silente - A che punto siamo {OGGI.isoformat()}.pdf")
 # Le prese che sono cambiate dopo che Leonardo le aveva già nel copione: il 19 novembre 2026 la cifra dell'aria è
 # passata alla voce della tuta, e le frasi di William che la contenevano sono state riscritte senza.
 CAMBIATE = "le frasi che contenevano la cifra dell’aria"
 # Le note sulle consegne dell'ultima volta: che cosa abbiamo sistemato noi, perché Leonardo lo sappia.
-NOTE = {"PO-036 … PO-080, ME-011": "Tutte giuste, e il colloquio con l’Anziano è completo: nel gioco adesso tu e lui vi alternate. Con queste l’Atto IV è finito.",
-        "ME-039a, b, c e PO-030": "Rifatte, e giuste.",
-        "PO-038a, PO-078, PO-079": "Il silenzio che hai lasciato dove parla un altro va benissimo: il gioco si divide lì. Continua così.",
-        "I finali": "Il capitolo è nuovo: una presa per ogni frase, perché ogni frase sta su un’immagine. Sono di più ma più corte, un quarto di parole in meno. La riga del registro di bordo adesso la leggi tu. Come registrarli è scritto all’inizio del capitolo."}
+NOTE = {"SM-077": "Era questa la riga che mancava nell’Atto I: la descrizione del vecchio lettore di ebook, nella stiva. Nel rapporto di prima stava fra quelle da rifare, e la tabella non lo diceva. Adesso lo dice. È arrivata, ed è giusta: l’Atto I è completo.",
+        "FU-001 … FU-037, ME-029": "Tutte giuste. Con queste gli Atti dal primo al quinto sono finiti.",
+        "FU-027c, FU-033b, FU-033c": "Il silenzio che hai lasciato dove parlano gli altri va benissimo: nel gioco tu, Yusuf e il tecnico di carico vi alternate.",
+        "Il livello": "In FU-031 la voce tocca il massimo per un attimo. Non si sente, e va bene così. Per le prossime tieni i picchi sotto −3, come all’inizio.",
+        "I finali": "È il capitolo più lungo che resta: una presa per ogni frase, perché ogni frase sta su un’immagine. Come registrarli è scritto all’inizio del capitolo."}
 
 
 def numero(x, decimali=1):
     return f"{x:.{decimali}f}".replace(".", ",")
+
+
+def al(x):
+    """«al 76,0 %», ma «all’81,1 %»: otto, undici e gli ottanta cominciano per vocale."""
+    return ("all’" if str(int(x))[0] == "8" or int(x) in (1, 11) else "al ") + numero(x)
+
+
+def quali_mancano(pezzi, fatte):
+    """In un capitolo cominciato, le righe che mancano, per nome. Il rapporto del 23 dicembre 2026 diceva «98 su 99» nell'atto
+    I, e la riga che mancava stava scritta più su, fra quelle da rifare: Leonardo ha dovuto chiedere quale fosse."""
+    sigle = [z["id"] for z in pezzi if "id" in z and not z.get("uguale") and z.get("william")]
+    via = [s for s in sigle if s not in fatte]
+    if not via or len(via) == len(sigle):
+        return ""
+    if len(via) > 6:
+        return f"ne mancano {len(via)}: sono tutte nel copione"
+    return ("manca " if len(via) == 1 else "mancano ") + ", ".join(s + (" (da rifare)" if s in cp.DA_RIFARE else "") for s in via)
 
 
 def main():
@@ -62,18 +78,17 @@ def main():
         consegnate = [i for i, (_, ok, _) in enumerate(sigle) if ok]
         if consegnate:
             mancano_serie += [(s, t) for s, ok, t in sigle[:consegnate[-1]] if not ok]
-        righe.append((c["titolo"], f, n))
+        righe.append((c["titolo"], f, n, quali_mancano([z for b in c["blocchi"] for q in b["prese"] for z in q["pezzi"]], fatte)))
 
     st = [Paragraph("Il Relitto Silente", cp.S["h1"]),
           Paragraph(f"Il doppiaggio di William · a che punto siamo · {DATA}", cp.S["h2"]),
           Spacer(1, 6),
-          cp.p(f"Ciao Leonardo, ecco il punto. Sei al <b>{numero(100 * parole_buone / parole_tot)} % delle parole</b> del "
+          cp.p(f"Ciao Leonardo, ecco il punto. Sei <b>{al(100 * parole_buone / parole_tot)} % delle parole</b> del "
                f"copione. Nel gioco ci sono <b>{buone} prese su {tot}</b>, il {numero(100 * buone / tot)} %"
                + (", senza contare quelle da rifare" if cp.DA_RIFARE else "")
                + (". Tutte quelle che hai mandato sono nel gioco, tranne quelle da rifare qui sotto, e il formato va "
                   "benissimo." if cp.DA_RIFARE else ". Tutte quelle che hai mandato sono già nel gioco, e il formato va benissimo.")),
-          cp.p("Il copione allegato ha soltanto quello che resta da registrare, con le stesse sigle di prima, tranne i "
-               "finali.")]
+          cp.p("Il copione allegato ha soltanto quello che resta da registrare, con le stesse sigle di prima.")]
 
     if NOTE:
         st += [Paragraph("Dall’ultima consegna", cp.S["h2"])]
@@ -95,8 +110,8 @@ def main():
 
     st += [Paragraph("Capitolo per capitolo", cp.S["h2"])]
     tabella = [["Capitolo", "Fatte", "In tutto", "%"]]
-    for titolo, f, n in righe:
-        tabella.append([titolo, str(f), str(n), f"{round(100 * f / n)} %" if n else ""])
+    for titolo, f, n, mancano in righe:
+        tabella.append([titolo + (f"<br/><b>{mancano}</b>" if mancano else ""), str(f), str(n), f"{round(100 * f / n)} %" if n else ""])
     tabella.append(["<b>In tutto</b>", f"<b>{buone}</b>", f"<b>{tot}</b>", f"<b>{numero(100 * buone / tot)} %</b>"])
     t = cp.tabella(tabella, [11.0 * cm, 1.8 * cm, 1.8 * cm, 1.9 * cm], prima="piccolo")
     t.setStyle(TableStyle([("TOPPADDING", (0, 0), (-1, -1), 1), ("BOTTOMPADDING", (0, 0), (-1, -1), 2)]))   # una pagina sola

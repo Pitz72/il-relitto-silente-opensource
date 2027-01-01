@@ -115,6 +115,30 @@ scheda Audio delle opzioni, **«Voce di William»: recitata o nessuna** (di base
 
 ## 5. Le prese, a oggi
 
+**Quattrocentonovantotto, dal 1° gennaio 2027.** La consegna del 1° gennaio (`TransferNow-20270101vbJbcF6y.zip`, 54 file,
+48 kHz, 24 bit, mono; fondo sotto −82 dBFS; picchi fra −10,4 e 0 dBFS, diciotto sopra i −3 chiesti, e in `FU-031` dieci
+campioni pieni, un quinto di millisecondo in tutto): `FU-001`…`FU-037`, la fuga intera, e le due da rifare, `ME-029` e
+`SM-077`, con il testo nuovo. **I cinque atti sono completi.** 498 su 655, il 76,0 % delle prese e l’81,1 % delle parole; nel
+gioco le prese durano 89 minuti. Ne restano 157: i finali (71), la matrice (39), le echi (24), «Dappertutto» (13), l’aria (10).
+
+- **Il testo** è quello del copione (`consegne/controllo-2027-01-01.json`): 47 prese identiche, sette con una parola che Whisper
+  scrive diversa. Sei sciolte con altri tre modelli o con una misura. «È l’Ingegnere» (`FU-022a`, `c`) e «È il tecnico» (`FU-027d`),
+  scritte «e»: la prima formante della vocale sta a 474–502 Hz, come nelle sue «è» aperte (471 e 567) e non nelle chiuse (354 e
+  371), e dopo «Ingegnere» c’è mezzo secondo di pausa. «Ci ha giocato» (`SM-077`), scritto «già»: la consonante è sorda. «Est»
+  (`FU-026`), scritto «Esta»: è il fiato della t. Una «e» in più in `FU-014`: la sentono due modelli su quattro. Per l’orecchio
+  dell’autore restava «Le funi» in `FU-031`, dove l’ultima vocale è un soffio e due modelli sentono «fune».
+- **L’ascolto**: `consegne/Ascolto fuga 2027-01-01/ascolta.html` (`SM-077`, «funi» e tre scene rese dal motore). L’autore, lo stesso
+  giorno: «gli audio […] sono tutti perfetti». Niente da rifare.
+- **Partono tutte**: 33 nei percorsi del collaudo, le altre 21 ognuna nel suo stato (poca aria, il bengala acceso, il groviglio che
+  tiene, la voce dei nomi riascoltata o interrotta, il risuonatore restituito o in mano).
+- **Le voci in mezzo**: `FU-027c` si divide dove il tecnico di carico dice «Deve.» (`TAGLI`). Nella chiamata sullo scafo le battute
+  di Yusuf erano già divise (`YU-07a`, `b`, `YU-08a`, `b`), e William entra dopo ognuna. Sulle scene rese le pause fra una voce e
+  l’altra vanno da 0,6 a 1,7 secondi, e nessuna voce sta sopra un’altra.
+- **La voce dei nomi** comincia all’arrivo nella gola di mezzo e dura undici secondi (`PON-5`, documento 44): adesso William ci
+  racconta sopra la gola, e dice che sente una voce quando quella ha appena finito. Si corregge nel blocco 2, con il resto di `PON-5`.
+- **La riga dell’atto I** che Leonardo cercava era `SM-077`. Il rapporto del 23 dicembre la metteva fra quelle da rifare, ma la
+  tabella diceva soltanto «98 su 99»; lo strumento adesso scrive le sigle accanto al capitolo.
+
 **Quattrocentoquarantaquattro, dal 23 dicembre 2026.** La consegna del 23 dicembre
 (`TransferNow-20261223IcrrsaEC.zip`, 32 file, 48 kHz, 24 bit, mono; picchi fra −11,7 e −1,1 dBFS, nessun campione
 pieno; fondo sotto −82 dBFS): `PO-036`…`PO-080`, il colloquio con l’Anziano (le risposte di William, il racconto intorno
