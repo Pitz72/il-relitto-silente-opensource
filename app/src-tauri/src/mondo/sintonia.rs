@@ -402,6 +402,11 @@ mod prove {
                 if resto.starts_with("se ") {
                     continue;
                 }
+                // le cose che rispondono senza dare una voce (il risuonatore, il Navarca, la scatola nera…) non sono echi: non
+                // contano fra quelle ascoltate (revisione 44, blocco 4)
+                if !riga.contains("aumenta gli echi") && !riga.contains("aumenta le risonanze") {
+                    continue;
+                }
                 let nome = nome.trim_start_matches("il ").trim_start_matches("la ").trim_start_matches("le ").trim_start_matches("lo ");
                 if !nome.is_empty() {
                     cose.insert(nome.to_string());
