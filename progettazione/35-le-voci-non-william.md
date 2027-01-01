@@ -243,6 +243,17 @@ fra le due battute; prima si toccavano.
 
 **Approvato** dall’autore il 7 novembre 2026, dopo questo ascolto: le pause «vanno bene».
 
+**Dal 1° gennaio 2027** (revisione totale 44, blocco 2; le decisioni sono dell’autore):
+- **quando si va avanti le voci tacciono** («Tace, e si riascolta. Sfuma subito»): la regola e il riascolto con F2 e con «ridici»
+  stanno nel documento 41, dove c’è quella di William. Non vale più, qui sopra e qui sotto, che una voce della nave finisca sempre la
+  sua battuta;
+- **il Piccolo**: il giro parte se la sua domanda è a schermo, aspetta chi parla, e con la protezione vitale non ricomincia;
+- **la protezione vitale** non copre più le registrazioni: hanno una strada loro (`w_voci` in `mod.rs`);
+- **tre battute sono divise** dove nel testo parla William (`PARTI` in `voci_nave.py`, `PARTI_NAVE` in `ponte.py`): `NV-04-bordo-1` e
+  `-2`, `NV-12-ingegnere-1` e `-2`, `NV-15-ultima-voce-1`…`-4`. Sono la battuta lavorata, tagliata a metà dei silenzi; ogni parte tiene
+  il livello che aveva nell’intero (`livello_proprio` in `musica_file.rs`), se no «più piano» tornerebbe forte. Finché William non ha
+  registrato le sue parole (`EC-006`, `EC-058`, `PO-081`) si sentono una di seguito all’altra, come prima.
+
 **L’Anziano e Yusuf**, lo stesso giorno, dopo l’approvazione delle pause:
 - **l’Anziano**: le ventitré battute nuove e il congedo rifatto (`AN-03-congedo-ascolto.mp3` prende il posto della presa
   del 2 novembre) vanno in `audio/musica-ia/AN/`. Il ponte (`VOCI_ANZIANO`) ha tutte e ventisei le varianti, e le

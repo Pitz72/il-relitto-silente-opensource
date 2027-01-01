@@ -69,18 +69,23 @@ l’altra. Portata al suo livello (`LIV_SERVIZIO`, +9 dB sopra il lettore), con 
   l’altra.
 - Le altre voci (la nave, Yusuf, la scatola nera, la voce di servizio) **aspettano William**, e poi la loro pausa; le
   prese `poi` aspettano che le altre voci, e l’Anziano, abbiano finito.
-- F2 ridice le prese dell’ultimo turno in cui William ha parlato; una partita nuova o caricata le dimentica.
+- F2, e dal 1° gennaio 2027 il pulsante «ridici» accanto a «diario» e «menu», ridicono **le voci**, non solo William (revisione 44,
+  REG-1 e GIO-12): prima quella interrotta andando avanti, da capo, con quelle che la seguivano, per le tre mosse dopo; premuto
+  ancora, tutte quelle dell’ultimo turno nell’ordine del testo. Non toglie aria. Una partita nuova o caricata le dimentica.
+- Le altre voci, quando si va avanti, **tacciono** (l’autore: «Sfuma subito»): la loro fila si svuota, e quella che parla sfuma in 0,3
+  secondi se nel turno nuovo parla William o se la stanza è un’altra; se no finisce la frase. Fa eccezione la registrazione del
+  piccolo mentre si parla con lui: non si taglia, ed è William che aspetta.
 - L’anteprima di una risposta parte solo se William non sta raccontando il turno; un’anteprima può prendere il posto
   di un’altra, e non diventa l’ultimo turno di F2.
 - Una presa che non c’è non tiene ferma la fila.
-- La pagina può sapere se William parla (`audio_mondo_stato`, il campo `racconto`).
+- La pagina può sapere se William parla (`audio_mondo_stato`, il campo `racconto`), e se parla qualcuno (`parlato`).
 
 **La pagina.** F2 ridice (`tastiera.ts`); ogni altro tasto lo fa tacere, tranne Maiusc, Ctrl, Alt, Tab ed Esc; Esc, se
 William parla, lo zittisce soltanto, se no fa quello che faceva (chiude il fiore, apre la pausa). Nel dialogo
 (`Dialogo.tsx`), fermandosi un terzo di secondo con il mouse su una risposta, o arrivandoci con la tastiera, William
 la dice, se Leonardo l’ha registrata (`racconto.ts`, `racconto-tabella.ts`); se a un turno nuovo il mouse è già fermo
-su una risposta, aspetta che si muova, e il fuoco che il dialogo mette da sé sulla prima risposta non conta. Nella
-scheda Audio delle opzioni, **«Voce di William»: recitata o nessuna** (di base recitata); il testo del cursore
+su una risposta, aspetta che si muova (anche di poco: la risposta può essergli comparsa sotto), e il fuoco che il dialogo mette da sé sulla prima risposta non conta. Nella
+scheda Audio delle opzioni, **«Voce di William»: recitata o nessuna** (di base recitata; «nessuna» vale anche nell’apertura, dove le sue parole si leggono: l’autore, 1° gennaio 2027); il testo del cursore
 «Parlato» non dice più che le voci non ci sono.
 
 ## 3. Le scelte mie, da dire all’autore

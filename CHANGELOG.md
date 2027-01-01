@@ -8,9 +8,43 @@ documenti di `progettazione/`.
 
 ## [Non rilasciato]
 
+## [0.2.5-beta.21] - 2027-01-01
+
+### Per chi gioca
+
+- **Le voci non si parlano più sopra**: se vai avanti mentre parla la nave, L.V. o la tuta, quella voce sfuma e comincia William. Prima si accavallavano, e quelle rimaste in fila si sentivano dopo, in altre stanze.
+- **«ridici», accanto a «diario» e «menu»**: fa risentire la voce che hai interrotto, e poi le ultime. Mentre qualcuno parla diventa «basta», e lo fa tacere. Con la tastiera, F2.
+- **Il suono torna da solo**: se le cuffie si scaricano, o si stacca un cavo, il gioco non resta più muto fino alla chiusura.
+- **Lo schermo non si spegne più mentre guardi** l’apertura, i finali e i titoli di coda.
+- **Nella fuga la voce dei nomi va avanti finché resti lì**, e chi si ferma ad ascoltarla sente fin dove arriva.
+- **Con poca aria si sentono anche le voci che restavano mute**, e quella del piccolo smette quando le parole dicono che ha smesso.
+- **I suoni seguono quello che succede**: la cella posata per terra non sibila più, la taglierina non taglia se non ce l’hai. E hanno il loro suono il groviglio che ti afferra nella fuga e il segno inciso sulla placca.
+- **Con «Voce di William: nessuna» William tace anche nell’apertura**, e le sue parole si leggono.
+- **Con «Suoni intensi: ridotti» e «Dinamica: ridotta» la musica sta ferma sotto le voci**, e le voci non si abbassano più.
+- **Il tasto S, davanti a «Da qui non si torna», non salta più la scena**; e una risposta comparsa sotto il mouse fermo si sente come le altre.
+
+### Aggiunto
+
+- **Il pulsante «ridici»** (`Ridici.tsx`; revisione 44, GIO-12; l’autore, 1° gennaio 2027: «Sì, mettilo»): fa quello che fa F2. Il riascolto è nuovo: prima ridice la voce interrotta andando avanti, da capo e senza togliere aria, per le tre mosse dopo; poi tutte quelle dell’ultimo turno, nell’ordine del testo. Il motore dice alla pagina se parla qualcuno (`parlato` in `audio_mondo_stato`).
+- **Un guardiano dell’uscita audio** (`Sorveglianza` in `audio.rs`; revisione 44, DAT-1): ogni due secondi guarda se il suono si consuma ancora. Se l’uscita è caduta la riapre, con la stanza, i volumi e lo stato della partita; finché non ce n’è una, riprova.
+- **Lo schermo resta acceso nelle scene** (`lib/schermo.ts`; revisione 44, DAT-4): i loghi, l’apertura, i finali, i titoli di coda. Durante il gioco no.
+- **Le partite giocate con le voci vere** (`examples/prova_partite.rs`): al passo di chi legge e non aspetta, due voci non parlano mai insieme e nessuna comincia in un’altra stanza. Gira anche su GitHub. E una prova nuova nella pagina costruita, «voci» (`collaudo/pagina.mjs`), con un motore audio finto che annota i comandi.
+
 ### Cambiato
 
+- **Tre voci della nave sono divise in parti** (`NV-04`, `NV-12`, `NV-15`; revisione 44, VOC-4): fra una parte e l’altra c’è il posto per le parole di William («Poi, più piano:»), che Leonardo deve ancora registrare. Il suono è lo stesso, tagliato nei suoi silenzi, e ogni parte tiene il livello che aveva.
 - **Il copione di Leonardo non chiede più `TR-012`** (revisione 44, ESP-8; l’autore, 1° gennaio 2027: «Sì, toglila»): è la lettura del Nucleo con la matrice già al cento per cento, e al cento ci si arriva soltanto leggendo il Nucleo. La frase e la sigla restano nel gioco, che non cambia (`NON_SI_SENTONO` in `strumenti/audio/copione_william.py`). Restano da registrare 157 prese su 655.
+
+### Corretto
+
+- **Una voce sull’altra** (revisione 44, REG-1; l’autore, 1° gennaio 2027: «Tace, e si riascolta»): andando avanti la fila delle voci della nave, di Yusuf e di L.V. si svuota, e quella che parla sfuma in tre decimi se in quel turno parla William o se la stanza è un’altra; se no finisce la frase. Al passo di chi legge, «tutto» passa da quattordici accavallamenti a zero.
+- **Il piccolo** (REG-2, REG-3, REG-7, PON-4, VOC-3): il giro della sua domanda parte soltanto se la domanda è a schermo, aspetta chi parla, e finisce con la protezione vitale; quando si parla con lui la sua registrazione non si taglia, ed è William che aspetta.
+- **Le voci con la protezione vitale** (REG-4): le registrazioni hanno una strada loro, aperta anche quando la tuta chiude i canali.
+- **La memoria** (REG-5, DAT-9): restano decodificate soltanto le prese dell’ultimo turno, 15 MB invece di 196–260 in un’ora di partita.
+- **La voce dei nomi** (PON-5): due eventi nuovi, `voce_ascoltata` e `voce_taciuta`. L’elenco comincia all’arrivo e continua; per chi ascolta il brusio si abbassa, l’elenco finisce nella pausa di William prima di «Poi l’elenco finisce», e il nome in più sta in quella dopo «più piano degli altri». Chi va via lo sente tacere a metà.
+- **Gli eventi seguono lo stato** (PON-6, PON-7): la cella soltanto quando si innesta, la radio soltanto con la nave agganciata, la scatola nera la prima volta, gli attrezzi quando ci sono e lavorano davvero; il terminale non sfrigola più quando si sveglia da solo. Il groviglio che serra la caviglia, lo strappo, il taglio e la placca hanno i suoni che c’erano già.
+- **«Suoni intensi: ridotti» e «Dinamica: ridotta»** (MUS-2): il tetto e il compressore lavorano sul mondo e sulla musica prima che si sommino le voci.
+- **Il resto** (REG-6, REG-8, GIO-4, GIO-8, MUS-4, MUS-5, MUS-6): il brusio del primo contatto resta anche entrando in fretta; Esc zittisce soltanto William, e premuto due volte apre comunque la pausa; il mondo sonoro nasce a 48 kHz (o 44,1) con qualunque scheda; saltando «Due lettere» sfuma anche il respiro.
 
 ## [0.2.5-beta.20] - 2027-01-01
 
