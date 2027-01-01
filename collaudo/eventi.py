@@ -397,11 +397,12 @@ def suoni_che_seguono_lo_stato():
     prova("ascolta la scatola nera", "scatola_nera")
     prova("ascolta la scatola nera")
     for strappo, attesi in (("strappa il groviglio", ()), ("taglia il groviglio", ("taglierina",))):
-        fino("tutto.txt", lambda m, c: m.posizione_giocatore == "sala delle teche" and m.variabili.get("fuga") == "iniziata")
+        # («vivi»: in «tutto» la luce del Navarca apre la strada, e il groviglio non tiene nessuno)
+        fino("vivi.txt", lambda m, c: m.posizione_giocatore == "sala delle teche" and m.variabili.get("fuga") == "iniziata")
         if "taglierina" in ponte._mondo.inventario or not attesi:
             prova(strappo, "groviglio_prende", *attesi)
         else:
-            problemi.append("«tutto» arriva alla fuga senza la taglierina: il taglio della fibra non è provato")
+            problemi.append("«vivi» arriva alla fuga senza la taglierina: il taglio della fibra non è provato")
     # le parole che dicono al ponte che il groviglio lo ha preso ci sono ancora
     storia = "".join(open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(os.path.dirname(STORIA), "*.fav")))
     for p in ponte.PRESE_DEL_GROVIGLIO:

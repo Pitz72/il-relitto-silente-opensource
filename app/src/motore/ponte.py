@@ -1137,6 +1137,8 @@ VOCI_SERVIZIO = {
     'SV-144-aria-novantotto-per-cento': ('aria', 'ARIA 98%'),
     'SV-145-aria-novantanove-per-cento': ('aria', 'ARIA 99%'),
     'SV-146-aria-cento-per-cento': ('aria', 'ARIA 100%'),
+    # (da qui in giù le parti nuove: finché non hanno il loro file, il motore le salta)
+    'SV-147-strappa-il-groviglio': ('suggerimento', 'STRAPPA IL GROVIGLIO.'),
 }
 
 

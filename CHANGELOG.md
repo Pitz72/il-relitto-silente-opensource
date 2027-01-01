@@ -8,6 +8,24 @@ documenti di `progettazione/`.
 
 ## [Non rilasciato]
 
+## [0.2.5-beta.26] - 2027-01-01
+
+### Per chi gioca
+
+- **Nella fuga le cose rispondono per come sono**: il vivaio trema, la gola larga è crollata, lo scafo non sta fermo, il nodo di fibre ha ceduto, e il groviglio è sveglio davvero.
+- **Se il groviglio ti prende si capisce come liberarsi**: il pulsante giusto si accende. E strapparsi via non costa più aria quando non ti tiene niente.
+
+### Aggiunto
+
+- **Nove frasi di William per la fuga** (revisione 44, blocco 4: M12-10, MVT-8, e il bengala di MVT-14; l’autore, 1° gennaio 2027: «Sì, tutte e nove»), da registrare: `FU-039`, `FU-040`, e da `FU-042` a `FU-048`. Le venature, le gole, lo scafo, il nodo, il vivaio anche in breve, la gola accesa dal Navarca quando l’aria è al quindici, il groviglio sveglio e quello addosso al bengala.
+- **L’indizio «(STRAPPA IL GROVIGLIO.)»**, quando il groviglio tiene William per la caviglia (MVT-12). Per la voce di servizio è una parte nuova, `SV-147`: finché non è registrata resta scritta.
+
+### Corretto
+
+- **«Strappa» e «Taglia» portano via dal groviglio solo quando tiene davvero** (MVT-16): con la luce del Navarca, con il bengala o con la spalla alla parete costavano dieci d’aria per niente.
+- **Una parte nuova della voce di servizio va in fondo, di qualunque tipo sia** (`strumenti/audio/voce_servizio.py`): un suggerimento nuovo finiva fra gli altri, e da lì in poi ogni file avrebbe cambiato nome.
+- **La prova «perse» apre l’apertura da sola, senza i loghi**: su GitHub, con le animazioni spente, i loghi si chiudono da sé, e l’Esc che serviva a loro saltava lei.
+
 ## [0.2.5-beta.25] - 2027-01-01
 
 ### Per chi gioca

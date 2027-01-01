@@ -149,7 +149,8 @@
    "c2ec806c938d",
    "f06dca059032",
    "80defe83d2a6",
-   "5d145a62fce3"
+   "5d145a62fce3",
+   "c3bc44308e70"
   ]
  },
  "parti": [
@@ -1983,6 +1984,15 @@
     "dialogo congedo"
    ],
    "valore": 100
+  },
+  {
+   "id": "c3bc44308e70",
+   "voce": "Strappa il groviglio.",
+   "gioco": "STRAPPA IL GROVIGLIO.",
+   "tipo": "suggerimento",
+   "da": [
+    "regola"
+   ]
   }
  ]
 }

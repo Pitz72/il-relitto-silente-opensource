@@ -94,7 +94,7 @@ MAX_PRESE = 12
 # Gli indizi per chi gioca senza un comando in maiuscolo: fra parentesi come gli altri suggerimenti, quindi della voce
 # di servizio, non di William (18 dicembre 2026: in `PO-026d` Leonardo l'ha saltato, e aveva ragione). La voce di
 # servizio non ce l'ha ancora: resta scritto e muto.
-INDIZI = ("(Se vuoi passare lo stesso, ripeti.)",)
+INDIZI = ("(Se vuoi passare lo stesso, ripeti.)", "(STRAPPA IL GROVIGLIO.)")
 # La cifra dell'aria sul visore, com'è nei .fav: la dice la voce di servizio, con il numero del momento.
 ARIA = re.compile(r"ARIA \[aria\]%")
 # Il titolo dei blocchi che nei .fav non hanno una sezione sopra.

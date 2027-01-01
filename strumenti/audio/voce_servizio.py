@@ -208,9 +208,19 @@ def parti_di_servizio():
                         viste[voce]["valore"] = int(re.search(r"\d+", originale).group(0))
                 if dove not in viste[voce]["da"]:
                     viste[voce]["da"].append(dove)
-    # i tipi nuovi vanno in fondo: così le parti che hanno già un file non cambiano numero
+    # chi ha già il suo file tiene il suo numero; le parti nuove vanno in fondo, di qualunque tipo siano (1° gennaio 2027: un
+    # suggerimento nuovo finiva fra gli altri, e da lì in poi ogni file avrebbe cambiato nome)
     # la cifra dell'aria in ordine di valore, da 0 a 100: così si genera e si taglia di fila
-    return sorted(viste.values(), key=lambda p: (ORDINE.index(p["tipo"]), p.get("valore", 0), p["voce"]))
+    numeri = numeri_dei_file()
+    return sorted(viste.values(), key=lambda p: (numeri.get(p["id"], len(numeri) + 1), ORDINE.index(p["tipo"]), p.get("valore", 0), p["voce"]))
+
+
+def numeri_dei_file():
+    """Il numero di ogni parte che ha già il suo file, dal nome del file (doppiaggio/servizio/tagli.json)."""
+    tagli = os.path.join(USCITA, "tagli.json")
+    if not os.path.exists(tagli):
+        return {}
+    return {i: int(re.match(r"SV-(\d+)", t["file"]).group(1)) for i, t in json.load(open(tagli, encoding="utf-8"))["parti"].items()}
 
 
 def parole(t):

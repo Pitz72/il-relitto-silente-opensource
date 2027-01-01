@@ -47,8 +47,8 @@ Ogni turno se la fuga è iniziata e l'aria è più di 15 e il giocatore non è n
 # ============================================================================
 La gola del ritorno è una stanza.
 La descrizione della gola del ritorno è "Una gola che scende ripida, nera, e trema. Il faro mi apre davanti un metro alla volta, e dalle pareti cade una polvere fine. In fondo, a ovest, sento un fruscio che conosco: il groviglio.".
-La descrizione della gola del ritorno se l'aria è al massimo 15 è "Gola. Buio. Il fruscio, in fondo. Ovest.".
-La descrizione della gola del ritorno se le alcove è svelata è "Davanti a me, una dopo l'altra, le venature delle pareti si accendono: una luce fredda, azzurra, senza calore, che corre giù per la gola e mi aspetta. Aveva tenuto le luci accese, il Navarca, perché qualcuno trovasse la strada. In fondo, a ovest, il fruscio del groviglio.".
+La descrizione della gola del ritorno se l'aria è al massimo 15 e le alcove non è svelata è "Gola. Buio. Il fruscio, in fondo. Ovest.".
+La descrizione della gola del ritorno se le alcove è svelata e l'aria è più di 15 è "Davanti a me, una dopo l'altra, le venature delle pareti si accendono: una luce fredda, azzurra, senza calore, che corre giù per la gola e mi aspetta. Aveva tenuto le luci accese, il Navarca, perché qualcuno trovasse la strada. In fondo, a ovest, il fruscio del groviglio.".
 
 Le venature del ritorno è una cosa.
 Le venature del ritorno è nella gola del ritorno.
@@ -68,9 +68,9 @@ La descrizione della sala delle teche se la fuga è iniziata e il bengala è acc
 La descrizione della sala delle teche se la fuga è iniziata è "La sala delle teche, sveglia. Il campo è caduto del tutto: il groviglio si muove dappertutto, a frustate molli e cieche, e cerca il caldo. Lungo le pareti, le teche chiuse, bianche di brina. Su, in fondo alla sala, l'imbocco della gola di mezzo; a ovest il vivaio; a est la gola da cui sono arrivato.".
 
 # Passare su: luce del Navarca, bengala, oppure faro basso e mano sulla parete.
-Invece di vai su se il giocatore è nella sala delle teche e la fuga è iniziata e la sponda è lontana e le alcove non è svelata e il bengala è spento e l'appoggio è libero: dire "Un filamento mi serra la caviglia, viscido e forte, e mi tira indietro. [se il faro del casco è pieno]Il faro, al massimo, li chiama tutti. [fine]Posso strapparmi via, o trovare un'altra strada." e adesso diminuisci l'aria di 6.
-Invece di strappa il groviglio se il giocatore è nella sala delle teche e la fuga è iniziata: dire "Do un calcio all'indietro con lo stivale, strappo la fibra che mi tiene e mi butto verso la gola di mezzo, a spinte, senza voltarmi. Mi segue un'ultima frustata, che trova solo la suola." e adesso diminuisci l'aria di 6 e adesso il giocatore è nella gola di mezzo.
-Invece di taglia il groviglio se il giocatore è nella sala delle teche e la fuga è iniziata e il giocatore ha la taglierina: dire "Accendo la taglierina e taglio la fibra che mi tiene. Le altre sentono il calore del getto e arrivano tutte insieme: mi butto verso la gola di mezzo prima che mi trovino." e adesso diminuisci l'aria di 6 e adesso il giocatore è nella gola di mezzo.
+Invece di vai su se il giocatore è nella sala delle teche e la fuga è iniziata e la sponda è lontana e le alcove non è svelata e il bengala è spento e l'appoggio è libero: dire "Un filamento mi serra la caviglia, viscido e forte, e mi tira indietro. [se il faro del casco è pieno]Il faro, al massimo, li chiama tutti. [fine]Posso strapparmi via, o trovare un'altra strada. (STRAPPA IL GROVIGLIO.)" e adesso diminuisci l'aria di 6.
+Invece di strappa il groviglio se il giocatore è nella sala delle teche e la fuga è iniziata e la sponda è lontana e le alcove non è svelata e il bengala è spento e l'appoggio è libero: dire "Do un calcio all'indietro con lo stivale, strappo la fibra che mi tiene e mi butto verso la gola di mezzo, a spinte, senza voltarmi. Mi segue un'ultima frustata, che trova solo la suola." e adesso diminuisci l'aria di 6 e adesso il giocatore è nella gola di mezzo.
+Invece di taglia il groviglio se il giocatore è nella sala delle teche e la fuga è iniziata e la sponda è lontana e le alcove non è svelata e il bengala è spento e l'appoggio è libero e il giocatore ha la taglierina: dire "Accendo la taglierina e taglio la fibra che mi tiene. Le altre sentono il calore del getto e arrivano tutte insieme: mi butto verso la gola di mezzo prima che mi trovino." e adesso diminuisci l'aria di 6 e adesso il giocatore è nella gola di mezzo.
 Invece di strappa il groviglio: dire "Qui non mi tiene niente.".
 Invece di strappa: dire "Non c'è niente da strappare.".
 
@@ -132,3 +132,17 @@ Invece di usa la taglierina sul groviglio se il giocatore è nella sala delle te
 # I crolli e le crepe, qui sopra: «per l'ultima volta» si dice una volta, il crollo al più due (revisione 44, MFI-7).
 I crolli sentiti è un contatore.
 Le crepe viste è un contatore.
+
+# ============================================================================
+# LA FUGA, DOVE LE COSE RISPONDEVANO COME SE LA NAVE FOSSE FERMA (revisione 44, blocco 4)
+# ============================================================================
+La descrizione della gola del ritorno se l'aria è al massimo 15 e le alcove è svelata è "Gola. La luce fredda corre avanti. Ovest.".
+La descrizione delle venature verdi se la fuga è iniziata è "Si accendono e si spengono tutte insieme, senza una direzione.".
+Invece di tocca le venature verdi se la fuga è iniziata: dire "Si accendono e si spengono tutte insieme, senza una direzione.".
+La descrizione delle gole se la fuga è iniziata è "La gola larga, a ovest, è crollata come la terza. Quella di mezzo scende ancora, e trema.".
+Invece di tocca lo scafo nero se la fuga è iniziata: dire "Appoggio il guanto sullo scafo. Adesso trema, e non smette.".
+La descrizione del nodo di fibre se la fuga è iniziata è "Il nodo di fibre ha ceduto: pende ai lati della strozzatura, molle. Dietro c'è la gola da cui sono arrivato.".
+La descrizione del vivaio se la fuga è iniziata e l'aria è al massimo 15 è "Vivaio. Tiepido. Est.".
+La descrizione del vivaio se la fuga è iniziata è "Il vivaio trema, e le lampade spente dondolano sopra i banchi. Il germinatoio lavora ancora, a malapena: nessuno gliel'ha detto. Di qui non si esce. A est si torna fra le teche.".
+La descrizione del groviglio se il bengala è acceso è "I filamenti sono tutti addosso al bengala, uno sull'altro.".
+La descrizione del groviglio se la fuga è iniziata è "I filamenti non stanno fermi un momento: battono il pavimento, le teche, l'aria.".

@@ -459,6 +459,79 @@ def le_voci_e_i_reperti_dicono_soltanto_quello_che_william_sa():
     no(t, "Scriba")
 
 
+def in_fuga(*comandi, percorso="vivi.txt", aria=None):
+    """Dal congedo giù nella gola del ritorno, con il seme, e poi quello che serve."""
+    p = Partita(percorso, "[Apri gli occhi.]")
+    p.dice("prendi il seme", "giù", *comandi)
+    if aria:
+        p.aria(aria)
+    return p
+
+
+@prova
+def nella_fuga_le_cose_rispondono_per_come_sono():
+    # il nodo ha ceduto, il groviglio è sveglio, e il vivaio trema e si accorcia come le altre stanze (MVT-8)
+    p = in_fuga("ovest", aria=90)
+    t = p.dice("esamina il nodo di fibre")
+    si(t, "Il nodo di fibre ha ceduto")
+    no(t, "spesso come un tronco")
+    si(p.dice("esamina il groviglio"), "I filamenti non stanno fermi un momento")
+    si(p.dice("ovest"), "Il vivaio trema", "nessuno gliel'ha detto", "A est si torna fra le teche.")
+    p.aria(14)
+    t = p.dice("guarda")
+    si(t, "Vivaio. Tiepido. Est.")
+    no(t, "germinatoio")
+    # la gola di mezzo, il vestibolo e lo scafo (M12-10)
+    p = in_fuga("ovest", "segui la parete", "su", aria=90)
+    for gesto in ("esamina", "tocca"):
+        t = p.dice(f"{gesto} le venature verdi")
+        si(t, "Si accendono e si spengono tutte insieme, senza una direzione.")
+        no(t, "mi indicasse la strada")
+    p.dice("su")
+    t = p.dice("esamina le gole")
+    si(t, "La gola larga, a ovest, è crollata come la terza.")
+    no(t, "luce azzurrina")
+    p.aria(90)
+    p.dice("est", "su")
+    t = p.dice("tocca lo scafo nero")
+    si(t, "Adesso trema, e non smette.")
+    no(t, "Non vibra")
+    # con poca aria la gola accesa dal Navarca non è buia, le altre sì
+    for percorso, scritta in (("tutto.txt", "Gola. La luce fredda corre avanti. Ovest."), ("vivi.txt", "Gola. Buio. Il fruscio, in fondo. Ovest.")):
+        si(in_fuga(percorso=percorso, aria=14).dice("guarda"), scritta)
+    # e prima della fuga tutto risponde come prima
+    p = Partita("vivi.txt", "prendi la tavoletta")
+    si(p.dice("guarda"), "Un locale basso e tiepido")
+    p.dice("est")
+    si(p.dice("esamina il nodo di fibre"), "spesso come un tronco")
+    si(p.dice("esamina il groviglio"), "si muovono, piano")
+
+
+@prova
+def presi_dal_groviglio_il_pulsante_che_libera_si_accende():
+    # l'indizio fra parentesi, e «Strappa» e «Taglia» soltanto quando tiene davvero (MVT-12, MVT-16)
+    for verbo, risposta in (("strappa", "strappo la fibra che mi tiene"), ("taglia", "taglio la fibra che mi tiene")):
+        p = in_fuga("ovest", aria=90)
+        si(p.dice("su"), "Posso strapparmi via, o trovare un'altra strada. (STRAPPA IL GROVIGLIO.)")
+        si(p.dice(f"{verbo} il groviglio"), risposta)
+        assert p.m.posizione_giocatore == "gola di mezzo", f"«{verbo} il groviglio» non libera più"
+    for percorso, passi in (("vivi.txt", ("ovest", "segui la parete")), ("tutto.txt", ("ovest",))):
+        p = in_fuga(*passi, percorso=percorso, aria=90)
+        si(p.dice("strappa il groviglio"), "Qui non mi tiene niente.")
+        no(p.dice("taglia il groviglio"), "la fibra che mi tiene")
+        assert p.m.posizione_giocatore == "sala delle teche", "«Strappa» porta via anche quando il groviglio non tiene"
+        p.dice("su")
+        assert p.m.posizione_giocatore == "gola di mezzo", f"{percorso}: la strada aperta non porta più su"
+
+
+@prova
+def con_il_bengala_acceso_il_groviglio_e_tutto_li():
+    p = Partita("vivi.txt", "abbassa il faro")
+    p.addosso("bengala")
+    p.dice("giù", "accendi il bengala")
+    si(p.dice("esamina il groviglio"), "I filamenti sono tutti addosso al bengala, uno sull'altro.")
+
+
 def una(n):
     """Una prova, in un processo suo: [che cosa non va], o niente."""
     if not getattr(ponte, "_base", None):

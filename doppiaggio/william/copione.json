@@ -1,12 +1,12 @@
 {
- "impronta_fav": "e714d117b4288379051264713775cdab8b835735cf67ed4075ffeb84844121c9",
+ "impronta_fav": "8d06a7147f8527f8e4a87e47cad67b652557f92af346c3abb96cb888cd476c10",
  "totali": {
-  "prese": 622,
-  "uguali": 171,
-  "parole": 16137,
+  "prese": 631,
+  "uguali": 172,
+  "parole": 16262,
   "parlato": 23,
   "citazione": 251,
-  "william": 599
+  "william": 608
  },
  "capitoli": [
   {
@@ -13901,7 +13901,7 @@
        "id": "FU-007",
        "tipo": "descrizione",
        "soggetto": "la gola del ritorno",
-       "condizione": "l'aria è al massimo 15",
+       "condizione": "l'aria è al massimo 15 e le alcove non è svelata",
        "riga": "fuga.fav:50",
        "pezzi": [
         {
@@ -13922,7 +13922,7 @@
        "id": "FU-008",
        "tipo": "descrizione",
        "soggetto": "la gola del ritorno",
-       "condizione": "le alcove è svelata",
+       "condizione": "le alcove è svelata e l'aria è sopra 15",
        "riga": "fuga.fav:51",
        "pezzi": [
         {
@@ -14122,8 +14122,13 @@
          "segmenti": [
           [
            "william",
-           "Posso strapparmi via, o trovare un'altra strada.",
+           "Posso strapparmi via, o trovare un'altra strada. ",
            ""
+          ],
+          [
+           "servizio",
+           "(STRAPPA IL GROVIGLIO.)",
+           "un indizio per chi gioca"
           ]
          ],
          "william": "Posso strapparmi via, o trovare un'altra strada.",
@@ -14135,7 +14140,7 @@
        "id": "FU-016",
        "tipo": "risposta",
        "soggetto": "strappa il groviglio",
-       "condizione": "sono nella sala delle teche e la fuga è iniziata",
+       "condizione": "sono nella sala delle teche e la fuga è iniziata e la sponda è lontana e le alcove non è svelata e il bengala è spento e l'appoggio è libero",
        "riga": "fuga.fav:72",
        "pezzi": [
         {
@@ -14156,7 +14161,7 @@
        "id": "FU-017",
        "tipo": "risposta",
        "soggetto": "taglia il groviglio",
-       "condizione": "sono nella sala delle teche e la fuga è iniziata e ho la taglierina",
+       "condizione": "sono nella sala delle teche e la fuga è iniziata e la sponda è lontana e le alcove non è svelata e il bengala è spento e l'appoggio è libero e ho la taglierina",
        "riga": "fuga.fav:73",
        "pezzi": [
         {
@@ -14805,6 +14810,226 @@
       }
      ],
      "cosa": "taglierina"
+    },
+    {
+     "id": "FU-07",
+     "titolo": "LA FUGA, DOVE LE COSE RISPONDEVANO COME SE LA NAVE FOSSE FERMA (revisione 44, blocco 4)",
+     "sezione": "LA FUGA, DOVE LE COSE RISPONDEVANO COME SE LA NAVE FOSSE FERMA (revisione 44, blocco 4)",
+     "sotto": "",
+     "note": [],
+     "prese": [
+      {
+       "id": "FU-039",
+       "tipo": "descrizione",
+       "soggetto": "la gola del ritorno",
+       "condizione": "l'aria è al massimo 15 e le alcove è svelata",
+       "riga": "fuga.fav:139",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Gola. La luce fredda corre avanti. Ovest.",
+           ""
+          ]
+         ],
+         "william": "Gola. La luce fredda corre avanti. Ovest.",
+         "id": "FU-039"
+        }
+       ]
+      },
+      {
+       "id": "FU-040",
+       "tipo": "descrizione",
+       "soggetto": "le venature verdi",
+       "condizione": "la fuga è iniziata",
+       "riga": "fuga.fav:140",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Si accendono e si spengono tutte insieme, senza una direzione.",
+           ""
+          ]
+         ],
+         "william": "Si accendono e si spengono tutte insieme, senza una direzione.",
+         "id": "FU-040"
+        }
+       ]
+      },
+      {
+       "id": "FU-041",
+       "tipo": "risposta",
+       "soggetto": "tocca le venature verdi",
+       "condizione": "la fuga è iniziata",
+       "riga": "fuga.fav:141",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Si accendono e si spengono tutte insieme, senza una direzione.",
+           ""
+          ]
+         ],
+         "william": "Si accendono e si spengono tutte insieme, senza una direzione.",
+         "uguale": "FU-040",
+         "id": "FU-041"
+        }
+       ]
+      },
+      {
+       "id": "FU-042",
+       "tipo": "descrizione",
+       "soggetto": "le gole",
+       "condizione": "la fuga è iniziata",
+       "riga": "fuga.fav:142",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La gola larga, a ovest, è crollata come la terza. Quella di mezzo scende ancora, e trema.",
+           ""
+          ]
+         ],
+         "william": "La gola larga, a ovest, è crollata come la terza. Quella di mezzo scende ancora, e trema.",
+         "id": "FU-042"
+        }
+       ]
+      },
+      {
+       "id": "FU-043",
+       "tipo": "risposta",
+       "soggetto": "tocca lo scafo nero",
+       "condizione": "la fuga è iniziata",
+       "riga": "fuga.fav:143",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Appoggio il guanto sullo scafo. Adesso trema, e non smette.",
+           ""
+          ]
+         ],
+         "william": "Appoggio il guanto sullo scafo. Adesso trema, e non smette.",
+         "id": "FU-043"
+        }
+       ]
+      },
+      {
+       "id": "FU-044",
+       "tipo": "descrizione",
+       "soggetto": "nodo di fibre",
+       "condizione": "la fuga è iniziata",
+       "riga": "fuga.fav:144",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Il nodo di fibre ha ceduto: pende ai lati della strozzatura, molle. Dietro c'è la gola da cui sono arrivato.",
+           ""
+          ]
+         ],
+         "william": "Il nodo di fibre ha ceduto: pende ai lati della strozzatura, molle. Dietro c'è la gola da cui sono arrivato.",
+         "id": "FU-044"
+        }
+       ]
+      },
+      {
+       "id": "FU-045",
+       "tipo": "descrizione",
+       "soggetto": "vivaio",
+       "condizione": "la fuga è iniziata e l'aria è al massimo 15",
+       "riga": "fuga.fav:145",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Vivaio. Tiepido. Est.",
+           ""
+          ]
+         ],
+         "william": "Vivaio. Tiepido. Est.",
+         "id": "FU-045"
+        }
+       ]
+      },
+      {
+       "id": "FU-046",
+       "tipo": "descrizione",
+       "soggetto": "vivaio",
+       "condizione": "la fuga è iniziata",
+       "riga": "fuga.fav:146",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Il vivaio trema, e le lampade spente dondolano sopra i banchi. Il germinatoio lavora ancora, a malapena: nessuno gliel'ha detto. Di qui non si esce. A est si torna fra le teche.",
+           ""
+          ]
+         ],
+         "william": "Il vivaio trema, e le lampade spente dondolano sopra i banchi. Il germinatoio lavora ancora, a malapena: nessuno gliel'ha detto. Di qui non si esce. A est si torna fra le teche.",
+         "id": "FU-046"
+        }
+       ]
+      },
+      {
+       "id": "FU-047",
+       "tipo": "descrizione",
+       "soggetto": "groviglio",
+       "condizione": "il bengala è acceso",
+       "riga": "fuga.fav:147",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "I filamenti sono tutti addosso al bengala, uno sull'altro.",
+           ""
+          ]
+         ],
+         "william": "I filamenti sono tutti addosso al bengala, uno sull'altro.",
+         "id": "FU-047"
+        }
+       ]
+      },
+      {
+       "id": "FU-048",
+       "tipo": "descrizione",
+       "soggetto": "groviglio",
+       "condizione": "la fuga è iniziata",
+       "riga": "fuga.fav:148",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "I filamenti non stanno fermi un momento: battono il pavimento, le teche, l'aria.",
+           ""
+          ]
+         ],
+         "william": "I filamenti non stanno fermi un momento: battono il pavimento, le teche, l'aria.",
+         "id": "FU-048"
+        }
+       ]
+      }
+     ]
     }
    ]
   },
