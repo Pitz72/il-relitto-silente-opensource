@@ -416,6 +416,12 @@ def classifica(r):
 #   strumento, corretto il 18 dicembre 2026 prima che Leonardo le registrasse. PO-037a e PO-038a tengono la lettera.
 RITIRATE = {"VI-077", "PO-037b", "PO-038b", "PO-058", "PO-059"}
 
+# Le prese che nessuna partita può far sentire: la frase resta nel gioco, con la sua sigla, ma a Leonardo non si chiede.
+# Accanto, come comincia: se un giorno quella sigla dice altro, lo strumento si ferma.
+#   TR-012, la lettura del Nucleo con la matrice già al cento per cento: al cento ci si arriva soltanto leggendo il Nucleo
+#   (revisione 44, ESP-8; tolta dal copione il 1° gennaio 2027, l'autore: «Sì, toglila»).
+NON_SI_SENTONO = {"TR-012": "In testa al cristallo, l'ultima voce dell'Archivista"}
+
 # Le fasce del pilastro: il gioco scrive il numero in cifre («1 su quattro»), William dice «una su quattro». Una
 # presa intera per numero, invece dei numeri registrati sospesi e incollati in mezzo alla frase (18 dicembre 2026:
 # `ME-039` era arrivata con un vuoto al posto del numero). Lo zero non si vede mai: la prima fascia si accende entrando.
@@ -532,6 +538,12 @@ def main():
                         tot["parlato" if tipo == "opzione" else "william"] = tot.get("parlato" if tipo == "opzione" else "william", 0) + 1
                         tot["citazione"] += sum(len(re.findall(r"\w+", s[1])) for s in p["segmenti"] if s[0] == "citazione")
                     p["id"] = pid
+                    if pid in NON_SI_SENTONO:
+                        if not p["william"].replace("’", "'").startswith(NON_SI_SENTONO[pid]):
+                            sys.exit(f"{pid} non è più la frase che nessuno può sentire (NON_SI_SENTONO): «{p['william'][:60]}»")
+                        p["non_si_sente"] = True
+                    if p.get("uguale") in NON_SI_SENTONO:
+                        sys.exit(f"{pid} è uguale a {p['uguale']}, che non si registra: una delle due si sente")
                 presa["pezzi"].append(p)
             corrente["prese"].append(presa)
         divisi = [b for blocco in blocchi for b in dividi(blocco)]

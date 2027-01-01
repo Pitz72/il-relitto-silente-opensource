@@ -8,6 +8,10 @@ documenti di `progettazione/`.
 
 ## [Non rilasciato]
 
+### Cambiato
+
+- **Il copione di Leonardo non chiede più `TR-012`** (revisione 44, ESP-8; l’autore, 1° gennaio 2027: «Sì, toglila»): è la lettura del Nucleo con la matrice già al cento per cento, e al cento ci si arriva soltanto leggendo il Nucleo. La frase e la sigla restano nel gioco, che non cambia (`NON_SI_SENTONO` in `strumenti/audio/copione_william.py`). Restano da registrare 157 prese su 655.
+
 ## [0.2.5-beta.20] - 2027-01-01
 
 ### Per chi gioca

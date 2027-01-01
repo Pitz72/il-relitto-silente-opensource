@@ -141,6 +141,9 @@ gioco le prese durano 89 minuti. Ne restano 157: i finali (71), la matrice (39),
   parola, e «ultima voce» ne ha due. È l’ultima sigla del capitolo, e le altre non si spostano. Le prese in tutto sono **656**: 498,
   il 75,9 % (l’80,8 % delle parole); all’atto IV manca lei. Quando arriva va divisa in cinque parti, e la registrazione dell’ultima voce
   in quattro (`VOC-4`).
+- **Una riga che nessuno può sentire** (lo stesso giorno, l’autore: «Sì, toglila»; documento 44, `ESP-8`): `TR-012` non si chiede più a
+  Leonardo. La frase e la sigla restano nel gioco (`NON_SI_SENTONO`). Le prese tornano **655**: 498, il 76,0 % (l’80,9 % delle parole);
+  ne restano 157. Il copione e il rapporto del 1° gennaio sono in Download, **da mandare a Leonardo**.
 - **La riga dell’atto I** che Leonardo cercava era `SM-077`. Il rapporto del 23 dicembre la metteva fra quelle da rifare, ma la
   tabella diceva soltanto «98 su 99»; lo strumento adesso scrive le sigle accanto al capitolo.
 

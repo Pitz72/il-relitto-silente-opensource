@@ -678,8 +678,12 @@ def nota_dei_finali():
 
 
 def capitoli_da_registrare(dati):
-    """I capitoli per Leonardo: al posto di quello che viene da finali.fav, i finali come li dicono le loro scene."""
-    return [dati["finali"] if c.get("alle_scene") else c for c in dati["capitoli"]]
+    """I capitoli per Leonardo: al posto di quello che viene da finali.fav, i finali come li dicono le loro scene; e senza
+    le prese che nessuna partita può far sentire (NON_SI_SENTONO in copione_william.py)."""
+    capitoli = [dati["finali"] if c.get("alle_scene") else c for c in dati["capitoli"]]
+    for q in (q for c in capitoli for b in c["blocchi"] for q in b["prese"]):
+        q["pezzi"] = [z for z in q["pezzi"] if not z.get("non_si_sente")]
+    return capitoli
 
 
 segna_i_testi_cambiati(json.load(open(os.path.join(CARTELLA, "copione.json"), encoding="utf-8")))

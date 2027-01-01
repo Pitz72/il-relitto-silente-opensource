@@ -98,8 +98,10 @@ che è già fatto, niente misure da rifare. Le digressioni del 13 dicembre sono 
 ## Da qui si riparte (26 dicembre 2026)
 
 **A che punto è.** La revisione totale (documento 44) ha sette blocchi. Il blocco 1, partite, mouse e testo grande, è fatto e
-pubblicato: 29 problemi chiusi su 103, nessun `.fav` toccato, tutte le prove verdi qui e su GitHub. Restano 74 problemi in sei
+pubblicato: 29 problemi chiusi su 103, nessun `.fav` toccato, tutte le prove verdi qui e su GitHub. Restavano 74 problemi in sei
 blocchi. Nessuna beta. Non c’è niente a metà: nessun file in sospeso, nessun ramo, nessuna prova da rifare.
+Il 1° gennaio 2027, con la consegna di Leonardo, sono chiusi i due del copione (`VOC-2`, `ESP-8`): ne restano 72, e 17 in questo blocco.
+La lettura qui sotto è già aggiornata.
 
 **Che cosa ha già sentito.** Il resoconto del blocco 1, che cosa non è provato (Windows che si spegne a gioco aperto, uno schermo
 ingrandito vero, il programma installato, Linux), e la stima del resto: sei o sette ore di lavoro, più le sue risposte. Gli è
@@ -109,12 +111,12 @@ stato promesso di dirgli, alla fine del blocco 2, quanto consuma un blocco: il n
 
 Gli si manda così, in chat, prima di toccare qualunque cosa. Poi si aspetta la risposta alla domanda in fondo.
 
-> Il blocco del suono ha diciannove problemi: uno grave, dieci medi e otto lievi. Te li leggo dal più pesante.
+> Il blocco del suono ha diciassette problemi: uno grave, nove medi e sette lievi. Te li leggo dal più pesante.
 >
 > **Il grave.** Se vai avanti mentre parla la nave, L.V. o la tuta, William le parla sopra. Succede già nel primo minuto: cinque
 > secondi di due voci insieme. E le voci rimaste in fila si sentono dopo, in altre stanze.
 >
-> **I dieci medi.**
+> **I nove medi.**
 > - Il piccolo ripete la sua domanda anche quando il testo dice che non ricomincia più. E con poca aria blocca la tuta, e William si
 >   ferma a metà frase.
 > - Con la protezione vitale due voci restano mute: l’eco che fa scendere l’aria sotto il trenta e l’ultima dell’Archivista. Non si
@@ -126,17 +128,16 @@ Gli si manda così, in chat, prima di toccare qualunque cosa. Poi si aspetta la 
 >   nome in più.
 > - Alcuni suoni partono dal pulsante e non da quello che succede: la cella posata per terra sibila come se fosse consumata, la radio
 >   muta gracchia. E tre gesti importanti non hanno suono, come lo strappo dal groviglio nella fuga.
-> - Cinquantotto parole di William, quelle intorno all’ultima voce, non sono nel copione di Leonardo.
 > - Chi risponde con il tasto S a «Da qui non si torna» perde la scena del congedo.
 > - Con «Suoni intensi: ridotti» la musica va su e giù sotto William: è l’effetto radio che avevi fatto togliere.
 >
-> **Gli otto lievi.** Entrando in fretta nel relitto il brusio del primo contatto sparisce. F2 fa ripetere William sopra chi parla, ed
-> Esc a volte non apre la pausa. Leonardo deve ancora registrare una frase che nessuna partita può far sentire. Tre voci della nave
-> vanno divise prima che arrivino le sue echi. Una risposta comparsa sotto il mouse fermo a volte resta muta. Con il mouse non puoi
-> far ripetere una frase a William, né farlo tacere. Con «Voce di William: nessuna» lo si sente lo stesso nell’apertura. E due cose
-> piccole: con certe schede audio il suono costa il doppio o il quadruplo, e saltando «Due lettere» il respiro continua un attimo.
+> **I sette lievi.** Entrando in fretta nel relitto il brusio del primo contatto sparisce. F2 fa ripetere William sopra chi parla,
+> ed Esc a volte non apre la pausa. Tre voci della nave vanno divise prima che arrivino le sue echi. Una risposta comparsa sotto
+> il mouse fermo a volte resta muta. Con il mouse non puoi far ripetere una frase a William, né farlo tacere. Con «Voce di
+> William: nessuna» lo si sente lo stesso nell’apertura. E due cose piccole: con certe schede audio il suono costa il doppio o il
+> quadruplo, e saltando «Due lettere» il respiro continua un attimo.
 >
-> Cinque aspettano una tua decisione, e te le chiedo una alla volta. La prima è sul grave.
+> Tre aspettano una tua decisione, e te le chiedo una alla volta. La prima è sul grave.
 >
 > Quando vai avanti mentre parla una voce della nave, deve tacere subito, come fa già William? Ti consiglio di sì: nelle partite di
 > prova le voci una sull’altra passano da tredici a zero. Il prezzo è che un’eco interrotta non si riascolta. L’alternativa è che
@@ -146,8 +147,8 @@ Gli si manda così, in chat, prima di toccare qualunque cosa. Poi si aspetta la 
 
 1. ~~Le cinquantotto parole di William intorno all’ultima voce (`VOC-2`)~~ **Decisa il 1° gennaio 2027: «Sì, tutte»**, e fatta
    (`PO-081`; nessuna sigla si è spostata).
-2. «Leonardo deve ancora registrare una frase che nessuna partita può far sentire. La tolgo dal copione? Ti consiglio di sì.»
-   (`ESP-8`: è `TR-012`; altre sei si sentono solo con i comandi scritti, e vanno per ultime)
+2. ~~La frase che nessuna partita può far sentire (`ESP-8`)~~ **Decisa il 1° gennaio 2027: «Sì, toglila»**, e fatta (`TR-012`; quelle
+   che si sentono solo con i comandi scritti, il rapporto dice a Leonardo di lasciarle per ultime).
 3. «Con il mouse non puoi far ripetere una frase a William, né farlo tacere: c’è solo il tasto F2. Metto accanto a «diario» e
    «menu» un pulsante piccolo, «ridici», che mentre lui parla diventa «basta»? Ti consiglio di sì.» (`GIO-12`)
 4. «Chi sceglie «Voce di William: nessuna» lo sente lo stesso nell’apertura, per quaranta secondi. Lo faccio tacere anche lì, con le
@@ -167,7 +168,7 @@ lo stesso per «Dinamica: ridotta» (`MUS-2`).
 4. **Il guardiano dell’audio** (`DAT-1`), già provato fuori dal progetto, e **lo schermo acceso** nelle scene (`DAT-4`).
 5. **Gli eventi**: la voce dei nomi (`PON-5`), i suoni che partono dal pulsante e i gesti muti (`PON-6`, `PON-7`).
 6. **La pagina**: il tasto S (`GIO-4`), la risposta sotto il mouse (`GIO-8`), «ridici» (`GIO-12`), l’apertura (`MUS-5`).
-7. **Il copione**: ~~`VOC-2`~~ (fatto il 1° gennaio 2027), `ESP-8`, le tre voci da dividere (`VOC-4`, prima di integrare `EC-006`, `EC-058` e `PO-081`); poi il PDF
+7. **Il copione**: ~~`VOC-2`, `ESP-8`~~ (fatti il 1° gennaio 2027), le tre voci da dividere (`VOC-4`, prima di integrare `EC-006`, `EC-058` e `PO-081`); poi il PDF
    nuovo in Download. Nessun `.fav` in tutto il blocco.
 8. **L’ascolto suo**, uno alla volta e con un pulsante per ciascuno: il corridoio, le gole, la scatola nera, il piccolo, un’eco con la
    protezione vitale. Poi tutte le prove, il programma vero di nascosto, CHANGELOG, documento 44, push.
@@ -332,14 +333,15 @@ l’avviso di GitHub su `glib`: gli avvisi di Dependabot sono tutti risolti, nes
 
 ### La consegna del 1° gennaio 2027
 
-Nel gioco `FU-001`…`FU-037`, `ME-029` e `SM-077`: **498 su 655**, e su 656 con `PO-081` (documento 41, §5). Da fare, in ordine:
+Nel gioco `FU-001`…`FU-037`, `ME-029` e `SM-077`: **498 su 655** (documento 41, §5). Da fare, in ordine:
 
 1. ~~Le risposte dell’autore alla pagina d’ascolto~~ **Date lo stesso giorno**: «gli audio […] sono tutti perfetti», cioè la parola
    dubbia di `FU-031` e le tre scene (le due chiamate di Yusuf, il «Deve.» del tecnico di carico). Niente da rifare.
 2. **Le due decisioni sul copione** del blocco 2, prima di rifarlo, così Leonardo ne riceve uno solo: ~~le cinquantotto parole intorno
-   all’ultima voce (`VOC-2`)~~ («Sì, tutte»: `PO-081`, le prese in tutto sono 656) e la frase che nessuno può sentire (`ESP-8`).
-3. **Il copione e il rapporto**, in Download con la data. Le note del rapporto sono già scritte (`NOTE` in `rapporto_william_pdf.py`):
-   la prima risponde a Leonardo, che cercava la riga dell’atto I che mancava (`SM-077`).
+   all’ultima voce (`VOC-2`)~~ («Sì, tutte»: `PO-081`) e ~~la frase che nessuno può sentire (`ESP-8`)~~ («Sì, toglila»: `TR-012`). Le
+   prese sono 655.
+3. ~~Il copione e il rapporto~~ **Fatti**, del 1° gennaio, in Download: 157 prese da registrare. La prima nota risponde a Leonardo, che
+   cercava la riga dell’atto I che mancava (`SM-077`). **Li manda l’autore.**
 4. **La voce dei nomi** (`PON-5`), nel blocco 2: con le prese nuove William le racconta sopra la gola, e dice che sente una voce
    quando quella ha appena finito.
 

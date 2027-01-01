@@ -27,11 +27,13 @@ USCITA = os.path.join(cp.CARTELLA, "resoconti", f"Il Relitto Silente - A che pun
 CAMBIATE = "le frasi che contenevano la cifra dell’aria"
 # Le note sulle consegne dell'ultima volta: che cosa abbiamo sistemato noi, perché Leonardo lo sappia.
 NOTE = {"SM-077": "Era questa la riga che mancava nell’Atto I: la descrizione del vecchio lettore di ebook, nella stiva. Nel rapporto di prima stava fra quelle da rifare, e la tabella non lo diceva. Adesso lo dice. È arrivata, ed è giusta: l’Atto I è completo.",
-        "FU-001 … FU-037, ME-029": "Tutte giuste. Con queste la fuga è finita, e tutto l’Atto V.",
-        "PO-081": "È una riga nuova, nell’Atto IV: cinquantotto parole, in una presa sola. Mancava per un errore nostro: nei copioni di prima non c’era. È la scena dell’ultima voce, subito dopo il congedo dell’Anziano.",
+        "FU-001 … FU-037, ME-029": "Tutte giuste. Con queste l’Atto V, la fuga, è finito.",
         "FU-027c, FU-033b, FU-033c": "Il silenzio che hai lasciato dove parlano gli altri va benissimo: nel gioco tu, Yusuf e il tecnico di carico vi alternate.",
         "Il livello": "In FU-031 la voce tocca il massimo per un attimo. Non si sente, e va bene così. Per le prossime tieni i picchi sotto −3, come all’inizio.",
-        "I finali": "È il capitolo più lungo che resta: una presa per ogni frase, perché ogni frase sta su un’immagine. Come registrarli è scritto all’inizio del capitolo."}
+        "PO-081": "È una riga nuova, nell’Atto IV: cinquantotto parole, in una presa sola. Mancava per un errore nostro: nei copioni di prima non c’era. È la scena dell’ultima voce, subito dopo il congedo dell’Anziano.",
+        "TR-012": "Non registrarla: l’abbiamo tolta, perché nel gioco non si può mai sentire.",
+        "TR-004, TR-007, TR-010, TR-013, EC-001": "Lasciale per ultime: le sente soltanto chi gioca scrivendo i comandi.",
+        "I finali": "È il capitolo con più prese: una per ogni frase, perché ogni frase sta su un’immagine. Come registrarli è scritto all’inizio del capitolo."}
 
 
 def numero(x, decimali=1):

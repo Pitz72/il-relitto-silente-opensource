@@ -130,5 +130,7 @@ Il 1° gennaio 2027 sono entrate `FU-001`…`FU-037` (la fuga) e `ME-029` e `SM-
 echi, l’aria, quelle di «Dappertutto». L’autore ha ascoltato i punti dubbi: «tutti perfetti».
 
 Lo stesso giorno è entrata nel copione una riga che mancava, `PO-081`: le cinquantotto parole di William intorno all’ultima voce. Le
-prese in tutto sono **656**, e siamo a **498, il 75,9 %, l’80,8 % delle parole**; da registrare 158. Il copione e il rapporto nuovi si
-fanno dopo l’ultima decisione dell’autore sul copione (documento 31, «La consegna del 1° gennaio 2027»).
+prese in tutto sono **656**, e siamo a **498, il 75,9 %, l’80,8 % delle parole**; da registrare 158. Poi
+`TR-012` è uscita dal copione, perché nessuna partita può farla sentire («Sì, toglila»): le prese tornano 655, e siamo a **498 su 655,
+il 76,0 %, l’80,9 % delle parole**. Il PDF ha le 157 da registrare; il rapporto è quello del 1° gennaio 2027. Sono questi da mandare a
+Leonardo.
