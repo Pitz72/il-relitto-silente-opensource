@@ -19,8 +19,8 @@
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
 Aggiornato il 1° gennaio 2027, a sera tardi: **i blocchi 2 e 3 della revisione totale, il suono e le voci, e la storia che non segue lo
-stato, sono fatti**. **Si riparte da «Da qui si riparte (1° gennaio 2027, sera)», subito dopo il prompt**: la prima cosa è leggergli i
-problemi del blocco 4, le parole nuove, con il testo già pronto lì. Lo stesso giorno, prima, è arrivata la consegna di Leonardo con tutta la fuga: 54 prese, ora 498 su
+stato, sono fatti**. **Si riparte da «Da qui si riparte (1° gennaio 2027, sera)», subito dopo il prompt**: il blocco 4, le
+parole nuove, gli è già stato letto, e la prima cosa è la sua risposta alla domanda su Yusuf, scritta lì. Lo stesso giorno, prima, è arrivata la consegna di Leonardo con tutta la fuga: 54 prese, ora 498 su
 655, e i cinque atti sono completi (che cosa resta di lei sta in «La consegna del 1° gennaio 2027», subito sotto «Da verificare»). Il
 gioco è alla 0.2.5-beta.23, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
 progetti), senza segnalibro, perché il segnalibro pubblica.
@@ -103,50 +103,54 @@ il suono e le voci; **la storia che non segue lo stato**. 68 problemi chiusi su 
 parola nuova, nessuna presa da rifare, nessuna sigla spostata: a Leonardo resta da registrare quello di prima, parola per parola. Le
 regole nuove stanno in fondo ai `.fav`, sotto «Quello che segue lo stato». Due prove nuove: `collaudo/esplora.py` (tutti i pulsanti) e
 `collaudo/stato.py` (una per ogni correzione). Le quattro immagini cambiate dell’ovale sono in `consegne/L'ovale 2027-01-01/`.
-**Aspetta il suo sì per andare su GitHub.**
+Sentito che cosa cambiava, ha detto «va bene»: è su GitHub dalla stessa sera. In più, la Stele letta dopo il Nucleo ha ritrovato la sua voce registrata, che lì restava muta.
 
 **Tre cose da sapere, scrivendo regole nuove.** Una frase uguale a una già registrata va messa in un capitolo che viene dopo il suo
 (l’ordine è `CAPITOLI` in `copione_william.py`), se no le ruba la sigla. Una regola senza cosa («Invece di sintonizza: …») vince sempre
 la prima del file: la condizione va messa anche su quella. E una presa che serve solo a metà si divide nelle sue pause, tagliando il
 wav in `doppiaggio/william/consegne/` (come `te-001a`, `b`, `c`).
 
-### Il primo passo: questa lettura, com’è
+### Il blocco 4, le parole nuove: letto all’autore, aspetta una risposta
 
-Il blocco 4 sono **le parole nuove**. Gli si manda così, in chat; poi si aspetta la risposta alla domanda in fondo. Le frasi proposte si
-scrivono dopo, tre o quattro per volta, lette in chat una per una: nel gioco entra soltanto quello a cui dice di sì.
+La lettura dei quattordici problemi è andata in chat il 1° gennaio, a sera, dopo averli rigiocati tutti sulla storia di adesso: ci sono
+ancora. Non si rilegge da capo. Quello che aspetta è **la risposta alla prima domanda**:
 
-> Il blocco delle parole nuove ha quattordici problemi, più otto risposte rimaste dal blocco di prima. Qui non basta cambiare quando una
-> frase esce: ne servono di nuove. Te le propongo poche per volta, e decidi tu.
->
-> **I più importanti.**
-> - Nella fuga, preso dal groviglio, ogni «su» costa dieci d’aria e niente dice come liberarsi.
-> - Nella fuga molte cose rispondono come se la nave fosse ferma.
-> - «Taglia» sta su ogni cosa, e novantotto volte su cento dice «Non succede nulla di particolare».
-> - Con «Usa con…» nove tentativi su dieci hanno una frase che non è di William.
-> - La Stele e il Nucleo si possono dare alla porta senza averli letti: il finale segreto si chiude in silenzio.
-> - Davanti al risuonatore, da cui viene tutto il brusio, il gioco dice che lì non c’è nessuna voce.
-> - I nomi incisi sul banco dell’Ingegnere, per la matrice, «non sono testo».
->
-> **Gli altri.** Trovato l’uomo nella serra, William dice ancora di non sapere chi ha fatto le tacche. Trovata la giuntura, lo scafo
-> invita a cercarla. William ricorda undici cose che non gli sono ancora successe. Tornando dal vivaio con il faro acceso, il groviglio
-> che sbarra la strada lo porta proprio di là. Chi entra fra le teche al buio legge di un prima che non c’è stato. Il multiscanner non
-> trova niente da segnalare nemmeno sul seme vivo. E nel diario una pagina dà del tu: «Prima di te».
->
-> La prima decisione è di storia. Quando William promette il pezzo a Yusuf, e poi dice all’Anziano «Non più.», oggi la promessa si
-> cancella. Ma Yusuf non può saperlo: sullo scafo chiama come se nessuno gli avesse promesso niente. Ti consiglio che la promessa resti:
-> così Yusuf chiede del suo pezzo, e nel finale William dice «Non lo chiamerò».
+> William promette il pezzo a Yusuf. Poi, davanti all’Anziano, dice «Non più.», e oggi la promessa si cancella. Ma Yusuf non può
+> saperlo: nella fuga chiama e dice solo «Niente. Volevo sapere se c’eri.» Ti consiglio che la promessa resti: Yusuf chiede del suo
+> pezzo, e nel finale «Vivi» William dice «Non lo chiamerò». La promessa a Yusuf resta, anche dopo «Non più.»?
 
-### L’ordine del lavoro, dopo i suoi sì
+**Se dice di sì** (provato su una copia): in `ponte.fav`, al nodo «prezzo», «Non più.» porta l’onestà a «ritirata» e non tocca la
+promessa; «Sono venuto per vendervi.», ai nodi «benvenuto» e «voci», vuole anche «l’onestà è taciuta»; in `collaudo/eventi.py` la prova
+che si aspetta la promessa «nessuna» va cambiata; nel documento 03, §3, una riga. Nella «Stiva piena» sparisce «Almeno quello era
+vero.», che dopo quel «Non più.» non tornava.
 
-1. Le frasi, tre o quattro per volta: la cosa che manca, la frase proposta, dove esce. Passate con la skill della prosa italiana e con gli
-   antipattern, in prima persona.
-2. Le regole in fondo ai `.fav`, il copione rifatto e confrontato sigla per sigla; le frasi nuove di William vanno nel copione di
-   Leonardo, con il PDF nuovo in Download e quello vecchio nel Cestino.
-3. Le risposte rimaste dal blocco 3: il faro e la tuta (MVT-19, ESP-5), il pilastro e il terminale salutati (MEM-10), il Navarca
-   (MEM-14), il traduttore sotto il 30 (MEM-16), il groviglio con il bengala (MVT-14), tre righe che non vanno d’accordo (M12-17), il
-   brusio da una sala dove l’arnese non c’è più (ESP-7). E due scelte sue: la voce dei nomi con il risuonatore in mano (M12-16) e il
-   Sintonizzatore davanti all’Anziano sotto il 30 (MFI-10).
-4. Tutte le prove, CHANGELOG, documento 44, la lettura, e il push dopo il suo sì.
+**Quante frasi.** Tutte le proposte della revisione sono un’ottantina di frasi brevi. Se ne propongono circa quaranta, quelle che si
+incontrano giocando, tre o quattro per volta; ognuna la registra poi Leonardo.
+
+### L’ordine del lavoro
+
+1. **Per prime, le cinque righe che Leonardo deve ancora registrare e che cambierebbero**: AR-009b (MVT-19), EC-025 (MEM-14), TR-008
+   (MEM-16), TR-013 (MEM-11), TR-028 (MEM-7). Decise prima, le registra già giuste. All’autore si è detto di aspettare a mandare il
+   copione, o di dire a Leonardo di lasciarle per ultime.
+2. **La fuga** (circa nove): le venature toccate ed esaminate, le gole crollate, lo scafo che trema (M12-10); il nodo, il vivaio anche
+   in breve, la gola illuminata in breve, il groviglio (MVT-8). E l’indizio che accende «Strappa», senza prese (MVT-12, MVT-16).
+3. **«Taglia»** (tre): il groviglio, il nodo, e una risposta per tutto il resto (MVT-2, M12-7); il terminale e il risuonatore con le
+   frasi che ci sono (MEM-6, AZI-6). **«Usa con…»** (quattro): una risposta per tutto il resto (AZI-7), la taglierina sulle porte
+   (M12-8), il rigeneratore sull’uomo della serra (MVT-20), la tuta al terminale (MEM-17).
+4. **Le voci** (quattro): il risuonatore, le venature, le registrazioni, il Navarca (M12-5, MEM-5, AZI-5). **Il finale segreto** (due):
+   un avviso, una volta sola, prima di dare alla porta la Stele o il Nucleo non letti (MEM-2).
+5. **I nomi sul banco** (MVT-7) e **lo scanner sulle cose che contano** (cinque): il seme, il seme scuro, la punta, il germinatoio, il
+   Navarca (MVT-3, MEM-22).
+6. **Le altre**: le tacche (M12-6), la giuntura (M12-9), il ritorno dal vivaio (MVT-6), le teche al buio (MVT-10), i ricordi in
+   anticipo (MEM-7, MVT-9, MEM-19: dove si può, tagliando la presa), «Prima di me» (GIO-15). Poi quello che resta del blocco 3: il
+   pilastro e il terminale salutati (MEM-10), il groviglio con il bengala (MVT-14), la tuta (ESP-5), tre righe che non vanno d’accordo
+   (M12-17), il brusio da una sala dove l’arnese non c’è più (ESP-7).
+7. Due scelte sue, quando si arriva lì: la voce dei nomi con il risuonatore in mano (M12-16) e il Sintonizzatore davanti all’Anziano
+   sotto il 30 (MFI-10).
+
+Ogni frase: passata con la skill della prosa italiana e con gli antipattern, in prima persona, letta in chat con quella di oggi
+accanto; nel gioco solo dopo il sì. Le regole vanno in fondo ai `.fav`; poi il copione, confrontato sigla per sigla, il PDF nuovo in
+Download e quello vecchio nel Cestino, tutte le prove, CHANGELOG, documento 44, la lettura, e il push dopo il suo sì.
 
 ### Gli strumenti, pronti
 
