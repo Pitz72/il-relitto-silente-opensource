@@ -1,6 +1,6 @@
 {
 "nota": "Scritto da strumenti/audio/voce_william.py: non si corregge a mano.",
-"impronta_fav": "9141c674b3515b67140702cdb7be6cc581b124d48b276b03df65d6af1363ff4e",
+"impronta_fav": "aa3fa47527866d9376140e25ff623f3ad988c0b6be5624e9842103ff8c9e61e9",
 "pezzi": [
 {
 "id": "SM-001",
@@ -5272,6 +5272,14 @@
 ]
 },
 {
+"id": "EC-070",
+"file": "VI-030",
+"tipo": "risposta",
+"parti": [
+"la spia è di nuovo spenta quello che aveva da dire l ha detto"
+]
+},
+{
 "id": "AR-004",
 "file": "SM-104",
 "tipo": "risposta",
@@ -5302,6 +5310,9 @@
 ],
 [
 "accendo la taglierina e la spengo qui non c è niente che valga un taglio"
+],
+[
+"addosso a lui non è rimasto niente la frequenza sale appena mi avvicino all alcova"
 ],
 [
 "affiorano poche parole e fra queste un pronome che torna",
@@ -5422,6 +5433,9 @@
 "non aspetta risposta la domanda gira su se stessa consumata il sintonizzatore la tiene agganciata potrei provare a risponderle"
 ],
 [
+"il sintonizzatore cerca una voce e ne trova cento è da qui che viene il coro e nessuna si lascia separare dalle altre"
+],
+[
 "il sintonizzatore fischia",
 "poi più piano",
 "il sintonizzatore resta agganciato più del dovuto come se sotto ci fosse altro"
@@ -5431,11 +5445,17 @@
 "il sintonizzatore resta agganciato più del dovuto come se sotto ci fosse altro"
 ],
 [
+"il sintonizzatore fruga e non aggancia niente quella voce è venuta da sola e da sola se n è andata"
+],
+[
 "il sintonizzatore impazzisce aggancia una dopo l altra le frequenze rimaste impresse nel corridoio voci sovrapposte che tornano su dal silenzio",
 "poi d un fiato come una formula imparata a memoria"
 ],
 [
 "il sintonizzatore non si spegne scende di frequenza e dal fondo viene su un secondo strato il navarca e stavolta non parla all equipaggio parla a se stesso"
+],
+[
+"il sintonizzatore non trova niente questa voce non passa dalla cuffia"
 ],
 [
 "il sintonizzatore non trova una voce trova un suono una punta contro la pietra ostinata che incide si ferma riprende si interrompe sempre allo stesso punto a metà del segno come una firma rimasta a metà l ho già visto quel punto sulla placca di un uomo nella serra dove una parola parte e non torna"
@@ -5503,6 +5523,9 @@
 "la taglierina apre un solco e il nero si richiude dietro il getto non si apre così"
 ],
 [
+"la tengo un momento sopra l incavo non l ho ancora letta e da lì non la riprendo più"
+],
+[
 "la tuta riapre i canali secondari il faro resta basso lo rialzo io se mi serve"
 ],
 [
@@ -5542,6 +5565,9 @@
 [
 "lo scanner assorbe i dati a una velocità che non ho mai visto una chiave di volta linguistica un archivio intero ne esce una voce quasi perfetta malinconica",
 "i tre soli adesso hanno un nome"
+],
+[
+"lo tengo un momento sopra l incavo dentro c è ancora una voce che non ho sentito e da lì non la riprendo più"
 ],
 [
 "lungo la rotta accanto a ogni tappa galleggiano piccole annotazioni la matrice non le aggancia per ora sono decorazioni di luce su un viaggio che non so leggere"
@@ -5600,6 +5626,9 @@
 "non ho niente con cui incidere resto con le mani in grembo e va bene anche così"
 ],
 [
+"non serve cercarla la voce è già nella cuffia basterebbe fermarmi ad ascoltarla"
+],
+[
 "passo il guanto piano perché su questa nave le cose a volte rispondono non succede niente"
 ],
 [
@@ -5645,6 +5674,9 @@
 "non il mondo ma l idea",
 "affidare",
 "il senso intero ancora mi sfugge ma le parole messe in fila fanno una frase spezzata che qualcuno ha voluto lasciare"
+],
+[
+"qui una voce c è ma non è un eco è registrata e il sintonizzatore non la prende"
 ],
 [
 "quote di attecchimento percentuali una per ogni seme decine di righe quasi tutte vicine allo zero"

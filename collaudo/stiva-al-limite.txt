@@ -73,6 +73,8 @@ sud
 # --- La Grande Porta ---
 usa il seme sulla grande porta
 usa la stele sulla grande porta
+usa la stele sulla grande porta
+usa il nucleo sulla grande porta
 usa il nucleo sulla grande porta
 
 # --- Atto IV: il Ponte e l'Anziano ---

@@ -8,6 +8,24 @@ documenti di `progettazione/`.
 
 ## [Non rilasciato]
 
+## [0.2.5-beta.28] - 2027-01-02
+
+### Per chi gioca
+
+- **Davanti alla Grande Porta William si ferma un momento**, se sta per mettere la Stele o il Nucleo senza averli letti: da lì non si riprendono, e con loro si perdono due voci e una strada della storia. Se vuoi farlo lo stesso, ripeti.
+- **Il Sintonizzatore non nega più le voci che ci sono**: il risuonatore, le venature, il Navarca, l’Anziano e le cose registrate hanno la loro risposta, e dove serve dicono il gesto giusto.
+- **Le partite salvate prima si riaprono dov’erano**: il gesto nuovo davanti alla porta si ripete da solo.
+
+### Aggiunto
+
+- **Il freno davanti alla Grande Porta** (revisione 44, MEM-2; l’autore, 2 gennaio 2027: «Sì, tutte»): una volta sola per la Stele e una per il Nucleo, soltanto se non sono stati letti. Frasi da registrare: `CO-021`, `CO-022`. L’indizio «(Se vuoi farlo lo stesso, ripeti.)» è della voce di servizio, e per ora resta scritto.
+- **Sei frasi di William per il Sintonizzatore puntato su una voce** (M12-5, MEM-5, AZI-5), da registrare: da `EC-064` a `EC-068`, ed `EC-073`. La voce del piccolo ha la frase che c’era già.
+
+### Cambiato
+
+- **Un salvataggio fatto prima del freno** (dalla beta 17 alla beta 27) con la Stele o il Nucleo non letti nella porta si rigioca ripetendo il gesto: se no la porta resterebbe chiusa, e tutto quello che viene dopo si rigiocherebbe davanti a lei (`app/src/motore/ponte.py`). Dodici percorsi di collaudo ripetono il gesto anche loro.
+- **La prova dei menu gioca quattro partite alla volta** (`collaudo/menu.mjs`): era la più lunga di tutte, e dura un terzo.
+
 ## [0.2.5-beta.27] - 2027-01-02
 
 ### Per chi gioca

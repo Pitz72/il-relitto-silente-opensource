@@ -155,7 +155,8 @@ def le_chiavi_posate_davanti_alla_porta_la_aprono():
     p = Partita("vivi.txt", "usa il seme sulla grande porta", compreso=False)
     p.dice("lascia il seme", "lascia la stele", "lascia il nucleo")
     for k, cosa in enumerate(("il seme", "la stele", "il nucleo"), 1):
-        no(p.dice(f"usa {cosa} con la grande porta"), "non ha alcun effetto")
+        # (la Stele e il Nucleo non letti si fermano una volta: MEM-2)
+        no(p.dice(*[f"usa {cosa} con la grande porta"] * (1 if k == 1 else 2)), "non ha alcun effetto", "non succede niente")
         assert p.v("chiavi") == k, f"{cosa} da terra non conta"
     p = Partita("vivi.txt", "usa la batteria sul pannello", compreso=False)
     aria = p.v("aria")
@@ -379,9 +380,9 @@ def l_ovale_sa_che_cosa_c_e_ancora():
     # le chiavi, nell'ordine in cui si mettono
     p = Partita("vivi.txt", "usa il seme sulla grande porta", compreso=False)
     assert stati(p)["chiavi_messe"] == []
-    p.dice("usa la stele con la grande porta")
+    p.dice("usa la stele con la grande porta", "usa la stele con la grande porta")
     assert stati(p)["chiavi_messe"] == ["stele"], stati(p)["chiavi_messe"]
-    p.dice("usa il nucleo con la grande porta", "usa il seme con la grande porta")
+    p.dice("usa il nucleo con la grande porta", "usa il nucleo con la grande porta", "usa il seme con la grande porta")
     assert stati(p)["chiavi_messe"] == ["seme", "stele", "nucleo"]
     p = Partita("vivi.txt", "[Apri gli occhi.]")
     assert len(stati(p)["chiavi_messe"]) == 3, "tornato il seme, una chiave esce dalla porta"
@@ -575,6 +576,81 @@ def taglia_e_usa_con_rispondono_con_la_voce_di_william():
     si(p.dice("taglia il risuonatore"), "STACCA IL RISUONATORE.")
     p.m.posizione_giocatore = "arca della memoria"
     si(p.dice("usa la tuta con il terminale"), "La corrente che gli serve è quella della nave.")
+
+
+@prova
+def il_sintonizzatore_non_nega_le_voci_che_ci_sono():
+    # «lì non è rimasta impressa nessuna voce», detto davanti alle voci (M12-5, MEM-5, AZI-5)
+    nega = "lì non è rimasta impressa nessuna voce"
+
+    def risponde(p, cosa, *frasi):
+        t = p.dice(f"sintonizza {cosa}")
+        si(t, *frasi)
+        no(t, nega)
+
+    registrata = "Qui una voce c'è, ma non è un'eco: è registrata, e il Sintonizzatore non la prende."
+    p = Partita("vivi.txt", "prendi il sintonizzatore")
+    si(p.dice("sintonizza il banco"), nega)                     # dove una voce non c'è, come prima
+    p.m.posizione_giocatore = "vestibolo delle gole"
+    risponde(p, "il risuonatore", "È da qui che viene il coro")
+    p.dice("giù")
+    assert p.v("connessione") == "avvenuta", "nella gola di mezzo la voce dei nomi non viene più da sola"
+    risponde(p, "le venature verdi", "Quella voce è venuta da sola, e da sola se n'è andata.")
+    p.m.posizione_giocatore = "serra morente"
+    risponde(p, "la scatola nera", registrata, "(Per ascoltarla: ASCOLTA LA SCATOLA NERA.)")
+    p.aria(25)
+    risponde(p, "la scatola nera", "La tuta non mi lascia ascoltare niente")
+    p.dice("lascia il sintonizzatore")
+    risponde(p, "la scatola nera", "Mi serve il Sintonizzatore di Frequenza.")
+    p = in_fuga("ovest", "segui la parete", "su", aria=90)
+    risponde(p, "le venature verdi", "Basterebbe fermarmi ad ascoltarla.")
+    si(p.dice("ascolta le venature verdi"), "Mi fermo.")
+    p = Partita("tutto.txt", "sintonizza la culla")
+    risponde(p, "l'eco", "La voce giovane è ancora agganciata.")
+    p = Partita("tutto.txt", "sintonizza le alcove")
+    risponde(p, "il navarca", "Addosso a lui non è rimasto niente.")
+    p = Partita("tutto.txt", "prendi il nucleo")
+    p.aria(80)
+    risponde(p, "il nucleo", registrata + " (ANALIZZALO.)")
+    p.dice("analizza il nucleo")
+    risponde(p, "il nucleo", registrata)
+    no(p.dice("sintonizza il nucleo"), "(ANALIZZALO.)")
+    risponde(Partita("tutto.txt", "parla con l'anziano", compreso=False), "l'anziano", "questa voce non passa dalla cuffia.")
+
+
+@prova
+def la_stele_e_il_nucleo_non_letti_si_fermano_una_volta_davanti_alla_porta():
+    # dentro la porta non si leggono più, e con loro si chiudono due voci e il finale segreto (MEM-2)
+    p = Partita("vivi.txt", "usa il seme sulla grande porta")
+    for cosa, frase, messa in (("la stele", "Non l'ho ancora letta, e da lì non la riprendo più.", "Inserisco la Stele"),
+                               ("il nucleo", "Dentro c'è ancora una voce che non ho sentito", "Posiziono il Nucleo")):
+        comando, chiavi = f"usa {cosa} sulla grande porta", p.v("chiavi")
+        si(p.dice(comando), frase, "(Se vuoi farlo lo stesso, ripeti.)")
+        assert p.v("chiavi") == chiavi and p.m.oggetti[cosa.split()[1]].posizione == "inventario", f"{cosa} è già nella porta"
+        si(p.dice(comando), messa)
+        assert p.v("chiavi") == chiavi + 1, f"ripetuto il gesto, {cosa} non entra nella porta"
+    # letti, entrano subito
+    p = Partita("tutto.txt", "usa la stele sulla grande porta", compreso=False)
+    t = p.dice("usa la stele sulla grande porta")
+    si(t, "Inserisco la Stele")
+    no(t, "ripeti.")
+
+
+@prova
+def una_partita_salvata_prima_del_freno_si_riapre_dov_era():
+    Partita("vivi.txt", "usa la postazione")
+    dati = json.loads(ponte.rel_salva("prova", "2026-12-01T10:00:00Z"))
+    comandi = dati["partita"]["comandi"]
+    prima = [c for i, c in enumerate(comandi) if not (i and c == comandi[i - 1] and "grande porta" in c)]
+    assert len(prima) == len(comandi) - 2, "«vivi» non ripete più i due gesti davanti alla porta"
+    dati["partita"]["comandi"] = prima
+    dati["riassunto"]["turno"] -= 2
+    dati["impronta_storia"] = "quella di prima"
+    # una partita di oggi con il freno tirato, invece, è davvero ancora davanti alla porta
+    for gioco_, stanza in (("0.2.5-beta.17", "ponte di comando"), ("0.2.5-beta.27", "ponte di comando"), ("0.2.5-beta.28", "corridoio principale"), ("0.3.0", "corridoio principale")):
+        r = json.loads(ponte.rel_carica(json.dumps({**dati, "gioco": gioco_})))
+        assert r["ok"] and ponte._mondo.posizione_giocatore == stanza, f"{gioco_}: si riapre in «{ponte._mondo.posizione_giocatore}»"
+        assert ("non si riapre dove" in r["messaggio"]) == (stanza != "ponte di comando"), f"{gioco_}: «{r['messaggio']}»"
 
 
 def una(n):

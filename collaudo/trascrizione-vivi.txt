@@ -288,7 +288,13 @@ Uscite: Est (Il vestibolo delle gole), Nord (Il santuario del silenzio), Sud (La
 Avvicino il seme all'incavo ovoidale: viene attratto e si incastra con un clic delicato. La sua luce verde corre lungo il bordo della porta e ci resta. In mano, del seme, non ho più niente.
 
 > usa la stele sulla grande porta
+La tengo un momento sopra l'incavo. Non l'ho ancora letta, e da lì non la riprendo più. (Se vuoi farlo lo stesso, ripeti.)
+
+> usa la stele sulla grande porta
 Inserisco la Stele del Ricordo nell'incavo rettangolare. Si adatta. Una linea di luce bianca corre lungo il bordo della porta e ci resta.
+
+> usa il nucleo sulla grande porta
+Lo tengo un momento sopra l'incavo. Dentro c'è ancora una voce che non ho sentito, e da lì non la riprendo più. (Se vuoi farlo lo stesso, ripeti.)
 
 > usa il nucleo sulla grande porta
 Posiziono il Nucleo di Memoria nell'incavo a molte facce: una linea di luce ambrata corre lungo il bordo della porta e ci resta.
@@ -307,6 +313,7 @@ Appoggio la mano guantata sulla depressione, e la console reagisce a quello che 
 > analizza la mappa stellare
 Seguo la rotta all'indietro, partendo da casa. Attraversa un'altra galassia, fino a un ammasso denso e luminoso. Il punto d'origine non lascia dubbi: un sistema trino, tre soli che girano l'uno intorno all'altro, spenti. La culla della loro civiltà.
 Il mio sole non l'hanno scelto a caso. Accanto c'è un'annotazione che la matrice rende così: proto-fertile, candidato primario, classe Giardino.
+Nella cuffia il brusio cala fino quasi a sparire, come una sala piena che smette di parlare quando entro. Poi riprende.
 
 > tocca le punte
 Ripenso alla culla della rotta, i tre soli, e appoggio la mano sul pannello: premo tre punte. Un clic armonioso, e la porta tonda si apre con un movimento senza attrito su un buio pieno.
@@ -316,7 +323,6 @@ Ripenso alla culla della rotta, i tre soli, e appoggio la mano sul pannello: pre
 --- L'anticamera ---
 Il passaggio si stringe. Le pareti non fanno più luce: qui è tutto scuro, di un buio denso che assorbe ogni riflesso. I miei passi non fanno rumore, e non so se è il pavimento o se ho smesso di farne io. Davanti, a ovest, una soglia aperta.
 Uscite: Est (Il ponte di comando), Ovest.
-Nella cuffia il brusio cala fino quasi a sparire, come una sala piena che smette di parlare quando entro. Poi riprende.
 
 > ovest
 
@@ -367,7 +373,7 @@ Il sostegno lo lascia andare appena lo tocco. Me lo infilo nella tasca sul petto
 
 > giù
 Mi calo nell'apertura accanto al sostegno, e la gola mi prende. È ripida, nera, e trema: il faro mi apre davanti un metro alla volta, e dalle pareti cade una polvere fine. In fondo, a ovest, sento un fruscio che conosco: il groviglio.
-Le pareti si incrinano in lunghe linee verdi, come vene che si accendono per l'ultima volta.
+Da qualche parte dietro di me qualcosa crolla, con un rumore che non arriva: lo sento nelle suole.
 
 > ovest
 
@@ -391,6 +397,7 @@ Nella cuffia entra una voce bassa, paziente, che dice nomi, una parola dopo l'al
 Il vestibolo trema. A ovest la gola larga è crollata: dove c'era il passaggio per il corridoio c'è un tappo di materia schiacciata. A est la porta interna è aperta sulla camera; sotto, la gola di mezzo. Dalla nicchia il brusio sale, uguale a sempre.
 Puoi vedere qui: un risuonatore.
 Uscite: Est (La camera di compensazione), Giù (La gola di mezzo).
+Le pareti si incrinano in lunghe linee verdi, come vene che si accendono per l'ultima volta.
 Sotto di me, nella gola, la voce dei nomi tace a metà di un nome.
 
 > est
@@ -429,5 +436,5 @@ Registro di bordo, TSC-1972. Operatore W. T. Eriksonn. Rotta ripresa. Carico: ne
 (La partita è finita. Scrivi ANNULLA per tornare indietro di un turno, RICOMINCIA per ripartire da capo, CARICA per riprendere un salvataggio o FINE per uscire.)
 
 ============================================================
-Stato: vinta · stanza: stiva · comandi: 81 · eccezioni del motore: 0
-Contatori: aria=60, calo del brusio=1, chiavi=3, crepe viste=1, crolli sentiti=0, echi=0, lampo delle pareti=2, risonanze=0, risveglio=3, rotazione=2, taglio=0, tracce=1, traduzione=0
+Stato: vinta · stanza: stiva · comandi: 83 · eccezioni del motore: 0
+Contatori: aria=60, calo del brusio=1, chiavi=3, crepe viste=1, crolli sentiti=1, echi=0, lampo delle pareti=2, risonanze=0, risveglio=3, rotazione=2, taglio=0, tracce=1, traduzione=0

@@ -73,3 +73,12 @@ Invece di vai ovest se il giocatore è nel corridoio principale e la grande port
 # «Taglia» e «Usa con…» hanno una risposta di William (revisione 44, blocco 4).
 Invece di taglia la grande porta se il giocatore ha la taglierina e le chiavi è meno di 3: dire "La taglierina apre un solco, e il nero si richiude dietro il getto. Non si apre così.".
 Invece di usa la taglierina sulla grande porta se le chiavi è meno di 3: dire "La taglierina apre un solco, e il nero si richiude dietro il getto. Non si apre così.".
+
+# Il freno, una volta sola: la Stele e il Nucleo non letti, dentro la porta, non si leggono più, e con loro si chiudono due voci e
+# il finale segreto (revisione 44, MEM-2).
+Il freno della stele è uno stato.
+Il freno della stele è pronto.
+Il freno del nucleo è uno stato.
+Il freno del nucleo è pronto.
+Invece di usa la stele sulla grande porta se la stele è inedito e il freno della stele è pronto: dire "La tengo un momento sopra l'incavo. Non l'ho ancora letta, e da lì non la riprendo più. (Se vuoi farlo lo stesso, ripeti.)" e adesso il freno della stele è tirato.
+Invece di usa il nucleo sulla grande porta se il nucleo è inedito e il freno del nucleo è pronto: dire "Lo tengo un momento sopra l'incavo. Dentro c'è ancora una voce che non ho sentito, e da lì non la riprendo più. (Se vuoi farlo lo stesso, ripeti.)" e adesso il freno del nucleo è tirato.

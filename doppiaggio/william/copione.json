@@ -1,12 +1,12 @@
 {
- "impronta_fav": "9141c674b3515b67140702cdb7be6cc581b124d48b276b03df65d6af1363ff4e",
+ "impronta_fav": "aa3fa47527866d9376140e25ff623f3ad988c0b6be5624e9842103ff8c9e61e9",
  "totali": {
-  "prese": 638,
-  "uguali": 182,
-  "parole": 16390,
+  "prese": 646,
+  "uguali": 186,
+  "parole": 16533,
   "parlato": 23,
   "citazione": 251,
-  "william": 615
+  "william": 623
  },
  "capitoli": [
   {
@@ -5716,6 +5716,58 @@
          "william": "La taglierina apre un solco, e il nero si richiude dietro il getto. Non si apre così.",
          "uguale": "IN-088",
          "id": "CO-020"
+        }
+       ]
+      },
+      {
+       "id": "CO-021",
+       "tipo": "risposta",
+       "soggetto": "usa la stele sulla grande porta",
+       "condizione": "la stele è inedito e il freno della stele è pronto",
+       "riga": "corridoio.fav:83",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La tengo un momento sopra l'incavo. Non l'ho ancora letta, e da lì non la riprendo più. ",
+           ""
+          ],
+          [
+           "servizio",
+           "(Se vuoi farlo lo stesso, ripeti.)",
+           "un indizio per chi gioca"
+          ]
+         ],
+         "william": "La tengo un momento sopra l'incavo. Non l'ho ancora letta, e da lì non la riprendo più.",
+         "id": "CO-021"
+        }
+       ]
+      },
+      {
+       "id": "CO-022",
+       "tipo": "risposta",
+       "soggetto": "usa il nucleo sulla grande porta",
+       "condizione": "il nucleo è inedito e il freno del nucleo è pronto",
+       "riga": "corridoio.fav:84",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Lo tengo un momento sopra l'incavo. Dentro c'è ancora una voce che non ho sentito, e da lì non la riprendo più. ",
+           ""
+          ],
+          [
+           "servizio",
+           "(Se vuoi farlo lo stesso, ripeti.)",
+           "un indizio per chi gioca"
+          ]
+         ],
+         "william": "Lo tengo un momento sopra l'incavo. Dentro c'è ancora una voce che non ho sentito, e da lì non la riprendo più.",
+         "id": "CO-022"
         }
        ]
       }
@@ -17898,6 +17950,266 @@
       }
      ],
      "cosa": "generatore, sintonizza, nodo domanda"
+    },
+    {
+     "id": "EC-08",
+     "titolo": "DOVE UNA VOCE C'È (revisione 44, blocco 4): «lì non è rimasta impressa nessuna voce» usciva anche davanti alle voci",
+     "sezione": "DOVE UNA VOCE C'È (revisione 44, blocco 4): «lì non è rimasta impressa nessuna voce» usciva anche davanti alle voci",
+     "sotto": "",
+     "note": [],
+     "prese": [
+      {
+       "id": "EC-064",
+       "tipo": "risposta",
+       "soggetto": "sintonizza il risuonatore",
+       "condizione": "ho il sintonizzatore e ( l'aria è almeno 30 oppure la fuga è iniziata )",
+       "riga": "echi.fav:139",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Il Sintonizzatore cerca una voce e ne trova cento. È da qui che viene il coro, e nessuna si lascia separare dalle altre.",
+           ""
+          ]
+         ],
+         "william": "Il Sintonizzatore cerca una voce e ne trova cento. È da qui che viene il coro, e nessuna si lascia separare dalle altre.",
+         "id": "EC-064"
+        }
+       ]
+      },
+      {
+       "id": "EC-065",
+       "tipo": "risposta",
+       "soggetto": "sintonizza le venature verdi",
+       "condizione": "ho il sintonizzatore e ( l'aria è almeno 30 oppure la fuga è iniziata ) e la connessione è avvenuta e la fuga è lontana",
+       "riga": "echi.fav:140",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Il Sintonizzatore fruga e non aggancia niente. Quella voce è venuta da sola, e da sola se n'è andata.",
+           ""
+          ]
+         ],
+         "william": "Il Sintonizzatore fruga e non aggancia niente. Quella voce è venuta da sola, e da sola se n'è andata.",
+         "id": "EC-065"
+        }
+       ]
+      },
+      {
+       "id": "EC-066",
+       "tipo": "risposta",
+       "soggetto": "sintonizza le venature verdi",
+       "condizione": "ho il sintonizzatore e la fuga è iniziata e la voce dei nomi è udita",
+       "riga": "echi.fav:141",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Non serve cercarla: la voce è già nella cuffia. Basterebbe fermarmi ad ascoltarla.",
+           ""
+          ]
+         ],
+         "william": "Non serve cercarla: la voce è già nella cuffia. Basterebbe fermarmi ad ascoltarla.",
+         "id": "EC-066"
+        }
+       ]
+      },
+      {
+       "id": "EC-067",
+       "tipo": "risposta",
+       "soggetto": "sintonizza il navarca",
+       "condizione": "ho il sintonizzatore e ( l'aria è almeno 30 oppure la fuga è iniziata )",
+       "riga": "echi.fav:142",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Addosso a lui non è rimasto niente. La frequenza sale appena mi avvicino all'alcova.",
+           ""
+          ]
+         ],
+         "william": "Addosso a lui non è rimasto niente. La frequenza sale appena mi avvicino all'alcova.",
+         "id": "EC-067"
+        }
+       ]
+      },
+      {
+       "id": "EC-068",
+       "tipo": "risposta",
+       "soggetto": "sintonizza il nucleo",
+       "condizione": "ho il sintonizzatore e ( l'aria è almeno 30 oppure la fuga è iniziata )",
+       "riga": "echi.fav:143",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Qui una voce c'è, ma non è un'eco: è registrata, e il Sintonizzatore non la prende.",
+           ""
+          ]
+         ],
+         "william": "Qui una voce c'è, ma non è un'eco: è registrata, e il Sintonizzatore non la prende.",
+         "id": "EC-068"
+        },
+        {
+         "condizione": "se il nucleo è inedito",
+         "segmenti": [
+          [
+           "spazio",
+           " ",
+           ""
+          ],
+          [
+           "servizio",
+           "(ANALIZZALO.)",
+           "SV-22-analizzalo"
+          ]
+         ],
+         "william": ""
+        }
+       ]
+      },
+      {
+       "id": "EC-069",
+       "tipo": "risposta",
+       "soggetto": "sintonizza il cilindro mnemonico",
+       "condizione": "ho il sintonizzatore e ( l'aria è almeno 30 oppure la fuga è iniziata )",
+       "riga": "echi.fav:144",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Qui una voce c'è, ma non è un'eco: è registrata, e il Sintonizzatore non la prende.",
+           ""
+          ]
+         ],
+         "william": "Qui una voce c'è, ma non è un'eco: è registrata, e il Sintonizzatore non la prende.",
+         "uguale": "EC-068",
+         "id": "EC-069"
+        },
+        {
+         "condizione": "se il cilindro mnemonico è inedito",
+         "segmenti": [
+          [
+           "spazio",
+           " ",
+           ""
+          ],
+          [
+           "servizio",
+           "(ANALIZZALO.)",
+           "SV-22-analizzalo"
+          ]
+         ],
+         "william": ""
+        }
+       ]
+      },
+      {
+       "id": "EC-070",
+       "tipo": "risposta",
+       "soggetto": "sintonizza la scatola nera",
+       "condizione": "ho il sintonizzatore e ( l'aria è almeno 30 oppure la fuga è iniziata ) e il diario è ascoltato",
+       "riga": "echi.fav:145",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La spia è di nuovo spenta. Quello che aveva da dire l'ha detto.",
+           ""
+          ]
+         ],
+         "william": "La spia è di nuovo spenta. Quello che aveva da dire l'ha detto.",
+         "uguale": "VI-030",
+         "id": "EC-070"
+        }
+       ]
+      },
+      {
+       "id": "EC-071",
+       "tipo": "risposta",
+       "soggetto": "sintonizza la scatola nera",
+       "condizione": "ho il sintonizzatore e ( l'aria è almeno 30 oppure la fuga è iniziata )",
+       "riga": "echi.fav:146",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Qui una voce c'è, ma non è un'eco: è registrata, e il Sintonizzatore non la prende. ",
+           ""
+          ],
+          [
+           "servizio",
+           "(Per ascoltarla: ASCOLTA LA SCATOLA NERA.)",
+           "SV-26-per-ascoltarla-ascolta-la"
+          ]
+         ],
+         "william": "Qui una voce c'è, ma non è un'eco: è registrata, e il Sintonizzatore non la prende.",
+         "uguale": "EC-068",
+         "id": "EC-071"
+        }
+       ]
+      },
+      {
+       "id": "EC-072",
+       "tipo": "risposta",
+       "soggetto": "sintonizza l'eco",
+       "condizione": "ho il sintonizzatore e ( l'aria è almeno 30 oppure la fuga è iniziata )",
+       "riga": "echi.fav:147",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La voce giovane è ancora agganciata.",
+           ""
+          ]
+         ],
+         "william": "La voce giovane è ancora agganciata.",
+         "uguale": "EC-031",
+         "id": "EC-072"
+        }
+       ]
+      },
+      {
+       "id": "EC-073",
+       "tipo": "risposta",
+       "soggetto": "sintonizza l'anziano",
+       "condizione": "ho il sintonizzatore e ( l'aria è almeno 30 oppure la fuga è iniziata ) e la fuga è lontana",
+       "riga": "echi.fav:148",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Il Sintonizzatore non trova niente: questa voce non passa dalla cuffia.",
+           ""
+          ]
+         ],
+         "william": "Il Sintonizzatore non trova niente: questa voce non passa dalla cuffia.",
+         "id": "EC-073"
+        }
+       ]
+      }
+     ]
     }
    ]
   },

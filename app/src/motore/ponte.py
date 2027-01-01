@@ -2076,6 +2076,36 @@ def _migra(dati):
     return dati
 
 
+# I freni davanti alla Grande Porta (corridoio.fav; revisione 44, MEM-2), e la versione che li ha messi.
+_FRENI = ("freno della stele", "freno del nucleo")
+_FRENI_DALLA = (0, 2, 5, 28)
+
+
+def _numero(versione):
+    """«0.2.5-beta.17» in numeri, da confrontare. Senza «beta» viene dopo le sue beta; quello che non si legge, prima di tutto."""
+    m = re.match(r"(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+))?", str(versione or ""))
+    return tuple(int(x) for x in m.groups(default="99999")) if m else (0, 0, 0, 0)
+
+
+def _ripeti_ai_freni(seme, comandi):
+    """I comandi di una partita salvata prima dei freni. La Stele o il Nucleo non letti andavano nella porta al primo gesto,
+    adesso al secondo: dove il freno si mette in mezzo il gesto si ripete, se no la porta resterebbe chiusa e tutto quello che
+    viene dopo si rigiocherebbe davanti a lei."""
+    m, _, _ = _nuova_partita(seme)
+    fuori = []
+    with raccogli_uscita(m):
+        for k, c in enumerate(comandi):
+            if m.stato_partita != "in_corso":
+                return fuori + comandi[k:]
+            prima = [m.variabili.get(f) for f in _FRENI]
+            elabora_comando(m, c)
+            fuori.append(c)
+            if [m.variabili.get(f) for f in _FRENI] != prima:
+                elabora_comando(m, c)
+                fuori.append(c)
+    return fuori
+
+
 def _altrove(riassunto, m):
     """In che cosa la partita ricostruita non è quella del salvataggio, a parole; None se torna. Guarda quello che
     il salvataggio dice di sé: la stanza, il turno, l'aria."""
@@ -2128,7 +2158,7 @@ def rel_carica(testo):
     if not isinstance(partita, dict) or not isinstance(seme, int):
         return rifiuto("danneggiato", "Il salvataggio è danneggiato: mancano la partita o il seme.")
 
-    comandi = partita.get("comandi")
+    comandi, riassunto = partita.get("comandi"), dati.get("riassunto")
     if isinstance(comandi, list) and (len(comandi) > _MASSIMO_COMANDI or any(isinstance(c, str) and len(c) > _MASSIMO_LETTERE for c in comandi)):
         return rifiuto("danneggiato", "Il salvataggio è danneggiato: i suoi comandi non sono quelli di una partita.")
     # un salvataggio rovinato in un certo modo (un numero al posto di una parola) faceva cadere il motore, e a schermo
@@ -2136,6 +2166,12 @@ def rel_carica(testo):
     try:
         m, _, _ = _nuova_partita(seme)
         ok, messaggio = carica_da_dati(m, partita)
+        if ok and _numero(dati.get("gioco")) < _FRENI_DALLA and any(m.variabili.get(f) == "tirato" for f in _FRENI):
+            ripetuti = _ripeti_ai_freni(seme, comandi)
+            if isinstance(riassunto, dict) and isinstance(riassunto.get("turno"), int):
+                riassunto = {**riassunto, "turno": riassunto["turno"] + len(ripetuti) - len(comandi)}
+            m, _, _ = _nuova_partita(seme)
+            ok, messaggio = carica_da_dati(m, {**partita, "comandi": ripetuti})
     except Exception:                                       # noqa: BLE001
         return rifiuto("danneggiato", "Il salvataggio è danneggiato: non si riesce a rigiocarlo.")
     if not ok:
@@ -2153,7 +2189,7 @@ def rel_carica(testo):
         # Caricare vuol dire rigiocare i comandi sulla storia di oggi: se un comando non vale più, quelli dopo si
         # rigiocano alla cieca, e la partita può riaprirsi in un altro punto (revisione 37, M25: dalla beta.8, 167
         # salvataggi su 433). Il riassunto scritto nel salvataggio dice dov'era: se non torna, lo si dice.
-        altrove = _altrove(dati.get("riassunto"), m)
+        altrove = _altrove(riassunto, m)
         if altrove:
             messaggio = (f"{perche[0].upper()}{perche[1:]} dopo il salvataggio, e la partita non si riapre dove "
                          f"l’avevi lasciata: {altrove}. Guarda dove sei e che cosa porti, prima di andare avanti.")

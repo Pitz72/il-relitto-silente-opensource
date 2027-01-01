@@ -60,6 +60,8 @@
    "sud",
    "usa il seme con la grande porta",
    "usa la stele con la grande porta",
+   "usa la stele con la grande porta",
+   "usa il nucleo con la grande porta",
    "usa il nucleo con la grande porta",
    "ovest",
    "usa la postazione",
@@ -84,7 +86,7 @@
    "su",
    "dentro"
   ],
-  "impronta": "921b72612c1f1d2f43bd06c1f9d2bc1f545828b2e6aa64f799ca55e5717151d9",
+  "impronta": "0f29821d836871d43e22510c875d8b30e4650cc661379f36897f0cf781de9a59",
   "esito": "vinta",
   "finale": "vivi"
  },
@@ -232,7 +234,7 @@
    "su",
    "dentro"
   ],
-  "impronta": "0ac40e7405e863fb2e10dba185c288831d22c3725b8843b47d445b3fc2025aa0",
+  "impronta": "097d6240c01cdb65d0852294ebd8bcdc1a3e3bec32011931ec414c12c001c364",
   "esito": "vinta",
   "finale": "prima-nota"
  },
@@ -297,6 +299,8 @@
    "sud",
    "usa il seme con la grande porta",
    "usa la stele con la grande porta",
+   "usa la stele con la grande porta",
+   "usa il nucleo con la grande porta",
    "usa il nucleo con la grande porta",
    "ovest",
    "usa la postazione",
@@ -323,7 +327,7 @@
    "su",
    "dentro"
   ],
-  "impronta": "7e17364d51ab9c72f4323e3a2a442c7e374951389a6961277063973434b4057c",
+  "impronta": "e9c926353a33cf34e7aa53dba1958e1e2c580deac67d597034f58c1c2c1f1b39",
   "esito": "vinta",
   "finale": "stiva-piena"
  },
@@ -388,6 +392,8 @@
    "sud",
    "usa il seme con la grande porta",
    "usa la stele con la grande porta",
+   "usa la stele con la grande porta",
+   "usa il nucleo con la grande porta",
    "usa il nucleo con la grande porta",
    "ovest",
    "usa la postazione",
@@ -415,7 +421,7 @@
    "su",
    "dentro"
   ],
-  "impronta": "7cfac2a140bba4abcfeb5b18a27a8ad6d503f506d4312323ecae7e93e033bb79",
+  "impronta": "30fc6705c828106ebb95b2ef49b44bd87a18e48cbaa16a1ab10dc77f1c2f3f1a",
   "esito": "vinta",
   "finale": "doppio-fondo"
  },
@@ -480,6 +486,8 @@
    "sud",
    "usa il seme con la grande porta",
    "usa la stele con la grande porta",
+   "usa la stele con la grande porta",
+   "usa il nucleo con la grande porta",
    "usa il nucleo con la grande porta",
    "ovest",
    "usa la postazione",
@@ -503,7 +511,7 @@
    "su",
    "dentro"
   ],
-  "impronta": "f59da560f18eb1ea22208e4ada80898db4684859c75866db1eee894f058a029c",
+  "impronta": "6b789b72546aee20aca69993c83d0cd35f914e4024c24526c3a78d2f15ac5284",
   "esito": "vinta",
   "finale": "mani-vuote"
  },
@@ -621,7 +629,7 @@
    "aspetta",
    "aspetta"
   ],
-  "impronta": "deadb9c786466a41432a50cdd1ad625fa686ae5abc2237e772b40cf7be8cdbba",
+  "impronta": "ba6353df4e0c9c6f3881469e5c516d6f6935e5b26ace271e9043ab67e8cc88af",
   "esito": "persa",
   "finale": "due-lettere"
  }

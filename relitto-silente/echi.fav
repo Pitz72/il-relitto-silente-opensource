@@ -132,3 +132,17 @@ Invece di sintonizza il generatore: dire "Soltanto un residuo statico: questa ec
 Invece di sintonizza se l'aria è meno di 30 e la fuga è lontana: dire "PROTEZIONE VITALE. ARIA [aria]%. La tuta non mi lascia ascoltare niente che non sia il mio fiato. Mi serve una ricarica.".
 # La voce del piccolo (equipaggio.fav) senza il Sintonizzatore (ESP-6): qui, dopo la riga che ha già la sigla di questa frase.
 L'eco al nodo "domanda" dice "Mi serve il Sintonizzatore di Frequenza." se il giocatore non ha il sintonizzatore.
+
+# ============================================================================
+# DOVE UNA VOCE C'È (revisione 44, blocco 4): «lì non è rimasta impressa nessuna voce» usciva anche davanti alle voci
+# ============================================================================
+Invece di sintonizza il risuonatore se il giocatore ha il sintonizzatore e ( l'aria è almeno 30 oppure la fuga è iniziata ): dire "Il Sintonizzatore cerca una voce e ne trova cento. È da qui che viene il coro, e nessuna si lascia separare dalle altre.".
+Invece di sintonizza le venature verdi se il giocatore ha il sintonizzatore e ( l'aria è almeno 30 oppure la fuga è iniziata ) e la connessione è avvenuta e la fuga è lontana: dire "Il Sintonizzatore fruga e non aggancia niente. Quella voce è venuta da sola, e da sola se n'è andata.".
+Invece di sintonizza le venature verdi se il giocatore ha il sintonizzatore e la fuga è iniziata e la voce dei nomi è udita: dire "Non serve cercarla: la voce è già nella cuffia. Basterebbe fermarmi ad ascoltarla.".
+Invece di sintonizza il navarca se il giocatore ha il sintonizzatore e ( l'aria è almeno 30 oppure la fuga è iniziata ): dire "Addosso a lui non è rimasto niente. La frequenza sale appena mi avvicino all'alcova.".
+Invece di sintonizza il nucleo se il giocatore ha il sintonizzatore e ( l'aria è almeno 30 oppure la fuga è iniziata ): dire "Qui una voce c'è, ma non è un'eco: è registrata, e il Sintonizzatore non la prende.[se il nucleo è inedito] (ANALIZZALO.)[fine]".
+Invece di sintonizza il cilindro mnemonico se il giocatore ha il sintonizzatore e ( l'aria è almeno 30 oppure la fuga è iniziata ): dire "Qui una voce c'è, ma non è un'eco: è registrata, e il Sintonizzatore non la prende.[se il cilindro mnemonico è inedito] (ANALIZZALO.)[fine]".
+Invece di sintonizza la scatola nera se il giocatore ha il sintonizzatore e ( l'aria è almeno 30 oppure la fuga è iniziata ) e il diario è ascoltato: dire "La spia è di nuovo spenta. Quello che aveva da dire l'ha detto.".
+Invece di sintonizza la scatola nera se il giocatore ha il sintonizzatore e ( l'aria è almeno 30 oppure la fuga è iniziata ): dire "Qui una voce c'è, ma non è un'eco: è registrata, e il Sintonizzatore non la prende. (Per ascoltarla: ASCOLTA LA SCATOLA NERA.)".
+Invece di sintonizza l'eco se il giocatore ha il sintonizzatore e ( l'aria è almeno 30 oppure la fuga è iniziata ): dire "La voce giovane è ancora agganciata.".
+Invece di sintonizza l'anziano se il giocatore ha il sintonizzatore e ( l'aria è almeno 30 oppure la fuga è iniziata ) e la fuga è lontana: dire "Il Sintonizzatore non trova niente: questa voce non passa dalla cuffia.".
