@@ -10,10 +10,18 @@ documenti di `progettazione/`.
 
 ## [0.2.5-beta.20] - 2027-01-01
 
+### Per chi gioca
+
+- **Le lettere «D» ed «Esc», accanto a «diario» e «menu», si leggono meglio**: erano sbiadite, e con l’aria quasi finita si perdevano.
+
 ### Aggiunto
 
 - **Le parole di William intorno all’ultima voce sono nel copione** (revisione 44, VOC-2; l’autore, 1° gennaio 2027: «Sì, tutte»): `PO-081`, cinquantotto parole in una presa sola, dopo il congedo dell’Anziano. Lo strumento del copione leggeva soltanto i nodi con il nome di una parola, e quella riga la saltava in silenzio. Nessuna sigla si è spostata. Le prese in tutto sono 656; nel gioco 498, il 75,9 % (l’80,8 % delle parole).
 - **Una prova contro le righe saltate** (`righe_che_il_copione_non_vede` in `collaudo/eventi.py`): ogni riga dei `.fav` con parole a schermo deve arrivare nel copione di William. Con lo strumento di prima cade su quella riga.
+
+### Corretto
+
+- **Le scorciatoie accanto a «diario» e «menu» sono chiare quanto le parole** (`gioco.css`): all’80 % «D» stava fra 4,1 e 5,5 a 1 con l’aria quasi finita, sotto il minimo di 4,5 una volta su quattro; adesso fra 6,4 e 7,7. L’ha trovato la prova «ipossia», caduta su GitHub.
 
 ## [0.2.5-beta.19] - 2027-01-01
 

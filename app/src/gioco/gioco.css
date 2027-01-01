@@ -86,7 +86,9 @@
   transition: color .25s, border-color .25s;
 }
 .comandi-app button:hover { color: var(--testo); border-color: var(--bordo); }
-.comandi-app .tasto { margin-left: .5em; font-size: max(calc(12px * var(--grande, 1)), .9em); opacity: .8; }
+/* chiara quanto la parola accanto: all'80 % «D» stava fra 4,1 e 5,5 a 1 con l'aria quasi finita, sotto il minimo una volta su
+   quattro (la prova «ipossia», caduta su GitHub il 1° gennaio 2027) */
+.comandi-app .tasto { margin-left: .5em; font-size: max(calc(12px * var(--grande, 1)), .9em); }
 .gioco[data-forma="acciaio"] .comandi-app button { border-radius: .2em; text-transform: uppercase; }
 
 .avvio {
