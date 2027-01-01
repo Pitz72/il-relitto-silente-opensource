@@ -119,7 +119,12 @@ di M12-3; 0.2.5-beta.24, nessuna parola nuova).
 
 **Aspetta il suo sì.** Le cinque righe che Leonardo deve ancora registrare, lette in chat la stessa sera con quelle di oggi accanto.
 Le proposte, con quello che lui dice di ognuna, stanno in `consegne/Parole nuove (blocco 4)/proposte.md`, che non va su GitHub; lì c’è
-anche lo script che le mette al loro posto. Dopo il sì: il copione, il PDF nuovo in Download, e il messaggio per Leonardo.
+anche lo script che le mette al loro posto.
+
+**I documenti di Leonardo si rifanno alla sua prossima spedizione, non prima.** L’autore, 1° gennaio 2027: il copione e il rapporto glieli
+ha già dati, e fino al prossimo pacco non è sicuro di riuscire a sentirlo. Quindi niente PDF nuovi e niente messaggi finché il pacco
+non arriva; allora si rifanno con dentro tutto: le cinque righe, se sono cambiate, e le frasi nuove. Se intanto le registra com’erano,
+non è un errore suo: si rifanno soltanto quelle.
 
 **Quante frasi.** Tutte le proposte della revisione sono un’ottantina di frasi brevi. Se ne propongono circa quaranta, quelle che si
 incontrano giocando, tre o quattro per volta; ognuna la registra poi Leonardo.
@@ -127,8 +132,7 @@ incontrano giocando, tre o quattro per volta; ognuna la registra poi Leonardo.
 ### L’ordine del lavoro
 
 1. **Per prime, le cinque righe che Leonardo deve ancora registrare e che cambierebbero**: AR-009b (MVT-19), EC-025 (MEM-14), TR-008
-   (MEM-16), TR-013 (MEM-11), TR-028 (MEM-7). Decise prima, le registra già giuste; le altre 152 non cambiano parole in nessun problema
-   ancora aperto. All’autore si è detto di aspettare a mandare il copione.
+   (MEM-16), TR-013 (MEM-11), TR-028 (MEM-7). Le altre 152 non cambiano parole in nessun problema ancora aperto.
 2. **La fuga** (circa nove): le venature toccate ed esaminate, le gole crollate, lo scafo che trema (M12-10); il nodo, il vivaio anche
    in breve, la gola illuminata in breve, il groviglio (MVT-8). E l’indizio che accende «Strappa», senza prese (MVT-12, MVT-16).
 3. **«Taglia»** (tre): il groviglio, il nodo, e una risposta per tutto il resto (MVT-2, M12-7); il terminale e il risuonatore con le
@@ -146,8 +150,8 @@ incontrano giocando, tre o quattro per volta; ognuna la registra poi Leonardo.
    sotto il 30 (MFI-10).
 
 Ogni frase: passata con la skill della prosa italiana e con gli antipattern, in prima persona, letta in chat con quella di oggi
-accanto; nel gioco solo dopo il sì. Le regole vanno in fondo ai `.fav`; poi il copione, confrontato sigla per sigla, il PDF nuovo in
-Download e quello vecchio nel Cestino, tutte le prove, CHANGELOG, documento 44, la lettura, e il push dopo il suo sì.
+accanto; nel gioco solo dopo il sì. Le regole vanno in fondo ai `.fav`; poi il copione, confrontato sigla per sigla (i PDF alla
+prossima spedizione di Leonardo), tutte le prove, CHANGELOG, documento 44, la lettura, e il push dopo il suo sì.
 
 ### Gli strumenti, pronti
 
