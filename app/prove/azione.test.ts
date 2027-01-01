@@ -115,6 +115,28 @@ test("Togli solo quello che si ha addosso (revisione 44, M12-11)", () => {
   assert.ok(verbiDi(turno([cosa({ id: "tuta", con_te: true, regole: ["togli"], radici: ["vestit"] })]), "tuta").includes("Togli"));
 });
 
+test("Niente «Usa con…» su quello che non si appoggia da nessuna parte, e niente taglierina su chi parla (revisione 44)", () => {
+  const t = turno([
+    cosa({ id: "visore", con_te: true }),
+    cosa({ id: "faro del casco", con_te: true }),
+    cosa({ id: "cavo di sicurezza", con_te: true }),
+    cosa({ id: "cella di riserva", con_te: true, regole: ["usa"], regole_in_coppia: ["usa"] }),
+    cosa({ id: "taglierina", con_te: true, regole_in_coppia: ["usa"] }),
+    cosa({ id: "yusuf", personaggio: true }),
+    cosa({ id: "banco" }),
+  ]);
+  for (const id of ["visore", "faro del casco", "cavo di sicurezza", "cella di riserva"]) assert.ok(!verbiDi(t, id).includes("Usa con…"), id);
+  assert.ok(verbiDi(t, "cella di riserva").includes("Usa"), "la cella si usa da sola");
+  assert.ok(verbiDi(t, "taglierina").includes("Usa con…"));
+  for (const verbo of ["Taglia", "Incidi"]) {
+    assert.ok(!verbiDi(t, "yusuf").includes(verbo), `${verbo} su Yusuf`);
+    assert.ok(verbiDi(t, "banco").includes(verbo), `${verbo} sul banco`);
+  }
+  // nemmeno dall'attrezzo
+  const taglierina = costruisciModello(t).attrezzi.find((a) => a.id === "taglierina")!;
+  for (const v of taglierina.verbi) assert.ok(!v.bersagli.some((b) => b.id === "yusuf") && v.bersagli.some((b) => b.id === "banco"), v.verbo);
+});
+
 test("«Usa con…» di un attrezzo manda il verbo dell'attrezzo (revisione 44)", () => {
   const t = turno([
     cosa({ id: "piante", regole: ["sintonizza", "tocca"] }),

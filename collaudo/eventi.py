@@ -403,11 +403,21 @@ def suoni_che_seguono_lo_stato():
             prova(strappo, "groviglio_prende", *attesi)
         else:
             problemi.append("«vivi» arriva alla fuga senza la taglierina: il taglio della fibra non è provato")
-    # le parole che dicono al ponte che il groviglio lo ha preso ci sono ancora
+    # il getto si sente quando taglia, anche se dopo è tutto come prima; quando William ci ripensa no (blocco 4)
+    fino("vivi.txt", lambda m, c: c == "apri la porta interna")
+    prova("taglia la porta interna", "taglierina") if "aperto" not in ponte._mondo.trova_oggetto("porta interna").proprieta else None
+    fino("vivi.txt", lambda m, c: m.posizione_giocatore == "sala delle teche")
+    prova("taglia il groviglio", "taglierina")
+    prova("usa la taglierina con il nodo di fibre", "taglierina")
+    prova("taglia le teche fredde")                             # «Qui non c'è niente che valga un taglio»
+    fino("vivi.txt", lambda m, c: c == "usa il seme sulla grande porta")
+    prova("taglia la grande porta", "taglierina")
+    prova("usa la taglierina con le capsule")
+    # le parole che dicono al ponte che cosa è successo ci sono ancora
     storia = "".join(open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(os.path.dirname(STORIA), "*.fav")))
-    for p in ponte.PRESE_DEL_GROVIGLIO:
+    for p in (*ponte.PRESE_DEL_GROVIGLIO, *ponte.TAGLI_SENZA_SEGNO):
         if p not in storia:
-            problemi.append(f"«{p}» non c'è più nei .fav: la presa del groviglio non manda il suo suono")
+            problemi.append(f"«{p}» non c'è più nei .fav: la presa del groviglio, o il taglio, non manda il suo suono")
     return problemi
 
 

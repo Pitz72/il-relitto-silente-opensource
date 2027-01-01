@@ -175,3 +175,8 @@ Invece di prendi il nucleo se il nucleo è incastrato: dire "Prendo il Nucleo di
 
 # Il pilastro spento con il plasma non fa più scintille (revisione 44, AZI-9).
 Invece di tocca il pilastro se l'archivio è forzato: dire "L'ultimo pilastro è spento. L'ho spento io, con il plasma, per arrivare prima.".
+
+# «Taglia» e «Usa con…» hanno una risposta di William (revisione 44, blocco 4).
+Invece di taglia il terminale se il giocatore ha la taglierina e il terminale è spento: dire "Imposto la taglierina al massimo e, per una frazione di secondo, dirigo il getto sul pannello di bypass. Il terminale sfrigola, un odore acre di metallo fuso; lo schermo si accende su un'unica parola aliena e uno scomparto si apre alla base. Accanto, l'ultimo pilastro fa una scintilla ambrata, più forte delle altre, e si spegne." e adesso il terminale è acceso e adesso il nucleo è nell'arca della memoria e adesso l'archivio è forzato.
+Invece di taglia il terminale se il giocatore ha la taglierina: dire "È già aperto.".
+Invece di usa la tuta sul terminale se l'energia è assente: dire "Cerco dove innestare il cavo di servizio, e non c'è una presa. La corrente che gli serve è quella della nave.".

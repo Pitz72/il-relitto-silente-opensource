@@ -173,6 +173,14 @@ function comeSiUsa(attrezzo: Cosa, s: Bersaglio, verbi: Map<string, VerboPulsant
   return primo ? { ...s, comando: `${uso.verbo} ${primo.testo}` } : s;
 }
 
+/** Le cose che si portano e che non si usano con un'altra: del casco e della cintura non c'è niente da appoggiare da nessuna
+ *  parte, e la cella «usata con» il terminale si innestava nella tuta, e non c'era più (revisione 44, AZI-7 e MEM-17). Alla cella
+ *  basta «Usa». */
+const NIENTE_USA_CON: ReadonlySet<string> = new Set(["visore", "faro del casco", "cavo di sicurezza", "cella di riserva"]);
+
+/** La taglierina non si punta su chi parla (Yusuf è una voce alla radio), se l'autore non ha scritto che cosa succede (AZI-6). */
+const suChiParla = (verbo: string, c: Cosa | undefined) => !!c?.personaggio && (verbo === "taglia" || verbo === "incidi") && !c.regole.includes(verbo);
+
 /** I verbi che restano sempre: si riesamina, si riprende ciò che si è posato. */
 const SEMPRE = new Set(["esamina", "prendi", "lascia"]);
 
@@ -215,11 +223,12 @@ function menuDi(c: Cosa, verbi: Map<string, VerboPulsante>, attrezzi: Set<string
   if (!aperta && (ha("apri") || c.radici.includes("chius") || apribile)) aggiungi("apri", "base");
   if (ha("chiudi") || (aperta && apribile)) aggiungi("chiudi", "base");
   if (ha("usa")) aggiungi("usa", "base", "solo");
-  if (c.con_te || inCoppia("usa")) aggiungi("usa", "base", "con", "Usa con…");
+  if ((c.con_te || inCoppia("usa")) && !NIENTE_USA_CON.has(c.id)) aggiungi("usa", "base", "con", "Usa con…");
   if (ha("metti") || inCoppia("metti")) aggiungi("metti", "base", "con", "Metti…");
   // 2. gli attrezzi
   for (const a of ATTREZZI) {
     for (const verbo of a.verbi) {
+      if (suChiParla(verbo, c)) continue;
       // senza l'attrezzo vale solo lo scanner di bordo della Santa Maria (analizza la massa)
       if ((attrezzi.has(a.id) && (!c.con_te || ha(verbo))) || (verbo === "analizza" && ha(verbo))) aggiungi(verbo, "attrezzo");
     }
@@ -272,7 +281,7 @@ export function costruisciModello(t: Turno): ModelloAzione {
         return {
           verbo,
           etichetta: v?.etichetta ?? verbo,
-          bersagli: (v?.primi ?? []).map((pr) => ({
+          bersagli: (v?.primi ?? []).filter((pr) => !suChiParla(verbo, t.cose.find((c) => c.id === pr.id))).map((pr) => ({
             id: pr.id,
             etichetta: t.cose.find((c) => c.id === pr.id)?.etichetta ?? pr.testo,
             comando: `${verbo} ${pr.testo}`,

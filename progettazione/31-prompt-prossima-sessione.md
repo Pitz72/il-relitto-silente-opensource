@@ -20,9 +20,9 @@ Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
 Aggiornato il 1° gennaio 2027, a sera tardi: **i blocchi 2 e 3 della revisione totale, il suono e le voci, e la storia che non segue lo
 stato, sono fatti**. **Si riparte da «Da qui si riparte (1° gennaio 2027, sera)», subito dopo il prompt**: il blocco 4, le
-parole nuove, è cominciato, e la prima cosa è la sua risposta su «Taglia» e «Usa con…». Lo stesso giorno, prima, è arrivata la consegna di Leonardo con tutta la fuga: 54 prese, ora 498 su
+parole nuove, è cominciato, e la prima cosa è la sua risposta sulle voci e sul finale segreto. Lo stesso giorno, prima, è arrivata la consegna di Leonardo con tutta la fuga: 54 prese, ora 498 su
 655, e i cinque atti sono completi (che cosa resta di lei sta in «La consegna del 1° gennaio 2027», subito sotto «Da verificare»). Il
-gioco è alla 0.2.5-beta.26, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
+gioco è alla 0.2.5-beta.27, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
 progetti), senza segnalibro, perché il segnalibro pubblica.
 Prima, il 26 dicembre 2026, nella notte: il blocco 1, partite, mouse e testo grande.
 Prima, il 23 dicembre 2026: **la consegna di Leonardo del 23 dicembre è nel gioco**, 32 prese (il colloquio con l’Anziano,
@@ -97,7 +97,7 @@ che è già fatto, niente misure da rifare. Le digressioni del 13 dicembre sono 
 ## Da qui si riparte (1° gennaio 2027, sera)
 
 **A che punto è.** La revisione totale (documento 44) ha sette blocchi. Sono fatti i primi tre: le partite, il mouse e il testo grande;
-il suono e le voci; **la storia che non segue lo stato**. 70 problemi chiusi su 103, ne restano 33, nessuno grave. Nessuna beta.
+il suono e le voci; **la storia che non segue lo stato**. 72 problemi chiusi su 103, ne restano 31, nessuno grave. Nessuna beta.
 
 **Il blocco 3, in breve.** La sua decisione: «Sì, settantacinque» (l’avviso della tuta per chi ha il risuonatore in mano). Nessuna
 parola nuova, nessuna presa da rifare, nessuna sigla spostata: a Leonardo resta da registrare quello di prima, parola per parola. Le
@@ -119,14 +119,17 @@ di M12-3; 0.2.5-beta.24, nessuna parola nuova).
 
 «Sì, tutte»: le cinque righe che Leonardo deve ancora registrare (AR-009b, EC-025, TR-008, TR-013, TR-028), e due che si dividono in due
 con le stesse parole (AR-002, AR-007; 0.2.5-beta.25). «Sì, tutte e nove»: le righe della fuga (da FU-039 a FU-048) e
-l’indizio che accende «Strappa» (0.2.5-beta.26).
+l’indizio che accende «Strappa» (0.2.5-beta.26). «Sì, tutte»: «Taglia» e «Usa con…», sette prese, e tre ritocchi
+ai pulsanti (2 gennaio, 0.2.5-beta.27).
 
-**Aspettano il suo sì.** «Taglia» e «Usa con…», sette prese, lette in chat la stessa sera con quello che si legge oggi accanto. Le
-proposte, con quello che lui dice di ognuna, stanno in `consegne/Parole nuove (blocco 4)/proposte.md`, che non va su GitHub; lì ci
-sono anche gli script che le mettono al loro posto e che le provano su una copia.
+**Aspettano il suo sì.** Le voci e il finale segreto, lette in chat la stessa notte con quello che si legge oggi accanto. Le proposte,
+con quello che lui dice di ognuna, stanno in `consegne/Parole nuove (blocco 4)/proposte.md`, che non va su GitHub; lì ci sono anche
+gli script che le mettono al loro posto e che le provano su una copia.
 
-**La voce di servizio ha una parte nuova**, «Strappa il groviglio.» (`doppiaggio/servizio/servizio-nuove.txt`), da generare con Kira come
-le altre. Alla fine del blocco 4 si generano insieme tutte quelle nuove; finché mancano, restano scritte.
+**La voce di servizio ha una parte nuova**, «Strappa il groviglio.» (`doppiaggio/servizio/servizio-nuove.txt`), e un indizio che aspetta da
+dicembre, «Se vuoi passare lo stesso, ripeti.» L’autore, 2 gennaio 2027: le frasi di Kira le vuole **sul Desktop, in «Frasi di Kira.txt»:
+solo le frasi, una per riga, ognuna chiusa dal punto, niente commenti**. Quelle che nascono nel blocco 4 si aggiungono lì. Finché mancano,
+restano scritte.
 
 **I documenti di Leonardo si rifanno alla sua prossima spedizione, non prima.** L’autore, 1° gennaio 2027: il copione e il rapporto glieli
 ha già dati, e fino al prossimo pacco non è sicuro di riuscire a sentirlo. Quindi niente PDF nuovi e niente messaggi finché il pacco
@@ -142,7 +145,7 @@ incontrano giocando, tre o quattro per volta; ognuna la registra poi Leonardo.
    (MEM-16), TR-013 (MEM-11), TR-028 (MEM-7). Le altre 152 non cambiano parole in nessun problema ancora aperto.
 2. **Fatta**, la fuga (nove): le venature toccate ed esaminate, le gole crollate, lo scafo che trema (M12-10); il nodo, il vivaio anche
    in breve, la gola illuminata in breve, il groviglio (MVT-8). E l’indizio che accende «Strappa», senza prese (MVT-12, MVT-16).
-3. **«Taglia»** (tre): il groviglio, il nodo, e una risposta per tutto il resto (MVT-2, M12-7); il terminale e il risuonatore con le
+3. **Fatti**, «Taglia» (tre): il groviglio, il nodo, e una risposta per tutto il resto (MVT-2, M12-7); il terminale e il risuonatore con le
    frasi che ci sono (MEM-6, AZI-6). **«Usa con…»** (quattro): una risposta per tutto il resto (AZI-7), la taglierina sulle porte
    (M12-8), il rigeneratore sull’uomo della serra (MVT-20), la tuta al terminale (MEM-17).
 4. **Le voci** (quattro): il risuonatore, le venature, le registrazioni, il Navarca (M12-5, MEM-5, AZI-5). **Il finale segreto** (due):

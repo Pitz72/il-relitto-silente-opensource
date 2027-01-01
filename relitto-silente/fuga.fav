@@ -146,3 +146,6 @@ La descrizione del vivaio se la fuga è iniziata e l'aria è al massimo 15 è "V
 La descrizione del vivaio se la fuga è iniziata è "Il vivaio trema, e le lampade spente dondolano sopra i banchi. Il germinatoio lavora ancora, a malapena: nessuno gliel'ha detto. Di qui non si esce. A est si torna fra le teche.".
 La descrizione del groviglio se il bengala è acceso è "I filamenti sono tutti addosso al bengala, uno sull'altro.".
 La descrizione del groviglio se la fuga è iniziata è "I filamenti non stanno fermi un momento: battono il pavimento, le teche, l'aria.".
+
+# «Taglia» e «Usa con…» hanno una risposta di William (revisione 44, blocco 4).
+Invece di taglia il groviglio se la fuga è iniziata e il giocatore ha la taglierina: dire "Taglio un filamento. I due pezzi restano a terra, e tutti gli altri si girano verso il calore del getto. Spengo subito.".

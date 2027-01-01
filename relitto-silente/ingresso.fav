@@ -257,3 +257,9 @@ Quando il giocatore è nella gola di mezzo e il giocatore ha il sintonizzatore e
 Invece di alimenta il pannello se il pannello è spento e la batteria è nella camera di compensazione: dire "Trovo l'incavo sotto il bordo del pannello e ci premo il connettore della batteria. Si accende una linea di luce ambrata, e dalla porta arriva un clac sordo." e adesso il pannello è acceso e adesso la batteria è nel nulla.
 Invece di analizza il pannello se il pannello è acceso: dire "Sul pannello brilla una linea di luce ambrata.".
 Invece di usa la taglierina sul risuonatore se il risuonatore è staccato: dire "È già staccato.".
+
+# «Taglia» e «Usa con…» hanno una risposta di William (revisione 44, blocco 4).
+Invece di taglia la porta interna se il giocatore ha la taglierina e la porta interna è chiuso: dire "La taglierina apre un solco, e il nero si richiude dietro il getto. Non si apre così.".
+Invece di usa la taglierina sulla porta interna se la porta interna è chiuso: dire "La taglierina apre un solco, e il nero si richiude dietro il getto. Non si apre così.".
+Invece di taglia il risuonatore se il risuonatore è incastrato: dire "(Per liberarlo dalla nicchia: STACCA IL RISUONATORE.)".
+Invece di taglia la nicchia se il risuonatore è incastrato: dire "(Per liberarlo dalla nicchia: STACCA IL RISUONATORE.)".

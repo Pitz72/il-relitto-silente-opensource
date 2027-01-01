@@ -350,3 +350,10 @@ Invece di accendi la scatola nera se l'aria è meno di 30 e la fuga è lontana: 
 Invece di usa la scatola nera sulla tuta se il diario è ascoltato: dire "La spia è di nuovo spenta. Quello che aveva da dire l'ha detto.".
 # Il bengala risponde anche a «Usa», e con il campo che regge non si brucia per niente (AZI-4, MVT-15).
 Invece di usa il bengala: dire "È l'unico che ho. Lo tengo per quando servirà davvero.".
+
+# «Taglia» e «Usa con…» hanno una risposta di William (revisione 44, blocco 4).
+Invece di taglia il groviglio se il giocatore ha la taglierina e la fuga è lontana: dire "Taglio un filamento. I due pezzi restano a terra, e tutti gli altri si girano verso il calore del getto. Spengo subito.".
+Invece di usa la taglierina sul groviglio se la fuga è lontana: dire "Taglio un filamento. I due pezzi restano a terra, e tutti gli altri si girano verso il calore del getto. Spengo subito.".
+Invece di taglia il nodo di fibre se il giocatore ha la taglierina e la fuga è lontana: dire "Il getto entra fra le fibre e ne taglia due, tre. Quelle dietro si stringono e chiudono il buco. Di qui non passo, nemmeno con la taglierina.".
+Invece di usa la taglierina sul nodo di fibre se la fuga è lontana: dire "Il getto entra fra le fibre e ne taglia due, tre. Quelle dietro si stringono e chiudono il buco. Di qui non passo, nemmeno con la taglierina.".
+Invece di usa il dispositivo medico sul cadavere: dire "Accendo il dispositivo, e resto lì con la luce ambrata in mano. Centocinquant'anni sono troppi anche per questa.".

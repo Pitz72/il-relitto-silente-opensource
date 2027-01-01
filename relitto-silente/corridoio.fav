@@ -69,3 +69,7 @@ Invece di apri la grande porta se la grande porta è chiusa: dire "Non ha manigl
 
 # --- Gating ------------------------------------------------------------------
 Invece di vai ovest se il giocatore è nel corridoio principale e la grande porta è chiusa: dire "La Grande Porta è sigillata. Finché nei tre incavi alla sua base mancano le chiavi, di qui non passo.".
+
+# «Taglia» e «Usa con…» hanno una risposta di William (revisione 44, blocco 4).
+Invece di taglia la grande porta se il giocatore ha la taglierina e le chiavi è meno di 3: dire "La taglierina apre un solco, e il nero si richiude dietro il getto. Non si apre così.".
+Invece di usa la taglierina sulla grande porta se le chiavi è meno di 3: dire "La taglierina apre un solco, e il nero si richiude dietro il getto. Non si apre così.".

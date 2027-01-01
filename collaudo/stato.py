@@ -532,6 +532,51 @@ def con_il_bengala_acceso_il_groviglio_e_tutto_li():
     si(p.dice("esamina il groviglio"), "I filamenti sono tutti addosso al bengala, uno sull'altro.")
 
 
+@prova
+def taglia_e_usa_con_rispondono_con_la_voce_di_william():
+    # prima rispondeva il motore: «Non succede nulla di particolare.», «…non ha alcun effetto particolare.» (MVT-2, M12-7, AZI-7)
+    motore = ("Non succede nulla di particolare", "non ha alcun effetto particolare")
+    niente, prova = "Qui non c'è niente che valga un taglio.", "Ci provo, e non succede niente."
+    p = Partita("vivi.txt", "prendi il sintonizzatore")
+    for comando, risposta in (("taglia il banco", niente), ("usa la taglierina con il banco", niente), ("usa il cristallo con il banco", prova),
+                              ("usa il seme con il generatore", prova), ("usa il seme", "Con cosa vuoi usarlo?")):
+        t = p.dice(comando)
+        si(t, risposta)
+        no(t, *motore)
+    p.dice("lascia la taglierina")
+    si(p.dice("taglia il banco"), "Con cosa? Mi serve la taglierina.")
+    # le due porte chiuse, il groviglio e il nodo
+    porta = "La taglierina apre un solco, e il nero si richiude dietro il getto. Non si apre così."
+    p = Partita("vivi.txt", "usa la batteria sul pannello", compreso=False)
+    for comando in ("taglia la porta interna", "usa la taglierina con la porta interna"):
+        si(p.dice(comando), porta)
+    p = Partita("vivi.txt", "usa il seme sulla grande porta", compreso=False)
+    for comando in ("taglia la grande porta", "usa la taglierina con la grande porta"):
+        si(p.dice(comando), porta)
+    si(p.dice("usa il seme sulla grande porta"), "si incastra con un clic delicato")
+    p = Partita("vivi.txt", "abbassa il faro")
+    p.dice("giù")
+    for verbo in ("taglia {}", "usa la taglierina con {}"):
+        si(p.dice(verbo.format("il groviglio")), "Taglio un filamento.", "Spengo subito.")
+        si(p.dice(verbo.format("il nodo di fibre")), "Di qui non passo, nemmeno con la taglierina.")
+    # il dispositivo medico sull'uomo della serra, e il cristallo che si sveglia ancora (MVT-20)
+    p = Partita("vivi.txt", "prendi il cristallo")
+    p.dice("est")
+    si(p.dice("usa il dispositivo medico con il cadavere"), "Centocinquant'anni sono troppi anche per questa.")
+    si(p.dice("usa il dispositivo medico sul cristallo"), "Accendo il dispositivo medico")
+    # il terminale: «Taglia» fa quello che fa «Usa», e senza corrente la tuta non serve (MEM-6, MEM-17)
+    p = Partita("vivi.txt", "prendi il disco")
+    p.dice("nord")
+    si(p.dice("taglia il terminale"), "dirigo il getto sul pannello di bypass")
+    assert p.v("archivio") == "forzato", "«taglia il terminale» non lo apre"
+    si(p.dice("taglia il terminale"), "È già aperto.")
+    p = Partita("vivi.txt", "apri la porta interna")
+    p.dice("ovest")
+    si(p.dice("taglia il risuonatore"), "STACCA IL RISUONATORE.")
+    p.m.posizione_giocatore = "arca della memoria"
+    si(p.dice("usa la tuta con il terminale"), "La corrente che gli serve è quella della nave.")
+
+
 def una(n):
     """Una prova, in un processo suo: [che cosa non va], o niente."""
     if not getattr(ponte, "_base", None):

@@ -815,9 +815,11 @@ _ATTREZZO_DEL_VERBO = {"analizza": "multiscanner", "traduci": "matrice", "sinton
                        "firma": "taglierina", "completa": "taglierina"}
 # Gli stati che cambiano quando la taglierina ha tagliato qualcosa.
 _TAGLI = ("giuntura", "taglio", "risuonatore", "archivio", "segnate", "segno")
+# E i tagli che non lasciano niente di cambiato, ma il getto c'è: il groviglio, il nodo, le due porte (revisione 44, blocco 4).
+TAGLI_SENZA_SEGNO = ("Taglio un filamento.", "Il getto entra fra le fibre", "La taglierina apre un solco")
 
 
-def _attrezzo(prima, dopo, comando):
+def _attrezzo(prima, dopo, comando, eventi=()):
     """L'attrezzo che in questo turno ha lavorato, o None. Il verbo non basta: davanti a una cosa che non c'è («Non vedo…»),
     senza l'attrezzo addosso («Mi serve il Sintonizzatore»), o quando William ci ripensa («Sollevo la taglierina, poi mi
     fermo») non deve suonare niente (revisione 44, PON-6)."""
@@ -837,7 +839,8 @@ def _attrezzo(prima, dopo, comando):
             any(prima[k] != dopo[k] for k in _TAGLI)
             or ("groviglio" in su and prima["stanza"] != dopo["stanza"])
             # «Il campo di stasi respinge il getto della taglierina»
-            or (verbo == "usa" and "teca" in su and prima["teca"] == "sigillata"))
+            or (verbo == "usa" and "teca" in su and prima["teca"] == "sigillata")
+            or any(parole in (e.get("testo") or "") for e in eventi for parole in TAGLI_SENZA_SEGNO))
     return attrezzo if lavora else None
 
 # I segni tirati a sorte che non lasciano stato: l'inizio del loro testo.
@@ -1530,7 +1533,7 @@ def _rileva(prima, dopo, comando, eventi):
         nome = _PER_COMANDO.get((comando["verbo"], comando.get("cosa")))
         if nome and _SUONA_SE.get(nome, lambda *_: True)(prima, dopo):
             out.append({"evento": nome})
-        attrezzo = _attrezzo(prima, dopo, comando)
+        attrezzo = _attrezzo(prima, dopo, comando, eventi)
         if attrezzo:
             out.append({"evento": "attrezzo", "attrezzo": attrezzo, "cosa": comando.get("cosa")})
     # i segni a sorte

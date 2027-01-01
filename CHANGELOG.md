@@ -8,6 +8,24 @@ documenti di `progettazione/`.
 
 ## [Non rilasciato]
 
+## [0.2.5-beta.27] - 2027-01-02
+
+### Per chi gioca
+
+- **«Taglia» risponde sempre**: sul groviglio, sul nodo che chiude la strada, sulle porte. E il terminale dell’archivio si apre anche così.
+- **«Usa con…» ha la voce di William**, e non più una formula. Il dispositivo medico sull’uomo della serra ha la sua risposta.
+- **Meno pulsanti che non servono**: la cella di riserva non si può più sprecare appoggiandola a una cosa sbagliata.
+
+### Aggiunto
+
+- **Sette frasi di William per «Taglia» e «Usa con…»** (revisione 44, blocco 4: MVT-2, M12-7, MEM-6, AZI-6; AZI-7, M12-8, MVT-20, MEM-17; l’autore, 2 gennaio 2027: «Sì, tutte»), da registrare: `IN-088` (le due porte), `VI-110` (il groviglio), `VI-112` (il nodo), `VI-114` (il dispositivo medico sul cadavere), `ME-060` (la tuta al terminale), `RE-013` («Taglia» su tutto il resto), `RE-015` («Usa con…» su tutto il resto).
+
+### Cambiato
+
+- **Dove rispondeva il motore adesso risponde William**: «Non succede nulla di particolare.» e «…non ha alcun effetto particolare.» non escono più dai pulsanti di «Taglia» e di «Usa con…». Senza parole nuove, «Taglia» sul terminale fa quello che fa la taglierina con «Usa», e sul risuonatore dice che il gesto è «Stacca».
+- **Il menu delle cose** (`app/src/azione/modello.ts`): niente «Usa con…» sul visore, sul faro, sul cavo di sicurezza e sulla cella di riserva, a cui basta «Usa»; niente «Taglia» e «Incidi» su Yusuf, sull’Anziano e sulla voce del piccolo.
+- **Il getto della taglierina si sente quando taglia**, anche se dopo è tutto come prima: il filamento, il nodo, le porte. Quando William la spegne subito, no.
+
 ## [0.2.5-beta.26] - 2027-01-01
 
 ### Per chi gioca

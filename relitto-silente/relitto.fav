@@ -195,4 +195,11 @@ Il lampo delle pareti è un contatore.
 # Le frasi che aspettano un cambiamento guardano anche dopo il turno, e quando si chiude un dialogo: aperti gli occhi davanti
 # all'Anziano, «La nave trema…» esce lì, e non dopo la prima mossa, già pagata (revisione 44, MFI-2; prima la fuga cominciava
 # senza una parola, e chi scendeva subito leggeva del pavimento che si apre quando era già nella gola).
+
+# «Taglia» e «Usa con…» hanno una risposta di William (revisione 44, blocco 4).
+Invece di taglia se il giocatore non ha la taglierina: dire "Con cosa? Mi serve la taglierina.".
+Invece di taglia: dire "Accendo la taglierina e la spengo. Qui non c'è niente che valga un taglio.".
+Invece di usa la taglierina su qualcosa: dire "Accendo la taglierina e la spengo. Qui non c'è niente che valga un taglio.".
+Invece di usa qualcosa su qualcosa: dire "Ci provo, e non succede niente.".
+
 I demoni guardano la fine del turno.

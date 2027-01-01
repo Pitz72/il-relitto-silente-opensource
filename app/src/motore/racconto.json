@@ -1,6 +1,6 @@
 {
 "nota": "Scritto da strumenti/audio/voce_william.py: non si corregge a mano.",
-"impronta_fav": "8d06a7147f8527f8e4a87e47cad67b652557f92af346c3abb96cb888cd476c10",
+"impronta_fav": "9141c674b3515b67140702cdb7be6cc581b124d48b276b03df65d6af1363ff4e",
 "pezzi": [
 {
 "id": "SM-001",
@@ -3857,6 +3857,22 @@
 ]
 },
 {
+"id": "ME-058",
+"file": "ME-048",
+"tipo": "risposta",
+"parti": [
+"imposto la taglierina al massimo e per una frazione di secondo dirigo il getto sul pannello di bypass il terminale sfrigola un odore acre di metallo fuso lo schermo si accende su un unica parola aliena e uno scomparto si apre alla base accanto l ultimo pilastro fa una scintilla ambrata più forte delle altre e si spegne"
+]
+},
+{
+"id": "ME-059",
+"file": "ME-049",
+"tipo": "risposta",
+"parti": [
+"è già aperto"
+]
+},
+{
 "id": "PO-001",
 "file": "PO-001",
 "tipo": "descrizione",
@@ -5270,9 +5286,23 @@
 "parti": [
 "mi servirebbe qualcosa con cui incidere"
 ]
+},
+{
+"id": "RE-012",
+"file": "IN-022",
+"tipo": "risposta",
+"parti": [
+"con cosa mi serve la taglierina"
+]
 }
 ],
 "muti": [
+[
+"accendo il dispositivo e resto lì con la luce ambrata in mano centocinquant anni sono troppi anche per questa"
+],
+[
+"accendo la taglierina e la spengo qui non c è niente che valga un taglio"
+],
 [
 "affiorano poche parole e fra queste un pronome che torna",
 "io io che ho inciso",
@@ -5290,6 +5320,12 @@
 ],
 [
 "ascolto niente a parte il mio fiato"
+],
+[
+"cerco dove innestare il cavo di servizio e non c è una presa la corrente che gli serve è quella della nave"
+],
+[
+"ci provo e non succede niente"
 ],
 [
 "colonne di simboli e di numeri la matrice riconosce che sono numeri e si ferma lì"
@@ -5346,6 +5382,9 @@
 "vedemmo i tre soli sanguinare e non maledicemmo il cielo piantammo dove non avremmo raccolto salimmo sapendo di non arrivare non fu una fuga fu una semina",
 "e al margine corre un ultima riga più piccola incisa forse da una mano sola dopo tutte le altre",
 "e se la semina ha attecchito allora qualcuno sta leggendo allora non eravamo soli allora è bastato"
+],
+[
+"il getto entra fra le fibre e ne taglia due tre quelle dietro si stringono e chiudono il buco di qui non passo nemmeno con la taglierina"
 ],
 [
 "il multiscanner registra confronta e non trova niente da segnalare"
@@ -5459,6 +5498,9 @@
 ],
 [
 "la stele l ho già letta"
+],
+[
+"la taglierina apre un solco e il nero si richiude dietro il getto non si apre così"
 ],
 [
 "la tuta riapre i canali secondari il faro resta basso lo rialzo io se mi serve"
@@ -5693,6 +5735,9 @@
 ],
 [
 "sul bordo del visore la cifra passa all ambra"
+],
+[
+"taglio un filamento i due pezzi restano a terra e tutti gli altri si girano verso il calore del getto spengo subito"
 ],
 [
 "una riga sola di glifi sul bordo la matrice ne riconosce la forma non il senso"

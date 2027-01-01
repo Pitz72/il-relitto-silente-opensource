@@ -1,12 +1,12 @@
 {
- "impronta_fav": "8d06a7147f8527f8e4a87e47cad67b652557f92af346c3abb96cb888cd476c10",
+ "impronta_fav": "9141c674b3515b67140702cdb7be6cc581b124d48b276b03df65d6af1363ff4e",
  "totali": {
-  "prese": 631,
-  "uguali": 172,
-  "parole": 16262,
+  "prese": 638,
+  "uguali": 182,
+  "parole": 16390,
   "parlato": 23,
   "citazione": 251,
-  "william": 608
+  "william": 615
  },
  "capitoli": [
   {
@@ -5062,6 +5062,49 @@
          "id": "IN-087"
         }
        ]
+      },
+      {
+       "id": "IN-088",
+       "tipo": "risposta",
+       "soggetto": "taglia la porta interna",
+       "condizione": "ho la taglierina e la porta interna è chiuso",
+       "riga": "ingresso.fav:262",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La taglierina apre un solco, e il nero si richiude dietro il getto. Non si apre così.",
+           ""
+          ]
+         ],
+         "william": "La taglierina apre un solco, e il nero si richiude dietro il getto. Non si apre così.",
+         "id": "IN-088"
+        }
+       ]
+      },
+      {
+       "id": "IN-089",
+       "tipo": "risposta",
+       "soggetto": "usa la taglierina sulla porta interna",
+       "condizione": "la porta interna è chiuso",
+       "riga": "ingresso.fav:263",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La taglierina apre un solco, e il nero si richiude dietro il getto. Non si apre così.",
+           ""
+          ]
+         ],
+         "william": "La taglierina apre un solco, e il nero si richiude dietro il getto. Non si apre così.",
+         "uguale": "IN-088",
+         "id": "IN-089"
+        }
+       ]
       }
      ]
     }
@@ -5629,6 +5672,50 @@
          ],
          "william": "La Grande Porta è sigillata. Finché nei tre incavi alla sua base mancano le chiavi, di qui non passo.",
          "id": "CO-018"
+        }
+       ]
+      },
+      {
+       "id": "CO-019",
+       "tipo": "risposta",
+       "soggetto": "taglia la grande porta",
+       "condizione": "ho la taglierina e le chiavi è sotto 3",
+       "riga": "corridoio.fav:74",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La taglierina apre un solco, e il nero si richiude dietro il getto. Non si apre così.",
+           ""
+          ]
+         ],
+         "william": "La taglierina apre un solco, e il nero si richiude dietro il getto. Non si apre così.",
+         "uguale": "IN-088",
+         "id": "CO-019"
+        }
+       ]
+      },
+      {
+       "id": "CO-020",
+       "tipo": "risposta",
+       "soggetto": "usa la taglierina sulla grande porta",
+       "condizione": "le chiavi è sotto 3",
+       "riga": "corridoio.fav:75",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La taglierina apre un solco, e il nero si richiude dietro il getto. Non si apre così.",
+           ""
+          ]
+         ],
+         "william": "La taglierina apre un solco, e il nero si richiude dietro il getto. Non si apre così.",
+         "uguale": "IN-088",
+         "id": "CO-020"
         }
        ]
       }
@@ -8333,8 +8420,128 @@
          "id": "VI-109"
         }
        ]
+      },
+      {
+       "id": "VI-110",
+       "tipo": "risposta",
+       "soggetto": "taglia il groviglio",
+       "condizione": "ho la taglierina e la fuga è lontana",
+       "riga": "vita.fav:355",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Taglio un filamento. I due pezzi restano a terra, e tutti gli altri si girano verso il calore del getto. Spengo subito.",
+           ""
+          ]
+         ],
+         "william": "Taglio un filamento. I due pezzi restano a terra, e tutti gli altri si girano verso il calore del getto. Spengo subito.",
+         "id": "VI-110"
+        }
+       ]
       }
-     ]
+     ],
+     "cosa": "teca, taglierina, teca, seme, scatola nera, bengala, groviglio"
+    },
+    {
+     "id": "VI-18",
+     "titolo": "VIVAIO · Quello che segue lo stato (revisione 44): in fondo, perché le sigle non si spostino",
+     "sezione": "VIVAIO",
+     "sotto": "Quello che segue lo stato (revisione 44): in fondo, perché le sigle non si spostino",
+     "note": [
+      "La teca sbriciolata non ha più un campo, una serratura e un seme dentro (MVT-4, AZI-9)."
+     ],
+     "prese": [
+      {
+       "id": "VI-111",
+       "tipo": "risposta",
+       "soggetto": "usa la taglierina sul groviglio",
+       "condizione": "la fuga è lontana",
+       "riga": "vita.fav:356",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Taglio un filamento. I due pezzi restano a terra, e tutti gli altri si girano verso il calore del getto. Spengo subito.",
+           ""
+          ]
+         ],
+         "william": "Taglio un filamento. I due pezzi restano a terra, e tutti gli altri si girano verso il calore del getto. Spengo subito.",
+         "uguale": "VI-110",
+         "id": "VI-111"
+        }
+       ]
+      },
+      {
+       "id": "VI-112",
+       "tipo": "risposta",
+       "soggetto": "taglia il nodo di fibre",
+       "condizione": "ho la taglierina e la fuga è lontana",
+       "riga": "vita.fav:357",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Il getto entra fra le fibre e ne taglia due, tre. Quelle dietro si stringono e chiudono il buco. Di qui non passo, nemmeno con la taglierina.",
+           ""
+          ]
+         ],
+         "william": "Il getto entra fra le fibre e ne taglia due, tre. Quelle dietro si stringono e chiudono il buco. Di qui non passo, nemmeno con la taglierina.",
+         "id": "VI-112"
+        }
+       ]
+      },
+      {
+       "id": "VI-113",
+       "tipo": "risposta",
+       "soggetto": "usa la taglierina sul nodo di fibre",
+       "condizione": "la fuga è lontana",
+       "riga": "vita.fav:358",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Il getto entra fra le fibre e ne taglia due, tre. Quelle dietro si stringono e chiudono il buco. Di qui non passo, nemmeno con la taglierina.",
+           ""
+          ]
+         ],
+         "william": "Il getto entra fra le fibre e ne taglia due, tre. Quelle dietro si stringono e chiudono il buco. Di qui non passo, nemmeno con la taglierina.",
+         "uguale": "VI-112",
+         "id": "VI-113"
+        }
+       ]
+      },
+      {
+       "id": "VI-114",
+       "tipo": "risposta",
+       "soggetto": "usa il dispositivo medico sul cadavere",
+       "condizione": null,
+       "riga": "vita.fav:359",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Accendo il dispositivo, e resto lì con la luce ambrata in mano. Centocinquant'anni sono troppi anche per questa.",
+           ""
+          ]
+         ],
+         "william": "Accendo il dispositivo, e resto lì con la luce ambrata in mano. Centocinquant'anni sono troppi anche per questa.",
+         "id": "VI-114"
+        }
+       ]
+      }
+     ],
+     "cosa": "taglierina, nodo di fibre, taglierina, dispositivo medico"
     }
    ]
   },
@@ -11181,6 +11388,71 @@
          "william": "L'ultimo pilastro è spento. L'ho spento io, con il plasma, per arrivare prima.",
          "uguale": "ME-040",
          "id": "ME-057"
+        }
+       ]
+      },
+      {
+       "id": "ME-058",
+       "tipo": "risposta",
+       "soggetto": "taglia il terminale",
+       "condizione": "ho la taglierina e il terminale è spento",
+       "riga": "memoria.fav:180",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Imposto la taglierina al massimo e, per una frazione di secondo, dirigo il getto sul pannello di bypass. Il terminale sfrigola, un odore acre di metallo fuso; lo schermo si accende su un'unica parola aliena e uno scomparto si apre alla base. Accanto, l'ultimo pilastro fa una scintilla ambrata, più forte delle altre, e si spegne.",
+           ""
+          ]
+         ],
+         "william": "Imposto la taglierina al massimo e, per una frazione di secondo, dirigo il getto sul pannello di bypass. Il terminale sfrigola, un odore acre di metallo fuso; lo schermo si accende su un'unica parola aliena e uno scomparto si apre alla base. Accanto, l'ultimo pilastro fa una scintilla ambrata, più forte delle altre, e si spegne.",
+         "uguale": "ME-048",
+         "id": "ME-058"
+        }
+       ]
+      },
+      {
+       "id": "ME-059",
+       "tipo": "risposta",
+       "soggetto": "taglia il terminale",
+       "condizione": "ho la taglierina",
+       "riga": "memoria.fav:181",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "È già aperto.",
+           ""
+          ]
+         ],
+         "william": "È già aperto.",
+         "uguale": "ME-049",
+         "id": "ME-059"
+        }
+       ]
+      },
+      {
+       "id": "ME-060",
+       "tipo": "risposta",
+       "soggetto": "usa la tuta sul terminale",
+       "condizione": "l'energia è assente",
+       "riga": "memoria.fav:182",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Cerco dove innestare il cavo di servizio, e non c'è una presa. La corrente che gli serve è quella della nave.",
+           ""
+          ]
+         ],
+         "william": "Cerco dove innestare il cavo di servizio, e non c'è una presa. La corrente che gli serve è quella della nave.",
+         "id": "ME-060"
         }
        ]
       }
@@ -15026,6 +15298,28 @@
          ],
          "william": "I filamenti non stanno fermi un momento: battono il pavimento, le teche, l'aria.",
          "id": "FU-048"
+        }
+       ]
+      },
+      {
+       "id": "FU-049",
+       "tipo": "risposta",
+       "soggetto": "taglia il groviglio",
+       "condizione": "la fuga è iniziata e ho la taglierina",
+       "riga": "fuga.fav:151",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Taglio un filamento. I due pezzi restano a terra, e tutti gli altri si girano verso il calore del getto. Spengo subito.",
+           ""
+          ]
+         ],
+         "william": "Taglio un filamento. I due pezzi restano a terra, e tutti gli altri si girano verso il calore del getto. Spengo subito.",
+         "uguale": "VI-110",
+         "id": "FU-049"
         }
        ]
       }
@@ -19718,6 +20012,92 @@
          ],
          "william": "Per un momento leggo i loro glifi senza più accorgermi che sono glifi.",
          "id": "RE-011"
+        }
+       ]
+      },
+      {
+       "id": "RE-012",
+       "tipo": "risposta",
+       "soggetto": "taglia",
+       "condizione": "non ho la taglierina",
+       "riga": "relitto.fav:200",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Con cosa? Mi serve la taglierina.",
+           ""
+          ]
+         ],
+         "william": "Con cosa? Mi serve la taglierina.",
+         "uguale": "IN-022",
+         "id": "RE-012"
+        }
+       ]
+      },
+      {
+       "id": "RE-013",
+       "tipo": "risposta",
+       "soggetto": "taglia",
+       "condizione": null,
+       "riga": "relitto.fav:201",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Accendo la taglierina e la spengo. Qui non c'è niente che valga un taglio.",
+           ""
+          ]
+         ],
+         "william": "Accendo la taglierina e la spengo. Qui non c'è niente che valga un taglio.",
+         "id": "RE-013"
+        }
+       ]
+      },
+      {
+       "id": "RE-014",
+       "tipo": "risposta",
+       "soggetto": "usa la taglierina su qualcosa",
+       "condizione": null,
+       "riga": "relitto.fav:202",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Accendo la taglierina e la spengo. Qui non c'è niente che valga un taglio.",
+           ""
+          ]
+         ],
+         "william": "Accendo la taglierina e la spengo. Qui non c'è niente che valga un taglio.",
+         "uguale": "RE-013",
+         "id": "RE-014"
+        }
+       ]
+      },
+      {
+       "id": "RE-015",
+       "tipo": "risposta",
+       "soggetto": "usa qualcosa su qualcosa",
+       "condizione": null,
+       "riga": "relitto.fav:203",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Ci provo, e non succede niente.",
+           ""
+          ]
+         ],
+         "william": "Ci provo, e non succede niente.",
+         "id": "RE-015"
         }
        ]
       }
