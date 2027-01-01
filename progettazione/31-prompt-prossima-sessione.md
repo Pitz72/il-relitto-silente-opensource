@@ -24,7 +24,7 @@ si riparte (26 dicembre 2026)», subito dopo il prompt**: il blocco 1 della revi
 problemi del blocco 2, il suono e le voci, con il testo già pronto lì.
 **Il 1° gennaio 2027, prima del blocco 2, è arrivata la consegna di Leonardo con tutta la fuga**: 54 prese, ora 498 su 655, e i
 cinque atti sono completi. Che cosa resta da fare di lei sta in «La consegna del 1° gennaio 2027», subito sotto «Da verificare». Il
-gioco è alla 0.2.5-beta.19, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
+gioco è alla 0.2.5-beta.20, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
 progetti), senza segnalibro, perché il segnalibro pubblica.
 Prima, il 23 dicembre 2026: **la consegna di Leonardo del 23 dicembre è nel gioco**, 32 prese (il colloquio con l’Anziano,
 `ME-011`, le quattro rifatte): 444 su 617, il 72,0 %, e l’atto IV è completo. William e l’Anziano adesso si alternano, nell’ordine
@@ -144,8 +144,8 @@ Gli si manda così, in chat, prima di toccare qualunque cosa. Poi si aspetta la 
 
 ### Le altre decisioni del blocco 2, una alla volta, dopo la prima
 
-1. «Nel copione di Leonardo mancano cinquantotto parole di William: quelle con cui racconta l’ultima voce, dopo il congedo
-   dell’Anziano. Le aggiungo tutte? Ti consiglio di sì: per lui è una registrazione in più, e nessun’altra cambia numero.» (`VOC-2`)
+1. ~~Le cinquantotto parole di William intorno all’ultima voce (`VOC-2`)~~ **Decisa il 1° gennaio 2027: «Sì, tutte»**, e fatta
+   (`PO-081`; nessuna sigla si è spostata).
 2. «Leonardo deve ancora registrare una frase che nessuna partita può far sentire. La tolgo dal copione? Ti consiglio di sì.»
    (`ESP-8`: è `TR-012`; altre sei si sentono solo con i comandi scritti, e vanno per ultime)
 3. «Con il mouse non puoi far ripetere una frase a William, né farlo tacere: c’è solo il tasto F2. Metto accanto a «diario» e
@@ -167,7 +167,7 @@ lo stesso per «Dinamica: ridotta» (`MUS-2`).
 4. **Il guardiano dell’audio** (`DAT-1`), già provato fuori dal progetto, e **lo schermo acceso** nelle scene (`DAT-4`).
 5. **Gli eventi**: la voce dei nomi (`PON-5`), i suoni che partono dal pulsante e i gesti muti (`PON-6`, `PON-7`).
 6. **La pagina**: il tasto S (`GIO-4`), la risposta sotto il mouse (`GIO-8`), «ridici» (`GIO-12`), l’apertura (`MUS-5`).
-7. **Il copione**: `VOC-2`, `ESP-8`, le tre voci da dividere (`VOC-4`, prima di integrare `EC-006`, `EC-058` e `PO-081`); poi il PDF
+7. **Il copione**: ~~`VOC-2`~~ (fatto il 1° gennaio 2027), `ESP-8`, le tre voci da dividere (`VOC-4`, prima di integrare `EC-006`, `EC-058` e `PO-081`); poi il PDF
    nuovo in Download. Nessun `.fav` in tutto il blocco.
 8. **L’ascolto suo**, uno alla volta e con un pulsante per ciascuno: il corridoio, le gole, la scatola nera, il piccolo, un’eco con la
    protezione vitale. Poi tutte le prove, il programma vero di nascosto, CHANGELOG, documento 44, push.
@@ -332,12 +332,12 @@ l’avviso di GitHub su `glib`: gli avvisi di Dependabot sono tutti risolti, nes
 
 ### La consegna del 1° gennaio 2027
 
-Nel gioco `FU-001`…`FU-037`, `ME-029` e `SM-077`: **498 su 655** (documento 41, §5). Da fare, in ordine:
+Nel gioco `FU-001`…`FU-037`, `ME-029` e `SM-077`: **498 su 655**, e su 656 con `PO-081` (documento 41, §5). Da fare, in ordine:
 
 1. ~~Le risposte dell’autore alla pagina d’ascolto~~ **Date lo stesso giorno**: «gli audio […] sono tutti perfetti», cioè la parola
    dubbia di `FU-031` e le tre scene (le due chiamate di Yusuf, il «Deve.» del tecnico di carico). Niente da rifare.
-2. **Le due decisioni sul copione** del blocco 2, prima di rifarlo, così Leonardo ne riceve uno solo: le cinquantotto parole intorno
-   all’ultima voce (`VOC-2`) e la frase che nessuno può sentire (`ESP-8`).
+2. **Le due decisioni sul copione** del blocco 2, prima di rifarlo, così Leonardo ne riceve uno solo: ~~le cinquantotto parole intorno
+   all’ultima voce (`VOC-2`)~~ («Sì, tutte»: `PO-081`, le prese in tutto sono 656) e la frase che nessuno può sentire (`ESP-8`).
 3. **Il copione e il rapporto**, in Download con la data. Le note del rapporto sono già scritte (`NOTE` in `rapporto_william_pdf.py`):
    la prima risponde a Leonardo, che cercava la riga dell’atto I che mancava (`SM-077`).
 4. **La voce dei nomi** (`PON-5`), nel blocco 2: con le prese nuove William le racconta sopra la gola, e dice che sente una voce

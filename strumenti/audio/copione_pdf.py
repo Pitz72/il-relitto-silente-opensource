@@ -155,9 +155,10 @@ def descrivi_presa(p):
     if p["tipo"] == "battuta":
         nome = cosa.split(" · ")[0].replace("'", "’")
         nome = {"L’anziano": "l’Anziano", "L’eco": "l’eco del Piccolo"}.get(nome, nome)
-        cosa = f"con {nome}, al nodo «{cosa.split(' · ')[-1]}»"
+        nodo = cosa.split(" · ")[-1]
+        cosa = f"{'dopo il congedo dell’Anziano' if nodo == 'ultima voce' else 'con ' + nome}, al nodo «{nodo}»"
     elif p["tipo"] == "opzione":
-        cosa = f"al nodo «{cosa.split()[-1]}»"
+        cosa = f"al nodo «{cosa.removeprefix('nodo ')}»"
     elif p["tipo"] in ("demone", "finale", "evento") and not cosa:
         cosa = ""
     elif p["tipo"] == "descrizione":

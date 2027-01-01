@@ -136,6 +136,11 @@ gioco le prese durano 89 minuti. Ne restano 157: i finali (71), la matrice (39),
   l’altra vanno da 0,6 a 1,7 secondi, e nessuna voce sta sopra un’altra.
 - **La voce dei nomi** comincia all’arrivo nella gola di mezzo e dura undici secondi (`PON-5`, documento 44): adesso William ci
   racconta sopra la gola, e dice che sente una voce quando quella ha appena finito. Si corregge nel blocco 2, con il resto di `PON-5`.
+- **Una riga che al copione mancava** (lo stesso giorno, l’autore: «Sì, tutte»; documento 44, `VOC-2`): `PO-081`, le cinquantotto
+  parole di William intorno all’ultima voce, dopo il congedo dell’Anziano. Lo strumento leggeva soltanto i nodi con il nome di una
+  parola, e «ultima voce» ne ha due. È l’ultima sigla del capitolo, e le altre non si spostano. Le prese in tutto sono **656**: 498,
+  il 75,9 % (l’80,8 % delle parole); all’atto IV manca lei. Quando arriva va divisa in cinque parti, e la registrazione dell’ultima voce
+  in quattro (`VOC-4`).
 - **La riga dell’atto I** che Leonardo cercava era `SM-077`. Il rapporto del 23 dicembre la metteva fra quelle da rifare, ma la
   tabella diceva soltanto «98 su 99»; lo strumento adesso scrive le sigle accanto al capitolo.
 

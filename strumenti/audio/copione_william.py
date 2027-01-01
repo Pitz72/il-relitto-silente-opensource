@@ -59,7 +59,7 @@ CAPITOLI = [
 # Le opzioni che sono gesti o azioni, non parole: William non le dice.
 AZIONI = {"Chiudi la comunicazione.", "Lascia stare."}
 PARLANTI = {"anziano": "l’Anziano", "l'anziano": "l’Anziano", "yusuf": "Yusuf", "eco": "il Piccolo (eco)",
-            "l'eco": "il Piccolo (eco)"}
+            "l'eco": "il Piccolo (eco)", "ultima voce": "l’ultima voce della nave"}
 # Le condizioni del gioco, dette come le direbbe William.
 UMANE = [(r"\bil giocatore non ha\b", "non ho"), (r"\bil giocatore ha\b", "ho"),
          (r"\bil giocatore non è\b", "non sono"), (r"\bil giocatore è\b", "sono"),
@@ -80,8 +80,10 @@ EVENTO = re.compile(r"^Quando (.+?) diventa vera: (?:dire|perdi|vinci) \"")
 FINALE = re.compile(r"^Quando (.+?): (?:dire|vinci|perdi) \"")
 DEMONE = re.compile(r"^Ogni turno(?: se (.+?))?: dire \"")
 DOPO = re.compile(r"^(.+?) dopo che (.+?): dire \"")
-BATTUTA = re.compile(r"^(\S+?) al nodo \"(\w+)\" dice \"((?:[^\"\\]|\\.)*)\"(?: se (.+?))?\.$")
-OPZIONE = re.compile(r"^Al nodo \"(\w+)\" l'opzione \"((?:[^\"\\]|\\.)*)\"(?: se (.+?))? (?:conduce|chiude)")
+# Il nome di un nodo può avere uno spazio: «ultima voce» l'ha, e fino al 1° gennaio 2027 quella riga si saltava in
+# silenzio (revisione 44, VOC-2: cinquantotto parole di William, nel punto più alto del colloquio).
+BATTUTA = re.compile(r"^(\S+?) al nodo \"([^\"]+)\" dice \"((?:[^\"\\]|\\.)*)\"(?: se (.+?))?\.$")
+OPZIONE = re.compile(r"^Al nodo \"([^\"]+)\" l'opzione \"((?:[^\"\\]|\\.)*)\"(?: se (.+?))? (?:conduce|chiude)")
 RAMO = re.compile(r"(\[se [^\]]*\]|\[altrimenti\]|\[fine\])")
 ETICHETTA = re.compile(r"(?:^|(?<=[\s.]))((?:UNA |IL |LO |LA |L'|L’)?[A-ZÀÈÉÌÒÙ][A-ZÀÈÉÌÒÙ'’\- ]{2,}):\s*(?=«)")
 REGISTRO = re.compile(r"Registro di bordo, TSC-1972\..*$", re.S)
@@ -298,7 +300,7 @@ def di_william(segs):
 def oggetto(p):
     """La cosa di cui parla una presa: per dividere i blocchi lunghi."""
     if p["tipo"] in ("battuta", "opzione"):
-        return "nodo " + p["soggetto"].split()[-1]
+        return "nodo " + re.sub(r"^(?:.* · |nodo )", "", p["soggetto"])
     if p["tipo"] == "finale":
         return p["id"]
     s = p["soggetto"] or p["tipo"]
@@ -382,7 +384,9 @@ def classifica(r):
         return ("finale", "", m.group(1), STRINGA.search(r, m.end() - 1).group(1), None)
     m = BATTUTA.match(r)
     if m:
-        return ("battuta", f"{m.group(1)} · {m.group(2)}", m.group(4), m.group(3), m.group(1).lower())
+        # l'ultima voce sta nel dialogo dell'Anziano, ma quando l'Anziano se n'è già andato
+        chi = m.group(2) if m.group(2) in PARLANTI else m.group(1).lower()
+        return ("battuta", f"{m.group(1)} · {m.group(2)}", m.group(4), m.group(3), chi)
     m = OPZIONE.match(r)
     if m:
         return ("opzione", f"nodo {m.group(1)}", m.group(3), m.group(2), None)

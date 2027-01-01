@@ -1,12 +1,12 @@
 {
  "impronta_fav": "3ba033fd9cece9c01193275d3c43c95a5636772759c1a630aaede6f5cedb14ed",
  "totali": {
-  "prese": 617,
+  "prese": 618,
   "uguali": 143,
-  "parole": 16070,
+  "parole": 16128,
   "parlato": 23,
   "citazione": 251,
-  "william": 594
+  "william": 595
  },
  "capitoli": [
   {
@@ -12838,6 +12838,77 @@
       }
      ],
      "cosa": "nodo dissolvenza"
+    },
+    {
+     "id": "PO-22",
+     "titolo": "L'ANZIANO — quindici nodi (l'ultimo è l'ultima voce, U1)",
+     "sezione": "L'ANZIANO — quindici nodi (l'ultimo è l'ultima voce, U1)",
+     "sotto": "",
+     "note": [],
+     "prese": [
+      {
+       "id": "PO-081",
+       "tipo": "battuta",
+       "soggetto": "L'anziano · ultima voce",
+       "condizione": null,
+       "riga": "ponte.fav:226",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "(Poi arriva l'ultima voce. È la più rovinata di tutte. La matrice la prende e la restituisce piena di vuoti, e nei vuoti, ogni tanto, una parola:) ",
+           ""
+          ],
+          [
+           "voce",
+           "«…non… prendere…»",
+           "l’ultima voce della nave"
+          ],
+          [
+           "william",
+           " (Vuoto.) ",
+           ""
+          ],
+          [
+           "voce",
+           "«…comporre…»",
+           "l’ultima voce della nave"
+          ],
+          [
+           "william",
+           " (Vuoto. Poi una parola intera:) ",
+           ""
+          ],
+          [
+           "voce",
+           "«Musica.»",
+           "l’ultima voce della nave"
+          ],
+          [
+           "william",
+           " (E per ultima, piccola:) ",
+           ""
+          ],
+          [
+           "voce",
+           "«Vivi.»",
+           "l’ultima voce della nave"
+          ],
+          [
+           "william",
+           " (La matrice non sa cosa ci fosse in mezzo. Neanche al cento per cento: quello che manca non sono parole.)",
+           ""
+          ]
+         ],
+         "william": "(Poi arriva l'ultima voce. È la più rovinata di tutte. La matrice la prende e la restituisce piena di vuoti, e nei vuoti, ogni tanto, una parola:)  (Vuoto.)  (Vuoto. Poi una parola intera:)  (E per ultima, piccola:)  (La matrice non sa cosa ci fosse in mezzo. Neanche al cento per cento: quello che manca non sono parole.)",
+         "id": "PO-081"
+        }
+       ]
+      }
+     ],
+     "cosa": "nodo ultima voce"
     }
    ]
   },

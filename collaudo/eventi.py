@@ -128,6 +128,29 @@ def _nomi_della_tabella():
     return nomi | set(DERIVATI)
 
 
+# le righe dei .fav con le virgolette e senza parole del racconto: gli altri nomi delle cose, i comandi, gli altri file, il
+# titolo e l'autore; e il prologo, che è di L.V.
+SENZA_RACCONTO = re.compile(r'.+ si chiama anche "|"[^"]+" è (?:un comando|come )|Il dialogo .+ comincia con "|Includi "|'
+                            r'(?:Il titolo|L\'autore|Il prologo) è "')
+
+
+def righe_che_il_copione_non_vede(copione_william):
+    """Le righe dei .fav che portano parole a schermo e che lo strumento del copione di William non riconosce."""
+    problemi = []
+    capitoli = {f for f, _, _ in copione_william.CAPITOLI}
+    for f in sorted(os.listdir(copione_william.STORIA)):
+        if not f.endswith(".fav"):
+            continue
+        if f not in capitoli:
+            problemi.append(f"{f} non è fra i capitoli del copione di William (CAPITOLI in copione_william.py)")
+        with open(os.path.join(copione_william.STORIA, f), encoding="utf-8") as o:
+            for n, r in enumerate(o.read().split("\n"), 1):
+                r = r.strip()
+                if '"' in r and not r.startswith("#") and not SENZA_RACCONTO.match(r) and not copione_william.classifica(r):
+                    problemi.append(f"{f}:{n}: il copione di William non vede questa riga: {r[:90]}…")
+    return problemi
+
+
 def racconto():
     """La voce di William (documento 41): il copione è stato fatto sul gioco di adesso (se i .fav cambiano, le sigle
     possono spostarsi: si rifanno il copione e le prese); il ponte conosce soltanto prese che hanno il loro file; la
@@ -144,6 +167,9 @@ def racconto():
                         "poi python strumenti/audio/voce_william.py")
     if tabella.get("impronta_fav") != copione["impronta_fav"]:
         problemi.append("le prese di William non sono del copione di adesso: python strumenti/audio/voce_william.py")
+    # ogni riga dei .fav con parole a schermo arriva nel copione (revisione 44, VOC-2): quelle che lo strumento non sapeva
+    # leggere le saltava in silenzio, e cinquantotto parole di William non erano mai arrivate a Leonardo
+    problemi += righe_che_il_copione_non_vede(copione_william)
     # nessuna presa di William è una frase che l'Anziano dice già con la sua voce (18 dicembre 2026: tre rami «[se …]»
     # in mezzo alle sue virgolette erano finiti nel copione: PO-037b, PO-038b, PO-058)
     sue = [" " + " ".join(p) + " " for p in ponte._VOCI_ANZIANO_PAROLE.values()]
