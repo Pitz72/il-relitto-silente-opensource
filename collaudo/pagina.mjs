@@ -46,20 +46,22 @@ const TIPI = {
 
 /** Un server per prova, che si ricorda che cosa gli è stato chiesto e non c'era: un'immagine che manca la pagina la
  *  sopporta (una scena si ritira, una vista resta vuota), e nessuno se ne accorgerebbe. */
-function servi() {
-  const mancanti = new Set();
+function servi(inciampa = null) {
+  const mancanti = new Set(), persi = new Set();
   return new Promise((si) => {
     const s = createServer(async (q, r) => {
       const nome = decodeURIComponent(new URL(q.url, "http://x").pathname);
       const chiesto = path.join(DIST, nome);
       const f = chiesto.endsWith(path.sep) ? path.join(chiesto, "index.html") : chiesto;
       if (!f.startsWith(DIST)) return void r.writeHead(403).end();
+      // una prova può far cadere la prima richiesta di certi file: la seconda va
+      if (inciampa?.test(nome) && !persi.has(nome)) return void (persi.add(nome), r.writeHead(503).end());
       const dati = await readFile(f).catch(() => null);
       if (dati) return void r.writeHead(200, { "content-type": TIPI[path.extname(f)] ?? "application/octet-stream" }).end(dati);
       if (nome !== "/favicon.ico") mancanti.add(nome);
       r.writeHead(404).end();
     });
-    s.listen(0, "127.0.0.1", () => si({ indirizzo: `http://127.0.0.1:${s.address().port}`, mancanti, chiudi: () => s.close() }));
+    s.listen(0, "127.0.0.1", () => si({ indirizzo: `http://127.0.0.1:${s.address().port}`, mancanti, persi, chiudi: () => s.close() }));
   });
 }
 
@@ -716,7 +718,10 @@ const PROVE = {
         for (const testo of ["normale", "grande"]) {
           await e.js(`document.querySelectorAll("[data-testo]").forEach((x) => (x.dataset.testo = "${testo}"))`);
           await attendi(700);
-          for (const x of await e.js(GUAI_DELLO_SCHERMO)) guai.push(`${dove}, testo ${testo}: ${x}`);
+          // con il computer occupato la pagina è ancora a metà, e sembra tutto fuori: un guaio vero resta, quello si mette a posto
+          let trovati = await e.js(GUAI_DELLO_SCHERMO);
+          for (const fine = Date.now() + 3000 * PAZIENZA; trovati.length && Date.now() < fine; trovati = await e.js(GUAI_DELLO_SCHERMO)) await attendi(250);
+          for (const x of trovati) guai.push(`${dove}, testo ${testo}: ${x}`);
           await foto(e, `finestra-${dove.replace(/[^a-z]+/gi, "-")}-${testo}`);
         }
       }
@@ -1004,6 +1009,29 @@ const PROVE = {
     },
   },
 
+  /** Un'immagine che la prima volta non arriva si richiede (src/lib/riprova.ts): ne bastava una persa, su decine, perché l'apertura
+   *  o la scena di un finale si saltassero intere, senza dirlo (su GitHub, 1° gennaio 2027). */
+  perse: {
+    che: "se le immagini dell'apertura e di un finale la prima volta non arrivano, si richiedono, e le scene partono lo stesso",
+    inciampa: /^\/(intro|finali|viste)\/.*\.(webp|bin|json)$/,
+    tollera: /503|Failed to load resource/,
+    async gioca({ e, g, sito, server }) {
+      await g.alMenu();
+      await g.clicca(".menu-voci button[data-voce='nuova']");
+      const INTRO = "(() => { const i = document.querySelector('.intro.in-corso'); return !!i && i.style.visibility !== 'hidden' && !document.querySelector(\"[aria-label='Loghi di apertura']\"); })()";
+      const LOGHI = "!!document.querySelector(\"[aria-label='Loghi di apertura']\")";
+      if (await e.finche(`${LOGHI} ? "loghi" : ${INTRO} ? "intro" : null`, "i loghi, o l'apertura", 80000 * PAZIENZA) === "loghi") await e.tasto("Escape");
+      await e.finche(`${INTRO} || (document.querySelector(".gioco .ramo .baccello:not(.misura)") && "saltata")`, "l'apertura", 60000 * PAZIENZA);
+      pretendi(await e.js(INTRO), "con le immagini perse una volta, l'apertura si salta da sola");
+      const perseQui = server.persi.size;
+      const indirizzo = `${sito}/?finale=vivi&apertura=stiva&chiusa=carta-stelle&scritte`;
+      await e.manda("Page.navigate", { url: indirizzo });
+      await e.finche(`location.href === ${JSON.stringify(indirizzo)} && !!document.querySelector(".finale.in-corso")`, "la scena di «vivi»", 40000 * PAZIENZA);
+      pretendi(perseQui > 10 && server.persi.size > perseQui, `la prova non ha fatto cadere niente (${perseQui}, ${server.persi.size})`);
+      return `${server.persi.size} richieste cadute e rifatte`;
+    },
+  },
+
   /** Le scene dei finali partono, con le loro immagini: ne basta una che manca, e la scena si ritira in silenzio. */
   scene: {
     che: "le scene dei sei finali caricano tutte le loro immagini e partono",
@@ -1028,12 +1056,12 @@ async function una(nome, ponte) {
   const prova = PROVE[nome];
   const [W, H] = prova.misura ?? [1280, 720];
   const t0 = Date.now();
-  const server = ALTRA ? { indirizzo: ALTRA.replace(/\/$/, ""), mancanti: new Set(), chiudi() {} } : await servi();
+  const server = ALTRA ? { indirizzo: ALTRA.replace(/\/$/, ""), mancanti: new Set(), persi: new Set(), chiudi() {} } : await servi(prova.inciampa);
   const sito = server.indirizzo;
   let e = null;
   try {
     e = await apri(W, H, prova.dove ? prova.dove(sito) : `${sito}/`, { prima: prova.prima, sempre: prova.sempre });
-    const detto = await prova.gioca({ e, g: new Giocatore(e), sito, ponte });
+    const detto = await prova.gioca({ e, g: new Giocatore(e), sito, ponte, server });
     e.errori.splice(0, Infinity, ...e.errori.filter((x) => !prova.tollera?.test(x)));
     pretendi(!e.errori.length, "la pagina ha dato errori");
     pretendi(!server.mancanti.size, `file che la pagina ha chiesto e che non ci sono: ${[...server.mancanti].slice(0, 5).join(", ")}`);

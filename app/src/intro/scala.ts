@@ -25,6 +25,7 @@
 //  destro.
 // ============================================================================
 
+import { riprova } from "../lib/riprova.ts";
 import { Plancia3D, cameraPlancia3D, cameraPlancia3DFinale, otticaObloDa3D, type StatoPlancia3DFinale, type TempiPlancia3D } from "./plancia3d.ts";
 export type { StatoPlancia3DFinale, TempiPlancia3D };
 
@@ -1289,17 +1290,21 @@ export class Scala {
   async carica(base: string): Promise<void> {
     const gl = this.gl;
     const immagine = (nome: string) =>
-      new Promise<HTMLImageElement>((risolvi, rifiuta) => {
-        const i = new Image();
-        i.onload = () => risolvi(i);
-        i.onerror = () => rifiuta(new Error(`Manca la tessitura della nave: ${nome}`));
-        i.src = `${base}${nome}.webp`;
+      riprova(
+        () =>
+          new Promise<HTMLImageElement>((risolvi, rifiuta) => {
+            const i = new Image();
+            i.onload = () => risolvi(i);
+            i.onerror = () => rifiuta(new Error(`Manca la tessitura della nave: ${nome}`));
+            i.src = `${base}${nome}.webp`;
+          }),
+      );
+    const scarica = (nome: string) =>
+      riprova(async () => {
+        const r = await fetch(base + nome);
+        if (!r.ok) throw new Error(`Manca la nave dell'intro: ${nome}`);
+        return r;
       });
-    const scarica = async (nome: string) => {
-      const r = await fetch(base + nome);
-      if (!r.ok) throw new Error(`Manca la nave dell'intro: ${nome}`);
-      return r;
-    };
     const [forma, dati, colore, ruvido, metallo, rilievo] = await Promise.all([
       scarica("santa-maria.bin").then((r) => r.arrayBuffer()),
       scarica("santa-maria.json").then((r) => r.json() as Promise<DatiNave>),

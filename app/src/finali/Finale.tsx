@@ -37,6 +37,7 @@
 //  La voce, la musica e i suoni della nave li suona il motore audio (mondo/finale.rs), con i momenti di questa regia.
 // ============================================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { riprova } from "../lib/riprova";
 import { useSchermoAcceso } from "../lib/schermo";
 import Pellicola, { type PellicolaViva } from "../pellicola/Pellicola";
 import { mandaFinale } from "../gioco/suono";
@@ -1194,12 +1195,15 @@ export default function Finale({
         const m = motore.current ?? new Scala(spazio.current!);
         motore.current = m;
         const immagine = (indirizzo: string) =>
-          new Promise<HTMLImageElement>((risolvi, rifiuta) => {
-            const i = new Image();
-            i.onload = () => risolvi(i);
-            i.onerror = () => rifiuta(new Error(`Manca un'immagine del finale: ${indirizzo}`));
-            i.src = indirizzo;
-          });
+          riprova(
+            () =>
+              new Promise<HTMLImageElement>((risolvi, rifiuta) => {
+                const i = new Image();
+                i.onload = () => risolvi(i);
+                i.onerror = () => rifiuta(new Error(`Manca un'immagine del finale: ${indirizzo}`));
+                i.src = indirizzo;
+              }),
+          );
         const intro = new URL("./intro/", location.href).href;
         const vivi = new URL("./finali/vivi/", location.href).href;
         // «Due lettere» non ha il risveglio: niente stiva, niente plancia

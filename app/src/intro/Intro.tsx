@@ -20,6 +20,7 @@
 //  alla barra di revisione.
 // ============================================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { riprova } from "../lib/riprova";
 import { useSchermoAcceso } from "../lib/schermo";
 import Pellicola, { type PellicolaViva } from "../pellicola/Pellicola";
 import { glifiDelTitolo } from "./glifi";
@@ -281,12 +282,15 @@ export default function Intro({
         motore.current = m;
         const base = new URL("./intro/", location.href).href;
         const immagine = (f: string) =>
-          new Promise<HTMLImageElement>((risolvi, rifiuta) => {
-            const i = new Image();
-            i.onload = () => risolvi(i);
-            i.onerror = () => rifiuta(new Error(`Manca l'immagine dell'intro: ${f}`));
-            i.src = base + f;
-          });
+          riprova(
+            () =>
+              new Promise<HTMLImageElement>((risolvi, rifiuta) => {
+                const i = new Image();
+                i.onload = () => risolvi(i);
+                i.onerror = () => rifiuta(new Error(`Manca l'immagine dell'intro: ${f}`));
+                i.src = base + f;
+              }),
+          );
         const [, , hd, sfocata, lente] = await Promise.all([
           m.carica(`${base}nave/`),
           m.caricaPlancia(`${base}plancia/`),

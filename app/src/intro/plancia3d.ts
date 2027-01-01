@@ -17,6 +17,7 @@
 //       che sposta il fuoco in C dal monitor del radar fino all'oblò e alle
 //       stelle fuori, e l'arretramento 3D con parallasse reale in H.
 // ============================================================================
+import { riprova } from "../lib/riprova.ts";
 import type { Ottica } from "./scala.ts";
 
 type V3 = [number, number, number];
@@ -1091,17 +1092,21 @@ export class Plancia3D {
   async carica(base: string): Promise<void> {
     const gl = this.gl;
     const img = (nome: string) =>
-      new Promise<HTMLImageElement>((ok, err) => {
-        const i = new Image();
-        i.onload = () => ok(i);
-        i.onerror = () => err(new Error(`Manca la tessitura della plancia 3D: ${nome}`));
-        i.src = `${base}${nome}.webp`;
+      riprova(
+        () =>
+          new Promise<HTMLImageElement>((ok, err) => {
+            const i = new Image();
+            i.onload = () => ok(i);
+            i.onerror = () => err(new Error(`Manca la tessitura della plancia 3D: ${nome}`));
+            i.src = `${base}${nome}.webp`;
+          }),
+      );
+    const fetchOk = (nome: string) =>
+      riprova(async () => {
+        const r = await fetch(base + nome);
+        if (!r.ok) throw new Error(`Manca il file della plancia 3D: ${nome}`);
+        return r;
       });
-    const fetchOk = async (nome: string) => {
-      const r = await fetch(base + nome);
-      if (!r.ok) throw new Error(`Manca il file della plancia 3D: ${nome}`);
-      return r;
-    };
 
     const [forma, dati, tBase, tPbr, tLuce, tAmb, tPoster, tLcdC, tLcdS, tPan] = await Promise.all([
       fetchOk("plancia.bin").then((r) => r.arrayBuffer()),
