@@ -23,6 +23,10 @@ documenti di `progettazione/`.
 
 - **Le scorciatoie accanto a «diario» e «menu» sono chiare quanto le parole** (`gioco.css`): all’80 % «D» stava fra 4,1 e 5,5 a 1 con l’aria quasi finita, sotto il minimo di 4,5 una volta su quattro; adesso fra 6,4 e 7,7. L’ha trovato la prova «ipossia», caduta su GitHub.
 
+### Sicurezza
+
+- `ws` 8.23.4 al posto della 8.23.2 (GHSA-25qv-j4h4-x525, uscito il 1° gennaio 2027): la usa soltanto Pyodide fuori dal gioco, in Node, e nella pagina costruita non c’è.
+
 ## [0.2.5-beta.19] - 2027-01-01
 
 ### Per chi gioca
