@@ -8,8 +8,37 @@ documenti di `progettazione/`.
 
 ## [Non rilasciato]
 
+## [0.2.5-beta.23] - 2027-01-01
+
+### Per chi gioca
+
+- **La fuga comincia con le sue parole**: «La nave trema» esce appena William apre gli occhi, e non dopo la prima mossa, già pagata.
+- **L’avviso della tuta prima della porta tonda è più giusto**: con il risuonatore in mano la fuga costa il doppio, e adesso ti avvisa prima. E torna ogni volta che ci ripassi con poca aria.
+- **Quello che posi conta**: il risuonatore lasciato davanti all’Anziano è restituito, e le tre chiavi aprono la Grande Porta anche da terra.
+- **Le cose ricordano che cosa è successo**: la teca aperta, il seme in mano, il pannello acceso, l’ultimo pilastro spento, la scatola nera che ha già parlato, la mappa delle stelle guardata per la prima volta.
+- **La Stele dice tutto anche a chi l’ha letta per ultima**, compresa la frase a cui l’Anziano risponde.
+- **Il diario non sa più le cose prima di William**, e a partita finita non lascia niente in sospeso.
+- **L’ovale in alto a destra segue la storia**: il seme che fluttua quando la teca si apre, il cristallo acceso nel laboratorio, le luci che guidano nella fuga chi se le è meritate. E accanto a «chiavi» si accende la sagoma di quella che hai messo.
+- **I segni della nave non si ripetono più uguali**, e il brusio non cala prima di essere cominciato.
+- **Rispondere alla voce del piccolo dice quanta aria costa**, e chiedere una cosa a Yusuf non è più prometterla.
+- **«Usa» sul bengala e sulla tuta appesa risponde**, e le istruzioni fra parentesi spariscono quando la cosa è fatta.
+
+### Aggiunto
+
+- **L’esploratore** (`collaudo/esplora.py`; revisione 44, ESP-10): parte da ogni punto dei venti percorsi e prova tutti i pulsanti, 281.000 in tredici secondi, con i controlli a ogni passo; cade se qualcosa si rompe o se escono meno di novanta testi su cento (oggi 92).
+- **La storia segue quello che è successo** (`collaudo/stato.py`): una prova per ogni correzione di questa versione. Sulla storia di prima ne cadono diciotto su diciannove.
+
+### Cambiato
+
+- **La presa `TE-001` è divisa in tre** (`TE-001a`, `b`, `c`), nelle sue pause: preso il Sintonizzatore, William non parla più della cosa che pulsa sul banco. Leonardo non deve rifare niente, e quello che gli resta da registrare è lo stesso, parola per parola.
+
 ### Corretto
 
+- **La storia che non segue lo stato** (revisione 44, blocco 3; l’autore, 1° gennaio 2027: «Sì, settantacinque»). Nessuna parola nuova: condizioni, e frasi che c’erano già; le regole stanno in fondo ai `.fav`, sotto «Quello che segue lo stato», e nessuna sigla si è spostata.
+  - La fuga: `I demoni guardano la fine del turno.` (MFI-2, ESP-1); l’avviso sotto 75 con il risuonatore, e a ogni visita (MFI-4, ESP-4); il risuonatore restituito con «Lascia» e «Usa con…» (MFI-5); l’Anziano che non c’è più (MFI-1); la discesa raccontata una volta (MFI-6); i crolli e le crepe contati (MFI-7).
+  - Il relitto: la teca svuotata, il seme dietro il vetro e in mano (MVT-4, MVT-17, AZI-9, AZI-14); le chiavi e la batteria da terra (M12-2); il brusio dopo il primo contatto (M12-4); i tre segni contati (M12-15); il dubbio e la promessa (M12-3, i casi a e b); la Stele per intero (MEM-1); la prima lettura della rotta (MFI-3); la mappa che nasce con la console, e prima la cupola (MFI-9); il banco del laboratorio (MVT-11); il Piccolo senza il Sintonizzatore o con il risuonatore (ESP-6, MEM-12); «Usa» sul sonaglio (MEM-18); il sonaglio mostrato soltanto se c’è (MFI-11); il Sintonizzatore sotto il 30 (MFI-10); gli altri nomi delle cose (M12-13).
+  - I pulsanti: il bengala e la tuta appesa (AZI-4, MVT-15), gli indizi già seguiti (AZI-10, MVT-18, M12-12, MEM-11), la chiavetta posata a terra (MFI-13), la porta tonda e la teca con «Apri» (AZI-12).
+  - Il ponte e la pagina: il diario che anticipava (PON-3) e che restava indietro (PON-10); l’ovale (MVT-5, MVT-11, MVT-21, MEM-13); le tre sagome delle chiavi (PON-8); l’aria che costa una risposta, scritta nel dialogo (MEM-15).
 - **La prova «salvataggi» non aspetta più i loghi che non si vedono** (`collaudo/pagina.mjs`): con le animazioni spente, come nel Windows delle macchine di GitHub, si chiudono da soli in un ventesimo di secondo, e se la prova guardava un attimo dopo restava ad aspettarli. Il gioco non cambia.
 
 ## [0.2.5-beta.22] - 2027-01-01

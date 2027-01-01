@@ -18,11 +18,11 @@
 
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
-Aggiornato il 1° gennaio 2027, di sera: **il blocco 2 della revisione totale, il suono e le voci, è fatto**. **Si riparte da «Da qui si
-riparte (1° gennaio 2027)», subito dopo il prompt**: la prima cosa è leggergli i problemi del blocco 3, la storia che non segue lo
-stato, con il testo già pronto lì. Lo stesso giorno, prima, è arrivata la consegna di Leonardo con tutta la fuga: 54 prese, ora 498 su
+Aggiornato il 1° gennaio 2027, a sera tardi: **i blocchi 2 e 3 della revisione totale, il suono e le voci, e la storia che non segue lo
+stato, sono fatti**. **Si riparte da «Da qui si riparte (1° gennaio 2027, sera)», subito dopo il prompt**: la prima cosa è leggergli i
+problemi del blocco 4, le parole nuove, con il testo già pronto lì. Lo stesso giorno, prima, è arrivata la consegna di Leonardo con tutta la fuga: 54 prese, ora 498 su
 655, e i cinque atti sono completi (che cosa resta di lei sta in «La consegna del 1° gennaio 2027», subito sotto «Da verificare»). Il
-gioco è alla 0.2.5-beta.22, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
+gioco è alla 0.2.5-beta.23, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
 progetti), senza segnalibro, perché il segnalibro pubblica.
 Prima, il 26 dicembre 2026, nella notte: il blocco 1, partite, mouse e testo grande.
 Prima, il 23 dicembre 2026: **la consegna di Leonardo del 23 dicembre è nel gioco**, 32 prese (il colloquio con l’Anziano,
@@ -94,68 +94,69 @@ dell’autore» compresa, e il documento 44 (`progettazione/44-revisione-totale.
 tocca (l’elenco è in fondo). Comincia da «Da qui si riparte», qui sotto, e comincia davvero da lì: niente riepiloghi di quello
 che è già fatto, niente misure da rifare. Le digressioni del 13 dicembre sono chiuse, e non si riprendono se non lo chiede lui.
 
-## Da qui si riparte (1° gennaio 2027)
+## Da qui si riparte (1° gennaio 2027, sera)
 
-**A che punto è.** La revisione totale (documento 44) ha sette blocchi. Sono fatti il blocco 1, partite, mouse e testo grande, e il
-blocco 2, **il suono e le voci**: 48 problemi chiusi su 103, nessun `.fav` toccato. Ne restano 55 in cinque blocchi, nessuno grave.
-Nessuna beta.
+**A che punto è.** La revisione totale (documento 44) ha sette blocchi. Sono fatti i primi tre: le partite, il mouse e il testo grande;
+il suono e le voci; **la storia che non segue lo stato**. 68 problemi chiusi su 103, ne restano 35, nessuno grave. Nessuna beta.
 
-**Il blocco 2, in breve.** Le sue tre risposte: andando avanti la voce che parlava tace, e si riascolta; il pulsante «ridici»; con
-«Voce di William: nessuna» tace anche l’apertura. Una scelta tecnica l’ho presa io: con «Suoni intensi: ridotti» e «Dinamica:
-ridotta» si abbassano il mondo e la musica, non le voci. Le regole stanno nei documenti 41 e 35, le misure nel 44. Le otto scene
-cambiate (`consegne/Ascolto suono 2027-01-01/ascolta.html`) le ha ascoltate e approvate lo stesso giorno: «gli audio sembrano tutti
-ok». Quanto costa un blocco gli è stato detto: un punto su cento della quota della settimana.
+**Il blocco 3, in breve.** La sua decisione: «Sì, settantacinque» (l’avviso della tuta per chi ha il risuonatore in mano). Nessuna
+parola nuova, nessuna presa da rifare, nessuna sigla spostata: a Leonardo resta da registrare quello di prima, parola per parola. Le
+regole nuove stanno in fondo ai `.fav`, sotto «Quello che segue lo stato». Due prove nuove: `collaudo/esplora.py` (tutti i pulsanti) e
+`collaudo/stato.py` (una per ogni correzione). Le quattro immagini cambiate dell’ovale sono in `consegne/L'ovale 2027-01-01/`.
+**Aspetta il suo sì per andare su GitHub.**
 
-**Che cosa non è provato**: le cuffie vere che si staccano, lo schermo che resta acceso davvero, il programma installato, Linux.
+**Tre cose da sapere, scrivendo regole nuove.** Una frase uguale a una già registrata va messa in un capitolo che viene dopo il suo
+(l’ordine è `CAPITOLI` in `copione_william.py`), se no le ruba la sigla. Una regola senza cosa («Invece di sintonizza: …») vince sempre
+la prima del file: la condizione va messa anche su quella. E una presa che serve solo a metà si divide nelle sue pause, tagliando il
+wav in `doppiaggio/william/consegne/` (come `te-001a`, `b`, `c`).
 
 ### Il primo passo: questa lettura, com’è
 
-Il blocco 3 è la storia che non segue lo stato. Gli si manda così, in chat, prima di toccare qualunque cosa. Poi si aspetta la
-risposta alla domanda in fondo.
+Il blocco 4 sono **le parole nuove**. Gli si manda così, in chat; poi si aspetta la risposta alla domanda in fondo. Le frasi proposte si
+scrivono dopo, tre o quattro per volta, lette in chat una per una: nel gioco entra soltanto quello a cui dice di sì.
 
-> Il blocco della storia ha diciassette problemi: dodici medi e cinque lievi. Sono punti dove il gioco risponde come se una cosa
-> non fosse ancora successa. Le parole restano quelle che ci sono: cambia soltanto quando escono.
+> Il blocco delle parole nuove ha quattordici problemi, più otto risposte rimaste dal blocco di prima. Qui non basta cambiare quando una
+> frase esce: ne servono di nuove. Te le propongo poche per volta, e decidi tu.
 >
-> **I dodici medi.**
-> - Aperti gli occhi, la fuga comincia senza una parola. «La nave trema» arriva dopo la prima mossa, già pagata. Succede in ogni
->   partita.
-> - L’ultimo avviso della tuta non conta il risuonatore: si può morire sullo scafo senza aver sbagliato niente.
-> - Posare il risuonatore davanti all’Anziano con «Lascia» non vale come restituirlo: il gesto viene dimenticato.
-> - Nella fuga l’Anziano, che non c’è più, dà ancora il benvenuto a chi ha il risuonatore in mano. E costa otto d’aria.
-> - Le tre chiavi, posate davanti alla Grande Porta, non la aprono: il gioco dice che non hanno effetto.
-> - Aperta la teca, tre pulsanti dicono ancora che è chiusa e che il seme è dentro.
-> - Nell’ovale in alto a destra, aperta la teca, il seme sparisce: il testo dice che resta a fluttuare.
-> - Chiedere a Yusuf «E se dentro c’è qualcuno?» vale già come promettergli il pezzo.
-> - Il brusio «cala» prima di essere mai cominciato, in una partita su cinque.
-> - Chi legge il Nucleo prima della Stele non sente la frase che poi l’Anziano smentisce.
-> - Chi ha letto la Stele non legge mai la scoperta della mappa stellare, che Leonardo ha registrato.
-> - Il diario dà la soluzione della porta tonda prima che William la sappia.
+> **I più importanti.**
+> - Nella fuga, preso dal groviglio, ogni «su» costa dieci d’aria e niente dice come liberarsi.
+> - Nella fuga molte cose rispondono come se la nave fosse ferma.
+> - «Taglia» sta su ogni cosa, e novantotto volte su cento dice «Non succede nulla di particolare».
+> - Con «Usa con…» nove tentativi su dieci hanno una frase che non è di William.
+> - La Stele e il Nucleo si possono dare alla porta senza averli letti: il finale segreto si chiude in silenzio.
+> - Davanti al risuonatore, da cui viene tutto il brusio, il gioco dice che lì non c’è nessuna voce.
+> - I nomi incisi sul banco dell’Ingegnere, per la matrice, «non sono testo».
 >
-> **I cinque lievi.** Diciotto risposte secondarie fuori posto, come il faro restituito che resta basso. I tre segni della nave che si
-> ripetono identici, fino a nove volte. Il visore che accende la chiave sbagliata. Tre righe «In sospeso» del diario che restano
-> quando non sono più vere. La mappa stellare che ha il suo pulsante prima di esistere.
+> **Gli altri.** Trovato l’uomo nella serra, William dice ancora di non sapere chi ha fatto le tacche. Trovata la giuntura, lo scafo
+> invita a cercarla. William ricorda undici cose che non gli sono ancora successe. Tornando dal vivaio con il faro acceso, il groviglio
+> che sbarra la strada lo porta proprio di là. Chi entra fra le teche al buio legge di un prima che non c’è stato. Il multiscanner non
+> trova niente da segnalare nemmeno sul seme vivo. E nel diario una pagina dà del tu: «Prima di te».
 >
-> Una aspetta una tua decisione. Oggi la tuta avvisa sotto il cinquantacinque d’aria, per tutti; ma con il risuonatore in mano la
-> fuga costa il doppio. Per chi lo porta la faccio avvisare sotto il settantacinque? Ti consiglio di sì.
+> La prima decisione è di storia. Quando William promette il pezzo a Yusuf, e poi dice all’Anziano «Non più.», oggi la promessa si
+> cancella. Ma Yusuf non può saperlo: sullo scafo chiama come se nessuno gli avesse promesso niente. Ti consiglio che la promessa resti:
+> così Yusuf chiede del suo pezzo, e nel finale William dice «Non lo chiamerò».
 
-### L’ordine del lavoro, dopo il suo sì
+### L’ordine del lavoro, dopo i suoi sì
 
-1. **L’esploratore automatico entra fra le prove** (`ESP-10`): gioca da solo e cade se un controllo si rompe. Prima di toccare la storia.
-2. **Le regole nuove in fondo ai file `.fav`**, con condizioni e frasi che ci sono già; il copione rifatto e confrontato sigla per
-   sigla: nessuna si deve spostare (`strumenti/audio/copione_william.py`, e la guardia sulle parole delle prese).
-3. **La fuga che comincia con le sue parole** (`MFI-2`, `ESP-1`), l’avviso con il risuonatore (`MFI-4`), la restituzione con «Lascia»
-   (`MFI-5`), e poi gli altri, dal più pesante.
-4. **L’ovale** (`MVT-5` e compagni) e **il diario** (`PON-3`, `PON-10`), che stanno nel ponte e nella pagina.
-5. Tutte le prove, il programma vero di nascosto, CHANGELOG, documento 44, la lettura delle risposte cambiate, e il push dopo il suo sì.
+1. Le frasi, tre o quattro per volta: la cosa che manca, la frase proposta, dove esce. Passate con la skill della prosa italiana e con gli
+   antipattern, in prima persona.
+2. Le regole in fondo ai `.fav`, il copione rifatto e confrontato sigla per sigla; le frasi nuove di William vanno nel copione di
+   Leonardo, con il PDF nuovo in Download e quello vecchio nel Cestino.
+3. Le risposte rimaste dal blocco 3: il faro e la tuta (MVT-19, ESP-5), il pilastro e il terminale salutati (MEM-10), il Navarca
+   (MEM-14), il traduttore sotto il 30 (MEM-16), il groviglio con il bengala (MVT-14), tre righe che non vanno d’accordo (M12-17), il
+   brusio da una sala dove l’arnese non c’è più (ESP-7). E due scelte sue: la voce dei nomi con il risuonatore in mano (M12-16) e il
+   Sintonizzatore davanti all’Anziano sotto il 30 (MFI-10).
+4. Tutte le prove, CHANGELOG, documento 44, la lettura, e il push dopo il suo sì.
 
 ### Gli strumenti, pronti
 
 - **Un problema per intero**, con causa, prova, correzione provata e rischio:
-  `python "consegne/Revisione totale 2026-12-25/strumenti/problema.py" MFI-2,MFI-4`
-- **Le prove**: `node collaudo/tutte.mjs` (venti, quattro minuti), `npm --prefix app run build` e `node collaudo/pagina.mjs`
+  `python "consegne/Revisione totale 2026-12-25/strumenti/problema.py" MVT-12,MVT-16`
+- **Le prove**: `node collaudo/tutte.mjs` (ventidue, quattro minuti), `npm --prefix app run build` e `node collaudo/pagina.mjs`
   (diciassette, cinque minuti), `cargo test --release --lib` in `app/src-tauri`, `python strumenti/audio/traccia.py --tutti` e
   `cargo run --release --example prova_partite -- ../../collaudo/tracce` (venti partite, anche con le voci vere, un minuto),
-  `node strumenti/programma/prova.mjs` (il programma vero, di nascosto).
+  `node strumenti/programma/prova.mjs` (il programma vero, di nascosto). Come su GitHub: `RELITTO_SENZA_SCHEDA=1 RELITTO_RIDOTTO=1
+  RELITTO_PAZIENZA=4 RELITTO_INSIEME=2` davanti a `pagina.mjs`.
 - **I tre problemi riservati**, che non stanno in questo archivio pubblico, sono in `consegne/Revisione totale 2026-12-25/` e nella
   memoria.
 

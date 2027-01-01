@@ -705,7 +705,7 @@ questo il preavviso al 40%, prima di aver speso tutto.
 
 I costi restano quelli di oggi. Due avvisi:
 
-1. **L’avviso del Ponte** (`ponte.fav`, prima della porta tonda) scatta sotto il 55 invece che sotto il 45. Il testo
+1. **L’avviso del Ponte** (`ponte.fav`, prima della porta tonda) scatta sotto il 55 invece che sotto il 45 (dal 1° gennaio 2027, con il risuonatore in mano, sotto il 75, e a ogni visita: revisione 44). Il testo
    non cambia.
 2. **Il preavviso** (`aria.fav`, stato nuovo «preavviso»): al 40%, prima della fuga e una volta sola, «[aria]. Sotto
    la cifra si accende una riga che conosco dal manuale: SOTTO 30, PROTEZIONE VITALE. Ancora poco, e la tuta non mi

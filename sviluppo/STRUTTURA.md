@@ -138,6 +138,8 @@ python collaudo/salvataggi.py
 
 ```bash
 python collaudo/eventi.py
+python collaudo/stato.py          # la storia segue quello che è successo: una prova per ogni correzione (revisione 44)
+python collaudo/esplora.py        # tutti i pulsanti, da ogni punto dei percorsi: niente si rompe (revisione 44)
 ```
 
 La cronaca del diario (giocata, ricostruita dopo un caricamento, i segni del fascicolo e delle
