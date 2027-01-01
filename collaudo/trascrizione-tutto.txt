@@ -156,10 +156,10 @@ Qualunque cosa sia, per farsi sentire beve dalla mia stessa batteria.
 --- La gola di mezzo ---
 La gola scende a scatti: si stringe fino a sfiorarmi le spalle, poi si riallarga senza una regola, come se fosse cresciuta per conto suo. Qui le venature non sono spente del tutto: dove passa il guanto, una corre di un verde stanco per un palmo e si riaddormenta. Il brusio è più forte, e dal basso sale un freddo diverso, umido. Su si torna al vestibolo; la gola continua a scendere.
 Uscite: Su (Il vestibolo delle gole), Giù.
-Per un battito, qualcosa nelle pareti si accende tutto insieme e si rispegne. Non le ho toccate.
 
 > abbassa il faro
 Giro la ghiera del faro al minimo, fin quasi a chiuderlo nel guanto. Il buio mi si fa più vicino.
+Per un battito, qualcosa nelle pareti si accende tutto insieme e si rispegne. Non le ho toccate.
 
 > giù
 
@@ -172,7 +172,6 @@ Un cavo guida di fabbricazione terrestre, di un modello che non si usa da un sec
 
 > segui la parete
 Metto la spalla contro le teche chiuse e mi tengo lì, dove il freddo tiene fermi i filamenti. Passo corto, il faro basso puntato sulle suole. Uno mi cerca all'altezza del fianco e trova solo vetro gelato. Adesso so dove sono: la parete mi porta verso il passaggio, a ovest.
-Da qualche parte nella nave qualcosa si assesta, con un gemito lungo e basso che mi arriva nei denti prima che nelle cuffie. Resto fermo ad ascoltare, ma non ne segue un altro.
 
 > ovest
 
@@ -180,6 +179,7 @@ Da qualche parte nella nave qualcosa si assesta, con un gemito lungo e basso che
 Un locale basso e tiepido: il primo posto caldo da quando sono entrato. Banchi di semina in file ordinate, ognuno sotto la sua lampada spenta. Qui la semina era ancora sotto controllo: niente è scappato, niente è cresciuto storto. Al centro un germinatoio lavora ancora, a malapena. Sui banchi, colonne di simboli: le tabelle di chi seminava. A est si torna fra le teche.
 Puoi vedere qui: una tavoletta.
 Uscite: Est (La sala delle teche).
+Da qualche parte nella nave qualcosa si assesta, con un gemito lungo e basso che mi arriva nei denti prima che nelle cuffie. Resto fermo ad ascoltare, ma non ne segue un altro.
 
 > prendi la tavoletta
 Preso: la tavoletta.
@@ -237,7 +237,7 @@ Puoi vedere qui: una teca, un seme.
 Uscite: Nord (Il corridoio principale), Ovest.
 Il faro ci passa sopra e va oltre, poi torna indietro da solo, come la mano di chi ha visto qualcosa prima di saperlo. Contro la colonna c'è un uomo.
 Una tuta di un secolo e mezzo fa, di un modello che ho visto soltanto nei cataloghi dei pezzi fuori produzione. Ma umana: due braccia, due gambe, un casco fatto per una testa come la mia. È seduto, la schiena contro la base della colonna, le gambe allungate, il casco calato sul petto. Si è lasciato andare giù piano, si capisce, quando non c'era più nessun posto dove andare.
-Dentro non c'è mai nessuno, diceva Yusuf. Qualcuno è arrivato fin qui prima di me. Da solo. Come me.
+Qualcuno è arrivato fin qui prima di me. Da solo. Come me.
 
 > usa la tavoletta sulla teca
 Inserisco la tavoletta nell'incavo: si adatta. I simboli si accendono uno dopo l'altro, con un clic armonioso, e le pareti della teca si coprono di crepe e si sbriciolano in una polvere fine, che si posa sul piedistallo. Il seme resta a fluttuare libero davanti a me. La vibrazione cessa di colpo, e la serra diventa silenziosa del tutto.
@@ -270,7 +270,6 @@ Preso: il cristallo.
 
 > usa il dispositivo medico sul cristallo
 Accendo il dispositivo medico: la punta di cristallo emette un ronzio appena udibile e una luce ambrata. La avvicino al cristallo opaco. Appena si toccano, la superficie lattiginosa diventa trasparente, e dentro una trama di filamenti luminosi comincia a pulsare. Adesso è tiepido, e vibra: sembra fatto per essere inserito in qualcosa.
-Da qualche parte nella nave qualcosa si assesta, con un gemito lungo e basso che mi arriva nei denti prima che nelle cuffie. Resto fermo ad ascoltare, ma non ne segue un altro.
 
 > est
 
@@ -295,7 +294,6 @@ Uscite: Su (Il corridoio principale).
 
 > prendi il sintonizzatore
 Preso: il sintonizzatore.
-Da qualche parte nella nave qualcosa si assesta, con un gemito lungo e basso che mi arriva nei denti prima che nelle cuffie. Resto fermo ad ascoltare, ma non ne segue un altro.
 
 > sintonizza il generatore
 Il Sintonizzatore fischia. L'INGEGNERE CAPO: «La risonanza è instabile! Il cristallo non regge il carico! Evacuate il settore, subito!» Poi, più piano: «Non ci riesco. Se lascio il generatore adesso il campo crolla, e con lui tutta la Sezione Seme. Voi andate. Io resto.» Il Sintonizzatore resta agganciato più del dovuto, come se sotto ci fosse altro.
@@ -333,7 +331,7 @@ Uscite: Su (Il vestibolo delle gole), Giù (La sala delle teche).
 Il Sintonizzatore si accende da solo. Prima che io lo tocchi aggancia una voce, una sola, bassa, che tiene un ritmo che le altre hanno perso. Dice una parola, poi un'altra, con la pazienza di chi legge un elenco, e per ogni parola il traduttore della tuta scrive la stessa riga: «nome proprio: intraducibile». Poi la scrive ancora. E ancora.
 Cerco l'interruttore e premo. Niente. Premo di nuovo, cerco il canale per chiuderlo a mano, e sul bordo del visore compare una riga che non ho mai visto su un visore: CHIUSURA RIFIUTATA. CANALE APERTO DA REMOTO.
 La voce va avanti, e la cifra dell'aria scende con lei. Poi, com'era venuta, si interrompe a metà di un nome, e il Sintonizzatore mi torna in mano muto.
-Nella cuffia il brusio cala fino quasi a sparire, come una sala piena che smette di parlare quando entro. Poi riprende.
+Per un battito, qualcosa nelle pareti si accende tutto insieme e si rispegne. Non le ho toccate.
 
 > su
 
@@ -364,7 +362,6 @@ Preso: il cilindro mnemonico.
 
 > analizza il cilindro mnemonico
 Infilo il cilindro nello scanner: un'altra registrazione, e la matrice si aggiorna. La voce è più chiara, più personale: «…il legame che ci teneva insieme si affievolisce. I cicli sono quasi compiuti. Il Grande Salto è riuscito, ma il nostro tempo finisce. Lasciamo questa eco… questo (intraducibile: seme-dell'anima)… perché continui… anche dopo di noi…» (Matrice di traduzione: 18%) Adesso la matrice legge davvero. E leggere, come ascoltare, costa fiato.
-Nella cuffia il brusio cala fino quasi a sparire, come una sala piena che smette di parlare quando entro. Poi riprende.
 
 > sintonizza le alcove
 Il Sintonizzatore aggancia una frequenza. IL NAVARCA: «Questo sarà il mio ultimo ciclo di veglia. Ho chiesto di restare l'ultimo. Qualcuno deve spegnere le luci, quando tutti se ne sono andati. È… è un onore.» Il Sintonizzatore resta agganciato più del dovuto, come se sotto ci fosse altro.
@@ -391,6 +388,7 @@ Lo scuoto piano. Una nota sola, chiara, che resta nell'aria più del dovuto: un 
 --- L'alloggio dell'equipaggio ---
 Una stanza tonda, più piccola del Ponte, con un silenzio da chiesa vuota. Le pareti sono divise in alcove a nido d'ape su più livelli: non letti, nicchie lisce che fanno la stessa luce azzurrina del resto della nave. In una delle alcove più basse riposa una forma immobile, alta e sottile. A sudovest si torna al corridoio; a nord c'è una porta più piccola delle altre.
 Uscite: Sudovest (Il corridoio principale), Nord (Il nido).
+Nella cuffia il brusio cala fino quasi a sparire, come una sala piena che smette di parlare quando entro. Poi riprende.
 
 > sudovest
 
@@ -465,7 +463,6 @@ Il cristallo non contiene storia. In testa c'è una registrazione breve, l'ultim
 --- Lo scriptorium ---
 Una biblioteca circolare senza libri. Dalle nicchie delle pareti i proiettori fanno girare a mezz'aria globi di testo alieno, illeggibili e bellissimi. Al centro, una lastra scura e inclinata, i bordi consumati; intorno, utensili dalle punte di misure diverse, messi in ordine come li mette chi sa di aver finito. In una nicchia a nord il proiettore è spento. A est si torna al santuario; una porta sottile, a nord, porta più in fondo.
 Uscite: Est (Il santuario del silenzio), Nord (L'arca della memoria).
-Per un battito, qualcosa nelle pareti si accende tutto insieme e si rispegne. Non le ho toccate.
 
 > est
 
@@ -479,6 +476,7 @@ Giro il disco di un terzo: il sole più grande adesso è a sinistra.
 
 > gira il disco
 Giro il disco di un terzo: il sole più grande adesso è in alto.
+Nella cuffia il brusio cala fino quasi a sparire, come una sala piena che smette di parlare quando entro. Poi riprende.
 
 > usa il disco sull'altare
 Appoggio il disco nell'incavo, con il sole più grande verso la tacca. Questa volta scende fino in fondo. Per un istante non succede niente, poi dall'interno della pietra arriva un colpo profondo, e una sezione dell'altare si ritira senza rumore. Nello scomparto, sollevata di un dito dal fondo senza niente che la regga, c'è la Stele del Ricordo.
@@ -487,7 +485,7 @@ Appoggio il disco nell'incavo, con il sole più grande verso la tacca. Questa vo
 Prendo la Stele del Ricordo dallo scomparto. È leggera, più di quanto mi aspettassi, e tiepida. Una delle chiavi.
 
 > analizza la stele
-La voce della stele, malinconica, quasi perfetta: «Quando i tre soli sanguinarono, sapemmo che il tempo era cenere. Lo affidammo al Grande Vuoto, perché un seme nuovo potesse attecchire in una terra non ancora scritta. Il nostro corpo è polvere, ma il nostro ricordo è una stella.» (I tre soli, adesso, hanno un nome.)
+La voce della stele, malinconica, quasi perfetta: «Quando i tre soli sanguinarono, sapemmo che il tempo era cenere. Non piangemmo il nostro mondo, perché il mondo è un'idea, e le idee non muoiono. Lo affidammo al Grande Vuoto, perché un seme nuovo potesse attecchire in una terra non ancora scritta. Il nostro corpo è polvere, ma il nostro ricordo è una stella.» (I tre soli, adesso, hanno un nome.)
 
 > sintonizza il bassorilievo
 Il Sintonizzatore scende sotto la soglia di prima, e dal fondo viene su un secondo strato. IL CUSTODE, più piano, senza la solennità di prima: «L'ultima riga del fregio l'ho incisa io. Di notte, da solo, quando nella sala non c'era più nessuno. Ho insegnato il silenzio per tutta la vita, e quella notte non lo reggevo. Ho scritto che qualcuno avrebbe letto. Non ci credevo. Non ci credo nemmeno adesso.»
@@ -590,12 +588,11 @@ Uscite: Est (Il corridoio principale), Ovest.
 Appoggio la mano guantata sulla depressione, e la console reagisce a quello che voglio, anche se non sono uno di loro. Le postazioni si accendono una dopo l'altra lungo la sala, senza un suono, e la struttura centrale proietta sulla cupola una mappa stellare a tre dimensioni. La rotta è chiara, e il punto d'arrivo inconfondibile: il mio sole.
 
 > analizza la mappa stellare
-La rotta la conosco: un sistema trino, tre soli. La loro culla.
+Seguo la rotta all'indietro, partendo da casa. Attraversa un'altra galassia, fino a un ammasso denso e luminoso. Il punto d'origine non lascia dubbi: un sistema trino, tre soli che girano l'uno intorno all'altro, spenti. La culla della loro civiltà.
+Il mio sole non l'hanno scelto a caso. Accanto c'è un'annotazione che la matrice rende così: proto-fertile, candidato primario, classe Giardino.
 
 > sintonizza la struttura centrale
 Il Sintonizzatore aggancia una frequenza. L'UFFICIALE DI NAVIGAZIONE: «La rotta è confermata e sigillata nei cristalli. Fra quattro milioni e settecentomila cicli il sistema bersaglio sarà maturo. Noi non ci saremo.»
-Da qualche parte nella nave qualcosa si assesta, con un gemito lungo e basso che mi arriva nei denti prima che nelle cuffie. Resto fermo ad ascoltare, ma non ne segue un altro.
-Nella cuffia il brusio cala fino quasi a sparire, come una sala piena che smette di parlare quando entro. Poi riprende.
 
 > traduci la mappa stellare
 Leggo tutto. «Giardino: qui, se da qualche parte.» E proprio sopra il mio sole, in una grafia più piccola, aggiunta dopo, una riga senza numeri: «Non torneremo a vedere se è fiorito. Va bene così.»
@@ -661,7 +658,6 @@ Uscite: Est (Il corridoio principale), Ovest.
 
 > esamina il visore
 Sul bordo del visore, in ambra: ARIA 49%.
-Per un battito, qualcosa nelle pareti si accende tutto insieme e si rispegne. Non le ho toccate.
 
 > tocca le punte
 Ripenso alla culla della rotta, i tre soli, e appoggio la mano sul pannello: premo tre punte. Un clic armonioso, e la porta tonda si apre con un movimento senza attrito su un buio pieno.
@@ -727,13 +723,14 @@ L'anziano: (Poi arriva l'ultima voce. È la più rovinata di tutte. La matrice l
 
 > [Apri gli occhi.]
 (Fine della conversazione.)
+La nave trema. Sotto i miei piedi le linee del pavimento si spengono una dopo l'altra, e accanto al sostegno il pavimento si è aperto su una gola che scende. Sul visore, la cifra dell'aria ha cominciato a scendere da sola.
 
 > prendi il seme
 Il sostegno lo lascia andare appena lo tocco. Me lo infilo nella tasca sul petto della tuta, dove lo sento premere a ogni respiro.
-La nave trema. Sotto i miei piedi le linee del pavimento si spengono una dopo l'altra, e accanto al sostegno il pavimento si è aperto su una gola che scende. Sul visore, la cifra dell'aria ha cominciato a scendere da sola.
 
 > giù
 Mi calo nell'apertura accanto al sostegno, e la gola mi prende. Davanti a me, una dopo l'altra, le venature delle pareti si accendono: una luce fredda, azzurra, senza calore, che corre giù e mi aspetta. Aveva tenuto le luci accese, il Navarca, perché qualcuno trovasse la strada. In fondo, a ovest, sento un fruscio che conosco: il groviglio.
+Da qualche parte dietro di me qualcosa crolla, con un rumore che non arriva: lo sento nelle suole.
 
 > ovest
 
@@ -746,6 +743,7 @@ Uscite: Su (La gola di mezzo), Ovest (Il vivaio), Est.
 --- La gola di mezzo ---
 La gola di mezzo trema e si stringe, e le venature si accendono tutte insieme di un verde malato, che va e viene a scatti. Sopra, il vestibolo. Sotto, il groviglio.
 Uscite: Su (Il vestibolo delle gole), Giù (La sala delle teche).
+Da qualche parte dietro di me qualcosa crolla, con un rumore che non arriva: lo sento nelle suole.
 Nella cuffia torna la voce dei nomi, una parola dopo l'altra, senza fretta. È l'Ingegnere. Sta ancora dicendo i nomi.
 
 > su
@@ -754,7 +752,7 @@ Nella cuffia torna la voce dei nomi, una parola dopo l'altra, senza fretta. È l
 Il vestibolo trema. A ovest la gola larga è crollata: dove c'era il passaggio per il corridoio c'è un tappo di materia schiacciata. A est la porta interna è aperta sulla camera; sotto, la gola di mezzo. Dalla nicchia il brusio sale, uguale a sempre.
 Puoi vedere qui: un risuonatore.
 Uscite: Est (La camera di compensazione), Giù (La gola di mezzo).
-Da qualche parte dietro di me qualcosa crolla, con un rumore che non arriva: lo sento nelle suole.
+Le pareti si incrinano in lunghe linee verdi, come vene che si accendono per l'ultima volta.
 Sotto di me, nella gola, la voce dei nomi tace a metà di un nome.
 ARIA 28%. La cifra è rossa. Da qui alla Santa Maria la tuta lavora soltanto per tenermi in vita.
 
@@ -764,7 +762,6 @@ ARIA 28%. La cifra è rossa. Da qui alla Santa Maria la tuta lavora soltanto per
 La camera trema. Sopra di me la parete si è riaperta: il varco, e in fondo al varco la luce gialla del boccaporto. Dal bordo pende ancora il resto del mio cavo di sicurezza.
 Puoi vedere qui: un pannello, una porta interna.
 Uscite: Ovest (Il vestibolo delle gole), Su (Lo scafo).
-Da qualche parte dietro di me qualcosa crolla, con un rumore che non arriva: lo sento nelle suole.
 
 > su
 
@@ -772,7 +769,6 @@ Da qualche parte dietro di me qualcosa crolla, con un rumore che non arriva: lo 
 Sono fuori. Lo scafo nero trema sotto i magneti degli stivali, e le funi degli arpioni vibrano come corde tese. Il boccaporto della Santa Maria è lì, con la sua luce gialla: dentro.
 Puoi vedere qui: una giuntura.
 Uscite: Dentro (La stiva), Giù (La camera di compensazione).
-Da qualche parte dietro di me qualcosa crolla, con un rumore che non arriva: lo sento nelle suole.
 Nella cuffia entra il canale della Santa Maria: il boccaporto è a pochi metri, e la tuta lo aggancia da sola. Yusuf. «William. Ce l'hai, il mio pezzo?» Aspetta. «William?» Non rispondo. Il fiato mi serve per arrivarci.
 
 > dentro
@@ -797,4 +793,4 @@ Registro di bordo, TSC-1972. Operatore W. T. Eriksonn. Rotta ripresa. Carico: ne
 
 ============================================================
 Stato: vinta · stanza: stiva · comandi: 156 · eccezioni del motore: 0
-Contatori: aria=20, chiavi=3, echi=14, risonanze=7, risveglio=3, rotazione=2, taglio=0, tracce=5, traduzione=100
+Contatori: aria=20, calo del brusio=2, chiavi=3, crepe viste=1, crolli sentiti=2, echi=14, lampo delle pareti=2, risonanze=7, risveglio=3, rotazione=2, taglio=0, tracce=5, traduzione=100

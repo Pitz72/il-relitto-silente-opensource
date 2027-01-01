@@ -90,10 +90,10 @@ Qualunque cosa sia, per farsi sentire beve dalla mia stessa batteria.
 --- La gola di mezzo ---
 La gola scende a scatti: si stringe fino a sfiorarmi le spalle, poi si riallarga senza una regola, come se fosse cresciuta per conto suo. Qui le venature non sono spente del tutto: dove passa il guanto, una corre di un verde stanco per un palmo e si riaddormenta. Il brusio è più forte, e dal basso sale un freddo diverso, umido. Su si torna al vestibolo; la gola continua a scendere.
 Uscite: Su (Il vestibolo delle gole), Giù.
-Per un battito, qualcosa nelle pareti si accende tutto insieme e si rispegne. Non le ho toccate.
 
 > abbassa il faro
 Giro la ghiera del faro al minimo, fin quasi a chiuderlo nel guanto. Il buio mi si fa più vicino.
+Per un battito, qualcosa nelle pareti si accende tutto insieme e si rispegne. Non le ho toccate.
 
 > giù
 
@@ -110,10 +110,10 @@ Metto la spalla contro le teche chiuse e mi tengo lì, dove il freddo tiene ferm
 Un locale basso e tiepido: il primo posto caldo da quando sono entrato. Banchi di semina in file ordinate, ognuno sotto la sua lampada spenta. Qui la semina era ancora sotto controllo: niente è scappato, niente è cresciuto storto. Al centro un germinatoio lavora ancora, a malapena. Sui banchi, colonne di simboli: le tabelle di chi seminava. A est si torna fra le teche.
 Puoi vedere qui: una tavoletta.
 Uscite: Est (La sala delle teche).
-Da qualche parte nella nave qualcosa si assesta, con un gemito lungo e basso che mi arriva nei denti prima che nelle cuffie. Resto fermo ad ascoltare, ma non ne segue un altro.
 
 > prendi la tavoletta
 Preso: la tavoletta.
+Da qualche parte nella nave qualcosa si assesta, con un gemito lungo e basso che mi arriva nei denti prima che nelle cuffie. Resto fermo ad ascoltare, ma non ne segue un altro.
 
 > est
 
@@ -217,7 +217,6 @@ Uscite: Est (Il vestibolo delle gole), Nord, Sud (La serra morente), Giù (Il la
 Una sala circolare, il soffitto così alto che il faro non lo trova. Una luce bianca e fredda sale dai disegni geometrici del pavimento. Le pareti sono coperte di bassorilievi, da terra fino al buio: creature alte e sottili sotto un cielo a tre soli, semi di luce piantati su un mondo fertile, navi immense in partenza. Al centro, un blocco cilindrico di pietra nera. A sud si torna al corridoio; a ovest si apre un altro passaggio.
 Puoi vedere qui: un altare.
 Uscite: Sud (Il corridoio principale), Ovest.
-Da qualche parte nella nave qualcosa si assesta, con un gemito lungo e basso che mi arriva nei denti prima che nelle cuffie. Resto fermo ad ascoltare, ma non ne segue un altro.
 
 > ovest
 
@@ -240,7 +239,6 @@ Appena entro, l'ultimo pilastro smette di pulsare: una fascia alla base si accen
 > aspetta
 Il tempo passa.
 Una seconda fascia si accende sopra la prima. Sul visore la cifra scende di due punti.
-Da qualche parte nella nave qualcosa si assesta, con un gemito lungo e basso che mi arriva nei denti prima che nelle cuffie. Resto fermo ad ascoltare, ma non ne segue un altro.
 
 > aspetta
 Il tempo passa.
@@ -268,7 +266,7 @@ Uscite: Sud (Il corridoio principale), Ovest (Lo scriptorium).
 
 > gira il disco
 Giro il disco di un terzo: il sole più grande adesso è a sinistra.
-Nella cuffia il brusio cala fino quasi a sparire, come una sala piena che smette di parlare quando entro. Poi riprende.
+Per un battito, qualcosa nelle pareti si accende tutto insieme e si rispegne. Non le ho toccate.
 
 > gira il disco
 Giro il disco di un terzo: il sole più grande adesso è in alto.
@@ -291,7 +289,6 @@ Avvicino il seme all'incavo ovoidale: viene attratto e si incastra con un clic d
 
 > usa la stele sulla grande porta
 Inserisco la Stele del Ricordo nell'incavo rettangolare. Si adatta. Una linea di luce bianca corre lungo il bordo della porta e ci resta.
-Nella cuffia il brusio cala fino quasi a sparire, come una sala piena che smette di parlare quando entro. Poi riprende.
 
 > usa il nucleo sulla grande porta
 Posiziono il Nucleo di Memoria nell'incavo a molte facce: una linea di luce ambrata corre lungo il bordo della porta e ci resta.
@@ -319,6 +316,7 @@ Ripenso alla culla della rotta, i tre soli, e appoggio la mano sul pannello: pre
 --- L'anticamera ---
 Il passaggio si stringe. Le pareti non fanno più luce: qui è tutto scuro, di un buio denso che assorbe ogni riflesso. I miei passi non fanno rumore, e non so se è il pavimento o se ho smesso di farne io. Davanti, a ovest, una soglia aperta.
 Uscite: Est (Il ponte di comando), Ovest.
+Nella cuffia il brusio cala fino quasi a sparire, come una sala piena che smette di parlare quando entro. Poi riprende.
 
 > ovest
 
@@ -362,20 +360,20 @@ L'anziano: (Poi arriva l'ultima voce. È la più rovinata di tutte. La matrice l
 
 > [Apri gli occhi.]
 (Fine della conversazione.)
+La nave trema. Sotto i miei piedi le linee del pavimento si spengono una dopo l'altra, e accanto al sostegno il pavimento si è aperto su una gola che scende. Sul visore, la cifra dell'aria ha cominciato a scendere da sola.
 
 > prendi il seme
 Il sostegno lo lascia andare appena lo tocco. Me lo infilo nella tasca sul petto della tuta, dove lo sento premere a ogni respiro.
-La nave trema. Sotto i miei piedi le linee del pavimento si spengono una dopo l'altra, e accanto al sostegno il pavimento si è aperto su una gola che scende. Sul visore, la cifra dell'aria ha cominciato a scendere da sola.
 
 > giù
 Mi calo nell'apertura accanto al sostegno, e la gola mi prende. È ripida, nera, e trema: il faro mi apre davanti un metro alla volta, e dalle pareti cade una polvere fine. In fondo, a ovest, sento un fruscio che conosco: il groviglio.
+Le pareti si incrinano in lunghe linee verdi, come vene che si accendono per l'ultima volta.
 
 > ovest
 
 --- La sala delle teche ---
 La sala delle teche, sveglia. Il campo è caduto del tutto: il groviglio si muove dappertutto, a frustate molli e cieche, e cerca il caldo. Lungo le pareti, le teche chiuse, bianche di brina. Su, in fondo alla sala, l'imbocco della gola di mezzo; a ovest il vivaio; a est la gola da cui sono arrivato.
 Uscite: Su (La gola di mezzo), Ovest (Il vivaio), Est.
-Le pareti si incrinano in lunghe linee verdi, come vene che si accendono per l'ultima volta.
 
 > segui la parete
 Metto la spalla contro le teche chiuse e mi tengo lì, dove il freddo tiene fermi i filamenti. Passo corto, il faro basso puntato sulle suole. Uno mi cerca all'altezza del fianco e trova solo vetro gelato. Adesso so dove sono: la parete mi porta verso la gola di mezzo, su.
@@ -385,7 +383,6 @@ Metto la spalla contro le teche chiuse e mi tengo lì, dove il freddo tiene ferm
 --- La gola di mezzo ---
 La gola di mezzo trema e si stringe, e le venature si accendono tutte insieme di un verde malato, che va e viene a scatti. Sopra, il vestibolo. Sotto, il groviglio.
 Uscite: Su (Il vestibolo delle gole), Giù (La sala delle teche).
-Le pareti si incrinano in lunghe linee verdi, come vene che si accendono per l'ultima volta.
 Nella cuffia entra una voce bassa, paziente, che dice nomi, una parola dopo l'altra, senza fretta.
 
 > su
@@ -394,7 +391,6 @@ Nella cuffia entra una voce bassa, paziente, che dice nomi, una parola dopo l'al
 Il vestibolo trema. A ovest la gola larga è crollata: dove c'era il passaggio per il corridoio c'è un tappo di materia schiacciata. A est la porta interna è aperta sulla camera; sotto, la gola di mezzo. Dalla nicchia il brusio sale, uguale a sempre.
 Puoi vedere qui: un risuonatore.
 Uscite: Est (La camera di compensazione), Giù (La gola di mezzo).
-Le pareti si incrinano in lunghe linee verdi, come vene che si accendono per l'ultima volta.
 Sotto di me, nella gola, la voce dei nomi tace a metà di un nome.
 
 > est
@@ -410,7 +406,6 @@ Uscite: Ovest (Il vestibolo delle gole), Su (Lo scafo).
 Sono fuori. Lo scafo nero trema sotto i magneti degli stivali, e le funi degli arpioni vibrano come corde tese. Il boccaporto della Santa Maria è lì, con la sua luce gialla: dentro.
 Puoi vedere qui: una giuntura.
 Uscite: Dentro (La stiva), Giù (La camera di compensazione).
-Da qualche parte dietro di me qualcosa crolla, con un rumore che non arriva: lo sento nelle suole.
 Nella cuffia entra il canale della Santa Maria: il boccaporto è a pochi metri, e la tuta lo aggancia da sola. Yusuf. «William.» Una pausa, e dietro di lui il magazzino. «Niente. Volevo sapere se c'eri.» Non rispondo. Il fiato mi serve per arrivarci.
 Sul bordo del visore la cifra passa all'ambra: ARIA 60%.
 
@@ -435,4 +430,4 @@ Registro di bordo, TSC-1972. Operatore W. T. Eriksonn. Rotta ripresa. Carico: ne
 
 ============================================================
 Stato: vinta · stanza: stiva · comandi: 81 · eccezioni del motore: 0
-Contatori: aria=60, chiavi=3, echi=0, risonanze=0, risveglio=3, rotazione=2, taglio=0, tracce=1, traduzione=0
+Contatori: aria=60, calo del brusio=1, chiavi=3, crepe viste=1, crolli sentiti=0, echi=0, lampo delle pareti=2, risonanze=0, risveglio=3, rotazione=2, taglio=0, tracce=1, traduzione=0

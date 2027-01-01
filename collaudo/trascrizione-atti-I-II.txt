@@ -326,7 +326,6 @@ Non c'è niente da tirare né da spingere, e il meccanismo, se c'è, non ha corr
 
 > esamina l'incisione
 Una stella stilizzata da cui parte una linea che finisce in una piccola spirale, come un seme che germoglia. Quasi una dichiarazione d'intenti.
-Per un battito, qualcosa nelle pareti si accende tutto insieme e si rispegne. Non le ho toccate.
 
 > analizza il pannello
 Sotto la superficie il multiscanner trova una rete di fibre: pressurizzazione e apertura, tutto addormentato. E un ingresso per una fonte esterna, a bassa tensione: la batteria d'emergenza del kit, oppure, in mancanza d'altro, la mia tuta, che di corrente ne ha e ne darebbe.
@@ -336,6 +335,7 @@ Trovo l'incavo sotto il bordo del pannello e ci premo il connettore della batter
 
 > apri la porta interna
 Appoggio il guanto sulla linea ambrata del pannello. Con un sibilo appena percepibile la porta si ritira nella parete. Di là c'è una sala bassa, e un brusio che mi arriva nelle cuffie prima ancora che io entri.
+Da qualche parte nella nave qualcosa si assesta, con un gemito lungo e basso che mi arriva nei denti prima che nelle cuffie. Resto fermo ad ascoltare, ma non ne segue un altro.
 
 > inventario
 Stai portando:
@@ -347,7 +347,6 @@ Stai portando:
   - La taglierina
   - La tuta
   - Il visore
-Da qualche parte nella nave qualcosa si assesta, con un gemito lungo e basso che mi arriva nei denti prima che nelle cuffie. Resto fermo ad ascoltare, ma non ne segue un altro.
 
 > ovest
 
@@ -367,6 +366,7 @@ Non somiglia a niente che io conosca, eppure è un attrezzo: ha un davanti, un d
 
 > prendi il risuonatore
 Allungo la mano. Il brusio sale, la cifra sul visore riprende a scendere, e mi fermo con il guanto a un palmo dall'arnese. È saldato alla nicchia, cresciuto insieme alla parete: per portarlo via dovrei staccarlo. (STACCALO.)
+Per un battito, qualcosa nelle pareti si accende tutto insieme e si rispegne. Non le ho toccate.
 
 > stacca il risuonatore
 Regolo la taglierina al minimo e incido il bordo della nicchia, dove l'arnese si salda alla parete. Il brusio si alza di colpo, e per un istante una voce si stacca dalle altre: chiede qualcosa, in fretta, a qualcuno. Poi rientra nel coro. Servono altri due tagli.
@@ -441,7 +441,6 @@ Uscite: Est (Il vestibolo delle gole), Nord, Sud, Giù, Nordest, Ovest.
 Una sala bassa e tonda, la prima vera sala della nave. Tre gole si aprono nella parete verso il buio: quella larga, a ovest, sale verso una luminescenza azzurrina; quella di mezzo scende; la terza è crollata su se stessa. Le pareti sono percorse da venature spente. La nicchia è vuota: dove l'arnese si saldava alla parete restano i miei tagli. A est, la porta interna e la camera.
 Puoi vedere qui: un risuonatore.
 Uscite: Est (La camera di compensazione), Ovest (Il corridoio principale), Giù (La gola di mezzo).
-Da qualche parte nella nave qualcosa si assesta, con un gemito lungo e basso che mi arriva nei denti prima che nelle cuffie. Resto fermo ad ascoltare, ma non ne segue un altro.
 
 > est
 
@@ -452,4 +451,4 @@ Uscite: Ovest (Il vestibolo delle gole).
 
 ============================================================
 Stato: in_corso · stanza: camera di compensazione · comandi: 101 · eccezioni del motore: 0
-Contatori: aria=81, chiavi=0, echi=0, risonanze=0, risveglio=0, rotazione=0, taglio=2, tracce=1, traduzione=0
+Contatori: aria=81, calo del brusio=0, chiavi=0, crepe viste=0, crolli sentiti=0, echi=0, lampo delle pareti=1, risonanze=0, risveglio=0, rotazione=0, taglio=2, tracce=1, traduzione=0
