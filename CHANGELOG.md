@@ -148,6 +148,7 @@ documenti di `progettazione/`.
 
 ### Sicurezza
 
+- `zbus` 5.19.3 e `zvariant` 5.15.3, al posto delle versioni segnalate da `cargo audit` (RUSTSEC-2026-0724, 0740, 0741 e 0752; il controllo settimanale su GitHub era rosso dal 28 dicembre). Stavano soltanto in `Cargo.lock`, dal 26 dicembre: li chiede su Linux la libreria che tiene aperto il gioco una volta sola, e il gioco la usa soltanto su Windows. Nessun eseguibile li contiene, pubblicato o no. Le altre librerie restano com’erano.
 - **Un salvataggio costruito male non lascia più lo schermo nero** (revisione 44, SIC-3 e PAG-3; `ripulisciRiassunto` in `salvataggi.ts`, `app/src/riparo/`): un numero al posto del nome della stanza faceva cadere il disegno del menu, a ogni avvio. I riassunti si ripuliscono, e un confine d’errore intorno alle schermate, con uno fuori da tutto, dice che il gioco si è inceppato e offre il menu, il riavvio e l’uscita.
 - **Un salvataggio non può bloccare il gioco** (revisione 44, SIC-5 e SIC-7; `ponte.py`): i comandi «salva» e «carica» del motore non trovano più un archivio, un file con troppi comandi si rifiuta, e un file che fa cadere il motore dà «Il salvataggio è danneggiato», non la pila delle chiamate in inglese.
 - `serde_json` 1.0.157 (due vulnerabilità note), `rustix` 1.1.6 e `pin-project-lite` 0.2.19, al posto delle versioni segnalate da `cargo audit`.
