@@ -1,5 +1,5 @@
 {
- "impronta_fav": "9b55d94c9293f683dfabd98b62dc0d905e94950dac17b0204596580b35ab662c",
+ "impronta_fav": "867a7e31a001ba2f5a8ec7228b4b5953f0ccce1a64a6eb20604d41d861557704",
  "totali": {
   "prese": 620,
   "uguali": 171,
@@ -12349,7 +12349,7 @@
        "id": "PO-043",
        "tipo": "opzione",
        "soggetto": "nodo benvenuto",
-       "condizione": "la promessa è carico e la fuga è lontana",
+       "condizione": "la promessa è carico e l'onestà non è ritirata e la fuga è lontana",
        "riga": "ponte.fav:157",
        "pezzi": [
         {
@@ -12488,7 +12488,7 @@
        "id": "PO-049",
        "tipo": "opzione",
        "soggetto": "nodo voci",
-       "condizione": "la promessa è carico",
+       "condizione": "la promessa è carico e l'onestà non è ritirata",
        "riga": "ponte.fav:165",
        "pezzi": [
         {
@@ -12970,7 +12970,7 @@
        "tipo": "opzione",
        "soggetto": "nodo prezzo",
        "condizione": null,
-       "riga": "ponte.fav:195",
+       "riga": "ponte.fav:197",
        "pezzi": [
         {
          "condizione": null,
@@ -13001,7 +13001,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · piccolo",
        "condizione": null,
-       "riga": "ponte.fav:197",
+       "riga": "ponte.fav:199",
        "pezzi": [
         {
          "condizione": "se il gesto del sonaglio è fatto e ho il sonaglio",
@@ -13033,7 +13033,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · piccolo",
        "condizione": "la risposta è vera",
-       "riga": "ponte.fav:198",
+       "riga": "ponte.fav:200",
        "pezzi": [
         {
          "condizione": "se il gesto del sonaglio è fatto e ho il sonaglio",
@@ -13077,7 +13077,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · piccolo",
        "condizione": "la risposta è incerta",
-       "riga": "ponte.fav:199",
+       "riga": "ponte.fav:201",
        "pezzi": [
         {
          "condizione": "se il gesto del sonaglio è fatto e ho il sonaglio",
@@ -13122,7 +13122,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · piccolo",
        "condizione": "la risposta è taciuta",
-       "riga": "ponte.fav:200",
+       "riga": "ponte.fav:202",
        "pezzi": [
         {
          "condizione": "se il gesto del sonaglio è fatto e ho il sonaglio",
@@ -13167,7 +13167,7 @@
        "tipo": "opzione",
        "soggetto": "nodo piccolo",
        "condizione": null,
-       "riga": "ponte.fav:201",
+       "riga": "ponte.fav:203",
        "pezzi": [
         {
          "condizione": null,
@@ -13199,7 +13199,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · sangue",
        "condizione": null,
-       "riga": "ponte.fav:203",
+       "riga": "ponte.fav:205",
        "pezzi": [
         {
          "condizione": null,
@@ -13231,7 +13231,7 @@
        "tipo": "opzione",
        "soggetto": "nodo sangue",
        "condizione": "le tacche è segnata oppure il bassorilievo è segnata oppure le capsule è segnata oppure il segno non è assente",
-       "riga": "ponte.fav:204",
+       "riga": "ponte.fav:206",
        "pezzi": [
         {
          "condizione": null,
@@ -13262,7 +13262,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · musica",
        "condizione": null,
-       "riga": "ponte.fav:214",
+       "riga": "ponte.fav:216",
        "pezzi": [
         {
          "condizione": null,
@@ -13298,7 +13298,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · congedo",
        "condizione": null,
-       "riga": "ponte.fav:217",
+       "riga": "ponte.fav:219",
        "pezzi": [
         {
          "condizione": null,
@@ -13344,7 +13344,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · congedo",
        "condizione": "l'ascolto è dato",
-       "riga": "ponte.fav:218",
+       "riga": "ponte.fav:220",
        "pezzi": [
         {
          "condizione": null,
@@ -13410,7 +13410,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · dissolvenza",
        "condizione": null,
-       "riga": "ponte.fav:224",
+       "riga": "ponte.fav:226",
        "pezzi": [
         {
          "condizione": null,
@@ -13441,7 +13441,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · ultima voce",
        "condizione": null,
-       "riga": "ponte.fav:227",
+       "riga": "ponte.fav:229",
        "pezzi": [
         {
          "condizione": null,
@@ -13516,7 +13516,7 @@
        "tipo": "descrizione",
        "soggetto": "la cupola",
        "condizione": "l'energia è ripristinata",
-       "riga": "ponte.fav:239",
+       "riga": "ponte.fav:241",
        "pezzi": [
         {
          "condizione": null,
@@ -13538,7 +13538,7 @@
        "tipo": "risposta",
        "soggetto": "tocca la postazione",
        "condizione": "la proiezione è attiva",
-       "riga": "ponte.fav:240",
+       "riga": "ponte.fav:242",
        "pezzi": [
         {
          "condizione": null,
@@ -13560,7 +13560,7 @@
        "tipo": "risposta",
        "soggetto": "apri la porta circolare",
        "condizione": "la porta circolare è chiusa",
-       "riga": "ponte.fav:241",
+       "riga": "ponte.fav:243",
        "pezzi": [
         {
          "condizione": null,
@@ -13582,7 +13582,7 @@
        "tipo": "risposta",
        "soggetto": "lascia il risuonatore",
        "condizione": "sono nel santuario centrale e la fuga è lontana e ho il risuonatore",
-       "riga": "ponte.fav:245",
+       "riga": "ponte.fav:247",
        "pezzi": [
         {
          "condizione": null,
@@ -13604,7 +13604,7 @@
        "tipo": "risposta",
        "soggetto": "usa il risuonatore sull'anziano",
        "condizione": "la fuga è lontana",
-       "riga": "ponte.fav:246",
+       "riga": "ponte.fav:248",
        "pezzi": [
         {
          "condizione": null,
@@ -13626,7 +13626,7 @@
        "tipo": "risposta",
        "soggetto": "usa il risuonatore sul sostegno",
        "condizione": "la fuga è lontana",
-       "riga": "ponte.fav:247",
+       "riga": "ponte.fav:249",
        "pezzi": [
         {
          "condizione": null,
@@ -13648,7 +13648,7 @@
        "tipo": "risposta",
        "soggetto": "prendi il seme",
        "condizione": "ho il seme",
-       "riga": "ponte.fav:250",
+       "riga": "ponte.fav:252",
        "pezzi": [
         {
          "condizione": null,

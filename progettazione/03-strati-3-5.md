@@ -99,7 +99,8 @@ volta, dicendo se generatore e cella sono ancora disponibili. L’alias «tre pu
 soluzione, non c’è più (A3).
 
 **L’Anziano**: quattordici nodi. Spera, non sa (D5). Riconosce L.V. (`C'era un uomo, prima di me`,
-con almeno tre tracce), la promessa a Yusuf (`Sono venuto per vendervi`: «Non più» la cancella),
+con almeno tre tracce), la promessa a Yusuf (`Sono venuto per vendervi`; dal 1° gennaio 2027 «Non più» non la cancella:
+Yusuf non può saperlo, e nella fuga chiede del suo pezzo),
 la risposta al Piccolo, l’archivio aperto con la forza o con la pazienza, i segni lasciati, la
 musica (con quattro voci profonde). «Resto ad ascoltare» non è più una scelta falsa (A6). Il
 congedo porta alla dissolvenza nel seme e all’ultima voce, sempre a buchi.

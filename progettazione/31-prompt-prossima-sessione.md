@@ -20,9 +20,9 @@ Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
 Aggiornato il 1° gennaio 2027, a sera tardi: **i blocchi 2 e 3 della revisione totale, il suono e le voci, e la storia che non segue lo
 stato, sono fatti**. **Si riparte da «Da qui si riparte (1° gennaio 2027, sera)», subito dopo il prompt**: il blocco 4, le
-parole nuove, gli è già stato letto, e la prima cosa è la sua risposta alla domanda su Yusuf, scritta lì. Lo stesso giorno, prima, è arrivata la consegna di Leonardo con tutta la fuga: 54 prese, ora 498 su
+parole nuove, è cominciato, e la prima cosa è la sua risposta sulle cinque righe per Leonardo. Lo stesso giorno, prima, è arrivata la consegna di Leonardo con tutta la fuga: 54 prese, ora 498 su
 655, e i cinque atti sono completi (che cosa resta di lei sta in «La consegna del 1° gennaio 2027», subito sotto «Da verificare»). Il
-gioco è alla 0.2.5-beta.23, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
+gioco è alla 0.2.5-beta.24, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
 progetti), senza segnalibro, perché il segnalibro pubblica.
 Prima, il 26 dicembre 2026, nella notte: il blocco 1, partite, mouse e testo grande.
 Prima, il 23 dicembre 2026: **la consegna di Leonardo del 23 dicembre è nel gioco**, 32 prese (il colloquio con l’Anziano,
@@ -110,19 +110,16 @@ Sentito che cosa cambiava, ha detto «va bene»: è su GitHub dalla stessa sera.
 la prima del file: la condizione va messa anche su quella. E una presa che serve solo a metà si divide nelle sue pause, tagliando il
 wav in `doppiaggio/william/consegne/` (come `te-001a`, `b`, `c`).
 
-### Il blocco 4, le parole nuove: letto all’autore, aspetta una risposta
+### Il blocco 4, le parole nuove: cominciato
 
-La lettura dei quattordici problemi è andata in chat il 1° gennaio, a sera, dopo averli rigiocati tutti sulla storia di adesso: ci sono
-ancora. Non si rilegge da capo. Quello che aspetta è **la risposta alla prima domanda**:
+La lettura dei quattordici problemi è andata in chat il 1° gennaio, a sera, dopo averli rigiocati tutti: non si rilegge da capo.
 
-> William promette il pezzo a Yusuf. Poi, davanti all’Anziano, dice «Non più.», e oggi la promessa si cancella. Ma Yusuf non può
-> saperlo: nella fuga chiama e dice solo «Niente. Volevo sapere se c’eri.» Ti consiglio che la promessa resti: Yusuf chiede del suo
-> pezzo, e nel finale «Vivi» William dice «Non lo chiamerò». La promessa a Yusuf resta, anche dopo «Non più.»?
+**Deciso e fatto.** «Sì, la promessa resta»: «Non più.», detto all’Anziano, non cancella più la promessa a Yusuf (MFI-8 e il terzo caso
+di M12-3; 0.2.5-beta.24, nessuna parola nuova).
 
-**Se dice di sì** (provato su una copia): in `ponte.fav`, al nodo «prezzo», «Non più.» porta l’onestà a «ritirata» e non tocca la
-promessa; «Sono venuto per vendervi.», ai nodi «benvenuto» e «voci», vuole anche «l’onestà è taciuta»; in `collaudo/eventi.py` la prova
-che si aspetta la promessa «nessuna» va cambiata; nel documento 03, §3, una riga. Nella «Stiva piena» sparisce «Almeno quello era
-vero.», che dopo quel «Non più.» non tornava.
+**Aspetta il suo sì.** Le cinque righe che Leonardo deve ancora registrare, lette in chat la stessa sera con quelle di oggi accanto.
+Le proposte, con quello che lui dice di ognuna, stanno in `consegne/Parole nuove (blocco 4)/proposte.md`, che non va su GitHub; lì c’è
+anche lo script che le mette al loro posto. Dopo il sì: il copione, il PDF nuovo in Download, e il messaggio per Leonardo.
 
 **Quante frasi.** Tutte le proposte della revisione sono un’ottantina di frasi brevi. Se ne propongono circa quaranta, quelle che si
 incontrano giocando, tre o quattro per volta; ognuna la registra poi Leonardo.
@@ -130,8 +127,8 @@ incontrano giocando, tre o quattro per volta; ognuna la registra poi Leonardo.
 ### L’ordine del lavoro
 
 1. **Per prime, le cinque righe che Leonardo deve ancora registrare e che cambierebbero**: AR-009b (MVT-19), EC-025 (MEM-14), TR-008
-   (MEM-16), TR-013 (MEM-11), TR-028 (MEM-7). Decise prima, le registra già giuste. All’autore si è detto di aspettare a mandare il
-   copione, o di dire a Leonardo di lasciarle per ultime.
+   (MEM-16), TR-013 (MEM-11), TR-028 (MEM-7). Decise prima, le registra già giuste; le altre 152 non cambiano parole in nessun problema
+   ancora aperto. All’autore si è detto di aspettare a mandare il copione.
 2. **La fuga** (circa nove): le venature toccate ed esaminate, le gole crollate, lo scafo che trema (M12-10); il nodo, il vivaio anche
    in breve, la gola illuminata in breve, il groviglio (MVT-8). E l’indizio che accende «Strappa», senza prese (MVT-12, MVT-16).
 3. **«Taglia»** (tre): il groviglio, il nodo, e una risposta per tutto il resto (MVT-2, M12-7); il terminale e il risuonatore con le

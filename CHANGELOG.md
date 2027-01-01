@@ -8,6 +8,16 @@ documenti di `progettazione/`.
 
 ## [Non rilasciato]
 
+## [0.2.5-beta.24] - 2027-01-01
+
+### Per chi gioca
+
+- **Yusuf chiede del suo pezzo**: la promessa che gli fai resta, anche se poi all’Anziano rispondi «Non più.». Si sente nella fuga, e si legge nei finali.
+
+### Cambiato
+
+- **«Non più.» non cancella più la promessa a Yusuf** (revisione 44, MFI-8 e il terzo caso di M12-3; l’autore, 1° gennaio 2027: «Sì, la promessa resta»). L’ha sentito soltanto l’Anziano: la promessa resta, e l’onestà diventa «ritirata». Sullo scafo Yusuf chiede «Ce l’hai, il mio pezzo?»; in «Vivi» William dice «Non lo chiamerò.»; nella «Stiva piena» Yusuf richiama lui, e non esce più «Almeno quello era vero.». Nessuna parola nuova; la prova è in `collaudo/stato.py`, sui due finali.
+
 ## [0.2.5-beta.23] - 2027-01-01
 
 ### Per chi gioca

@@ -625,8 +625,8 @@ def frasi_di_stato():
         return [s for e in t["suono"]["eventi"] if e.get("evento") == "racconto" for s in e["prese"]]
 
     # il nodo «prezzo»: chi ha promesso il carico a Yusuf dice all'Anziano che è venuto a vendere (PO-043), e tutte e
-    # due le risposte (PO-068, PO-069) portano al nodo «sangue»; «Non più.» toglie la promessa
-    for risposta, promessa in (("Mi serve per vivere.", "carico"), ("Non più.", "nessuna")):
+    # due le risposte (PO-068, PO-069) portano al nodo «sangue»; la promessa resta con tutte e due
+    for risposta, onesta in (("Mi serve per vivere.", "detta"), ("Non più.", "ritirata")):
         if fino_a("tutto.txt", "parla con l'anziano"):
             t, prezzo = dice("Sono venuto per vendervi.")
             if "«Lo so.»" not in prezzo or "prezzo" not in voci_anziano(t) or risposta not in scelte(t):
@@ -635,8 +635,10 @@ def frasi_di_stato():
             t, sangue = dice(risposta)
             if "Abbiamo seminato in un mondo scelto" not in sangue or "sangue" not in voci_anziano(t):
                 problemi.append(f"al nodo «prezzo» «{risposta}» non porta più al nodo «sangue»")
-            if ponte._mondo.variabili.get("promessa") != promessa:
-                problemi.append(f"dopo «{risposta}» la promessa a Yusuf è {ponte._mondo.variabili.get('promessa')}, non {promessa}")
+            stati = ponte._mondo.variabili
+            if (stati.get("promessa"), stati.get("onestà")) != ("carico", onesta):
+                problemi.append(f"dopo «{risposta}» la promessa a Yusuf è {stati.get('promessa')} e l'onestà {stati.get('onestà')}, "
+                                f"non carico e {onesta}")
 
     # il sonaglio mostrato all'Anziano (PO-070): «tutto» non lo porta fin lì, lo si mette in mano per la sola prova
     if fino_a("tutto.txt", "parla con l'anziano", compreso=False):

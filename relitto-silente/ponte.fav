@@ -154,7 +154,7 @@ L'anziano al nodo "benvenuto" dice "(Non c'è più. La sua luce è dentro il sem
 Al nodo "benvenuto" l'opzione "Chi eravate?" se la fuga è lontana conduce al nodo "salto".
 Al nodo "benvenuto" l'opzione "Cosa ne è stato di voi?" se la fuga è lontana conduce al nodo "memoria".
 Al nodo "benvenuto" l'opzione "C'era un uomo, prima di me." se le tracce è almeno 3 e la fuga è lontana conduce al nodo "altro".
-Al nodo "benvenuto" l'opzione "Sono venuto per vendervi." se la promessa è carico e la fuga è lontana conduce al nodo "prezzo".
+Al nodo "benvenuto" l'opzione "Sono venuto per vendervi." se la promessa è carico e l'onestà non è ritirata e la fuga è lontana conduce al nodo "prezzo".
 Al nodo "benvenuto" l'opzione "[Posa il risuonatore.]" se il giocatore ha il risuonatore e la fuga è lontana conduce al nodo "voci" e adesso la restituzione è fatta e adesso il risuonatore è nel nulla.
 Al nodo "benvenuto" l'opzione "Resto ad ascoltare." se la fuga è lontana conduce al nodo "silenzio".
 
@@ -162,7 +162,7 @@ L'anziano al nodo "voci" dice "(Apro la mano e appoggio il risuonatore ai piedi 
 Al nodo "voci" l'opzione "Chi eravate?" conduce al nodo "salto".
 Al nodo "voci" l'opzione "Cosa ne è stato di voi?" conduce al nodo "memoria".
 Al nodo "voci" l'opzione "C'era un uomo, prima di me." se le tracce è almeno 3 conduce al nodo "altro".
-Al nodo "voci" l'opzione "Sono venuto per vendervi." se la promessa è carico conduce al nodo "prezzo".
+Al nodo "voci" l'opzione "Sono venuto per vendervi." se la promessa è carico e l'onestà non è ritirata conduce al nodo "prezzo".
 Al nodo "voci" l'opzione "Resto ad ascoltare." conduce al nodo "silenzio".
 
 L'anziano al nodo "silenzio" dice "(La figura tace. Per un tempo che non so misurare sento soltanto la nave: un ronzio lontano, il mio fiato nel casco, qualcosa che si assesta. Poi la voce riprende, come se non avesse mai smesso.) «Restare è già una risposta. Pochi la danno.»".
@@ -192,7 +192,9 @@ Al nodo "aiuto" l'opzione "Gli ho lasciato un segno." se il segno non è assente
 
 L'anziano al nodo "prezzo" dice "«Lo so.» (Nella voce non c'è rimprovero.) «Tu sei ancora qui.»".
 Al nodo "prezzo" l'opzione "Mi serve per vivere." conduce al nodo "sangue" e adesso l'onestà è detta.
-Al nodo "prezzo" l'opzione "Non più." conduce al nodo "sangue" e adesso l'onestà è detta e adesso la promessa è nessuna.
+# «Non più.» lo sente soltanto l'Anziano: Yusuf non può saperlo, e nella fuga chiede del suo pezzo. La promessa resta
+# (MFI-8 e M12-3; l'autore, 1° gennaio 2027: «Sì, la promessa resta»).
+Al nodo "prezzo" l'opzione "Non più." conduce al nodo "sangue" e adesso l'onestà è ritirata.
 
 L'anziano al nodo "piccolo" dice "[se il gesto del sonaglio è fatto e il giocatore ha il sonaglio](Gli mostro il sonaglio. La figura lo guarda a lungo, e quando riprende la voce è più bassa.) [fine]«Era l'unico nato durante il viaggio. Non vide mai i tre soli: gli raccontavamo del sole verso cui andavamo, e lui lo disegnava, ogni giorno, sulle pareti. Quando la nave si fermò, chiese perché. Nessuno di noi ebbe il coraggio di dirgli che arrivare voleva dire fermarsi, e che fermarsi voleva dire questo.»".
 L'anziano al nodo "piccolo" dice "[se il gesto del sonaglio è fatto e il giocatore ha il sonaglio](Gli mostro il sonaglio. La figura lo guarda a lungo, e quando riprende la voce è più bassa.) [fine]«Era l'unico nato durante il viaggio. Non vide mai i tre soli: disegnava quello verso cui andavamo. Quando la nave si fermò, chiese perché, e nessuno di noi ebbe il coraggio di rispondergli.» (Una pausa lunga.) «Glielo hai detto tu. Siete arrivati. Era vero, ed era la sola cosa che avesse bisogno di sentire.»" se la risposta è vera.

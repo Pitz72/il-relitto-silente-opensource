@@ -220,6 +220,27 @@ def chiedere_a_yusuf_non_e_promettere():
         assert ("diceva Yusuf" in t) == (dubbio == "detto"), f"il dubbio è {dubbio}: «{t[-200:]}»"
 
 
+def con_yusuf(percorso, risposta):
+    """Il percorso intero, con «Te lo porto.» a Yusuf e, all'Anziano, «Sono venuto per vendervi.» e la risposta."""
+    comandi = json.loads(ponte.rel_percorso(os.path.join(QUI, percorso)))["comandi"]
+    k = comandi.index("analizza la nave aliena") + 1
+    comandi[k:k] = ["parla con yusuf", "Ho trovato una cosa.", "Te lo porto."]
+    k = comandi.index("parla con l'anziano") + 1
+    comandi[k:comandi.index("[Guarda la cifra dell'aria.]")] = ["Sono venuto per vendervi.", risposta]
+    return Partita().dice(*comandi)
+
+
+@prova
+def la_promessa_a_yusuf_resta_anche_dopo_non_piu():
+    # «Non più.» l'ha sentito l'Anziano, non Yusuf: la telefonata nella fuga, e poi i due finali
+    for risposta in ("Mi serve per vivere.", "Non più."):
+        si(con_yusuf("vivi.txt", risposta), "Ce l'hai, il mio pezzo?", "Yusuf aspetta la mia chiamata. Non lo chiamerò.")
+    si(con_yusuf("stiva-piena.txt", "Mi serve per vivere."), "Yusuf richiama prima che io lo chiami.", "Almeno quello era vero.")
+    t = con_yusuf("stiva-piena.txt", "Non più.")
+    si(t, "Yusuf richiama prima che io lo chiami.")
+    no(t, "Almeno quello era vero.")
+
+
 @prova
 def il_brusio_non_cala_prima_di_cominciare_e_i_segni_non_si_ripetono():
     gemito, cala, lampo = "non ne segue un altro", "il brusio cala fino quasi", "si accende tutto insieme"
