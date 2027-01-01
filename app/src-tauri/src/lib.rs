@@ -8,21 +8,17 @@ mod audio;
 pub mod mondo;
 mod salvataggi;
 
-use std::sync::Mutex;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Duration;
 
 use serde::Serialize;
 use tauri::{AppHandle, Manager, State};
 
-use audio::{InfoAudio, MisureAudio, MotoreAudio};
+use audio::{InfoAudio, MisureAudio, MotoreAudio, StatoAudio};
 use mondo::{Comando, Istantanea};
 
-#[derive(Default)]
-struct StatoAudio(Mutex<Option<MotoreAudio>>);
-
 fn con_audio<T>(stato: &State<StatoAudio>, f: impl FnOnce(&mut MotoreAudio) -> Result<T, String>) -> Result<T, String> {
-    let mut guardia = stato.0.lock().map_err(|_| "audio bloccato".to_string())?;
+    let mut guardia = stato.motore.lock().map_err(|_| "audio bloccato".to_string())?;
     let motore = guardia.as_mut().ok_or("audio non avviato")?;
     f(motore)
 }
@@ -40,7 +36,7 @@ struct AvvioAudio {
 // `audio_mondo_avvia` prima di mandarne (gioco/suono.ts).
 #[tauri::command(async)]
 fn audio_avvia(app: AppHandle, stato: State<'_, StatoAudio>) -> Result<AvvioAudio, String> {
-    let mut guardia = stato.0.lock().map_err(|_| "audio bloccato".to_string())?;
+    let mut guardia = stato.motore.lock().map_err(|_| "audio bloccato".to_string())?;
     if guardia.is_none() {
         *guardia = Some(MotoreAudio::nuovo()?);
     }
@@ -113,7 +109,8 @@ fn cartella_musica(app: &AppHandle) -> Option<std::path::PathBuf> {
 fn audio_mondo_avvia(app: AppHandle, stato: State<'_, StatoAudio>) -> Result<AvvioMondo, String> {
     let t0 = std::time::Instant::now();
     let musica = cartella_musica(&app);
-    let mut guardia = stato.0.lock().map_err(|_| "audio bloccato".to_string())?;
+    stato.voluto.store(true, Ordering::Relaxed);
+    let mut guardia = stato.motore.lock().map_err(|_| "audio bloccato".to_string())?;
     if guardia.is_none() {
         *guardia = Some(MotoreAudio::nuovo()?);
     }
@@ -123,6 +120,10 @@ fn audio_mondo_avvia(app: AppHandle, stato: State<'_, StatoAudio>) -> Result<Avv
 
 #[tauri::command]
 fn audio_mondo(comando: Comando, stato: State<StatoAudio>) -> Result<(), String> {
+    // anche se il motore non c'è, o è muto: il guardiano lo rifà, e riparte da qui
+    if let Ok(mut r) = stato.ricordo.lock() {
+        r.segna(&comando);
+    }
     con_audio(&stato, |m| m.mondo_comando(comando))
 }
 
@@ -376,6 +377,14 @@ pub fn run() {
             }
             let finestra = finestra.build()?;
             finestra.show()?;
+            // il guardiano dell'uscita audio (audio.rs): se le cuffie spariscono e tornano, il suono torna con loro
+            let app = app.handle().clone();
+            std::thread::Builder::new().name("guardiano-audio".into()).spawn(move || {
+                loop {
+                    std::thread::sleep(Duration::from_secs(2));
+                    app.state::<StatoAudio>().sorveglia(|| cartella_musica(&app));
+                }
+            })?;
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![

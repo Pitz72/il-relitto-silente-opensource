@@ -15,7 +15,7 @@
 use std::f64::consts::TAU;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::mpsc::Sender;
-use std::sync::{Arc, OnceLock};
+use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Instant;
 
 use kira::backend::cpal::CpalBackend;
@@ -25,7 +25,7 @@ use kira::sound::{Sound, SoundData};
 use kira::{AudioManager, AudioManagerSettings, Decibels, Frame, Tween};
 use serde::Serialize;
 
-use crate::mondo::{Comando, DatiMondo, Istantanea, Mondo, StatoMondo};
+use crate::mondo::{Comando, DatiMondo, EventoGioco, Istantanea, Mondo, StatoMondo, TurnoSuono};
 
 /// L'istante in cui il processo è partito: l'origine di tutti i tempi.
 pub static EPOCA: OnceLock<Instant> = OnceLock::new();
@@ -262,6 +262,8 @@ pub struct MotoreAudio {
     buffer_richiesto: u32,
     /// il mondo sonoro del prototipo: il canale dei comandi e quello che si può leggere
     mondo: Option<(Sender<Comando>, Arc<StatoMondo>)>,
+    /// i blocchi di suono contati dal guardiano l'ultima volta
+    blocchi_visti: u64,
 }
 
 impl MotoreAudio {
@@ -302,7 +304,7 @@ impl MotoreAudio {
         let mut m = Self {
             manager, telemetria, re: None, campione: None, dati_campione: None, info,
             cpu_somma: 0.0, cpu_max: 0.0, cpu_n: 0, errori: 0, errori_tipi: Vec::new(), buffer_richiesto,
-            mondo: None,
+            mondo: None, blocchi_visti: u64::MAX,
         };
         m.info.frequenza = m.frequenza();
         Ok(m)
@@ -416,10 +418,10 @@ impl MotoreAudio {
     pub fn mondo_avvia(&mut self, musica: Option<std::path::PathBuf>) -> Result<(), String> {
         self.mondo_ferma();
         let seme = adesso_ns() ^ 0x5EED;
-        // la frequenza del dispositivo di adesso (le cuffie possono essere cambiate dall'avvio); se
-        // non si sa, 48 kHz: se il dispositivo suona a un'altra, il mondo ricampiona (revisione 25, M4)
+        // la frequenza del dispositivo di adesso (le cuffie possono essere cambiate dall'avvio): il mondo ha la sua, e
+        // se il dispositivo suona a un'altra ricampiona (revisione 25, M4)
         self.info.frequenza = self.frequenza();
-        let sr = if self.info.frequenza > 0 { self.info.frequenza } else { 48_000 };
+        let sr = frequenza_del_mondo(self.info.frequenza);
         let (mut mondo, tx, stato) = Mondo::nuovo(sr as f32, seme);
         if let Some(cartella) = musica {
             mondo.cartella_musica(cartella);
@@ -440,6 +442,11 @@ impl MotoreAudio {
         self.mondo.as_ref().map(|(_, s)| s.istantanea())
     }
 
+    /// I blocchi di suono chiesti finora dal dispositivo.
+    fn blocchi(&self) -> u64 {
+        self.telemetria.chiamate.load(Ordering::Relaxed)
+    }
+
     pub fn mondo_ferma(&mut self) {
         if let Some((tx, _)) = self.mondo.take() {
             let _ = tx.send(Comando::Ferma);
@@ -458,5 +465,175 @@ impl MotoreAudio {
         self.cpu_somma = 0.0;
         self.cpu_max = 0.0;
         self.cpu_n = 0;
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+//  Il guardiano dell'uscita audio (revisione 44, DAT-1)
+// ---------------------------------------------------------------------------------------------------------------------
+
+/// Quello che serve per rimettere il suono dov'era, se il motore audio va rifatto: i livelli, i cursori, e che cosa c'è a
+/// schermo.
+#[derive(Default)]
+pub struct Ricordo {
+    livelli: Option<Comando>,
+    mix: Option<Comando>,
+    volume: Option<Comando>,
+    pausa: bool,
+    scena: Option<(Comando, Instant)>,
+}
+
+impl Ricordo {
+    pub fn segna(&mut self, c: &Comando) {
+        let adesso = Instant::now();
+        match c {
+            Comando::Livelli(_) => self.livelli = Some(c.clone()),
+            Comando::Mix(_) => self.mix = Some(c.clone()),
+            Comando::Volume(_) => self.volume = Some(c.clone()),
+            Comando::Pausa(si) => self.pausa = *si,
+            // del turno basta lo stato: si riprende come una partita che si carica. La stanza vuota è il gioco che lascia
+            // lo schermo
+            Comando::Turno(t) if t.stati.stanza.is_empty() => self.scena = None,
+            Comando::Turno(t) => {
+                let ripresa = TurnoSuono { stati: t.stati.clone(), eventi: vec![EventoGioco::nuovo("caricamento")] };
+                self.scena = Some((Comando::Turno(ripresa), adesso));
+            }
+            Comando::Menu(true) | Comando::Musica(_) | Comando::Finale(Some(_)) => self.scena = Some((c.clone(), adesso)),
+            // l'apertura non si riprende da metà: resta muta, e il suono torna con la partita
+            Comando::Menu(false) | Comando::Intro(_) | Comando::Finale(None) | Comando::Sfuma(_) | Comando::Ferma => self.scena = None,
+            _ => {}
+        }
+    }
+
+    /// I comandi che rimettono il suono dov'era `adesso`. La scena di un finale riprende dal secondo a cui è arrivata.
+    fn comandi(&self, adesso: Instant) -> Vec<Comando> {
+        let mut out: Vec<Comando> = [&self.livelli, &self.mix, &self.volume].into_iter().flatten().cloned().collect();
+        match &self.scena {
+            Some((Comando::Finale(Some(d)), da)) => {
+                let mut d = d.clone();
+                d.da += adesso.duration_since(*da).as_secs_f32();
+                if d.da < d.durata {
+                    out.push(Comando::Finale(Some(d)));
+                }
+            }
+            Some((c, _)) => out.push(c.clone()),
+            None => {}
+        }
+        if self.pausa {
+            out.push(Comando::Pausa(true));
+        }
+        out
+    }
+}
+
+/// Che cosa ha trovato il guardiano.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Sorveglianza {
+    /// nessuno ha ancora chiesto il suono
+    Niente,
+    Vivo,
+    /// il suono è fermo, e un dispositivo non c'è: si riprova
+    Fermo,
+    /// il motore è nuovo, e il suono è tornato dov'era
+    Rifatto,
+}
+
+/// Il motore audio dell'app, e quello che serve per rifarlo.
+#[derive(Default)]
+pub struct StatoAudio {
+    pub motore: Mutex<Option<MotoreAudio>>,
+    pub ricordo: Mutex<Ricordo>,
+    /// la pagina ha chiesto il mondo sonoro: se non c'era un dispositivo, il suono arriva quando lo si collega
+    pub voluto: AtomicBool,
+}
+
+impl StatoAudio {
+    /// Da chiamare ogni paio di secondi. Quando l'unica uscita audio sparisce (le cuffie che si scaricano, un cavo, il
+    /// monitor che si spegne) kira si mette da parte e non riprova più: il gioco restava muto finché non lo si chiudeva, e
+    /// William «parlava» per sempre, così Esc non apriva la pausa. Se i blocchi di suono non vanno avanti e un motore nuovo
+    /// si apre, prende il posto del vecchio, con il suono dov'era.
+    pub fn sorveglia(&self, musica: impl Fn() -> Option<std::path::PathBuf>) -> Sorveglianza {
+        let visti = {
+            let Ok(mut guardia) = self.motore.lock() else { return Sorveglianza::Niente };
+            match guardia.as_mut() {
+                Some(m) if m.mondo.is_none() => return Sorveglianza::Niente,
+                Some(m) => {
+                    let ora = m.blocchi();
+                    if ora != m.blocchi_visti {
+                        m.blocchi_visti = ora;
+                        return Sorveglianza::Vivo;
+                    }
+                    Some(ora)
+                }
+                None if self.voluto.load(Ordering::Relaxed) => None,
+                None => return Sorveglianza::Niente,
+            }
+        };
+        // fuori dal lucchetto: aprire un dispositivo può volere qualche decimo di secondo, e la pagina non deve aspettare
+        let Ok(mut nuovo) = MotoreAudio::nuovo() else { return Sorveglianza::Fermo };
+        if nuovo.mondo_avvia(musica()).is_err() {
+            return Sorveglianza::Fermo;
+        }
+        let Ok(mut guardia) = self.motore.lock() else { return Sorveglianza::Fermo };
+        // intanto il vecchio può essere ripartito da sé, o la pagina può averne avviato un altro
+        if guardia.as_ref().map(MotoreAudio::blocchi) != visti {
+            return Sorveglianza::Vivo;
+        }
+        if let Ok(r) = self.ricordo.lock() {
+            for c in r.comandi(Instant::now()) {
+                let _ = nuovo.mondo_comando(c);
+            }
+        }
+        let vecchio = guardia.replace(nuovo);
+        drop(guardia);
+        drop(vecchio);
+        Sorveglianza::Rifatto
+    }
+}
+
+/// A che frequenza nasce il mondo sonoro: 48 kHz, o 44,1 se l'uscita è della sua famiglia. Alla frequenza del dispositivo
+/// costava il doppio a 96 kHz e il quadruplo a 192, il tremito della fuga cambiava, e cominciando la partita con le cuffie
+/// Bluetooth in chiamata restava la banda di un telefono (revisione 44, MUS-4).
+fn frequenza_del_mondo(dispositivo: u32) -> u32 {
+    if dispositivo > 0 && dispositivo % 44_100 == 0 { 44_100 } else { 48_000 }
+}
+
+#[cfg(test)]
+mod prove {
+    use super::*;
+
+    #[test]
+    fn il_mondo_nasce_a_48_khz_qualunque_sia_l_uscita() {
+        for (uscita, mondo) in [(48_000, 48_000), (96_000, 48_000), (192_000, 48_000), (44_100, 44_100), (88_200, 44_100), (8_000, 48_000), (16_000, 48_000), (0, 48_000)] {
+            assert_eq!(frequenza_del_mondo(uscita), mondo, "con l'uscita a {uscita} Hz");
+        }
+    }
+
+    #[test]
+    fn il_ricordo_rimette_il_suono_dov_era() {
+        let comando = |j: &str| -> Comando { serde_json::from_str(j).unwrap() };
+        let nomi = |r: &Ricordo, dopo: f32| -> Vec<String> {
+            r.comandi(Instant::now() + std::time::Duration::from_secs_f32(dopo)).iter().map(|c| serde_json::to_value(c).unwrap()["tipo"].as_str().unwrap().to_string()).collect()
+        };
+        let mut r = Ricordo::default();
+        assert!(nomi(&r, 0.0).is_empty());
+        r.segna(&comando(r#"{"tipo": "volume", "valore": -6.0}"#));
+        r.segna(&comando(r#"{"tipo": "menu", "valore": true}"#));
+        assert_eq!(nomi(&r, 0.0), ["volume", "menu"]);
+        // in partita: lo stato dell'ultimo turno, come un caricamento, e non i suoi eventi
+        r.segna(&comando(r#"{"tipo": "turno", "valore": {"stati": {"stanza": "stiva"}, "eventi": [{"evento": "crollo"}]}}"#));
+        r.segna(&comando(r#"{"tipo": "pausa", "valore": true}"#));
+        assert_eq!(nomi(&r, 0.0), ["volume", "turno", "pausa"]);
+        let Comando::Turno(t) = &r.comandi(Instant::now())[1] else { panic!("non è un turno") };
+        assert!(t.stati.stanza == "stiva" && t.eventi.len() == 1 && t.eventi[0].evento == "caricamento");
+        r.segna(&comando(r#"{"tipo": "pausa", "valore": false}"#));
+        // la scena di un finale riprende da dove è arrivata, e finita non torna
+        r.segna(&comando(r#"{"tipo": "finale", "valore": {"durata": 100.0}}"#));
+        let Some(Comando::Finale(Some(d))) = r.comandi(Instant::now() + std::time::Duration::from_secs(40)).pop() else { panic!("la scena non torna") };
+        assert!((d.da - 40.0).abs() < 0.5, "riprende a {} secondi", d.da);
+        assert_eq!(nomi(&r, 120.0), ["volume"]);
+        // il gioco ha lasciato lo schermo
+        r.segna(&comando(r#"{"tipo": "turno", "valore": {"stati": {"stanza": ""}, "eventi": []}}"#));
+        assert_eq!(nomi(&r, 0.0), ["volume"]);
     }
 }
