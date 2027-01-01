@@ -122,18 +122,23 @@ class Giocatore {
     await this.e.finche("!!document.querySelector('.gioco .ramo .baccello:not(.misura), .gioco .dialogo .semi button')", "il gioco", 60000 * PAZIENZA);
     await attendi(400);
   }
-  /** Una partita nuova: i loghi e l'intro si saltano con Esc, uno per ciascuno. Se l'intro non si può vedere la pagina la
-   *  salta da sé (senza scheda video può succedere), e il gioco c'è già. */
+  /** Una partita nuova: i loghi e l'intro si saltano con Esc, uno per ciascuno. Con le animazioni spente, come nel Windows
+   *  delle macchine di GitHub, i loghi si chiudono da soli appena nati, in un ventesimo di secondo: a volte non si fa in tempo
+   *  a vederli. E se l'intro non si può vedere la pagina la salta da sé (senza scheda video può succedere). */
   async partitaNuova() {
     const { e } = this;
+    const DOVE = `(() => {
+      if (document.querySelector(".nero-avvio")) return null;
+      if (document.querySelector("[aria-label='Loghi di apertura']")) return "loghi";
+      const i = document.querySelector(".intro.in-corso");
+      return i && i.style.visibility !== "hidden" ? "intro" : !i && document.querySelector(".gioco .ramo .baccello:not(.misura)") ? "gioco" : null;
+    })()`;
     await this.clicca(".menu-voci button[data-voce='nuova']");
-    await e.finche("!!document.querySelector(\"[aria-label='Loghi di apertura']\")", "i loghi", 20000 * PAZIENZA);
-    await e.tasto("Escape");
-    const dove = await e.finche(
-      "(() => { const i = document.querySelector('.intro.in-corso'); return i && i.style.visibility !== 'hidden' ? 'intro' : !i && document.querySelector('.gioco .ramo .baccello:not(.misura)') ? 'gioco' : null; })()",
-      "l'intro",
-      60000 * PAZIENZA,
-    );
+    let dove = await e.finche(DOVE, "i loghi, o l'intro", 80000 * PAZIENZA);
+    if (dove === "loghi") {
+      await e.tasto("Escape");
+      dove = await e.finche(`((dove) => (dove === "loghi" ? null : dove))(${DOVE})`, "l'intro", 60000 * PAZIENZA);
+    }
     if (dove === "intro") {
       await attendi(400);
       await e.tasto("Escape");

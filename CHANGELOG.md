@@ -8,6 +8,10 @@ documenti di `progettazione/`.
 
 ## [Non rilasciato]
 
+### Corretto
+
+- **La prova «salvataggi» non aspetta più i loghi che non si vedono** (`collaudo/pagina.mjs`): con le animazioni spente, come nel Windows delle macchine di GitHub, si chiudono da soli in un ventesimo di secondo, e se la prova guardava un attimo dopo restava ad aspettarli. Il gioco non cambia.
+
 ## [0.2.5-beta.22] - 2027-01-01
 
 ### Per chi gioca
