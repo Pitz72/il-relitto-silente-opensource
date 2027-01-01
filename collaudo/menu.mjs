@@ -146,11 +146,28 @@ async function main() {
         .sort()
         .map((f) => join(QUI, f))
         .filter(conAttese);
-  const ponte = new Ponte();
-  const compilazione = await ponte.chiama("rel_compila", STORIA);
-  if (!compilazione.ok) {
-    console.log("Compilazione fallita:", compilazione.errore);
-    ponte.chiudi();
+  // ogni percorso è una partita a sé: se ne giocano quattro alla volta, ognuna con il suo motore, e il giro intero (il più lungo
+  // di tutte le prove) dura un terzo. Quello che si legge resta in ordine; con «-v», una alla volta.
+  const esiti = new Array(percorsi.length);
+  let prossimo = 0;
+  const guasti = await Promise.all(
+    Array.from({ length: verboso ? 1 : Math.min(4, percorsi.length) }, async () => {
+      const ponte = new Ponte();
+      try {
+        const compilazione = await ponte.chiama("rel_compila", STORIA);
+        if (!compilazione.ok) return compilazione.errore;
+        for (let i = prossimo++; i < percorsi.length; i = prossimo++) {
+          const t0 = performance.now();
+          esiti[i] = { ...(await gioca(ponte, percorsi[i], verboso)), durata: performance.now() - t0 };
+        }
+        return null;
+      } finally {
+        ponte.chiudi();
+      }
+    }),
+  );
+  if (guasti.some(Boolean)) {
+    console.log("Compilazione fallita:", guasti.find(Boolean));
     return 2;
   }
   let falliti = 0;
@@ -159,9 +176,8 @@ async function main() {
   const note = { certe: 0, stime: 0, false: 0 };
   const finali = new Set();
   const riferimenti = {};
-  for (const percorso of percorsi) {
-    const t0 = performance.now();
-    const r = await gioca(ponte, percorso, verboso);
+  for (const [i, percorso] of percorsi.entries()) {
+    const r = esiti[i];
     totale.comandi += r.giocati;
     totale.uguale += r.modi.uguale;
     totale.equivalente += r.modi.equivalente;
@@ -178,7 +194,7 @@ async function main() {
       `${r.giocati} comandi: ${r.modi.uguale} uguali, ${r.modi.equivalente} equivalenti, ` +
       `${r.modi["stesso stato"].length} con lo stesso stato` +
       (r.modi["nessun effetto"].length ? `, ${r.modi["nessun effetto"].length} senza effetto` : "") +
-      `; ${((performance.now() - t0) / 1000).toFixed(1)} s`;
+      `; ${(r.durata / 1000).toFixed(1)} s`;
     const problemi = [...r.problemi, ...r.suggerimenti.senza.map((s) => ["ogni suggerimento accende un pulsante", s])];
     if (problemi.length) {
       falliti += 1;
@@ -196,7 +212,6 @@ async function main() {
     for (const riga of [...new Set(r.modi["nessun effetto"])].sort())
       console.log(`     ∅ ${riga} (non cambia niente: nessun pulsante)`);
   }
-  ponte.chiudi();
   // il riferimento della prova nell'eseguibile, solo quando i sei finali ci sono tutti
   if (!scelti.length && !falliti && finali.size === FINALI.length) {
     const ordinati = Object.fromEntries(FINALI.map((f) => [f, riferimenti[f]]));
