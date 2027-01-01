@@ -560,7 +560,7 @@ mod prove {
     fn durante_il_dialogo_con_l_eco_l_anello_non_si_ferma() {
         let (mut m, tx) = mondo_in("nido", "");
         let dialogo = r#", "dialogo": "eco", "nodo": "domanda""#;
-        tx.send(turno(&format!(r#"{{"stati": {}, "eventi": [{{"evento": "dialogo", "con": "eco", "nodo": "domanda"}}]}}"#, stati("nido", "", dialogo)))).unwrap();
+        tx.send(turno(&format!(r#"{{"stati": {}, "eventi": [{{"evento": "dialogo", "con": "eco", "nodo": "domanda"}}, {{"evento": "voci", "battute": ["NV-08-piccolo"]}}]}}"#, stati("nido", "", dialogo)))).unwrap();
         suona(&mut m, 40.0);
         assert!(m.anello.is_some_and(|a| a.in_dialogo), "l’anello si è fermato durante il dialogo");
         // «Lascia stare»: l’anello smette
@@ -614,10 +614,10 @@ mod prove {
     #[test]
     fn le_voci_del_corridoio_prendono_il_posto_del_filo_e_hanno_la_loro_pausa() {
         let (mut m, tx) = mondo_in("corridoio principale", "");
-        m.voci_nave.con_biblioteca(biblioteca(&[(Pezzo::Nv01, 3.0), (Pezzo::Nv02, 2.0), (Pezzo::Nv03, 2.5), (Pezzo::Nv04, 2.0)]));
+        m.voci_nave.con_biblioteca(biblioteca(&[(Pezzo::Nv01, 3.0), (Pezzo::Nv02, 2.0), (Pezzo::Nv03, 2.5), (Pezzo::Nv04p1, 1.2), (Pezzo::Nv04p2, 0.8)]));
         let base = m.brusio_base;
         tx.send(turno(&format!(
-            r#"{{"stati": {}, "eventi": [{{"evento": "risuonata", "cosa": "pareti del corridoio"}}, {{"evento": "voci", "battute": ["NV-01-senza-ruolo", "NV-02-capitano", "NV-03-carico", "NV-04-bordo"]}}]}}"#,
+            r#"{{"stati": {}, "eventi": [{{"evento": "risuonata", "cosa": "pareti del corridoio"}}, {{"evento": "voci", "battute": ["NV-01-senza-ruolo", "NV-02-capitano", "NV-03-carico", "NV-04-bordo-1", "NV-04-bordo-2"]}}]}}"#,
             stati("corridoio principale", "", "")
         )))
         .unwrap();
@@ -631,6 +631,8 @@ mod prove {
             let pausa = t[k].0 - t[k - 1].1;
             assert!((pausa - PAUSA_FRA_VOCI).abs() < 0.06, "fra la voce {k} e la precedente {pausa:.2} s di pausa");
         }
+        // il tecnico di bordo è in due parti, per fare posto a William: senza la sua presa sono una di seguito all’altra
+        assert!((t[3].1 - t[3].0 - 2.0).abs() < 0.1, "fra le due parti c’è una pausa: {t:?}");
         assert!(m.filo_g.v < 1e-4, "il filo non deve parlare");
         // finite le voci, il brusio torna su
         suona(&mut m, 4.0);
@@ -643,7 +645,7 @@ mod prove {
     fn senza_i_file_l_eco_ha_ancora_il_suo_filo() {
         let (mut m, tx) = mondo_in("corridoio principale", "");
         tx.send(turno(&format!(
-            r#"{{"stati": {}, "eventi": [{{"evento": "risuonata", "cosa": "pareti del corridoio"}}, {{"evento": "voci", "battute": ["NV-01-senza-ruolo", "NV-02-capitano", "NV-03-carico", "NV-04-bordo"]}}]}}"#,
+            r#"{{"stati": {}, "eventi": [{{"evento": "risuonata", "cosa": "pareti del corridoio"}}, {{"evento": "voci", "battute": ["NV-01-senza-ruolo", "NV-02-capitano", "NV-03-carico", "NV-04-bordo-1", "NV-04-bordo-2"]}}]}}"#,
             stati("corridoio principale", "", "")
         )))
         .unwrap();
@@ -917,6 +919,7 @@ mod prove {
         tx.send(Comando::Racconto(super::super::AzioneRacconto::Anteprima("PO-040".into()))).unwrap();
         let t = colloquio(&mut m, 6.0);
         assert_eq!(t.iter().map(|x| x.0).collect::<String>(), "A", "{t:?}");
+        m.racconto.con_biblioteca(biblioteca(&[(Pezzo::della_presa("PO-040").unwrap(), 1.0)]));
         tx.send(Comando::Racconto(super::super::AzioneRacconto::Anteprima("PO-040".into()))).unwrap();
         assert_eq!(colloquio(&mut m, 2.0).len(), 1, "finito l’Anziano, la risposta si sente");
     }
@@ -1177,6 +1180,381 @@ mod prove {
         tx.send(turno(&format!(r#"{{"stati": {}, "eventi": []}}"#, stati("ponte di comando", "", "")))).unwrap();
         let t = tratti_delle_voci(&mut m, 6.0);
         assert!(t.len() == 1 && t[0].1 < 1.0, "parla solo la fine di «Analizzala.»: {t:?}");
+    }
+
+    // ---- chi va avanti: le voci tacciono, e si riascoltano (revisione 44, REG-1; l’autore, 1° gennaio 2027)
+
+    /// Chi parla, in ordine: W William, N la nave e la tuta, R la radio e il nastro, A l’Anziano; e quanti secondi William
+    /// e un altro si sono sentiti insieme. Quello che sfuma non conta.
+    fn chi_parla(m: &mut Mondo, secondi: f32) -> (Vec<(char, f32, f32)>, f32) {
+        let mut out: Vec<(char, f32, f32)> = Vec::new();
+        let (mut aperti, mut insieme) = ([None; 4], 0.0);
+        let blocco = 128usize;
+        let dt = blocco as f32 / SR;
+        for i in 0..(secondi / dt) as usize {
+            let mut buf = vec![kira::Frame::ZERO; blocco];
+            m.rendi(&mut buf, 1.0 / SR as f64);
+            let t = i as f32 * dt;
+            let chi = [('W', m.racconto.dice()), ('N', m.voci_nave.viva()), ('R', m.voci_radio.viva()), ('A', m.musica.voce_viva())];
+            insieme += if chi.iter().filter(|x| x.1).count() > 1 { dt } else { 0.0 };
+            for (k, (c, parla)) in chi.into_iter().enumerate() {
+                match (parla, aperti[k]) {
+                    (true, None) => {
+                        aperti[k] = Some(out.len());
+                        out.push((c, t, t));
+                    }
+                    (true, Some(n)) => out[n].2 = t,
+                    (false, _) => aperti[k] = None,
+                }
+            }
+        }
+        (out, insieme)
+    }
+
+    fn ordine(t: &[(char, f32, f32)]) -> String {
+        t.iter().map(|x| x.0).collect()
+    }
+
+    fn durate(t: &[(char, f32, f32)]) -> Vec<f32> {
+        t.iter().map(|x| ((x.2 - x.1) * 10.0).round() / 10.0).collect()
+    }
+
+    /// Un turno con il racconto di William e le altre voci.
+    fn con_voci(stanza: &str, resto: &str, prese: &str, poi: &str, dopo: (&str, &str), battute: &str) -> Comando {
+        turno(&format!(
+            r#"{{"stati": {}, "eventi": [{{"evento": "racconto", "prese": [{prese}], "poi": [{poi}], "dopo_voci": [{}], "dopo_nave": [{}]}}, {{"evento": "voci", "battute": [{battute}]}}]}}"#,
+            stati(stanza, "", resto),
+            dopo.0,
+            dopo.1
+        ))
+    }
+
+    const CORRIDOIO: &str = "corridoio principale";
+    const F2: Comando = Comando::Racconto(super::super::AzioneRacconto::Ridici);
+
+    /// Il corridoio con tre echi in fila, e un turno dopo in cui William racconta. Le battute: 3, 2 e 2,5 secondi; William 1,5.
+    fn corridoio_con_le_echi() -> (Mondo, std::sync::mpsc::Sender<Comando>) {
+        let (mut m, tx) = mondo_in(CORRIDOIO, "");
+        m.voci_nave.con_biblioteca(biblioteca(&[(Pezzo::Nv01, 3.0), (Pezzo::Nv02, 2.0), (Pezzo::Nv03, 2.5)]));
+        m.voci_nave.con_biblioteca_servizio(biblioteca(&[(Pezzo::Sv80, 1.6)]));
+        m.racconto.con_biblioteca(biblioteca(&[(Pezzo::della_presa("FU-014").unwrap(), 1.5), (Pezzo::della_presa("FU-012").unwrap(), 1.0)]));
+        tx.send(con_voci(CORRIDOIO, "", "", "", ("", ""), r#""NV-01-senza-ruolo", "NV-02-capitano", "NV-03-carico""#)).unwrap();
+        (m, tx)
+    }
+
+    /// Un turno della fuga, in una delle gole, con la voce dei nomi com’è («udita», «ascoltata», «taciuta»).
+    fn nella_fuga(stanza: &str, nomi: &str, eventi: &str) -> Comando {
+        turno(&format!(r#"{{"stati": {}, "eventi": [{eventi}]}}"#, stati(stanza, "", &format!(r#", "fuga": "iniziata", "voce_nomi": "{nomi}""#))))
+    }
+
+    /// Quando si sente il filo, da adesso e per tanti secondi: gli intervalli, al decimo.
+    fn filo(m: &mut Mondo, secondi: f32) -> Vec<(f32, f32)> {
+        let (mut out, mut aperto) = (Vec::new(), None);
+        for i in 0..(secondi * 50.0) as usize {
+            suona(m, 0.0201);
+            let t = (i as f32 * 0.2).round() / 10.0;
+            match (m.filo_g.v > super::super::dsp::db(-45.0), aperto) {
+                (true, None) => aperto = Some(t),
+                (false, Some(da)) => {
+                    out.push((da, t));
+                    aperto = None;
+                }
+                _ => {}
+            }
+        }
+        out.extend(aperto.map(|da| (da, secondi)));
+        out
+    }
+
+    #[test]
+    fn la_voce_dei_nomi_continua_e_il_nome_in_piu_lo_sente_solo_chi_si_ferma() {
+        const QUI: &str = "gola di mezzo";
+        let arrivo = || {
+            let (mut m, tx) = mondo_in("sala delle teche", "");
+            tx.send(nella_fuga(QUI, "udita", r#"{"evento": "stanza", "da": "sala delle teche", "a": "gola di mezzo"}, {"evento": "voce_dei_nomi"}"#)).unwrap();
+            let f = filo(&mut m, 30.0);
+            assert!(f.len() == 1 && f[0].0 < 1.0 && f[0].1 == 30.0, "l’elenco comincia all’arrivo e va avanti: {f:?}");
+            (m, tx)
+        };
+        // chi fa altro lì dentro la sente ancora, e non ricomincia
+        let (mut m, tx) = arrivo();
+        tx.send(nella_fuga(QUI, "udita", "")).unwrap();
+        assert_eq!(filo(&mut m, 5.0), [(0.0, 5.0)]);
+        // chi si ferma: l’elenco finisce, una pausa, e un nome solo, più piano; poi niente
+        tx.send(nella_fuga(QUI, "ascoltata", r#"{"evento": "voce_ascoltata"}"#)).unwrap();
+        let f = filo(&mut m, 20.0);
+        assert!(f.len() == 2 && f[0].1 > 8.0 && f[1].0 - f[0].1 > 0.9 && f[1].1 - f[1].0 < 1.2, "l’elenco e il nome in più: {f:?}");
+        assert!(m.elenco.is_none() && !m.fiato.ascolto);
+        // chi se ne va: dal vestibolo la sente ancora un attimo, e tace a metà di un nome
+        let (mut m, tx) = arrivo();
+        tx.send(nella_fuga("vestibolo delle gole", "taciuta", r#"{"evento": "stanza", "da": "gola di mezzo", "a": "vestibolo delle gole"}, {"evento": "voce_taciuta"}"#)).unwrap();
+        let f = filo(&mut m, 20.0);
+        assert!(f.len() == 1 && (0.8..1.4).contains(&f[0].1), "tace a metà di un nome: {f:?}");
+        // chi scende la perde, e la ritrova tornando; e la ritrova chi riprende la partita da lì
+        let (mut m, tx) = arrivo();
+        tx.send(nella_fuga("sala delle teche", "udita", r#"{"evento": "stanza", "da": "gola di mezzo", "a": "sala delle teche"}"#)).unwrap();
+        let f = filo(&mut m, 5.0);
+        assert!(f.len() == 1 && f[0].1 < 0.5, "non arriva in un’altra stanza: {f:?}");
+        tx.send(nella_fuga(QUI, "udita", r#"{"evento": "stanza", "da": "sala delle teche", "a": "gola di mezzo"}"#)).unwrap();
+        let f = filo(&mut m, 5.0);
+        assert!(f.len() == 1 && f[0].1 == 5.0, "tornando non riprende: {f:?}");
+        tx.send(nella_fuga(QUI, "udita", r#"{"evento": "caricamento"}"#)).unwrap();
+        let f = filo(&mut m, 5.0);
+        assert!(f.last().is_some_and(|x| x.1 == 5.0), "chi riprende la partita da lì non la sente: {f:?}");
+    }
+
+    #[test]
+    fn william_parla_fra_una_parte_e_l_altra_della_stessa_voce() {
+        // «Poi, più piano:» e «Poi d’un fiato…» stanno in mezzo alla stessa battuta, e l’ultima voce ne ha tre (VOC-4)
+        let (w1, w2, w3) = (Pezzo::della_presa("FU-014").unwrap(), Pezzo::della_presa("FU-012").unwrap(), Pezzo::della_presa("FU-013").unwrap());
+        for (battute, prese, poi, dopo, atteso) in [
+            (&[(Pezzo::Nv12p1, 2.0), (Pezzo::Nv12p2, 2.5)][..], "\"FU-014\"", "\"FU-012\", \"FU-013\"", "1, 2", "WNWNW"),
+            (&[(Pezzo::Nv15p1, 1.5), (Pezzo::Nv15p2, 1.2), (Pezzo::Nv15p3, 1.0), (Pezzo::Nv15p4, 1.0)][..], "\"FU-014\"", "\"FU-012\", \"FU-013\"", "1, 3", "WNWNNWN"),
+        ] {
+            let (mut m, tx) = mondo_in(CORRIDOIO, "");
+            m.voci_nave.con_biblioteca(biblioteca(battute));
+            m.racconto.con_biblioteca(biblioteca(&[(w1, 1.5), (w2, 0.8), (w3, 1.0)]));
+            let nomi: Vec<String> = battute.iter().map(|(p, _)| format!("\"{}\"", p.file().1.trim_end_matches(".mp3"))).collect();
+            tx.send(con_voci(CORRIDOIO, "", prese, poi, ("0, 0", dopo), &nomi.join(", "))).unwrap();
+            let (t, insieme) = chi_parla(&mut m, 24.0);
+            // due parti di seguito, senza William in mezzo, sono una voce sola
+            assert_eq!((ordine(&t), insieme), (atteso.replace("NN", "N"), 0.0), "{t:?}");
+        }
+    }
+
+    #[test]
+    fn andando_avanti_la_voce_della_nave_tace_e_con_f2_riprende_da_capo() {
+        let (mut m, tx) = corridoio_con_le_echi();
+        // a metà della seconda eco (la prima finisce a 4,2 secondi, la seconda comincia a 5,6)
+        let (t, _) = chi_parla(&mut m, 6.6);
+        assert_eq!(ordine(&t), "NN", "la prova che lo scenario è quello vero: {t:?}");
+        tx.send(con_voci(CORRIDOIO, "", r#""FU-014""#, "", ("", ""), "")).unwrap();
+        let (t, insieme) = chi_parla(&mut m, 12.0);
+        assert_eq!((ordine(&t).as_str(), insieme), ("W", 0.0), "parla soltanto William, e la terza eco non arriva più: {t:?}");
+        // F2: la seconda da capo, e poi la terza; premuto ancora, William; e poi di nuovo le echi
+        for (attese, lunghe) in [("NN", vec![2.0, 2.5]), ("W", vec![1.5]), ("NN", vec![2.0, 2.5])] {
+            tx.send(F2).unwrap();
+            let (t, insieme) = chi_parla(&mut m, 9.0);
+            assert_eq!((ordine(&t).as_str(), insieme), (attese, 0.0), "{t:?}");
+            assert_eq!(durate(&t), lunghe, "una voce interrotta riparte da capo: {t:?}");
+            assert!(t[0].1 < 0.5, "F2 risponde subito: {t:?}");
+            m.racconto.con_biblioteca(biblioteca(&[(Pezzo::della_presa("FU-014").unwrap(), 1.5)]));
+        }
+        // premuto mentre qualcuno parla, lo fa tacere prima di ricominciare
+        tx.send(F2).unwrap();
+        suona(&mut m, 0.8);
+        tx.send(F2).unwrap();
+        let (t, insieme) = chi_parla(&mut m, 9.0);
+        assert_eq!((ordine(&t).as_str(), insieme), ("NN", 0.0), "{t:?}");
+    }
+
+    #[test]
+    fn in_un_altra_stanza_la_voce_tace_e_se_si_resta_finisce_la_frase() {
+        // si va via senza che William racconti: la voce tace lo stesso
+        let (mut m, tx) = corridoio_con_le_echi();
+        suona(&mut m, 2.0);
+        tx.send(con_voci("serra morente", "", "", "", ("", ""), "")).unwrap();
+        assert_eq!(chi_parla(&mut m, 8.0).0.len(), 0, "la voce del corridoio si sente nella serra");
+        // si resta lì, e William non ha niente da dire: la prima finisce la frase, e le altre non arrivano
+        let (mut m, tx) = corridoio_con_le_echi();
+        suona(&mut m, 2.2);
+        tx.send(con_voci(CORRIDOIO, "", "", "", ("", ""), "")).unwrap();
+        let (t, _) = chi_parla(&mut m, 9.0);
+        assert!(ordine(&t) == "N" && (t[0].2 - 2.0).abs() < 0.1, "{t:?}");
+        // F2 dice quelle che mancavano
+        tx.send(F2).unwrap();
+        assert_eq!(durate(&chi_parla(&mut m, 9.0).0), [2.0, 2.5]);
+    }
+
+    #[test]
+    fn una_voce_che_non_si_riascolta_dopo_tre_mosse_si_dimentica() {
+        let (mut m, tx) = corridoio_con_le_echi();
+        suona(&mut m, 2.0);
+        for _ in 0..4 {
+            tx.send(con_voci(CORRIDOIO, "", r#""FU-014""#, "", ("", ""), "")).unwrap();
+            suona(&mut m, 0.5);
+        }
+        tx.send(F2).unwrap();
+        let (t, _) = chi_parla(&mut m, 5.0);
+        assert_eq!(ordine(&t), "W", "F2 torna a ridire il turno: {t:?}");
+        // una cifra dell’aria saltata non è una voce da riascoltare
+        tx.send(con_voci(CORRIDOIO, "", "", "", ("", ""), r#""SV-80-aria-trentaquattro-per-cento""#)).unwrap();
+        suona(&mut m, 1.8);
+        m.racconto.con_biblioteca(biblioteca(&[(Pezzo::della_presa("FU-012").unwrap(), 1.0)]));
+        tx.send(con_voci(CORRIDOIO, "", r#""FU-012""#, "", ("", ""), "")).unwrap();
+        suona(&mut m, 3.0);
+        tx.send(F2).unwrap();
+        let (t, _) = chi_parla(&mut m, 5.0);
+        assert_eq!((ordine(&t).as_str(), durate(&t)), ("W", vec![1.0]), "{t:?}");
+    }
+
+    #[test]
+    fn f2_ridice_il_turno_intero_nell_ordine_del_testo() {
+        // la scansione lunga: William, il computer, William, il computer, William
+        let (mut m, tx) = mondo_in("plancia", "");
+        m.voci_nave.con_biblioteca_servizio(biblioteca(&[(Pezzo::Sv19, 1.2), (Pezzo::Sv28, 1.4)]));
+        m.racconto.con_biblioteca(biblioteca(&["SM-030-p1", "SM-030-p2", "SM-030-p3"].map(|s| (Pezzo::della_presa(s).unwrap(), 1.0))));
+        tx.send(con_voci("plancia", "", r#""SM-030-p1""#, r#""SM-030-p2", "SM-030-p3""#, ("0, 0", "1, 2"), r#""SV-19-analizzala", "SV-28-per-chiamare-yusuf-parla""#)).unwrap();
+        let (t, insieme) = chi_parla(&mut m, 16.0);
+        assert_eq!((ordine(&t).as_str(), insieme), ("WNWNW", 0.0), "{t:?}");
+        // mentre parla il computer: prima William ricominciava sopra di lui, e le parti del computer arrivavano in fondo (REG-8)
+        tx.send(F2).unwrap();
+        suona(&mut m, 3.4);
+        assert!(!m.racconto.dice() && m.voci_nave.viva(), "qui parla il computer (la prova che lo scenario è quello vero)");
+        tx.send(F2).unwrap();
+        let (t, insieme) = chi_parla(&mut m, 16.0);
+        assert_eq!((ordine(&t).as_str(), insieme), ("WNWNW", 0.0), "{t:?}");
+    }
+
+    #[test]
+    fn il_nastro_di_l_v_riprende_dalla_parte_interrotta_con_william_in_mezzo() {
+        let (mut m, tx) = mondo_in("serra morente", "");
+        m.voci_radio.con_biblioteca(biblioteca(&[(Pezzo::Lv02a, 2.0), (Pezzo::Lv02b, 2.4), (Pezzo::Lv02c, 1.8)]));
+        // (nella biblioteca delle prove una presa lasciata andare non torna: si rimettono prima di servire ancora)
+        let prese = || biblioteca(&["VI-032-p1", "VI-032-p2", "VI-032-p3", "VI-032-p4", "FU-014"].map(|s| (Pezzo::della_presa(s).unwrap(), 1.0)));
+        m.racconto.con_biblioteca(prese());
+        let nastro = con_voci("serra morente", "", r#""VI-032-p1""#, r#""VI-032-p2", "VI-032-p3", "VI-032-p4""#, ("1, 2, 3", "0, 0, 0"), r#""LV-02a-scatola-serra", "LV-02b-scatola-serra", "LV-02c-scatola-serra""#);
+        tx.send(nastro).unwrap();
+        // mentre parla la seconda parte del nastro
+        let mut t = 0.0;
+        while m.voci_radio.contate().0 < 1 || !m.voci_radio.viva() {
+            suona(&mut m, 256.0 / SR);
+            t += 256.0 / SR;
+            assert!(t < 20.0, "la seconda parte del nastro non parla");
+        }
+        suona(&mut m, 1.0);
+        // William aspetta che il nastro gli lasci il posto: qualcuno parla, ma Esc deve aprire la pausa
+        assert!(m.racconto.parla() && !m.racconto.si_sente(), "Esc crede che parli William");
+        assert!(m.si_parla());
+        m.racconto.con_biblioteca(prese());
+        tx.send(con_voci("arca biologica", "", r#""FU-014""#, "", ("", ""), "")).unwrap();
+        let (t, insieme) = chi_parla(&mut m, 8.0);
+        assert_eq!((ordine(&t).as_str(), insieme), ("W", 0.0), "il nastro si sente nell’arca: {t:?}");
+        m.racconto.con_biblioteca(prese());
+        tx.send(F2).unwrap();
+        let (t, insieme) = chi_parla(&mut m, 16.0);
+        assert_eq!((ordine(&t).as_str(), insieme), ("RWRW", 0.0), "{t:?}");
+        assert_eq!(durate(&t), [2.4, 1.0, 1.8, 1.0], "{t:?}");
+    }
+
+    #[test]
+    fn nel_colloquio_f2_ridice_anche_l_anziano_e_basta_fa_tacere_tutti() {
+        let (mut m, tx) = mondo_in("santuario centrale", "");
+        m.musica.lettore_voce().biblioteca = Some(biblioteca(&[(Pezzo::AN3, 11.5), (Pezzo::AN1, 6.0)]));
+        m.racconto.con_biblioteca(biblioteca(&["PO-079-p2", "PO-079-p3", "FU-014"].map(|s| (Pezzo::della_presa(s).unwrap(), 1.0))));
+        let nodo = |nome: &str, voce: &str, altri: &str| {
+            turno(&format!(
+                r#"{{"stati": {}, "eventi": [{{"evento": "nodo", "con": "anziano", "nodo": "{nome}", "voce": "{voce}"}}, {altri}]}}"#,
+                stati("santuario centrale", "", &format!(r#", "dialogo": "anziano", "nodo": "{nome}""#))
+            ))
+        };
+        let congedo = || nodo("congedo", "congedo-ascolto", r#"{"evento": "racconto", "prese": ["PO-079-p2"], "poi": ["PO-079-p3"], "dopo_voci": [0], "dopo_nave": [0], "dopo_anziano": [1]}"#);
+        tx.send(turno(&format!(
+            r#"{{"stati": {}, "eventi": [{{"evento": "dialogo", "con": "anziano", "nodo": "benvenuto", "voce": "un nome che non c’è"}}]}}"#,
+            stati("santuario centrale", "", r#", "dialogo": "anziano", "nodo": "benvenuto""#)
+        )))
+        .unwrap();
+        suona(&mut m, 0.5);
+        tx.send(congedo()).unwrap();
+        let (t, insieme) = chi_parla(&mut m, 22.0);
+        assert_eq!((ordine(&t).as_str(), insieme), ("WAWA", 0.0), "{t:?}");
+        tx.send(F2).unwrap();
+        suona(&mut m, 4.0);
+        // «basta», nel mezzo: nessuno parla più, e non torna nessuno finché non glielo si chiede
+        assert!(m.si_parla());
+        tx.send(Comando::Racconto(super::super::AzioneRacconto::Basta)).unwrap();
+        let (t, _) = chi_parla(&mut m, 10.0);
+        assert!(t.is_empty() && !m.si_parla(), "dopo «basta» qualcuno parla: {t:?}");
+        tx.send(F2).unwrap();
+        let (t, insieme) = chi_parla(&mut m, 22.0);
+        assert_eq!((ordine(&t).as_str(), insieme), ("WAWA", 0.0), "{t:?}");
+        // finito il colloquio l’Anziano non c’è più: F2 non lo fa tornare
+        tx.send(turno(&format!(r#"{{"stati": {}, "eventi": [{{"evento": "dialogo_fine", "con": "anziano"}}]}}"#, stati("santuario centrale", "", "")))).unwrap();
+        suona(&mut m, 2.0);
+        tx.send(F2).unwrap();
+        let (t, _) = chi_parla(&mut m, 8.0);
+        assert!(t.is_empty(), "F2 fa parlare l’Anziano che se n’è andato: {t:?}");
+    }
+
+    // ---- la registrazione del Piccolo (REG-2, REG-3, REG-7, VOC-3)
+
+    /// Il nido con le voci del Piccolo, e William con le prese che servono.
+    fn nido_con(prese: &[(&str, f32)]) -> (Mondo, std::sync::mpsc::Sender<Comando>) {
+        let (mut m, tx) = mondo_in("nido", "");
+        m.voci_nave.con_biblioteca(biblioteca(&[(Pezzo::Nv08, 3.26), (Pezzo::Nv08b, 1.4), (Pezzo::Nv07c, 2.62)]));
+        m.voci_nave.con_biblioteca_servizio(biblioteca(&[(Pezzo::Sv19, 1.0), (Pezzo::Sv73, 1.5)]));
+        m.racconto.con_biblioteca(biblioteca(&prese.iter().map(|(s, d)| (Pezzo::della_presa(s).unwrap(), *d)).collect::<Vec<_>>()));
+        (m, tx)
+    }
+
+    fn col_piccolo(nodo: &str, evento: &str, prese: &str, poi: &str, dopo_nave: &str, battute: &str) -> Comando {
+        let voci = if battute.is_empty() { String::new() } else { format!(r#", {{"evento": "voci", "battute": [{battute}]}}"#) };
+        turno(&format!(
+            r#"{{"stati": {}, "eventi": [{{"evento": "{evento}", "con": "eco", "nodo": "{nodo}"}}, {{"evento": "racconto", "prese": [{prese}], "poi": [{poi}], "dopo_voci": [0], "dopo_nave": [{dopo_nave}]}}{voci}]}}"#,
+            stati("nido", "", &format!(r#", "dialogo": "eco", "nodo": "{nodo}""#))
+        ))
+    }
+
+    #[test]
+    fn in_ogni_momento_del_giro_il_piccolo_e_william_si_danno_il_cambio() {
+        for k in 0..12 {
+            let (mut m, tx) = nido_con(&[("EQ-016", 1.5), ("EQ-023-p1", 2.0), ("EQ-023-p2", 4.0)]);
+            tx.send(col_piccolo("domanda", "dialogo", "", r#""EQ-016""#, "0", r#""NV-08-piccolo""#)).unwrap();
+            // la domanda, William, e poi la domanda che gira da sola
+            let (t, insieme) = chi_parla(&mut m, 12.0 + k as f32 * 0.35);
+            assert!(ordine(&t).starts_with("NWN") && insieme == 0.0, "{k}: {t:?}");
+            // «Perché siete arrivati.»: il giro che suona finisce, William, la mezza domanda, William; e poi più niente
+            tx.send(col_piccolo("arrivati", "nodo", r#""EQ-023-p1""#, r#""EQ-023-p2""#, "0", r#""NV-08b-piccolo-mezza""#)).unwrap();
+            let (t, insieme) = chi_parla(&mut m, 24.0);
+            let o = ordine(&t);
+            assert!(o == "WNW" || o == "NWNW", "{k}: l’ordine del testo è rovesciato: {t:?}");
+            assert_eq!(insieme, 0.0, "{k}: il Piccolo e William si parlano sopra: {t:?}");
+            let mezza = t[t.len() - 2];
+            assert!((mezza.2 - mezza.1 - 1.4).abs() < 0.1, "{k}: l’ultimo giro è a metà: {t:?}");
+            assert!(m.anello.is_none(), "{k}: la domanda gira ancora");
+        }
+    }
+
+    #[test]
+    fn quando_a_schermo_la_domanda_non_c_e_il_piccolo_tace() {
+        // «La registrazione è ferma. La domanda non ricomincia più.»: il nodo si chiama ancora «domanda», e il giro ripartiva
+        let (mut m, tx) = nido_con(&[("EQ-018", 2.0), ("EQ-017-p1", 1.5), ("EQ-017-p2", 1.0)]);
+        tx.send(col_piccolo("domanda", "dialogo", r#""EQ-018""#, "", "", "")).unwrap();
+        let (t, _) = chi_parla(&mut m, 20.0);
+        assert_eq!(ordine(&t), "W", "il Piccolo ripete la domanda che il testo dice finita: {t:?}");
+        // con poca aria: William, la tuta, la cifra, William. Il giro muto teneva ferma la fila, e si sentiva solo l’inizio
+        tx.send(col_piccolo("domanda", "dialogo", r#""EQ-017-p1""#, r#""EQ-017-p2""#, "2", r#""SV-19-analizzala", "SV-73-aria-ventisette-per-cento""#)).unwrap();
+        let (t, insieme) = chi_parla(&mut m, 20.0);
+        assert_eq!((ordine(&t).as_str(), insieme), ("WNNW", 0.0), "{t:?}");
+    }
+
+    #[test]
+    fn l_eco_che_toglie_l_ultima_aria_si_sente_anche_con_la_protezione_vitale() {
+        // la stessa eco, con la protezione che scatta nel suo turno e senza: la voce arriva uguale (era muta: REG-4)
+        let livello = |protezione: bool| {
+            let (mut m, tx) = mondo_in("laboratorio di risonanza", "");
+            m.voci_nave.con_biblioteca(biblioteca(&[(Pezzo::Nv12p1, 6.0)]));
+            tx.send(Comando::Solo(Some("filo".into()))).unwrap();
+            let s = stati("laboratorio di risonanza", "", if protezione { r#", "protezione": true"# } else { "" }).replace(r#""aria": 80"#, if protezione { r#""aria": 26"# } else { r#""aria": 80"# });
+            tx.send(turno(&format!(r#"{{"stati": {s}, "eventi": [{{"evento": "risuonata", "cosa": "generatore"}}, {{"evento": "voci", "battute": ["NV-12-ingegnere-1"]}}]}}"#))).unwrap();
+            let y = suona(&mut m, 7.0);
+            assert!(m.voci_nave.viva(), "l’eco non parla (la prova che lo scenario è quello vero)");
+            rms_db(&y[(SR * 3.0) as usize..])
+        };
+        let (con, senza) = (livello(true), livello(false));
+        assert!(con > senza - 3.0, "con la protezione vitale l’eco sta a {con:.1} dB, senza a {senza:.1}");
+    }
+
+    #[test]
+    fn la_stanza_nuova_non_prende_il_brusio_di_quella_di_prima() {
+        // entrando in fretta: la stanza di prima aveva in programma il suo brusio e la sua rampa (REG-6)
+        let (mut m, tx) = mondo_in("camera di compensazione", "");
+        m.dopo(1.0, Azione::Brusio(0.0, 1.0));
+        m.dopo(1.0, Azione::Rampa(0.0, 1.0));
+        tx.send(con_voci(CORRIDOIO, "", "", "", ("", ""), "")).unwrap();
+        suona(&mut m, 4.0);
+        assert!(m.brusio_base > 0.0 && (m.brusio.guadagno.meta() - m.brusio_base).abs() < 1e-6, "il brusio del corridoio è quello della stanza di prima");
+        assert!(m.re_rampa.meta() > 0.9, "la rampa è quella della stanza di prima");
     }
 
     #[test]

@@ -20,6 +20,7 @@ import { maiuscola } from "../lib/italiano";
 import { climaDi, tavolozza, variabiliCss } from "../stile/atmosfere";
 import { attributiSchermo, useMovimentoRidotto, useOpzioni } from "../stile/opzioni";
 import { schermoIntero as cambiaSchermo } from "../lib/finestra";
+import Ridici from "./Ridici";
 import { avviaSuono, mixSuono, pausaSuono, suonaTocco, suonaTurno, taciSuono } from "./suono";
 import { gestoDelClic } from "./tocco";
 import { clicDiTroppo } from "./gesti";
@@ -844,7 +845,8 @@ export default function Gioco({ prova, inizio = { tipo: "nuova" }, alMenu, alFin
             con Yusuf o con l'Anziano, non si poteva abbassare la voce, ingrandire il testo, salvare o uscire (revisione 44,
             GIO-3 ed ESP-9). Mentre la figura si forma o si scioglie non ci sono (gioco.css) */}
         {turno && (
-          <nav className="comandi-app" aria-label="Diario e menu" aria-hidden={pannello || domanda || domandaDelMotore ? true : undefined}>
+          <nav className="comandi-app" aria-label="Le voci, il diario e il menu" aria-hidden={pannello || domanda || domandaDelMotore ? true : undefined}>
+            <Ridici />
             <button type="button" onClick={() => setPannello("diario")}>
               diario {!scritti && <span className="tasto">D</span>}
             </button>

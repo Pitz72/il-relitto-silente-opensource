@@ -12,7 +12,8 @@
 //!   mezzo al racconto, dove sta il loro testo (la scansione lunga; l’autore, 24 novembre 2026: «va sistemato»; il
 //!   coro delle gole, 26 novembre). E dopo quante frasi dell’Anziano, che nel colloquio lascia il posto al racconto
 //!   allo stesso modo (voce_anziano.rs).
-//! - Un comando nuovo lo fa tacere di colpo (`zitto`): il testo resta. F2 ridice le prese dell’ultimo turno.
+//! - Un comando nuovo lo fa tacere di colpo (`zitto`): il testo resta. F2 ridice le voci da capo, le sue e quelle
+//!   degli altri (`Mondo::ridici`).
 //! - Passando con il mouse sopra una risposta di un dialogo, William la dice (`anteprima`): mai sopra chi sta
 //!   parlando; un’anteprima può prendere il posto di un’altra.
 //! - Una presa che non c’è resta muta.
@@ -56,8 +57,12 @@ pub struct Racconto {
     fila: Vec<Pezzo>,
     /// le prese che vengono dopo una voce
     poi: Vec<Poi>,
-    /// le prese dell’ultimo turno, per F2
+    /// le prese dell’ultimo turno: restano decodificate, per F2. Le altre lasciano la memoria con il turno nuovo
     ultime: Vec<Pezzo>,
+    /// la presa che sta dicendo (non un’anteprima): se chi gioca lo interrompe, F2 la riprende da capo
+    in_corso: Option<Pezzo>,
+    /// la prima presa del turno aspetta chi sta ancora parlando (il giro del Piccolo, che non si taglia)
+    aspetta: bool,
     /// i secondi che mancano alla prossima presa (contano solo quando William tace)
     attesa: f32,
     /// William parlava al passo di prima: quando smette, comincia la pausa
@@ -76,6 +81,8 @@ impl Racconto {
             fila: Vec::with_capacity(MAX_FILA),
             poi: Vec::with_capacity(MAX_FILA),
             ultime: Vec::with_capacity(MAX_FILA),
+            in_corso: None,
+            aspetta: false,
             attesa: 0.0,
             parlava: false,
             anteprima: false,
@@ -100,13 +107,24 @@ impl Racconto {
         (self.lettore.vivo() && !self.anteprima) || !self.fila.is_empty()
     }
 
-    /// In questo istante si sente William (il racconto o un’anteprima): per la pagina, che con Esc lo zittisce.
+    /// In questo istante si sente William (il racconto o un’anteprima), o una sua presa sta per partire: per la
+    /// pagina, che con Esc lo zittisce invece di aprire la pausa. Le prese che aspettano un altro non contano: durante
+    /// il nastro di L.V. Esc non apriva niente (revisione 44, REG-8).
+    pub fn si_sente(&self) -> bool {
+        self.lettore.vivo() || !self.fila.is_empty()
+    }
+
+    /// William parla, o ha ancora qualcosa da dire in questo turno, anche dopo gli altri.
     pub fn parla(&self) -> bool {
         self.lettore.vivo() || !self.fila.is_empty() || !self.poi.is_empty()
     }
 
-    /// Per le prove: in questo istante la sua voce suona (non la fila che aspetta).
-    #[cfg(test)]
+    /// Il suo lettore (per le prove).
+    pub fn lettore(&mut self) -> &mut Lettore {
+        &mut self.lettore
+    }
+
+    /// In questo istante la sua voce suona (non la fila che aspetta).
     pub fn dice(&self) -> bool {
         self.lettore.vivo()
     }
@@ -144,9 +162,22 @@ impl Racconto {
             }
             self.lettore.precarica(p);
         }
+        // quelle dei turni di prima non servono più: restavano tutte, fino a quasi 400 MB (revisione 44, REG-5)
+        self.lettore.tieni(&self.ultime);
         self.fila.extend(prima.iter().take(MAX_FILA));
         self.poi.extend(poi.iter().take(MAX_FILA));
         self.attesa = ritardo;
+    }
+
+    /// Le prese di questo turno aspettano che chi sta parlando abbia finito.
+    pub fn dopo_chi_parla(&mut self) {
+        self.aspetta = true;
+    }
+
+    /// Quello che non ha finito di dire, da capo: la presa che stava dicendo e quelle in fila; e quelle che aspettano
+    /// un’altra voce.
+    pub fn resto(&self) -> (impl Iterator<Item = Pezzo> + '_, &[Poi]) {
+        (self.in_corso.into_iter().chain(self.fila.iter().copied()), &self.poi)
     }
 
     /// Le parole del turno compaiono fra `s` secondi (l’apparizione dell’Anziano): William comincia con loro.
@@ -156,14 +187,15 @@ impl Racconto {
         }
     }
 
-    /// Chi gioca va avanti (un comando, un tasto): William tace di colpo, e la fila si svuota. Le prese
-    /// dell’ultimo turno restano, per F2, finché non arriva un turno con le sue.
+    /// Chi gioca va avanti (un comando, un tasto): William tace di colpo, e la fila si svuota.
     pub fn zitto(&mut self) {
         self.lettore.tace(TACE);
         self.fila.clear();
         self.poi.clear();
         self.parlava = false;
         self.anteprima = false;
+        self.in_corso = None;
+        self.aspetta = false;
     }
 
     /// Il mondo è fermo e muto: le prese decodificate lasciano la memoria (revisione 37, M15).
@@ -177,18 +209,6 @@ impl Racconto {
     /// Una partita che comincia o si carica: F2 non ha più niente da ridire.
     pub fn dimentica(&mut self) {
         self.ultime.clear();
-    }
-
-    /// F2: le prese dell’ultimo turno, da capo.
-    pub fn ridici(&mut self) {
-        if !self.accesa || self.ultime.is_empty() {
-            return;
-        }
-        let ultime = std::mem::take(&mut self.ultime);
-        self.zitto();
-        self.fila.extend_from_slice(&ultime);
-        self.ultime = ultime;
-        self.attesa = SUBITO;
     }
 
     /// Una risposta di un dialogo sotto il mouse: William la dice, se non sta già raccontando il turno.
@@ -212,15 +232,22 @@ impl Racconto {
         if self.parlava && !parla {
             self.attesa = PAUSA;
             self.anteprima = false;
+            self.in_corso = None;
         }
         self.parlava = parla;
         if !parla {
             if !self.fila.is_empty() {
+                if self.aspetta && altri {
+                    self.attesa = self.attesa.max(PAUSA);
+                    return;
+                }
+                self.aspetta = false;
                 self.attesa -= dt;
                 if self.attesa <= 0.0 {
                     let p = self.fila.remove(0);
                     self.lettore.avvia(richiesta(p));
                     self.parlava = true;
+                    self.in_corso = Some(p);
                 }
             } else if let Some(&p) = self.poi.first() {
                 if altri || p.asciutte > asciutte || p.nave > nave || p.anziano > anziano {
@@ -231,6 +258,7 @@ impl Racconto {
                         self.poi.remove(0);
                         self.lettore.avvia(richiesta(p.presa));
                         self.parlava = true;
+                        self.in_corso = Some(p.presa);
                     }
                 }
             }
@@ -337,21 +365,41 @@ mod prove {
     }
 
     #[test]
-    fn un_comando_nuovo_lo_fa_tacere_di_colpo_e_f2_lo_ridice() {
-        let mut r = racconto_con(&[(w(0), 3.0), (w(1), 1.0)]);
+    fn un_comando_nuovo_lo_fa_tacere_di_colpo() {
+        let mut r = racconto_con(&[(w(0), 3.0)]);
         r.turno(&[w(0)], &[], SUBITO);
         assert!(ascolta(&mut r, 1.0, |_| false).iter().any(|x| *x));
         // un comando che non ha prese sue: William tace entro un decimo di secondo
         r.turno(&[], &[], SUBITO);
         let dopo = ascolta(&mut r, 1.0, |_| false);
         assert!(dopo.iter().skip(10).all(|x| !*x), "William parla ancora dopo il comando");
-        // F2 ridice l’ultimo turno con le sue prese
-        r.turno(&[w(1)], &[], SUBITO);
-        ascolta(&mut r, 2.0, |_| false);
-        r.ridici();
-        let t = tratti(&ascolta(&mut r, 2.0, |_| false));
-        assert_eq!(t.len(), 1, "F2: {t:?}");
-        assert!((t[0].1 - t[0].0 - 1.0).abs() < 0.05);
+    }
+
+    #[test]
+    fn restano_in_memoria_soltanto_le_prese_dell_ultimo_turno() {
+        // prima restavano tutte finché non passava un minuto di silenzio: in mezz’ora quasi 400 MB (REG-5)
+        // (nella biblioteca delle prove una presa lasciata andare non torna: le altre due arrivano dopo il primo turno)
+        let mut r = racconto_con(&[(w(0), 1.0)]);
+        let c_e = |r: &Racconto, i: u16| r.lettore.disponibile(&[w(i)]);
+        r.turno(&[w(0)], &[], SUBITO);
+        for i in [1, 2] {
+            r.lettore.biblioteca.as_mut().unwrap().inserisci(w(i), presa(1.0));
+        }
+        r.turno(&[w(1)], &[poi(w(2), 0, 0, 0)], SUBITO);
+        assert!(!c_e(&r, 0) && c_e(&r, 1) && c_e(&r, 2), "in memoria deve restare l’ultimo turno, e soltanto lui");
+        // un turno senza le sue prese non manda via quelle che F2 può ancora ridire
+        r.turno(&[], &[], SUBITO);
+        assert!(c_e(&r, 1) && c_e(&r, 2));
+    }
+
+    #[test]
+    fn la_prima_presa_aspetta_chi_sta_finendo_se_glielo_si_chiede() {
+        // il giro del Piccolo non si taglia: William comincia quando la domanda è finita, e la pausa
+        let mut r = racconto_con(&[(w(0), 1.0)]);
+        r.turno(&[w(0)], &[], SUBITO);
+        r.dopo_chi_parla();
+        let t = tratti(&ascolta(&mut r, 5.0, |t| t < 2.0));
+        assert!(t.len() == 1 && (t[0].0 - 2.0 - PAUSA).abs() < 0.05, "{t:?}");
     }
 
     #[test]
@@ -402,8 +450,11 @@ mod prove {
 
     #[test]
     fn l_anteprima_di_una_risposta_non_parla_sopra_il_racconto() {
-        let mut r = racconto_con(&[(w(0), 2.0), (w(5), 1.0), (w(6), 1.0)]);
+        let mut r = racconto_con(&[(w(0), 2.0)]);
         r.turno(&[w(0)], &[], SUBITO);
+        for i in [5, 6] {
+            r.lettore.biblioteca.as_mut().unwrap().inserisci(w(i), presa(1.0));
+        }
         ascolta(&mut r, 0.5, |_| false);
         r.anteprima(w(5));
         let t = tratti(&ascolta(&mut r, 4.0, |_| false));
@@ -426,7 +477,6 @@ mod prove {
         let mut r = racconto_con(&[(w(0), 1.0)]);
         r.accesa = false;
         r.turno(&[w(0)], &[], SUBITO);
-        r.ridici();
         r.anteprima(w(0));
         assert!(ascolta(&mut r, 2.0, |_| false).iter().all(|x| !*x));
     }

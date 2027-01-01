@@ -25,8 +25,9 @@ use super::stanze::{self, Luogo, Speciale, Specie, Superficie};
 use super::sintonia::{self, voce, Eco, Forma, Profilo, GIRO_DELL_ANELLO};
 use super::stato::{EventoGioco, StatiGioco, TurnoSuono};
 use super::voce::Voce;
+use super::voci_nave::SFUMA;
 use super::{
-    Ambiente, Anello, Azione, Brano, Chiusura, Evento, Mondo, Nave, LIV_BRUSIO, LIV_FILO, LIV_GEMITO, LIV_PASSI, LIV_POMPE, LIV_RE,
+    Ambiente, Anello, Azione, Brano, Chiusura, Elenco, Evento, Mondo, Nave, LIV_BRUSIO, LIV_FILO, LIV_GEMITO, LIV_PASSI, LIV_POMPE, LIV_RE,
     LIV_RE_OSSA, LIV_RE_RAMPA, LIV_VENTILAZIONE, LIV_VENTOLA,
 };
 
@@ -37,7 +38,7 @@ const ACCORDO: [f32; 4] = [103.826, 155.563, 207.652, 311.127];
 /// Tutti gli eventi che il ponte può mandare (collaudo/eventi.py, la tabella), più il
 /// caricamento: la regia li conosce tutti, quelli che suonano e quelli che per il suono
 /// sono solo stato. La prova delle partite controlla che non ne arrivi uno sconosciuto.
-pub const EVENTI_NOTI: [&str; 88] = [
+pub const EVENTI_NOTI: [&str; 89] = [
     "accostamento", "altare", "ambra", "archivio_forzato", "archivio_saluta", "aria", "arpioni", "assestamento",
     "attrezzo", "bengala_acceso", "bengala_spento", "boccaporto", "brusio_cala", "caricamento", "casco_tolto",
     "cassetta", "cella", "chiave", "connessione", "crollo", "dialogo", "dialogo_fine", "discesa", "disco_liberato",
@@ -48,8 +49,9 @@ pub const EVENTI_NOTI: [&str; 88] = [
     "protezione_fuga", "racconto", "radio", "reattore_ascoltato", "reattore_toccato", "registro", "ricarica", "rientro",
     "ripresa", "risonanza", "risuonata", "risuonatore_lasciato", "risuonatore_preso", "risuonatore_staccato",
     "risuonatore_toccato", "scansione_lunga", "scatola_nera", "seme_lasciato", "seme_preso", "seme_spento",
-    "sistema", "sonaglio", "stanza", "tacche", "taglio", "teca_serra", "terminale", "traccia",
-    "traduzione_completa", "varco_richiuso", "venature_spente", "venature_verdi", "vestizione", "voce_dei_nomi",
+    "sistema", "sonaglio", "stanza", "tacche", "taglio", "teca_serra", "traccia",
+    "traduzione_completa", "varco_richiuso", "venature_spente", "venature_verdi", "vestizione", "voce_ascoltata", "voce_dei_nomi",
+    "voce_taciuta",
     "voci",
 ];
 
@@ -68,6 +70,25 @@ const VOCI_DOPO_ECO: f32 = 1.6;
 /// Quando entra una registrazione che non è un’eco (lo scanner, l’ultima voce, «Deve.»): dopo il
 /// lavoro dell’attrezzo o i passi.
 const VOCI_DOPO: f32 = 1.2;
+/// La voce dei nomi (§5.3): bassa, paziente, il ritmo di un elenco, e un tic del traduttore a ogni nome.
+const VOCE_DEI_NOMI: Profilo = Profilo { shift: 60.0, ..voce(78.0, 0.7) };
+const LIV_ELENCO: f32 = LIV_FILO + 2.0;
+const PASSO_DEI_NOMI: f32 = 0.68;
+/// Per chi si ferma ad ascoltarla: quando l’elenco finisce, e quando la voce «ne dice uno in più, più piano degli altri». Con la
+/// voce di William seguono la sua presa (FU-024): la fine sta nella pausa prima di «Poi l’elenco finisce», il nome in quella
+/// prima di «Il traduttore scrive la sua riga». Senza, i tempi sono quelli di chi legge.
+pub(super) const NOMI_CON_WILLIAM: (f32, f32) = (racconto::SUBITO + 10.5, racconto::SUBITO + 18.9);
+const NOMI_DA_SOLI: (f32, f32) = (8.5, 10.3);
+/// Il nome in più, sempre lo stesso: con questo seme la voce sintetica comincia subito, dice tre sillabe in sei decimi di
+/// secondo e poi tace. Con la voce dell’elenco, in quell’istante, capitava che prendesse fiato.
+const SEME_DEL_NOME: u64 = 7365;
+/// Chi si ferma la sente meglio: il brusio scende come per le echi, l’elenco sale un poco, e il nome in più sta sotto («più
+/// piano degli altri»).
+const BRUSIO_IN_ASCOLTO: f32 = -10.0;
+const PIU_VICINA: f32 = 3.0;
+const PIU_PIANO: f32 = -4.0;
+/// Per quante mosse una voce interrotta si può ancora riascoltare con F2.
+const MOSSE_DEL_RIASCOLTO: u8 = 3;
 
 impl Mondo {
     // --------------------------------------------------------------------------------
@@ -90,10 +111,34 @@ impl Mondo {
             self.fondo_mul.verso(1.0, 1.5, sr);
         }
         self.sintonia_nel_turno = t.eventi.iter().any(|e| e.evento == "attrezzo" && e.attrezzo.as_deref() == Some("sintonizzatore"));
-        // le voci della nave che il ponte ha trovato a schermo (documento 35); le parti della voce di servizio
-        // rimaste in fila dal turno di prima non servono più
+        // Chi gioca è andato avanti: le altre voci non parlano più sopra William, e non arrivano in un’altra stanza.
+        // La loro fila si svuota, e quella che parla sfuma se adesso parla William o se la stanza è un’altra; se no
+        // finisce la frase (l’autore, 1° gennaio 2027: «Tace, e si riascolta»; revisione 44, REG-1). La registrazione
+        // del Piccolo, mentre si parla con lui, non si taglia («ascolto la registrazione fino in fondo»): è William
+        // che aspetta la fine della domanda
+        let altrove = self.gioco.stanza != prima.stanza;
+        let racconta = self.racconto.accesa && t.eventi.iter().any(|e| e.evento == "racconto" && !e.prese.is_empty());
+        let col_piccolo = self.anello.is_some_and(|a| a.registrato) && !altrove && StatiGioco::e(&self.gioco.dialogo, "eco");
+        let sfuma = altrove || racconta;
+        self.ricorda_interrotte(sfuma);
+        self.voci_nave.avanti(sfuma && !col_piccolo);
+        self.voci_radio.avanti(sfuma);
+        if altrove {
+            self.anello = None;
+            // quello che la stanza di prima aveva in programma porta il suo volume: il brusio del primo contatto
+            // spariva a chi entrava in fretta (revisione 44, REG-6)
+            self.automazioni.retain(|a| !matches!(a.azione, Azione::Brusio(..) | Azione::Rampa(..) | Azione::Voce(..) | Azione::Filo(..) | Azione::Nome));
+            self.elenco = None;
+            self.filo_g.verso(0.0, SFUMA, sr);
+        }
+        if ha("dialogo") || ha("nodo") {
+            self.piccolo_a_schermo = t.eventi.iter().any(|e| e.evento == "voci" && e.battute.iter().any(|b| b.starts_with("NV-08")));
+            if let Some(a) = self.anello.as_mut().filter(|_| self.piccolo_a_schermo) {
+                a.giri = 0;
+            }
+        }
+        // le voci della nave che il ponte ha trovato a schermo (documento 35)
         self.voci_turno.clear();
-        self.voci_nave.scarta_servizio();
         self.voci_ritardo = t.eventi.iter().filter(|e| e.evento == "voci").filter_map(|e| e.dopo).fold(VOCI_DOPO, f32::max);
         for e in t.eventi.iter().filter(|e| e.evento == "voci") {
             for b in &e.battute {
@@ -121,6 +166,8 @@ impl Mondo {
         }
         if carica || esce {
             self.dimentica_il_programmato();
+            self.voci_ultime.svuota();
+            self.voci_interrotte.svuota();
         }
         if carica {
             // una partita che comincia o si riprende: niente di quello che restava della fine
@@ -166,6 +213,10 @@ impl Mondo {
         }
         let ritardo = if inizio { racconto::ALL_INIZIO } else { racconto::SUBITO };
         self.racconto.turno(&prima_w[..n_prima], &poi_w[..n_poi], ritardo);
+        if col_piccolo {
+            self.racconto.dopo_chi_parla();
+        }
+        self.ricorda_il_turno(&t.eventi, &prima_w[..n_prima], &poi_w[..n_poi]);
 
         // la stanza
         let nuova = stanze::stanza(&self.gioco.stanza);
@@ -241,6 +292,7 @@ impl Mondo {
         self.aggiorna_membrana(carica);
         self.musica_del_turno(&prima, carica);
 
+        self.voce_dei_nomi();
         if carica {
             self.voci_turno.clear();
             return;
@@ -264,6 +316,7 @@ impl Mondo {
         self.automazioni.clear();
         self.colpi.retain(|c| !c.in_attesa());
         self.anello = None;
+        self.elenco = None;
         self.voci_nave.tace(0.3);
         self.voci_radio.tace(0.3);
         self.dopo_le_voci = super::DopoLeVoci::default();
@@ -338,7 +391,10 @@ impl Mondo {
         self.voci_turno.retain(|p| !matches!(p, Pezzo::Nv08 | Pezzo::Nv08b));
         if !self.voci_turno.is_empty() && self.voci_nave.disponibili(&self.voci_turno) {
             let battute = std::mem::take(&mut self.voci_turno);
-            self.voci_nave.in_fila(&battute, self.voci_ritardo);
+            // la tuta che legge l’aria viene dopo la prima domanda del Piccolo, come nel testo
+            let col_piccolo = self.anello.is_some_and(|a| a.registrato && a.giri == 0);
+            let ritardo = if col_piccolo { self.voci_ritardo.max(VOCI_DOPO_ECO + 0.5) } else { self.voci_ritardo };
+            self.voci_nave.in_fila(&battute, ritardo);
             // il fiato trattenuto è per le voci della nave, non per la tuta
             if battute.iter().any(|p| !p.servizio()) {
                 self.fiato.ascolto = true;
@@ -369,6 +425,110 @@ impl Mondo {
         self.voci_radio.sostituisci(&yu[..n], ritardo, 0.3);
     }
 
+    /// Chi gioca va avanti: quello che le altre voci non hanno finito di dire si mette da parte, con il racconto di
+    /// William che ci stava in mezzo, e F2 lo riprende dalla voce interrotta, da capo. La voce di servizio da sola no:
+    /// una cifra dell’aria saltata non vale un riascolto. Dell’Anziano si tiene la battuta intera. Chi non le
+    /// riascolta entro `MOSSE_DEL_RIASCOLTO` non le vuole più: F2 torna a ridire il turno.
+    fn ricorda_interrotte(&mut self, sfuma: bool) {
+        let v = &mut self.voci_interrotte;
+        if self.musica.voce_attiva() && self.voci_ultime.anziano.is_some() {
+            v.come(&self.voci_ultime);
+        } else if self.voci_nave.resto(sfuma).any(|p| !p.servizio()) || self.voci_radio.resto(sfuma).next().is_some() {
+            v.svuota();
+            super::metti(&mut v.nave, self.voci_nave.resto(sfuma));
+            super::metti(&mut v.radio, self.voci_radio.resto(sfuma));
+            let (prese, poi) = self.racconto.resto();
+            super::metti(&mut v.prese, prese);
+            // le battute già dette non si contano più
+            let (asciutte, nave) = (self.voci_radio.contate().0, self.voci_nave.contate().1);
+            super::metti(&mut v.poi, poi.iter().map(|p| racconto::Poi { asciutte: p.asciutte.saturating_sub(asciutte), nave: p.nave.saturating_sub(nave), ..*p }));
+        } else {
+            v.mosse = v.mosse.saturating_sub(1);
+            if v.mosse == 0 {
+                v.svuota();
+            }
+            return;
+        }
+        v.mosse = MOSSE_DEL_RIASCOLTO;
+        self.interrotte_ridette = false;
+    }
+
+    /// Le voci del turno, com’erano nel testo: F2 le ridice. Un turno senza voci lascia quelle di prima.
+    fn ricorda_il_turno(&mut self, eventi: &[EventoGioco], prese: &[Pezzo], poi: &[racconto::Poi]) {
+        // finito il colloquio, l’Anziano non c’è più: non si ridice niente di suo
+        if eventi.iter().any(|e| e.evento == "dialogo_fine" && e.con.as_deref() == Some("anziano")) {
+            self.voci_ultime.svuota();
+            self.voci_interrotte.svuota();
+        }
+        let anziano = eventi.iter().filter(|e| e.con.as_deref() == Some("anziano")).find_map(|e| e.voce.as_deref().and_then(Pezzo::della_voce));
+        let del_piccolo = |p: &Pezzo| matches!(p, Pezzo::Nv08 | Pezzo::Nv08b);
+        if prese.is_empty() && poi.is_empty() && anziano.is_none() && self.voci_turno.iter().all(del_piccolo) {
+            return;
+        }
+        let v = &mut self.voci_ultime;
+        v.svuota();
+        super::metti(&mut v.prese, prese.iter().copied());
+        super::metti(&mut v.poi, poi.iter().copied());
+        super::metti(&mut v.nave, self.voci_turno.iter().copied().filter(|p| !p.asciutta() && !del_piccolo(p)));
+        super::metti(&mut v.radio, self.voci_turno.iter().copied().filter(|p| p.asciutta()));
+        v.anziano = anziano;
+    }
+
+    /// F2, e il pulsante «ridici»: le voci da capo, nell’ordine del testo, senza togliere aria. Prima quelle che chi
+    /// gioca ha interrotto andando avanti, dalla voce interrotta; premuto ancora, quelle dell’ultimo turno; e così via.
+    pub(super) fn ridici(&mut self) {
+        let interrotte = !self.voci_interrotte.vuote() && (!self.interrotte_ridette || self.voci_ultime.vuote());
+        let v = std::mem::take(if interrotte { &mut self.voci_interrotte } else { &mut self.voci_ultime });
+        if !v.vuote() {
+            self.riparti(&v);
+        }
+        *(if interrotte { &mut self.voci_interrotte } else { &mut self.voci_ultime }) = v;
+        self.interrotte_ridette = interrotte;
+    }
+
+    /// Chi sta parlando tace, e queste voci ripartono.
+    fn riparti(&mut self, v: &super::VociDelTurno) {
+        let ritardo = if self.si_parla() { SFUMA + 0.1 } else { racconto::SUBITO };
+        self.racconto.zitto();
+        self.racconto.turno(&v.prese, &v.poi, ritardo);
+        self.voci_radio.tace(SFUMA);
+        if !v.radio.is_empty() && self.voci_radio.disponibili(&v.radio) {
+            self.voci_radio.sostituisci(&v.radio, ritardo, SFUMA);
+        }
+        // le voci della nave passano dalla cuffia della tuta: fuori dal relitto non si sentono, e non tengono fermo nessuno
+        let si_sentono = self.w_voci.meta() > 0.0 || v.nave.iter().all(|p| p.servizio());
+        self.voci_nave.tace(SFUMA);
+        if !v.nave.is_empty() && si_sentono && self.voci_nave.disponibili(&v.nave) {
+            self.voci_nave.sostituisci(&v.nave, ritardo, SFUMA);
+            if v.nave.iter().any(|p| !p.servizio()) {
+                // come la prima volta: il fiato si trattiene, e il brusio scende finché parlano
+                self.fiato.ascolto = true;
+                self.dopo_le_voci.ascolto = true;
+                if self.brusio_base > 0.0 {
+                    self.brusio.guadagno.verso(self.brusio_base * db(-10.0), 0.8, self.sr);
+                    self.dopo_le_voci.brusio = true;
+                }
+            }
+        }
+        if self.musica.voce_attiva() {
+            self.musica.taci_voce(SFUMA);
+        }
+        if let Some(p) = v.anziano.filter(|_| StatiGioco::e(&self.gioco.dialogo, "anziano")) {
+            self.musica.ridici_voce(p, ritardo);
+        }
+    }
+
+    /// Il pulsante «basta»: chiunque stia parlando tace, e quello che aspettava non arriva più (con «ridici» torna). La
+    /// domanda del Piccolo no: gira finché non le si risponde.
+    pub(super) fn basta(&mut self) {
+        self.racconto.zitto();
+        if self.voci_nave.fila_in_corso() {
+            self.voci_nave.tace(SFUMA);
+        }
+        self.voci_radio.tace(SFUMA);
+        self.musica.taci_voce(SFUMA);
+    }
+
     /// Il tempo delle voci della nave; e quando tacciono, quello che le aspettava.
     pub(super) fn passo_voci_nave(&mut self, dt: f32) {
         // le file non si parlano sopra: quella che ha un’altra voce in corso aspetta che finisca. William racconta
@@ -387,7 +547,10 @@ impl Mondo {
         // l’aria al congedo (il collaudo controlla che le voci di servizio, nelle sue battute, stiano sempre prima di
         // lui). Dove William racconta in mezzo alla sua battuta, si ferma e gli lascia il posto
         self.musica.passo_voce(dt, william || radio || self.voci_nave.occupate(), self.racconto.soglia_anziano());
-        let altri = self.voci_nave.viva() || self.voci_radio.viva() || self.musica.voce_viva();
+        // «La domanda gira ancora una volta», e poi non ricomincia: la mezza domanda che il Piccolo deve ancora dire sta fuori
+        // dalla fila, e la seconda parte di William l’aspetta (revisione 44, VOC-3)
+        let mezza_domanda = self.anello.is_some_and(|a| a.registrato && a.chiudi == Some(Chiusura::UnGiroAncora));
+        let altri = self.voci_nave.viva() || self.voci_radio.viva() || self.musica.voce_viva() || (mezza_domanda && !self.racconto.occupato());
         self.racconto.passo(dt, altri, self.voci_radio.finite(), self.voci_nave.finite_turno(), self.musica.voce_dette());
         if self.voci_nave.nave_occupate() || self.anello.is_some() {
             return;
@@ -483,6 +646,7 @@ impl Mondo {
         self.w_guscio.verso(guscio, t, sr);
         self.w_cuffia.verso(cuffia, t, sr);
         self.w_em.verso(em, t, sr);
+        self.w_voci.verso(if !muto && !self.casa && luogo == Luogo::Relitto { 1.0 } else { 0.0 }, t, sr);
         self.w_casco.verso(casco, t, sr);
         self.w_ossa.verso(ossa, t, sr);
         self.w_fruscio.verso(fruscio, t, sr);
@@ -782,6 +946,10 @@ impl Mondo {
                 a.in_dialogo = false;
                 a.chiudi = a.chiudi.or(chiude);
             }
+        } else if StatiGioco::e(&g.dialogo, "eco") && !self.piccolo_a_schermo {
+            // «La registrazione è ferma»; la tuta che non lascia ascoltare; il coro che copre ogni eco: a schermo la sua
+            // domanda non c’è, e non gira (revisione 44, REG-2, REG-3 e PON-4)
+            self.anello = None;
         } else if StatiGioco::e(&g.dialogo, "eco") && !muto {
             match self.anello.as_mut() {
                 Some(a) => a.in_dialogo = true,
@@ -1017,6 +1185,42 @@ impl Mondo {
         self.dopo(7.0, Azione::Ascolto(false));
     }
 
+    /// La voce dei nomi nella fuga: comincia quando William arriva nella gola di mezzo e va avanti finché ci resta
+    /// (revisione 44, PON-5: l’elenco e il nome in più suonavano già all’arrivo, a chi passava e basta). Segue lo stato, così
+    /// la ritrova anche chi scende e risale, o riprende la partita da lì.
+    fn voce_dei_nomi(&mut self) {
+        let continua = self.gioco.in_fuga() && self.gioco.stanza == "gola di mezzo" && StatiGioco::e(&self.gioco.voce_nomi, "udita");
+        if continua && self.elenco.is_none() {
+            self.dopo(0.5, Azione::Voce(VOCE_DEI_NOMI));
+            self.dopo(0.5, Azione::Filo(db(LIV_ELENCO), 0.4));
+            self.elenco = Some(Elenco { nome: 0.8, fine: None });
+        }
+    }
+
+    /// «Ne dice uno in più, più piano degli altri»: un nome intero, dall’inizio.
+    pub(super) fn un_nome_in_piu(&mut self) {
+        self.filo = Voce::nuova(self.sr, SEME_DEL_NOME, 76.0, VOCE_DEI_NOMI.scala, 0.48, VOCE_DEI_NOMI.soffio);
+        self.filo_shift.verso(VOCE_DEI_NOMI.shift, 0.0, self.sr);
+        self.filo_g.verso(db(LIV_ELENCO + PIU_VICINA + PIU_PIANO), 0.02, self.sr);
+        self.dopo(0.85, Azione::Filo(0.0, 0.1));
+    }
+
+    pub(super) fn passo_elenco(&mut self, dt: f32) {
+        let Some(mut e) = self.elenco else { return };
+        e.nome -= dt;
+        e.fine = e.fine.map(|f| f - dt);
+        if e.fine.is_some_and(|f| f <= 0.0) {
+            self.elenco = None;
+            self.filo_g.verso(0.0, 0.5, self.sr);
+            return;
+        }
+        if e.nome <= 0.0 {
+            e.nome += PASSO_DEI_NOMI;
+            self.suona(colpi::tic(-400.0, self.sr), Bus::Casco, -32.0, 0.0, 0.0);
+        }
+        self.elenco = Some(e);
+    }
+
     /// L’anello del Piccolo: la voce giovane che «gira su se stessa», quattro secondi che
     /// ricominciano uguali, cinque giri o finché si parla con lei (§5.3).
     fn avvia_anello(&mut self, voce: Profilo) {
@@ -1029,6 +1233,7 @@ impl Mondo {
         self.anello = Some(Anello {
             voce,
             seme: 0x91C0,
+            giri: 0,
             prossimo: if registrato { VOCI_DOPO_ECO } else { 1.2 },
             // cinque giri: il quinto finisce prima che ne cominci un sesto
             restano: 1.2 + 5.0 * GIRO_DELL_ANELLO - 0.5,
@@ -1043,6 +1248,22 @@ impl Mondo {
         let Some(mut a) = self.anello else { return };
         a.prossimo -= dt;
         a.restano -= dt;
+        if a.registrato {
+            // quando la registrazione deve finire, finisce con il giro che suona; e con la protezione vitale la tuta chiude
+            // i canali: il giro che si sta dicendo finisce, e non ne comincia un altro
+            let finisce = a.chiudi == Some(Chiusura::Subito) || (a.chiudi.is_none() && a.giri > 0 && self.protezione);
+            if finisce && !self.voci_nave.viva() {
+                self.ferma_anello();
+                return;
+            }
+            // un giro nuovo non parla sopra nessuno (revisione 44, REG-7). Il primo, e la mezza domanda che chiude, nel
+            // testo vengono prima del racconto che li segue: aspettano soltanto le prese che stanno prima di loro
+            let presto = a.giri == 0 || a.chiudi.is_some();
+            let william = if presto { self.racconto.occupato() } else { self.racconto.parla() };
+            if william || (!presto && self.voci_nave.fila_in_corso()) || self.voci_radio.viva() || (a.prossimo <= 0.0 && self.voci_nave.viva()) {
+                a.prossimo = a.prossimo.max(racconto::PAUSA);
+            }
+        }
         if a.prossimo > 0.0 {
             self.anello = Some(a);
             return;
@@ -1069,6 +1290,7 @@ impl Mondo {
         }
         if a.registrato && (a.restano > 0.0 || a.in_dialogo) {
             self.voci_nave.subito(Pezzo::Nv08);
+            a.giri += 1;
             a.prossimo += GIRO_DELL_ANELLO;
             self.anello = Some(a);
         } else if a.restano > 0.0 || a.in_dialogo {
@@ -1291,12 +1513,14 @@ impl Mondo {
                 self.suona(c, Bus::Ossa, -14.0, 0.0, 1.4);
             }
             "groviglio_prende" => {
-                // «Un filamento mi trova il fianco»; mi strappo via, scalcio
+                // «Un filamento mi trova il fianco»; mi strappo via, scalcio. Alla caviglia, nella fuga, mi tira indietro: un
+                // colpo solo, i calci vengono quando mi strappo
+                let calci = if e.cosa.as_deref() == Some("caviglia") { 1 } else { 3 };
                 for t in [0.0, 0.25] {
                     let c = colpi::frustata(&mut self.caso, sr);
                     self.suona(c, Bus::Esterno, -14.0, 0.4, t);
                 }
-                for (k, t) in [0.45, 0.8, 1.15].into_iter().enumerate() {
+                for (k, t) in [0.45, 0.8, 1.15].into_iter().take(calci).enumerate() {
                     let c = colpi::stivale(k != 1, &mut self.caso, sr);
                     self.suona(c, Bus::Ossa, -8.0, 0.0, t);
                 }
@@ -1386,10 +1610,6 @@ impl Mondo {
                 }
             }
             "venature_verdi" => self.suona(colpi::soffio_vetroso(sr), Bus::Esterno, -24.0, 0.0, 0.0),
-            "terminale" => {
-                let c = colpi::sfrigolio(&mut self.caso, sr);
-                self.suona(c, Bus::Esterno, -22.0, 0.2, 0.0);
-            }
             "archivio_saluta" => {
                 // lo scomparto si apre «piano, come una mano»
                 let c = colpi::pietra(&mut self.caso, sr);
@@ -1399,7 +1619,7 @@ impl Mondo {
                 // il terminale sfrigola; la scintilla dell’ultimo pilastro, «più forte delle
                 // altre», e il suo ronzio che muore
                 let c = colpi::sfrigolio(&mut self.caso, sr);
-                self.suona(c, Bus::Esterno, -20.0, 0.2, 0.0);
+                self.suona(c, Bus::Esterno, -18.0, 0.2, 0.0);
                 let c = colpi::scarica(&mut self.caso, sr);
                 self.suona(c, Bus::Esterno, -14.0, -0.3, 0.9);
             }
@@ -1452,16 +1672,27 @@ impl Mondo {
                 let c = colpi::polvere(&mut self.caso, sr);
                 self.suona(c, Bus::Esterno, -24.0, 0.0, 1.5);
             }
-            "voce_dei_nomi" => {
-                // la voce bassa che torna; «Poi l’elenco finisce, e la voce, dopo una pausa,
-                // ne dice uno in più, più piano degli altri»
-                self.filo_per(Profilo { shift: 60.0, ..voce(78.0, 0.7) }, 8.0, 0.5, LIV_FILO + 2.0);
-                for k in 0..11 {
-                    self.suona(colpi::tic(-400.0, sr), Bus::Casco, -32.0, 0.0, 0.8 + k as f32 * 0.68);
-                }
-                self.filo_per(Profilo { shift: 60.0, ..voce(76.0, 0.6) }, 1.2, 9.8, LIV_FILO - 6.0);
+            // comincia con lo stato (`voce_dei_nomi`, qui sopra): va avanti finché si resta lì
+            "voce_dei_nomi" => {}
+            "voce_ascoltata" => {
+                // «Poi l’elenco finisce, e la voce, dopo una pausa, ne dice uno in più, più piano degli altri. Il
+                // traduttore scrive la sua riga di sempre»
+                let (fine, nome) = if self.racconto.occupato() { NOMI_CON_WILLIAM } else { NOMI_DA_SOLI };
+                self.elenco = Some(Elenco { nome: self.elenco.map_or(0.3, |e| e.nome), fine: Some(fine) });
+                self.brusio.guadagno.verso(self.brusio_base * db(BRUSIO_IN_ASCOLTO), 1.5, sr);
+                self.dopo(nome + 1.6, Azione::Brusio(self.brusio_base, 3.0));
+                self.dopo(0.5, Azione::Filo(db(LIV_ELENCO + PIU_VICINA), 1.5));
+                self.dopo(nome, Azione::Nome);
+                self.suona(colpi::tic(-400.0, sr), Bus::Casco, -32.0, 0.0, nome + 1.1);
                 self.fiato.ascolto = true;
-                self.dopo(11.0, Azione::Ascolto(false));
+                self.dopo(nome + 1.6, Azione::Ascolto(false));
+            }
+            "voce_taciuta" => {
+                // «Sotto di me, nella gola, la voce dei nomi tace a metà di un nome»: dal vestibolo la si sente ancora un
+                // attimo, più lontana, e si interrompe di colpo
+                self.voce_del_filo(&VOCE_DEI_NOMI);
+                self.filo_g.verso(db(LIV_ELENCO - 8.0), 0.1, sr);
+                self.dopo(0.9, Azione::Filo(0.0, 0.03));
             }
             "casco_tolto" => {
                 // «Mi strappo il casco prima che la pressione sia pareggiata»: un colpo d’aria,

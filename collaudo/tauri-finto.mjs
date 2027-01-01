@@ -7,6 +7,7 @@
 //   rete      { attesa, versione, note, errore, pezzi, ogni }: che cosa risponde il canale degli aggiornamenti, dopo quanti
 //             millisecondi (null: quando lo dice risponde()), e in quanti pezzi, uno ogni quanto, arriva il pacchetto
 //   schermo   a tutto schermo, sì o no
+//   suono     { racconto, parlato }: se William parla, e se parla qualcuno; e comandi, quelli che la pagina ha mandato al motore audio
 //   fatti     quante volte: cercate, scaricate, finite, installate, uscite, distrutta; e chiuse, le risorse lasciate
 //   chiudi()  la X della finestra
 // I salvataggi stanno nella memoria del browser, con le stesse chiavi dello sviluppo.
@@ -23,6 +24,7 @@ export const tauriFinto = ({ disco = null, rete = {} } = {}) => `
     disco: ${JSON.stringify(disco)},
     rete: { attesa: 0, versione: null, note: "", errore: null, pezzi: 20, ogni: 50, ...${JSON.stringify(rete)} },
     schermo: true,
+    suono: { racconto: false, parlato: false, comandi: [] },
     fatti: { cercate: 0, scaricate: 0, finite: 0, installate: 0, uscite: 0, distrutta: 0, chiuse: [] },
     ignoti: [],
     risponde() {},
@@ -34,8 +36,8 @@ export const tauriFinto = ({ disco = null, rete = {} } = {}) => `
     info_sistema: () => ({ sistema: "windows", architettura: "x86_64", versione_app: "0", webview: "finta", grafica_compatibile: false, prova: null }),
     tempo_avvio: () => 1,
     audio_mondo_avvia: () => ({ avvio_ms: 1 }),
-    audio_mondo_stato: () => ({ racconto: false, livello_db: -60 }),
-    audio_mondo: () => null,
+    audio_mondo_stato: () => ({ racconto: f.suono.racconto, parlato: f.suono.parlato, livello_db: -60 }),
+    audio_mondo: (a) => { f.suono.comandi.push(a.comando); return null; },
     finale_voci: () => false,
     salvataggi_cartella: () => "una cartella finta",
     salvataggi_elenco: async () => {

@@ -123,7 +123,8 @@ pub enum Pezzo {
     Nv03,
     Nv03b,
     Nv03c,
-    Nv04,
+    Nv04p1,
+    Nv04p2,
     Nv05,
     Nv05b,
     Nv06,
@@ -136,7 +137,8 @@ pub enum Pezzo {
     Nv10,
     Nv11,
     Nv11b,
-    Nv12,
+    Nv12p1,
+    Nv12p2,
     Nv12b,
     Nv12c,
     Nv13,
@@ -144,7 +146,10 @@ pub enum Pezzo {
     Nv14,
     Nv14b,
     Nv14c,
-    Nv15,
+    Nv15p1,
+    Nv15p2,
+    Nv15p3,
+    Nv15p4,
     /// la voce di servizio (documento 35, §11): la tuta e il gioco che parlano a chi gioca, «Kira» di Google;
     /// una parte per file (`strumenti/audio/taglia_servizio.py`), in fila con le voci della nave, asciutta
     Sv01,
@@ -390,13 +395,14 @@ pub const REGISTRI_FP: [(&str, Pezzo); 0] = [];
 
 /// Le battute delle voci della nave e i loro file: il nome senza «.mp3» è quello che manda il
 /// ponte (`VOCI_NAVE` in ponte.py).
-pub const BATTUTE_NV: [(Pezzo, &str); 27] = [
+pub const BATTUTE_NV: [(Pezzo, &str); 32] = [
     (Pezzo::Nv01, "NV-01-senza-ruolo.mp3"),
     (Pezzo::Nv02, "NV-02-capitano.mp3"),
     (Pezzo::Nv03, "NV-03-carico.mp3"),
     (Pezzo::Nv03b, "NV-03b-carico-gole.mp3"),
     (Pezzo::Nv03c, "NV-03c-carico-deve.mp3"),
-    (Pezzo::Nv04, "NV-04-bordo.mp3"),
+    (Pezzo::Nv04p1, "NV-04-bordo-1.mp3"),
+    (Pezzo::Nv04p2, "NV-04-bordo-2.mp3"),
     (Pezzo::Nv05, "NV-05-botanico.mp3"),
     (Pezzo::Nv05b, "NV-05b-botanico-profondo.mp3"),
     (Pezzo::Nv06, "NV-06-medico.mp3"),
@@ -409,7 +415,8 @@ pub const BATTUTE_NV: [(Pezzo, &str); 27] = [
     (Pezzo::Nv10, "NV-10-scriba.mp3"),
     (Pezzo::Nv11, "NV-11-custode.mp3"),
     (Pezzo::Nv11b, "NV-11b-custode-profondo.mp3"),
-    (Pezzo::Nv12, "NV-12-ingegnere.mp3"),
+    (Pezzo::Nv12p1, "NV-12-ingegnere-1.mp3"),
+    (Pezzo::Nv12p2, "NV-12-ingegnere-2.mp3"),
     (Pezzo::Nv12b, "NV-12b-ingegnere-profondo.mp3"),
     (Pezzo::Nv12c, "NV-12c-ingegnere-gole.mp3"),
     (Pezzo::Nv13, "NV-13-archivista.mp3"),
@@ -417,7 +424,10 @@ pub const BATTUTE_NV: [(Pezzo, &str); 27] = [
     (Pezzo::Nv14, "NV-14-lastra.mp3"),
     (Pezzo::Nv14b, "NV-14b-cilindro.mp3"),
     (Pezzo::Nv14c, "NV-14c-stele.mp3"),
-    (Pezzo::Nv15, "NV-15-ultima-voce.mp3"),
+    (Pezzo::Nv15p1, "NV-15-ultima-voce-1.mp3"),
+    (Pezzo::Nv15p2, "NV-15-ultima-voce-2.mp3"),
+    (Pezzo::Nv15p3, "NV-15-ultima-voce-3.mp3"),
+    (Pezzo::Nv15p4, "NV-15-ultima-voce-4.mp3"),
 ];
 
 /// Le battute dell’Anziano con la voce e i loro file: il nome dopo «AN-nn-», senza «.mp3», è quello che manda il
@@ -649,7 +659,7 @@ pub const VOCI_SV: [(Pezzo, &str); 146] = [
 ];
 
 impl Pezzo {
-    pub const TUTTI: [Pezzo; 242] = [
+    pub const TUTTI: [Pezzo; 247] = [
         Pezzo::M1a,
         Pezzo::M1b,
         Pezzo::S2,
@@ -680,7 +690,8 @@ impl Pezzo {
         Pezzo::Nv03,
         Pezzo::Nv03b,
         Pezzo::Nv03c,
-        Pezzo::Nv04,
+        Pezzo::Nv04p1,
+        Pezzo::Nv04p2,
         Pezzo::Nv05,
         Pezzo::Nv05b,
         Pezzo::Nv06,
@@ -693,7 +704,8 @@ impl Pezzo {
         Pezzo::Nv10,
         Pezzo::Nv11,
         Pezzo::Nv11b,
-        Pezzo::Nv12,
+        Pezzo::Nv12p1,
+        Pezzo::Nv12p2,
         Pezzo::Nv12b,
         Pezzo::Nv12c,
         Pezzo::Nv13,
@@ -701,7 +713,10 @@ impl Pezzo {
         Pezzo::Nv14,
         Pezzo::Nv14b,
         Pezzo::Nv14c,
-        Pezzo::Nv15,
+        Pezzo::Nv15p1,
+        Pezzo::Nv15p2,
+        Pezzo::Nv15p3,
+        Pezzo::Nv15p4,
         Pezzo::An04,
         Pezzo::An05,
         Pezzo::An06,
@@ -931,6 +946,16 @@ impl Pezzo {
             Pezzo::Lv02a => -7.89,
             Pezzo::Lv02b => -1.44,
             Pezzo::Lv02c => -7.66,
+            // le tre della nave divise per far posto a William: lo scarto di ogni parte dall’intero, così «più piano»
+            // resta più piano (lo stampa `strumenti/audio/voci_nave.py`)
+            Pezzo::Nv04p1 => 0.99,
+            Pezzo::Nv04p2 => -1.66,
+            Pezzo::Nv12p1 => 0.36,
+            Pezzo::Nv12p2 => 0.09,
+            Pezzo::Nv15p1 => -0.64,
+            Pezzo::Nv15p2 => -1.08,
+            Pezzo::Nv15p3 => 1.25,
+            Pezzo::Nv15p4 => -1.08,
             _ => 0.0,
         }
     }
@@ -940,11 +965,12 @@ impl Pezzo {
         VOCI_YU.iter().any(|(p, _)| *p == self)
     }
 
-    /// Una parte di una battuta di Yusuf che continua la frase di prima (b, c), o una parte della scatola nera (anche la
+    /// Una parte di una battuta di Yusuf o della nave che continua la frase di prima, o una parte della scatola nera (anche la
     /// prima: dopo William non deve aspettare la pausa lunga): dopo la parte di prima entra subito,
     /// perché il silenzio fra le due frasi ce l’hanno già i file; dopo il racconto di William, con la sua pausa.
     pub fn segue(self) -> bool {
-        matches!(self, Pezzo::Yu01b | Pezzo::Yu02b | Pezzo::Yu03b | Pezzo::Yu04b | Pezzo::Yu05b | Pezzo::Yu05c | Pezzo::Yu07b | Pezzo::Yu08b | Pezzo::Lv02a | Pezzo::Lv02b | Pezzo::Lv02c)
+        matches!(self, Pezzo::Yu01b | Pezzo::Yu02b | Pezzo::Yu03b | Pezzo::Yu04b | Pezzo::Yu05b | Pezzo::Yu05c | Pezzo::Yu07b | Pezzo::Yu08b | Pezzo::Lv02a | Pezzo::Lv02b | Pezzo::Lv02c
+            | Pezzo::Nv04p2 | Pezzo::Nv12p2 | Pezzo::Nv15p2 | Pezzo::Nv15p3 | Pezzo::Nv15p4)
     }
 
     /// Una voce che ha già nel file la sua radio o il suo nastro (Yusuf, la scatola nera di L.V.): esce
@@ -1403,6 +1429,23 @@ impl Lettore {
         self.voci.iter().any(|v| !v.morente) || !self.attese.is_empty()
     }
 
+    /// Il file che suona senza sfumare via (per le prove).
+    pub fn in_voce(&self) -> Option<&'static str> {
+        self.voci.iter().find(|v| !v.morente).map(|v| v.r.pezzo.file().1)
+    }
+
+    /// Per le prove: aspetta che i file chiesti siano decodificati. Nel programma ci vuole qualche decimo di secondo.
+    pub fn aspetta_i_file(&mut self) {
+        for _ in 0..20_000 {
+            let Some(b) = self.biblioteca.as_mut() else { return };
+            b.aggiorna();
+            if !self.attese.iter().any(|(r, _)| matches!(b.caselle.get(&r.pezzo), Some(Casella::InCorso))) {
+                return;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+    }
+
     pub fn suona(&self, p: Pezzo) -> bool {
         self.voci.iter().any(|v| v.r.pezzo == p && !v.morente && !v.ceduta)
     }
@@ -1679,5 +1722,38 @@ mod prove {
             std::thread::sleep(std::time::Duration::from_millis(5));
         }
         assert!(a2.upgrade().is_none(), "il pezzo della voce finita dovrebbe essere liberato");
+    }
+
+    /// Una battuta divisa in parti suona come quando era intera: ogni parte ha il guadagno che aveva lì dentro.
+    #[test]
+    fn le_parti_di_una_battuta_tengono_i_loro_livelli() {
+        let radice = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../audio/musica-ia");
+        let gruppi: [&[Pezzo]; 3] =
+            [&[Pezzo::Nv04p1, Pezzo::Nv04p2], &[Pezzo::Nv12p1, Pezzo::Nv12p2], &[Pezzo::Nv15p1, Pezzo::Nv15p2, Pezzo::Nv15p3, Pezzo::Nv15p4]];
+        for parti in gruppi {
+            let pcm: Vec<Pcm> = parti.iter().map(|p| decodifica(&radice.join(p.file().0).join(p.file().1), true).unwrap()).collect();
+            let intero: Vec<i16> = pcm.iter().flat_map(|p| p.campioni.iter().copied()).collect();
+            let atteso = OBIETTIVO_DB - livello_del_parlato(pcm[0].sr, &intero).unwrap();
+            for (p, x) in parti.iter().zip(&pcm) {
+                let g = 20.0 * x.norma().log10() + p.livello_proprio();
+                assert!((g - atteso).abs() < 0.3, "{p:?}: {g:.2} dB, nella battuta intera {atteso:.2}");
+            }
+        }
+    }
+
+    /// La voce dei nomi segue la presa di William (regia.rs, `NOMI_CON_WILLIAM`): l’elenco finisce mentre lui tace, e il nome
+    /// in più si sente nella sua pausa. Se Leonardo la rifà, le pause si spostano.
+    #[test]
+    fn il_nome_in_piu_sta_in_una_pausa_della_presa_di_william() {
+        let (cartella, file) = Pezzo::della_presa("FU-024").unwrap().file();
+        let pcm = decodifica(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../audio/musica-ia").join(cartella).join(file), true).unwrap();
+        let forte = |da: f32, a: f32| {
+            let c = &pcm.campioni[(da * pcm.sr) as usize * 2..(a * pcm.sr) as usize * 2];
+            10.0 * (c.iter().map(|&v| (v as f32 / 32768.0).powi(2)).sum::<f32>() / c.len() as f32 + 1e-12).log10()
+        };
+        let (fine, nome) = super::super::regia::NOMI_CON_WILLIAM;
+        let (fine, nome) = (fine - super::super::racconto::SUBITO, nome - super::super::racconto::SUBITO);
+        assert!(forte(fine - 0.05, fine + 0.5) < -45.0, "l’elenco finisce mentre William parla ({:.0} dB)", forte(fine - 0.05, fine + 0.5));
+        assert!(forte(nome + 0.05, nome + 0.7) < -45.0, "il nome in più sta sotto le parole di William ({:.0} dB)", forte(nome + 0.05, nome + 0.7));
     }
 }

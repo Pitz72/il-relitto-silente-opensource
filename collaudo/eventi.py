@@ -106,7 +106,13 @@ DERIVATI = ("inizio", "stanza", "boccaporto", "rientro", "discesa", "groviglio_p
 
 # I rami: (nome, il percorso da cui partire, fin dove giocarlo, i comandi, gli eventi attesi).
 RAMI = (
-    ("la radio", "tutto.txt", lambda m: True, ["ascolta la radio"], ["radio"]),
+    ("la radio", "tutto.txt", lambda m: m.variabili.get("aggancio") == "fatto", ["ascolta la radio"], ["radio"]),
+    ("la voce dei nomi ascoltata", "vivi.txt",
+     lambda m: m.posizione_giocatore == "gola di mezzo" and m.variabili.get("fuga") == "iniziata",
+     ["ascolta la voce"], ["voce_ascoltata"]),
+    ("la caviglia e lo strappo", "vivi.txt",
+     lambda m: m.posizione_giocatore == "sala delle teche" and m.variabili.get("fuga") == "iniziata",
+     ["su"], ["groviglio_prende"]),
     ("il reattore toccato", "tutto.txt", lambda m: m.posizione_giocatore == "sala macchine",
      ["tocca il reattore"], ["reattore_toccato"]),
     ("il risuonatore toccato", "tutto.txt", lambda m: m.posizione_giocatore == "vestibolo delle gole",
@@ -344,6 +350,63 @@ def il_ponte_e_il_motore():
         aria = ora
     if strattoni != [(-2, -2, True), (-2, -2, True), (-2, -3, False)]:
         problemi.append(f"i tre strattoni al risuonatore: l'aria del comando, quella del turno e «costa ancora» sono {strattoni}")
+    return problemi
+
+
+def suoni_che_seguono_lo_stato():
+    """I suoni partono da quello che succede, non dal comando (revisione 44, PON-6 e PON-7): la cella posata per terra, la
+    radio senza nessuno a tiro, la scatola nera che ha già parlato, l'attrezzo che William non ha, o che non usa."""
+    problemi = []
+
+    def fino(percorso, dove):
+        ponte.rel_avvia(1)
+        for c in json.loads(ponte.rel_percorso(os.path.join(QUI, percorso)))["comandi"]:
+            if dove(ponte._mondo, c):
+                return
+            ponte.rel_comando(c)
+        problemi.append(f"il percorso {percorso} non passa più da dove serve: la prova non parte")
+
+    def prova(comando, *attesi):
+        eventi = json.loads(ponte.rel_comando(comando))["suono"]["eventi"]
+        mandati = [e["attrezzo"] if e["evento"] == "attrezzo" else e["evento"] for e in eventi]
+        guardati = {"multiscanner", "matrice", "sintonizzatore", "taglierina", "radio", "scatola_nera", "cella", "tacche", "groviglio_prende"}
+        if sorted(set(mandati) & guardati) != sorted(attesi):
+            problemi.append(f"«{comando}» manda {sorted(set(mandati) & guardati)}, attesi {sorted(attesi)}")
+
+    ponte.rel_avvia(1)                                          # sulla plancia, senza la tuta
+    for c in ("analizza la radio", "traduci la radio", "sintonizza la radio", "taglia la radio", "ascolta la radio",
+              "analizza il pippo", "analizza la nave aliena"):
+        prova(c)
+    fino("tutto.txt", lambda m, c: m.posizione_giocatore == "stiva")
+    prova("prendi la cella")
+    prova("posa la cella")
+    fino("tutto.txt", lambda m, c: c == "usa la cella di riserva")
+    prova("usa la cella di riserva", "cella")
+    fino("prova-atti-I-II.txt", lambda m, c: c == "stacca il risuonatore")
+    prova("analizza le gole", "multiscanner")
+    prova("traduci le gole", "matrice")
+    prova("sintonizza le gole")                                 # «Mi serve il Sintonizzatore»
+    prova("incidi le gole")                                     # «Sollevo la taglierina, poi mi fermo»
+    prova("stacca il risuonatore", "taglierina")
+    ponte.rel_comando("posa la taglierina")
+    prova("stacca il risuonatore")                              # «A mani nude non viene»
+    fino("tutto.txt", lambda m, c: m.posizione_giocatore == "serra morente")
+    prova("usa la taglierina sulla teca", "taglierina")         # «Il campo di stasi respinge il getto»
+    prova("firma la placca", "tacche", "taglierina")
+    prova("incidi la placca")                                   # «C'era spazio per un segno solo»
+    prova("ascolta la scatola nera", "scatola_nera")
+    prova("ascolta la scatola nera")
+    for strappo, attesi in (("strappa il groviglio", ()), ("taglia il groviglio", ("taglierina",))):
+        fino("tutto.txt", lambda m, c: m.posizione_giocatore == "sala delle teche" and m.variabili.get("fuga") == "iniziata")
+        if "taglierina" in ponte._mondo.inventario or not attesi:
+            prova(strappo, "groviglio_prende", *attesi)
+        else:
+            problemi.append("«tutto» arriva alla fuga senza la taglierina: il taglio della fibra non è provato")
+    # le parole che dicono al ponte che il groviglio lo ha preso ci sono ancora
+    storia = "".join(open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(os.path.dirname(STORIA), "*.fav")))
+    for p in ponte.PRESE_DEL_GROVIGLIO:
+        if p not in storia:
+            problemi.append(f"«{p}» non c'è più nei .fav: la presa del groviglio non manda il suo suono")
     return problemi
 
 
@@ -923,6 +986,11 @@ def main():
     for p in motore:
         print(f"     {p}")
 
+    suoni = suoni_che_seguono_lo_stato()
+    print(f"[{'NO' if suoni else 'OK'}] i suoni che seguono lo stato: la cella, la radio, la scatola nera, gli attrezzi, il groviglio, la placca")
+    for p in suoni:
+        print(f"     {p}")
+
     stato = frasi_di_stato()
     print(f"[{'NO' if stato else 'OK'}] le frasi che seguono lo stato: il bassorilievo inciso, la voce del piccolo, il sostegno, il Sintonizzatore, la cella nella fuga, la teca aperta e chiusa, la tuta, la voce dei nomi, l'apertura nella fuga, il piccolo per tutti, il nodo «prezzo», il sonaglio mostrato, il ritorno dell'eco, il groviglio tagliato, la firma sulla placca")
     for p in stato:
@@ -938,7 +1006,7 @@ def main():
         print()
         for nome, n in sorted(conta.items()):
             print(f"  {n:5}  {nome}")
-    sbagli = falliti + bool(frasi) + bool(rami) + bool(mai or ignoti) + bool(persi) + bool(perse) + bool(servizio) + bool(william) + bool(insieme) + bool(addio) + bool(motore) + bool(stato) + bool(divergenze)
+    sbagli = falliti + bool(frasi) + bool(rami) + bool(mai or ignoti) + bool(persi) + bool(perse) + bool(servizio) + bool(william) + bool(insieme) + bool(addio) + bool(motore) + bool(suoni) + bool(stato) + bool(divergenze)
     print(f"\nPercorsi: {len(percorsi)}; falliti: {falliti}. Eventi diversi: {len(conta)}; "
           f"eventi in tutto: {sum(conta.values())}.")
     return 1 if sbagli else 0

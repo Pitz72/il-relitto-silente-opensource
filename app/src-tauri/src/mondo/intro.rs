@@ -366,6 +366,9 @@ pub struct Uscita {
 }
 
 pub struct Intro {
+    /// «Voce di William: nessuna» vale anche qui: il suo registro di bordo non si sente, e la pagina ne mostra le parole (l’autore,
+    /// 1° gennaio 2027: «Sì, tace anche lì»; revisione 44, MUS-5)
+    pub senza_william: bool,
     sr: f32,
     dt: f32,
     caso: Caso,
@@ -396,6 +399,7 @@ impl Intro {
         // il vuoto: una sala enorme e fredda per il re
         sala.stanza(7.0, 3.0, 1.0, 2.0, 0.0);
         Intro {
+            senza_william: false,
             sr,
             dt: 1.0 / sr,
             caso: Caso::nuovo(seme ^ 0x1A7120),
@@ -474,6 +478,7 @@ impl Intro {
         match c {
             Cue::Nastro(liv, s) => self.nastro.g.verso(lin(liv), s, sr),
             Cue::Voce(da, a) => self.voce.avvia(Richiesta { pezzo: Pezzo::LV, da, a: Some(a), entra: 0.03, dopo: Dopo::Niente, incrocio: 0.0, esce: 0.2, livello: LIV_VOCE }),
+            Cue::Registro if self.senza_william => {}
             Cue::Registro => self.voce.avvia(Richiesta { pezzo: Pezzo::Wi01, da: 0.0, a: None, entra: 0.02, dopo: Dopo::Niente, incrocio: 0.0, esce: 0.0, livello: LIV_REGISTRO }),
             Cue::Messaggio => self.voce.avvia(Richiesta { pezzo: Pezzo::Yu09, da: 0.0, a: None, entra: 0.02, dopo: Dopo::Niente, incrocio: 0.0, esce: 0.0, livello: LIV_MESSAGGIO }),
             // da capo entra più piano della prima volta, e la copia che suonava esce nello stesso tempo: `avvia` da
@@ -638,6 +643,34 @@ mod prove {
             "durata": 147.0,
             "voce": [{"t": 11.75, "da": 0.05, "a": 13.45}, {"t": 50.0, "da": 51.4, "a": 62.3}]}"#;
         serde_json::from_str(json).expect("i momenti di prova sono scritti male")
+    }
+
+    #[test]
+    fn senza_la_voce_di_william_il_suo_registro_tace_e_yusuf_no() {
+        let mut d = momenti_di_prova();
+        d.registro = Some([49.0, 20.0]);
+        d.messaggio = Some([70.0, 10.0]);
+        for senza in [false, true] {
+            let mut f = Intro::nuovo(48000.0, 5);
+            let mut b = Biblioteca::nuova(std::path::PathBuf::from("non-esiste"));
+            for p in [Pezzo::Wi01, Pezzo::Yu09] {
+                b.inserisci(p, super::super::musica_file::Pcm::da_frame_con(48000.0, (0..5 * 48000).map(|n| { let v = 0.3 * (n as f32 * 0.05).sin(); (v, v) }), true));
+            }
+            f.voce.biblioteca = Some(b);
+            f.senza_william = senza;
+            f.avvia(&d);
+            f.t = 48.0;
+            f.prossimo = f.cue.iter().position(|(t, _)| *t >= 48.0).unwrap();
+            let mut sentito = Vec::new();
+            while f.t < 76.0 {
+                f.passo(480.0 / 48000.0);
+                let e: f32 = (0..480).map(|_| f.campione().voce.0.abs()).sum();
+                sentito.push((f.t, e > 1.0));
+            }
+            let parla = |da: f32, a: f32| sentito.iter().any(|(t, si)| *t > da && *t < a && *si);
+            assert_eq!(parla(49.0, 54.0), !senza, "il registro di William, senza la sua voce: {senza}");
+            assert!(parla(70.0, 75.0), "il messaggio di Yusuf si sente sempre");
+        }
     }
 
     #[test]

@@ -467,6 +467,7 @@ pub struct Finale {
     /// «Due lettere»: la ventola della tuta e il fiato, nel casco (con i due picchi della voce del casco)
     ventola: Ventola,
     fiato: Fiato,
+    fiato_g: Scorrevole,
     casco: [Biquad; 2],
     brusio: Brusio,
     brusio_g: Scorrevole,
@@ -499,6 +500,7 @@ impl Finale {
             re: Re::nuovo(sr, seme ^ 0x2E),
             ventola: Ventola::nuova(sr, seme ^ 0x7E0),
             fiato: Fiato::nuovo(sr, seme ^ 0xF1A7),
+            fiato_g: Scorrevole::nuovo(1.0),
             casco: [Biquad::picco(700.0, 1.2, 4.0, sr), Biquad::picco(1500.0, 2.0, 3.0, sr)],
             brusio: Brusio::nuovo(sr, seme ^ 0xB005),
             brusio_g: Scorrevole::nuovo(0.0),
@@ -542,10 +544,13 @@ impl Finale {
             self.ventola.giri.verso(1.0, 0.0, sr);
             self.fiato.acceso = false;
             self.fiato.riprendi();
+            self.fiato_g = Scorrevole::nuovo(1.0);
         } else {
-            // dopo il salto (alla chiusa) lui non respira più, e la ventola è ferma
+            // dopo il salto (alla chiusa) lui non respira più, e la ventola è ferma: anche il respiro cominciato sfuma, se
+            // no si sentiva ancora sulla nave vista da fuori (revisione 44, MUS-6)
             self.ventola.g.verso(0.0, 0.3, sr);
             self.fiato.acceso = false;
+            self.fiato_g.verso(0.0, 0.3, sr);
         }
         // la frase che si stava dicendo tace: dopo un salto non si riprende a metà
         self.voce.tace(0.15);
@@ -738,7 +743,7 @@ impl Finale {
             r += vr;
         }
         // la ventola della tuta e il fiato, al centro, nel casco
-        let k = self.ventola.campione() + self.fiato.campione() * db(LIV_FIATO);
+        let k = self.ventola.campione() + self.fiato.campione() * db(LIV_FIATO) * self.fiato_g.passo();
         if k != 0.0 {
             let k = self.casco[0].elabora(k, 0);
             let k = self.casco[1].elabora(k, 0);
@@ -987,6 +992,34 @@ mod prove {
         let mut senza = momenti_di_prova();
         senza.musica = None;
         assert!(!partitura(&senza).iter().any(|(_, c)| matches!(c, Cue::Musica(_) | Cue::MusicaDaCapo(_) | Cue::Livello(..) | Cue::MusicaEsce(_))));
+    }
+
+    #[test]
+    fn saltando_due_lettere_anche_il_respiro_cominciato_tace() {
+        // in qualunque momento si salti, sulla nave vista da fuori non si sente più respirare (revisione 44, MUS-6)
+        for k in 0..16 {
+            let mut d: DatiFinale = serde_json::from_str(r#"{"durata": 150.0, "ventola": 8.0, "respiro": 0.2, "trema": 100.0, "muove": 103.0}"#).unwrap();
+            let mut f = Finale::nuovo(48000.0, 11);
+            f.avvia(&d);
+            let suona = |f: &mut Finale, secondi: f32| {
+                let mut alto = 0.0f32;
+                for _ in 0..(secondi * 750.0) as usize {
+                    f.passo(64.0 / 48000.0);
+                    for _ in 0..64 {
+                        let u = f.campione().suoni;
+                        alto = alto.max(u.0.abs()).max(u.1.abs());
+                    }
+                }
+                20.0 * (alto + 1e-9).log10()
+            };
+            let prima = suona(&mut f, 1.0 + 0.45 * k as f32);
+            assert!(prima > -40.0, "la prova che lo scenario è quello vero: {prima:.1}");
+            d.da = 110.0;
+            f.avvia(&d);
+            suona(&mut f, 0.5);
+            let dopo = suona(&mut f, 4.0);
+            assert!(dopo < -75.0, "saltando a {:.1} s si sente ancora respirare: {dopo:.1} dBFS", 1.0 + 0.45 * k as f32);
+        }
     }
 
     #[test]

@@ -624,6 +624,11 @@ impl Musica {
         self.brano
     }
 
+    /// Il lettore della voce dell’Anziano (per le prove).
+    pub fn lettore_della_voce(&mut self) -> &mut Lettore {
+        self.voce.lettore()
+    }
+
     /// La voce dell’Anziano sta parlando: le prese di William che vengono dopo di lui aspettano.
     pub fn voce_viva(&self) -> bool {
         self.voce.viva()
@@ -979,6 +984,11 @@ impl Musica {
     /// sé (revisione 37, M13).
     pub fn taci_voce(&mut self, s: f32) {
         self.voce.tace(s);
+    }
+
+    /// F2 nel colloquio: la battuta dell’Anziano, da capo, fra `dopo` secondi. La musica resta dov’è.
+    pub fn ridici_voce(&mut self, p: Pezzo, dopo: f32) {
+        self.voce.dice(Some(p), dopo);
     }
 
     /// L’Anziano comincia a parlare: la musica entra piano, sulla scena del nodo. `voce`: la sua

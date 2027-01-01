@@ -67,8 +67,9 @@ test("le risposte dei dialoghi: la presa giusta per la risposta a schermo, nient
 
 test("i tasti: F2 ridice, ogni altro tasto zittisce, tranne Maiusc, Tab ed Esc (che zittisce soltanto se parla)", () => {
   const t = readFileSync(new URL("../src/gioco/tastiera.ts", import.meta.url), "utf8");
-  assert.match(t, /e\.key === "F2"[\s\S]{0,120}ridiciWilliam\(\)/);
+  // i tasti veri, con il motore che dice chi parla, li preme collaudo/pagina.mjs («voci»)
+  assert.match(t, /e\.key === "F2"[\s\S]{0,120}void ridici\(\)/);
   assert.match(t, /TASTI_MUTI = new Set\(\["Shift", "Control", "Alt", "AltGraph", "Meta", "CapsLock", "Tab", "Escape", "F2"\]\)/);
   assert.match(t, /if \(!TASTI_MUTI\.has\(e\.key\)\) void zittisciWilliam\(\)/);
-  assert.match(t, /parla \? void zittisciWilliam\(\) : altrimenti\(\)/);
+  assert.match(t, /if \(!parla\) return altrimenti\(\);\s+zittito = performance\.now\(\);\s+void zittisciWilliam\(\);/);
 });

@@ -73,7 +73,7 @@ export type ComandoMondo =
   | { tipo: "musica"; valore: "titoli" | "silenzio" }
   | { tipo: "sfuma"; valore: number }
   | { tipo: "inno"; valore: boolean }
-  | { tipo: "racconto"; valore: "ridici" | "zitto" | { anteprima: string } };
+  | { tipo: "racconto"; valore: "ridici" | "zitto" | "basta" | { anteprima: string } };
 
 /** I cursori e le opzioni del suono (mondo/mod.rs, `Mix`): i volumi da 0 a 1. */
 export interface MixMondo {
@@ -119,4 +119,6 @@ export interface IstantaneaMondo {
   voci: number;
   /** William sta parlando (documento 41) */
   racconto?: boolean;
+  /** qualcuno parla, o ha ancora qualcosa da dire in questo turno (la domanda del Piccolo non conta) */
+  parlato?: boolean;
 }

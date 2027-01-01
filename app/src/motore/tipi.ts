@@ -155,7 +155,13 @@ export interface StatiSuono {
   cassetta: "chiusa" | "aperta" | null;
   registro: "intonso" | "sfogliato" | null;
   tacche: "vergine" | "segnata" | null;
-  cella: boolean;
+  /** innestata nella tuta («usata»), o ancora in giro */
+  cella: "intera" | "usata";
+  /** le cose che William ha inciso, la placca di L.V., gli attrezzi che ha addosso, la scatola nera */
+  segnate: string[];
+  segno: string | null;
+  attrezzi: string[];
+  diario: string | null;
   /** il cilindro nella mano del Navarca e il sonaglio nel nido: al loro posto, o presi (le viste delle due stanze) */
   cilindro: "al suo posto" | "preso" | null;
   sonaglio: "al suo posto" | "preso" | null;

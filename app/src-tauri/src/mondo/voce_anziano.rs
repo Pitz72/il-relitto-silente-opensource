@@ -51,12 +51,6 @@ impl VoceAnziano {
         self.lettore.biblioteca = Some(Biblioteca::nuova(cartella));
     }
 
-    /// Per le prove: il suo lettore.
-    #[cfg(test)]
-    pub fn lettore(&mut self) -> &mut Lettore {
-        &mut self.lettore
-    }
-
     /// La battuta di un nodo, fra `dopo` secondi. Senza il suo file resta scritta, e nessuno la aspetta.
     pub fn dice(&mut self, voce: Option<Pezzo>, dopo: f32) {
         self.battuta = voce.filter(|p| self.lettore.disponibile(&[*p]));
@@ -81,6 +75,11 @@ impl VoceAnziano {
     pub fn annulla(&mut self) {
         self.battuta = None;
         self.parlava = false;
+    }
+
+    /// Il suo lettore (per le prove).
+    pub fn lettore(&mut self) -> &mut Lettore {
+        &mut self.lettore
     }
 
     /// In questo istante parla (o la sua frase sta per partire).

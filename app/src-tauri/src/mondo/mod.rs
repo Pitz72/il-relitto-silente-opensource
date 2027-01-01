@@ -63,7 +63,7 @@ use stanze::{Specie, Stanza};
 use voce::Voce;
 use voci_nave::VociNave;
 use racconto::Racconto;
-use musica_file::Pezzo;
+use musica_file::{Lettore, Pezzo};
 
 pub use interfaccia::Gesto;
 pub use livelli::Livelli;
@@ -188,10 +188,12 @@ pub enum Comando {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum AzioneRacconto {
-    /// F2: le prese dell’ultimo turno, da capo
+    /// F2, e il pulsante «ridici»: le voci da capo; prima quelle interrotte andando avanti, poi quelle dell’ultimo turno
     Ridici,
-    /// un tasto, Esc: tace di colpo
+    /// un tasto, Esc: William tace di colpo
     Zitto,
+    /// il pulsante «basta»: chiunque stia parlando tace
+    Basta,
     /// una risposta di un dialogo sotto il mouse: la sigla della sua presa
     Anteprima(String),
 }
@@ -239,6 +241,8 @@ pub struct StatoMondo {
     voci: AtomicU32,
     /// William sta parlando (documento 41): con Esc la pagina lo zittisce, invece di aprire la pausa
     racconto: AtomicBool,
+    /// qualcuno parla, o ha ancora qualcosa da dire in questo turno: il pulsante «ridici» diventa «basta»
+    parlato: AtomicBool,
 }
 
 #[derive(Serialize, Clone, Debug)]
@@ -250,6 +254,7 @@ pub struct Istantanea {
     pub protezione: bool,
     pub voci: u32,
     pub racconto: bool,
+    pub parlato: bool,
 }
 
 impl StatoMondo {
@@ -261,6 +266,7 @@ impl StatoMondo {
             protezione: self.protezione.load(Ordering::Relaxed),
             voci: self.voci.load(Ordering::Relaxed),
             racconto: self.racconto.load(Ordering::Relaxed),
+            parlato: self.parlato.load(Ordering::Relaxed),
         }
     }
 }
@@ -313,12 +319,23 @@ struct Anello {
     /// i secondi al prossimo giro, e quelli che restano all’anello
     prossimo: f32,
     restano: f32,
+    /// i giri fatti da quando la sua domanda è a schermo
+    giri: u32,
     /// finché si parla con l’eco, l’anello non si ferma
     in_dialogo: bool,
     /// il giro è la voce registrata (documento 35), non il filo
     registrato: bool,
     /// come finisce, quando il dialogo lo dice: «taciuto» e «arrivati»
     chiudi: Option<Chiusura>,
+}
+
+/// La voce dei nomi nella fuga (fuga.fav, U2; documento 10, §5.3).
+#[derive(Clone, Copy, Debug)]
+struct Elenco {
+    /// i secondi al prossimo nome: a ognuno il traduttore fa un tic
+    nome: f32,
+    /// i secondi alla fine dell’elenco: c’è solo per chi si ferma ad ascoltarlo
+    fine: Option<f32>,
 }
 
 /// Come si chiude l’anello del Piccolo nel dialogo (equipaggio.fav).
@@ -337,6 +354,63 @@ struct DopoLeVoci {
     brusio: bool,
     ascolto: bool,
     fruscio: bool,
+}
+
+/// Le voci di un turno, nell’ordine del testo: il racconto di William, la nave con la voce di servizio, la radio e il
+/// nastro, la battuta dell’Anziano. Servono a F2 e al pulsante «ridici». I posti si prendono una volta sola: il turno
+/// arriva nel thread audio.
+#[derive(Default)]
+struct VociDelTurno {
+    prese: Vec<Pezzo>,
+    poi: Vec<racconto::Poi>,
+    nave: Vec<Pezzo>,
+    radio: Vec<Pezzo>,
+    anziano: Option<Pezzo>,
+    /// fra quante mosse si dimenticano (soltanto quelle interrotte)
+    mosse: u8,
+}
+
+impl VociDelTurno {
+    fn nuove() -> Self {
+        let posti = 16;
+        VociDelTurno {
+            prese: Vec::with_capacity(posti),
+            poi: Vec::with_capacity(posti),
+            nave: Vec::with_capacity(posti),
+            radio: Vec::with_capacity(posti),
+            anziano: None,
+            mosse: 0,
+        }
+    }
+
+    fn svuota(&mut self) {
+        self.prese.clear();
+        self.poi.clear();
+        self.nave.clear();
+        self.radio.clear();
+        self.anziano = None;
+        self.mosse = 0;
+    }
+
+    fn vuote(&self) -> bool {
+        self.prese.is_empty() && self.poi.is_empty() && self.nave.is_empty() && self.radio.is_empty() && self.anziano.is_none()
+    }
+
+    /// Le stesse voci di un altro turno.
+    fn come(&mut self, v: &VociDelTurno) {
+        self.svuota();
+        metti(&mut self.prese, v.prese.iter().copied());
+        metti(&mut self.poi, v.poi.iter().copied());
+        metti(&mut self.nave, v.nave.iter().copied());
+        metti(&mut self.radio, v.radio.iter().copied());
+        self.anziano = v.anziano;
+    }
+}
+
+/// Mette in `v` quello che ci sta, senza chiedere altra memoria.
+fn metti<T>(v: &mut Vec<T>, cose: impl Iterator<Item = T>) {
+    let liberi = v.capacity() - v.len();
+    v.extend(cose.take(liberi));
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -369,6 +443,8 @@ enum Azione {
     Musica(Brano),
     /// chi parla nel filo, da adesso (il Sintonizzatore, §5.3)
     Voce(Profilo),
+    /// la voce dei nomi ne dice uno in più (§5.3)
+    Nome,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -445,6 +521,7 @@ pub struct Mondo {
     filo_shift: Scorrevole,
     /// l’anello del Piccolo: quattro secondi che ricominciano uguali
     anello: Option<Anello>,
+    elenco: Option<Elenco>,
     /// le voci della nave (documento 35), registrate: al posto del filo, quando ci sono i file
     voci_nave: VociNave,
     /// la voce di William (documento 41): il racconto, letto da Leonardo Tomassetti
@@ -460,6 +537,13 @@ pub struct Mondo {
     /// fra quanti secondi entrano le voci rimaste nel turno (`VOCI_DOPO`, o quello che ha detto il ponte)
     voci_ritardo: f32,
     dopo_le_voci: DopoLeVoci,
+    /// a schermo c’è la domanda del Piccolo: lo dice il ponte, che in quel turno manda la sua battuta
+    piccolo_a_schermo: bool,
+    /// le voci dell’ultimo turno che ne aveva, e quelle che chi gioca ha interrotto andando avanti: per F2
+    voci_ultime: VociDelTurno,
+    voci_interrotte: VociDelTurno,
+    /// quelle interrotte sono state appena ridette: la prossima volta toccano le altre
+    interrotte_ridette: bool,
     fondo: Fondo,
     fondo_mul: Scorrevole,
     /// i colpi di un momento con un’animazione sua (la mappa stellare): interi finché il momento dura, e al
@@ -491,6 +575,9 @@ pub struct Mondo {
     w_guscio: Scorrevole,
     w_cuffia: Scorrevole,
     w_em: Scorrevole,
+    /// la strada delle voci registrate della nave: nella cuffia come il brusio, ma la protezione vitale non la chiude
+    /// (revisione 44, REG-4: l’eco che la faceva scattare restava muta)
+    w_voci: Scorrevole,
     w_casco: Scorrevole,
     w_ossa: Scorrevole,
     w_fruscio: Scorrevole,
@@ -538,6 +625,10 @@ pub struct Mondo {
     tetto_servizio: Inseguitore,
     /// e quello dell’Anziano (voce_anziano.rs, LIVELLO)
     tetto_anziano: Inseguitore,
+    /// lo stesso per Yusuf, L.V. e le voci dell’intro, con i suoni o la dinamica ridotti
+    tetto_radio: Inseguitore,
+    /// i picchi del mondo e della musica, con i suoni intensi ridotti
+    tetto_mondo: Inseguitore,
     fermo: bool,
     /// fermo e muto, ha lasciato i pezzi decodificati (revisione 37, M15)
     sgombro: bool,
@@ -611,6 +702,7 @@ impl Mondo {
             spostatore: Spostatore::nuovo(sr),
             filo_shift: Scorrevole::nuovo(0.0),
             anello: None,
+            elenco: None,
             voci_nave: VociNave::nuove(sr),
             racconto: Racconto::nuovo(sr),
             voci_radio: VociNave::nuove(sr),
@@ -618,6 +710,10 @@ impl Mondo {
             voci_turno: Vec::with_capacity(16),
             voci_ritardo: 0.0,
             dopo_le_voci: DopoLeVoci::default(),
+            piccolo_a_schermo: false,
+            voci_ultime: VociDelTurno::nuove(),
+            voci_interrotte: VociDelTurno::nuove(),
+            interrotte_ridette: false,
             fondo: Fondo::nuovo(sr, seme ^ 0xF0),
             fondo_mul: Scorrevole::nuovo(1.0),
             momento_g: Scorrevole::nuovo(1.0),
@@ -646,6 +742,7 @@ impl Mondo {
             w_guscio: Scorrevole::nuovo(0.0),
             w_cuffia: Scorrevole::nuovo(0.0),
             w_em: Scorrevole::nuovo(0.0),
+            w_voci: Scorrevole::nuovo(0.0),
             w_casco: Scorrevole::nuovo(0.0),
             w_ossa: Scorrevole::nuovo(0.0),
             w_fruscio: Scorrevole::nuovo(0.0),
@@ -687,6 +784,8 @@ impl Mondo {
             tetto_william: Inseguitore::nuovo(0.0008, 0.12, sr),
             tetto_servizio: Inseguitore::nuovo(0.0008, 0.12, sr),
             tetto_anziano: Inseguitore::nuovo(0.0008, 0.12, sr),
+            tetto_radio: Inseguitore::nuovo(0.0008, 0.12, sr),
+            tetto_mondo: Inseguitore::nuovo(0.0008, 0.12, sr),
             fermo: false,
             sgombro: false,
             cammina: false,
@@ -717,6 +816,38 @@ impl Mondo {
     /// William, l’Anziano, Yusuf e L.V., la nave e la voce di servizio.
     pub fn parla_qualcuno(&self) -> bool {
         self.racconto.parla() || self.musica.voce_attiva() || self.voci_radio.occupate() || self.voci_nave.occupate()
+    }
+
+    /// Qualcuno parla, o parlerà in questo turno. La domanda del Piccolo non conta: gira finché non le si risponde.
+    fn si_parla(&self) -> bool {
+        self.racconto.parla() || self.musica.voce_attiva() || self.voci_radio.occupate() || self.voci_nave.fila_in_corso()
+    }
+
+    fn lettori_delle_voci(&mut self) -> [&mut Lettore; 6] {
+        let [nave, tuta] = self.voci_nave.lettori();
+        let [radio, computer] = self.voci_radio.lettori();
+        [self.racconto.lettore(), nave, tuta, radio, computer, self.musica.lettore_della_voce()]
+    }
+
+    /// Per la prova delle partite (examples/prova_partite.rs): manda avanti il mondo di `n` campioni facendo scorrere
+    /// soltanto le voci, e dice i file di chi si sente: William, la nave, la tuta, la radio, l’Anziano. Quello che sta
+    /// sfumando non conta. I comandi e la regia sono quelli veri; i suoni sintetizzati non si calcolano, e un’ora di
+    /// partita passa in pochi secondi.
+    pub fn avanti_con_le_voci(&mut self, n: usize, dt: f64) -> [Option<&'static str>; 6] {
+        while let Ok(c) = self.rx.try_recv() {
+            self.comando(c);
+        }
+        self.lettori_delle_voci().into_iter().for_each(Lettore::aspetta_i_file);
+        self.passo_blocco(n as f32 * dt as f32);
+        self.lettori_delle_voci().into_iter().for_each(Lettore::aspetta_i_file);
+        for l in self.lettori_delle_voci() {
+            for _ in 0..n {
+                l.campione();
+            }
+        }
+        // i colpi non si calcolano: si tolgono, che non riempiano la lista
+        self.colpi.clear();
+        self.lettori_delle_voci().map(|l| l.in_voce())
     }
 
     /// Fermo e muto, il mondo lascia quello che aveva decodificato: i brani, le voci, le prese, il tema
@@ -807,6 +938,7 @@ impl Mondo {
             Comando::Intro(Some(d)) => {
                 // il mondo e la musica del menu tacciono: nell'intro si ascolta una registrazione
                 self.musica.avvia(Brano::Silenzio);
+                self.intro.senza_william = !self.racconto.accesa;
                 self.intro.avvia(&d);
             }
             Comando::Intro(None) => self.intro.ferma(0.8),
@@ -842,8 +974,9 @@ impl Mondo {
                 }
             }
             Comando::Racconto(a) => match a {
-                AzioneRacconto::Ridici => self.racconto.ridici(),
+                AzioneRacconto::Ridici => self.ridici(),
                 AzioneRacconto::Zitto => self.racconto.zitto(),
+                AzioneRacconto::Basta => self.basta(),
                 AzioneRacconto::Anteprima(sigla) => {
                     // mai sopra chi sta parlando, come nel Viaggiatore: nemmeno sopra gli altri, o prima che comincino
                     // (l’Anziano parla anche per mezzo minuto, con le risposte già sotto il mouse). La domanda del
@@ -921,6 +1054,7 @@ impl Mondo {
             Azione::Risveglio => self.risveglio(),
             Azione::Musica(b) => self.musica.avvia(b),
             Azione::Voce(p) => self.voce_del_filo(&p),
+            Azione::Nome => self.un_nome_in_piu(),
         }
     }
 
@@ -935,6 +1069,7 @@ impl Mondo {
         self.intro.passo(dt);
         self.finale.passo(dt);
         self.passo_anello(dt);
+        self.passo_elenco(dt);
         self.passo_voci_nave(dt);
         for i in 0..PIOGGE {
             if self.piogge[i].passo(dt, &mut self.caso) {
@@ -1034,7 +1169,13 @@ impl Mondo {
         let fruscio_g = db(-62.0);
         let guscio_g = db(-3.0);
         let soglia_dinamica = db(-30.0);
-        let soglia_picchi = db(if self.mix.intensi_ridotti { -14.0 } else { -2.0 });
+        // «Suoni intensi: ridotti» e «Dinamica: ridotta» piegano il mondo e la musica, prima delle voci: con un tetto solo,
+        // in fondo, la musica andava su e giù a ogni sillaba di William, l’effetto radio che l’autore ha tolto il 2
+        // novembre 2026 (revisione 44, MUS-2). Le voci hanno il loro tetto, che con le due opzioni è più basso
+        let soglia_mondo = db(-14.0);
+        let soglia_picchi = db(-2.0);
+        let ridotti = self.mix.intensi_ridotti || self.mix.dinamica_ridotta;
+        let tetto_voci = if ridotti { db(-8.0) } else { TETTO_WILLIAM };
         let sr = self.sr;
         let musica_viva = self.musica.attiva();
         for frame in out.iter_mut() {
@@ -1152,8 +1293,7 @@ impl Mondo {
             // cursore del parlato
             let (nl, nr) = self.voci_nave.campione();
             let kn = gp * s_filo * lv.filo * LIV_VOCI_NAVE;
-            em.0 += nl * kn * 0.9;
-            em.1 += nr * kn;
+            let voci = (nl * kn * 0.9, nr * kn);
             alt += self.canale.campione() * gv * lv.radio;
 
             // i colpi
@@ -1228,8 +1368,9 @@ impl Mondo {
             // la cuffia: i microfoni di fuori e il brusio, in banda stretta, compressi
             let wc = self.w_cuffia.passo();
             let we = self.w_em.passo();
-            let cl = self.cuffia_lp.elabora(self.cuffia_hp.elabora(est.0 * wc + em.0 * we, 0), 0);
-            let cr = self.cuffia_lp.elabora(self.cuffia_hp.elabora(est.1 * wc + em.1 * we, 1), 1);
+            let wv = self.w_voci.passo();
+            let cl = self.cuffia_lp.elabora(self.cuffia_hp.elabora(est.0 * wc + em.0 * we + voci.0 * wv, 0), 0);
+            let cr = self.cuffia_lp.elabora(self.cuffia_hp.elabora(est.1 * wc + em.1 * we + voci.1 * wv, 1), 1);
             let e = self.compressore.segui(cl.abs().max(cr.abs()));
             let gc = if e > soglia { (soglia / e).powf(2.0 / 3.0) } else { 1.0 } * ricarica;
             // il fruscio è un suono del mondo: segue il cursore degli ambienti come gli altri, non soltanto il
@@ -1261,6 +1402,8 @@ impl Mondo {
             let vp = vg * self.pausa.passo();
             let v = vp * self.ingresso.passo();
             let (mut l, mut r) = ((mid + side) * v, (mid - side) * v);
+            // il parlato, di chiunque
+            let (mut pl, mut pr) = (0.0f32, 0.0f32);
             // la musica: la sua sala, il suo cursore; si abbassa nella pausa, ma non è del mondo:
             // quando il mondo si spegne (un finale) o comincia, lei ha il suo tempo
             if musica_viva {
@@ -1282,20 +1425,19 @@ impl Mondo {
                 let (mut al, mut ar) = (al * kv, ar * kv);
                 let pa = al.abs().max(ar.abs());
                 let ea = self.tetto_anziano.segui(pa).max(pa);
-                if ea > TETTO_WILLIAM {
-                    let g = TETTO_WILLIAM / ea;
+                if ea > tetto_voci {
+                    let g = tetto_voci / ea;
                     al *= g;
                     ar *= g;
                 }
-                l += al;
-                r += ar;
+                pl += al;
+                pr += ar;
             }
             // Yusuf e la scatola nera di L.V.: la radio e il nastro ce li hanno già nel file; asciutti, sul cursore
             // del parlato, come l’Anziano
             let (yl, yr) = self.voci_radio.campione();
             let ky = vp * gp * s_filo * LIV_YUSUF;
-            l += yl * ky;
-            r += yr * ky;
+            let (mut yl, mut yr) = (yl * ky, yr * ky);
             // la voce di servizio (documento 35, §11): la tuta e il gioco, asciutta, sul cursore del parlato; la
             // protezione vitale non la chiude, perché è lei che la annuncia
             let (sl, sr_) = self.voci_nave.campione_servizio();
@@ -1304,13 +1446,13 @@ impl Mondo {
             // i suoi picchi li tiene un tetto suo, come per William
             let ps = sl.abs().max(sr_.abs());
             let es = self.tetto_servizio.segui(ps).max(ps);
-            if es > TETTO_WILLIAM {
-                let g = TETTO_WILLIAM / es;
+            if es > tetto_voci {
+                let g = tetto_voci / es;
                 sl *= g;
                 sr_ *= g;
             }
-            l += sl;
-            r += sr_;
+            pl += sl;
+            pr += sr_;
             // la scena di un finale (finale.rs): la voce è William (e, per la riga del registro, la voce di servizio,
             // che ha il suo stesso livello), e va con lui sotto il suo tetto
             let scena = if self.finale.attiva() { Some(self.finale.campione()) } else { None };
@@ -1328,13 +1470,13 @@ impl Mondo {
             // consonante forte
             let pw = wl.abs().max(wr.abs());
             let ew = self.tetto_william.segui(pw).max(pw);
-            if ew > TETTO_WILLIAM {
-                let g = TETTO_WILLIAM / ew;
+            if ew > tetto_voci {
+                let g = tetto_voci / ew;
                 wl *= g;
                 wr *= g;
             }
-            l += wl;
-            r += wr;
+            pl += wl;
+            pr += wr;
             // l'intro: il suo sound design sta sul cursore degli effetti, il re e il tema su quello della
             // musica (il tema come i file di musica), la voce di L.V. su quello del parlato
             if self.intro.attiva() {
@@ -1343,9 +1485,24 @@ impl Mondo {
                 let kmu = vg * gmus * s_musica * lv.musica;
                 let kfile = LIV_MUSICA * kmu;
                 let kpa = vg * gp;
-                l += u.suoni.0 * kfx + u.re.0 * kmu + u.tema.0 * kfile + u.voce.0 * kpa;
-                r += u.suoni.1 * kfx + u.re.1 * kmu + u.tema.1 * kfile + u.voce.1 * kpa;
+                l += u.suoni.0 * kfx + u.re.0 * kmu + u.tema.0 * kfile;
+                r += u.suoni.1 * kfx + u.re.1 * kmu + u.tema.1 * kfile;
+                // le voci dell’intro vanno con quelle della radio e del nastro: nel gioco non parlano mai insieme
+                yl += u.voce.0 * kpa;
+                yr += u.voce.1 * kpa;
             }
+            // Yusuf, L.V. e le voci dell’intro: il loro tetto c’è soltanto con le due opzioni
+            if ridotti {
+                let py = yl.abs().max(yr.abs());
+                let ey = self.tetto_radio.segui(py).max(py);
+                if ey > tetto_voci {
+                    let g = tetto_voci / ey;
+                    yl *= g;
+                    yr *= g;
+                }
+            }
+            pl += yl;
+            pr += yr;
             // la scena di un finale: i suoni della nave sul cursore degli effetti, al livello del sound design
             // dell'intro; la musica su quello della musica, come i file
             if let Some(u) = scena {
@@ -1357,15 +1514,28 @@ impl Mondo {
             // l’interfaccia: asciutta, fuori dalla pausa e dall’ingresso (si tocca anche lì)
             l += ui.0 * vg;
             r += ui.1 * vg;
-            // la dinamica ridotta: 3:1 sopra −30 dBFS, e i suoni piccoli più alti
+            // la dinamica ridotta: 3:1 sopra −30 dBFS, e i suoni piccoli più alti (il mondo e la musica: le voci sono
+            // già tutte alla stessa altezza)
             if self.mix.dinamica_ridotta {
                 let e = self.dinamica.segui(l.abs().max(r.abs()));
                 let g = if e > soglia_dinamica { (soglia_dinamica / e).powf(2.0 / 3.0) } else { 1.0 } * db(6.0);
                 l *= g;
                 r *= g;
             }
-            // i picchi: un tetto vero a −2 dB (più basso con i suoni intensi ridotti); segue
-            // anche il picco di adesso, così nessun transitorio passa prima dell’inviluppo
+            // i suoni intensi ridotti: il tetto del mondo e della musica
+            if self.mix.intensi_ridotti {
+                let ora = l.abs().max(r.abs());
+                let e = self.tetto_mondo.segui(ora).max(ora);
+                if e > soglia_mondo {
+                    let g = soglia_mondo / e;
+                    l *= g;
+                    r *= g;
+                }
+            }
+            l += pl;
+            r += pr;
+            // i picchi: un tetto vero a −2 dB; segue anche il picco di adesso, così nessun transitorio passa prima
+            // dell’inviluppo
             let ora = l.abs().max(r.abs());
             let e = self.limitatore.segui(ora).max(ora);
             if e > soglia_picchi {
@@ -1390,7 +1560,8 @@ impl Mondo {
         s.al_minuto.store(if self.fiato.acceso { self.fiato.al_minuto() } else { 0.0 }.to_bits(), Ordering::Relaxed);
         s.voci.store(self.colpi.len() as u32, Ordering::Relaxed);
         s.protezione.store(self.protezione, Ordering::Relaxed);
-        s.racconto.store(self.racconto.parla(), Ordering::Relaxed);
+        s.racconto.store(self.racconto.si_sente(), Ordering::Relaxed);
+        s.parlato.store(self.si_parla(), Ordering::Relaxed);
         if self.campioni_misurati as f32 >= self.sr * 0.1 {
             let rms = (self.energia / self.campioni_misurati as f64).sqrt();
             s.livello.store((20.0 * (rms + 1e-9).log10() as f32).to_bits(), Ordering::Relaxed);
@@ -1736,6 +1907,70 @@ mod prove_mix {
         }
         assert!(suona.upgrade().is_none(), "il brano che suonava è ancora in memoria");
         assert!(ferma.upgrade().is_none(), "la battuta decodificata è ancora in memoria");
+    }
+
+    #[test]
+    fn con_i_suoni_ridotti_la_musica_sta_ferma_sotto_william() {
+        // una nota ferma al posto della musica, e William che parla a colpi: la nota non si deve muovere. Con un tetto solo,
+        // in fondo al mixer, scendeva di sette decibel a ogni parola (revisione 44, MUS-2)
+        use super::musica_file::{Biblioteca, Pcm, Pezzo};
+        let sr = 48000.0f32;
+        let tono = |hz: f32, secondi: f32, a_colpi: bool| {
+            Pcm::da_frame_con(sr, (0..(secondi * sr) as usize).map(move |n| {
+                let t = n as f32 / sr;
+                let g = if a_colpi && (t * 2.5).fract() > 0.55 { 0.0 } else { 0.4 };
+                let v = g * (std::f32::consts::TAU * hz * t).sin();
+                (v, v)
+            }), true)
+        };
+        // l’ampiezza della nota, finestra per finestra, in dB
+        let nota = |mix: Mix, parla: bool| {
+            let (mut m, tx, _) = Mondo::nuovo(sr, 7);
+            let presa = Pezzo::della_presa("FU-014").unwrap();
+            let mut b = Biblioteca::nuova(std::path::PathBuf::from("non-esiste"));
+            b.inserisci(presa, tono(900.0, 8.0, true));
+            m.racconto.con_biblioteca(b);
+            let mut b = Biblioteca::nuova(std::path::PathBuf::from("non-esiste"));
+            b.inserisci(Pezzo::M1a, tono(330.0, 30.0, false));
+            b.inserisci(Pezzo::M1b, tono(330.0, 30.0, false));
+            m.musica.lettore().biblioteca = Some(b);
+            tx.send(Comando::Mix(mix)).unwrap();
+            tx.send(Comando::Solo(Some("musica".into()))).unwrap();
+            tx.send(Comando::Musica(musica::Brano::Menu)).unwrap();
+            let mut buf = vec![Frame::ZERO; 256];
+            let mut suona = |m: &mut Mondo, s: f32| {
+                let mut y = Vec::new();
+                for _ in 0..(s * sr / 256.0) as usize {
+                    m.rendi(&mut buf, 1.0 / sr as f64);
+                    y.extend(buf.iter().map(|f| (f.left + f.right) * 0.5));
+                }
+                y
+            };
+            suona(&mut m, 6.0);
+            if parla {
+                m.racconto.turno(&[presa], &[], 0.1);
+            }
+            let y = suona(&mut m, 6.0);
+            let mut out = Vec::new();
+            for f in y[(0.5 * sr) as usize..].chunks_exact((0.05 * sr) as usize) {
+                let (mut c, mut s) = (0.0f64, 0.0f64);
+                for (n, v) in f.iter().enumerate() {
+                    let a = std::f64::consts::TAU * 330.0 * n as f64 / sr as f64;
+                    c += *v as f64 * a.cos();
+                    s += *v as f64 * a.sin();
+                }
+                out.push(10.0 * ((c * c + s * s) / (f.len() as f64).powi(2) * 4.0 + 1e-20).log10());
+            }
+            let picco = y.iter().fold(0.0f32, |p, v| p.max(v.abs()));
+            (out, picco)
+        };
+        for mix in [Mix::default(), Mix { intensi_ridotti: true, ..Mix::default() }, Mix { dinamica_ridotta: true, ..Mix::default() }] {
+            let (senza, _) = nota(mix.clone(), false);
+            let (con, picco) = nota(mix.clone(), true);
+            assert!(senza[0] > -60.0 && picco > 0.1, "la prova che lo scenario è quello vero: la nota {:.1} dB, il picco {picco:.2}", senza[0]);
+            let peggio = con.iter().zip(&senza).map(|(a, b)| (a - b).abs()).fold(0.0, f64::max);
+            assert!(peggio < 1.0, "sotto William la musica si muove di {peggio:.1} dB (intensi ridotti {}, dinamica ridotta {})", mix.intensi_ridotti, mix.dinamica_ridotta);
+        }
     }
 
     #[test]

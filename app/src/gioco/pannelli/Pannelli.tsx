@@ -123,6 +123,9 @@ export function Conferma({ domanda, forma, chiudi }: { domanda: Domanda; forma: 
       const k = e.key.toLowerCase();
       if (k === "s") {
         e.preventDefault();
+        // il tasto finisce qui: se arrivava anche al gioco faceva tacere William, e saltava la dissolvenza dell'Anziano
+        // appena cominciata (revisione 44, GIO-4)
+        e.stopPropagation();
         chiudi();
         domanda.allora();
       } else if (k === "n" || k === "escape") {
@@ -494,7 +497,7 @@ export function PannelloOpzioni({ forma, opzioni, cambia, chiudi }: { forma: For
             {cursore("Interfaccia", "volumeInterfaccia", "Il tocco dei pulsanti.")}
             {cursore("Musica", "volumeMusica", "Il menu, la soglia degli atti, l’Anziano, la fine.")}
             {cursore("Parlato", "volumeParlato", "Le voci registrate: William, le voci della nave, l’Anziano, Yusuf, la tuta.")}
-            {riga("Voce di William", "voceWilliam", [[true, "recitata"], [false, "nessuna"]], "Recitata: Leonardo Tomassetti legge il racconto mentre compare, e le risposte dei dialoghi quando ti fermi sopra. Tace al primo comando o tasto; F2 la ridice. Le parti non ancora registrate restano scritte.")}
+            {riga("Voce di William", "voceWilliam", [[true, "recitata"], [false, "nessuna"]], "Recitata: Leonardo Tomassetti legge il racconto mentre compare, e le risposte dei dialoghi quando ti fermi sopra. Tace quando vai avanti; «ridici», in alto, o F2 lo fa ripetere. Le parti non ancora registrate restano scritte. Nessuna: tace anche nell’apertura e nei finali, e le sue parole si leggono.")}
             {riga("Sottotitoli delle cinematiche", "sottotitoli", [["no", "no"], ["parole", "le parole"], ["suoni", "parole e suoni"]], "Nell’apertura e nei finali, sulla fascia nera in basso: le parole di chi parla; con «parole e suoni» anche le didascalie dei suoni. Se il suono non c’è, o il volume è a zero, compaiono da sole.")}
             {riga("Suono", "mono", [[false, "stereo"], [true, "mono"]], "Mono: i due canali insieme, per chi sente da un orecchio solo.")}
             {riga("Dinamica", "dinamicaRidotta", [[false, "piena"], [true, "ridotta"]], "Ridotta: i suoni piccoli più alti e i grandi più bassi, per giocare piano o di notte.")}
@@ -547,6 +550,7 @@ const TASTI: readonly { gruppo: string; righe: readonly { tasti: readonly string
     righe: [
       { tasti: ["Spazio"], fa: "completa il testo che sta comparendo" },
       { tasti: ["1–9"], fa: "le risposte, nel dialogo" },
+      { tasti: ["F2"], fa: "ridice le voci: prima quella che hai interrotto, poi le ultime" },
       { tasti: ["S", "N"], fa: "sì e no, quando il gioco lo chiede" },
     ],
   },
@@ -575,6 +579,7 @@ const TASTI_SCRITTI: typeof TASTI = [
     gruppo: "Il dialogo e le domande",
     righe: [
       { tasti: ["1–9"], fa: "il numero della risposta, o le sue parole, poi Invio" },
+      { tasti: ["F2"], fa: "ridice le voci: prima quella che hai interrotto, poi le ultime" },
       { tasti: ["sì", "no"], fa: "quando il gioco lo chiede" },
     ],
   },

@@ -71,6 +71,19 @@ PEZZI = [
     ("NV-08b-piccolo-mezza", "NV-08-piccolo", 1.40),
 ]
 
+# Le battute con il racconto di William in mezzo (revisione 44, VOC-4): una parte per frase fra «», come quelle di Yusuf
+# (voce_yusuf.py). «Poi d'un fiato, come una formula imparata a memoria:», «Poi, più piano:» e le parole intorno all'ultima
+# voce stanno fra una parte e l'altra: con un file solo William le direbbe a voce finita. La battuta si lavora intera, come
+# sempre, e si taglia a metà dei silenzi che ha già (secondi sul file lavorato): una di seguito all'altra suonano come prima.
+# Escono NV-04-bordo-1.mp3, NV-04-bordo-2.mp3…, e non la battuta intera. Alla fine lo strumento dice lo scarto di ogni
+# parte dall'intero, in dB: va in `livello_proprio` (musica_file.rs), se no il motore le porterebbe tutte allo stesso
+# livello, e «più piano» non sarebbe più piano.
+PARTI = {
+    "NV-04-bordo": (3.57,),
+    "NV-12-ingegnere": (7.69,),
+    "NV-15-ultima-voce": (3.00, 6.40, 9.55),
+}
+
 
 def leggi(f):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
@@ -263,6 +276,26 @@ def scrivi(nome, y, catena):
     print(f"{os.path.relpath(f, RADICE)}: {len(y) / SR:5.2f} s, {catena}")
 
 
+def livello_del_parlato(y):
+    """Come lo misura il motore (musica_file.rs): la mediana dei pezzi di 50 ms entro 30 dB dal più forte."""
+    k = int(SR * 0.05)
+    db = np.array([10 * np.log10(np.mean(y[i:i + k] ** 2) + 1e-20) for i in range(0, len(y) - k + 1, k)])
+    db = np.sort(db[db > db.max() - 30])
+    return db[len(db) // 2]
+
+
+def dividi(nome, y, catena):
+    tagli = [0] + [int(t * SR) for t in PARTI[nome]] + [len(y)]
+    n = int(0.02 * SR)
+    for k, (a, b) in enumerate(zip(tagli, tagli[1:]), 1):
+        p = y[a:b].copy()
+        if k > 1:
+            p[:n] *= np.linspace(0, 1, n)
+        if b < len(y):
+            p[-n:] *= np.linspace(1, 0, n)
+        scrivi(f"{nome}-{k}", p, f"{catena}, parte {k} ({livello_del_parlato(p) - livello_del_parlato(y):+.2f} dB dall'intero)")
+
+
 def main(solo=None):
     os.makedirs(USCITA, exist_ok=True)
     cache = {}
@@ -303,7 +336,10 @@ def main(solo=None):
         y = y * 0.89 / max(1e-9, np.abs(y).max())
         fatte[nome] = y
         if solo is None or nome in solo:
-            scrivi(nome, y, catena)
+            if nome in PARTI:
+                dividi(nome, y, catena)
+            else:
+                scrivi(nome, y, catena)
     for nome, da, fino in PEZZI:
         if solo is None or nome in solo:
             # lo stesso suono, allo stesso livello: si toglie la coda, con 40 ms di uscita nel silenzio

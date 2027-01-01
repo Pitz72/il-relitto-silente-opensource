@@ -671,6 +671,7 @@ export default function Relitto({ prova }: { prova?: "finali" } = {}) {
               // le parole delle voci compaiono scritte, di base (l'autore, 7 dicembre 2026); con «Sottotitoli delle
               // cinematiche: no» solo se le voci non si sentono (M8)
               voce={dentroTauri() && audioVivo && opzioni.volume > 0 && opzioni.volumeParlato > 0 && opzioni.sottotitoli === "no"}
+              senzaWilliam={!opzioni.voceWilliam}
               sottotitoli={opzioni.sottotitoli === "suoni" || (dentroTauri() && (!audioVivo || opzioni.volume <= 0))}
               leggera={(() => {
                 const q = qualitaDi(opzioni);

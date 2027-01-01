@@ -5,7 +5,7 @@
 //  Tolta da Gioco.tsx così com'era (revisione 25, L13): Gioco le passa lo stato
 //  e le azioni.
 // ============================================================================
-import { ridiciWilliam, williamParla, zittisciWilliam } from "./suono";
+import { ridici, williamParla, zittisciWilliam } from "./suono";
 import { useEffect } from "react";
 import type { ModelloAzione, SceltaModello } from "../azione/modello";
 import type { Turno } from "../motore/tipi";
@@ -43,9 +43,23 @@ export interface Tastiera {
 /** I tasti che non fanno tacere William: non sono un gesto (documento 41, come nel Viaggiatore). */
 const TASTI_MUTI = new Set(["Shift", "Control", "Alt", "AltGraph", "Meta", "CapsLock", "Tab", "Escape", "F2"]);
 
-/** Esc: se William sta parlando lo zittisce soltanto; se no fa quello che fa sempre. */
+/** Entro quanto un secondo Esc fa comunque quello che fa sempre. */
+const SECONDO_ESC = 1000;
+let zittito = -Infinity;
+
+/** Esc: se William sta parlando lo zittisce soltanto; se no fa quello che fa sempre. Premuto due volte apre comunque la pausa:
+ *  con l'uscita audio persa il motore può restare a dire che William parla (revisione 44, DAT-1). */
 function pausaOZitto(altrimenti: () => void) {
-  void williamParla().then((parla) => (parla ? void zittisciWilliam() : altrimenti()));
+  if (performance.now() - zittito < SECONDO_ESC) {
+    zittito = -Infinity;
+    altrimenti();
+    return;
+  }
+  void williamParla().then((parla) => {
+    if (!parla) return altrimenti();
+    zittito = performance.now();
+    void zittisciWilliam();
+  });
 }
 
 export function useTastiera({ modello, selezione, altri, pannello, domanda, turno, scritti, apriSalvataggi, schermoIntero, setPannello, chiudi, completa, gioca, scegli, coperto = false }: Tastiera) {
@@ -62,12 +76,12 @@ export function useTastiera({ modello, selezione, altri, pannello, domanda, turn
         if (!pannello && !domanda && e.key !== "Tab" && !(e.target instanceof HTMLInputElement)) e.preventDefault();
         return;
       }
-      // la voce di William (documento 41), come nel Viaggiatore: F2 la ridice; ogni altro tasto la fa tacere, tranne
+      // le voci (documento 41): F2 le ridice, come il pulsante «ridici»; ogni altro tasto fa tacere William, tranne
       // quelli che non sono un gesto (Maiusc, Tab per passare da un pulsante all'altro) ed Esc, che la zittisce e
       // basta solo se sta parlando (più sotto)
       if (e.key === "F2") {
         e.preventDefault();
-        if (turno && !domanda) void ridiciWilliam();
+        if (turno && !domanda) void ridici();
         return;
       }
       if (!TASTI_MUTI.has(e.key)) void zittisciWilliam();

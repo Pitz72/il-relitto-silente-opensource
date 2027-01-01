@@ -54,7 +54,7 @@ fn computer(titolo: &'static str, finale: &'static str, battute: &'static str, d
 fn scene() -> Vec<Scena> {
     let s = |titolo, stanza, risonate, eventi, battute, durata| Scena { titolo, stanza, risonate, resto: "", eventi, battute, durata, finale: None };
     vec![
-        s("Le pareti del corridoio: quattro voci, una dopo l’altra", "corridoio principale", "", eco("pareti del corridoio"), r#""NV-01-senza-ruolo", "NV-02-capitano", "NV-03-carico", "NV-04-bordo""#, 50.0),
+        s("Le pareti del corridoio: quattro voci, una dopo l’altra", "corridoio principale", "", eco("pareti del corridoio"), r#""NV-01-senza-ruolo", "NV-02-capitano", "NV-03-carico", "NV-04-bordo-1", "NV-04-bordo-2""#, 50.0),
         s("Le gole: l’ingegnere capo, e il tecnico di carico che risponde", "vestibolo delle gole", "", eco("gole"), r#""NV-12c-ingegnere-gole", "NV-03b-carico-gole""#, 12.0),
         Scena {
             titolo: "Il Piccolo (la culla): la domanda gira; resto in silenzio, e dopo l’ultimo giro parla il Navarca",
@@ -75,13 +75,13 @@ fn scene() -> Vec<Scena> {
         s("L’Ufficiale di navigazione (la struttura centrale)", "ponte di comando", "", eco("struttura centrale"), r#""NV-09-navigazione""#, 15.0),
         s("Il Custode (il bassorilievo)", "santuario del silenzio", "", eco("bassorilievo"), r#""NV-11-custode""#, 22.0),
         s("Il Custode, il secondo strato", "santuario del silenzio", r#""bassorilievo""#, RIS, r#""NV-11b-custode-profondo""#, 32.0),
-        s("L’Ingegnere capo (il generatore)", "laboratorio di risonanza", "", eco("generatore"), r#""NV-12-ingegnere""#, 25.0),
+        s("L’Ingegnere capo (il generatore)", "laboratorio di risonanza", "", eco("generatore"), r#""NV-12-ingegnere-1", "NV-12-ingegnere-2""#, 25.0),
         s("L’Ingegnere capo, il secondo strato", "laboratorio di risonanza", r#""generatore""#, RIS, r#""NV-12b-ingegnere-profondo""#, 34.0),
         s("Lo scanner: la lastra dati, al 4 %", "ponte di comando", "", scanner("lastra dati"), r#""NV-14-lastra""#, 14.0),
         s("Lo scanner: il cilindro, al 18 %", "ponte di comando", "", scanner("cilindro mnemonico"), r#""NV-14b-cilindro""#, 20.0),
         s("Lo scanner: la stele, al 75 %", "ponte di comando", "", scanner("stele"), r#""NV-14c-stele""#, 26.0),
         s("Lo scanner: il nucleo, l’Archivista", "ponte di comando", "", scanner("nucleo"), r#""NV-13-archivista""#, 27.0),
-        s("L’ultima voce", "santuario del silenzio", "", "", r#""NV-15-ultima-voce""#, 16.0),
+        s("L’ultima voce", "santuario del silenzio", "", "", r#""NV-15-ultima-voce-1", "NV-15-ultima-voce-2", "NV-15-ultima-voce-3", "NV-15-ultima-voce-4""#, 16.0),
         Scena {
             titolo: "Yusuf, dalla radio di plancia: l’apertura",
             stanza: "plancia",

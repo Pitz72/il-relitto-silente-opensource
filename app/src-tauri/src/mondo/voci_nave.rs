@@ -30,6 +30,9 @@ const MAX_FILA: usize = 12;
 /// Dopo quanti secondi di silenzio i file decodificati lasciano la memoria.
 const LIBERA_DOPO: f32 = 30.0;
 
+/// In quanti secondi se ne va la voce che chi gioca interrompe andando avanti.
+pub const SFUMA: f32 = 0.3;
+
 pub struct VociNave {
     lettore: Lettore,
     /// la voce di servizio: in fila con le altre, con la sua uscita
@@ -46,7 +49,7 @@ pub struct VociNave {
     /// le sue battute finite da quando la fila è cominciata (`sostituisci`): il racconto di William che nel testo sta
     /// dopo la battuta n entra quando ne sono finite n (documento 41, §5)
     finite: u8,
-    /// le battute di questo turno finite, della nave e di servizio (`scarta_servizio` le azzera): il racconto di
+    /// le battute di questo turno finite, della nave e di servizio (`avanti` le azzera): il racconto di
     /// William che nel testo sta dopo la battuta n entra quando ne sono finite n (la scansione lunga e il coro delle
     /// gole, documento 41, §5)
     finite_turno: u8,
@@ -55,6 +58,8 @@ pub struct VociNave {
     da_saltare: u8,
     /// quello che suona è venuto dalla fila (il giro dell’anello del Piccolo, `subito`, non si conta)
     dalla_fila: bool,
+    /// la battuta della fila che sta parlando: se chi gioca va avanti, F2 la riprende da capo
+    in_corso: Option<Pezzo>,
 }
 
 impl VociNave {
@@ -71,6 +76,7 @@ impl VociNave {
             finite_turno: 0,
             da_saltare: 0,
             dalla_fila: false,
+            in_corso: None,
         }
     }
 
@@ -122,6 +128,11 @@ impl VociNave {
         self.lettore.attivo() || self.servizio.attivo()
     }
 
+    /// I due lettori: le voci, e la voce di servizio (per le prove).
+    pub fn lettori(&mut self) -> [&mut Lettore; 2] {
+        [&mut self.lettore, &mut self.servizio]
+    }
+
     /// Una voce suona e non sta sfumando via, o sta per partire: chi aspetta deve aspettare lei.
     pub fn viva(&self) -> bool {
         self.lettore.vivo() || self.servizio.vivo()
@@ -133,14 +144,31 @@ impl VociNave {
         self.lettore.attivo() || self.fila.iter().any(|p| !p.servizio())
     }
 
-    /// Le parti della voce di servizio che aspettano ancora il loro turno non servono più: chi gioca è già
-    /// andato avanti (un comando nuovo). Quella che parla finisce la frase. Con il turno ricomincia il conto delle
-    /// battute finite: quelle che parlano o aspettano ancora dal turno di prima non si contano.
-    pub fn scarta_servizio(&mut self) {
-        self.fila.retain(|p| !p.servizio());
+    /// Chi gioca è andato avanti (un comando nuovo). Quello che aspettava in fila non arriva più; la voce che parla
+    /// sfuma, se `sfuma`, e se no finisce la frase. Con il turno ricomincia il conto delle battute finite: quella che
+    /// parla ancora dal turno di prima non si conta. (Fino al 1° gennaio 2027 si scartavano soltanto le parti della
+    /// voce di servizio: le altre parlavano sopra William, e arrivavano in un’altra stanza; revisione 44, REG-1.)
+    pub fn avanti(&mut self, sfuma: bool) {
+        self.fila.clear();
+        if sfuma {
+            self.lettore.tace(SFUMA);
+            self.servizio.tace(SFUMA);
+            self.mia = false;
+            self.parlava = false;
+            self.in_corso = None;
+        }
         self.finite_turno = 0;
-        let parla = (self.mia || self.viva()) && self.dalla_fila;
-        self.da_saltare = (self.fila.len() + usize::from(parla)) as u8;
+        self.da_saltare = u8::from((self.mia || self.viva()) && self.dalla_fila);
+    }
+
+    /// Quello che la fila non ha finito di dire: la battuta che parla (se `anche_lei`), e quelle che aspettano.
+    pub fn resto(&self, anche_lei: bool) -> impl Iterator<Item = Pezzo> + '_ {
+        self.in_corso.filter(|_| anche_lei).into_iter().chain(self.fila.iter().copied())
+    }
+
+    /// Le battute finite, contate: da quando la fila è cominciata, e in questo turno.
+    pub fn contate(&self) -> (u8, u8) {
+        (self.finite, self.finite_turno)
     }
 
     /// Mette in fila le battute. Se nessuno parla e la fila è vuota, la prima entra fra `ritardo`
@@ -178,6 +206,7 @@ impl VociNave {
         self.di(p).avvia(richiesta(p));
         self.parlava = true;
         self.dalla_fila = false;
+        self.in_corso = None;
     }
 
     /// Comincia a decodificare una battuta che servirà presto.
@@ -192,6 +221,7 @@ impl VociNave {
         self.servizio.tace(s);
         // quello che sfuma non è una battuta finita
         self.mia = false;
+        self.in_corso = None;
         self.finite_turno = 0;
         self.da_saltare = 0;
     }
@@ -235,6 +265,7 @@ impl VociNave {
         let mia = self.lettore.vivo() || self.servizio.vivo();
         let finita_mia = self.mia && !mia;
         if finita_mia {
+            self.in_corso = None;
             self.finite = self.finite.saturating_add(1);
             if self.dalla_fila {
                 if self.da_saltare > 0 {
@@ -270,6 +301,7 @@ impl VociNave {
                 self.di(p).avvia(richiesta(p));
                 self.parlava = true;
                 self.dalla_fila = true;
+                self.in_corso = Some(p);
             }
         }
         if self.occupate() {
@@ -460,7 +492,7 @@ mod prove {
         v.in_fila(&[Pezzo::Sv19, Pezzo::Sv28], 0.5);
         ascolta_due(&mut v, 1.0);
         // un comando nuovo: «Analizzala.» sta parlando e finisce, «Per chiamare Yusuf…» non parte più
-        v.scarta_servizio();
+        v.avanti(false);
         v.in_fila(&[Pezzo::Nv01], 0.5);
         assert!(!v.nave_occupate() || v.fila.iter().all(|p| !p.servizio()));
         let (nave, servizio) = ascolta_due(&mut v, 6.0);
@@ -469,6 +501,21 @@ mod prove {
         assert!(ts[0].1 > 0.4, "la parte che parlava non è stata tagliata: {ts:?}");
         assert_eq!(tn.len(), 1, "{tn:?}");
         assert!((tn[0].0 - ts[0].1 - PAUSA_FRA_VOCI).abs() < 0.05, "la voce nuova aspetta la fine e la pausa");
+    }
+
+    #[test]
+    fn chi_va_avanti_lascia_finire_la_frase_o_la_fa_sfumare() {
+        // (chi decide se sfuma è la regia: se adesso parla William, o se la stanza è un’altra)
+        for (sfuma, quanto) in [(false, 1.9..2.1), (true, 0.1..0.6)] {
+            let mut v = voci_con(&[(Pezzo::Nv01, 3.0), (Pezzo::Nv02, 2.0)]);
+            v.in_fila(&[Pezzo::Nv01, Pezzo::Nv02], 0.5);
+            ascolta(&mut v, 1.5);
+            assert_eq!(v.resto(true).collect::<Vec<_>>(), [Pezzo::Nv01, Pezzo::Nv02], "quello che resta da dire");
+            v.avanti(sfuma);
+            assert!(v.resto(sfuma).all(|p| p != Pezzo::Nv02), "la fila non si è svuotata");
+            let t = tratti(&ascolta(&mut v, 8.0));
+            assert!(t.len() == 1 && quanto.contains(&t[0].1), "sfuma {sfuma}: {t:?}");
+        }
     }
 
     #[test]
@@ -501,8 +548,8 @@ mod prove {
     #[test]
     fn i_nomi_del_ponte_trovano_le_battute() {
         assert_eq!(Pezzo::della_battuta("NV-01-senza-ruolo"), Some(Pezzo::Nv01));
-        assert_eq!(Pezzo::della_battuta("NV-15-ultima-voce"), Some(Pezzo::Nv15));
-        assert_eq!(Pezzo::della_battuta("NV-15-ultima-voce.mp3"), None);
+        assert_eq!(Pezzo::della_battuta("NV-15-ultima-voce-4"), Some(Pezzo::Nv15p4));
+        assert_eq!(Pezzo::della_battuta("NV-15-ultima-voce-4.mp3"), None);
         assert!(Pezzo::Nv12c.parlato() && !Pezzo::AN1.parlato());
         assert_eq!(Pezzo::Nv08b.file(), ("NV", "NV-08b-piccolo-mezza.mp3"));
         // l'Anziano e Yusuf

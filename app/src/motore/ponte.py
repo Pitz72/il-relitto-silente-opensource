@@ -630,10 +630,14 @@ def _prop(m, id_ogg, *valori):
     return None
 
 
+def _posizione(m, nome):
+    o = m.oggetti.get(nome)
+    return o.posizione if o is not None else None
+
+
 def _al_suo_posto(m, nome, stanza):
     """«al suo posto» se la cosa sta ancora nella stanza dove la storia la mette, «preso» se no."""
-    o = m.oggetti.get(nome)
-    return "al suo posto" if o is not None and o.posizione == stanza else "preso"
+    return "al suo posto" if _posizione(m, nome) == stanza else "preso"
 
 
 def _suono_stati():
@@ -691,7 +695,13 @@ def _suono_stati():
         "cassetta": _prop(m, "cassetta di ferraglia", "chiusa", "aperta"),
         "registro": _prop(m, "registro di bordo", "intonso", "sfogliato"),
         "tacche": _prop(m, "tacche", "vergine", "segnata"),
-        "cella": "cella di riserva" in portati,
+        # innestata nella tuta, la cella non c'è più; posata per terra, sì
+        "cella": "usata" if _posizione(m, "cella di riserva") is None else "intera",
+        # quello che William ha inciso, e gli attrezzi che ha addosso: la taglierina suona se ha tagliato qualcosa
+        "segnate": sorted(o.nome for o in m.oggetti.values() if "segnata" in o.proprieta),
+        "segno": v.get("segno"),
+        "attrezzi": sorted({"taglierina", "sintonizzatore"} & set(portati)),
+        "diario": v.get("diario"),
         # il cilindro nella mano del Navarca e il sonaglio nel nido: presi, le viste delle due stanze non li
         # mostrano più (revisione 37, L17)
         "cilindro": _al_suo_posto(m, "cilindro mnemonico", "alloggio dell'equipaggio"),
@@ -721,7 +731,7 @@ _PASSAGGI = (
     ("vestizione", "tuta", False, True),
     ("faro_basso", "faro", "pieno", "basso"),
     ("faro_pieno", "faro", "basso", "pieno"),
-    ("cella", "cella", True, False),
+    ("cella", "cella", "intera", "usata"),
     # Atto II
     ("giuntura_trovata", "giuntura", None, "compatta"),
     ("giuntura_tagliata", "giuntura", "compatta", "tagliata"),
@@ -748,7 +758,6 @@ _PASSAGGI = (
     ("seme_spento", "seme", "vivente", "scuro"),
     ("risuonatore_preso", "risuonatore_con_te", False, True),
     ("risuonatore_lasciato", "risuonatore_con_te", True, False),
-    ("terminale", "terminale", "spento", "acceso"),
     ("archivio_saluta", "archivio", "intatto", "salutato"),
     ("archivio_forzato", "archivio", "intatto", "forzato"),
     ("postazione", "proiezione", "spenta", "attiva"),
@@ -760,6 +769,8 @@ _PASSAGGI = (
     ("fuga", "fuga", "lontana", "iniziata"),
     ("groviglio_desto", "groviglio", "quieto", "desto"),
     ("voce_dei_nomi", "voce_nomi", "attesa", "udita"),
+    ("voce_ascoltata", "voce_nomi", "udita", "ascoltata"),
+    ("voce_taciuta", "voce_nomi", "udita", "taciuta"),
 )
 
 # Gli eventi per comando, dove lo stato può non cambiare: (verbo, cosa) → evento.
@@ -774,10 +785,44 @@ _PER_COMANDO = {
     ("ascolta", "radio"): "radio",
     ("ascolta", "scatola nera"): "scatola_nera",
 }
+# E quando quel comando suona davvero (revisione 44, PON-6): la radio senza nessuno a tiro è muta («Niente, a parte il mio
+# fiato»), la scatola nera ha una cosa sola da dire, il risuonatore staccato non è più nella nicchia.
+_SUONA_SE = {
+    "radio": lambda prima, dopo: dopo["aggancio"] == "fatto",
+    "scatola_nera": lambda prima, dopo: prima["diario"] != dopo["diario"],
+    "risuonatore_toccato": lambda prima, dopo: dopo["risuonatore"] == "incastrato",
+}
 
 # Gli attrezzi, per verbo (bibbia sonora, §5.7): il suono dell'attrezzo al lavoro.
 _ATTREZZO_DEL_VERBO = {"analizza": "multiscanner", "traduci": "matrice", "sintonizza": "sintonizzatore",
-                       "taglia": "taglierina", "incidi": "taglierina", "stacca": "taglierina"}
+                       "taglia": "taglierina", "incidi": "taglierina", "stacca": "taglierina",
+                       "firma": "taglierina", "completa": "taglierina"}
+# Gli stati che cambiano quando la taglierina ha tagliato qualcosa.
+_TAGLI = ("giuntura", "taglio", "risuonatore", "archivio", "segnate", "segno")
+
+
+def _attrezzo(prima, dopo, comando):
+    """L'attrezzo che in questo turno ha lavorato, o None. Il verbo non basta: davanti a una cosa che non c'è («Non vedo…»),
+    senza l'attrezzo addosso («Mi serve il Sintonizzatore»), o quando William ci ripensa («Sollevo la taglierina, poi mi
+    fermo») non deve suonare niente (revisione 44, PON-6)."""
+    verbo, cosa = comando["verbo"], comando.get("cosa")
+    su = (cosa, comando.get("secondo"))
+    attrezzo = _ATTREZZO_DEL_VERBO.get(verbo) or ("taglierina" if verbo == "usa" and "taglierina" in su else None)
+    if not cosa or not attrezzo:
+        return None
+    if attrezzo == "multiscanner":                  # sta sulla spalla della tuta; la nave la scandisce il computer di bordo
+        lavora = dopo["tuta"] and cosa != "nave aliena"
+    elif attrezzo == "matrice":                     # prima del relitto «è tutto nella mia lingua»
+        lavora = dopo["tuta"] and dopo["ingresso"] == "richiuso"
+    elif attrezzo == "sintonizzatore":
+        lavora = attrezzo in prima["attrezzi"] and not prima["protezione"]
+    else:
+        lavora = attrezzo in prima["attrezzi"] and (
+            any(prima[k] != dopo[k] for k in _TAGLI)
+            or ("groviglio" in su and prima["stanza"] != dopo["stanza"])
+            # «Il campo di stasi respinge il getto della taglierina»
+            or (verbo == "usa" and "teca" in su and prima["teca"] == "sigillata"))
+    return attrezzo if lavora else None
 
 # I segni tirati a sorte che non lasciano stato: l'inizio del loro testo.
 SEGNI_A_SORTE = {
@@ -912,7 +957,11 @@ VOCI_LV = {
 # Un nome per ogni frase fra «» del testo; None: quella frase sta nel file di prima.
 PARTI_LV = {"LV-02-scatola-serra": ("LV-02a-scatola-serra", "LV-02b-scatola-serra", "LV-02c-scatola-serra", None)}
 assert all(len(PARTI_LV[n]) == len(VOCI_LV[n]) for n in PARTI_LV)
-PARTI = {**PARTI_YUSUF, **PARTI_LV}
+# E tre voci della nave (revisione 44, VOC-4): «Poi d'un fiato, come una formula imparata a memoria:», «Poi, più piano:» e le
+# parole intorno all'ultima voce William le dice fra una parte e l'altra (strumenti/audio/voci_nave.py, PARTI).
+PARTI_NAVE = {n: tuple(f"{n}-{k + 1}" for k in range(len(VOCI_NAVE[n])))
+              for n in ("NV-04-bordo", "NV-12-ingegnere", "NV-15-ultima-voce")}
+PARTI = {**PARTI_YUSUF, **PARTI_LV, **PARTI_NAVE}
 
 
 # La voce di servizio (documento 35, §11; doppiaggio/servizio/): la tuta e il gioco che parlano a chi gioca, «Kira»
@@ -1370,8 +1419,10 @@ def _anziano_gia_sentito():
                for voce in _cronaca[:_voci_prima] for e in voce["eventi"])
 
 
-# le prime parole della presa del groviglio (vita.fav)
-_PRESA_DEL_GROVIGLIO = "Un filamento mi trova il fianco"
+# le parole con cui il gioco racconta che il groviglio lo ha preso (vita.fav, e nella fuga fuga.fav), e che cosa succede: la
+# caviglia serrata e basta, o lo strappo, con i calci
+PRESE_DEL_GROVIGLIO = {"Un filamento mi trova il fianco": "strappo", "Un filamento mi serra la caviglia": "caviglia",
+                       "strappo la fibra che mi tiene": "strappo", "taglio la fibra che mi tiene": "strappo"}
 
 
 def _rileva(prima, dopo, comando, eventi):
@@ -1386,14 +1437,18 @@ def _rileva(prima, dopo, comando, eventi):
                 ("scafo", "camera di compensazione"): "discesa"}.get(coppia)
         if nome:
             out.append({"evento": nome})
-        # la presa del groviglio (vita.fav: «Un filamento mi trova il fianco…», e William si ritrova nella gola di
-        # mezzo). Soltanto se il gioco la racconta: chi con il groviglio vicino risale da solo fa lo stesso
-        # cammino, e prima sentiva le frustate e gli stivali di una presa che non c'era (revisione 37, L40)
-        if (coppia == ("sala delle teche", "gola di mezzo") and prima["minaccia"] == "vicina"
-                and any(_PRESA_DEL_GROVIGLIO in (e.get("testo") or "") for e in eventi)):
-            out.append({"evento": "groviglio_prende"})
         if dopo["stanza"] == "stiva" and dopo["fuga"] == "iniziata":
             out.append({"evento": "casco_tolto"})
+    # la presa del groviglio (vita.fav: «Un filamento mi trova il fianco…», e William si ritrova nella gola di mezzo), e nella
+    # fuga la caviglia serrata, lo strappo e il taglio, che prima erano muti (revisione 44, PON-7). Soltanto se il gioco la
+    # racconta: chi con il groviglio vicino risale da solo fa lo stesso cammino, e prima sentiva le frustate e gli stivali di
+    # una presa che non c'era (revisione 37, L40)
+    presa = next((cosa for e in eventi for parole, cosa in PRESE_DEL_GROVIGLIO.items() if parole in (e.get("testo") or "")), None)
+    if prima["stanza"] == "sala delle teche" and presa:
+        out.append({"evento": "groviglio_prende", "cosa": presa})
+    # il segno sulla placca di L.V.: lo stesso gesto, e lo stesso suono, della quarta tacca
+    if prima["segno"] != dopo["segno"]:
+        out.append({"evento": "tacche"})
     for nome, chiave, da, a in _PASSAGGI:
         if prima.get(chiave) != dopo.get(chiave) and dopo.get(chiave) == a and (da is None or prima.get(chiave) == da):
             out.append({"evento": nome})
@@ -1455,11 +1510,9 @@ def _rileva(prima, dopo, comando, eventi):
     # il comando
     if comando and comando.get("verbo"):
         nome = _PER_COMANDO.get((comando["verbo"], comando.get("cosa")))
-        if nome and not (nome == "risuonatore_toccato" and dopo["risuonatore"] != "incastrato"):
+        if nome and _SUONA_SE.get(nome, lambda *_: True)(prima, dopo):
             out.append({"evento": nome})
-        attrezzo = _ATTREZZO_DEL_VERBO.get(comando["verbo"])
-        if comando["verbo"] == "usa" and "taglierina" in (comando.get("cosa"), comando.get("secondo")):
-            attrezzo = "taglierina"
+        attrezzo = _attrezzo(prima, dopo, comando)
         if attrezzo:
             out.append({"evento": "attrezzo", "attrezzo": attrezzo, "cosa": comando.get("cosa")})
     # i segni a sorte
@@ -1540,7 +1593,7 @@ def rel_voci_nave():
                     for aria in range(101) if "ARIA [aria]%" in pezzo_v else (None,):
                         testo = pezzo_v if aria is None else pezzo_v.replace("[aria]", str(aria))
                         trovate.update(_voci_nave([{"tipo": "testo", "testo": testo}]))
-    # una battuta di Yusuf divisa c'è se ci sono tutte le sue parti
+    # una battuta divisa c'è se ci sono tutte le sue parti
     trovate |= {nome for nome, parti in PARTI.items() if set(parti) - {None} <= trovate}
     return _json({nome: nome in trovate for nome in {**VOCI_NAVE, **VOCI_YUSUF, **VOCI_LV, **VOCI_SERVIZIO}})
 

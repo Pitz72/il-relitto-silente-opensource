@@ -6,7 +6,7 @@
 //  La finestra sta nello schermo, uscendo dallo schermo intero e nascendo già in
 //  finestra; con la pagina bloccata la X chiude dopo tre secondi, e l'ultima mossa si
 //  scrive; con la pagina sana la X scrive e chiude; il secondo avvio porta davanti il
-//  primo. Un minuto.
+//  primo; William parla, tace con «basta» e ricomincia con «ridici». Un minuto.
 //  Il gioco si apre su una scrivania che non si vede (Scrivania.cs), con il volume a
 //  zero: non compare niente, non suona niente, e chi sta usando il computer non perde
 //  il fuoco. È una copia con un identificativo suo (collaudo.conf.json): il suo profilo,
@@ -119,9 +119,18 @@ try {
   await preme(c, ".menu-voci button[data-voce='continua']");
   await c.finche("!!document.querySelector('.gioco .ramo .baccello:not(.misura)') && !document.querySelector('.avvio')", "la partita ripresa"); await attendi(800);
   const n = a.partita.comandi.length;
+  // le voci, con il motore audio vero (a volume zero): William descrive la stanza, «basta» lo fa tacere, «ridici» ricomincia
+  const voci = () => c.js("document.querySelector('.comandi-app [data-voci]')?.dataset.voci ?? null"), sentite = [await voci()];
+  await preme(c, ".ramo [data-comando='guarda']");
+  for (let i = 0; i < 2; i++) {
+    await c.finche("document.querySelector('.comandi-app [data-voci]')?.dataset.voci === 'basta'", "William che descrive la stanza", 8000); await attendi(1500); sentite.push(await voci());
+    await preme(c, ".comandi-app [data-voci]"); await attendi(1500); sentite.push(await voci());
+    if (!i) await preme(c, ".comandi-app [data-voci]");
+  }
+  dice(sentite.join() === ",basta,ridici,basta,ridici", `le voci: «basta» fa tacere William, «ridici» lo fa ricominciare (${sentite.map((x) => x ?? "niente").join(", ")})`);
   await preme(c, ".ramo [data-comando='aspetta']"); await attendi(600);
   desk("chiudi", pid); s = await muore(pid, 8000); a = automatico();
-  dice(s !== null && s < 3 && a.partita.comandi.length === n + 1, `con la pagina sana la X scrive la mossa e chiude in ${s} s`);
+  dice(s !== null && s < 3 && a.partita.comandi.length === n + 2, `con la pagina sana la X scrive la mossa e chiude in ${s} s`);
   dice(!c.errori.length, `nessun errore nella pagina ${c.errori.slice(0, 2).join(" | ").slice(0, 300)}`);
   await attendi(1500);
   // 4. il secondo avvio (senza cartella di prova: la copia ha un identificativo suo, e una cartella sua)

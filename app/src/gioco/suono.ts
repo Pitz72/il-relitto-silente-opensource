@@ -106,9 +106,14 @@ export async function vociDelFinale(sigle: readonly string[]): Promise<boolean> 
 
 export const mixSuono = (o: Opzioni) => manda({ tipo: "mix", valore: mixDa(o) });
 
-// La voce di William (documento 41; mondo/racconto.rs), come nel Viaggiatore: F2 la ridice, un tasto la zittisce,
-// una risposta di un dialogo sotto il mouse la fa dire.
-export const ridiciWilliam = () => manda({ tipo: "racconto", valore: "ridici" });
+/** F2, e il pulsante «ridici»: le voci da capo. Prima quella che si è interrotta andando avanti, poi quelle dell'ultimo
+ *  turno, nell'ordine del testo (mondo/regia.rs, `ridici`). */
+export const ridici = () => manda({ tipo: "racconto", valore: "ridici" });
+/** «basta»: chiunque stia parlando tace. */
+export const basta = () => manda({ tipo: "racconto", valore: "basta" });
+
+// La voce di William (documento 41; mondo/racconto.rs), come nel Viaggiatore: un tasto la zittisce, una risposta di un
+// dialogo sotto il mouse la fa dire.
 export const zittisciWilliam = () => manda({ tipo: "racconto", valore: "zitto" });
 export const anteprimaWilliam = (sigla: string) => manda({ tipo: "racconto", valore: { anteprima: sigla } });
 
@@ -124,13 +129,19 @@ export async function suonoVivo(): Promise<boolean> {
   }
 }
 
-/** William sta parlando? Con Esc la pagina lo zittisce invece di aprire la pausa. Fuori da Tauri, mai. */
-export async function williamParla(): Promise<boolean> {
-  if (!dentroTauri() || !avviato) return false;
+/** Che cosa dice il motore in questo istante. Fuori da Tauri, niente. */
+async function istantanea(): Promise<IstantaneaMondo | null> {
+  if (!dentroTauri() || !avviato) return null;
   try {
     await avviato;
-    return !!(await comando<IstantaneaMondo | null>("audio_mondo_stato"))?.racconto;
+    return await comando<IstantaneaMondo | null>("audio_mondo_stato");
   } catch {
-    return false;
+    return null;
   }
 }
+
+/** William sta parlando? Con Esc la pagina lo zittisce invece di aprire la pausa. */
+export const williamParla = async () => !!(await istantanea())?.racconto;
+
+/** Sta parlando qualcuno, chiunque sia? */
+export const quiSiParla = async () => !!(await istantanea())?.parlato;

@@ -394,6 +394,8 @@ const PROVE = {
       pretendi(/non si perde/.test(await e.js("document.querySelector('.conferma .sotto')?.textContent ?? ''")), "la domanda di «Ricomincia» non dice dove resta la partita");
       await g.clicca(".conferma [data-risposta='si']");
       await e.finche("/plancia/i.test(document.querySelector('.lamina')?.innerText ?? '') && !document.querySelector('.velo-pannello')", "la partita nuova", 8000 * PAZIENZA);
+      // i pulsanti si dispongono un attimo dopo le parole: su una macchina carica il clic cadeva dov'erano prima
+      await g.nelGioco();
       await g.clicca(".ramo [data-chiave='uscita:ovest']");
       await e.finche("JSON.parse(localStorage.getItem('relitto.salvataggio.automatico')).riassunto.turno === 1", "il salvataggio della partita nuova", 6000 * PAZIENZA);
       const daParte = [await g.posto("prima"), await g.posto("prima2")].map((p) => p?.partita.impronta);
@@ -667,6 +669,7 @@ const PROVE = {
   /** Lo schermo del gioco nella finestra più piccola, 1093 × 614 (tauri.conf.json): si raggiunge tutto, e le scritte non si pestano. */
   finestra: {
     che: "nella finestra più piccola, con il testo normale e grande, ogni pulsante si raggiunge e nessuna scritta ne copre un'altra",
+    sempre: tauriFinto(),
     prima: 'localStorage.setItem("relitto.opzioni", JSON.stringify({ rivelazione: false, apparizioni: false }));',
     async gioca({ e, g, ponte }) {
       const { minWidth: W, minHeight: H } = JSON.parse(await readFile(path.join(RADICE, "app", "src-tauri", "tauri.conf.json"), "utf8")).app.windows[0];
@@ -676,6 +679,11 @@ const PROVE = {
         await e.misura(1280, 720);
         await g.carica(await salvataggio(ponte, percorso, fino));
         await e.misura(W, H);
+        // qualcuno ha appena parlato: accanto a «diario» e «menu» c'è anche «ridici»
+        for (const [parlato, scritta] of [[true, "basta"], [false, "ridici"]]) {
+          await e.js(`Object.assign(window.__finto.suono, { parlato: ${parlato} })`);
+          await e.finche(`document.querySelector(".comandi-app [data-voci]")?.dataset.voci === "${scritta}"`, `«${scritta}», ${dove}`, 4000 * PAZIENZA);
+        }
         for (const testo of ["normale", "grande"]) {
           await e.js(`document.querySelectorAll("[data-testo]").forEach((x) => (x.dataset.testo = "${testo}"))`);
           await attendi(700);
@@ -746,6 +754,94 @@ const PROVE = {
       pretendi((await primo())[0] < su - 600, "la rotella in avanti non porta avanti");
       await e.tasto("Escape");
       await e.finche(centro(".menu-voci button[data-voce='nuova']"), "il menu", 8000 * PAZIENZA);
+    },
+  },
+
+  /** Le voci, con un motore audio finto che annota i comandi: il pulsante «ridici», F2 ed Esc, il tasto S davanti all'Anziano, le
+   *  risposte che compaiono sotto il mouse fermo. */
+  voci: {
+    che: "«ridici» e «basta» fanno quello che dicono, Esc apre la pausa mentre parla un altro, S non fa tacere il congedo, e una risposta comparsa sotto il mouse si sente",
+    sempre: tauriFinto(),
+    prima: 'localStorage.setItem("relitto.opzioni", JSON.stringify({ movimento: "pieno" }));',
+    async gioca({ e, g, ponte }) {
+      const voci = () => e.js("window.__finto.suono.comandi.filter((c) => c.tipo === 'racconto').map((c) => typeof c.valore === 'string' ? c.valore : 'anteprima ' + c.valore.anteprima)");
+      const suono = (s) => e.js(`Object.assign(window.__finto.suono, ${JSON.stringify(s)})`);
+      const pulsante = () => e.js("document.querySelector('.comandi-app [data-voci]')?.dataset.voci ?? null");
+      const posti = () => e.js("[...document.querySelectorAll('.comandi-app button:not([data-voci])')].map((b) => Math.round(b.getBoundingClientRect().left)).join()");
+      const pausa = () => e.js("!!document.querySelector('.voci-pausa')");
+      await g.alMenu();
+      await g.carica(await salvataggio(ponte, "vivi.txt", 6));
+      // finché non ha parlato nessuno il pulsante non c'è
+      await attendi(900);
+      pretendi((await pulsante()) === null, "«ridici» c'è prima che qualcuno abbia parlato");
+      const dove = await posti();
+      await suono({ parlato: true, comandi: [] });
+      await e.finche("document.querySelector('.comandi-app [data-voci]')?.dataset.voci === 'basta'", "«basta» mentre qualcuno parla", 4000 * PAZIENZA);
+      await g.clicca(".comandi-app [data-voci]");
+      await suono({ parlato: false });
+      await e.finche("document.querySelector('.comandi-app [data-voci]')?.dataset.voci === 'ridici'", "«ridici» quando nessuno parla", 4000 * PAZIENZA);
+      await attendi(500);
+      await g.clicca(".comandi-app [data-voci]");
+      await e.tasto("F2");
+      pretendi((await voci()).join() === "basta,ridici,ridici", `«basta», «ridici» e F2 hanno mandato ${(await voci()).join()}`);
+      pretendi((await posti()) === dove, `«diario» e «menu» si sono mossi: ${dove} e poi ${await posti()}`);
+      // parla un altro (il nastro di L.V.): Esc apre la pausa, e non zittisce nessuno
+      await suono({ racconto: false, parlato: true, comandi: [] });
+      await e.tasto("Escape");
+      await e.finche("!!document.querySelector('.voci-pausa')", "la pausa, con Esc, mentre parla un altro", 4000 * PAZIENZA);
+      pretendi(!(await voci()).includes("zitto"), "Esc ha zittito William, che non parlava");
+      await e.tasto("Escape");
+      await e.finche("!document.querySelector('.voci-pausa')", "la pausa chiusa", 4000 * PAZIENZA);
+      // parla William: il primo Esc lo zittisce. Il motore continua a dire che parla (l'uscita audio persa): il secondo apre
+      await attendi(1100);
+      await suono({ racconto: true, comandi: [] });
+      await e.tasto("Escape");
+      await attendi(350);
+      pretendi((await voci()).join() === "zitto" && !(await pausa()), "il primo Esc non zittisce e basta");
+      await e.tasto("Escape");
+      await e.finche("!!document.querySelector('.voci-pausa')", "la pausa con il secondo Esc", 4000 * PAZIENZA);
+      await suono({ racconto: false, parlato: false });
+      // davanti all'Anziano: la risposta nuova compare sotto il mouse fermo, che poi si sposta di poco e si ferma. Il primo giro
+      // serve a sapere dove comparirà
+      const quale = (re) => e.js(`(() => { const b = [...document.querySelectorAll(".dialogo .semi button")].find((x) => ${re}.test(x.textContent)); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, tasto: b.getAttribute("aria-keyshortcuts"), testo: b.textContent }; })()`);
+      const anziano = await salvataggio(ponte, "tutto.txt", "parla con l'anziano");
+      let c = null;
+      for (const giro of [1, 2]) {
+        await g.carica(anziano);
+        await attendi(1500);
+        if (giro === 2) await e.muovi(c.x, c.y);
+        await e.tasto((await quale("/Chi eravate/")).tasto);
+        await e.finche("/E io che c.entro/.test(document.querySelector('.dialogo .semi')?.textContent ?? '')", "la risposta nuova", 5000 * PAZIENZA);
+        await attendi(600);
+        if (giro === 1) c = await quale("/E io che c.entro/");
+      }
+      const sotto = await e.js(`document.elementFromPoint(${c.x}, ${c.y})?.closest(".semi button")?.textContent ?? null`);
+      pretendi(/E io che c.entro/.test(sotto ?? ""), `sotto il mouse c'è «${sotto}», e non la risposta nuova: la prova non guarda niente`);
+      await suono({ comandi: [] });
+      await attendi(700);
+      pretendi(!(await voci()).some((v) => v.startsWith("anteprima")), "con il mouse fermo la risposta si sente da sola");
+      for (const d of [3, 6, 9]) await e.muovi(c.x + d, c.y);
+      await attendi(900);
+      pretendi((await voci()).some((v) => v.startsWith("anteprima")), `«${sotto}», comparsa sotto il mouse, resta muta`);
+      // uscito il mouse, niente
+      await suono({ comandi: [] });
+      await e.muovi(c.x, c.y);
+      await e.muovi(5, 5);
+      await attendi(700);
+      pretendi(!(await voci()).some((v) => v.startsWith("anteprima")), "William dice una risposta che non è più sotto il mouse");
+      // «Da qui non si torna», con il tasto S: il congedo non tace, e la figura si scioglie
+      await g.carica(await salvataggio(ponte, "anziano-in-ascolto.txt", (k) => k.indexOf("[Chiudi gli occhi e lascia andare.]")));
+      await attendi(1500);
+      await g.clicca(".dialogo .semi button", "Chiudi gli occhi");
+      await e.finche("!!document.querySelector('.conferma')", "«Da qui non si torna»", 5000 * PAZIENZA);
+      await suono({ comandi: [] });
+      await e.tasto("s");
+      await e.finche("window.__finto.suono.comandi.some((c) => c.tipo === 'turno')", "il congedo", 5000 * PAZIENZA);
+      await attendi(600);
+      const dopo = await e.js("(() => { const c = window.__finto.suono.comandi; return c.slice(c.findIndex((x) => x.tipo === 'turno')).filter((x) => x.tipo === 'racconto').map((x) => x.valore); })()");
+      pretendi(!dopo.includes("zitto"), "S fa tacere William appena comincia il congedo");
+      pretendi(await e.js("!!document.querySelector('.dialogo .sinistra.attesa, .dialogo [data-dissolvenza], .dialogo .attesa')"), "con S la figura non si scioglie: le parole compaiono subito");
+      return `«${sotto.trim()}» sotto il mouse fermo`;
     },
   },
 
