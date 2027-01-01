@@ -666,17 +666,28 @@ export function Avviso({ testo, grave = false, chiudi }: { testo: string; grave?
 
 export function useAvviso(): [AvvisoMostrato | null, (testo: string, grave?: boolean, resta?: boolean) => void, () => void] {
   const [avviso, setAvviso] = useState<AvvisoMostrato | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const conto = useRef({ timer: 0, quadro: 0 });
+  const ferma = useCallback(() => {
+    clearTimeout(conto.current.timer);
+    cancelAnimationFrame(conto.current.quadro);
+  }, []);
   const chiudi = useCallback(() => {
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = null;
+    ferma();
     setAvviso(null);
-  }, []);
+  }, [ferma]);
   const mostra = useCallback((testo: string, grave = false, resta = false) => {
-    if (timer.current) clearTimeout(timer.current);
+    ferma();
     setAvviso({ testo, grave, resta });
-    timer.current = resta ? null : setTimeout(() => setAvviso(null), durataAvviso(testo, grave));
-  }, []);
-  useEffect(() => () => void (timer.current && clearTimeout(timer.current)), []);
+    if (resta) return;
+    // il tempo conta da quando la scritta è a schermo, cioè dal secondo quadro: riaprendo una partita su un computer lento il
+    // primo disegno durava più di lei, e «Partita caricata…» se ne andava senza che nessuno l'avesse vista
+    const c = conto.current;
+    c.quadro = requestAnimationFrame(() => {
+      c.quadro = requestAnimationFrame(() => {
+        c.timer = window.setTimeout(() => setAvviso(null), durataAvviso(testo, grave));
+      });
+    });
+  }, [ferma]);
+  useEffect(() => ferma, [ferma]);
   return [avviso, mostra, chiudi];
 }

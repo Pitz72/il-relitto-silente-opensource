@@ -160,6 +160,27 @@ class Giocatore {
   testo() {
     return this.e.js("(document.querySelector('.turno.attuale') ?? document.querySelector('.lamina') ?? document.body).innerText.replace(/\\s+/g, ' ').trim()");
   }
+  /** Tiene conto del prossimo avviso: che cosa dice, e per quanto resta dopo che lo si è visto (durano tre secondi, e su una
+   *  macchina lenta guardare una volta sola non basta). Appena compare ferma la pagina per quasi quattro secondi, come il primo
+   *  disegno su un computer lento. */
+  segnaAvviso() {
+    return this.e.js(`(() => {
+      const a = (window.__avviso = { dice: null, visto: null, via: null });
+      const o = new MutationObserver(() => {
+        const t = document.querySelector(".avviso")?.textContent.trim();
+        if (t && a.dice === null) {
+          a.dice = t;
+          for (const fino = performance.now() + 3600; performance.now() < fino; );
+          requestAnimationFrame(() => requestAnimationFrame(() => (a.visto = performance.now())));
+        } else if (!t && a.dice !== null) {
+          a.via = performance.now();
+          a.visto ??= a.via;
+          o.disconnect();
+        }
+      });
+      o.observe(document.body, { childList: true, subtree: true });
+    })()`);
+  }
   avviso() {
     return this.e.js("document.querySelector('.avviso')?.innerText.trim() ?? ''");
   }
@@ -346,9 +367,12 @@ const PROVE = {
       await e.manda("Page.reload");
       await g.alMenu();
       pretendi((await g.voci())[0] === "continua", "dopo aver salvato, «Continua» non è la prima voce");
+      await g.segnaAvviso();
       await g.clicca(".menu-voci button[data-voce='continua']");
       await g.nelGioco();
-      pretendi(/posto 2|ultima stanza/i.test(await g.avviso()), `«Continua» dice «${await g.avviso()}»`);
+      const a = await e.finche("window.__avviso.via && window.__avviso", "l'avviso di «Continua», che passa", 12000 * PAZIENZA);
+      pretendi(/posto 2|ultima stanza/i.test(a.dice), `«Continua» dice «${a.dice}»`);
+      pretendi(a.via - a.visto >= 3000, `su un computer lento l'avviso di «Continua» resta a schermo ${Math.round(a.via - a.visto)} millesimi`);
       const dopo = await g.stato();
       pretendi(dopo.impronta === prima.impronta && dopo.partita.comandi.length === 2, "«Continua» non riporta la partita di prima");
       return `${dopo.riassunto.nome_stanza}, turno ${dopo.riassunto.turno}`;

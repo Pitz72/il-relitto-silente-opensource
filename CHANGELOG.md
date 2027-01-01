@@ -8,6 +8,16 @@ documenti di `progettazione/`.
 
 ## [Non rilasciato]
 
+## [0.2.5-beta.22] - 2027-01-01
+
+### Per chi gioca
+
+- **Gli avvisi in alto restano il tempo di leggerli anche su un computer lento**: riaprendo una partita, quello che dice da dove si riprende poteva andarsene prima che lo schermo si disegnasse.
+
+### Corretto
+
+- **Il tempo di un avviso conta da quando è a schermo** (`useAvviso` in `Pannelli.tsx`), e non da quando lo si chiede. L’ha trovato la prova «salvataggi», caduta su GitHub, dove la pagina si disegna senza scheda video; la prova adesso tiene conto di ogni avviso che passa.
+
 ## [0.2.5-beta.21] - 2027-01-01
 
 ### Per chi gioca

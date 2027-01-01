@@ -52,7 +52,8 @@ test("un avviso resta il tempo di leggerlo", () => {
   assert.ok(durataAvviso(lunga) >= 10_000, String(durataAvviso(lunga)));
   // e nel gioco non se ne va da sola: «ricostruita» e «diversa» restano finché non si chiudono
   assert.match(leggi("gioco/Gioco.tsx"), /mostraAvviso\(r\.messaggio, r\.esito === "diversa", true\)/);
-  assert.match(leggi("gioco/pannelli/Pannelli.tsx"), /timer\.current = resta \? null : setTimeout/);
+  // (che il tempo conti da quando è a schermo, e non prima, lo misura collaudo/pagina.mjs, «salvataggi»)
+  assert.match(leggi("gioco/pannelli/Pannelli.tsx"), /setAvviso\(\{ testo, grave, resta \}\);\s+if \(resta\) return;/);
 });
 
 test("«Carica» dentro la partita chiede conferma, dal pannello e scritto", () => {
