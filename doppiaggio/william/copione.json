@@ -1,8 +1,8 @@
 {
- "impronta_fav": "de4d405249ea5746166ca2c58963c739510f7c4399dcc3b71ad36e2c204fd5a6",
+ "impronta_fav": "1cec2e15316aa091114baa8e989b65c2c0c554627bb127a32792987cc59b49c2",
  "totali": {
   "prese": 693,
-  "uguali": 208,
+  "uguali": 210,
   "parole": 17340,
   "parlato": 23,
   "citazione": 258,
@@ -14634,7 +14634,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · musica",
        "condizione": null,
-       "riga": "ponte.fav:216",
+       "riga": "ponte.fav:218",
        "pezzi": [
         {
          "condizione": null,
@@ -14670,7 +14670,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · congedo",
        "condizione": null,
-       "riga": "ponte.fav:219",
+       "riga": "ponte.fav:221",
        "pezzi": [
         {
          "condizione": null,
@@ -14716,7 +14716,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · congedo",
        "condizione": "l'ascolto è dato",
-       "riga": "ponte.fav:220",
+       "riga": "ponte.fav:222",
        "pezzi": [
         {
          "condizione": null,
@@ -14782,7 +14782,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · dissolvenza",
        "condizione": null,
-       "riga": "ponte.fav:226",
+       "riga": "ponte.fav:228",
        "pezzi": [
         {
          "condizione": null,
@@ -14813,7 +14813,7 @@
        "tipo": "battuta",
        "soggetto": "L'anziano · ultima voce",
        "condizione": null,
-       "riga": "ponte.fav:229",
+       "riga": "ponte.fav:231",
        "pezzi": [
         {
          "condizione": null,
@@ -14888,7 +14888,7 @@
        "tipo": "descrizione",
        "soggetto": "la cupola",
        "condizione": "l'energia è ripristinata",
-       "riga": "ponte.fav:241",
+       "riga": "ponte.fav:243",
        "pezzi": [
         {
          "condizione": null,
@@ -14910,7 +14910,7 @@
        "tipo": "risposta",
        "soggetto": "tocca la postazione",
        "condizione": "la proiezione è attiva",
-       "riga": "ponte.fav:242",
+       "riga": "ponte.fav:244",
        "pezzi": [
         {
          "condizione": null,
@@ -14932,7 +14932,7 @@
        "tipo": "risposta",
        "soggetto": "apri la porta circolare",
        "condizione": "la porta circolare è chiusa",
-       "riga": "ponte.fav:243",
+       "riga": "ponte.fav:245",
        "pezzi": [
         {
          "condizione": null,
@@ -14954,7 +14954,7 @@
        "tipo": "risposta",
        "soggetto": "lascia il risuonatore",
        "condizione": "sono nel santuario centrale e la fuga è lontana e ho il risuonatore",
-       "riga": "ponte.fav:247",
+       "riga": "ponte.fav:249",
        "pezzi": [
         {
          "condizione": null,
@@ -14976,7 +14976,7 @@
        "tipo": "risposta",
        "soggetto": "usa il risuonatore sull'anziano",
        "condizione": "la fuga è lontana",
-       "riga": "ponte.fav:248",
+       "riga": "ponte.fav:250",
        "pezzi": [
         {
          "condizione": null,
@@ -14998,7 +14998,7 @@
        "tipo": "risposta",
        "soggetto": "usa il risuonatore sul sostegno",
        "condizione": "la fuga è lontana",
-       "riga": "ponte.fav:249",
+       "riga": "ponte.fav:251",
        "pezzi": [
         {
          "condizione": null,
@@ -15020,7 +15020,7 @@
        "tipo": "risposta",
        "soggetto": "prendi il seme",
        "condizione": "ho il seme",
-       "riga": "ponte.fav:252",
+       "riga": "ponte.fav:254",
        "pezzi": [
         {
          "condizione": null,
@@ -15034,6 +15034,50 @@
          "william": "Ce l'ho già.",
          "uguale": "ME-018",
          "id": "PO-088"
+        }
+       ]
+      },
+      {
+       "id": "PO-089",
+       "tipo": "battuta",
+       "soggetto": "L'anziano · coperto",
+       "condizione": null,
+       "riga": "ponte.fav:257",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "(Il Sintonizzatore cerca una voce e ne trova cento: con il risuonatore addosso, il coro intero copre ogni eco. Per sentirne una sola dovrei posarlo.)",
+           ""
+          ]
+         ],
+         "william": "(Il Sintonizzatore cerca una voce e ne trova cento: con il risuonatore addosso, il coro intero copre ogni eco. Per sentirne una sola dovrei posarlo.)",
+         "uguale": "IN-078",
+         "id": "PO-089"
+        }
+       ]
+      },
+      {
+       "id": "PO-090",
+       "tipo": "battuta",
+       "soggetto": "L'anziano · posato",
+       "condizione": null,
+       "riga": "ponte.fav:260",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "(Apro la mano e appoggio il risuonatore ai piedi del sostegno. Il brusio non resta nell'arnese: si alza, si allarga, entra nelle pareti, e per la prima volta le voci non si coprono. Le sento una per una: una che chiede qualcosa in fretta, una che conta, una che ride piano. Poi rientrano nella nave, e l'arnese resta lì, spento, un pezzo di pavimento come un altro. Sul bordo del visore la cifra dell'aria smette di scendere. La figura non dice niente.)",
+           ""
+          ]
+         ],
+         "william": "(Apro la mano e appoggio il risuonatore ai piedi del sostegno. Il brusio non resta nell'arnese: si alza, si allarga, entra nelle pareti, e per la prima volta le voci non si coprono. Le sento una per una: una che chiede qualcosa in fretta, una che conta, una che ride piano. Poi rientrano nella nave, e l'arnese resta lì, spento, un pezzo di pavimento come un altro. Sul bordo del visore la cifra dell'aria smette di scendere. La figura non dice niente.)",
+         "uguale": "PO-045",
+         "id": "PO-090"
         }
        ]
       }

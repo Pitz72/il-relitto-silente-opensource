@@ -18,11 +18,11 @@
 
 Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore ha chiuso la sessione:
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
-Aggiornato il 1° gennaio 2027, a sera tardi: **i blocchi 2 e 3 della revisione totale, il suono e le voci, e la storia che non segue lo
-stato, sono fatti**. **Si riparte da «Da qui si riparte (1° gennaio 2027, sera)», subito dopo il prompt**: il blocco 4, le
-parole nuove, è nel gioco, e la prima cosa è l’ultima sua scelta. Lo stesso giorno, prima, è arrivata la consegna di Leonardo con tutta la fuga: 54 prese, ora 498 su
+Aggiornato il 2 gennaio 2027, in mattinata: **il blocco 4 della revisione totale, le parole nuove, è chiuso**. **Si riparte da «Da qui si riparte
+(2 gennaio 2027)», subito dopo il prompt**: il blocco 5, l’apertura, i finali e i titoli di coda, da leggergli così com’è scritto lì.
+Prima, il 1° gennaio, a sera: i blocchi 2 e 3, il suono e le voci, e la storia che non segue lo stato. Lo stesso giorno, prima, è arrivata la consegna di Leonardo con tutta la fuga: 54 prese, ora 498 su
 655, e i cinque atti sono completi (che cosa resta di lei sta in «La consegna del 1° gennaio 2027», subito sotto «Da verificare»). Il
-gioco è alla 0.2.5-beta.33, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
+gioco è alla 0.2.5-beta.34, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
 progetti), senza segnalibro, perché il segnalibro pubblica.
 Prima, il 26 dicembre 2026, nella notte: il blocco 1, partite, mouse e testo grande.
 Prima, il 23 dicembre 2026: **la consegna di Leonardo del 23 dicembre è nel gioco**, 32 prese (il colloquio con l’Anziano,
@@ -94,87 +94,81 @@ dell’autore» compresa, e il documento 44 (`progettazione/44-revisione-totale.
 tocca (l’elenco è in fondo). Comincia da «Da qui si riparte», qui sotto, e comincia davvero da lì: niente riepiloghi di quello
 che è già fatto, niente misure da rifare. Le digressioni del 13 dicembre sono chiuse, e non si riprendono se non lo chiede lui.
 
-## Da qui si riparte (1° gennaio 2027, sera)
+## Da qui si riparte (2 gennaio 2027)
 
-**A che punto è.** La revisione totale (documento 44) ha sette blocchi. Sono fatti i primi tre: le partite, il mouse e il testo grande;
-il suono e le voci; **la storia che non segue lo stato**. Con il quarto, le parole nuove, 83 problemi chiusi su 103: ne restano 20, nessuno grave. Nessuna beta.
+**A che punto è.** La revisione totale (documento 44) ha sette blocchi. Sono fatti i primi quattro: le partite, il mouse e il testo grande; il suono
+e le voci; la storia che non segue lo stato; **le parole nuove**, chiuse il 2 gennaio con la 0.2.5-beta.34. 84 problemi chiusi su 103: ne restano 19,
+nessuno grave. Nessuna beta pubblicata dopo la 17.
 
-**Il blocco 3, in breve.** La sua decisione: «Sì, settantacinque» (l’avviso della tuta per chi ha il risuonatore in mano). Nessuna
-parola nuova, nessuna presa da rifare, nessuna sigla spostata: a Leonardo resta da registrare quello di prima, parola per parola. Le
-regole nuove stanno in fondo ai `.fav`, sotto «Quello che segue lo stato». Due prove nuove: `collaudo/esplora.py` (tutti i pulsanti) e
-`collaudo/stato.py` (una per ogni correzione). Le quattro immagini cambiate dell’ovale sono in `consegne/L'ovale 2027-01-01/`.
-Sentito che cosa cambiava, ha detto «va bene»: è su GitHub dalla stessa sera. In più, la Stele letta dopo il Nucleo ha ritrovato la sua voce registrata, che lì restava muta.
+**Il blocco 4, in breve.** Dal 1° al 2 gennaio, dalla beta.24 alla beta.34: sei gruppi di frasi, lette in chat con quelle di oggi accanto e approvate
+tutte; il freno davanti alla Grande Porta; e due scelte sue sul risuonatore, la stessa regola tutte e due le volte: con l’arnese in mano il coro copre
+ogni voce, anche quella dei nomi nella fuga (M12-16) e il canto davanti all’Anziano (MFI-10), e chi lo posa le sente. Le proposte, con quello che ha
+detto di ognuna, gli script e le prove stanno in `consegne/Parole nuove (blocco 4)/`, che non va su GitHub: non si rileggono da capo.
 
-**Tre cose da sapere, scrivendo regole nuove.** Una frase uguale a una già registrata va messa in un capitolo che viene dopo il suo
-(l’ordine è `CAPITOLI` in `copione_william.py`), se no le ruba la sigla. Una regola senza cosa («Invece di sintonizza: …») vince sempre
-la prima del file: la condizione va messa anche su quella. E una presa che serve solo a metà si divide nelle sue pause, tagliando il
-wav in `doppiaggio/william/consegne/` (come `te-001a`, `b`, `c`).
+**Quattro cose da sapere, scrivendo regole nuove.** Una frase uguale a una già registrata va messa in un capitolo che viene dopo il suo (l’ordine è
+`CAPITOLI` in `copione_william.py`), se no le ruba la sigla. Una regola senza cosa («Invece di sintonizza: …») vince sempre la prima del file: la
+condizione va messa anche su quella; e così una variante in fondo al file, se più su c’è una regola con una condizione che vale anche lì. Una presa che
+serve solo a metà si divide nelle sue pause, tagliando il wav in `doppiaggio/william/consegne/` (`taglia-le-prese.py`): l’intera resta nella sua regola. E
+una regola che cambia dove finisce William cambia le partite già salvate, che si rigiocano comando per comando: `_come_prima` in `ponte.py`, con la sua prova.
 
-### Il blocco 4, le parole nuove: nel gioco, con una scelta ancora da fare
+**Leonardo.** I documenti si rifanno alla sua prossima spedizione, non prima. L’autore, 1° gennaio 2027: il copione e il rapporto glieli ha già dati, e
+fino al prossimo pacco non è sicuro di riuscire a sentirlo. Quindi niente PDF nuovi e niente messaggi finché il pacco non arriva; allora si rifanno con
+dentro tutto. Se intanto registra le frasi com’erano, non è un errore suo: si rifanno soltanto quelle. Prima dei PDF:
+- i contesti, in `contesti.json`, di otto blocchi nati con il blocco 4: IN-16, VI-17, VI-18, VI-19, EQ-06, ME-09, FU-07, EC-08 (senza, il copione esce
+  lo stesso, ma Leonardo non sa dove si trova);
+- `IN-003`, lo scafo nero, che l’autore ha fatto riscrivere dopo averla ascoltata («in un modo che» suona scritto da una macchina): nel copione si segna
+  da sola. `IN-091`, che ne è l’inizio, non gli si chiede: si taglia dalla presa nuova.
 
-La lettura dei quattordici problemi è andata in chat il 1° gennaio, a sera, dopo averli rigiocati tutti: non si rilegge da capo.
+**Kira ha finito.** L’autore ha generato le ultime tre frasi il 2 gennaio. Se ne nascono altre, le vuole **sul Desktop, in «Frasi di Kira.txt»: solo le
+frasi, una per riga, ognuna chiusa dal punto, niente commenti**. Lì ci sono ancora le tre già fatte: il file si riscrive con le sole frasi nuove.
 
-**Deciso e fatto.** «Sì, la promessa resta»: «Non più.», detto all’Anziano, non cancella più la promessa a Yusuf (MFI-8 e il terzo caso
-di M12-3; 0.2.5-beta.24, nessuna parola nuova).
+### Il blocco 5: l’apertura, i finali, i titoli di coda
 
-«Sì, tutte»: le cinque righe che Leonardo deve ancora registrare (AR-009b, EC-025, TR-008, TR-013, TR-028), e due che si dividono in due
-con le stesse parole (AR-002, AR-007; 0.2.5-beta.25). «Sì, tutte e nove»: le righe della fuga (da FU-039 a FU-048) e
-l’indizio che accende «Strappa» (0.2.5-beta.26). «Sì, tutte»: «Taglia» e «Usa con…», sette prese, e tre ritocchi
-ai pulsanti (2 gennaio, 0.2.5-beta.27). «Sì, tutte»: le voci e il freno davanti alla
-Grande Porta, otto prese (2 gennaio, 0.2.5-beta.28). «Sì, tutte»: i nomi sul banco, lo scanner sulle cose che contano, il cilindro preso
-dalla mano del Navarca e «Incidi» sulla Santa Maria, nove prese (2 gennaio, 0.2.5-beta.29).
+Si comincia leggendoglielo, così com’è qui sotto, e dopo il suo sì. I problemi per intero, con la prova e la correzione già pensata:
+`python "consegne/Revisione totale 2026-12-25/strumenti/problema.py" INR-1,INR-2,MUS-1` e così via.
 
-«Sì, tutte», due volte: l’ultimo gruppo, in due letture, entrato insieme (2 gennaio, 0.2.5-beta.30): fra le teche, l’archivio, le tacche, la giuntura,
-l’altare, il cilindro letto per primo, i globi, il diario, e le frasi che si accorciano dove non sono più vere. Diciassette prese nuove, venti
-tagliate nelle pause di Leonardo, e per Kira `SV-148`, tagliata da `SV-06`. Una partita salvata prima, con il groviglio che l’aveva portato di là dal
-vivaio, si riapre dov’era (`_come_prima` in `ponte.py`): provato con 1.700 salvataggi fatti con la beta 17 e con la 29.
+> Il quinto blocco: l’apertura, i finali e i titoli di coda. Sono nove cose.
+>
+> **L’apertura**
+>
+> **Uno.** Dopo «Nuova partita» lo schermo resta nero quasi cinque secondi, senza un segno: sembra bloccato. Chi clicca o preme Esc in quel nero salta i
+> loghi, o tutta l’apertura. Le stelle le preparo prima, mentre si sta nel menu, e nel nero clic ed Esc non contano.
+>
+> **Due.** Sui computer con la grafica debole, e sugli schermi grandissimi, l’apertura va a scatti. La qualità leggera c’è, ma chi comincia non lo sa. Faccio
+> in modo che il gioco se ne accorga, e si alleggerisca da solo.
+>
+> **Tre.** Nell’apertura e nei finali il suono si stacca piano piano dall’immagine: dopo quattro minuti, di un decimo e mezzo di secondo. Si corregge con
+> sette righe.
+>
+> **Quattro.** Cinque cose piccole: il logo di Runtime che può restare nero; le due scritte della scatola nera che non crescono con il testo grande; la luce
+> che cala di colpo con il movimento ridotto; la stella della spia che resta ferma mentre il cielo scorre; il logo di Favella1 tagliato sugli schermi
+> larghissimi.
+>
+> **I finali**
+>
+> **Cinque.** Chi preme Spazio nel nero dopo l’ultima mossa perde quasi tutta la scena. Un Esc tenuto premuto porta fino al menu. Nessun tasto, finché la
+> scena non è pronta.
+>
+> **Sei.** Sotto la scena il gioco resta vivo: con la tastiera si può cominciare un’altra partita senza vederla, e un lettore di schermo legge tutto il
+> finale in anticipo. Il gioco coperto si spegne.
+>
+> **Sette.** Se la finestra si nasconde, la scena va avanti da sola, e chi torna ha perso delle frasi. Si ferma, e riprende dall’inizio della frase.
+>
+> **Otto.** Tre cose piccole: le righe del registro troppo brevi quando manca la voce; «salta» che nei titoli resta piccolo; i titoli che spariscono se la
+> scheda video si riavvia.
+>
+> **I titoli di coda**
+>
+> **Nove.** Mostrano a tutti le mie note di lavoro: numeri di documenti, nomi di file. La riga di Leonardo è una frase sbagliata: «di Leonardo Tomassetti,
+> con registrata dall’attore per questo gioco». E raccontano tutti e sei i finali a chi non ha ancora giocato. Qui servono parole nuove: te le leggo prima.
+>
+> Le prime otto non cambiano nessuna parola. Due decisioni restano tue, e te le chiedo una alla volta, quando ci arrivo: se vuoi un tasto di pausa nelle
+> scene dei finali, e le parole dei titoli.
+>
+> Comincio dalle prime otto?
 
-**Il blocco 4 è nel gioco: gli resta una scelta sua, l’ultima** (punto 7, qui sotto): il Sintonizzatore davanti all’Anziano (MFI-10). Quella sulla voce
-dei nomi è fatta: «Sì, deve posarlo» (M12-16, 0.2.5-beta.33). I tredici tagli li ha ascoltati il 2 gennaio: vanno bene tutti. Uno,
-lo scafo nero, l’ha fatto riscrivere («in un modo che», che suona scritto da una macchina): la frase nuova è nel gioco con il suo sì (0.2.5-beta.32), e
-Leonardo rifà `IN-003`; `IN-091`, che ne è l’inizio, si taglia da quella con `taglia-le-prese.py`. **Si riparte dalla sua risposta sul Sintonizzatore davanti all’Anziano.**
-(`node strumenti/programma/prova.mjs`, e dopo il programma normale rifatto), e si passa al blocco 5.
-Le proposte, con quello che lui dice di ognuna, stanno in `consegne/Parole nuove (blocco 4)/proposte.md`, che non va su
-GitHub; lì ci sono anche gli script che le mettono al loro posto e che le provano su una copia.
-
-**Alla voce di servizio non manca più niente.** L’autore ha generato le ultime tre frasi il 2 gennaio 2027 («Strappa il groviglio.» e i due
-«…ripeti.»): sono `SV-147`, `SV-149` e `SV-150`. Se ne nascono altre, le vuole **sul Desktop, in «Frasi di Kira.txt»: solo le frasi, una per
-riga, ognuna chiusa dal punto, niente commenti**. Lì ci sono ancora le tre già fatte: il file si riscrive con le sole frasi nuove, quando nascono.
-
-**I documenti di Leonardo si rifanno alla sua prossima spedizione, non prima.** L’autore, 1° gennaio 2027: il copione e il rapporto glieli
-ha già dati, e fino al prossimo pacco non è sicuro di riuscire a sentirlo. Quindi niente PDF nuovi e niente messaggi finché il pacco
-non arriva; allora si rifanno con dentro tutto: le cinque righe, se sono cambiate, e le frasi nuove. Se intanto le registra com’erano,
-non è un errore suo: si rifanno soltanto quelle.
-Prima dei PDF vanno scritti in `contesti.json` i contesti di otto blocchi nati con il blocco 4: IN-16, VI-17, VI-18, VI-19, EQ-06, ME-09, FU-07, EC-08
-(senza, il copione esce lo stesso, ma Leonardo non sa dove si trova).
-
-**Quante frasi.** Tutte le proposte della revisione sono un’ottantina di frasi brevi. Se ne propongono circa quaranta, quelle che si
-incontrano giocando, tre o quattro per volta; ognuna la registra poi Leonardo.
-
-### L’ordine del lavoro
-
-1. **Fatte**, le cinque righe che Leonardo deve ancora registrare: AR-009b (MVT-19), EC-025 (MEM-14), TR-008
-   (MEM-16), TR-013 (MEM-11), TR-028 (MEM-7). Le altre 152 non cambiano parole in nessun problema ancora aperto.
-2. **Fatta**, la fuga (nove): le venature toccate ed esaminate, le gole crollate, lo scafo che trema (M12-10); il nodo, il vivaio anche
-   in breve, la gola illuminata in breve, il groviglio (MVT-8). E l’indizio che accende «Strappa», senza prese (MVT-12, MVT-16).
-3. **Fatti**, «Taglia» (tre): il groviglio, il nodo, e una risposta per tutto il resto (MVT-2, M12-7); il terminale e il risuonatore con le
-   frasi che ci sono (MEM-6, AZI-6). **«Usa con…»** (quattro): una risposta per tutto il resto (AZI-7), la taglierina sulle porte
-   (M12-8), il rigeneratore sull’uomo della serra (MVT-20), la tuta al terminale (MEM-17).
-4. **Fatte**, le voci (sei): il risuonatore, le venature, le registrazioni, il Navarca (M12-5, MEM-5, AZI-5). **Il finale segreto** (due):
-   un avviso, una volta sola, prima di dare alla porta la Stele o il Nucleo non letti (MEM-2).
-5. **Fatti**, i nomi sul banco (MVT-7) e lo scanner sulle cose che contano: il seme, il seme scuro, la punta, il germinatoio, il
-   Navarca (MVT-3, MEM-22); e «Incidi» sulla Santa Maria (M12-14).
-6. **Fatte**, le altre, in due letture (sopra): le tacche (M12-6), la giuntura (M12-9), il ritorno dal vivaio (MVT-6), le teche al buio (MVT-10), i ricordi in
-   anticipo (MEM-7, MVT-9, MEM-19: dove si può, tagliando la presa), «Prima di me» (GIO-15). Poi quello che resta del blocco 3: il
-   pilastro e il terminale salutati (MEM-10), il groviglio con il bengala (MVT-14), la tuta (ESP-5), tre righe che non vanno d’accordo
-   (M12-17), il brusio da una sala dove l’arnese non c’è più (ESP-7).
-7. Due scelte sue. **Fatta** la voce dei nomi con il risuonatore in mano (M12-16: il coro la copre). Resta il Sintonizzatore davanti all’Anziano
-   (MFI-10), chiesta il 2 gennaio con il mio consiglio: con l’arnese in mano trova il coro, e lì lo si può posare e sentire il canto; con poca aria
-   resta com’è. Provato su una copia, con frasi già registrate (`10-il-canto-e-il-coro.py`, in `consegne/Parole nuove (blocco 4)/`).
-
-Ogni frase: passata con la skill della prosa italiana e con gli antipattern, in prima persona, letta in chat con quella di oggi
-accanto; nel gioco solo dopo il sì. Le regole vanno in fondo ai `.fav`; poi il copione, confrontato sigla per sigla (i PDF alla
-prossima spedizione di Leonardo), tutte le prove, CHANGELOG, documento 44, la lettura, e il push dopo il suo sì.
+Le sigle, nell’ordine: 1 INR-1 e INR-4; 2 INR-2; 3 MUS-1; 4 INR-3, INR-5, INR-6, INR-7, INR-8; 5 FIN-1, FIN-6, MUS-3; 6 FIN-2; 7 FIN-3; 8 FIN-8, FIN-9,
+FIN-7; 9 FIN-4, FIN-5. Il tetto alla misura del disegno (INR-2) va fatto vedere con un confronto affiancato, perché l’aspetto l’ha approvato a 1080 righe.
 
 ### Gli strumenti, pronti
 

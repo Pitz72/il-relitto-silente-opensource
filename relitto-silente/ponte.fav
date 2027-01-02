@@ -204,13 +204,15 @@ Al nodo "piccolo" l'opzione "E io che c'entro?" conduce al nodo "sangue".
 
 L'anziano al nodo "sangue" dice "«Abbiamo seminato in un mondo scelto perché la vita ci attecchisse. Se abbia attecchito, da qui non potevamo saperlo. Non lo sappiamo nemmeno adesso, che sei qui.» (Una pausa.) «Ma tu sei qui.»".
 Al nodo "sangue" l'opzione "Ho lasciato dei segni, là dietro." se le tacche è segnata oppure il bassorilievo è segnata oppure le capsule è segnata oppure il segno non è assente conduce al nodo "tracce".
-Al nodo "sangue" l'opzione "[Accendi il Sintonizzatore.]" se le risonanze è almeno 4 e il giocatore ha il sintonizzatore conduce al nodo "musica".
+Al nodo "sangue" l'opzione "[Accendi il Sintonizzatore.]" se le risonanze è almeno 4 e il giocatore ha il sintonizzatore e il giocatore non ha il risuonatore conduce al nodo "musica".
+Al nodo "sangue" l'opzione "[Accendi il Sintonizzatore.]" se le risonanze è almeno 4 e il giocatore ha il sintonizzatore e il giocatore ha il risuonatore conduce al nodo "coperto".
 Al nodo "sangue" l'opzione "[Guarda la cifra dell'aria.]" conduce al nodo "congedo".
 
 L'anziano al nodo "tracce" dice "«Lo so. Ho sentito la tua mano sulla pietra, goffa accanto alla nostra. Non cambierà niente: forse diventeranno polvere insieme alla nave. Ma li hai fatti lo stesso, per la stessa ragione per cui qualcuno, prima di te, incise tre tacche in una parete che nessuno avrebbe più letto.»".
 L'anziano al nodo "tracce" dice "«Lo so. Hai firmato accanto a lui, sulla sua placca: adesso lì non c'è più un uomo solo. Non cambierà niente, forse. Ma l'hai fatto per la stessa ragione per cui lui incise tre tacche in una parete che nessuno avrebbe più letto.»" se il segno è firma.
 L'anziano al nodo "tracce" dice "«Lo so. Hai finito la sua frase: aveva ragione, e adesso è scritto. Non cambierà niente, forse. Ma l'hai fatto per la stessa ragione per cui lui incise tre tacche in una parete che nessuno avrebbe più letto.»" se il segno è parola.
-Al nodo "tracce" l'opzione "[Accendi il Sintonizzatore.]" se le risonanze è almeno 4 e il giocatore ha il sintonizzatore conduce al nodo "musica".
+Al nodo "tracce" l'opzione "[Accendi il Sintonizzatore.]" se le risonanze è almeno 4 e il giocatore ha il sintonizzatore e il giocatore non ha il risuonatore conduce al nodo "musica".
+Al nodo "tracce" l'opzione "[Accendi il Sintonizzatore.]" se le risonanze è almeno 4 e il giocatore ha il sintonizzatore e il giocatore ha il risuonatore conduce al nodo "coperto".
 Al nodo "tracce" l'opzione "[Guarda la cifra dell'aria.]" conduce al nodo "congedo".
 
 L'anziano al nodo "musica" dice "(Accendo il Sintonizzatore. Non aggancia parole: aggancia quello che c'è sotto la sua voce, il canto del primo momento, basso, che non si era mai fermato.) «Lo senti. Le tue macchine traducono le parole, e le parole erano la parte più piccola.»".
@@ -250,3 +252,11 @@ Invece di usa il risuonatore sul sostegno se la fuga è lontana: dire "Apro la m
 # Con il seme già in mano non lo si prende un'altra volta (AZI-14). Sta qui, e non in vita.fav, perché «Ce l'ho già.» ha la sua
 # sigla in memoria.fav, e una riga uguale in un capitolo prima gliela toglierebbe.
 Invece di prendi il seme se il giocatore ha il seme: dire "Ce l'ho già.".
+
+# Il canto, con il risuonatore in mano (revisione 44, MFI-10): il coro copre anche quello, come ogni voce. Lì lo si può posare, e sentirlo.
+L'anziano al nodo "coperto" dice "(Il Sintonizzatore cerca una voce e ne trova cento: con il risuonatore addosso, il coro intero copre ogni eco. Per sentirne una sola dovrei posarlo.)".
+Al nodo "coperto" l'opzione "[Guarda la cifra dell'aria.]" conduce al nodo "congedo".
+Al nodo "coperto" l'opzione "[Posa il risuonatore.]" conduce al nodo "posato" e adesso la restituzione è fatta e adesso il risuonatore è nel nulla.
+L'anziano al nodo "posato" dice "(Apro la mano e appoggio il risuonatore ai piedi del sostegno. Il brusio non resta nell'arnese: si alza, si allarga, entra nelle pareti, e per la prima volta le voci non si coprono. Le sento una per una: una che chiede qualcosa in fretta, una che conta, una che ride piano. Poi rientrano nella nave, e l'arnese resta lì, spento, un pezzo di pavimento come un altro. Sul bordo del visore la cifra dell'aria smette di scendere. La figura non dice niente.)".
+Al nodo "posato" l'opzione "[Accendi il Sintonizzatore.]" conduce al nodo "musica".
+Al nodo "posato" l'opzione "[Guarda la cifra dell'aria.]" conduce al nodo "congedo".

@@ -8,6 +8,17 @@ documenti di `progettazione/`.
 
 ## [Non rilasciato]
 
+## [0.2.5-beta.34] - 2027-01-02
+
+### Per chi gioca
+
+- **Davanti all’Anziano, con il risuonatore in mano, il Sintonizzatore trova solo il coro.** Lì però si può posare l’arnese, e allora si sente il canto.
+
+### Cambiato
+
+- **Il canto e il coro, nel colloquio** (revisione 44, MFI-10; l’autore, 2 gennaio 2027: «Sì, anche lì»). Due nodi nuovi con le frasi che c’erano già, registrate: il coro che copre ogni voce (`IN-078`) e l’arnese posato ai piedi del sostegno (`PO-045`). Sotto il trenta d’aria il canto resta: chi arriva lì con quattro voci profonde l’aria l’ha spesa per ascoltare. Con questo il blocco 4 della revisione, le parole nuove, è chiuso.
+- **La prova della finestra più piccola** (`collaudo/pagina.mjs`) trova i suoi cinque posti dai comandi, e guarda che siano quelli. Contati, si erano spostati con la storia: «con l’Anziano» era l’anticamera, e «nella protezione» l’aria era al 49. E aspetta che la pagina abbia disegnato la misura nuova.
+
 ## [0.2.5-beta.33] - 2027-01-02
 
 ### Per chi gioca

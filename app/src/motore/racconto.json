@@ -1,6 +1,6 @@
 {
 "nota": "Scritto da strumenti/audio/voce_william.py: non si corregge a mano.",
-"impronta_fav": "de4d405249ea5746166ca2c58963c739510f7c4399dcc3b71ad36e2c204fd5a6",
+"impronta_fav": "1cec2e15316aa091114baa8e989b65c2c0c554627bb127a32792987cc59b49c2",
 "pezzi": [
 {
 "id": "SM-001",
@@ -4837,6 +4837,22 @@
 "tipo": "risposta",
 "parti": [
 "ce l ho già"
+]
+},
+{
+"id": "PO-089",
+"file": "IN-078",
+"tipo": "battuta",
+"parti": [
+"il sintonizzatore cerca una voce e ne trova cento con il risuonatore addosso il coro intero copre ogni eco per sentirne una sola dovrei posarlo"
+]
+},
+{
+"id": "PO-090",
+"file": "PO-045",
+"tipo": "battuta",
+"parti": [
+"apro la mano e appoggio il risuonatore ai piedi del sostegno il brusio non resta nell arnese si alza si allarga entra nelle pareti e per la prima volta le voci non si coprono le sento una per una una che chiede qualcosa in fretta una che conta una che ride piano poi rientrano nella nave e l arnese resta lì spento un pezzo di pavimento come un altro sul bordo del visore la cifra dell aria smette di scendere la figura non dice niente"
 ]
 },
 {

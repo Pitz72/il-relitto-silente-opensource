@@ -1014,6 +1014,41 @@ def con_il_risuonatore_in_mano_il_coro_copre_anche_i_nomi():
     no(t, coro)
 
 
+@prova
+def davanti_all_anziano_il_coro_copre_anche_il_canto():
+    # con il risuonatore in mano il coro copre ogni voce: anche il canto, e lì lo si può posare (MFI-10)
+    coro, canto = "il coro intero copre ogni eco. Per sentirne una sola dovrei posarlo.", "il canto del primo momento"
+    accendi, posa, guarda = "[Accendi il Sintonizzatore.]", "[Posa il risuonatore.]", "[Guarda la cifra dell'aria.]"
+
+    def davanti(con, aria=80, segni=()):
+        p = Partita("tutto.txt", "parla con l'anziano", compreso=False)
+        p.aria(aria)
+        if con:
+            p.addosso("risuonatore")
+        p.dice("parla con l'anziano", "Chi eravate?", "E io che c'entro?", *segni)
+        return p
+
+    for segni in ((), ("Ho lasciato dei segni, là dietro.",)):
+        p = davanti(True, segni=segni)
+        assert p.scelte().count(accendi) == 1, p.scelte()
+        t = p.dice(accendi)
+        si(t, coro)
+        no(t, canto)
+        assert p.scelte() == [guarda, posa], p.scelte()
+        si(p.dice(posa), "appoggio il risuonatore ai piedi del sostegno")
+        assert p.v("restituzione") == "fatta" and "risuonatore" not in p.m.inventario, "l'arnese è rimasto in mano"
+        si(p.dice(accendi), canto)
+    # chi non lo posa va avanti lo stesso
+    p = davanti(True)
+    p.dice(accendi)
+    si(p.dice(guarda), "«Allora è ora.")
+    # senza l'arnese il canto si sente, anche con poca aria: lì la tuta non lo spegne (l'autore, 2 gennaio 2027)
+    for aria in (80, 26):
+        t = davanti(False, aria).dice(accendi)
+        si(t, canto)
+        no(t, coro)
+
+
 def una(n):
     """Una prova, in un processo suo: [che cosa non va], o niente."""
     if not getattr(ponte, "_base", None):

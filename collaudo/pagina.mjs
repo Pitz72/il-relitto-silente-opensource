@@ -706,10 +706,22 @@ const PROVE = {
       const { minWidth: W, minHeight: H } = JSON.parse(await readFile(path.join(RADICE, "app", "src-tauri", "tauri.conf.json"), "utf8")).app.windows[0];
       const guai = [];
       await g.alMenu();
-      for (const [percorso, fino, dove] of [["vivi.txt", 6, "nella stiva"], ["vivi.txt", 56, "davanti alla porta"], ["vivi.txt", 66, "con l'Anziano"], ["tutto.txt", 108, "nella protezione"], ["limite-I3.txt", 153, "nella fuga"]]) {
+      // ogni posto si trova dal suo comando, e si guarda che sia quello. Contati, i comandi si erano spostati con la storia: «con l'Anziano»
+      // era l'anticamera, e «nella protezione» l'aria era tornata al 49 (2 gennaio 2027)
+      for (const [percorso, fino, dove, segno] of [
+        ["vivi.txt", "indossa la tuta", "nella stiva", ".ramo .baccello"],
+        ["vivi.txt", (k) => k.indexOf("usa il seme sulla grande porta"), "davanti alla porta", ".ramo .baccello"],
+        ["vivi.txt", "parla con l'anziano", "con l'Anziano", ".dialogo .semi button"],
+        ["tutto.txt", (k) => k.indexOf("ricarica la tuta"), "nella protezione", ".velo-protezione"],
+        ["limite-I3.txt", (k) => k.lastIndexOf("su"), "nella fuga", ".gioco[data-ipossia]"],
+      ]) {
         await e.misura(1280, 720);
         await g.carica(await salvataggio(ponte, percorso, fino));
         await e.misura(W, H);
+        await e.finche(`!!document.querySelector("${segno}")`, `${dove}: ${segno}`, 8000 * PAZIENZA);
+        // la misura nuova arriva alla pagina con un fotogramma, e con il computer carico può farsi aspettare: finché non disegna, sembra
+        // tutto fuori dallo schermo
+        pretendi(await e.js("new Promise((r) => { requestAnimationFrame(() => requestAnimationFrame(() => r(true))); setTimeout(() => r(false), 40000); })"), `${dove}: la pagina non disegna da quaranta secondi`);
         // qualcuno ha appena parlato: accanto a «diario» e «menu» c'è anche «ridici»
         for (const [parlato, scritta] of [[true, "basta"], [false, "ridici"]]) {
           await e.js(`Object.assign(window.__finto.suono, { parlato: ${parlato} })`);
