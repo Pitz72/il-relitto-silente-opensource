@@ -124,10 +124,12 @@ ai pulsanti (2 gennaio, 0.2.5-beta.27). «Sì, tutte»: le voci e il freno davan
 Grande Porta, otto prese (2 gennaio, 0.2.5-beta.28). «Sì, tutte»: i nomi sul banco, lo scanner sulle cose che contano, il cilindro preso
 dalla mano del Navarca e «Incidi» sulla Santa Maria, nove prese (2 gennaio, 0.2.5-beta.29).
 
-**Aspetta il suo sì** la prima metà dell’ultimo gruppo, fra le teche e nell’archivio (MVT-10, MVT-6, AZI-13, MVT-14, MEM-10, il primo caso di
-MEM-7, quello che resta di MEM-16 e MEM-9), letta in chat il 2 gennaio con quello che si legge oggi accanto. Poi si prepara e si legge la
-seconda metà: le tacche, la giuntura, l’altare, il cilindro, i globi, il diario, e le frasi che si tolgono dove non sono vere, tagliando
-nelle pause di Leonardo. Con i suoi due sì entrano insieme, con un giro di prove solo. Testi, regole e secondi dei tagli sono già scritti.
+**L’ultimo gruppo, in due letture.** La prima metà, fra le teche e nell’archivio (MVT-10, MVT-6, AZI-13, MVT-14, MEM-10, il primo caso di
+MEM-7, quello che resta di MEM-16 e MEM-9): «Sì, tutte», il 2 gennaio. **La seconda metà aspetta il suo sì**, letta in chat lo stesso
+giorno: le tacche, la giuntura, l’altare, il cilindro letto per primo, i globi, quattro righe del diario, e le frasi di oggi che si accorciano
+dove non sono più vere (M12-6, M12-9, MEM-7, MEM-11, MVT-9, MEM-19, ESP-7, M12-12, M12-17, GIO-15). Con il suo sì entrano insieme, con un giro
+di prove solo: gli script 6 e 7, le prove di stato e i tagli delle prese sono scritti e provati su una copia (stato 40 su 40, percorsi 20 su 20,
+240 partite verosimili identiche, nessuna sigla spostata, le venti prese tagliate riascoltate da Whisper parola per parola).
 Le proposte, con quello che lui dice di ognuna, stanno in `consegne/Parole nuove (blocco 4)/proposte.md`, che non va su
 GitHub; lì ci sono anche gli script che le mettono al loro posto e che le provano su una copia.
 
