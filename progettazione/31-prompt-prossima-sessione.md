@@ -20,9 +20,9 @@ Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
 Aggiornato il 1° gennaio 2027, a sera tardi: **i blocchi 2 e 3 della revisione totale, il suono e le voci, e la storia che non segue lo
 stato, sono fatti**. **Si riparte da «Da qui si riparte (1° gennaio 2027, sera)», subito dopo il prompt**: il blocco 4, le
-parole nuove, è nel gioco, e la prima cosa sono due scelte sue, una per volta. Lo stesso giorno, prima, è arrivata la consegna di Leonardo con tutta la fuga: 54 prese, ora 498 su
+parole nuove, è nel gioco, e la prima cosa è l’ultima sua scelta. Lo stesso giorno, prima, è arrivata la consegna di Leonardo con tutta la fuga: 54 prese, ora 498 su
 655, e i cinque atti sono completi (che cosa resta di lei sta in «La consegna del 1° gennaio 2027», subito sotto «Da verificare»). Il
-gioco è alla 0.2.5-beta.32, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
+gioco è alla 0.2.5-beta.33, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
 progetti), senza segnalibro, perché il segnalibro pubblica.
 Prima, il 26 dicembre 2026, nella notte: il blocco 1, partite, mouse e testo grande.
 Prima, il 23 dicembre 2026: **la consegna di Leonardo del 23 dicembre è nel gioco**, 32 prese (il colloquio con l’Anziano,
@@ -110,7 +110,7 @@ Sentito che cosa cambiava, ha detto «va bene»: è su GitHub dalla stessa sera.
 la prima del file: la condizione va messa anche su quella. E una presa che serve solo a metà si divide nelle sue pause, tagliando il
 wav in `doppiaggio/william/consegne/` (come `te-001a`, `b`, `c`).
 
-### Il blocco 4, le parole nuove: nel gioco, con due scelte ancora da fare
+### Il blocco 4, le parole nuove: nel gioco, con una scelta ancora da fare
 
 La lettura dei quattordici problemi è andata in chat il 1° gennaio, a sera, dopo averli rigiocati tutti: non si rilegge da capo.
 
@@ -129,12 +129,10 @@ l’altare, il cilindro letto per primo, i globi, il diario, e le frasi che si a
 tagliate nelle pause di Leonardo, e per Kira `SV-148`, tagliata da `SV-06`. Una partita salvata prima, con il groviglio che l’aveva portato di là dal
 vivaio, si riapre dov’era (`_come_prima` in `ponte.py`): provato con 1.700 salvataggi fatti con la beta 17 e con la 29.
 
-**Il blocco 4 è nel gioco: gli restano due scelte sue, una per volta** (punto 7, qui sotto). La prima, la voce dei nomi con il
-risuonatore in mano, gliel’ho chiesta il 2 gennaio, con il mio consiglio (il coro copre anche lei, e chi posa l’arnese la sente: con la frase
-che c’è già, `FU-025`): non ha ancora risposto, e
-gliela si rifà da sola. I tredici tagli li ha ascoltati il 2 gennaio: vanno bene tutti. Uno,
+**Il blocco 4 è nel gioco: gli resta una scelta sua, l’ultima** (punto 7, qui sotto): il Sintonizzatore davanti all’Anziano (MFI-10). Quella sulla voce
+dei nomi è fatta: «Sì, deve posarlo» (M12-16, 0.2.5-beta.33). I tredici tagli li ha ascoltati il 2 gennaio: vanno bene tutti. Uno,
 lo scafo nero, l’ha fatto riscrivere («in un modo che», che suona scritto da una macchina): la frase nuova è nel gioco con il suo sì (0.2.5-beta.32), e
-Leonardo rifà `IN-003`; `IN-091`, che ne è l’inizio, si taglia da quella con `taglia-le-prese.py`. **Si riparte dalla voce dei nomi.**
+Leonardo rifà `IN-003`; `IN-091`, che ne è l’inizio, si taglia da quella con `taglia-le-prese.py`. **Si riparte dalla sua risposta sul Sintonizzatore davanti all’Anziano.**
 (`node strumenti/programma/prova.mjs`, e dopo il programma normale rifatto), e si passa al blocco 5.
 Le proposte, con quello che lui dice di ognuna, stanno in `consegne/Parole nuove (blocco 4)/proposte.md`, che non va su
 GitHub; lì ci sono anche gli script che le mettono al loro posto e che le provano su una copia.
@@ -170,8 +168,9 @@ incontrano giocando, tre o quattro per volta; ognuna la registra poi Leonardo.
    anticipo (MEM-7, MVT-9, MEM-19: dove si può, tagliando la presa), «Prima di me» (GIO-15). Poi quello che resta del blocco 3: il
    pilastro e il terminale salutati (MEM-10), il groviglio con il bengala (MVT-14), la tuta (ESP-5), tre righe che non vanno d’accordo
    (M12-17), il brusio da una sala dove l’arnese non c’è più (ESP-7).
-7. Due scelte sue, quando si arriva lì: la voce dei nomi con il risuonatore in mano (M12-16) e il Sintonizzatore davanti all’Anziano
-   sotto il 30 (MFI-10).
+7. Due scelte sue. **Fatta** la voce dei nomi con il risuonatore in mano (M12-16: il coro la copre). Resta il Sintonizzatore davanti all’Anziano
+   (MFI-10), chiesta il 2 gennaio con il mio consiglio: con l’arnese in mano trova il coro, e lì lo si può posare e sentire il canto; con poca aria
+   resta com’è. Provato su una copia, con frasi già registrate (`10-il-canto-e-il-coro.py`, in `consegne/Parole nuove (blocco 4)/`).
 
 Ogni frase: passata con la skill della prosa italiana e con gli antipattern, in prima persona, letta in chat con quella di oggi
 accanto; nel gioco solo dopo il sì. Le regole vanno in fondo ai `.fav`; poi il copione, confrontato sigla per sigla (i PDF alla
@@ -186,6 +185,8 @@ prossima spedizione di Leonardo), tutte le prove, CHANGELOG, documento 44, la le
   `cargo run --release --example prova_partite -- ../../collaudo/tracce` (venti partite, anche con le voci vere, un minuto),
   `node strumenti/programma/prova.mjs` (il programma vero, di nascosto). Come su GitHub: `RELITTO_SENZA_SCHEDA=1 RELITTO_RIDOTTO=1
   RELITTO_PAZIENZA=4 RELITTO_INSIEME=2` davanti a `pagina.mjs`.
+  Se la storia è cambiata, prima `node collaudo/menu.mjs` e poi il build: l’impronta dei sei finali (`collaudo/finali-menu.json`) entra nella pagina
+  quando la si costruisce, e con quella vecchia cadono le tre prove dei finali.
 - **I tre problemi riservati**, che non stanno in questo archivio pubblico, sono in `consegne/Revisione totale 2026-12-25/` e nella
   memoria.
 

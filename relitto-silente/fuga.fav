@@ -80,7 +80,7 @@ Invece di strappa: dire "Non c'è niente da strappare.".
 La descrizione della gola di mezzo se la fuga è iniziata e l'aria è al massimo 15 è "Gola. Su. Su.".
 La descrizione della gola di mezzo se la fuga è iniziata è "La gola di mezzo trema e si stringe, e le venature si accendono tutte insieme di un verde malato, che va e viene a scatti. Sopra, il vestibolo. Sotto, il groviglio.".
 
-Quando il giocatore è nella gola di mezzo e la fuga è iniziata e la voce dei nomi è attesa: dire "[se la connessione è avvenuta]Nella cuffia torna la voce dei nomi[altrimenti]Nella cuffia entra una voce bassa, paziente, che dice nomi[fine], una parola dopo l'altra, senza fretta.[se il generatore è svelata] È l'Ingegnere. Sta ancora dicendo i nomi.[fine]" e adesso la voce dei nomi è udita.
+Quando il giocatore è nella gola di mezzo e la fuga è iniziata e la voce dei nomi è attesa e il giocatore non ha il risuonatore: dire "[se la connessione è avvenuta]Nella cuffia torna la voce dei nomi[altrimenti]Nella cuffia entra una voce bassa, paziente, che dice nomi[fine], una parola dopo l'altra, senza fretta.[se il generatore è svelata] È l'Ingegnere. Sta ancora dicendo i nomi.[fine]" e adesso la voce dei nomi è udita.
 # Se William sale senza fermarsi, la voce smette (RN-D4).
 Quando il giocatore è nel vestibolo delle gole e la fuga è iniziata e la voce dei nomi è udita: dire "Sotto di me, nella gola, la voce dei nomi tace a metà di un nome." e adesso la voce dei nomi è taciuta.
 
@@ -149,3 +149,6 @@ La descrizione del groviglio se la fuga è iniziata è "I filamenti non stanno f
 
 # «Taglia» e «Usa con…» hanno una risposta di William (revisione 44, blocco 4).
 Invece di taglia il groviglio se la fuga è iniziata e il giocatore ha la taglierina: dire "Taglio un filamento. I due pezzi restano a terra, e tutti gli altri si girano verso il calore del getto. Spengo subito.".
+
+# Con il risuonatore in mano il coro copre anche la voce dei nomi, come ogni altra (revisione 44, M12-16): resta il suo ritmo. Chi lo posa lì la sente.
+Quando il giocatore è nella gola di mezzo e la fuga è iniziata e la voce dei nomi è attesa e il giocatore ha il risuonatore: dire "Il brusio, e sotto il brusio un ritmo lento, con la cadenza di un elenco.".

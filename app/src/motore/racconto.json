@@ -1,6 +1,6 @@
 {
 "nota": "Scritto da strumenti/audio/voce_william.py: non si corregge a mano.",
-"impronta_fav": "961cbc990f9385c4a781174a37e435691a4a04f6273a48e4849ff978e4f903e2",
+"impronta_fav": "de4d405249ea5746166ca2c58963c739510f7c4399dcc3b71ad36e2c204fd5a6",
 "pezzi": [
 {
 "id": "SM-001",
@@ -5298,6 +5298,14 @@
 "tipo": "risposta",
 "parti": [
 "accendo la taglierina e taglio la fibra che mi tiene le altre sentono il calore del getto e arrivano tutte insieme mi butto verso la gola di mezzo prima che mi trovino"
+]
+},
+{
+"id": "FU-050",
+"file": "FU-025",
+"tipo": "evento",
+"parti": [
+"il brusio e sotto il brusio un ritmo lento con la cadenza di un elenco"
 ]
 },
 {

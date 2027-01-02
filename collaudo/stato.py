@@ -996,6 +996,24 @@ def gli_ultimi_indizi_hanno_la_voce_di_servizio():
     dice(p, "usa la stele sulla grande porta", "(Se vuoi farlo lo stesso, ripeti.)", "SV-150-se-vuoi-farlo-lo")
 
 
+@prova
+def con_il_risuonatore_in_mano_il_coro_copre_anche_i_nomi():
+    # in tutto il gioco il coro copre ogni voce; nella fuga quella dei nomi si sentiva lo stesso (M12-16)
+    coro, nomi = "un ritmo lento, con la cadenza di un elenco", "che dice nomi"
+    p = in_fuga("ovest", "segui la parete", aria=90)
+    p.addosso("risuonatore")
+    t = p.dice("su")
+    si(t, coro)
+    no(t, nomi)
+    si(p.dice("ascolta la voce"), coro)
+    si(p.dice("lascia il risuonatore"), nomi)                    # chi lo posa lì la sente, e può ascoltarla
+    si(p.dice("ascolta la voce"), "Dice i nomi uno per uno")
+    p = in_fuga("ovest", "segui la parete", aria=90)
+    t = p.dice("su")
+    si(t, nomi)
+    no(t, coro)
+
+
 def una(n):
     """Una prova, in un processo suo: [che cosa non va], o niente."""
     if not getattr(ponte, "_base", None):

@@ -8,6 +8,16 @@ documenti di `progettazione/`.
 
 ## [Non rilasciato]
 
+## [0.2.5-beta.33] - 2027-01-02
+
+### Per chi gioca
+
+- **Nella fuga, la voce che legge i nomi si sente soltanto senza il risuonatore in mano**: il coro la copre, come ogni altra. Chi lo posa lì la sente, e può fermarsi ad ascoltarla.
+
+### Cambiato
+
+- **La voce dei nomi e il coro** (revisione 44, M12-16; l’autore, 2 gennaio 2027: «Sì, deve posarlo»). Chi arriva nella gola di mezzo con il risuonatore in mano sente il ritmo dell’elenco sotto il brusio, con la frase che c’era già (`FU-025`; `FU-050` è la stessa presa). Nessuna frase nuova.
+
 ## [0.2.5-beta.32] - 2027-01-02
 
 ### Per chi gioca

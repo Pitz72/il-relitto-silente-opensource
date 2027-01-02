@@ -1,8 +1,8 @@
 {
- "impronta_fav": "961cbc990f9385c4a781174a37e435691a4a04f6273a48e4849ff978e4f903e2",
+ "impronta_fav": "de4d405249ea5746166ca2c58963c739510f7c4399dcc3b71ad36e2c204fd5a6",
  "totali": {
   "prese": 693,
-  "uguali": 207,
+  "uguali": 208,
   "parole": 17340,
   "parlato": 23,
   "citazione": 258,
@@ -15647,7 +15647,7 @@
        "id": "FU-022",
        "tipo": "evento",
        "soggetto": "",
-       "condizione": "sono nella gola di mezzo e la fuga è iniziata e la voce dei nomi è attesa",
+       "condizione": "sono nella gola di mezzo e la fuga è iniziata e la voce dei nomi è attesa e non ho il risuonatore",
        "riga": "fuga.fav:83",
        "pezzi": [
         {
@@ -16420,6 +16420,28 @@
          "william": "Taglio un filamento. I due pezzi restano a terra, e tutti gli altri si girano verso il calore del getto. Spengo subito.",
          "uguale": "VI-110",
          "id": "FU-049"
+        }
+       ]
+      },
+      {
+       "id": "FU-050",
+       "tipo": "evento",
+       "soggetto": "",
+       "condizione": "sono nella gola di mezzo e la fuga è iniziata e la voce dei nomi è attesa e ho il risuonatore",
+       "riga": "fuga.fav:154",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Il brusio, e sotto il brusio un ritmo lento, con la cadenza di un elenco.",
+           ""
+          ]
+         ],
+         "william": "Il brusio, e sotto il brusio un ritmo lento, con la cadenza di un elenco.",
+         "uguale": "FU-025",
+         "id": "FU-050"
         }
        ]
       }
