@@ -45,7 +45,7 @@ Lo scafo nero è sullo scafo.
 Lo scafo nero è di scena.
 Lo scafo nero si chiama anche "superficie".
 Lo scafo nero si chiama anche "scafo alieno".
-La descrizione dello scafo nero è "Liscio anche attraverso il guanto, e freddo in un modo che il guanto non dovrebbe lasciar passare. Il faro ci scivola sopra senza trovare un appiglio. Da qualche parte chi l'ha costruito avrà lasciato un punto più debole, e il multiscanner lo troverebbe. (ANALIZZA lo scafo nero.)".
+La descrizione dello scafo nero è "Liscio, anche attraverso il guanto. E freddo: lo sento nelle dita, e non dovrei. Il faro ci scivola sopra senza trovare un appiglio. Da qualche parte chi l'ha costruito avrà lasciato un punto più debole, e il multiscanner lo troverebbe. (ANALIZZA lo scafo nero.)".
 
 Le funi sono una cosa.
 Le funi sono sullo scafo.
@@ -270,7 +270,7 @@ La mano sul risuonatore è attesa.
 
 # La giuntura trovata e non ancora tagliata (revisione 44, M12-9): lo scafo diceva ancora «senza una linea», e invitava a cercarla.
 La descrizione dello scafo se la giuntura è sullo scafo e la giuntura è compatta e la fuga è lontana è "Sono fuori. Le funi degli arpioni corrono tese fra le due navi, e il mio cavo di sicurezza si srotola dal boccaporto alle mie spalle. [se la giuntura è sullo scafo]Sotto i magneti degli stivali c'è lo scafo nero e, a tre passi da me, la giuntura: l'unica linea in tutto quel nero.[fine] Finché tengo un piede sulla rampa sento il reattore nelle ossa; sullo scafo nero, più niente. Dentro, alle mie spalle, il boccaporto.".
-La descrizione dello scafo nero se la giuntura è sullo scafo è "Liscio anche attraverso il guanto, e freddo in un modo che il guanto non dovrebbe lasciar passare. Il faro ci scivola sopra senza trovare un appiglio.".
+La descrizione dello scafo nero se la giuntura è sullo scafo è "Liscio, anche attraverso il guanto. E freddo: lo sento nelle dita, e non dovrei. Il faro ci scivola sopra senza trovare un appiglio.".
 # Staccato il risuonatore, il brusio non sale più dalle stanze (revisione 44, ESP-7): le stesse frasi, senza quella del brusio.
 La descrizione della camera di compensazione se la porta interna è aperta e la fuga è lontana è "La camera bassa e tonda, ormai attraversata. Sopra di me, dove c'era il varco, solo parete.".
 La descrizione della porta interna se la porta interna è aperta è "La porta si è ritirata nella parete.".

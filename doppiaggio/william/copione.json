@@ -1,9 +1,9 @@
 {
- "impronta_fav": "1c82f899a63defaa5695d158298bc77fdca1ea4c2d1d8ecc861cb07f890c3e0b",
+ "impronta_fav": "961cbc990f9385c4a781174a37e435691a4a04f6273a48e4849ff978e4f903e2",
  "totali": {
   "prese": 693,
   "uguali": 207,
-  "parole": 17346,
+  "parole": 17340,
   "parlato": 23,
   "citazione": 258,
   "william": 670
@@ -3112,7 +3112,7 @@
          "segmenti": [
           [
            "william",
-           "Liscio anche attraverso il guanto, e freddo in un modo che il guanto non dovrebbe lasciar passare. Il faro ci scivola sopra senza trovare un appiglio. Da qualche parte chi l'ha costruito avrà lasciato un punto più debole, e il multiscanner lo troverebbe. ",
+           "Liscio, anche attraverso il guanto. E freddo: lo sento nelle dita, e non dovrei. Il faro ci scivola sopra senza trovare un appiglio. Da qualche parte chi l'ha costruito avrà lasciato un punto più debole, e il multiscanner lo troverebbe. ",
            ""
           ],
           [
@@ -3121,7 +3121,7 @@
            "SV-18-analizza-lo-scafo-nero"
           ]
          ],
-         "william": "Liscio anche attraverso il guanto, e freddo in un modo che il guanto non dovrebbe lasciar passare. Il faro ci scivola sopra senza trovare un appiglio. Da qualche parte chi l'ha costruito avrà lasciato un punto più debole, e il multiscanner lo troverebbe.",
+         "william": "Liscio, anche attraverso il guanto. E freddo: lo sento nelle dita, e non dovrei. Il faro ci scivola sopra senza trovare un appiglio. Da qualche parte chi l'ha costruito avrà lasciato un punto più debole, e il multiscanner lo troverebbe.",
          "id": "IN-003"
         }
        ]
@@ -5226,11 +5226,11 @@
          "segmenti": [
           [
            "william",
-           "Liscio anche attraverso il guanto, e freddo in un modo che il guanto non dovrebbe lasciar passare. Il faro ci scivola sopra senza trovare un appiglio.",
+           "Liscio, anche attraverso il guanto. E freddo: lo sento nelle dita, e non dovrei. Il faro ci scivola sopra senza trovare un appiglio.",
            ""
           ]
          ],
-         "william": "Liscio anche attraverso il guanto, e freddo in un modo che il guanto non dovrebbe lasciar passare. Il faro ci scivola sopra senza trovare un appiglio.",
+         "william": "Liscio, anche attraverso il guanto. E freddo: lo sento nelle dita, e non dovrei. Il faro ci scivola sopra senza trovare un appiglio.",
          "id": "IN-091"
         }
        ]

@@ -22,7 +22,7 @@ Aggiornato il 1° gennaio 2027, a sera tardi: **i blocchi 2 e 3 della revisione 
 stato, sono fatti**. **Si riparte da «Da qui si riparte (1° gennaio 2027, sera)», subito dopo il prompt**: il blocco 4, le
 parole nuove, è nel gioco, e la prima cosa sono due scelte sue, una per volta. Lo stesso giorno, prima, è arrivata la consegna di Leonardo con tutta la fuga: 54 prese, ora 498 su
 655, e i cinque atti sono completi (che cosa resta di lei sta in «La consegna del 1° gennaio 2027», subito sotto «Da verificare»). Il
-gioco è alla 0.2.5-beta.31, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
+gioco è alla 0.2.5-beta.32, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
 progetti), senza segnalibro, perché il segnalibro pubblica.
 Prima, il 26 dicembre 2026, nella notte: il blocco 1, partite, mouse e testo grande.
 Prima, il 23 dicembre 2026: **la consegna di Leonardo del 23 dicembre è nel gioco**, 32 prese (il colloquio con l’Anziano,
@@ -132,8 +132,9 @@ vivaio, si riapre dov’era (`_come_prima` in `ponte.py`): provato con 1.700 sal
 **Il blocco 4 è nel gioco: gli restano due scelte sue, una per volta** (punto 7, qui sotto). La prima, la voce dei nomi con il
 risuonatore in mano, gliel’ho chiesta il 2 gennaio, con il mio consiglio (il coro copre anche lei, e chi posa l’arnese la sente: con la frase
 che c’è già, `FU-025`): non ha ancora risposto, e
-gliela si rifà da sola. I tredici tagli li ha ascoltati il 2 gennaio: vanno bene tutti. Di uno, lo scafo nero, non gli piace la frase («in un modo che», che
-suona scritto da una macchina): si riscrive e Leonardo la rifà (`IN-003`, e `IN-091` che ne è l’inizio); **si riparte dalla sua risposta sulla frase nuova**. Poi il programma vero, di nascosto
+gliela si rifà da sola. I tredici tagli li ha ascoltati il 2 gennaio: vanno bene tutti. Uno,
+lo scafo nero, l’ha fatto riscrivere («in un modo che», che suona scritto da una macchina): la frase nuova è nel gioco con il suo sì (0.2.5-beta.32), e
+Leonardo rifà `IN-003`; `IN-091`, che ne è l’inizio, si taglia da quella con `taglia-le-prese.py`. **Si riparte dalla voce dei nomi.**
 (`node strumenti/programma/prova.mjs`, e dopo il programma normale rifatto), e si passa al blocco 5.
 Le proposte, con quello che lui dice di ognuna, stanno in `consegne/Parole nuove (blocco 4)/proposte.md`, che non va su
 GitHub; lì ci sono anche gli script che le mettono al loro posto e che le provano su una copia.
@@ -146,6 +147,8 @@ riga, ognuna chiusa dal punto, niente commenti**. Lì ci sono ancora le tre già
 ha già dati, e fino al prossimo pacco non è sicuro di riuscire a sentirlo. Quindi niente PDF nuovi e niente messaggi finché il pacco
 non arriva; allora si rifanno con dentro tutto: le cinque righe, se sono cambiate, e le frasi nuove. Se intanto le registra com’erano,
 non è un errore suo: si rifanno soltanto quelle.
+Prima dei PDF vanno scritti in `contesti.json` i contesti di otto blocchi nati con il blocco 4: IN-16, VI-17, VI-18, VI-19, EQ-06, ME-09, FU-07, EC-08
+(senza, il copione esce lo stesso, ma Leonardo non sa dove si trova).
 
 **Quante frasi.** Tutte le proposte della revisione sono un’ottantina di frasi brevi. Se ne propongono circa quaranta, quelle che si
 incontrano giocando, tre o quattro per volta; ognuna la registra poi Leonardo.

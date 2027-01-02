@@ -8,6 +8,17 @@ documenti di `progettazione/`.
 
 ## [Non rilasciato]
 
+## [0.2.5-beta.32] - 2027-01-02
+
+### Per chi gioca
+
+- **Lo scafo nero ha una descrizione nuova**, più asciutta. Finché Leonardo non la registra, si legge e non si sente.
+
+### Cambiato
+
+- **`IN-003`, lo scafo nero, è riscritta** (l’autore, 2 gennaio 2027, ascoltandola): «Liscio, anche attraverso il guanto. E freddo: lo sento nelle dita, e non dovrei.» al posto di «Liscio anche attraverso il guanto, e freddo in un modo che il guanto non dovrebbe lasciar passare.» La presa con le parole di prima esce dal gioco e torna da registrare; con lei `IN-091`, che ne è l’inizio.
+- **Il copione di Leonardo non chiede due volte le stesse parole** (`SI_TAGLIANO`, in `copione_pdf.py`): una presa che è un tratto di un’altra si taglia da quella, quando arriva.
+
 ## [0.2.5-beta.31] - 2027-01-02
 
 ### Per chi gioca

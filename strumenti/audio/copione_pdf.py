@@ -51,7 +51,11 @@ FATTE = set(json.load(open(os.path.join(RADICE, "audio", "musica-ia", "WI", "pre
 # sono arrivate giuste il 23 dicembre 2026.
 # ME-029 («non si ripara») e SM-077 («…sione Sconosciuta»), con il testo cambiato dall'autore il 18 dicembre 2026, sono arrivate
 # giuste il 1° gennaio 2027. Da rifare, adesso, niente.
+# IN-003 (lo scafo nero, testo cambiato dall'autore il 2 gennaio 2027) si segna da sola, qui sotto.
 DA_RIFARE = {}
+# Le prese che sono un tratto di un'altra ancora da registrare: a Leonardo si chiede quella intera, e quando arriva si tagliano da lì, in
+# una sua pausa (come le venti del 2 gennaio 2027). IN-091 è IN-003 senza l'ultima frase.
+SI_TAGLIANO = {"IN-091": "IN-003"}
 # Dove sta l'errore, perché si veda a colpo d'occhio (l'autore, 26 novembre 2026: «evidenziagli dove ha sbagliato, nel
 # nuovo copione. Che gli sia chiaro»). Per ogni presa da rifare: quello che si sente e quello che va detto, con la
 # parola in questione fra [ ]. «giusto» è un tratto del testo della presa, parola per parola: lì si evidenzia. «come»,
@@ -181,7 +185,7 @@ def segna_i_testi_cambiati(copione):
              if "id" in z and "uguale" not in z}
     for sigla, r in parole_delle_prese.leggi().items():
         z = pezzi.get(sigla)
-        if z is None or sigla in DA_RIFARE or parole_delle_prese.parole(r["testo"]) == parole_delle_prese.parole(z["william"]):
+        if z is None or sigla in DA_RIFARE or sigla in SI_TAGLIANO or parole_delle_prese.parole(r["testo"]) == parole_delle_prese.parole(z["william"]):
             continue
         DA_RIFARE[sigla] = "abbiamo cambiato il testo. Non è un tuo errore."
         # il tratto nuovo si evidenzia dentro la presa: con meno parole intorno, se un'altra voce lo taglia; se la taglia
@@ -697,6 +701,11 @@ def main():
     for b in dati["finali"]["blocchi"]:
         for q in b["prese"]:
             q["soggetto"] = contesti[b["id"]]["vede"][q["id"].split("-")[1]]
+    # via i pezzi che si taglieranno da una presa intera: devono esserci tutte e due, e il tratto deve starci dentro
+    testi = {z["id"]: z["william"] for c in dati["capitoli"] for b in c["blocchi"] for q in b["prese"] for z in q["pezzi"] if z.get("id")}
+    for tratto, intera in SI_TAGLIANO.items():
+        if testi[tratto] not in testi[intera]:
+            raise SystemExit(f"{tratto} non è più un tratto di {intera}: va registrata anche lei")
     # via i pezzi già consegnati, e quelli uguali a un pezzo consegnato; poi le prese, i blocchi e i capitoli vuoti
     consegnate = 0
     for c in dati["capitoli"]:
@@ -705,6 +714,7 @@ def main():
                 prima = len(q["pezzi"])
                 q["pezzi"] = [z for z in q["pezzi"] if not ({z.get("id"), z.get("uguale")} & FATTE)]
                 consegnate += prima - len(q["pezzi"])
+                q["pezzi"] = [z for z in q["pezzi"] if z.get("id") not in SI_TAGLIANO]
             b["prese"] = [q for q in b["prese"] if any(z["william"] for z in q["pezzi"])]
         c["blocchi"] = [b for b in c["blocchi"] if b["prese"]]
     dati["capitoli"] = [c for c in dati["capitoli"] if c["blocchi"]]

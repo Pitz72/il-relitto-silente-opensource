@@ -1,6 +1,6 @@
 {
 "nota": "Scritto da strumenti/audio/voce_william.py: non si corregge a mano.",
-"impronta_fav": "1c82f899a63defaa5695d158298bc77fdca1ea4c2d1d8ecc861cb07f890c3e0b",
+"impronta_fav": "961cbc990f9385c4a781174a37e435691a4a04f6273a48e4849ff978e4f903e2",
 "pezzi": [
 {
 "id": "SM-001",
@@ -1027,14 +1027,6 @@
 ]
 },
 {
-"id": "IN-003",
-"file": "IN-003",
-"tipo": "descrizione",
-"parti": [
-"liscio anche attraverso il guanto e freddo in un modo che il guanto non dovrebbe lasciar passare il faro ci scivola sopra senza trovare un appiglio da qualche parte chi l ha costruito avrà lasciato un punto più debole e il multiscanner lo troverebbe"
-]
-},
-{
 "id": "IN-004",
 "file": "IN-004",
 "tipo": "descrizione",
@@ -1743,14 +1735,6 @@
 "tipo": "descrizione",
 "parti": [
 "finché tengo un piede sulla rampa sento il reattore nelle ossa sullo scafo nero più niente dentro alle mie spalle il boccaporto"
-]
-},
-{
-"id": "IN-091",
-"file": "IN-091",
-"tipo": "descrizione",
-"parti": [
-"liscio anche attraverso il guanto e freddo in un modo che il guanto non dovrebbe lasciar passare il faro ci scivola sopra senza trovare un appiglio"
 ]
 },
 {
@@ -5812,6 +5796,12 @@
 "giardino qui se da qualche parte",
 "e proprio sopra il mio sole in una grafia più piccola aggiunta dopo una riga senza numeri",
 "non torneremo a vedere se è fiorito va bene così"
+],
+[
+"liscio anche attraverso il guanto e freddo lo sento nelle dita e non dovrei il faro ci scivola sopra senza trovare un appiglio"
+],
+[
+"liscio anche attraverso il guanto e freddo lo sento nelle dita e non dovrei il faro ci scivola sopra senza trovare un appiglio da qualche parte chi l ha costruito avrà lasciato un punto più debole e il multiscanner lo troverebbe"
 ],
 [
 "lo scafo mi vibra sotto i piedi una volta sola lontano dietro le pareti sistemi spenti da sempre tornano a respirare uno dopo l altro e per la prima volta sento la nave lavorare"

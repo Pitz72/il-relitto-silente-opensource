@@ -946,14 +946,6 @@
    1.75
   ]
  },
- "IN-003": {
-  "sorgente": "c815201f57e73a5369b475cf8124c4a9b13045414c5b103cfbcab8a1be767565",
-  "secondi": 17.04,
-  "tolti": [
-   0.94,
-   1.55
-  ]
- },
  "IN-004": {
   "sorgente": "d575cee8f60e71652c27f816f2b31552db617bee33330cafe0947e7d568600ad",
   "secondi": 7.18,
@@ -1551,14 +1543,6 @@
   "tolti": [
    0.34,
    1.44
-  ]
- },
- "IN-091": {
-  "sorgente": "0deec1cc673ec9711e7628d37ed3c2d17f30d21c3a3a1c7ce2a5f09ca9b74e34",
-  "secondi": 9.98,
-  "tolti": [
-   0.94,
-   0.13
   ]
  },
  "IN-092": {
