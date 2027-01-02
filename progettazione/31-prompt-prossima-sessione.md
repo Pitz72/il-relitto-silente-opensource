@@ -20,6 +20,8 @@ Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
 Aggiornato il 2 gennaio 2027, in mattinata: **il blocco 4 della revisione totale, le parole nuove, è chiuso**. **Si riparte da «Da qui si riparte
 (2 gennaio 2027)», subito dopo il prompt**: il blocco 5, l’apertura, i finali e i titoli di coda, da leggergli così com’è scritto lì.
+Chiusa su sua richiesta («registra tutto, salva tutto […] per oggi è tutto»): tutto su GitHub, prove verdi qui e là, niente di rilasciato, nessuna
+domanda aperta. Lo stesso giorno è uscito sul sito l’articolo «Cinque atti su cinque», senza spoiler: il prossimo sul Relitto riparte dal 2 gennaio 2027.
 Prima, il 1° gennaio, a sera: i blocchi 2 e 3, il suono e le voci, e la storia che non segue lo stato. Lo stesso giorno, prima, è arrivata la consegna di Leonardo con tutta la fuga: 54 prese, ora 498 su
 655, e i cinque atti sono completi (che cosa resta di lei sta in «La consegna del 1° gennaio 2027», subito sotto «Da verificare»). Il
 gioco è alla 0.2.5-beta.34, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
