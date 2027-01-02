@@ -826,14 +826,25 @@ const PROVE = {
       pretendi(!(await voci()).includes("zitto"), "Esc ha zittito William, che non parlava");
       await e.tasto("Escape");
       await e.finche("!document.querySelector('.voci-pausa')", "la pausa chiusa", 4000 * PAZIENZA);
-      // parla William: il primo Esc lo zittisce. Il motore continua a dire che parla (l'uscita audio persa): il secondo apre
+      // parla William: un Esc da solo lo zittisce
       await attendi(1100);
       await suono({ racconto: true, comandi: [] });
       await e.tasto("Escape");
       await attendi(350);
       pretendi((await voci()).join() === "zitto" && !(await pausa()), "il primo Esc non zittisce e basta");
-      await e.tasto("Escape");
-      await e.finche("!!document.querySelector('.voci-pausa')", "la pausa con il secondo Esc", 4000 * PAZIENZA);
+      // il motore continua a dire che parla (l'uscita audio persa): due Esc entro un secondo aprono la pausa. I due tasti li preme la
+      // pagina: da fuori, sulle macchine lente di GitHub, il secondo arriva anche dopo un secondo, e allora è di nuovo un primo, com'è giusto
+      let fra = Infinity;
+      for (let giro = 0; giro < 6 && fra >= 1000 && !(await pausa()); giro++) {
+        await attendi(1100);
+        fra = await e.js(`new Promise((fatto) => {
+          const esc = () => window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+          const primo = performance.now();
+          esc();
+          setTimeout(() => { esc(); fatto(performance.now() - primo); }, 150);
+        })`);
+      }
+      await e.finche("!!document.querySelector('.voci-pausa')", `la pausa con due Esc, il secondo dopo ${Math.round(fra)} millesimi`, 4000 * PAZIENZA);
       await suono({ racconto: false, parlato: false });
       // davanti all'Anziano: la risposta nuova compare sotto il mouse fermo, che poi si sposta di poco e si ferma. Il primo giro
       // serve a sapere dove comparirà
