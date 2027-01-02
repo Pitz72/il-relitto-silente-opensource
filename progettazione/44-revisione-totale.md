@@ -224,7 +224,7 @@ Sette blocchi, in quest’ordine. Prima di ogni blocco si leggono all’autore i
 
 ## 5. Che cosa non è verificato
 
-- **L’eseguibile vero**: tutto è provato nel motore, nei collaudi, nella pagina di sviluppo o costruita, e nel motore audio con un dispositivo finto. Dal 26 dicembre la finestra, la chiusura, l’ultima mossa e il secondo avvio sono provati nel programma vero (`strumenti/programma/prova.mjs`, su una scrivania nascosta); non lo spegnimento di Windows, né uno schermo al 125 o al 150 %. Prima della prossima beta va provato il programma installato.
+- **L’eseguibile vero**: tutto è provato nel motore, nei collaudi, nella pagina di sviluppo o costruita, e nel motore audio con un dispositivo finto. Dal 26 dicembre la finestra, la chiusura, l’ultima mossa e il secondo avvio sono provati nel programma vero (`strumenti/programma/prova.mjs`, su una scrivania nascosta; rifatto il 2 gennaio 2027 con la beta.34); non lo spegnimento di Windows, né uno schermo al 125 o al 150 %. Prima della prossima beta va provato il programma installato.
 - **Il suono del blocco 2 l’autore l’ha ascoltato** in otto scene rese dal motore (1° gennaio 2027: «gli audio sembrano tutti ok»);
   tutto il resto è misurato, e niente è stato ascoltato dentro il programma.
 - Le cuffie vere che si staccano e tornano, e lo schermo che resta acceso davvero durante l’apertura: provati solo per finta.

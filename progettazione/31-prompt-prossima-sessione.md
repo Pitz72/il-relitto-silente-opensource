@@ -98,7 +98,8 @@ che è già fatto, niente misure da rifare. Le digressioni del 13 dicembre sono 
 
 **A che punto è.** La revisione totale (documento 44) ha sette blocchi. Sono fatti i primi quattro: le partite, il mouse e il testo grande; il suono
 e le voci; la storia che non segue lo stato; **le parole nuove**, chiuse il 2 gennaio con la 0.2.5-beta.34. 84 problemi chiusi su 103: ne restano 19,
-nessuno grave. Nessuna beta pubblicata dopo la 17.
+nessuno grave. Nessuna beta pubblicata dopo la 17. Alla chiusura del blocco tutte le prove sono verdi, anche quelle del programma vero, di nascosto
+(dieci su dieci, 2 gennaio).
 
 **Il blocco 4, in breve.** Dal 1° al 2 gennaio, dalla beta.24 alla beta.34: sei gruppi di frasi, lette in chat con quelle di oggi accanto e approvate
 tutte; il freno davanti alla Grande Porta; e due scelte sue sul risuonatore, la stessa regola tutte e due le volte: con l’arnese in mano il coro copre
