@@ -124,8 +124,11 @@ ai pulsanti (2 gennaio, 0.2.5-beta.27). «Sì, tutte»: le voci e il freno davan
 Grande Porta, otto prese (2 gennaio, 0.2.5-beta.28). «Sì, tutte»: i nomi sul banco, lo scanner sulle cose che contano, il cilindro preso
 dalla mano del Navarca e «Incidi» sulla Santa Maria, nove prese (2 gennaio, 0.2.5-beta.29).
 
-**Aspettano il suo sì.** I nomi sul banco e lo scanner sulle cose che contano, letti in chat la stessa notte con quello che si legge oggi
-accanto. Le proposte, con quello che lui dice di ognuna, stanno in `consegne/Parole nuove (blocco 4)/proposte.md`, che non va su
+**Aspetta il suo sì** la prima metà dell’ultimo gruppo, fra le teche e nell’archivio (MVT-10, MVT-6, AZI-13, MVT-14, MEM-10, il primo caso di
+MEM-7, quello che resta di MEM-16 e MEM-9), letta in chat il 2 gennaio con quello che si legge oggi accanto. Poi si prepara e si legge la
+seconda metà: le tacche, la giuntura, l’altare, il cilindro, i globi, il diario, e le frasi che si tolgono dove non sono vere, tagliando
+nelle pause di Leonardo. Con i suoi due sì entrano insieme, con un giro di prove solo. Testi, regole e secondi dei tagli sono già scritti.
+Le proposte, con quello che lui dice di ognuna, stanno in `consegne/Parole nuove (blocco 4)/proposte.md`, che non va su
 GitHub; lì ci sono anche gli script che le mettono al loro posto e che le provano su una copia.
 
 **La voce di servizio ha una parte nuova**, «Strappa il groviglio.» (`doppiaggio/servizio/servizio-nuove.txt`), e due indizi
@@ -154,7 +157,7 @@ incontrano giocando, tre o quattro per volta; ognuna la registra poi Leonardo.
    un avviso, una volta sola, prima di dare alla porta la Stele o il Nucleo non letti (MEM-2).
 5. **Fatti**, i nomi sul banco (MVT-7) e lo scanner sulle cose che contano: il seme, il seme scuro, la punta, il germinatoio, il
    Navarca (MVT-3, MEM-22); e «Incidi» sulla Santa Maria (M12-14).
-6. **Le altre**: le tacche (M12-6), la giuntura (M12-9), il ritorno dal vivaio (MVT-6), le teche al buio (MVT-10), i ricordi in
+6. **Le altre**, in due letture (sopra): le tacche (M12-6), la giuntura (M12-9), il ritorno dal vivaio (MVT-6), le teche al buio (MVT-10), i ricordi in
    anticipo (MEM-7, MVT-9, MEM-19: dove si può, tagliando la presa), «Prima di me» (GIO-15). Poi quello che resta del blocco 3: il
    pilastro e il terminale salutati (MEM-10), il groviglio con il bengala (MVT-14), la tuta (ESP-5), tre righe che non vanno d’accordo
    (M12-17), il brusio da una sala dove l’arnese non c’è più (ESP-7).
