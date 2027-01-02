@@ -8,6 +8,20 @@ documenti di `progettazione/`.
 
 ## [Non rilasciato]
 
+## [0.2.5-beta.31] - 2027-01-02
+
+### Per chi gioca
+
+- **Gli ultimi tre suggerimenti hanno la voce**: quando il groviglio ti tiene, davanti alla Grande Porta con una cosa non letta, e davanti alla porta del Ponte con poca aria.
+
+### Aggiunto
+
+- **Tre parti della voce di servizio** («Kira», generate dall’autore il 2 gennaio 2027): `SV-147` «Strappa il groviglio.», `SV-149` «Se vuoi passare lo stesso, ripeti.», `SV-150` «Se vuoi farlo lo stesso, ripeti.» Alla voce di servizio non manca più nessuna parte.
+
+### Cambiato
+
+- **`voce_servizio.py` riconosce anche i suggerimenti senza un comando in maiuscolo** (l’elenco `INDIZI`); il copione di William non li tiene più in un elenco suo.
+
 ## [0.2.5-beta.30] - 2027-01-02
 
 ### Per chi gioca

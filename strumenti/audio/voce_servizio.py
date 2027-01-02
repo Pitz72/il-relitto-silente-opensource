@@ -4,7 +4,8 @@
 #
 # Che cosa dice la voce di servizio: quello che sullo schermo ha già uno stile a parte (app/src/gioco/lamina/
 # grammatica.ts), cioè
-#   - i suggerimenti fra parentesi, con il comando in maiuscolo: «(Per ascoltarla: ASCOLTA LA SCATOLA NERA. …)»;
+#   - i suggerimenti fra parentesi, con il comando in maiuscolo: «(Per ascoltarla: ASCOLTA LA SCATOLA NERA. …)»; e i due senza
+#     comando (`INDIZI`): «(Se vuoi farlo lo stesso, ripeti.)»;
 #   - PROTEZIONE VITALE, la tuta;
 #   - le scritte dei display («MATERIALE NON IN ARCHIVIO», «SOTTO 30, PROTEZIONE VITALE») e le letture dello scanner
 #     (le righe «ANALISI…», «LETTURA:», «IDENTIFICAZIONE…», «DATAZIONE…», «Lunghezza:…»);
@@ -68,6 +69,9 @@ SCHERMO = re.compile(r"SOTTO 30, PROTEZIONE VITALE|PROTEZIONE VITALE|MATERIALE N
 # Una parentesi con dentro un maiuscolo di almeno due lettere: un suggerimento.
 PARENTESI = re.compile(r"\(([^()]*)\)")
 MAIUSCOLO = re.compile(rf"[{MAIUSCOLA}]{{2,}}")
+# Gli indizi senza un comando in maiuscolo, fra parentesi come gli altri: uno nuovo va scritto qui, e nell'ordine in cui l'autore li
+# genera (il 2 gennaio 2027, tutti e due).
+INDIZI = ("Se vuoi passare lo stesso, ripeti.", "Se vuoi farlo lo stesso, ripeti.")
 # La cifra dell'aria sul visore, com'è nei .fav (aria.fav e le regole della protezione vitale).
 ARIA = re.compile(r"ARIA \[aria\]%")
 UNITA = ["zero", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove", "dieci", "undici", "dodici",
@@ -183,7 +187,7 @@ def parti_di_servizio():
                     trovate.append((tipo, m.group(0)))
                 for m in PARENTESI.finditer(riga):
                     dentro = m.group(1)
-                    if MATRICE.fullmatch(m.group(0)) or not MAIUSCOLO.search(ARIA.sub("", dentro)):
+                    if MATRICE.fullmatch(m.group(0)) or not (dentro in INDIZI or MAIUSCOLO.search(ARIA.sub("", dentro))):
                         continue
                     if re.search(r"intraducibile:", dentro):
                         continue
@@ -212,7 +216,8 @@ def parti_di_servizio():
     # 2027: un suggerimento nuovo finiva fra gli altri, e da lì in poi ogni file avrebbe cambiato nome)
     # la cifra dell'aria in ordine di valore, da 0 a 100: così si genera e si taglia di fila
     posti = posti_di_prima()
-    return sorted(viste.values(), key=lambda p: (posti.get(p["id"], len(posti) + 1), ORDINE.index(p["tipo"]), p.get("valore", 0), p["voce"]))
+    return sorted(viste.values(), key=lambda p: (posti.get(p["id"], len(posti) + 1), ORDINE.index(p["tipo"]), p.get("valore", 0),
+                                                 INDIZI.index(p["gioco"]) if p["gioco"] in INDIZI else -1, p["voce"]))
 
 
 def posti_di_prima():

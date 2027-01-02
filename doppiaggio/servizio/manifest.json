@@ -75,10 +75,10 @@
    "31f55ad6d85e",
    "3fff2528b153",
    "f3bc6a8e0eda",
-   "dd5de792145c"
+   "dd5de792145c",
+   "973672b4223c"
   ],
   "servizio-b": [
-   "973672b4223c",
    "fcee690f0658",
    "d775e3229a75",
    "291bc9323db6",
@@ -151,7 +151,9 @@
    "80defe83d2a6",
    "5d145a62fce3",
    "c3bc44308e70",
-   "03e4b40d18f9"
+   "03e4b40d18f9",
+   "40ffb06fcfbb",
+   "bf16a2cb6af8"
   ]
  },
  "parti": [
@@ -2001,6 +2003,24 @@
    "voce": "Analisi biometrica — specie: Homo sapiens. Età al decesso: trentacinque anni circa. Cause: anossia, ipotermia. Decesso stimato: centocinquant’anni fa.",
    "gioco": "ANALISI BIOMETRICA — specie: Homo sapiens. Età al decesso: trentacinque anni circa. Cause: anossia, ipotermia. Decesso stimato: centocinquant'anni fa.",
    "tipo": "lettura",
+   "da": [
+    "regola"
+   ]
+  },
+  {
+   "id": "40ffb06fcfbb",
+   "voce": "Se vuoi passare lo stesso, ripeti.",
+   "gioco": "Se vuoi passare lo stesso, ripeti.",
+   "tipo": "suggerimento",
+   "da": [
+    "regola"
+   ]
+  },
+  {
+   "id": "bf16a2cb6af8",
+   "voce": "Se vuoi farlo lo stesso, ripeti.",
+   "gioco": "Se vuoi farlo lo stesso, ripeti.",
+   "tipo": "suggerimento",
    "da": [
     "regola"
    ]

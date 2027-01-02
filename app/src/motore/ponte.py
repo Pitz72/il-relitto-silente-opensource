@@ -1143,9 +1143,11 @@ VOCI_SERVIZIO = {
     'SV-144-aria-novantotto-per-cento': ('aria', 'ARIA 98%'),
     'SV-145-aria-novantanove-per-cento': ('aria', 'ARIA 99%'),
     'SV-146-aria-cento-per-cento': ('aria', 'ARIA 100%'),
-    # (da qui in giù le parti nuove: finché non hanno il loro file, il motore le salta)
+    # (da qui in giù le parti aggiunte dopo, nell'ordine in cui sono nate; una che non ha ancora il suo file, il motore la salta)
     'SV-147-strappa-il-groviglio': ('suggerimento', 'STRAPPA IL GROVIGLIO.'),
     'SV-148-analisi-biometrica-specie-homo-fa': ('lettura', "ANALISI BIOMETRICA — specie: Homo sapiens. Età al decesso: trentacinque anni circa. Cause: anossia, ipotermia. Decesso stimato: centocinquant'anni fa."),
+    'SV-149-se-vuoi-passare-lo': ('suggerimento', 'Se vuoi passare lo stesso, ripeti.'),
+    'SV-150-se-vuoi-farlo-lo': ('suggerimento', 'Se vuoi farlo lo stesso, ripeti.'),
 }
 
 

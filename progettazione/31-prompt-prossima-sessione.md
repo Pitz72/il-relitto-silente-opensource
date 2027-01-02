@@ -22,7 +22,7 @@ Aggiornato il 1° gennaio 2027, a sera tardi: **i blocchi 2 e 3 della revisione 
 stato, sono fatti**. **Si riparte da «Da qui si riparte (1° gennaio 2027, sera)», subito dopo il prompt**: il blocco 4, le
 parole nuove, è nel gioco, e la prima cosa sono due scelte sue, una per volta. Lo stesso giorno, prima, è arrivata la consegna di Leonardo con tutta la fuga: 54 prese, ora 498 su
 655, e i cinque atti sono completi (che cosa resta di lei sta in «La consegna del 1° gennaio 2027», subito sotto «Da verificare»). Il
-gioco è alla 0.2.5-beta.30, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
+gioco è alla 0.2.5-beta.31, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
 progetti), senza segnalibro, perché il segnalibro pubblica.
 Prima, il 26 dicembre 2026, nella notte: il blocco 1, partite, mouse e testo grande.
 Prima, il 23 dicembre 2026: **la consegna di Leonardo del 23 dicembre è nel gioco**, 32 prese (il colloquio con l’Anziano,
@@ -131,15 +131,16 @@ vivaio, si riapre dov’era (`_come_prima` in `ponte.py`): provato con 1.700 sal
 
 **Il blocco 4 è nel gioco: gli restano due scelte sue, una per volta** (punto 7, qui sotto). La prima, la voce dei nomi con il
 risuonatore in mano, gliel’ho chiesta il 2 gennaio, con il mio consiglio (il coro copre anche lei, e chi posa l’arnese la sente: con la frase
-che c’è già, `FU-025`): **si riparte dalla sua risposta**. Ha anche una pagina con tredici tagli da ascoltare. Poi il programma vero, di nascosto
+che c’è già, `FU-025`): non ha ancora risposto, e
+gliela si rifà da sola. I tredici tagli li ha ascoltati il 2 gennaio: vanno bene tutti. Di uno, lo scafo nero, non gli piace la frase («in un modo che», che
+suona scritto da una macchina): si riscrive e Leonardo la rifà (`IN-003`, e `IN-091` che ne è l’inizio); **si riparte dalla sua risposta sulla frase nuova**. Poi il programma vero, di nascosto
 (`node strumenti/programma/prova.mjs`, e dopo il programma normale rifatto), e si passa al blocco 5.
 Le proposte, con quello che lui dice di ognuna, stanno in `consegne/Parole nuove (blocco 4)/proposte.md`, che non va su
 GitHub; lì ci sono anche gli script che le mettono al loro posto e che le provano su una copia.
 
-**La voce di servizio ha una parte nuova**, «Strappa il groviglio.» (`doppiaggio/servizio/servizio-nuove.txt`), e due indizi
-scritti e muti, «Se vuoi passare lo stesso, ripeti.» e «Se vuoi farlo lo stesso, ripeti.» L’autore, 2 gennaio 2027: le frasi di Kira le vuole **sul Desktop, in «Frasi di Kira.txt»:
-solo le frasi, una per riga, ognuna chiusa dal punto, niente commenti**. Quelle che nascono nel blocco 4 si aggiungono lì. Finché mancano,
-restano scritte.
+**Alla voce di servizio non manca più niente.** L’autore ha generato le ultime tre frasi il 2 gennaio 2027 («Strappa il groviglio.» e i due
+«…ripeti.»): sono `SV-147`, `SV-149` e `SV-150`. Se ne nascono altre, le vuole **sul Desktop, in «Frasi di Kira.txt»: solo le frasi, una per
+riga, ognuna chiusa dal punto, niente commenti**. Lì ci sono ancora le tre già fatte: il file si riscrive con le sole frasi nuove, quando nascono.
 
 **I documenti di Leonardo si rifanno alla sua prossima spedizione, non prima.** L’autore, 1° gennaio 2027: il copione e il rapporto glieli
 ha già dati, e fino al prossimo pacco non è sicuro di riuscire a sentirlo. Quindi niente PDF nuovi e niente messaggi finché il pacco

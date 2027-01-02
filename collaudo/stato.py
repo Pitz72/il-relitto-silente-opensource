@@ -980,6 +980,22 @@ def il_diario_nomina_solo_quello_che_ha_visto():
     assert sospesi(p) == ["Il pilastro dell’archivio aspetta corrente, e il generatore è spento."], sospesi(p)
 
 
+@prova
+def gli_ultimi_indizi_hanno_la_voce_di_servizio():
+    # «Strappa il groviglio» e i due «ripeti», che non hanno un comando in maiuscolo: fino al 2 gennaio 2027 erano scritti e muti
+    def dice(p, comando, indizio, voce):
+        si(p.dice(comando), indizio)
+        battute = [b for e in p.turno["suono"]["eventi"] if e["evento"] == "voci" for b in e["battute"]]
+        assert voce in battute, f"«{indizio}» resta muto: {battute}"
+
+    dice(in_fuga("ovest", aria=90), "su", "(STRAPPA IL GROVIGLIO.)", "SV-147-strappa-il-groviglio")
+    p = Partita("vivi.txt", "tocca le punte")
+    p.aria(50)
+    dice(p, "ovest", "(Se vuoi passare lo stesso, ripeti.)", "SV-149-se-vuoi-passare-lo")
+    p = Partita("vivi.txt", "usa il seme sulla grande porta")
+    dice(p, "usa la stele sulla grande porta", "(Se vuoi farlo lo stesso, ripeti.)", "SV-150-se-vuoi-farlo-lo")
+
+
 def una(n):
     """Una prova, in un processo suo: [che cosa non va], o niente."""
     if not getattr(ponte, "_base", None):

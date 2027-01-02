@@ -5929,7 +5929,7 @@
           [
            "servizio",
            "(Se vuoi farlo lo stesso, ripeti.)",
-           "un indizio per chi gioca"
+           "SV-150-se-vuoi-farlo-lo"
           ]
          ],
          "william": "La tengo un momento sopra l'incavo. Non l'ho ancora letta, e da lì non la riprendo più.",
@@ -5955,7 +5955,7 @@
           [
            "servizio",
            "(Se vuoi farlo lo stesso, ripeti.)",
-           "un indizio per chi gioca"
+           "SV-150-se-vuoi-farlo-lo"
           ]
          ],
          "william": "Lo tengo un momento sopra l'incavo. Dentro c'è ancora una voce che non ho sentito, e da lì non la riprendo più.",
@@ -13233,7 +13233,7 @@
           [
            "servizio",
            "(Se vuoi passare lo stesso, ripeti.)",
-           "un indizio per chi gioca"
+           "SV-149-se-vuoi-passare-lo"
           ]
          ],
          "william": "Di là, chissà.",
@@ -15500,7 +15500,7 @@
           [
            "servizio",
            "(STRAPPA IL GROVIGLIO.)",
-           "un indizio per chi gioca"
+           "SV-147-strappa-il-groviglio"
           ]
          ],
          "william": "Posso strapparmi via, o trovare un'altra strada.",

@@ -91,10 +91,6 @@ REGISTRO = re.compile(r"Registro di bordo, TSC-1972\..*$", re.S)
 MATRICE = re.compile(r"\((?:Matrice di traduzione|MATRICE DI TRADUZIONE): \[traduzione\]%(?: — DECODIFICA COMPLETATA)?\)?")
 # Un blocco più lungo di così si divide, cosa per cosa (o nodo per nodo, nei dialoghi).
 MAX_PRESE = 12
-# Gli indizi per chi gioca senza un comando in maiuscolo: fra parentesi come gli altri suggerimenti, quindi della voce
-# di servizio, non di William (18 dicembre 2026: in `PO-026d` Leonardo l'ha saltato, e aveva ragione). La voce di
-# servizio non ce l'ha ancora: resta scritto e muto.
-INDIZI = ("(Se vuoi passare lo stesso, ripeti.)", "(STRAPPA IL GROVIGLIO.)", "(Se vuoi farlo lo stesso, ripeti.)")
 # La cifra dell'aria sul visore, com'è nei .fav: la dice la voce di servizio, con il numero del momento.
 ARIA = re.compile(r"ARIA \[aria\]%")
 # Il titolo dei blocchi che nei .fav non hanno una sezione sopra.
@@ -266,9 +262,6 @@ def segmenti(testo, parlante, ponte, frammenti, aperta=False):
         segna(m.start(), m.end(), "servizio", "la matrice")
     for m in ARIA.finditer(t):
         segna(m.start(), m.end(), "servizio", "la cifra dell'aria")
-    for indizio in INDIZI:
-        if indizio in t:
-            segna(t.index(indizio), t.index(indizio) + len(indizio), "servizio", "un indizio per chi gioca")
     m = REGISTRO.search(t)
     if m:
         segna(m.start(), m.end(), "registro")

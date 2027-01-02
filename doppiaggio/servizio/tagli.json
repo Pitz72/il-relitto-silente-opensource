@@ -11,6 +11,10 @@
   {
    "presa": "servizio-kira-nuove-2026-11-19.wav",
    "sha256": "a937d4608b304ff9085d71315aac2137022817da568d6b3c53a06721cb1985f8"
+  },
+  {
+   "presa": "servizio-kira-nuove-2027-01-02.wav",
+   "sha256": "0ddf48a63b12385ca10eb1425da075c8be87b64602d50776ce85395caca64fe3"
   }
  ],
  "parti": {
@@ -1441,6 +1445,36 @@
    "durata": 12.58,
    "presa": "servizio-kira-2026-11-07.wav",
    "whisper": "Analisi biometrica. Specie Homo sapiens. Età al decesso 35 anni circa. Cause anossia ipotermia. Decesso stimato 150 anni fa.",
+   "somiglianza": 1.0
+  },
+  "c3bc44308e70": {
+   "file": "SV-147-strappa-il-groviglio",
+   "tipo": "suggerimento",
+   "inizio": 0.01,
+   "fine": 1.36,
+   "durata": 1.35,
+   "presa": "servizio-kira-nuove-2027-01-02.wav",
+   "whisper": "Strappa il groviglio.",
+   "somiglianza": 1.0
+  },
+  "40ffb06fcfbb": {
+   "file": "SV-149-se-vuoi-passare-lo",
+   "tipo": "suggerimento",
+   "inizio": 1.47,
+   "fine": 3.78,
+   "durata": 2.31,
+   "presa": "servizio-kira-nuove-2027-01-02.wav",
+   "whisper": "Se vuoi passare lo stesso, ripeti.",
+   "somiglianza": 1.0
+  },
+  "bf16a2cb6af8": {
+   "file": "SV-150-se-vuoi-farlo-lo",
+   "tipo": "suggerimento",
+   "inizio": 3.82,
+   "fine": 6.26,
+   "durata": 2.44,
+   "presa": "servizio-kira-nuove-2027-01-02.wav",
+   "whisper": "Se vuoi farlo lo stesso, ripeti.",
    "somiglianza": 1.0
   }
  }
