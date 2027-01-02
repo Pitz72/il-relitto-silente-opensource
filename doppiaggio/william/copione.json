@@ -1,12 +1,12 @@
 {
- "impronta_fav": "ff3df6e8a418718d8b4f34d68544a4aa1d54eccb2e05db2e9853d1ad16c47109",
+ "impronta_fav": "1c82f899a63defaa5695d158298bc77fdca1ea4c2d1d8ecc861cb07f890c3e0b",
  "totali": {
-  "prese": 655,
-  "uguali": 188,
-  "parole": 16658,
+  "prese": 693,
+  "uguali": 207,
+  "parole": 17346,
   "parlato": 23,
-  "citazione": 254,
-  "william": 632
+  "citazione": 258,
+  "william": 670
  },
  "capitoli": [
   {
@@ -2969,6 +2969,69 @@
          "id": "SM-119"
         }
        ]
+      },
+      {
+       "id": "SM-120",
+       "tipo": "descrizione",
+       "soggetto": "la rastrelliera",
+       "condizione": "ho la tuta",
+       "riga": "santamaria.fav:397",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Ganci, ripiani, la cinghia per la tuta.",
+           ""
+          ]
+         ],
+         "william": "Ganci, ripiani, la cinghia per la tuta.",
+         "id": "SM-120"
+        }
+       ]
+      },
+      {
+       "id": "SM-121",
+       "tipo": "descrizione",
+       "soggetto": "kit",
+       "condizione": "la taglierina non è nel kit e la batteria non è nel kit",
+       "riga": "santamaria.fav:398",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Una valigetta di metallo con la sigla TSC stampigliata a vernice, mezza scrostata.",
+           ""
+          ]
+         ],
+         "william": "Una valigetta di metallo con la sigla TSC stampigliata a vernice, mezza scrostata.",
+         "id": "SM-121"
+        }
+       ]
+      },
+      {
+       "id": "SM-122",
+       "tipo": "descrizione",
+       "soggetto": "la sala macchine",
+       "condizione": "la tuta è vestita",
+       "riga": "santamaria.fav:399",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Il reattore prende quasi tutto lo spazio, un cilindro d'acciaio rattoppato in tre punti, e tiene la sua nota bassa, la stessa che sento in tutta la nave da tanto tempo che non la sento più. Su, si torna in stiva.",
+           ""
+          ]
+         ],
+         "william": "Il reattore prende quasi tutto lo spazio, un cilindro d'acciaio rattoppato in tre punti, e tiene la sua nota bassa, la stessa che sento in tutta la nave da tanto tempo che non la sento più. Su, si torna in stiva.",
+         "id": "SM-122"
+        }
+       ]
       }
      ]
     }
@@ -3824,7 +3887,7 @@
        "id": "IN-037",
        "tipo": "descrizione",
        "soggetto": "la camera di compensazione",
-       "condizione": "la porta interna è aperta e la fuga è lontana",
+       "condizione": "la porta interna è aperta e la fuga è lontana e il risuonatore è incastrato",
        "riga": "ingresso.fav:121",
        "pezzi": [
         {
@@ -4010,7 +4073,7 @@
        "id": "IN-045",
        "tipo": "descrizione",
        "soggetto": "la porta interna",
-       "condizione": "la porta interna è aperta",
+       "condizione": "la porta interna è aperta e il risuonatore è incastrato",
        "riga": "ingresso.fav:150",
        "pezzi": [
         {
@@ -5105,6 +5168,135 @@
          "id": "IN-089"
         }
        ]
+      },
+      {
+       "id": "IN-090",
+       "tipo": "descrizione",
+       "soggetto": "lo scafo",
+       "condizione": "la giuntura è sullo scafo e la giuntura è compatta e la fuga è lontana",
+       "riga": "ingresso.fav:272",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Sono fuori. Le funi degli arpioni corrono tese fra le due navi, e il mio cavo di sicurezza si srotola dal boccaporto alle mie spalle. ",
+           ""
+          ]
+         ],
+         "william": "Sono fuori. Le funi degli arpioni corrono tese fra le due navi, e il mio cavo di sicurezza si srotola dal boccaporto alle mie spalle.",
+         "id": "IN-090a"
+        },
+        {
+         "condizione": "se la giuntura è sullo scafo",
+         "segmenti": [
+          [
+           "william",
+           "Sotto i magneti degli stivali c'è lo scafo nero e, a tre passi da me, la giuntura: l'unica linea in tutto quel nero.",
+           ""
+          ]
+         ],
+         "william": "Sotto i magneti degli stivali c'è lo scafo nero e, a tre passi da me, la giuntura: l'unica linea in tutto quel nero.",
+         "id": "IN-090b"
+        },
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           " Finché tengo un piede sulla rampa sento il reattore nelle ossa; sullo scafo nero, più niente. Dentro, alle mie spalle, il boccaporto.",
+           ""
+          ]
+         ],
+         "william": "Finché tengo un piede sulla rampa sento il reattore nelle ossa; sullo scafo nero, più niente. Dentro, alle mie spalle, il boccaporto.",
+         "id": "IN-090c"
+        }
+       ]
+      },
+      {
+       "id": "IN-091",
+       "tipo": "descrizione",
+       "soggetto": "lo scafo nero",
+       "condizione": "la giuntura è sullo scafo",
+       "riga": "ingresso.fav:273",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Liscio anche attraverso il guanto, e freddo in un modo che il guanto non dovrebbe lasciar passare. Il faro ci scivola sopra senza trovare un appiglio.",
+           ""
+          ]
+         ],
+         "william": "Liscio anche attraverso il guanto, e freddo in un modo che il guanto non dovrebbe lasciar passare. Il faro ci scivola sopra senza trovare un appiglio.",
+         "id": "IN-091"
+        }
+       ]
+      },
+      {
+       "id": "IN-092",
+       "tipo": "descrizione",
+       "soggetto": "la camera di compensazione",
+       "condizione": "la porta interna è aperta e la fuga è lontana",
+       "riga": "ingresso.fav:275",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La camera bassa e tonda, ormai attraversata. Sopra di me, dove c'era il varco, solo parete.",
+           ""
+          ]
+         ],
+         "william": "La camera bassa e tonda, ormai attraversata. Sopra di me, dove c'era il varco, solo parete.",
+         "id": "IN-092"
+        }
+       ]
+      },
+      {
+       "id": "IN-093",
+       "tipo": "descrizione",
+       "soggetto": "la porta interna",
+       "condizione": "la porta interna è aperta",
+       "riga": "ingresso.fav:276",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La porta si è ritirata nella parete.",
+           ""
+          ]
+         ],
+         "william": "La porta si è ritirata nella parete.",
+         "id": "IN-093"
+        }
+       ]
+      },
+      {
+       "id": "IN-094",
+       "tipo": "descrizione",
+       "soggetto": "la gola di mezzo",
+       "condizione": "il risuonatore è staccato e la fuga è lontana",
+       "riga": "ingresso.fav:277",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La gola scende a scatti: si stringe fino a sfiorarmi le spalle, poi si riallarga senza una regola, come se fosse cresciuta per conto suo. Qui le venature non sono spente del tutto: dove passa il guanto, una corre di un verde stanco per un palmo e si riaddormenta. Su si torna al vestibolo; la gola continua a scendere.",
+           ""
+          ]
+         ],
+         "william": "La gola scende a scatti: si stringe fino a sfiorarmi le spalle, poi si riallarga senza una regola, come se fosse cresciuta per conto suo. Qui le venature non sono spente del tutto: dove passa il guanto, una corre di un verde stanco per un palmo e si riaddormenta. Su si torna al vestibolo; la gola continua a scendere.",
+         "id": "IN-094"
+        }
+       ]
       }
      ]
     }
@@ -5768,6 +5960,74 @@
          ],
          "william": "Lo tengo un momento sopra l'incavo. Dentro c'è ancora una voce che non ho sentito, e da lì non la riprendo più.",
          "id": "CO-022"
+        }
+       ]
+      },
+      {
+       "id": "CO-023",
+       "tipo": "risposta",
+       "soggetto": "incidi le tacche",
+       "condizione": "lo specchio è visto",
+       "riga": "corridoio.fav:87",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Regolo la taglierina al minimo e, con un gesto lento, incido una quarta linea accanto alle tre. Il materiale resiste, poi cede in un solco netto e sottile.\nQuattro tacche. ",
+           ""
+          ]
+         ],
+         "william": "Regolo la taglierina al minimo e, con un gesto lento, incido una quarta linea accanto alle tre. Il materiale resiste, poi cede in un solco netto e sottile.\nQuattro tacche.",
+         "uguale": "CO-010a",
+         "id": "CO-023a"
+        },
+        {
+         "condizione": "se lo specchio è visto",
+         "segmenti": [
+          [
+           "william",
+           "Le prime tre le ha fatte lui, l'uomo della serra.",
+           ""
+          ]
+         ],
+         "william": "Le prime tre le ha fatte lui, l'uomo della serra.",
+         "id": "CO-023b"
+        },
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           " Ho voluto rispondergli lo stesso, nell'unico modo possibile: anch'io sono passato di qui.",
+           ""
+          ]
+         ],
+         "william": "Ho voluto rispondergli lo stesso, nell'unico modo possibile: anch'io sono passato di qui.",
+         "uguale": "CO-010d",
+         "id": "CO-023c"
+        }
+       ]
+      },
+      {
+       "id": "CO-024",
+       "tipo": "descrizione",
+       "soggetto": "la lastra dati",
+       "condizione": "la lastra dati è decifrato",
+       "riga": "corridoio.fav:89",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Una lastra sottile e levigata, fredda, che somiglia all'onice. Se la muovo nella luce, sotto la superficie scorrono deboli circuiti perlescenti.",
+           ""
+          ]
+         ],
+         "william": "Una lastra sottile e levigata, fredda, che somiglia all'onice. Se la muovo nella luce, sotto la superficie scorrono deboli circuiti perlescenti.",
+         "id": "CO-024"
         }
        ]
       }
@@ -7293,7 +7553,7 @@
        "id": "VI-062",
        "tipo": "descrizione",
        "soggetto": "la sala delle teche",
-       "condizione": "il faro del casco è basso e la fuga è lontana",
+       "condizione": "il faro del casco è basso e la fuga è lontana e lo sguardo fra le teche è dato",
        "riga": "vita.fav:210",
        "pezzi": [
         {
@@ -7524,7 +7784,7 @@
        "id": "VI-072",
        "tipo": "demone",
        "soggetto": "ogni turno",
-       "condizione": "sono nella sala delle teche e la fuga è lontana e il faro del casco è pieno e l'energia è assente e il bengala è spento e la minaccia è vicina",
+       "condizione": "sono nella sala delle teche e la fuga è lontana e il faro del casco è pieno e l'energia è assente e il bengala è spento e la minaccia è vicina e la sponda è vicina",
        "riga": "vita.fav:261",
        "pezzi": [
         {
@@ -7545,7 +7805,7 @@
        "id": "VI-073",
        "tipo": "demone",
        "soggetto": "ogni turno",
-       "condizione": "sono nella sala delle teche e la fuga è lontana e il faro del casco è pieno e l'energia è assente e il bengala è spento e la minaccia è lontana",
+       "condizione": "sono nella sala delle teche e la fuga è lontana e il faro del casco è pieno e l'energia è assente e il bengala è spento e la minaccia è lontana e la sponda è vicina",
        "riga": "vita.fav:262",
        "pezzi": [
         {
@@ -7673,7 +7933,7 @@
        "id": "VI-078",
        "tipo": "risposta",
        "soggetto": "segui le teche chiuse",
-       "condizione": "il faro del casco è pieno",
+       "condizione": "il faro del casco è pieno e il bengala è spento e ( l'energia è assente oppure la fuga è iniziata )",
        "riga": "vita.fav:277",
        "pezzi": [
         {
@@ -7727,7 +7987,7 @@
        "id": "VI-080",
        "tipo": "risposta",
        "soggetto": "tocca le teche chiuse",
-       "condizione": "il faro del casco è pieno",
+       "condizione": "il faro del casco è pieno e il bengala è spento e ( l'energia è assente oppure la fuga è iniziata )",
        "riga": "vita.fav:279",
        "pezzi": [
         {
@@ -7805,7 +8065,7 @@
        "id": "VI-083",
        "tipo": "risposta",
        "soggetto": "costeggia",
-       "condizione": "il faro del casco è pieno",
+       "condizione": "il faro del casco è pieno e il bengala è spento e ( l'energia è assente oppure la fuga è iniziata )",
        "riga": "vita.fav:282",
        "pezzi": [
         {
@@ -7827,7 +8087,7 @@
        "id": "VI-084",
        "tipo": "risposta",
        "soggetto": "costeggia",
-       "condizione": null,
+       "condizione": "l'appoggio è libero e il bengala è spento e ( l'energia è assente oppure la fuga è iniziata )",
        "riga": "vita.fav:283",
        "pezzi": [
         {
@@ -7995,7 +8255,7 @@
          "id": "VI-090a"
         },
         {
-         "condizione": "altrimenti (se non: sono nella sala delle teche)",
+         "condizione": "se sono nel vivaio oppure sono nella gola di mezzo oppure sono nella gola del ritorno",
          "segmenti": [
           [
            "william",
@@ -8701,6 +8961,385 @@
       }
      ],
      "cosa": "taglierina, nodo di fibre, taglierina, dispositivo medico, seme, punta del carotatore, germinatoio"
+    },
+    {
+     "id": "VI-19",
+     "titolo": "VIVAIO · Fra le teche, quello che William ha già visto e da che parte sta (revisione 44, blocco 4)",
+     "sezione": "VIVAIO",
+     "sotto": "Fra le teche, quello che William ha già visto e da che parte sta (revisione 44, blocco 4)",
+     "note": [
+      "Chi entra con il faro già basso non ha mai visto il groviglio (MVT-10): «che prima mi veniva incontro» vale dopo averlo visto alla luce."
+     ],
+     "prese": [
+      {
+       "id": "VI-119",
+       "tipo": "descrizione",
+       "soggetto": "la sala delle teche",
+       "condizione": "il faro del casco è basso e la fuga è lontana e lo sguardo fra le teche è mancato",
+       "riga": "vita.fav:372",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Con il faro al minimo ho un alone e poco altro. ",
+           ""
+          ]
+         ],
+         "william": "Con il faro al minimo ho un alone e poco altro.",
+         "id": "VI-119a"
+        },
+        {
+         "condizione": "se lo sguardo fra le teche è mancato",
+         "segmenti": [
+          [
+           "william",
+           "Intorno, le sagome di teche alte il doppio di me, molte aperte; in mezzo, un groviglio di filamenti pallidi, spessi come una fune, che si allungano nel buio e cercano.",
+           ""
+          ]
+         ],
+         "william": "Intorno, le sagome di teche alte il doppio di me, molte aperte; in mezzo, un groviglio di filamenti pallidi, spessi come una fune, che si allungano nel buio e cercano.",
+         "id": "VI-119b"
+        },
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           " Lungo le pareti sento, più che vedere, il freddo delle teche chiuse. Su, la gola di mezzo; a ovest, da qualche parte oltre il groviglio, il passaggio; a est, il nodo di fibre.",
+           ""
+          ]
+         ],
+         "william": "Lungo le pareti sento, più che vedere, il freddo delle teche chiuse. Su, la gola di mezzo; a ovest, da qualche parte oltre il groviglio, il passaggio; a est, il nodo di fibre.",
+         "id": "VI-119c"
+        }
+       ]
+      },
+      {
+       "id": "VI-120",
+       "tipo": "demone",
+       "soggetto": "ogni turno",
+       "condizione": "sono nella sala delle teche e la fuga è lontana e il faro del casco è pieno e l'energia è assente e il bengala è spento e la minaccia è vicina e la sponda è lontana",
+       "riga": "vita.fav:374",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Un filamento mi trova il fianco, un altro la caviglia. Mi strappo via, scalcio, e torno indietro a spinte di gomiti, finché non sento di nuovo il tepore del vivaio. Sul visore la cifra è scesa di otto punti.",
+           ""
+          ]
+         ],
+         "william": "Un filamento mi trova il fianco, un altro la caviglia. Mi strappo via, scalcio, e torno indietro a spinte di gomiti, finché non sento di nuovo il tepore del vivaio. Sul visore la cifra è scesa di otto punti.",
+         "id": "VI-120"
+        }
+       ]
+      },
+      {
+       "id": "VI-121",
+       "tipo": "demone",
+       "soggetto": "ogni turno",
+       "condizione": "sono nella sala delle teche e la fuga è lontana e il faro del casco è pieno e l'energia è assente e il bengala è spento e la minaccia è lontana e la sponda è lontana",
+       "riga": "vita.fav:375",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Il groviglio ha sentito il faro. I filamenti più vicini si protendono verso la luce e verso di me, piano, a cercare l'unica cosa calda e accesa in un posto morto. Uno mi sfiora lo stivale. Sul visore la cifra scende: qui qualcosa beve il calore della tuta.",
+           ""
+          ]
+         ],
+         "william": "Il groviglio ha sentito il faro. I filamenti più vicini si protendono verso la luce e verso di me, piano, a cercare l'unica cosa calda e accesa in un posto morto. Uno mi sfiora lo stivale. Sul visore la cifra scende: qui qualcosa beve il calore della tuta.",
+         "uguale": "VI-073",
+         "id": "VI-121"
+        }
+       ]
+      },
+      {
+       "id": "VI-122",
+       "tipo": "risposta",
+       "soggetto": "segui le teche chiuse",
+       "condizione": "il bengala è acceso oppure ( l'energia è ripristinata e la fuga è lontana )",
+       "riga": "vita.fav:377",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Non serve: adesso in mezzo si passa.",
+           ""
+          ]
+         ],
+         "william": "Non serve: adesso in mezzo si passa.",
+         "id": "VI-122"
+        }
+       ]
+      },
+      {
+       "id": "VI-123",
+       "tipo": "risposta",
+       "soggetto": "tocca le teche chiuse",
+       "condizione": "il bengala è acceso oppure ( l'energia è ripristinata e la fuga è lontana )",
+       "riga": "vita.fav:378",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Non serve: adesso in mezzo si passa.",
+           ""
+          ]
+         ],
+         "william": "Non serve: adesso in mezzo si passa.",
+         "uguale": "VI-122",
+         "id": "VI-123"
+        }
+       ]
+      },
+      {
+       "id": "VI-124",
+       "tipo": "risposta",
+       "soggetto": "costeggia",
+       "condizione": "il bengala è acceso oppure ( l'energia è ripristinata e la fuga è lontana )",
+       "riga": "vita.fav:379",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Non serve: adesso in mezzo si passa.",
+           ""
+          ]
+         ],
+         "william": "Non serve: adesso in mezzo si passa.",
+         "uguale": "VI-122",
+         "id": "VI-124"
+        }
+       ]
+      },
+      {
+       "id": "VI-125",
+       "tipo": "risposta",
+       "soggetto": "segui le teche chiuse",
+       "condizione": "l'appoggio è parete",
+       "riga": "vita.fav:380",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Ho già la spalla contro il vetro gelato. ",
+           ""
+          ]
+         ],
+         "william": "Ho già la spalla contro il vetro gelato.",
+         "id": "VI-125a"
+        },
+        {
+         "condizione": "se la sponda è lontana",
+         "segmenti": [
+          [
+           "william",
+           "La gola di mezzo è su.",
+           ""
+          ]
+         ],
+         "william": "La gola di mezzo è su.",
+         "id": "VI-125b"
+        },
+        {
+         "condizione": "altrimenti (se non: la sponda è lontana)",
+         "segmenti": [
+          [
+           "william",
+           "Il passaggio è a ovest.",
+           ""
+          ]
+         ],
+         "william": "Il passaggio è a ovest.",
+         "id": "VI-125c"
+        }
+       ]
+      },
+      {
+       "id": "VI-126",
+       "tipo": "risposta",
+       "soggetto": "tocca le teche chiuse",
+       "condizione": "l'appoggio è parete",
+       "riga": "vita.fav:381",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Ho già la spalla contro il vetro gelato. ",
+           ""
+          ]
+         ],
+         "william": "Ho già la spalla contro il vetro gelato.",
+         "uguale": "VI-125a",
+         "id": "VI-126a"
+        },
+        {
+         "condizione": "se la sponda è lontana",
+         "segmenti": [
+          [
+           "william",
+           "La gola di mezzo è su.",
+           ""
+          ]
+         ],
+         "william": "La gola di mezzo è su.",
+         "uguale": "VI-125b",
+         "id": "VI-126b"
+        },
+        {
+         "condizione": "altrimenti (se non: la sponda è lontana)",
+         "segmenti": [
+          [
+           "william",
+           "Il passaggio è a ovest.",
+           ""
+          ]
+         ],
+         "william": "Il passaggio è a ovest.",
+         "uguale": "VI-125c",
+         "id": "VI-126c"
+        }
+       ]
+      },
+      {
+       "id": "VI-127",
+       "tipo": "risposta",
+       "soggetto": "costeggia",
+       "condizione": "l'appoggio è parete",
+       "riga": "vita.fav:382",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Ho già la spalla contro il vetro gelato. ",
+           ""
+          ]
+         ],
+         "william": "Ho già la spalla contro il vetro gelato.",
+         "uguale": "VI-125a",
+         "id": "VI-127a"
+        },
+        {
+         "condizione": "se la sponda è lontana",
+         "segmenti": [
+          [
+           "william",
+           "La gola di mezzo è su.",
+           ""
+          ]
+         ],
+         "william": "La gola di mezzo è su.",
+         "uguale": "VI-125b",
+         "id": "VI-127b"
+        },
+        {
+         "condizione": "altrimenti (se non: la sponda è lontana)",
+         "segmenti": [
+          [
+           "william",
+           "Il passaggio è a ovest.",
+           ""
+          ]
+         ],
+         "william": "Il passaggio è a ovest.",
+         "uguale": "VI-125c",
+         "id": "VI-127c"
+        }
+       ]
+      },
+      {
+       "id": "VI-128",
+       "tipo": "descrizione",
+       "soggetto": "groviglio",
+       "condizione": "l'energia è ripristinata e la fuga è lontana",
+       "riga": "vita.fav:383",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Piegati a terra, dove passa la luce del campo. Fremono, e non si alzano.",
+           ""
+          ]
+         ],
+         "william": "Piegati a terra, dove passa la luce del campo. Fremono, e non si alzano.",
+         "id": "VI-128"
+        }
+       ]
+      },
+      {
+       "id": "VI-129",
+       "tipo": "risposta",
+       "soggetto": "analizza il cadavere",
+       "condizione": "la datazione è ignota",
+       "riga": "vita.fav:386",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Il multiscanner emette un tono lento.\n",
+           ""
+          ],
+          [
+           "servizio",
+           "ANALISI BIOMETRICA — specie: Homo sapiens. Età al decesso: trentacinque anni circa. Cause: anossia, ipotermia. Decesso stimato: centocinquant'anni fa.",
+           "SV-148-analisi-biometrica-specie-homo-fa"
+          ],
+          [
+           "william",
+           "\nUn uomo, su una nave che nessun uomo ha costruito.",
+           ""
+          ]
+         ],
+         "william": "Il multiscanner emette un tono lento.\n\nUn uomo, su una nave che nessun uomo ha costruito.",
+         "uguale": "VI-007",
+         "id": "VI-129"
+        }
+       ]
+      },
+      {
+       "id": "VI-130",
+       "tipo": "descrizione",
+       "soggetto": "la tavoletta",
+       "condizione": "lo specchio è velato",
+       "riga": "vita.fav:387",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Una tavoletta rettangolare di pietra scura, con tre simboli botanici e una sequenza di linee.",
+           ""
+          ]
+         ],
+         "william": "Una tavoletta rettangolare di pietra scura, con tre simboli botanici e una sequenza di linee.",
+         "id": "VI-130"
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -10167,6 +10806,27 @@
          "id": "EQ-030"
         }
        ]
+      },
+      {
+       "id": "EQ-031",
+       "tipo": "descrizione",
+       "soggetto": "cilindro mnemonico",
+       "condizione": "il cilindro mnemonico è decifrato",
+       "riga": "equipaggio.fav:134",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Un piccolo cilindro di metallo, freddo e liscio: un registratore personale.",
+           ""
+          ]
+         ],
+         "william": "Un piccolo cilindro di metallo, freddo e liscio: un registratore personale.",
+         "id": "EQ-031"
+        }
+       ]
       }
      ]
     }
@@ -11290,7 +11950,7 @@
        "id": "ME-046",
        "tipo": "descrizione",
        "soggetto": "terminale",
-       "condizione": "il terminale è acceso",
+       "condizione": "l'archivio è forzato",
        "riga": "memoria.fav:146",
        "pezzi": [
         {
@@ -11489,7 +12149,7 @@
        "id": "ME-053",
        "tipo": "demone",
        "soggetto": "ogni turno",
-       "condizione": "sono nell'arca della memoria e l'energia è ripristinata e il terminale è spento e il risveglio è sotto 1",
+       "condizione": "sono nell'arca della memoria e l'energia è ripristinata e il terminale è spento e il risveglio è sotto 1 e la mano sul risuonatore è passata e l'aria è almeno 30",
        "riga": "memoria.fav:170",
        "pezzi": [
         {
@@ -11654,6 +12314,245 @@
          ],
          "william": "Cerco dove innestare il cavo di servizio, e non c'è una presa. La corrente che gli serve è quella della nave.",
          "id": "ME-060"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ME-09",
+     "titolo": "ARCA DELLA MEMORIA (N6) · L'archivio, per chi il risuonatore non l'ha mai toccato e per chi entra con poca aria (revisione 44, MEM-7 e MEM-16)",
+     "sezione": "ARCA DELLA MEMORIA (N6)",
+     "sotto": "L'archivio, per chi il risuonatore non l'ha mai toccato e per chi entra con poca aria (revisione 44, MEM-7 e MEM-16)",
+     "note": [],
+     "prese": [
+      {
+       "id": "ME-061",
+       "tipo": "demone",
+       "soggetto": "ogni turno",
+       "condizione": "sono nell'arca della memoria e l'energia è ripristinata e il terminale è spento e il risveglio è sotto 1 e ( la mano sul risuonatore è attesa oppure l'aria è sotto 30 )",
+       "riga": "memoria.fav:185",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Appena entro, l'ultimo pilastro smette di pulsare: una fascia alla base si accende, ambrata, e resta accesa. ",
+           ""
+          ]
+         ],
+         "william": "Appena entro, l'ultimo pilastro smette di pulsare: una fascia alla base si accende, ambrata, e resta accesa.",
+         "id": "ME-061a"
+        },
+        {
+         "condizione": "se la mano sul risuonatore è passata",
+         "segmenti": [
+          [
+           "william",
+           "La corrente che ho ridato alla nave arriva fin qui, ma è poca, e il resto il terminale lo cerca addosso a me: sul visore la cifra trema, come quando ho toccato il risuonatore.",
+           ""
+          ]
+         ],
+         "william": "La corrente che ho ridato alla nave arriva fin qui, ma è poca, e il resto il terminale lo cerca addosso a me: sul visore la cifra trema, come quando ho toccato il risuonatore.",
+         "id": "ME-061b"
+        },
+        {
+         "condizione": "altrimenti (se non: la mano sul risuonatore è passata)",
+         "segmenti": [
+          [
+           "william",
+           "La corrente che ho ridato alla nave arriva fin qui, ma è poca, e il resto il terminale lo cerca addosso a me: sul visore la cifra trema, come quando ho toccato la parete, all'ingresso.",
+           ""
+          ]
+         ],
+         "william": "La corrente che ho ridato alla nave arriva fin qui, ma è poca, e il resto il terminale lo cerca addosso a me: sul visore la cifra trema, come quando ho toccato la parete, all'ingresso.",
+         "id": "ME-061c"
+        },
+        {
+         "condizione": "se l'aria è sotto 30",
+         "segmenti": [
+          [
+           "william",
+           " La protezione vitale non lo ferma.",
+           ""
+          ]
+         ],
+         "william": "La protezione vitale non lo ferma.",
+         "id": "ME-061d"
+        },
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           " Se resto, il pilastro salirà una fascia alla volta, e la tuta pagherà. Oppure la taglierina apre il bypass adesso.",
+           ""
+          ]
+         ],
+         "william": "Se resto, il pilastro salirà una fascia alla volta, e la tuta pagherà. Oppure la taglierina apre il bypass adesso.",
+         "id": "ME-061e"
+        }
+       ]
+      },
+      {
+       "id": "ME-062",
+       "tipo": "risposta",
+       "soggetto": "tocca il pilastro",
+       "condizione": "l'archivio è salutato",
+       "riga": "memoria.fav:187",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La superficie cristallina è calda, e la luce ambrata segue il guanto.",
+           ""
+          ]
+         ],
+         "william": "La superficie cristallina è calda, e la luce ambrata segue il guanto.",
+         "id": "ME-062"
+        }
+       ]
+      },
+      {
+       "id": "ME-063",
+       "tipo": "descrizione",
+       "soggetto": "terminale",
+       "condizione": "l'archivio è salutato",
+       "riga": "memoria.fav:188",
+       "pezzi": [
+        {
+         "condizione": "se l'archivio è salutato",
+         "segmenti": [
+          [
+           "william",
+           "Sullo schermo la riga è ancora lì: ",
+           ""
+          ],
+          [
+           "citazione",
+           "«Sei arrivato. Puoi prenderlo.»",
+           ""
+          ]
+         ],
+         "william": "Sullo schermo la riga è ancora lì: «Sei arrivato. Puoi prenderlo.»",
+         "id": "ME-063a"
+        },
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           " Alla base, uno scomparto aperto.",
+           ""
+          ]
+         ],
+         "william": "Alla base, uno scomparto aperto.",
+         "id": "ME-063b"
+        }
+       ]
+      },
+      {
+       "id": "ME-064",
+       "tipo": "descrizione",
+       "soggetto": "l'altare",
+       "condizione": "l'altare è serrato e il disco è staccato",
+       "riga": "memoria.fav:191",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Un blocco cilindrico di pietra nera che assorbe la luce. La faccia superiore è liscia, tranne un incavo tondo profondo pochi centimetri, con una tacca sul bordo, in cima: come se qualcosa, una volta messo lì, dovesse puntare proprio verso quella tacca.",
+           ""
+          ]
+         ],
+         "william": "Un blocco cilindrico di pietra nera che assorbe la luce. La faccia superiore è liscia, tranne un incavo tondo profondo pochi centimetri, con una tacca sul bordo, in cima: come se qualcosa, una volta messo lì, dovesse puntare proprio verso quella tacca.",
+         "uguale": "ME-008",
+         "id": "ME-064a"
+        },
+        {
+         "condizione": "se il disco è staccato",
+         "segmenti": [
+          [
+           "william",
+           " Lungo il fianco gira una fila di simboli: gli stessi del disco.",
+           ""
+          ]
+         ],
+         "william": "Lungo il fianco gira una fila di simboli: gli stessi del disco.",
+         "id": "ME-064b"
+        }
+       ]
+      },
+      {
+       "id": "ME-065",
+       "tipo": "descrizione",
+       "soggetto": "globo olografico",
+       "condizione": "la traduzione è almeno 75",
+       "riga": "memoria.fav:193",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Globi di testo alieno che girano piano a mezz'aria. Adesso, se li rallento, li leggo. ",
+           ""
+          ],
+          [
+           "servizio",
+           "(TRADUCILI.)",
+           "SV-40-traducili"
+          ]
+         ],
+         "william": "Globi di testo alieno che girano piano a mezz'aria. Adesso, se li rallento, li leggo.",
+         "id": "ME-065"
+        }
+       ]
+      },
+      {
+       "id": "ME-066",
+       "tipo": "descrizione",
+       "soggetto": "la stele",
+       "condizione": "la stele è decifrato",
+       "riga": "memoria.fav:194",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Una lastra densa di informazioni, leggera e tiepida.",
+           ""
+          ]
+         ],
+         "william": "Una lastra densa di informazioni, leggera e tiepida.",
+         "id": "ME-066"
+        }
+       ]
+      },
+      {
+       "id": "ME-067",
+       "tipo": "descrizione",
+       "soggetto": "nucleo",
+       "condizione": "il nucleo è decifrato",
+       "riga": "memoria.fav:195",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Un cristallo a molte facce che pulsa di luce ambrata.",
+           ""
+          ]
+         ],
+         "william": "Un cristallo a molte facce che pulsa di luce ambrata.",
+         "id": "ME-067"
         }
        ]
       }
@@ -17525,12 +18424,24 @@
          "segmenti": [
           [
            "william",
-           "Il Sintonizzatore non trova una voce. Trova un suono: una punta contro la pietra, ostinata, che incide, si ferma, riprende. Si interrompe sempre allo stesso punto, a metà del segno, come una firma rimasta a metà.\nL'ho già visto, quel punto. Sulla placca di un uomo, nella serra, dove una parola parte e non torna.",
+           "Il Sintonizzatore non trova una voce. Trova un suono: una punta contro la pietra, ostinata, che incide, si ferma, riprende. Si interrompe sempre allo stesso punto, a metà del segno, come una firma rimasta a metà.",
            ""
           ]
          ],
-         "william": "Il Sintonizzatore non trova una voce. Trova un suono: una punta contro la pietra, ostinata, che incide, si ferma, riprende. Si interrompe sempre allo stesso punto, a metà del segno, come una firma rimasta a metà.\nL'ho già visto, quel punto. Sulla placca di un uomo, nella serra, dove una parola parte e non torna.",
-         "id": "EC-045"
+         "william": "Il Sintonizzatore non trova una voce. Trova un suono: una punta contro la pietra, ostinata, che incide, si ferma, riprende. Si interrompe sempre allo stesso punto, a metà del segno, come una firma rimasta a metà.",
+         "id": "EC-045a"
+        },
+        {
+         "condizione": "se la parola a metà è letta",
+         "segmenti": [
+          [
+           "william",
+           "\nL'ho già visto, quel punto. Sulla placca di un uomo, nella serra, dove una parola parte e non torna.",
+           ""
+          ]
+         ],
+         "william": "L'ho già visto, quel punto. Sulla placca di un uomo, nella serra, dove una parola parte e non torna.",
+         "id": "EC-045b"
         }
        ]
       },
@@ -18526,7 +19437,7 @@
        "id": "TR-005",
        "tipo": "risposta",
        "soggetto": "analizza il cilindro mnemonico",
-       "condizione": "il cilindro mnemonico è inedito e la traduzione è sotto 18",
+       "condizione": "il cilindro mnemonico è inedito e la traduzione è almeno 4 e la traduzione è sotto 18",
        "riga": "traduci.fav:33",
        "pezzi": [
         {
@@ -18567,7 +19478,7 @@
        "id": "TR-006",
        "tipo": "risposta",
        "soggetto": "analizza il cilindro mnemonico",
-       "condizione": "il cilindro mnemonico è inedito",
+       "condizione": "il cilindro mnemonico è inedito e la traduzione è almeno 18",
        "riga": "traduci.fav:34",
        "pezzi": [
         {
@@ -19893,6 +20804,270 @@
          ],
          "william": "È la riga della gola di mezzo.",
          "id": "TR-046b"
+        }
+       ]
+      },
+      {
+       "id": "TR-047",
+       "tipo": "risposta",
+       "soggetto": "traduci il terminale",
+       "condizione": "il terminale è acceso e l'aria è sotto 30 e la fuga è lontana",
+       "riga": "traduci.fav:101",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "servizio",
+           "PROTEZIONE VITALE.",
+           "SV-01-protezione-vitale"
+          ],
+          [
+           "spazio",
+           " ",
+           ""
+          ],
+          [
+           "servizio",
+           "ARIA [aria]%.",
+           "la cifra dell'aria"
+          ],
+          [
+           "william",
+           " La tuta tiene spento il traduttore: ogni canale che non mi serve per respirare resta chiuso. Mi serve una ricarica.",
+           ""
+          ]
+         ],
+         "william": "La tuta tiene spento il traduttore: ogni canale che non mi serve per respirare resta chiuso. Mi serve una ricarica.",
+         "uguale": "TR-014",
+         "id": "TR-047"
+        }
+       ]
+      },
+      {
+       "id": "TR-048",
+       "tipo": "risposta",
+       "soggetto": "traduci il terminale",
+       "condizione": "l'archivio è salutato",
+       "riga": "traduci.fav:102",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Sullo schermo la riga è ancora lì: ",
+           ""
+          ],
+          [
+           "citazione",
+           "«Sei arrivato. Puoi prenderlo.»",
+           ""
+          ]
+         ],
+         "william": "Sullo schermo la riga è ancora lì: «Sei arrivato. Puoi prenderlo.»",
+         "uguale": "ME-063a",
+         "id": "TR-048"
+        }
+       ]
+      },
+      {
+       "id": "TR-049",
+       "tipo": "risposta",
+       "soggetto": "traduci il terminale",
+       "condizione": "l'archivio è forzato",
+       "riga": "traduci.fav:103",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Una parola sola, e trema troppo: la matrice non la prende.",
+           ""
+          ]
+         ],
+         "william": "Una parola sola, e trema troppo: la matrice non la prende.",
+         "id": "TR-049"
+        }
+       ]
+      },
+      {
+       "id": "TR-050",
+       "tipo": "risposta",
+       "soggetto": "traduci la stele",
+       "condizione": "l'aria è sotto 30 e la fuga è lontana",
+       "riga": "traduci.fav:104",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "servizio",
+           "PROTEZIONE VITALE.",
+           "SV-01-protezione-vitale"
+          ],
+          [
+           "spazio",
+           " ",
+           ""
+          ],
+          [
+           "servizio",
+           "ARIA [aria]%.",
+           "la cifra dell'aria"
+          ],
+          [
+           "william",
+           " La tuta tiene spento il traduttore: ogni canale che non mi serve per respirare resta chiuso. Mi serve una ricarica.",
+           ""
+          ]
+         ],
+         "william": "La tuta tiene spento il traduttore: ogni canale che non mi serve per respirare resta chiuso. Mi serve una ricarica.",
+         "uguale": "TR-014",
+         "id": "TR-050"
+        }
+       ]
+      },
+      {
+       "id": "TR-051",
+       "tipo": "risposta",
+       "soggetto": "traduci la stele",
+       "condizione": "la stele è inedito e la traduzione è sotto 75",
+       "riga": "traduci.fav:105",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Lo scanner assorbe i dati a una velocità che non ho mai visto: una chiave di volta linguistica, un archivio intero. Ne esce una voce quasi perfetta, malinconica: ",
+           ""
+          ],
+          [
+           "voce",
+           "«Quando i tre soli sanguinarono, sapemmo che il tempo era cenere. Non piangemmo il nostro mondo, perché il mondo è un'idea, e le idee non muoiono. Lo affidammo al Grande Vuoto, perché un seme nuovo potesse attecchire in una terra non ancora scritta. Il nostro corpo è polvere, ma il nostro ricordo è una stella.»",
+           "NV-14c-stele"
+          ],
+          [
+           "spazio",
+           " ",
+           ""
+          ],
+          [
+           "servizio",
+           "(Matrice di traduzione: 75%.",
+           "SV-16-matrice-settantacinque"
+          ],
+          [
+           "william",
+           " I tre soli, adesso, hanno un nome.)",
+           ""
+          ]
+         ],
+         "william": "Lo scanner assorbe i dati a una velocità che non ho mai visto: una chiave di volta linguistica, un archivio intero. Ne esce una voce quasi perfetta, malinconica:  I tre soli, adesso, hanno un nome.)",
+         "uguale": "TR-008",
+         "id": "TR-051"
+        }
+       ]
+      },
+      {
+       "id": "TR-052",
+       "tipo": "risposta",
+       "soggetto": "traduci la stele",
+       "condizione": "la stele è inedito",
+       "riga": "traduci.fav:106",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La voce della stele, malinconica, quasi perfetta: ",
+           ""
+          ],
+          [
+           "voce",
+           "«Quando i tre soli sanguinarono, sapemmo che il tempo era cenere. Non piangemmo il nostro mondo, perché il mondo è un'idea, e le idee non muoiono. Lo affidammo al Grande Vuoto, perché un seme nuovo potesse attecchire in una terra non ancora scritta. Il nostro corpo è polvere, ma il nostro ricordo è una stella.»",
+           "NV-14c-stele"
+          ],
+          [
+           "william",
+           " (I tre soli, adesso, hanno un nome.)",
+           ""
+          ]
+         ],
+         "william": "La voce della stele, malinconica, quasi perfetta:  (I tre soli, adesso, hanno un nome.)",
+         "uguale": "TR-009",
+         "id": "TR-052"
+        }
+       ]
+      },
+      {
+       "id": "TR-053",
+       "tipo": "risposta",
+       "soggetto": "traduci la stele",
+       "condizione": null,
+       "riga": "traduci.fav:107",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "La stele l'ho già letta. ",
+           ""
+          ],
+          [
+           "servizio",
+           "(Matrice di traduzione: [traduzione]%)",
+           "la matrice"
+          ]
+         ],
+         "william": "La stele l'ho già letta.",
+         "uguale": "TR-010",
+         "id": "TR-053"
+        }
+       ]
+      },
+      {
+       "id": "TR-054",
+       "tipo": "risposta",
+       "soggetto": "analizza il cilindro mnemonico",
+       "condizione": "il cilindro mnemonico è inedito e la traduzione è sotto 4",
+       "riga": "traduci.fav:110",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Infilo il cilindro nello scanner: è una registrazione, e i processori cominciano a costruire una matrice di traduzione. La voce è chiara, personale: ",
+           ""
+          ],
+          [
+           "voce",
+           "«…il legame che ci teneva insieme si affievolisce. I cicli sono quasi compiuti. Il Grande Salto è riuscito, ma il nostro tempo finisce. Lasciamo questa eco… questo (intraducibile: seme-dell'anima)… perché continui… anche dopo di noi…»",
+           "NV-14b-cilindro"
+          ],
+          [
+           "spazio",
+           " ",
+           ""
+          ],
+          [
+           "servizio",
+           "(Matrice di traduzione: 18%)",
+           "SV-14-matrice-diciotto"
+          ],
+          [
+           "william",
+           " Adesso la matrice legge davvero. E leggere, come ascoltare, costa fiato.",
+           ""
+          ]
+         ],
+         "william": "Infilo il cilindro nello scanner: è una registrazione, e i processori cominciano a costruire una matrice di traduzione. La voce è chiara, personale:  Adesso la matrice legge davvero. E leggere, come ascoltare, costa fiato.",
+         "id": "TR-054"
         }
        ]
       }

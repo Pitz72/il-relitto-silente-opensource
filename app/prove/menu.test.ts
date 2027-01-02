@@ -96,7 +96,7 @@ test("l'elenco dei riconoscimenti ha un testo per ogni licenza che usa", () => {
     "La voce di Yusuf (otto battute e il messaggio dell’intro)",
     "La voce di William: il registro di bordo dell’intro e le prese del gioco",
     "Le voci della nave (quindici voci, ventisette battute)",
-    "La voce di servizio (centoquarantasei parti)",
+    "La voce di servizio (centoquarantasette parti)",
   ]);
   assert.ok(e.immagini.length);
   // i quattro del gioco, Sora e Inter dei loghi d'apertura, e i tratti della penna del registro nei finali (i

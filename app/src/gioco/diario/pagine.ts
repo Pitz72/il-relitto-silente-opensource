@@ -117,7 +117,7 @@ export function titoloPagina(id: IdPagina, p: Pagine): string {
     case "sospesi":
       return "In sospeso";
     case "fascicolo":
-      return p.fascicolo.iniziali ? "L.V." : "Prima di te";
+      return p.fascicolo.iniziali ? "L.V." : "Prima di me";
     case "voci":
       return "Voci";
     case "traduzioni":

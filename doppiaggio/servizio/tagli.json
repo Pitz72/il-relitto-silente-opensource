@@ -1432,6 +1432,16 @@
    "presa": "servizio-kira-nuove-2026-11-19.wav",
    "whisper": "Aria 100%",
    "somiglianza": 1.0
+  },
+  "03e4b40d18f9": {
+   "file": "SV-148-analisi-biometrica-specie-homo-fa",
+   "tipo": "lettura",
+   "inizio": 12.05,
+   "fine": 24.63,
+   "durata": 12.58,
+   "presa": "servizio-kira-2026-11-07.wav",
+   "whisper": "Analisi biometrica. Specie Homo sapiens. Età al decesso 35 anni circa. Cause anossia ipotermia. Decesso stimato 150 anni fa.",
+   "somiglianza": 1.0
   }
  }
 }

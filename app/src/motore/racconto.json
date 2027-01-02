@@ -1,6 +1,6 @@
 {
 "nota": "Scritto da strumenti/audio/voce_william.py: non si corregge a mano.",
-"impronta_fav": "ff3df6e8a418718d8b4f34d68544a4aa1d54eccb2e05db2e9853d1ad16c47109",
+"impronta_fav": "1c82f899a63defaa5695d158298bc77fdca1ea4c2d1d8ecc861cb07f890c3e0b",
 "pezzi": [
 {
 "id": "SM-001",
@@ -987,6 +987,30 @@
 ]
 },
 {
+"id": "SM-120",
+"file": "SM-120",
+"tipo": "descrizione",
+"parti": [
+"ganci ripiani la cinghia per la tuta"
+]
+},
+{
+"id": "SM-121",
+"file": "SM-121",
+"tipo": "descrizione",
+"parti": [
+"una valigetta di metallo con la sigla tsc stampigliata a vernice mezza scrostata"
+]
+},
+{
+"id": "SM-122",
+"file": "SM-122",
+"tipo": "descrizione",
+"parti": [
+"il reattore prende quasi tutto lo spazio un cilindro d acciaio rattoppato in tre punti e tiene la sua nota bassa la stessa che sento in tutta la nave da tanto tempo che non la sento più su si torna in stiva"
+]
+},
+{
 "id": "IN-001",
 "file": "IN-001",
 "tipo": "descrizione",
@@ -1706,6 +1730,54 @@
 ]
 },
 {
+"id": "IN-090a",
+"file": "IN-090a",
+"tipo": "descrizione",
+"parti": [
+"sono fuori le funi degli arpioni corrono tese fra le due navi e il mio cavo di sicurezza si srotola dal boccaporto alle mie spalle"
+]
+},
+{
+"id": "IN-090c",
+"file": "IN-090c",
+"tipo": "descrizione",
+"parti": [
+"finché tengo un piede sulla rampa sento il reattore nelle ossa sullo scafo nero più niente dentro alle mie spalle il boccaporto"
+]
+},
+{
+"id": "IN-091",
+"file": "IN-091",
+"tipo": "descrizione",
+"parti": [
+"liscio anche attraverso il guanto e freddo in un modo che il guanto non dovrebbe lasciar passare il faro ci scivola sopra senza trovare un appiglio"
+]
+},
+{
+"id": "IN-092",
+"file": "IN-092",
+"tipo": "descrizione",
+"parti": [
+"la camera bassa e tonda ormai attraversata sopra di me dove c era il varco solo parete"
+]
+},
+{
+"id": "IN-093",
+"file": "IN-093",
+"tipo": "descrizione",
+"parti": [
+"la porta si è ritirata nella parete"
+]
+},
+{
+"id": "IN-094",
+"file": "IN-094",
+"tipo": "descrizione",
+"parti": [
+"la gola scende a scatti si stringe fino a sfiorarmi le spalle poi si riallarga senza una regola come se fosse cresciuta per conto suo qui le venature non sono spente del tutto dove passa il guanto una corre di un verde stanco per un palmo e si riaddormenta su si torna al vestibolo la gola continua a scendere"
+]
+},
+{
 "id": "CO-001a",
 "file": "CO-001a",
 "tipo": "descrizione",
@@ -1919,6 +1991,30 @@
 "tipo": "risposta",
 "parti": [
 "la grande porta è sigillata finché nei tre incavi alla sua base mancano le chiavi di qui non passo"
+]
+},
+{
+"id": "CO-023a",
+"file": "CO-010a",
+"tipo": "risposta",
+"parti": [
+"regolo la taglierina al minimo e con un gesto lento incido una quarta linea accanto alle tre il materiale resiste poi cede in un solco netto e sottile quattro tacche"
+]
+},
+{
+"id": "CO-023c",
+"file": "CO-010d",
+"tipo": "risposta",
+"parti": [
+"ho voluto rispondergli lo stesso nell unico modo possibile anch io sono passato di qui"
+]
+},
+{
+"id": "CO-024",
+"file": "CO-024",
+"tipo": "descrizione",
+"parti": [
+"una lastra sottile e levigata fredda che somiglia all onice se la muovo nella luce sotto la superficie scorrono deboli circuiti perlescenti"
 ]
 },
 {
@@ -2883,6 +2979,51 @@
 ]
 },
 {
+"id": "VI-119a",
+"file": "VI-119a",
+"tipo": "descrizione",
+"parti": [
+"con il faro al minimo ho un alone e poco altro"
+]
+},
+{
+"id": "VI-119c",
+"file": "VI-119c",
+"tipo": "descrizione",
+"parti": [
+"lungo le pareti sento più che vedere il freddo delle teche chiuse su la gola di mezzo a ovest da qualche parte oltre il groviglio il passaggio a est il nodo di fibre"
+]
+},
+{
+"id": "VI-121",
+"file": "VI-073",
+"tipo": "demone",
+"parti": [
+"il groviglio ha sentito il faro i filamenti più vicini si protendono verso la luce e verso di me piano a cercare l unica cosa calda e accesa in un posto morto uno mi sfiora lo stivale sul visore la cifra scende qui qualcosa beve il calore della tuta"
+]
+},
+{
+"id": "VI-129",
+"file": "VI-007",
+"tipo": "risposta",
+"parti": [
+"il multiscanner emette un tono lento",
+"un uomo su una nave che nessun uomo ha costruito"
+],
+"file_parti": [
+"VI-007-p1",
+"VI-007-p2"
+]
+},
+{
+"id": "VI-130",
+"file": "VI-130",
+"tipo": "descrizione",
+"parti": [
+"una tavoletta rettangolare di pietra scura con tre simboli botanici e una sequenza di linee"
+]
+},
+{
 "id": "TE-001a",
 "file": "TE-001a",
 "tipo": "descrizione",
@@ -3372,6 +3513,14 @@
 "tipo": "risposta",
 "parti": [
 "lo scuoto piano una nota sola chiara che resta nell aria più del dovuto un re"
+]
+},
+{
+"id": "EQ-031",
+"file": "EQ-031",
+"tipo": "descrizione",
+"parti": [
+"un piccolo cilindro di metallo freddo e liscio un registratore personale"
 ]
 },
 {
@@ -3878,6 +4027,62 @@
 "tipo": "risposta",
 "parti": [
 "è già aperto"
+]
+},
+{
+"id": "ME-061a",
+"file": "ME-061a",
+"tipo": "demone",
+"parti": [
+"appena entro l ultimo pilastro smette di pulsare una fascia alla base si accende ambrata e resta accesa"
+]
+},
+{
+"id": "ME-061b",
+"file": "ME-061b",
+"tipo": "demone",
+"parti": [
+"la corrente che ho ridato alla nave arriva fin qui ma è poca e il resto il terminale lo cerca addosso a me sul visore la cifra trema come quando ho toccato il risuonatore"
+]
+},
+{
+"id": "ME-061e",
+"file": "ME-061e",
+"tipo": "demone",
+"parti": [
+"se resto il pilastro salirà una fascia alla volta e la tuta pagherà oppure la taglierina apre il bypass adesso"
+]
+},
+{
+"id": "ME-063b",
+"file": "ME-063b",
+"tipo": "descrizione",
+"parti": [
+"alla base uno scomparto aperto"
+]
+},
+{
+"id": "ME-064a",
+"file": "ME-008",
+"tipo": "descrizione",
+"parti": [
+"un blocco cilindrico di pietra nera che assorbe la luce la faccia superiore è liscia tranne un incavo tondo profondo pochi centimetri con una tacca sul bordo in cima come se qualcosa una volta messo lì dovesse puntare proprio verso quella tacca"
+]
+},
+{
+"id": "ME-066",
+"file": "ME-066",
+"tipo": "descrizione",
+"parti": [
+"una lastra densa di informazioni leggera e tiepida"
+]
+},
+{
+"id": "ME-067",
+"file": "ME-067",
+"tipo": "descrizione",
+"parti": [
+"un cristallo a molte facce che pulsa di luce ambrata"
 ]
 },
 {
@@ -5369,7 +5574,13 @@
 "non leggerci tutti non potresti e non devi leggine uno e portalo via con te ne basta uno perché non sia stato invano"
 ],
 [
+"globi di testo alieno che girano piano a mezz aria adesso se li rallento li leggo"
+],
+[
 "gola la luce fredda corre avanti ovest"
+],
+[
+"ho già la spalla contro il vetro gelato"
 ],
 [
 "ho rifatto la strada di un altro dalla giuntura alla serra e anche il mezzo metro che a lui è mancato"
@@ -5420,6 +5631,9 @@
 ],
 [
 "il nodo di fibre ha ceduto pende ai lati della strozzatura molle dietro c è la gola da cui sono arrivato"
+],
+[
+"il passaggio è a ovest"
 ],
 [
 "il pavimento si avvicina dormo mi sveglio in plancia sulla mia poltrona non ricordo di esserci salito fuori dall oblò non c è niente il radar batte il vuoto e ridà vuoto i cavi degli arpioni risultano riavvolti e non ricordo di averli mollati forse la massa nera è andata alla deriva forse non c è mai stata e un uomo solo con poca aria e meno sonno si è inventato una compagnia"
@@ -5473,7 +5687,7 @@
 "il sintonizzatore non trova niente questa voce non passa dalla cuffia"
 ],
 [
-"il sintonizzatore non trova una voce trova un suono una punta contro la pietra ostinata che incide si ferma riprende si interrompe sempre allo stesso punto a metà del segno come una firma rimasta a metà l ho già visto quel punto sulla placca di un uomo nella serra dove una parola parte e non torna"
+"il sintonizzatore non trova una voce trova un suono una punta contro la pietra ostinata che incide si ferma riprende si interrompe sempre allo stesso punto a metà del segno come una firma rimasta a metà"
 ],
 [
 "il sintonizzatore scende sotto la soglia di prima e dal fondo viene su un secondo strato il custode più piano senza la solennità di prima"
@@ -5496,10 +5710,20 @@
 "adesso la matrice legge davvero e leggere come ascoltare costa fiato"
 ],
 [
+"infilo il cilindro nello scanner è una registrazione e i processori cominciano a costruire una matrice di traduzione la voce è chiara personale",
+"adesso la matrice legge davvero e leggere come ascoltare costa fiato"
+],
+[
 "infilo la lastra in un alloggiamento del multiscanner i processori si mettono al lavoro e cominciano a costruire una matrice di traduzione una voce metallica distorta restituisce un frammento"
 ],
 [
+"intorno le sagome di teche alte il doppio di me molte aperte in mezzo un groviglio di filamenti pallidi spessi come una fune che si allungano nel buio e cercano"
+],
+[
 "intorno nel buio il groviglio si avvicina piano al poco calore che mi resta"
+],
+[
+"l ho già visto quel punto sulla placca di un uomo nella serra dove una parola parte e non torna"
 ],
 [
 "l ultima eco di questo cristallo l ho già estratta quello che c è dietro la matrice non sa aprirlo nemmeno adesso"
@@ -5518,9 +5742,15 @@
 "niente ascolto niente traduzione finché non le do altra aria"
 ],
 [
+"la corrente che ho ridato alla nave arriva fin qui ma è poca e il resto il terminale lo cerca addosso a me sul visore la cifra trema come quando ho toccato la parete all ingresso"
+],
+[
 "la firma si apre poche righe scritte come si parla",
 "io sono l ultimo che ha scritto qui la stele l ho incisa per tutti con le parole che mi hanno dato questa pietra è mia e ci scrivo il mio nome",
 "l ultimo glifo la matrice non lo prende ancora"
+],
+[
+"la gola di mezzo è su"
 ],
 [
 "la gola larga a ovest è crollata come la terza quella di mezzo scende ancora e trema"
@@ -5532,7 +5762,13 @@
 "la matrice è già più avanti di questa lastra ma il frammento lo legge lo stesso"
 ],
 [
+"la protezione vitale non lo ferma"
+],
+[
 "la stele l ho già letta"
+],
+[
+"la superficie cristallina è calda e la luce ambrata segue il guanto"
 ],
 [
 "la taglierina apre un solco e il nero si richiude dietro il getto non si apre così"
@@ -5559,6 +5795,9 @@
 [
 "le annotazioni si aprono lungo la rotta segnavia un conto alla rovescia di cicli che nessuno avrebbe visto finire le coordinate della partenza presso i tre soli e accanto al mio sole finalmente la parola ripetuta",
 "giardino qui se da qualche parte"
+],
+[
+"le prime tre le ha fatte lui l uomo della serra"
 ],
 [
 "le voci le ho lasciate laggiù ai piedi di chi le aveva"
@@ -5590,6 +5829,9 @@
 ],
 [
 "lo tengo un momento sopra l incavo dentro c è ancora una voce che non ho sentito e da lì non la riprendo più"
+],
+[
+"lungo il fianco gira una fila di simboli gli stessi del disco"
 ],
 [
 "lungo la rotta accanto a ogni tappa galleggiano piccole annotazioni la matrice non le aggancia per ora sono decorazioni di luce su un viaggio che non so leggere"
@@ -5648,6 +5890,9 @@
 "non ho niente con cui incidere resto con le mani in grembo e va bene anche così"
 ],
 [
+"non serve adesso in mezzo si passa"
+],
+[
 "non serve cercarla la voce è già nella cuffia basterebbe fermarmi ad ascoltarla"
 ],
 [
@@ -5667,6 +5912,9 @@
 ],
 [
 "per un momento leggo i loro glifi senza più accorgermi che sono glifi"
+],
+[
+"piegati a terra dove passa la luce del campo fremono e non si alzano"
 ],
 [
 "poi arriva l ultima voce è la più rovinata di tutte la matrice la prende e la restituisce piena di vuoti e nei vuoti ogni tanto una parola",
@@ -5757,6 +6005,9 @@
 "sotto fissa la scritta"
 ],
 [
+"sotto i magneti degli stivali c è lo scafo nero e a tre passi da me la giuntura l unica linea in tutto quel nero"
+],
+[
 "sotto il pavimento il reattore tiene il suo re e per la prima volta lo sento è lo stesso del sonaglio nella cella del piccolo"
 ],
 [
@@ -5797,7 +6048,17 @@
 "sul bordo del visore la cifra passa all ambra"
 ],
 [
+"sullo schermo la riga è ancora lì",
+"sei arrivato puoi prenderlo"
+],
+[
 "taglio un filamento i due pezzi restano a terra e tutti gli altri si girano verso il calore del getto spengo subito"
+],
+[
+"un filamento mi trova il fianco un altro la caviglia mi strappo via scalcio e torno indietro a spinte di gomiti finché non sento di nuovo il tepore del vivaio sul visore la cifra è scesa di otto punti"
+],
+[
+"una parola sola e trema troppo la matrice non la prende"
 ],
 [
 "una riga sola di glifi sul bordo la matrice ne riconosce la forma non il senso"

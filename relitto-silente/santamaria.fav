@@ -392,3 +392,8 @@ Il dubbio è uno stato.
 Il dubbio è taciuto.
 Invece di usa i comandi di manovra se l'aggancio non è lontano: dire "Più vicino di così, mi ci appoggio.".
 Invece di usa la tuta se il giocatore non ha la tuta: dire "Prima devo staccarla dalla rastrelliera.".
+
+# Quello che non c'è più, e quello che con il casco chiuso non si sente (revisione 44, M12-12 e M12-17): le stesse frasi, più corte.
+La descrizione della rastrelliera se il giocatore ha la tuta è "Ganci, ripiani, la cinghia per la tuta.".
+La descrizione del kit se la taglierina non è nel kit e la batteria non è nel kit è "Una valigetta di metallo con la sigla TSC stampigliata a vernice, mezza scrostata.".
+La descrizione della sala macchine se la tuta è vestita è "Il reattore prende quasi tutto lo spazio, un cilindro d'acciaio rattoppato in tre punti, e tiene la sua nota bassa, la stessa che sento in tutta la nave da tanto tempo che non la sento più. Su, si torna in stiva.".

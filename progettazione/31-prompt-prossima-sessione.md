@@ -20,9 +20,9 @@ Sostituisce il 28. Scritto il 27 ottobre 2026, nel pomeriggio, quando l’autore
 «per ora ci fermiamo un momento qui. Poi dalle prossime volte dovremmo riprendere con maggiore ordine».
 Aggiornato il 1° gennaio 2027, a sera tardi: **i blocchi 2 e 3 della revisione totale, il suono e le voci, e la storia che non segue lo
 stato, sono fatti**. **Si riparte da «Da qui si riparte (1° gennaio 2027, sera)», subito dopo il prompt**: il blocco 4, le
-parole nuove, è quasi finito, e la prima cosa è la sua risposta sull’ultimo gruppo di frasi. Lo stesso giorno, prima, è arrivata la consegna di Leonardo con tutta la fuga: 54 prese, ora 498 su
+parole nuove, è nel gioco, e la prima cosa sono due scelte sue, una per volta. Lo stesso giorno, prima, è arrivata la consegna di Leonardo con tutta la fuga: 54 prese, ora 498 su
 655, e i cinque atti sono completi (che cosa resta di lei sta in «La consegna del 1° gennaio 2027», subito sotto «Da verificare»). Il
-gioco è alla 0.2.5-beta.29, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
+gioco è alla 0.2.5-beta.30, non pubblicata: dal 28 dicembre 2026 il numero sale a ogni modifica (regola dell’autore per tutti i suoi
 progetti), senza segnalibro, perché il segnalibro pubblica.
 Prima, il 26 dicembre 2026, nella notte: il blocco 1, partite, mouse e testo grande.
 Prima, il 23 dicembre 2026: **la consegna di Leonardo del 23 dicembre è nel gioco**, 32 prese (il colloquio con l’Anziano,
@@ -97,7 +97,7 @@ che è già fatto, niente misure da rifare. Le digressioni del 13 dicembre sono 
 ## Da qui si riparte (1° gennaio 2027, sera)
 
 **A che punto è.** La revisione totale (documento 44) ha sette blocchi. Sono fatti i primi tre: le partite, il mouse e il testo grande;
-il suono e le voci; **la storia che non segue lo stato**. 76 problemi chiusi su 103, ne restano 27, nessuno grave. Nessuna beta.
+il suono e le voci; **la storia che non segue lo stato**. Con il quarto, le parole nuove, 83 problemi chiusi su 103: ne restano 20, nessuno grave. Nessuna beta.
 
 **Il blocco 3, in breve.** La sua decisione: «Sì, settantacinque» (l’avviso della tuta per chi ha il risuonatore in mano). Nessuna
 parola nuova, nessuna presa da rifare, nessuna sigla spostata: a Leonardo resta da registrare quello di prima, parola per parola. Le
@@ -110,7 +110,7 @@ Sentito che cosa cambiava, ha detto «va bene»: è su GitHub dalla stessa sera.
 la prima del file: la condizione va messa anche su quella. E una presa che serve solo a metà si divide nelle sue pause, tagliando il
 wav in `doppiaggio/william/consegne/` (come `te-001a`, `b`, `c`).
 
-### Il blocco 4, le parole nuove: cominciato
+### Il blocco 4, le parole nuove: nel gioco, con due scelte ancora da fare
 
 La lettura dei quattordici problemi è andata in chat il 1° gennaio, a sera, dopo averli rigiocati tutti: non si rilegge da capo.
 
@@ -124,12 +124,13 @@ ai pulsanti (2 gennaio, 0.2.5-beta.27). «Sì, tutte»: le voci e il freno davan
 Grande Porta, otto prese (2 gennaio, 0.2.5-beta.28). «Sì, tutte»: i nomi sul banco, lo scanner sulle cose che contano, il cilindro preso
 dalla mano del Navarca e «Incidi» sulla Santa Maria, nove prese (2 gennaio, 0.2.5-beta.29).
 
-**L’ultimo gruppo, in due letture.** La prima metà, fra le teche e nell’archivio (MVT-10, MVT-6, AZI-13, MVT-14, MEM-10, il primo caso di
-MEM-7, quello che resta di MEM-16 e MEM-9): «Sì, tutte», il 2 gennaio. **La seconda metà aspetta il suo sì**, letta in chat lo stesso
-giorno: le tacche, la giuntura, l’altare, il cilindro letto per primo, i globi, quattro righe del diario, e le frasi di oggi che si accorciano
-dove non sono più vere (M12-6, M12-9, MEM-7, MEM-11, MVT-9, MEM-19, ESP-7, M12-12, M12-17, GIO-15). Con il suo sì entrano insieme, con un giro
-di prove solo: gli script 6 e 7, le prove di stato e i tagli delle prese sono scritti e provati su una copia (stato 40 su 40, percorsi 20 su 20,
-240 partite verosimili identiche, nessuna sigla spostata, le venti prese tagliate riascoltate da Whisper parola per parola).
+«Sì, tutte», due volte: l’ultimo gruppo, in due letture, entrato insieme (2 gennaio, 0.2.5-beta.30): fra le teche, l’archivio, le tacche, la giuntura,
+l’altare, il cilindro letto per primo, i globi, il diario, e le frasi che si accorciano dove non sono più vere. Diciassette prese nuove, venti
+tagliate nelle pause di Leonardo, e per Kira `SV-148`, tagliata da `SV-06`. Una partita salvata prima, con il groviglio che l’aveva portato di là dal
+vivaio, si riapre dov’era (`_come_prima` in `ponte.py`): provato con 1.700 salvataggi fatti con la beta 17 e con la 29.
+
+**Il blocco 4 è nel gioco: gli restano due scelte sue, una per volta** (punto 7, qui sotto). Poi il programma vero, di nascosto
+(`node strumenti/programma/prova.mjs`, e dopo il programma normale rifatto), e si passa al blocco 5.
 Le proposte, con quello che lui dice di ognuna, stanno in `consegne/Parole nuove (blocco 4)/proposte.md`, che non va su
 GitHub; lì ci sono anche gli script che le mettono al loro posto e che le provano su una copia.
 
@@ -159,7 +160,7 @@ incontrano giocando, tre o quattro per volta; ognuna la registra poi Leonardo.
    un avviso, una volta sola, prima di dare alla porta la Stele o il Nucleo non letti (MEM-2).
 5. **Fatti**, i nomi sul banco (MVT-7) e lo scanner sulle cose che contano: il seme, il seme scuro, la punta, il germinatoio, il
    Navarca (MVT-3, MEM-22); e «Incidi» sulla Santa Maria (M12-14).
-6. **Le altre**, in due letture (sopra): le tacche (M12-6), la giuntura (M12-9), il ritorno dal vivaio (MVT-6), le teche al buio (MVT-10), i ricordi in
+6. **Fatte**, le altre, in due letture (sopra): le tacche (M12-6), la giuntura (M12-9), il ritorno dal vivaio (MVT-6), le teche al buio (MVT-10), i ricordi in
    anticipo (MEM-7, MVT-9, MEM-19: dove si può, tagliando la presa), «Prima di me» (GIO-15). Poi quello che resta del blocco 3: il
    pilastro e il terminale salutati (MEM-10), il groviglio con il bengala (MVT-14), la tuta (ESP-5), tre righe che non vanno d’accordo
    (M12-17), il brusio da una sala dove l’arnese non c’è più (ESP-7).

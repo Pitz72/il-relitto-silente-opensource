@@ -223,7 +223,7 @@ Uscite: Est (La plancia), Giù, Fuori.
 > giù
 
 --- La sala macchine ---
-Si scende per una scaletta stretta e l'aria cambia: calda, ferma, olio e ozono. Il reattore prende quasi tutto lo spazio, un cilindro d'acciaio rattoppato in tre punti, e tiene la sua nota bassa, la stessa che sento in tutta la nave da tanto tempo che non la sento più. Su, si torna in stiva.
+Il reattore prende quasi tutto lo spazio, un cilindro d'acciaio rattoppato in tre punti, e tiene la sua nota bassa, la stessa che sento in tutta la nave da tanto tempo che non la sento più. Su, si torna in stiva.
 Puoi vedere qui: una cassetta di ferraglia.
 Uscite: Su (La stiva).
 
@@ -404,7 +404,7 @@ Uscite: Est (La camera di compensazione), Ovest, Giù.
 > giù
 
 --- La gola di mezzo ---
-La gola scende a scatti: si stringe fino a sfiorarmi le spalle, poi si riallarga senza una regola, come se fosse cresciuta per conto suo. Qui le venature non sono spente del tutto: dove passa il guanto, una corre di un verde stanco per un palmo e si riaddormenta. Il brusio è più forte, e dal basso sale un freddo diverso, umido. Su si torna al vestibolo; la gola continua a scendere.
+La gola scende a scatti: si stringe fino a sfiorarmi le spalle, poi si riallarga senza una regola, come se fosse cresciuta per conto suo. Qui le venature non sono spente del tutto: dove passa il guanto, una corre di un verde stanco per un palmo e si riaddormenta. Su si torna al vestibolo; la gola continua a scendere.
 Uscite: Su (Il vestibolo delle gole), Giù.
 
 > tocca le venature
@@ -445,7 +445,7 @@ Uscite: Est (La camera di compensazione), Ovest (Il corridoio principale), Giù 
 > est
 
 --- La camera di compensazione ---
-La camera bassa e tonda, ormai attraversata. A ovest la porta interna è aperta su una sala bassa da cui sale un brusio. Sopra di me, dove c'era il varco, solo parete.
+La camera bassa e tonda, ormai attraversata. Sopra di me, dove c'era il varco, solo parete.
 Puoi vedere qui: un pannello, una porta interna.
 Uscite: Ovest (Il vestibolo delle gole).
 

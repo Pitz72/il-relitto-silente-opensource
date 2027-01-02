@@ -122,7 +122,7 @@ export default function Diario({ forma, apertura, cronaca, verbi, pagina, scegli
             )}
             {attuale === "fascicolo" && (
               <>
-                <h3 className="diario-titolo">{p.fascicolo.iniziali ? "Fascicolo L.V." : "Qualcuno, prima di te"}</h3>
+                <h3 className="diario-titolo">{p.fascicolo.iniziali ? "Fascicolo L.V." : "Qualcuno, prima di me"}</h3>
                 {p.fascicolo.tracce.map((t) => (
                   <Scheda key={t.id} titolo={t.titolo} voce={t.voce} verbi={verbi} forma={forma} />
                 ))}

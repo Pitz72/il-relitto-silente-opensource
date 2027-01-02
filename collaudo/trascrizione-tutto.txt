@@ -90,7 +90,7 @@ Preso: la cella di riserva.
 > giù
 
 --- La sala macchine ---
-Si scende per una scaletta stretta e l'aria cambia: calda, ferma, olio e ozono. Il reattore prende quasi tutto lo spazio, un cilindro d'acciaio rattoppato in tre punti, e tiene la sua nota bassa, la stessa che sento in tutta la nave da tanto tempo che non la sento più. Su, si torna in stiva.
+Il reattore prende quasi tutto lo spazio, un cilindro d'acciaio rattoppato in tre punti, e tiene la sua nota bassa, la stessa che sento in tutta la nave da tanto tempo che non la sento più. Su, si torna in stiva.
 Puoi vedere qui: una cassetta di ferraglia.
 Uscite: Su (La stiva).
 
@@ -164,7 +164,7 @@ Per un battito, qualcosa nelle pareti si accende tutto insieme e si rispegne. No
 > giù
 
 --- La sala delle teche ---
-Con il faro al minimo ho un alone e poco altro. Le teche aperte sono sagome; il groviglio, che prima mi veniva incontro, si è fermato a mezz'aria e cerca. Lungo le pareti sento, più che vedere, il freddo delle teche chiuse. Su, la gola di mezzo; a ovest, da qualche parte oltre il groviglio, il passaggio; a est, il nodo di fibre.
+Con il faro al minimo ho un alone e poco altro. Intorno, le sagome di teche alte il doppio di me, molte aperte; in mezzo, un groviglio di filamenti pallidi, spessi come una fune, che si allungano nel buio e cercano. Lungo le pareti sento, più che vedere, il freddo delle teche chiuse. Su, la gola di mezzo; a ovest, da qualche parte oltre il groviglio, il passaggio; a est, il nodo di fibre.
 Uscite: Su (La gola di mezzo), Ovest.
 
 > esamina il cavo spezzato
@@ -428,7 +428,6 @@ Affiorano poche parole, e fra queste un pronome che torna: «io… io che ho inc
 
 > sintonizza la lastra incisa
 Il Sintonizzatore non trova una voce. Trova un suono: una punta contro la pietra, ostinata, che incide, si ferma, riprende. Si interrompe sempre allo stesso punto, a metà del segno, come una firma rimasta a metà.
-L'ho già visto, quel punto. Sulla placca di un uomo, nella serra, dove una parola parte e non torna.
 
 > nord
 
@@ -436,7 +435,7 @@ L'ho già visto, quel punto. Sulla placca di un uomo, nella serra, dove una paro
 La caverna di cristallo nero. In fondo l'ultimo pilastro si accende dal basso, piano, una fascia ambrata alla volta; accanto, sul terminale, la spia del pannello di emergenza. A sud si torna allo scriptorium.
 Puoi vedere qui: un terminale.
 Uscite: Sud (Lo scriptorium).
-Appena entro, l'ultimo pilastro smette di pulsare: una fascia alla base si accende, ambrata, e resta accesa. La corrente che ho ridato alla nave arriva fin qui, ma è poca, e il resto il terminale lo cerca addosso a me: sul visore la cifra trema, come quando ho toccato il risuonatore. Se resto, il pilastro salirà una fascia alla volta, e la tuta pagherà. Oppure la taglierina apre il bypass adesso.
+Appena entro, l'ultimo pilastro smette di pulsare: una fascia alla base si accende, ambrata, e resta accesa. La corrente che ho ridato alla nave arriva fin qui, ma è poca, e il resto il terminale lo cerca addosso a me: sul visore la cifra trema, come quando ho toccato la parete, all'ingresso. Se resto, il pilastro salirà una fascia alla volta, e la tuta pagherà. Oppure la taglierina apre il bypass adesso.
 
 > aspetta
 Il tempo passa.

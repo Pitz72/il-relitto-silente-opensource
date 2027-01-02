@@ -118,7 +118,7 @@ Invece di rientra: dire "Sono a bordo.".
 La camera di compensazione è una stanza.
 La descrizione della camera di compensazione è "Una camera bassa e tonda, senza un angolo. Le pareti curvano con la grana fine di qualcosa che è cresciuto invece di essere montato: fredde, senza odore. Sopra di me, dove c'era il varco, solo parete. A ovest, nello stesso nero dello scafo, il profilo di una porta; sopra la porta, un'incisione.".
 La descrizione della camera di compensazione se l'ingresso è aperto e la fuga è lontana è "Una camera bassa e tonda, senza un angolo. Le pareti curvano con la grana fine di qualcosa che è cresciuto invece di essere montato: fredde, senza odore. Sopra di me il varco, e in fondo al varco la luce gialla del boccaporto. A ovest, nello stesso nero dello scafo, il profilo di una porta; sopra la porta, un'incisione.".
-La descrizione della camera di compensazione se la porta interna è aperta e la fuga è lontana è "La camera bassa e tonda, ormai attraversata. A ovest la porta interna è aperta su una sala bassa da cui sale un brusio. Sopra di me, dove c'era il varco, solo parete.".
+La descrizione della camera di compensazione se la porta interna è aperta e la fuga è lontana e il risuonatore è incastrato è "La camera bassa e tonda, ormai attraversata. A ovest la porta interna è aperta su una sala bassa da cui sale un brusio. Sopra di me, dove c'era il varco, solo parete.".
 
 # Entrare vuol dire restare: la nave richiude il varco e trancia il cavo.
 Quando il giocatore è nella camera di compensazione e l'ingresso è aperto: dire "Sopra di me il lembo si richiude. Non lo vedo muoversi: un momento c'è l'apertura, con la luce gialla del boccaporto in fondo, e il momento dopo c'è parete. Il cavo di sicurezza, tranciato di netto, mi pende dalla cintura. Un metro, e basta." e adesso l'ingresso è richiuso e adesso la camera di compensazione non collega più su e adesso il cavo di sicurezza è in inventario.
@@ -147,7 +147,7 @@ La porta interna è nella camera di compensazione.
 La porta interna è chiusa.
 La porta interna si chiama anche "porta".
 La descrizione della porta interna è "Una porta dello stesso nero dello scafo. Nessuna maniglia, nessuna fessura.".
-La descrizione della porta interna se la porta interna è aperta è "La porta si è ritirata nella parete. Di là, una sala bassa, e un brusio.".
+La descrizione della porta interna se la porta interna è aperta e il risuonatore è incastrato è "La porta si è ritirata nella parete. Di là, una sala bassa, e un brusio.".
 
 Invece di analizza il pannello: dire "Sotto la superficie il multiscanner trova una rete di fibre: pressurizzazione e apertura, tutto addormentato. E un ingresso per una fonte esterna, a bassa tensione: la batteria d'emergenza del kit, oppure, in mancanza d'altro, la mia tuta, che di corrente ne ha e ne darebbe.".
 Invece di usa la batteria sul pannello se il pannello è spento: dire "Trovo l'incavo sotto il bordo del pannello e ci premo il connettore della batteria. Si accende una linea di luce ambrata, e dalla porta arriva un clac sordo." e adesso il pannello è acceso e adesso la batteria è nel nulla.
@@ -212,16 +212,16 @@ Il risuonatore si chiama anche "attrezzo".
 La descrizione del risuonatore è "Non somiglia a niente che io conosca, eppure è un attrezzo: ha un davanti, un dietro, un punto dove la mano lo prenderebbe. Il multiscanner, che non sa come chiamarlo, l'ha schedato come «risuonatore». Il brusio viene da lui. Una cosa che parla ancora dopo tutto questo tempo è una cosa che funziona, e una cosa che funziona si vende: staccato intero e portato a Yusuf, varrebbe sei mesi di stive vuote. Forse un anno.".
 La descrizione del risuonatore se il risuonatore è staccato è "Tiepido, più leggero di quanto pensassi. Il brusio viene da lì, e finché lo porto la cifra dell'aria scende a ogni passo. Vale sei mesi di stive vuote. Forse un anno.".
 
-Invece di prendi il risuonatore se il risuonatore è incastrato: dire "Allungo la mano. Il brusio sale, la cifra sul visore riprende a scendere, e mi fermo con il guanto a un palmo dall'arnese. È saldato alla nicchia, cresciuto insieme alla parete: per portarlo via dovrei staccarlo. (STACCALO.)" e adesso diminuisci l'aria di 2.
-Invece di tocca il risuonatore se il risuonatore è incastrato: dire "Il brusio sale sotto il guanto, la cifra scende. Tolgo la mano." e adesso diminuisci l'aria di 1.
+Invece di prendi il risuonatore se il risuonatore è incastrato: dire "Allungo la mano. Il brusio sale, la cifra sul visore riprende a scendere, e mi fermo con il guanto a un palmo dall'arnese. È saldato alla nicchia, cresciuto insieme alla parete: per portarlo via dovrei staccarlo. (STACCALO.)" e adesso diminuisci l'aria di 2 e adesso la mano sul risuonatore è passata.
+Invece di tocca il risuonatore se il risuonatore è incastrato: dire "Il brusio sale sotto il guanto, la cifra scende. Tolgo la mano." e adesso diminuisci l'aria di 1 e adesso la mano sul risuonatore è passata.
 Invece di analizza il risuonatore: dire "Il multiscanner rinuncia a capire cosa sia. Dice soltanto che dentro ci sono registrazioni, una quantità che non sa contare, una sopra l'altra.".
 Invece di ascolta il risuonatore: dire "Il brusio. Se mi concentro su una voce, ne arrivano altre dieci a coprirla.".
 
 Invece di stacca il risuonatore se il risuonatore è staccato: dire "È già staccato.".
 Invece di stacca il risuonatore se il giocatore non ha la taglierina: dire "A mani nude non viene: è cresciuto insieme alla parete. Ci vorrebbe la taglierina.".
-Invece di stacca il risuonatore se il taglio è meno di 1: dire "Regolo la taglierina al minimo e incido il bordo della nicchia, dove l'arnese si salda alla parete. Il brusio si alza di colpo, e per un istante una voce si stacca dalle altre: chiede qualcosa, in fretta, a qualcuno. Poi rientra nel coro. Servono altri due tagli." e adesso aumenta il taglio e adesso diminuisci l'aria di 2.
-Invece di stacca il risuonatore se il taglio è meno di 2: dire "Secondo taglio. La parete cede come cartilagine. Nella cuffia le voci adesso sono tante e vicine, e una sembra contare. Ne manca uno." e adesso aumenta il taglio e adesso diminuisci l'aria di 2.
-Invece di stacca il risuonatore: dire "L'ultimo lembo si stacca e l'arnese mi cade nel palmo, più leggero di quanto pensassi, e tiepido. Il brusio adesso viene da lì, dalla mia mano. Sul bordo del visore la cifra scende di un punto, poi di un altro, e non smette." e adesso il risuonatore è staccato e adesso il risuonatore è prendibile e adesso il risuonatore è in inventario e adesso diminuisci l'aria di 2.
+Invece di stacca il risuonatore se il taglio è meno di 1: dire "Regolo la taglierina al minimo e incido il bordo della nicchia, dove l'arnese si salda alla parete. Il brusio si alza di colpo, e per un istante una voce si stacca dalle altre: chiede qualcosa, in fretta, a qualcuno. Poi rientra nel coro. Servono altri due tagli." e adesso aumenta il taglio e adesso diminuisci l'aria di 2 e adesso la mano sul risuonatore è passata.
+Invece di stacca il risuonatore se il taglio è meno di 2: dire "Secondo taglio. La parete cede come cartilagine. Nella cuffia le voci adesso sono tante e vicine, e una sembra contare. Ne manca uno." e adesso aumenta il taglio e adesso diminuisci l'aria di 2 e adesso la mano sul risuonatore è passata.
+Invece di stacca il risuonatore: dire "L'ultimo lembo si stacca e l'arnese mi cade nel palmo, più leggero di quanto pensassi, e tiepido. Il brusio adesso viene da lì, dalla mia mano. Sul bordo del visore la cifra scende di un punto, poi di un altro, e non smette." e adesso il risuonatore è staccato e adesso il risuonatore è prendibile e adesso il risuonatore è in inventario e adesso diminuisci l'aria di 2 e adesso la mano sul risuonatore è passata.
 Invece di usa la taglierina sul risuonatore: dire "(Per liberarlo dalla nicchia: STACCA IL RISUONATORE.)".
 
 # --- L'eco delle gole (serve il Sintonizzatore, dal Laboratorio) -------------
@@ -263,3 +263,15 @@ Invece di taglia la porta interna se il giocatore ha la taglierina e la porta in
 Invece di usa la taglierina sulla porta interna se la porta interna è chiuso: dire "La taglierina apre un solco, e il nero si richiude dietro il getto. Non si apre così.".
 Invece di taglia il risuonatore se il risuonatore è incastrato: dire "(Per liberarlo dalla nicchia: STACCA IL RISUONATORE.)".
 Invece di taglia la nicchia se il risuonatore è incastrato: dire "(Per liberarlo dalla nicchia: STACCA IL RISUONATORE.)".
+
+# Chi ha allungato la mano sul risuonatore se ne ricorda davanti al pilastro (memoria.fav); gli altri ricordano la parete (revisione 44, MEM-7).
+La mano sul risuonatore è uno stato.
+La mano sul risuonatore è attesa.
+
+# La giuntura trovata e non ancora tagliata (revisione 44, M12-9): lo scafo diceva ancora «senza una linea», e invitava a cercarla.
+La descrizione dello scafo se la giuntura è sullo scafo e la giuntura è compatta e la fuga è lontana è "Sono fuori. Le funi degli arpioni corrono tese fra le due navi, e il mio cavo di sicurezza si srotola dal boccaporto alle mie spalle. [se la giuntura è sullo scafo]Sotto i magneti degli stivali c'è lo scafo nero e, a tre passi da me, la giuntura: l'unica linea in tutto quel nero.[fine] Finché tengo un piede sulla rampa sento il reattore nelle ossa; sullo scafo nero, più niente. Dentro, alle mie spalle, il boccaporto.".
+La descrizione dello scafo nero se la giuntura è sullo scafo è "Liscio anche attraverso il guanto, e freddo in un modo che il guanto non dovrebbe lasciar passare. Il faro ci scivola sopra senza trovare un appiglio.".
+# Staccato il risuonatore, il brusio non sale più dalle stanze (revisione 44, ESP-7): le stesse frasi, senza quella del brusio.
+La descrizione della camera di compensazione se la porta interna è aperta e la fuga è lontana è "La camera bassa e tonda, ormai attraversata. Sopra di me, dove c'era il varco, solo parete.".
+La descrizione della porta interna se la porta interna è aperta è "La porta si è ritirata nella parete.".
+La descrizione della gola di mezzo se il risuonatore è staccato e la fuga è lontana è "La gola scende a scatti: si stringe fino a sfiorarmi le spalle, poi si riallarga senza una regola, come se fosse cresciuta per conto suo. Qui le venature non sono spente del tutto: dove passa il guanto, una corre di un verde stanco per un palmo e si riaddormenta. Su si torna al vestibolo; la gola continua a scendere.".

@@ -74,10 +74,10 @@
    "2b8400b4faac",
    "31f55ad6d85e",
    "3fff2528b153",
-   "f3bc6a8e0eda"
+   "f3bc6a8e0eda",
+   "dd5de792145c"
   ],
   "servizio-b": [
-   "dd5de792145c",
    "973672b4223c",
    "fcee690f0658",
    "d775e3229a75",
@@ -150,7 +150,8 @@
    "f06dca059032",
    "80defe83d2a6",
    "5d145a62fce3",
-   "c3bc44308e70"
+   "c3bc44308e70",
+   "03e4b40d18f9"
   ]
  },
  "parti": [
@@ -356,7 +357,8 @@
    "da": [
     "descrizione di banco",
     "descrizione di cilindro mnemonico",
-    "descrizione di nucleo"
+    "descrizione di nucleo",
+    "regola"
    ]
   },
   {
@@ -1990,6 +1992,15 @@
    "voce": "Strappa il groviglio.",
    "gioco": "STRAPPA IL GROVIGLIO.",
    "tipo": "suggerimento",
+   "da": [
+    "regola"
+   ]
+  },
+  {
+   "id": "03e4b40d18f9",
+   "voce": "Analisi biometrica — specie: Homo sapiens. Età al decesso: trentacinque anni circa. Cause: anossia, ipotermia. Decesso stimato: centocinquant’anni fa.",
+   "gioco": "ANALISI BIOMETRICA — specie: Homo sapiens. Età al decesso: trentacinque anni circa. Cause: anossia, ipotermia. Decesso stimato: centocinquant'anni fa.",
+   "tipo": "lettura",
    "da": [
     "regola"
    ]

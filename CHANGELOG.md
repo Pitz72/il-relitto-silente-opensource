@@ -8,6 +8,31 @@ documenti di `progettazione/`.
 
 ## [Non rilasciato]
 
+## [0.2.5-beta.30] - 2027-01-02
+
+### Per chi gioca
+
+- **Fra le teche si capisce dove si è**: chi entra al buio vede che cosa ha davanti, chi ha già la spalla contro il vetro non ricomincia da capo, e dal vivaio, con il faro acceso, non si passa più sbagliando.
+- **William racconta quello che sa, e quello che c’è ancora**: il kit vuoto, la rastrelliera senza la tuta, il brusio portato via con il risuonatore, le cose già lette, e di chi sono le tre tacche, quando l’ha capito.
+- **«Traduci» legge anche la Stele e il terminale dell’archivio.**
+- **Il diario parla in prima persona dappertutto**, e non nomina posti e cose che non hai ancora visto.
+- **Le partite salvate prima si riaprono dov’erano**, anche quelle in cui il groviglio ti aveva portato di là dal vivaio.
+
+### Aggiunto
+
+- **Diciassette frasi di William** (revisione 44, blocco 4, l’ultimo gruppo; l’autore, 2 gennaio 2027: «Sì, tutte», due volte), da registrare. Fra le teche: `VI-119b` (il groviglio visto la prima volta al buio, MVT-10), `VI-120` (la presa che riporta nel vivaio, MVT-6), `VI-122` (in mezzo si passa, MVT-14), `VI-125a`, `VI-125b` e `VI-125c` (la spalla c’è già, AZI-13), `VI-128` (il groviglio sotto il campo). Nell’archivio: `ME-061c` e `ME-061d` (chi il risuonatore non l’ha toccato, e chi entra sotto il trenta: MEM-7, MEM-16), `ME-062` e `ME-063a` (il pilastro e il terminale salutati, MEM-10), `TR-049` (il terminale forzato, MEM-9). Poi `CO-023b` (le tacche, trovato l’uomo: M12-6), `IN-090b` (lo scafo con la giuntura trovata, M12-9), `ME-064b` (i simboli dell’altare) e `TR-054` (il cilindro letto per primo: MEM-7), `ME-065` (i globi che si leggono, MEM-11).
+- **Venti prese più corte, tagliate nelle pause di Leonardo** da quelle che ci sono già, per dire soltanto quello che è ancora vero: `SM-120`, `SM-121`, `SM-122`, `IN-090a`, `IN-090c`, da `IN-091` a `IN-094`, `CO-024`, `VI-119a`, `VI-119c`, `VI-130`, `EQ-031`, `ME-061a`, `ME-061b`, `ME-061e`, `ME-063b`, `ME-066`, `ME-067`. Le prese intere restano al loro posto. Per la voce di servizio, `SV-148`: la lettura dell’uomo della serra a chi non ha datato la giuntura, tagliata da `SV-06`.
+
+### Cambiato
+
+- **Dal vivaio, con il faro al massimo, il groviglio riporta nel vivaio** e non di là: l’aria che costa è la stessa.
+- **Un salvataggio fatto prima** (fino alla beta 29) in cui la presa aveva portato nella gola di mezzo si rigioca con i gesti giusti, che non costano aria: se no si riaprirebbe nel vivaio, con tutte le mosse di dopo giocate alla cieca (`_come_prima`, in `app/src/motore/ponte.py`, che tiene anche il gesto ripetuto davanti alla Grande Porta).
+- **`EC-045`, non ancora registrata, si divide in due**: la placca se la ricorda soltanto chi l’ha letta.
+- **Il bengala che si spegne** si vede dal vivaio, dalla gola di mezzo e dalla gola del ritorno; più lontano non dice niente, e il ponte non manda una riga vuota.
+- **Il diario**: la pagina «Prima di te» è «Prima di me» (GIO-15); la chiave della teca e il pilastro dell’archivio dicono quello che William ha sentito e visto (MVT-9, MEM-19).
+- **Gli strumenti della voce di servizio**: una parte nuova va dopo tutte, anche dopo quelle che aspettano ancora il loro file (`voce_servizio.py`), e una parte che è l’inizio di un’altra si taglia da quella (`taglia_servizio.py --ritaglio`).
+- **La prova delle voci nella pagina** non dipende più da quanto è lenta la macchina: due Esc entro un secondo li preme la pagina. `RELITTO_LENTO` rallenta il processore, per rifare qui le macchine di GitHub.
+
 ## [0.2.5-beta.29] - 2027-01-02
 
 ### Per chi gioca

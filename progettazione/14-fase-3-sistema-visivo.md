@@ -248,7 +248,7 @@ pagine, e una pagina compare solo quando ha qualcosa, come i contatori del visor
 | Pagina | Che cosa | Da dove |
 |---|---|---|
 | Trascrizione | tutta la partita: il prologo, la prima stanza, poi ogni comando con la sua risposta e il suo costo in aria; un cartello dove cambia l’atto | sempre |
-| Prima di te, poi L.V. | il fascicolo: le tracce di chi è passato prima, nell’ordine della sua strada (la giuntura, le tacche, il cavo guida, l’uomo, la sua voce) | dalla prima traccia |
+| Prima di me, poi L.V. | il fascicolo: le tracce di chi è passato prima, nell’ordine della sua strada (la giuntura, le tacche, il cavo guida, l’uomo, la sua voce) | dalla prima traccia |
 | Voci | le voci ascoltate, da rileggere, nell’ordine in cui le hai sentite | dalla prima eco |
 | Traduzioni | i reperti decifrati, e ogni iscrizione nella lettura fatta con la matrice più avanti | dalla prima lettura |
 
@@ -272,8 +272,8 @@ le compone `app/src/gioco/diario/pagine.ts`, puro.
 - **Deciso: il fascicolo non dice quante tracce mancano**: niente posti vuoti, niente numeri. Le
   tracce stanno nell’ordine della strada di L.V. (`vita.fav`), non in quello in cui le trovi.
 - **Deciso: il nome L.V. lo dice il gioco, non il diario.** Le iniziali stanno solo sulla placca della
-  serra; finché il giocatore non l’ha esaminata, la pagina si chiama «Prima di te» e il fascicolo
-  «Qualcuno, prima di te». Il percorso «tutto» non esamina la placca, e il suo diario non dice mai L.V.
+  serra; finché il giocatore non l’ha esaminata, la pagina si chiama «Prima di me» e il fascicolo
+  «Qualcuno, prima di me». Il percorso «tutto» non esamina la placca, e il suo diario non dice mai L.V.
 - **Deciso: una lettura per iscrizione**, quella fatta con la matrice più avanti (a pari matrice,
   l’ultima), con la soglia scritta accanto («matrice al 18%», «allo 0%»). I reperti, tutti, nell’ordine
   in cui li hai decifrati.

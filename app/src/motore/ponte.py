@@ -354,6 +354,9 @@ def _eventi(eventi):
         if salta:
             salta = False
             continue
+        # una frase che in quel momento non ha niente da dire (il bengala che si spegne lontano da William) non è una riga vuota
+        if e["tipo"] == "testo" and not e["testo"].strip():
+            continue
         if e["tipo"] == "dialogo" and poi is not None and poi["tipo"] == "sistema" and poi["testo"] == _SI_CHIUDE:
             battuta = e["testo"].partition(": ")[2].strip()
             if battuta.startswith("(") and battuta.endswith(")") and battuta.count("(") == 1 and battuta.count(")") == 1:
@@ -1142,6 +1145,7 @@ VOCI_SERVIZIO = {
     'SV-146-aria-cento-per-cento': ('aria', 'ARIA 100%'),
     # (da qui in giù le parti nuove: finché non hanno il loro file, il motore le salta)
     'SV-147-strappa-il-groviglio': ('suggerimento', 'STRAPPA IL GROVIGLIO.'),
+    'SV-148-analisi-biometrica-specie-homo-fa': ('lettura', "ANALISI BIOMETRICA — specie: Homo sapiens. Età al decesso: trentacinque anni circa. Cause: anossia, ipotermia. Decesso stimato: centocinquant'anni fa."),
 }
 
 
@@ -1828,8 +1832,12 @@ def _chiave_nota(m):
 
 
 def _teca(m):
-    if _chiave_nota(m):
-        return "La chiave della teca è giù, al vivaio, oltre il groviglio."
+    # lo xeno-botanico dice dove, L.V. soltanto «dove crescono quelle cose»; e il groviglio si nomina a chi l'ha visto (revisione 44, MVT-9)
+    if _prop(m, "piante", "risuonata") is not None:
+        return ("La chiave della teca è giù, al vivaio, oltre il groviglio." if _vista(m, "sala delle teche")
+                else "La chiave della teca è giù, al vivaio.")
+    if _var(m, "diario") == "ascoltato":
+        return "La chiave della teca è giù, dove crescono quelle cose."
     return "Il seme è chiuso in una teca, e la teca vuole una chiave che qui non c’è."
 
 
@@ -1855,7 +1863,8 @@ SOSPESI = (
      "Il generatore del laboratorio è spento: nel vano manca qualcosa."),
     (lambda m: _vista(m, "arca della memoria") and _var(m, "energia") != "ripristinata"
      and _var(m, "archivio") == "intatto",
-     "Il pilastro dell’archivio aspetta corrente, e il generatore è spento."),
+     lambda m: ("Il pilastro dell’archivio aspetta corrente, e il generatore è spento." if _vista(m, "laboratorio di risonanza")
+                else "Il pilastro dell’archivio aspetta corrente.")),
     (lambda m: _vista(m, "ponte di comando") and _var(m, "proiezione") == "attiva"
      and _prop(m, "porta circolare", "aperta") is None and _guardata(m, "punte"),
      "La porta tonda ha cinque punte. Quante ne vuole?"),
@@ -2076,9 +2085,14 @@ def _migra(dati):
     return dati
 
 
-# I freni davanti alla Grande Porta (corridoio.fav; revisione 44, MEM-2), e la versione che li ha messi.
+# Che cosa è cambiato sotto le partite già salvate, e da quale versione (revisione 44). I freni davanti alla Grande Porta
+# (corridoio.fav, MEM-2); e il groviglio, che dalla parte del vivaio adesso riporta nel vivaio e prima portava di là, nella gola
+# di mezzo (vita.fav, MVT-6): la sua frase, e i gesti che ci portano senza spendere aria, con il faro che torna com'era.
 _FRENI = ("freno della stele", "freno del nucleo")
 _FRENI_DALLA = (0, 2, 5, 28)
+_PRESA = "finché non sento di nuovo il tepore del vivaio"
+_PRESA_DALLA = (0, 2, 5, 30)
+_DI_LA = ("abbassa il faro del casco", "est", "segui le teche chiuse", "su", "alza il faro del casco")
 
 
 def _numero(versione):
@@ -2087,22 +2101,30 @@ def _numero(versione):
     return tuple(int(x) for x in m.groups(default="99999")) if m else (0, 0, 0, 0)
 
 
-def _ripeti_ai_freni(seme, comandi):
-    """I comandi di una partita salvata prima dei freni. La Stele o il Nucleo non letti andavano nella porta al primo gesto,
-    adesso al secondo: dove il freno si mette in mezzo il gesto si ripete, se no la porta resterebbe chiusa e tutto quello che
-    viene dopo si rigiocherebbe davanti a lei."""
+def _come_prima(seme, comandi, versione):
+    """I comandi di una partita salvata con una versione di prima, con in più quelli che servono perché si riapra dov'era. La Stele
+    o il Nucleo non letti andavano nella porta al primo gesto, adesso al secondo: dove il freno si mette in mezzo il gesto si ripete, se
+    no la porta resterebbe chiusa e tutto quello che viene dopo si rigiocherebbe davanti a lei. E chi il groviglio aveva portato di là
+    dal vivaio ci torna con i gesti giusti."""
     m, _, _ = _nuova_partita(seme)
+    freni, presa = versione < _FRENI_DALLA, versione < _PRESA_DALLA
     fuori = []
-    with raccogli_uscita(m):
-        for k, c in enumerate(comandi):
-            if m.stato_partita != "in_corso":
-                return fuori + comandi[k:]
-            prima = [m.variabili.get(f) for f in _FRENI]
+    for k, c in enumerate(comandi):
+        if m.stato_partita != "in_corso":
+            return fuori + comandi[k:]
+        prima = [m.variabili.get(f) for f in _FRENI]
+        with raccogli_uscita(m) as uscita:
             elabora_comando(m, c)
-            fuori.append(c)
-            if [m.variabili.get(f) for f in _FRENI] != prima:
-                elabora_comando(m, c)
-                fuori.append(c)
+        fuori.append(c)
+        in_piu = ()
+        if freni and [m.variabili.get(f) for f in _FRENI] != prima:
+            in_piu = (c,)
+        elif presa and _PRESA in uscita.testo():
+            in_piu = _DI_LA
+        with raccogli_uscita(m):
+            for x in in_piu:
+                elabora_comando(m, x)
+        fuori += in_piu
     return fuori
 
 
@@ -2166,12 +2188,14 @@ def rel_carica(testo):
     try:
         m, _, _ = _nuova_partita(seme)
         ok, messaggio = carica_da_dati(m, partita)
-        if ok and _numero(dati.get("gioco")) < _FRENI_DALLA and any(m.variabili.get(f) == "tirato" for f in _FRENI):
-            ripetuti = _ripeti_ai_freni(seme, comandi)
-            if isinstance(riassunto, dict) and isinstance(riassunto.get("turno"), int):
-                riassunto = {**riassunto, "turno": riassunto["turno"] + len(ripetuti) - len(comandi)}
-            m, _, _ = _nuova_partita(seme)
-            ok, messaggio = carica_da_dati(m, {**partita, "comandi": ripetuti})
+        fatta_con = _numero(dati.get("gioco"))
+        if ok and fatta_con < _PRESA_DALLA:
+            di_prima = _come_prima(seme, comandi, fatta_con)
+            if len(di_prima) != len(comandi):
+                if isinstance(riassunto, dict) and isinstance(riassunto.get("turno"), int):
+                    riassunto = {**riassunto, "turno": riassunto["turno"] + len(di_prima) - len(comandi)}
+                m, _, _ = _nuova_partita(seme)
+                ok, messaggio = carica_da_dati(m, {**partita, "comandi": di_prima})
     except Exception:                                       # noqa: BLE001
         return rifiuto("danneggiato", "Il salvataggio è danneggiato: non si riesce a rigiocarlo.")
     if not ok:

@@ -208,19 +208,22 @@ def parti_di_servizio():
                         viste[voce]["valore"] = int(re.search(r"\d+", originale).group(0))
                 if dove not in viste[voce]["da"]:
                     viste[voce]["da"].append(dove)
-    # chi ha già il suo file tiene il suo numero; le parti nuove vanno in fondo, di qualunque tipo siano (1° gennaio 2027: un
-    # suggerimento nuovo finiva fra gli altri, e da lì in poi ogni file avrebbe cambiato nome)
+    # chi c'era già tiene il suo numero, con o senza il suo file; le parti nuove vanno in fondo, di qualunque tipo siano (1° gennaio
+    # 2027: un suggerimento nuovo finiva fra gli altri, e da lì in poi ogni file avrebbe cambiato nome)
     # la cifra dell'aria in ordine di valore, da 0 a 100: così si genera e si taglia di fila
-    numeri = numeri_dei_file()
-    return sorted(viste.values(), key=lambda p: (numeri.get(p["id"], len(numeri) + 1), ORDINE.index(p["tipo"]), p.get("valore", 0), p["voce"]))
+    posti = posti_di_prima()
+    return sorted(viste.values(), key=lambda p: (posti.get(p["id"], len(posti) + 1), ORDINE.index(p["tipo"]), p.get("valore", 0), p["voce"]))
 
 
-def numeri_dei_file():
-    """Il numero di ogni parte che ha già il suo file, dal nome del file (doppiaggio/servizio/tagli.json)."""
-    tagli = os.path.join(USCITA, "tagli.json")
-    if not os.path.exists(tagli):
-        return {}
-    return {i: int(re.match(r"SV-(\d+)", t["file"]).group(1)) for i, t in json.load(open(tagli, encoding="utf-8"))["parti"].items()}
+def posti_di_prima():
+    """Il posto che ogni parte aveva nel manifest di prima; per chi ha il suo file conta il numero del file (tagli.json)."""
+    posti = {}
+    manifest, tagli = (os.path.join(USCITA, f) for f in ("manifest.json", "tagli.json"))
+    if os.path.exists(manifest):
+        posti = {p["id"]: i + 1 for i, p in enumerate(json.load(open(manifest, encoding="utf-8"))["parti"])}
+    if os.path.exists(tagli):
+        posti |= {i: int(re.match(r"SV-(\d+)", t["file"]).group(1)) for i, t in json.load(open(tagli, encoding="utf-8"))["parti"].items()}
+    return posti
 
 
 def parole(t):

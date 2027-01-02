@@ -48,7 +48,7 @@ test("le tracce di L.V. stanno nell'ordine della sua strada, non in quello in cu
 
 test("il fascicolo si chiama L.V. solo dopo la placca", () => {
   const prima = pagine([voce({ tracce: ["giuntura"] })]);
-  assert.equal(titoloPagina("fascicolo", prima), "Prima di te");
+  assert.equal(titoloPagina("fascicolo", prima), "Prima di me");
   const dopo = pagine([voce({ tracce: ["giuntura"] }), voce({ iniziali: true })]);
   assert.equal(titoloPagina("fascicolo", dopo), "L.V.");
   assert.deepEqual(pagineAperte(dopo), ["trascrizione", "fascicolo"]);

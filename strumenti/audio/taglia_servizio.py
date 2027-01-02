@@ -16,6 +16,9 @@
 #   python strumenti/audio/taglia_servizio.py <wav> --solo-tagli     senza la seconda trascrizione
 #   python strumenti/audio/taglia_servizio.py <wav> --nuove          la presa di servizio-nuove.txt: soltanto le parti
 #                                                                    che non hanno ancora un file; le altre restano
+#   python strumenti/audio/taglia_servizio.py <wav> --ritaglio SV-06 12.60   una parte nuova che è l'inizio di un'altra già
+#                                                                    tagliata: si prende da lì, fino a quel secondo del
+#                                                                    suo file, a metà di una pausa (SV-148, 2 gennaio 2027)
 #
 # La riga del registro di bordo (il tipo «registro») non è la tuta: è il computer di bordo della Santa Maria, vecchio
 # quanto la nave («ha la mia età e se la prende comoda»). La stessa voce, passata da un altoparlante piccolo di plancia:
@@ -163,8 +166,77 @@ def pulita(y):
     return signal.sosfilt(signal.butter(2, 70, "highpass", fs=SR, output="sos"), y)
 
 
+def scrivi(y, tipo, nome):
+    """Una parte, con la sua catena, nel suo file."""
+    y = casco(y.copy()) if tipo in CASCO else computer(y.copy()) if tipo in COMPUTER else pulita(y.copy())
+    n_in, n_out = int(0.004 * SR), int(0.03 * SR)
+    y[:n_in] *= np.linspace(0, 1, n_in)
+    y[-n_out:] *= np.linspace(1, 0, n_out)
+    y *= 0.89 / max(1e-9, np.abs(y).max())
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                    "-c:a", "libmp3lame", "-b:a", "112k", "-write_xing", "1", os.path.join(USCITA, nome + ".mp3")],
+                   input=np.clip(y, -1, 1).astype(np.float32).tobytes(), check=True)
+
+
+def trascrivi(nomi):
+    """La seconda trascrizione: che cosa si capisce da ogni file, per nome."""
+    from faster_whisper import WhisperModel
+    modello = WhisperModel("large-v3", device="cpu", compute_type="int8")
+    return {n: " ".join(s.text.strip() for s in modello.transcribe(os.path.join(USCITA, n + ".mp3"), language="it", beam_size=5, vad_filter=False,
+                                                                   condition_on_previous_text=False)[0]) for n in nomi}
+
+
+def somiglia(atteso, detto):
+    """Per parole e per lettere: Whisper divide a modo suo le parole che si pronunciano uguali («a costa» per «accosta», «traduci le» per
+    «traducile»)."""
+    a, b = gettoni(atteso), gettoni(detto)
+    return max(difflib.SequenceMatcher(None, x, y, autojunk=False).ratio() for x, y in ((a, b), ("".join(a), "".join(b))))
+
+
+def impronte():
+    righe = [f"{hashlib.sha256(open(os.path.join(USCITA, f), 'rb').read()).hexdigest()}  {f}"
+             for f in sorted(os.listdir(USCITA)) if f.startswith("SV-") and f.endswith(".mp3")]
+    with open(os.path.join(USCITA, "IMPRONTE.sha256"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(righe) + "\n")
+
+
+def ritaglio(presa, da, fino):
+    """La parte nuova che comincia con le parole di un'altra già tagliata: dallo stesso punto della presa, fino a `fino` secondi
+    del file di quella (a metà di una pausa)."""
+    tutte = json.load(open(os.path.join(SERVIZIO, "manifest.json"), encoding="utf-8"))["parti"]
+    f_tagli = os.path.join(SERVIZIO, "tagli.json")
+    tagli = json.load(open(f_tagli, encoding="utf-8"))
+    gia = set()
+    nomi = {q["id"]: nome_file(i + 1, q["voce"], gia) for i, q in enumerate(tutte)}
+    intera = next(q for q in tutte if nomi[q["id"]].startswith(da + "-"))
+    t = tagli["parti"][intera["id"]]
+    if "presa" in t and t["presa"] != os.path.basename(presa):
+        raise SystemExit(f"{da} viene da {t['presa']}")
+    nuova = [q for q in tutte if q["id"] not in tagli["parti"] and gettoni(intera["voce"])[:len(gettoni(q["voce"]))] == gettoni(q["voce"])]
+    if len(nuova) != 1:
+        raise SystemExit(f"le parti senza file che cominciano come {da} sono {len(nuova)}: ne serve una")
+    p, x = nuova[0], leggi(presa, SR)
+    db = energie(x, SR)
+    sopra = [k for k in range(int(t["inizio"] * 100), int((t["inizio"] + fino) * 100)) if db[k] >= SOGLIA_DB]
+    e = (sopra[-1] + 1) * 0.01 + CODA
+    nome = nomi[p["id"]]
+    scrivi(x[int(t["inizio"] * SR):int(e * SR)], p["tipo"], nome)
+    tagli["parti"][p["id"]] = {"file": nome, "tipo": p["tipo"], "inizio": t["inizio"], "fine": round(e, 2),
+                               "durata": round(e - t["inizio"], 2), "presa": os.path.basename(presa)}
+    detto = trascrivi([nome])[nome]
+    tagli["parti"][p["id"]] |= {"whisper": detto, "somiglianza": round(somiglia(p["voce"], detto), 2)}
+    with open(f_tagli, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(tagli, fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+    impronte()
+    print(nome, json.dumps(tagli["parti"][p["id"]], ensure_ascii=False))
+
+
 def main():
     presa = sys.argv[1]
+    if "--ritaglio" in sys.argv:
+        k = sys.argv.index("--ritaglio")
+        return ritaglio(presa, sys.argv[k + 1], float(sys.argv[k + 2]))
     manifest = json.load(open(os.path.join(SERVIZIO, "manifest.json"), encoding="utf-8"))
     tutte = manifest["parti"]
     # i nomi dei file vengono dall'ordine del manifest: le parti nuove (in fondo) prendono i numeri dopo le altre
@@ -209,39 +281,20 @@ def main():
             raise SystemExit(f"la parte {i + 1} è vuota")
         s = max(a, sopra[0] * 0.01 - TESTA)
         e = min(b, (sopra[-1] + 1) * 0.01 + CODA)
-        y = x[int(s * SR):int(e * SR)].copy()
-        y = casco(y) if p["tipo"] in CASCO else computer(y) if p["tipo"] in COMPUTER else pulita(y)
-        n_in, n_out = int(0.004 * SR), int(0.03 * SR)
-        y[:n_in] *= np.linspace(0, 1, n_in)
-        y[-n_out:] *= np.linspace(1, 0, n_out)
-        y *= 0.89 / max(1e-9, np.abs(y).max())
         nome = nomi[p["id"]]
-        f = os.path.join(USCITA, nome + ".mp3")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
-                        "-c:a", "libmp3lame", "-b:a", "112k", "-write_xing", "1", f],
-                       input=np.clip(y, -1, 1).astype(np.float32).tobytes(), check=True)
+        scrivi(x[int(s * SR):int(e * SR)], p["tipo"], nome)
         rapporto[p["id"]] = {"file": nome, "tipo": p["tipo"], "inizio": round(s, 2), "fine": round(e, 2),
                              "durata": round(e - s, 2), "presa": os.path.basename(presa)}
         print(f"{nome:48} {s:7.2f}–{e:7.2f}  {e - s:5.2f} s  {p['tipo']}")
-    impronte = [f"{hashlib.sha256(open(os.path.join(USCITA, f), 'rb').read()).hexdigest()}  {f}"
-                for f in sorted(os.listdir(USCITA)) if f.startswith("SV-") and f.endswith(".mp3")]
-    with open(os.path.join(USCITA, "IMPRONTE.sha256"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write("\n".join(impronte) + "\n")
+    impronte()
 
     if "--solo-tagli" not in sys.argv:
-        from faster_whisper import WhisperModel
-        modello = WhisperModel("large-v3", device="cpu", compute_type="int8")
+        detti = trascrivi([rapporto[p["id"]]["file"] for p in parti])
         da_sentire = []
         for p in parti:
             r = rapporto[p["id"]]
-            seg, _ = modello.transcribe(os.path.join(USCITA, r["file"] + ".mp3"), language="it", beam_size=5,
-                                        vad_filter=False, condition_on_previous_text=False)
-            detto = " ".join(s.text.strip() for s in seg)
-            # per parole e per lettere: Whisper divide a modo suo le parole che si pronunciano uguali («a costa»
-            # per «accosta», «traduci le» per «traducile»)
-            sim = max(difflib.SequenceMatcher(None, gettoni(p["voce"]), gettoni(detto), autojunk=False).ratio(),
-                      difflib.SequenceMatcher(None, "".join(gettoni(p["voce"])), "".join(gettoni(detto)),
-                                              autojunk=False).ratio())
+            detto = detti[r["file"]]
+            sim = somiglia(p["voce"], detto)
             r["whisper"], r["somiglianza"] = detto, round(sim, 2)
             segno_ = "  " if sim >= SOMIGLIANZA else "!!"
             print(f"{segno_} {sim:.2f}  {r['file']:44} {detto}")

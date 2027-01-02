@@ -82,3 +82,8 @@ Il freno del nucleo è uno stato.
 Il freno del nucleo è pronto.
 Invece di usa la stele sulla grande porta se la stele è inedito e il freno della stele è pronto: dire "La tengo un momento sopra l'incavo. Non l'ho ancora letta, e da lì non la riprendo più. (Se vuoi farlo lo stesso, ripeti.)" e adesso il freno della stele è tirato.
 Invece di usa il nucleo sulla grande porta se il nucleo è inedito e il freno del nucleo è pronto: dire "Lo tengo un momento sopra l'incavo. Dentro c'è ancora una voce che non ho sentito, e da lì non la riprendo più. (Se vuoi farlo lo stesso, ripeti.)" e adesso il freno del nucleo è tirato.
+
+# Trovato l'uomo nella serra, William sa di chi sono le tre tacche (revisione 44, M12-6).
+Invece di incidi le tacche se lo specchio è visto: dire "Regolo la taglierina al minimo e, con un gesto lento, incido una quarta linea accanto alle tre. Il materiale resiste, poi cede in un solco netto e sottile.\nQuattro tacche. [se lo specchio è visto]Le prime tre le ha fatte lui, l'uomo della serra.[fine] Ho voluto rispondergli lo stesso, nell'unico modo possibile: anch'io sono passato di qui." e adesso le tacche è segnata.
+# La lastra letta non ha più bisogno dello scanner (MEM-11).
+La descrizione della lastra dati se la lastra dati è decifrato è "Una lastra sottile e levigata, fredda, che somiglia all'onice. Se la muovo nella luce, sotto la superficie scorrono deboli circuiti perlescenti.".

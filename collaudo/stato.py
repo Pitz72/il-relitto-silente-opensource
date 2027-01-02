@@ -707,6 +707,279 @@ def sulla_santa_maria_incidere_non_parla_dell_altra_nave():
         no(t, taciuta)
 
 
+@prova
+def fra_le_teche_quello_che_ha_visto_e_da_che_parte_sta():
+    prima, dopo = "Intorno, le sagome di teche alte il doppio di me", "il groviglio, che prima mi veniva incontro"
+    # chi entra con il faro già basso non ha mai visto il groviglio (MVT-10)
+    p = Partita("vivi.txt", "abbassa il faro")
+    t = p.dice("giù")
+    si(t, prima)
+    no(t, dopo)
+    p.aria(90)
+    p.dice("alza il faro")
+    t = p.dice("abbassa il faro", "guarda")
+    si(t, dopo)
+    no(t, prima)
+    # dalla parte del vivaio la presa riporta nel vivaio (MVT-6): prima portava di là, e chi sbagliava passava
+    presa = "finché non sento di nuovo il tepore del vivaio"
+    p = Partita("vivi.txt", "prendi la tavoletta")
+    p.aria(90)
+    si(p.dice("alza il faro", "est"), "Il groviglio ha sentito il faro.")
+    aria = p.v("aria")
+    si(p.dice("su"), "Così non passo.", presa)
+    assert p.m.posizione_giocatore == "vivaio", p.m.posizione_giocatore
+    assert p.v("aria") == aria - 8, f"la presa è costata {aria - p.v('aria')}"
+    # dall'altra parte, come prima
+    p = Partita("vivi.txt", "abbassa il faro", compreso=False)
+    p.dice("giù")
+    t = p.dice("aspetta")
+    si(t, "risalgo la gola a spinte di gomiti")
+    no(t, presa)
+    assert p.m.posizione_giocatore == "gola di mezzo", p.m.posizione_giocatore
+
+
+@prova
+def una_partita_salvata_quando_il_groviglio_portava_di_la_si_riapre_dov_era():
+    # prima della beta.30 la presa, dalla parte del vivaio, portava nella gola di mezzo (MVT-6): chi da lì era andato avanti si
+    # riapriva nel vivaio, con tutte le mosse di dopo rigiocate alla cieca
+    p = Partita("vivi.txt", "prendi la tavoletta")
+    p.dice("alza il faro", "est", "aspetta")
+    assert p.m.posizione_giocatore == "vivaio", p.m.posizione_giocatore
+    dati = json.loads(ponte.rel_salva("prova", "2026-12-01T10:00:00Z"))
+    dati["partita"]["comandi"] += ["su", "ovest", "sud"]
+    dati["riassunto"].update(stanza="serra morente", nome_stanza="La serra morente", turno=dati["riassunto"]["turno"] + 3)
+    dati["impronta_storia"] = "quella di prima"
+    for gioco_, stanza in (("0.2.5-beta.17", "serra morente"), ("0.2.5-beta.29", "serra morente"), ("0.2.5-beta.30", "vivaio"), ("0.3.0", "vivaio")):
+        r = json.loads(ponte.rel_carica(json.dumps({**dati, "gioco": gioco_})))
+        m = ponte._mondo
+        assert r["ok"] and m.posizione_giocatore == stanza, f"{gioco_}: si riapre in «{m.posizione_giocatore}»"
+        assert ("non si riapre dove" in r["messaggio"]) == (stanza == "vivaio"), f"{gioco_}: «{r['messaggio']}»"
+        assert m.variabili["aria"] == dati["riassunto"]["aria"], f"{gioco_}: l'aria era {dati['riassunto']['aria']}, è {m.variabili['aria']}"
+
+
+@prova
+def la_spalla_contro_le_teche_e_la_strada_libera():
+    gesto, gia, libera = "Metto la spalla contro le teche chiuse", "Ho già la spalla contro il vetro gelato.", "Non serve: adesso in mezzo si passa."
+    modi = ("segui le teche chiuse", "tocca le teche chiuse", "costeggia")
+    # la spalla c'è già, all'andata e al ritorno (AZI-13)
+    for fino, poi, dove, altrove in (("segui la parete", (), "Il passaggio è a ovest.", "La gola di mezzo è su."),
+                                     ("prendi la tavoletta", ("est", "segui la parete"), "La gola di mezzo è su.", "Il passaggio è a ovest.")):
+        p = Partita("vivi.txt", fino)
+        p.dice(*poi)
+        for c in modi:
+            t = p.dice(c)
+            si(t, gia, dove)
+            no(t, gesto, altrove)
+    # il bengala acceso, e il campo che regge: in mezzo si passa (MVT-14)
+    p = Partita("vivi.txt", "abbassa il faro")
+    p.addosso("bengala")
+    p.dice("giù", "accendi il bengala")
+    for c in modi:
+        t = p.dice(c)
+        si(t, libera)
+        no(t, gesto)
+    p = Partita("vivi.txt", "usa il cristallo sul generatore")
+    p.m.posizione_giocatore = "sala delle teche"
+    for faro in ("guarda", "alza il faro"):
+        p.dice(faro)
+        for c in modi:
+            t = p.dice(c)
+            si(t, libera)
+            no(t, gesto, "il groviglio mi viene dietro")
+    si(p.dice("esamina il groviglio"), "Piegati a terra, dove passa la luce del campo.")
+    si(Partita("vivi.txt", "abbassa il faro", compreso=False).dice("giù", "esamina il groviglio"), "verso la luce e verso di me")
+
+
+@prova
+def l_archivio_per_chi_entra_e_per_chi_torna():
+    ris, parete, poca = "come quando ho toccato il risuonatore", "come quando ho toccato la parete, all'ingresso", "La protezione vitale non lo ferma."
+    # chi il risuonatore non l'ha mai toccato (MEM-7)
+    p = Partita("vivi.txt", "prendi il disco")
+    t = p.dice("nord")
+    si(t, parete)
+    no(t, ris, poca)
+    # chi l'ha toccato, in uno dei cinque modi
+    for gesto in ("prendi il risuonatore", "tocca il risuonatore", "stacca il risuonatore"):
+        p = Partita("vivi.txt", "apri la porta interna")
+        p.dice("ovest", gesto)
+        assert p.v("mano sul risuonatore") == "passata", gesto
+    p = Partita("vivi.txt", "prendi il disco")
+    p.m.variabili["mano sul risuonatore"] = "passata"
+    t = p.dice("nord")
+    si(t, ris)
+    no(t, parete, poca)
+    # con l'aria sotto il 30 il terminale beve lo stesso, e William lo dice (MEM-16)
+    for mano, frase in (("attesa", parete), ("passata", ris)):
+        p = Partita("vivi.txt", "prendi il disco")
+        p.m.variabili["mano sul risuonatore"] = mano
+        p.aria(28)
+        si(p.dice("nord"), frase, poca)
+    # il pilastro e il terminale salutati, e quello aperto con la forza (MEM-10, MEM-9)
+    riga, niente = "Sullo schermo la riga è ancora lì: «Sei arrivato. Puoi prenderlo.»", "Lì la matrice non trova niente da tradurre."
+    p = Partita("vivi.txt", "prendi il nucleo")
+    si(p.dice("esamina il terminale"), riga, "Alla base, uno scomparto aperto.")
+    t = p.dice("traduci il terminale")
+    si(t, riga)
+    no(t, niente)
+    si(p.dice("tocca il pilastro"), "è calda, e la luce ambrata segue il guanto")
+    p = Partita("vivi.txt", "prendi il disco")
+    p.dice("nord", "taglia il terminale")
+    si(p.dice("esamina il terminale"), "un'unica parola aliena")
+    t = p.dice("traduci il terminale")
+    si(t, "Una parola sola, e trema troppo")
+    no(t, niente)
+
+
+@prova
+def la_stele_si_traduce_come_si_analizza():
+    lettura = "Quando i tre soli sanguinarono"
+    p = Partita("vivi.txt", "prendi la stele")
+    si(p.dice("traduci la stele"), lettura, "Matrice di traduzione: 75%")
+    assert p.v("traduzione") == 75 and p.v("sistema") == "noto", (p.v("traduzione"), p.v("sistema"))
+    si(p.dice("traduci la stele"), "La stele l'ho già letta.")
+    p = Partita("vivi.txt", "prendi la stele")
+    p.aria(25)
+    t = p.dice("traduci la stele")
+    si(t, "La tuta tiene spento il traduttore")
+    no(t, lettura)
+
+
+@prova
+def quello_che_non_c_e_piu_non_si_racconta():
+    # la rastrelliera senza la tuta, il kit vuoto, la sala macchine con il casco chiuso (M12-12, M12-17)
+    p = Partita("vivi.txt", "prendi la tuta", compreso=False)
+    si(p.dice("esamina la rastrelliera"), "Lì sopra c'è tutto quello che serve per uscire.")
+    si(p.dice("giù"), "l'aria cambia: calda, ferma, olio e ozono")
+    p.dice("su", "prendi la tuta", "apri il kit", "prendi la taglierina")
+    no(p.dice("esamina la rastrelliera"), "Lì sopra c'è tutto")
+    si(p.dice("esamina il kit"), "Dentro, gli attrezzi")
+    p.dice("prendi la batteria")
+    no(p.dice("esamina il kit"), "Dentro, gli attrezzi")
+    p.dice("indossa la tuta")
+    t = p.dice("giù")
+    si(t, "Il reattore prende quasi tutto lo spazio")
+    no(t, "olio e ozono")
+    # il risuonatore staccato si porta via il suo brusio (ESP-7)
+    p = Partita("vivi.txt", "apri la porta interna")
+    si(p.dice("guarda", "esamina la porta interna", "ovest", "giù"), "da cui sale un brusio", "Di là, una sala bassa, e un brusio.", "Il brusio è più forte")
+    p.dice("su")
+    for _ in range(3):
+        p.dice("stacca il risuonatore")
+    t = p.dice("lascia il risuonatore", "est", "esamina la porta interna", "ovest", "giù")
+    si(t, "La camera bassa e tonda, ormai attraversata.", "La porta si è ritirata nella parete.", "Su si torna al vestibolo")
+    no(t, "da cui sale un brusio", "e un brusio.", "Il brusio è più forte")
+    # il bengala che si spegne si vede da vicino, e da lontano non lascia una riga vuota
+    for stanza, vede in (("vivaio", True), ("gola di mezzo", True), ("corridoio principale", False)):
+        p = Partita("vivi.txt", "abbassa il faro")
+        p.addosso("bengala")
+        p.dice("giù", "accendi il bengala")
+        p.m.posizione_giocatore = stanza
+        t = p.dice("aspetta", "aspetta", "aspetta")
+        assert ("Dalla sala delle teche arriva un ultimo bagliore rosso" in t) == vede, (stanza, t[-120:])
+        assert p.m.oggetti["bengala"].posizione is None, "il bengala non si è spento"
+        assert all(e["testo"].strip() for e in p.turno["eventi"]), f"una riga vuota: {stanza}"
+    # le cose già lette non chiedono più lo scanner (MEM-11)
+    for cosa, stanza, resta in (("la stele", None, "leggera e tiepida"), ("il nucleo", None, "pulsa di luce ambrata"),
+                                ("la lastra dati", "corridoio principale", "circuiti perlescenti"),
+                                ("il cilindro mnemonico", "alloggio dell'equipaggio", "un registratore personale")):
+        p = Partita("vivi.txt", "prendi la stele")
+        if stanza:
+            p.m.posizione_giocatore = stanza
+        si(p.dice(f"esamina {cosa}"), resta, "o scanner")
+        p.dice(f"analizza {cosa}")
+        t = p.dice(f"esamina {cosa}")
+        si(t, resta)
+        no(t, "scanner")
+
+
+@prova
+def quello_che_william_non_sa_ancora_non_lo_dice():
+    # la giuntura trovata, e non ancora tagliata (M12-9)
+    p = Partita("vivi.txt", "analizza lo scafo nero", compreso=False)
+    si(p.dice("guarda", "esamina lo scafo nero"), "senza una linea", "avrà lasciato un punto più debole")
+    p.dice("analizza lo scafo nero")
+    t = p.dice("guarda", "esamina lo scafo nero")
+    si(t, "a tre passi da me, la giuntura: l'unica linea in tutto quel nero")
+    no(t, "senza una linea", "avrà lasciato un punto più debole", "ANALIZZA")
+    # di chi sono le tre tacche (M12-6)
+    suo, boh = "Le prime tre le ha fatte lui, l'uomo della serra.", "Non so chi abbia fatto le prime tre"
+    for fino, detta, taciuta in (("prendi il seme", suo, boh), ("prendi la tavoletta", boh, suo)):
+        p = Partita("vivi.txt", fino)
+        p.m.posizione_giocatore = "corridoio principale"
+        t = p.dice("incidi le tacche")
+        si(t, detta, "Ho voluto rispondergli lo stesso")
+        no(t, taciuta)
+    # il margine d'errore, a chi la giuntura l'ha datata; i tre simboli, a chi è stato nella serra (MVT-9)
+    margine = "con lo stesso margine d'errore della giuntura"
+    p = Partita("vivi.txt", "usa la tavoletta sulla teca")
+    t = p.dice("analizza il cadavere")
+    si(t, "Decesso stimato: centocinquant'anni fa.")
+    no(t, margine)
+    p.m.variabili["datazione"] = "nota"
+    si(p.dice("analizza il cadavere"), margine)
+    simboli = "sono sotto la teca della serra"
+    no(Partita("vivi.txt", "prendi la tavoletta").dice("esamina la tavoletta"), simboli)
+    si(Partita("vivi.txt", "usa la tavoletta sulla teca", compreso=False).dice("esamina la tavoletta"), simboli)
+    # la firma dello Scriba ricorda la placca a chi l'ha letta (MEM-7)
+    quel_punto = "L'ho già visto, quel punto."
+    for gesto, ricorda in (("aspetta", False), ("esamina la placca", True), ("leggi la placca", True), ("traduci la placca", True), ("firma la placca", True)):
+        p = Partita("vivi.txt", "usa la tavoletta sulla teca")
+        p.addosso("sintonizzatore")
+        p.dice(gesto)
+        p.m.posizione_giocatore = "scriptorium"
+        t = p.dice("sintonizza la lastra incisa")
+        si(t, "come una firma rimasta a metà.")
+        assert (quel_punto in t) == ricorda, gesto
+    # il cilindro letto per primo: la matrice comincia da lì, e sale lo stesso (MEM-7)
+    for lastra in (False, True):
+        p = Partita("vivi.txt", "prendi il sintonizzatore")
+        if lastra:
+            p.m.posizione_giocatore = "corridoio principale"
+            p.dice("analizza la lastra dati")
+        p.m.posizione_giocatore = "alloggio dell'equipaggio"
+        t = p.dice("analizza il cilindro mnemonico")
+        si(t, *(("un'altra registrazione", "più chiara, più personale") if lastra else ("è una registrazione", "La voce è chiara, personale:")))
+        si(t, "Matrice di traduzione: 18%", "Adesso la matrice legge davvero.")
+        assert p.v("traduzione") == 18, p.v("traduzione")
+    # i simboli dell'altare, con il disco preso; i globi, quando la matrice li legge (MEM-7, MEM-11)
+    p = Partita("vivi.txt", "prendi il disco", compreso=False)
+    no(p.dice("est", "esamina l'altare"), "gli stessi del disco")
+    si(p.dice("ovest", "esamina i globi"), "illeggibili e bellissimi")
+    si(p.dice("prendi il disco", "est", "esamina l'altare"), "Lungo il fianco gira una fila di simboli: gli stessi del disco.")
+    p.m.variabili["traduzione"] = 75
+    t = p.dice("ovest", "esamina i globi")
+    si(t.split("Uscite:")[-1], "Adesso, se li rallento, li leggo.")
+    no(t.split("Uscite:")[-1], "illeggibili")
+
+
+@prova
+def il_diario_nomina_solo_quello_che_ha_visto():
+    def sospesi(p):
+        return [s for s in ponte._sospesi(p.m) if "chiave della teca" in s or "pilastro" in s]
+
+    def va(p, stanza):
+        p.m.posizione_giocatore = stanza
+        p.m.stanze_visitate.add(stanza)
+
+    p = Partita("vivi.txt", "giù", compreso=False)
+    p.addosso("sintonizzatore")
+    va(p, "serra morente")
+    p.dice("sintonizza le piante")
+    assert sospesi(p) == ["La chiave della teca è giù, al vivaio."], sospesi(p)
+    va(p, "sala delle teche")
+    va(p, "serra morente")
+    assert sospesi(p) == ["La chiave della teca è giù, al vivaio, oltre il groviglio."], sospesi(p)
+    p = Partita("vivi.txt", "giù", compreso=False)
+    va(p, "serra morente")
+    p.dice("ascolta la scatola nera")
+    assert sospesi(p) == ["La chiave della teca è giù, dove crescono quelle cose."], sospesi(p)
+    p = Partita("vivi.txt", "giù", compreso=False)
+    va(p, "arca della memoria")
+    assert sospesi(p) == ["Il pilastro dell’archivio aspetta corrente."], sospesi(p)
+    va(p, "laboratorio di risonanza")
+    assert sospesi(p) == ["Il pilastro dell’archivio aspetta corrente, e il generatore è spento."], sospesi(p)
+
+
 def una(n):
     """Una prova, in un processo suo: [che cosa non va], o niente."""
     if not getattr(ponte, "_base", None):

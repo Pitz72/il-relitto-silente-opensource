@@ -107,6 +107,10 @@
   "sorgente": "3acbd6144e6941565d348c8e66c0ce787a6e29b93abe1f742858ecdf00b700fc",
   "testo": "La Grande Porta è sigillata. Finché nei tre incavi alla sua base mancano le chiavi, di qui non passo."
  },
+ "CO-024": {
+  "sorgente": "29a3cfbdf5d67d59743f1cd79b1b5767f3ba828e2caccecdbaeee8e564d0049e",
+  "testo": "Una lastra sottile e levigata, fredda, che somiglia all'onice. Se la muovo nella luce, sotto la superficie scorrono deboli circuiti perlescenti."
+ },
  "EQ-001": {
   "sorgente": "75b3279324a3f2e9c76715bed0f12544d13574602202c1c8eda7cf66f8f86bb3",
   "testo": "Una stanza tonda, più piccola del Ponte, con un silenzio da chiesa vuota. Le pareti sono divise in alcove a nido d'ape su più livelli: non letti, nicchie lisce che fanno la stessa luce azzurrina del resto della nave. In una delle alcove più basse riposa una forma immobile, alta e sottile. A sudovest si torna al corridoio; a nord c'è una porta più piccola delle altre."
@@ -230,6 +234,10 @@
  "EQ-025b": {
   "sorgente": "8e00375288552968b9bed0360720d690fb18029333548ecf012148f821edb0cd",
   "testo": "È la voce del Navarca."
+ },
+ "EQ-031": {
+  "sorgente": "ed2a44a63fbbd3fd960e9fa9eb532be5291c71098684b56e82dea891ff74ce05",
+  "testo": "Un piccolo cilindro di metallo, freddo e liscio: un registratore personale."
  },
  "FU-001": {
   "sorgente": "3d066cc9875253db3b87d5df416d5c2bf14e270b526c9679794a4b50084fd0c0",
@@ -731,6 +739,30 @@
   "sorgente": "29e2dd694db3f2bb9121dd3be38fe3353ae1908f27efed2cc3b0fcb1749f13b5",
   "testo": "Il Sintonizzatore si accende da solo. Prima che io lo tocchi aggancia una voce, una sola, bassa, che tiene un ritmo che le altre hanno perso. Dice una parola, poi un'altra, con la pazienza di chi legge un elenco, e per ogni parola il traduttore della tuta scrive la stessa riga: «nome proprio: intraducibile». Poi la scrive ancora. E ancora. Cerco l'interruttore e premo. Niente. Premo di nuovo, cerco il canale per chiuderlo a mano, e sul bordo del visore compare una riga che non ho mai visto su un visore: La voce va avanti, e la cifra dell'aria scende con lei. Poi, com'era venuta, si interrompe a metà di un nome, e il Sintonizzatore mi torna in mano muto."
  },
+ "IN-090a": {
+  "sorgente": "0c0528b7a81dd5d11d2f957993e199deb57744cab03b59411d438f22d0442fb3",
+  "testo": "Sono fuori. Le funi degli arpioni corrono tese fra le due navi, e il mio cavo di sicurezza si srotola dal boccaporto alle mie spalle."
+ },
+ "IN-090c": {
+  "sorgente": "df310aa1de5b09bce5fa80291954394f4fc165b5935253aa82f26d1d5fea4d6f",
+  "testo": "Finché tengo un piede sulla rampa sento il reattore nelle ossa; sullo scafo nero, più niente. Dentro, alle mie spalle, il boccaporto."
+ },
+ "IN-091": {
+  "sorgente": "0deec1cc673ec9711e7628d37ed3c2d17f30d21c3a3a1c7ce2a5f09ca9b74e34",
+  "testo": "Liscio anche attraverso il guanto, e freddo in un modo che il guanto non dovrebbe lasciar passare. Il faro ci scivola sopra senza trovare un appiglio."
+ },
+ "IN-092": {
+  "sorgente": "3e205bcd4897dd1c2d96deb6483f2f27f47ba11e1e9062b83ce27c09340d2720",
+  "testo": "La camera bassa e tonda, ormai attraversata. Sopra di me, dove c'era il varco, solo parete."
+ },
+ "IN-093": {
+  "sorgente": "685854b8df5f5440acf95623a193445767a9833ac7306b3fb7f01d47d255a4a6",
+  "testo": "La porta si è ritirata nella parete."
+ },
+ "IN-094": {
+  "sorgente": "d0df7a6cfd80a9bcd7d8958df1f44e289302be5fb6dc2a32380bdad2816eb1f6",
+  "testo": "La gola scende a scatti: si stringe fino a sfiorarmi le spalle, poi si riallarga senza una regola, come se fosse cresciuta per conto suo. Qui le venature non sono spente del tutto: dove passa il guanto, una corre di un verde stanco per un palmo e si riaddormenta. Su si torna al vestibolo; la gola continua a scendere."
+ },
  "ME-001": {
   "sorgente": "733aea00a0591de32f7141651ff42716ace6e8e4ce0cb651bc9760cbe05cd832",
   "testo": "Una sala circolare, il soffitto così alto che il faro non lo trova. Una luce bianca e fredda sale dai disegni geometrici del pavimento. Le pareti sono coperte di bassorilievi, da terra fino al buio: creature alte e sottili sotto un cielo a tre soli, semi di luce piantati su un mondo fertile, navi immense in partenza. Al centro, un blocco cilindrico di pietra nera. A sud si torna al corridoio; a ovest si apre un altro passaggio."
@@ -946,6 +978,30 @@
  "ME-056": {
   "sorgente": "59905cd40e922d87fd18fa2e8a737144ffd3b2a16ea1908c13d430ff2479682d",
   "testo": "Prendo il Nucleo di Memoria dallo scomparto del terminale. Una delle chiavi."
+ },
+ "ME-061a": {
+  "sorgente": "d01440763a51924fc50e452d471a879716f9477ede71f456ad4c5a929c1fb992",
+  "testo": "Appena entro, l'ultimo pilastro smette di pulsare: una fascia alla base si accende, ambrata, e resta accesa."
+ },
+ "ME-061b": {
+  "sorgente": "50c09622645d8eddfc67874b885fee1ad6c5b388d3965144bc1aee80f7e7b314",
+  "testo": "La corrente che ho ridato alla nave arriva fin qui, ma è poca, e il resto il terminale lo cerca addosso a me: sul visore la cifra trema, come quando ho toccato il risuonatore."
+ },
+ "ME-061e": {
+  "sorgente": "feed1eb16bf4c7b12d58e88bb9469682ba03ca62ff710f4028ee542361d491bc",
+  "testo": "Se resto, il pilastro salirà una fascia alla volta, e la tuta pagherà. Oppure la taglierina apre il bypass adesso."
+ },
+ "ME-063b": {
+  "sorgente": "5aa601931b748755985801019eaaecd71b0ddc89909689148ae4447ae9d17956",
+  "testo": "Alla base, uno scomparto aperto."
+ },
+ "ME-066": {
+  "sorgente": "c3d8ddc434a1bb6bcc18c405b8fcdf84b20e4edef9d718d91d8fd69ecd9d9063",
+  "testo": "Una lastra densa di informazioni, leggera e tiepida."
+ },
+ "ME-067": {
+  "sorgente": "ebc297fe03461b45b44dca8599fc94835a833cb38c3b5ae03968e91123b4e134",
+  "testo": "Un cristallo a molte facce che pulsa di luce ambrata."
  },
  "PO-001": {
   "sorgente": "64a084b51f0532c519fcef9d67cbb76ece7b211638f8a4e1233b639ad03f0795",
@@ -1595,6 +1651,18 @@
   "sorgente": "d535f72041b0ed88b444cea9aa76249b0acb96dba1b59fab7ea9184347d953c4",
   "testo": "Apro il portello interno e mi fermo sulla soglia. Fra me e la massa nera c'è troppo vuoto, e nessuna fune a cui agganciare il cavo di sicurezza. Prima gli arpioni, dalla plancia."
  },
+ "SM-120": {
+  "sorgente": "462b6160d0206d755e62e2bef13dd0c0da47b948789cccf06596000dc7a38b52",
+  "testo": "Ganci, ripiani, la cinghia per la tuta."
+ },
+ "SM-121": {
+  "sorgente": "699a19e38eef40046afa031e0bc3d2387a7f136d9e4cc47f2cacc11b140f5c97",
+  "testo": "Una valigetta di metallo con la sigla TSC stampigliata a vernice, mezza scrostata."
+ },
+ "SM-122": {
+  "sorgente": "fb435055101a3a8c7dc07cd0126a9d9c962c40e434a57f19ff0f13e942ae18b7",
+  "testo": "Il reattore prende quasi tutto lo spazio, un cilindro d'acciaio rattoppato in tre punti, e tiene la sua nota bassa, la stessa che sento in tutta la nave da tanto tempo che non la sento più. Su, si torna in stiva."
+ },
  "TE-001": {
   "sorgente": "479b6658597dca5a42562f467c13ee05854de663fe75b4709365ac63fa94fe9e",
   "testo": "Il ventre della nave. L'aria è carica di elettricità statica: la sento pizzicare sotto il casco, e il multiscanner crepita di interferenze. Macchinari massicci, bobine, cristalli di focalizzazione: qui si lavorava sulla risonanza, e qualcuno ci ha lavorato fino all'ultimo, in fretta. Su un banco ingombro di schemi, qualcosa pulsa di una luce irregolare. Il montacarichi risale al corridoio."
@@ -2002,5 +2070,17 @@
  "VI-096": {
   "sorgente": "5027b4782d4b1f62794dfbb87c7295364e75ba8bf1ec48830d48e4701239ea74",
   "testo": "Una tavoletta rettangolare di pietra scura, con tre simboli botanici e una sequenza di linee. Gli stessi tre simboli sono sotto la teca della serra."
+ },
+ "VI-119a": {
+  "sorgente": "900163d3aece3f9bc01951d8437fdffdf4b6bc144c0173b67db41b33ab722c7c",
+  "testo": "Con il faro al minimo ho un alone e poco altro."
+ },
+ "VI-119c": {
+  "sorgente": "c8931e662fc70fbdd5105612f8c79dd06e6c95261cdf92f99422f5d8917e9834",
+  "testo": "Lungo le pareti sento, più che vedere, il freddo delle teche chiuse. Su, la gola di mezzo; a ovest, da qualche parte oltre il groviglio, il passaggio; a est, il nodo di fibre."
+ },
+ "VI-130": {
+  "sorgente": "90589ad9e8621656ddf363a588ebdec7d523415c5f831772b3bbc13f2c71344c",
+  "testo": "Una tavoletta rettangolare di pietra scura, con tre simboli botanici e una sequenza di linee."
  }
 }

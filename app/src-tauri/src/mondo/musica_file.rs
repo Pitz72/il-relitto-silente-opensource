@@ -298,6 +298,7 @@ pub enum Pezzo {
     Sv144,
     Sv145,
     Sv146,
+    Sv148,
     /// l’intro nello spazio (documento 09, §17): il registro di bordo di William, detto da Leonardo Tomassetti
     Wi01,
     /// l’intro nello spazio: il messaggio di Yusuf dalla radio di plancia, quattro pezzi con il beep in mezzo,
@@ -509,7 +510,7 @@ pub const VOCI_LV: [(Pezzo, &str); 3] = [
 
 /// Le parti della voce di servizio e i loro file, nell’ordine del manifest (doppiaggio/servizio/): il nome senza
 /// «.mp3» è quello che manda il ponte (`VOCI_SERVIZIO`).
-pub const VOCI_SV: [(Pezzo, &str); 146] = [
+pub const VOCI_SV: [(Pezzo, &str); 147] = [
     (Pezzo::Sv01, "SV-01-protezione-vitale.mp3"),
     (Pezzo::Sv02, "SV-02-canale-aperto-da-remoto.mp3"),
     (Pezzo::Sv03, "SV-03-chiusura-rifiutata.mp3"),
@@ -656,10 +657,11 @@ pub const VOCI_SV: [(Pezzo, &str); 146] = [
     (Pezzo::Sv144, "SV-144-aria-novantotto-per-cento.mp3"),
     (Pezzo::Sv145, "SV-145-aria-novantanove-per-cento.mp3"),
     (Pezzo::Sv146, "SV-146-aria-cento-per-cento.mp3"),
+    (Pezzo::Sv148, "SV-148-analisi-biometrica-specie-homo-fa.mp3"),
 ];
 
 impl Pezzo {
-    pub const TUTTI: [Pezzo; 247] = [
+    pub const TUTTI: [Pezzo; 248] = [
         Pezzo::M1a,
         Pezzo::M1b,
         Pezzo::S2,
@@ -905,6 +907,7 @@ impl Pezzo {
         Pezzo::Sv144,
         Pezzo::Sv145,
         Pezzo::Sv146,
+        Pezzo::Sv148,
         Pezzo::Wi01,
         Pezzo::Yu09,
     ];
