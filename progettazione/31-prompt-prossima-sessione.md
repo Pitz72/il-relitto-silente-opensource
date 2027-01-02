@@ -129,7 +129,9 @@ l’altare, il cilindro letto per primo, i globi, il diario, e le frasi che si a
 tagliate nelle pause di Leonardo, e per Kira `SV-148`, tagliata da `SV-06`. Una partita salvata prima, con il groviglio che l’aveva portato di là dal
 vivaio, si riapre dov’era (`_come_prima` in `ponte.py`): provato con 1.700 salvataggi fatti con la beta 17 e con la 29.
 
-**Il blocco 4 è nel gioco: gli restano due scelte sue, una per volta** (punto 7, qui sotto). Poi il programma vero, di nascosto
+**Il blocco 4 è nel gioco: gli restano due scelte sue, una per volta** (punto 7, qui sotto). La prima, la voce dei nomi con il
+risuonatore in mano, gliel’ho chiesta il 2 gennaio, con il mio consiglio (il coro copre anche lei, e chi posa l’arnese la sente: con la frase
+che c’è già, `FU-025`): **si riparte dalla sua risposta**. Ha anche una pagina con tredici tagli da ascoltare. Poi il programma vero, di nascosto
 (`node strumenti/programma/prova.mjs`, e dopo il programma normale rifatto), e si passa al blocco 5.
 Le proposte, con quello che lui dice di ognuna, stanno in `consegne/Parole nuove (blocco 4)/proposte.md`, che non va su
 GitHub; lì ci sono anche gli script che le mettono al loro posto e che le provano su una copia.
