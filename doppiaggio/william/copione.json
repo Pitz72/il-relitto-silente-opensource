@@ -1,12 +1,12 @@
 {
- "impronta_fav": "aa3fa47527866d9376140e25ff623f3ad988c0b6be5624e9842103ff8c9e61e9",
+ "impronta_fav": "ff3df6e8a418718d8b4f34d68544a4aa1d54eccb2e05db2e9853d1ad16c47109",
  "totali": {
-  "prese": 646,
-  "uguali": 186,
-  "parole": 16533,
+  "prese": 655,
+  "uguali": 188,
+  "parole": 16658,
   "parlato": 23,
-  "citazione": 251,
-  "william": 623
+  "citazione": 254,
+  "william": 632
  },
  "capitoli": [
   {
@@ -8591,9 +8591,116 @@
          "id": "VI-114"
         }
        ]
+      },
+      {
+       "id": "VI-115",
+       "tipo": "risposta",
+       "soggetto": "analizza il seme",
+       "condizione": "la tuta è vestita e il seme è scuro",
+       "riga": "vita.fav:362",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Né calore, né battito. Per lo scanner è un sasso. Per essere un sasso, pesa troppo.",
+           ""
+          ]
+         ],
+         "william": "Né calore, né battito. Per lo scanner è un sasso. Per essere un sasso, pesa troppo.",
+         "id": "VI-115"
+        }
+       ]
+      },
+      {
+       "id": "VI-116",
+       "tipo": "risposta",
+       "soggetto": "analizza il seme",
+       "condizione": "la tuta è vestita",
+       "riga": "vita.fav:363",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Lo scanner scrive la riga di sempre: ",
+           ""
+          ],
+          [
+           "servizio",
+           "MATERIALE NON IN ARCHIVIO.",
+           "SV-04-materiale-non-in-archivio"
+          ],
+          [
+           "william",
+           " Sotto ne aggiunge una, più corta: vivo.",
+           ""
+          ]
+         ],
+         "william": "Lo scanner scrive la riga di sempre:  Sotto ne aggiunge una, più corta: vivo.",
+         "id": "VI-116"
+        }
+       ]
+      },
+      {
+       "id": "VI-117",
+       "tipo": "risposta",
+       "soggetto": "analizza la punta del carotatore",
+       "condizione": "la tuta è vestita",
+       "riga": "vita.fav:364",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Una punta da carotatore, terrestre, di un secolo e mezzo fa.",
+           ""
+          ]
+         ],
+         "william": "Una punta da carotatore, terrestre, di un secolo e mezzo fa.",
+         "uguale": "CO-007",
+         "id": "VI-117a"
+        },
+        {
+         "condizione": "se il solco è misurato",
+         "segmenti": [
+          [
+           "william",
+           " È lei che ha fatto le tre tacche nel corridoio.",
+           ""
+          ]
+         ],
+         "william": "È lei che ha fatto le tre tacche nel corridoio.",
+         "id": "VI-117b"
+        }
+       ]
+      },
+      {
+       "id": "VI-118",
+       "tipo": "risposta",
+       "soggetto": "analizza il germinatoio",
+       "condizione": "la tuta è vestita",
+       "riga": "vita.fav:365",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Vivi, tutti. Crescono così piano che lo scanner deve misurarli due volte.",
+           ""
+          ]
+         ],
+         "william": "Vivi, tutti. Crescono così piano che lo scanner deve misurarli due volte.",
+         "id": "VI-118"
+        }
+       ]
       }
      ],
-     "cosa": "taglierina, nodo di fibre, taglierina, dispositivo medico"
+     "cosa": "taglierina, nodo di fibre, taglierina, dispositivo medico, seme, punta del carotatore, germinatoio"
     }
    ]
   },
@@ -10016,6 +10123,48 @@
          "william": "Lo scuoto piano. Una nota sola, chiara, che resta nell'aria più del dovuto. Un re.",
          "uguale": "EQ-012",
          "id": "EQ-028"
+        }
+       ]
+      },
+      {
+       "id": "EQ-029",
+       "tipo": "risposta",
+       "soggetto": "analizza il navarca",
+       "condizione": "la tuta è vestita",
+       "riga": "equipaggio.fav:130",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Lo scanner cerca una specie e non la trova. Cerca una ferita, e non trova nemmeno quella.",
+           ""
+          ]
+         ],
+         "william": "Lo scanner cerca una specie e non la trova. Cerca una ferita, e non trova nemmeno quella.",
+         "id": "EQ-029"
+        }
+       ]
+      },
+      {
+       "id": "EQ-030",
+       "tipo": "risposta",
+       "soggetto": "prendi il cilindro mnemonico",
+       "condizione": "il cilindro mnemonico è stretto e il cilindro mnemonico è nell'alloggio dell'equipaggio",
+       "riga": "equipaggio.fav:131",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Apro le tre dita, piano, una alla volta. Il cilindro viene via, e la mano resta aperta.",
+           ""
+          ]
+         ],
+         "william": "Apro le tre dita, piano, una alla volta. Il cilindro viene via, e la mano resta aperta.",
+         "id": "EQ-030"
         }
        ]
       }
@@ -19666,6 +19815,86 @@
          "id": "TR-044"
         }
        ]
+      },
+      {
+       "id": "TR-045",
+       "tipo": "risposta",
+       "soggetto": "traduci il banco",
+       "condizione": "l'aria è sotto 30 e la fuga è lontana",
+       "riga": "traduci.fav:97",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "servizio",
+           "PROTEZIONE VITALE.",
+           "SV-01-protezione-vitale"
+          ],
+          [
+           "spazio",
+           " ",
+           ""
+          ],
+          [
+           "servizio",
+           "ARIA [aria]%.",
+           "la cifra dell'aria"
+          ],
+          [
+           "william",
+           " La tuta tiene spento il traduttore: ogni canale che non mi serve per respirare resta chiuso. Mi serve una ricarica.",
+           ""
+          ]
+         ],
+         "william": "La tuta tiene spento il traduttore: ogni canale che non mi serve per respirare resta chiuso. Mi serve una ricarica.",
+         "uguale": "TR-014",
+         "id": "TR-045"
+        }
+       ]
+      },
+      {
+       "id": "TR-046",
+       "tipo": "risposta",
+       "soggetto": "traduci il banco",
+       "condizione": null,
+       "riga": "traduci.fav:98",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "I calcoli restano calcoli. Per la fila in basso la matrice scrive sempre la stessa riga: ",
+           ""
+          ],
+          [
+           "citazione",
+           "«nome proprio: intraducibile»",
+           ""
+          ],
+          [
+           "william",
+           ".",
+           ""
+          ]
+         ],
+         "william": "I calcoli restano calcoli. Per la fila in basso la matrice scrive sempre la stessa riga: «nome proprio: intraducibile».",
+         "id": "TR-046a"
+        },
+        {
+         "condizione": "se la connessione è avvenuta",
+         "segmenti": [
+          [
+           "william",
+           " È la riga della gola di mezzo.",
+           ""
+          ]
+         ],
+         "william": "È la riga della gola di mezzo.",
+         "id": "TR-046b"
+        }
+       ]
       }
      ]
     }
@@ -20155,7 +20384,7 @@
        "id": "RE-005",
        "tipo": "risposta",
        "soggetto": "incidi",
-       "condizione": null,
+       "condizione": "l'ingresso è richiuso oppure sono sullo scafo",
        "riga": "relitto.fav:98",
        "pezzi": [
         {
@@ -20410,6 +20639,27 @@
          ],
          "william": "Ci provo, e non succede niente.",
          "id": "RE-015"
+        }
+       ]
+      },
+      {
+       "id": "RE-016",
+       "tipo": "risposta",
+       "soggetto": "incidi",
+       "condizione": null,
+       "riga": "relitto.fav:207",
+       "pezzi": [
+        {
+         "condizione": null,
+         "segmenti": [
+          [
+           "william",
+           "Sollevo la taglierina, poi la riabbasso. La mia nave è già rattoppata abbastanza.",
+           ""
+          ]
+         ],
+         "william": "Sollevo la taglierina, poi la riabbasso. La mia nave è già rattoppata abbastanza.",
+         "id": "RE-016"
         }
        ]
       }

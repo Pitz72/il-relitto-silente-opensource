@@ -653,6 +653,60 @@ def una_partita_salvata_prima_del_freno_si_riapre_dov_era():
         assert ("non si riapre dove" in r["messaggio"]) == (stanza != "ponte di comando"), f"{gioco_}: «{r['messaggio']}»"
 
 
+@prova
+def i_nomi_sul_banco_e_lo_scanner_sulle_cose_che_contano():
+    niente, lettura = "non trova niente da segnalare", "Lì la matrice non trova niente da tradurre."
+    # i nomi sul banco dell'Ingegnere (MVT-7, AZI-11, MEM-9)
+    p = Partita("vivi.txt", "prendi il sintonizzatore")
+    si(p.dice("traduci il generatore"), lettura)                # dove un testo non c'è, come prima
+    t = p.dice("traduci il banco")
+    si(t, "I calcoli restano calcoli.", "«nome proprio: intraducibile»")
+    no(t, lettura, "È la riga della gola di mezzo.")
+    p.m.variabili["connessione"] = "avvenuta"
+    si(p.dice("traduci il banco"), "È la riga della gola di mezzo.")
+    p.aria(25)
+    t = p.dice("traduci il banco")
+    si(t, "La tuta tiene spento il traduttore")
+    no(t, "I calcoli restano calcoli.")
+    # lo scanner (MVT-3, MEM-22)
+
+    def misura(p, cosa, *frasi):
+        t = p.dice(f"analizza {cosa}")
+        si(t, *frasi)
+        no(t, niente)
+        return t
+
+    tacche = "È lei che ha fatto le tre tacche nel corridoio."
+    p = Partita("vivi.txt", "usa la tavoletta sulla teca")
+    si(p.dice("analizza le piante"), niente)                   # dove non c'è niente da dire, come prima
+    misura(p, "il seme", "MATERIALE NON IN ARCHIVIO. Sotto ne aggiunge una, più corta: vivo.")
+    no(misura(p, "la punta del carotatore", "Una punta da carotatore, terrestre, di un secolo e mezzo fa."), tacche)
+    misura(Partita("tutto.txt", "prendi il seme"), "la punta del carotatore", tacche)
+    misura(Partita("vivi.txt", "prendi la tavoletta"), "il germinatoio", "Vivi, tutti.")
+    misura(Partita("vivi.txt", "[Apri gli occhi.]"), "il seme", "Né calore, né battito.")
+    # il Navarca, e il cilindro che si prende dalla sua mano una volta sola (MEM-22)
+    p = Partita("tutto.txt", "prendi il cilindro mnemonico", compreso=False)
+    misura(p, "il navarca", "Cerca una ferita, e non trova nemmeno quella.")
+    t = p.dice("prendi il cilindro mnemonico")
+    si(t, "Apro le tre dita, piano, una alla volta.")
+    no(t, "Preso:")
+    assert p.m.oggetti["cilindro mnemonico"].posizione == "inventario", "il cilindro è rimasto nella sua mano"
+    si(p.dice("esamina il navarca"), "adesso non stringe più niente")
+    p.dice("lascia il cilindro mnemonico")
+    no(p.dice("prendi il cilindro mnemonico"), "Apro le tre dita")
+
+
+@prova
+def sulla_santa_maria_incidere_non_parla_dell_altra_nave():
+    # «Su questa nave ci sono posti da segnare» è del relitto, e del suo scafo (M12-14)
+    mia, loro = "La mia nave è già rattoppata abbastanza.", "Su questa nave ci sono posti da segnare"
+    for fino, cosa, detta, taciuta in (("prendi la cella di riserva", "la rastrelliera", mia, loro), ("fuori", "lo scafo nero", loro, mia),
+                                       ("prendi il sintonizzatore", "il banco", loro, mia)):
+        t = Partita("vivi.txt", fino).dice(f"incidi {cosa}")
+        si(t, detta)
+        no(t, taciuta)
+
+
 def una(n):
     """Una prova, in un processo suo: [che cosa non va], o niente."""
     if not getattr(ponte, "_base", None):

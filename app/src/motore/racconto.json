@@ -1,6 +1,6 @@
 {
 "nota": "Scritto da strumenti/audio/voce_william.py: non si corregge a mano.",
-"impronta_fav": "aa3fa47527866d9376140e25ff623f3ad988c0b6be5624e9842103ff8c9e61e9",
+"impronta_fav": "ff3df6e8a418718d8b4f34d68544a4aa1d54eccb2e05db2e9853d1ad16c47109",
 "pezzi": [
 {
 "id": "SM-001",
@@ -2875,6 +2875,14 @@
 ]
 },
 {
+"id": "VI-117a",
+"file": "CO-007",
+"tipo": "risposta",
+"parti": [
+"una punta da carotatore terrestre di un secolo e mezzo fa"
+]
+},
+{
 "id": "TE-001a",
 "file": "TE-001a",
 "tipo": "descrizione",
@@ -5327,6 +5335,9 @@
 "appoggio il guanto sullo scafo adesso trema e non smette"
 ],
 [
+"apro le tre dita piano una alla volta il cilindro viene via e la mano resta aperta"
+],
+[
 "ascolto il brusio della nave che non smette e il mio fiato nel casco"
 ],
 [
@@ -5362,6 +5373,10 @@
 ],
 [
 "ho rifatto la strada di un altro dalla giuntura alla serra e anche il mezzo metro che a lui è mancato"
+],
+[
+"i calcoli restano calcoli per la fila in basso la matrice scrive sempre la stessa riga",
+"nome proprio intraducibile"
 ],
 [
 "i dati della lastra li ho già estratti"
@@ -5567,6 +5582,13 @@
 "i tre soli adesso hanno un nome"
 ],
 [
+"lo scanner cerca una specie e non la trova cerca una ferita e non trova nemmeno quella"
+],
+[
+"lo scanner scrive la riga di sempre",
+"sotto ne aggiunge una più corta vivo"
+],
+[
 "lo tengo un momento sopra l incavo dentro c è ancora una voce che non ho sentito e da lì non la riprendo più"
 ],
 [
@@ -5627,6 +5649,9 @@
 ],
 [
 "non serve cercarla la voce è già nella cuffia basterebbe fermarmi ad ascoltarla"
+],
+[
+"né calore né battito per lo scanner è un sasso per essere un sasso pesa troppo"
 ],
 [
 "passo il guanto piano perché su questa nave le cose a volte rispondono non succede niente"
@@ -5711,6 +5736,9 @@
 "si accendono e si spengono tutte insieme senza una direzione"
 ],
 [
+"sollevo la taglierina poi la riabbasso la mia nave è già rattoppata abbastanza"
+],
+[
 "sollevo la taglierina poi mi fermo su questa nave ci sono posti da segnare e questo non mi sembra uno di quelli"
 ],
 [
@@ -5782,10 +5810,19 @@
 "vivaio tiepido est"
 ],
 [
+"vivi tutti crescono così piano che lo scanner deve misurarli due volte"
+],
+[
 "yusuf aspetta la mia chiamata non lo chiamerò"
 ],
 [
+"è la riga della gola di mezzo"
+],
+[
 "è la stessa che nella gola di mezzo non si lasciava spegnere"
+],
+[
+"è lei che ha fatto le tre tacche nel corridoio"
 ]
 ]
 }

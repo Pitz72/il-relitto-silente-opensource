@@ -95,7 +95,7 @@ Invece di tocca: dire "[se l'ingresso è richiuso]Passo il guanto, piano, perch�
 Invece di incidi se il giocatore non ha la taglierina: dire "Mi servirebbe qualcosa con cui incidere.".
 Invece di analizza: dire "[se la tuta è vestita]Il multiscanner registra, confronta, e non trova niente da segnalare.[altrimenti]Il multiscanner sta sulla spalla della tuta, e la tuta non ce l'ho addosso.[fine]".
 Invece di ascolta: dire "[se il contatto è avvenuto]Ascolto. Il brusio della nave, che non smette, e il mio fiato nel casco.[altrimenti]Ascolto. Niente, a parte il mio fiato.[fine]".
-Invece di incidi: dire "Sollevo la taglierina, poi mi fermo. Su questa nave ci sono posti da segnare, e questo non mi sembra uno di quelli.".
+Invece di incidi se l'ingresso è richiuso oppure il giocatore è sullo scafo: dire "Sollevo la taglierina, poi mi fermo. Su questa nave ci sono posti da segnare, e questo non mi sembra uno di quelli.".
 
 # ============================================================================
 # 3. DIREZIONI
@@ -201,5 +201,9 @@ Invece di taglia se il giocatore non ha la taglierina: dire "Con cosa? Mi serve 
 Invece di taglia: dire "Accendo la taglierina e la spengo. Qui non c'è niente che valga un taglio.".
 Invece di usa la taglierina su qualcosa: dire "Accendo la taglierina e la spengo. Qui non c'è niente che valga un taglio.".
 Invece di usa qualcosa su qualcosa: dire "Ci provo, e non succede niente.".
+
+# E incidere sulla Santa Maria (revisione 44, M12-14): dopo la regola del relitto, che ha già la sua sigla e vale anche fuori,
+# sullo scafo nero.
+Invece di incidi: dire "Sollevo la taglierina, poi la riabbasso. La mia nave è già rattoppata abbastanza.".
 
 I demoni guardano la fine del turno.

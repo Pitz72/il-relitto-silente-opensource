@@ -125,3 +125,7 @@ L'eco al nodo "domanda" dice "Il Sintonizzatore cerca una voce e ne trova cento:
 # «Usa» fa suonare il sonaglio, e la nota si riconosce come con «Suona» (MEM-18).
 Invece di usa il sonaglio se la nota è reattore: dire "Lo scuoto piano. Una nota sola, chiara, che resta nell'aria più del dovuto: un re. Lo stesso re che il reattore della Santa Maria tiene da sempre, sotto il pavimento della mia plancia. Resto fermo finché non si spegne." e adesso la nota è riconosciuta.
 Invece di usa il sonaglio se la nota è ignota: dire "Lo scuoto piano. Una nota sola, chiara, che resta nell'aria più del dovuto. Un re." e adesso la nota è sonaglio.
+
+# Il Navarca e la sua mano (revisione 44, MEM-22).
+Invece di analizza il navarca se la tuta è vestita: dire "Lo scanner cerca una specie e non la trova. Cerca una ferita, e non trova nemmeno quella.".
+Invece di prendi il cilindro mnemonico se il cilindro mnemonico è stretto e il cilindro mnemonico è nell'alloggio dell'equipaggio: dire "Apro le tre dita, piano, una alla volta. Il cilindro viene via, e la mano resta aperta." e adesso il cilindro mnemonico è sfilato e adesso il cilindro mnemonico è in inventario.

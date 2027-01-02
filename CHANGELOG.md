@@ -8,6 +8,22 @@ documenti di `progettazione/`.
 
 ## [Non rilasciato]
 
+## [0.2.5-beta.29] - 2027-01-02
+
+### Per chi gioca
+
+- **Lo scanner ha qualcosa da dire sulle cose che contano**: il seme, la punta, i germogli del vivaio, il Navarca. Prima rispondeva che non trovava niente.
+- **«Traduci» legge anche i nomi sul banco dell’Ingegnere**, e sa se li hai già sentiti.
+- **Il cilindro mnemonico, la prima volta, si prende con un gesto suo**; e incidere sulla Santa Maria non parla più dell’altra nave.
+
+### Aggiunto
+
+- **Nove frasi di William per il banco, lo scanner e la taglierina** (revisione 44, blocco 4: MVT-7, AZI-11, MEM-9, MVT-3, MEM-22, M12-14; l’autore, 2 gennaio 2027: «Sì, tutte»), da registrare: `TR-046a` e `TR-046b` (i nomi sul banco), `VI-115` (il seme dopo il congedo), `VI-116` (il seme vivo, con la voce di servizio in mezzo), `VI-117b` (la punta, per chi ha misurato le tacche), `VI-118` (i germogli), `EQ-029` (il Navarca), `EQ-030` (il cilindro tolto dalla sua mano), `RE-016` («Incidi» sulla Santa Maria). La punta comincia con una frase già registrata, `CO-007`.
+
+### Cambiato
+
+- **«Su questa nave ci sono posti da segnare»** si dice soltanto sul relitto e sul suo scafo; sulla Santa Maria «Incidi» ha la sua risposta.
+
 ## [0.2.5-beta.28] - 2027-01-02
 
 ### Per chi gioca

@@ -92,3 +92,7 @@ Invece di traduci i disegni: dire "La matrice cerca un testo, e non lo trova. No
 # --- Il sostegno, con la matrice sotto il 18: come le altre traduzioni, non costa aria ---
 # (in fondo al file, perché le sigle del copione di William non si spostino: revisione 37, L35)
 Invece di traduci il sostegno se la traduzione è meno di 18: dire "Una riga sola di glifi, sul bordo. La matrice ne riconosce la forma, non il senso.".
+
+# I nomi sul banco dell'Ingegnere (revisione 44, blocco 4): la matrice diceva che lì non c'è niente da tradurre.
+Invece di traduci il banco se l'aria è meno di 30 e la fuga è lontana: dire "PROTEZIONE VITALE. ARIA [aria]%. La tuta tiene spento il traduttore: ogni canale che non mi serve per respirare resta chiuso. Mi serve una ricarica.".
+Invece di traduci il banco: dire "I calcoli restano calcoli. Per la fila in basso la matrice scrive sempre la stessa riga: «nome proprio: intraducibile».[se la connessione è avvenuta] È la riga della gola di mezzo.[fine]".

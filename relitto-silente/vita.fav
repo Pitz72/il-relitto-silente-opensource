@@ -357,3 +357,9 @@ Invece di usa la taglierina sul groviglio se la fuga è lontana: dire "Taglio un
 Invece di taglia il nodo di fibre se il giocatore ha la taglierina e la fuga è lontana: dire "Il getto entra fra le fibre e ne taglia due, tre. Quelle dietro si stringono e chiudono il buco. Di qui non passo, nemmeno con la taglierina.".
 Invece di usa la taglierina sul nodo di fibre se la fuga è lontana: dire "Il getto entra fra le fibre e ne taglia due, tre. Quelle dietro si stringono e chiudono il buco. Di qui non passo, nemmeno con la taglierina.".
 Invece di usa il dispositivo medico sul cadavere: dire "Accendo il dispositivo, e resto lì con la luce ambrata in mano. Centocinquant'anni sono troppi anche per questa.".
+
+# Lo scanner sulle cose che contano (revisione 44, blocco 4): «non trova niente da segnalare» usciva anche sul seme vivo.
+Invece di analizza il seme se la tuta è vestita e il seme è scuro: dire "Né calore, né battito. Per lo scanner è un sasso. Per essere un sasso, pesa troppo.".
+Invece di analizza il seme se la tuta è vestita: dire "Lo scanner scrive la riga di sempre: MATERIALE NON IN ARCHIVIO. Sotto ne aggiunge una, più corta: vivo.".
+Invece di analizza la punta del carotatore se la tuta è vestita: dire "Una punta da carotatore, terrestre, di un secolo e mezzo fa.[se il solco è misurato] È lei che ha fatto le tre tacche nel corridoio.[fine]".
+Invece di analizza il germinatoio se la tuta è vestita: dire "Vivi, tutti. Crescono così piano che lo scanner deve misurarli due volte.".
